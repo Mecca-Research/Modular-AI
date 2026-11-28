@@ -226,7 +226,7 @@
         "loop_rate_pct": 90.62,
         "mean_rollbacks": 0.0,
         "mode": "Mode0_Forward_Only",
-        "ms_per_prompt": 610.76,
+        "ms_per_prompt": 586.0,
         "rep4": 0.5451,
         "test_score": 27.433
       },
@@ -236,7 +236,7 @@
         "loop_rate_pct": 93.75,
         "mean_rollbacks": 6.0,
         "mode": "Mode1_Blind_Full_Reset",
-        "ms_per_prompt": 622.07,
+        "ms_per_prompt": 597.46,
         "rep4": 0.4493,
         "test_score": 30.661
       },
@@ -246,7 +246,7 @@
         "loop_rate_pct": 34.38,
         "mean_rollbacks": 5.5,
         "mode": "Mode2_FWP_Snapshot_Rollback",
-        "ms_per_prompt": 731.33,
+        "ms_per_prompt": 657.2,
         "rep4": 0.2003,
         "test_score": 72.797
       },
@@ -256,16 +256,16 @@
         "loop_rate_pct": 28.12,
         "mean_rollbacks": 5.56,
         "mode": "Mode3_FWP_Rollback_Plus_Revise",
-        "ms_per_prompt": 728.61,
+        "ms_per_prompt": 673.42,
         "rep4": 0.1875,
         "test_score": 76.562
       }
     ],
     "snapshot_benchmarks": {
       "T128": {
-        "ep_restore_us": 495.6,
-        "ep_save_us": 769.1,
-        "episode_snap_bytes": 2163232,
+        "ep_restore_us": 477.6,
+        "ep_save_us": 773.7,
+        "episode_snap_bytes": 2163240,
         "episode_snap_mib": 2.063,
         "fw_fp32_bytes": 393248,
         "fw_fp32_mib": 0.375,
@@ -273,9 +273,9 @@
         "fw_fp64_mib": 0.75
       },
       "T256": {
-        "ep_restore_us": 627.7,
-        "ep_save_us": 612.6,
-        "episode_snap_bytes": 2688032,
+        "ep_restore_us": 601.3,
+        "ep_save_us": 633.5,
+        "episode_snap_bytes": 2688040,
         "episode_snap_mib": 2.5635,
         "fw_fp32_bytes": 393248,
         "fw_fp32_mib": 0.375,
@@ -283,9 +283,9 @@
         "fw_fp64_mib": 0.75
       },
       "T64": {
-        "ep_restore_us": 410.7,
-        "ep_save_us": 780.0,
-        "episode_snap_bytes": 1900832,
+        "ep_restore_us": 425.0,
+        "ep_save_us": 762.9,
+        "episode_snap_bytes": 1900840,
         "episode_snap_mib": 1.8128,
         "fw_fp32_bytes": 393248,
         "fw_fp32_mib": 0.375,

@@ -3,7 +3,7 @@ Clean_Base_Q8,0.0,0.4173,0,0.0,79.17,none,0.0,310.51,31.284
 RandomSearch_LowDim520,0.00041,0.4126,32,0.00036,79.17,inference_only,144.99,311.42,31.045
 MeZO_Antithetic_LowDim520,6e-05,0.4426,32,0.000112,75.0,inference_only,146.96,312.43,34.631
 ES_Antithetic_LowDim520,-0.00019,0.4426,32,0.000163,70.83,inference_only,168.95,388.7,36.714
-TestTimeSearch_BestOf4,0.0,0.9986,0,0.0,0.0,inference_only_0_edits,0.0,2043.13,99.932
-TestTimeSearch_BestOf8,0.0,0.9993,0,0.0,0.0,inference_only_0_edits,0.0,3424.54,99.966
+TestTimeSearch_BestOf4,0.0,0.9795,0,0.0,0.0,inference_only_0_edits,0.0,1355.56,98.975
+TestTimeSearch_BestOf8,0.0,0.9904,0,0.0,0.0,inference_only_0_edits,0.0,2456.47,99.522
 COMP1_1bit_Base,0.0,0.7077,0,0.0,45.83,inference_only_comp1,0.0,304.12,62.466
 COMP1_1bit_ES_12Scales,-0.01608,0.7404,24,0.007431,41.67,inference_only_comp1,120.01,301.84,66.189

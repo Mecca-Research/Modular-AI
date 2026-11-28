@@ -1255,45 +1255,69 @@ int bcir_fwp_fast_weight_restore(bcir_stateful_ctx *c, int fp32_compress, const 
   return 0;
 }
 
-size_t bcir_fwp_episode_max_bytes(const bcir_stateful_ctx *c) {
-  if (!c) return 0u;
+static uint64_t stateful_layout_fingerprint(const bcir_stateful_ctx *c) {
+  uint64_t h = 14695981039346656037ULL;
+  uint64_t fields[9] = {
+    (uint64_t)c->sp.vocab,
+    (uint64_t)c->sp.width,
+    (uint64_t)c->sp.heads,
+    (uint64_t)c->sp.kvheads,
+    (uint64_t)c->sp.layers,
+    (uint64_t)c->sp.mla_dc,
+    (uint64_t)c->sp.mla_dr,
+    (uint64_t)c->sp.canon_mode,
+    (uint64_t)c->sp.mhc_streams,
+  };
+  for (size_t i = 0; i < 9u; ++i) {
+    h ^= fields[i];
+    h *= 1099511628211ULL;
+  }
+  for (uint32_t l = 0; l < c->sp.layers; ++l) {
+    uint64_t lf = ((uint64_t)c->loff[l].mixer << 8) | (uint64_t)(c->loff[l].use_rope ? 1u : 0u);
+    h ^= lf;
+    h *= 1099511628211ULL;
+  }
+  return h;
+}
+
+static size_t episode_serialized_bytes(const bcir_stateful_ctx *c, uint32_t pos) {
   size_t d = c->sp.width, H = c->sp.heads, KH = c->sp.kvheads, dh = d / H;
   size_t kvd = KH * dh, dr = c->sp.mla_dr;
-  size_t total = 4u * sizeof(uint64_t) + (size_t)c->max_seq * sizeof(uint32_t);
+  size_t need = 5u * sizeof(uint64_t) + (size_t)pos * sizeof(uint32_t);
   for (uint32_t l = 0; l < c->sp.layers; ++l) {
     const layer_offs *lo = &c->loff[l];
-    if (c->lst[l].canon_a_hist) total += BCIR_EXT_CANON_K * d * sizeof(float);
-    if (c->lst[l].canon_c_hist) total += BCIR_EXT_CANON_K * d * sizeof(float);
-    if (c->lst[l].rec_S) total += 2u * H * dh * dh * sizeof(double);
+    if (c->lst[l].canon_a_hist) need += BCIR_EXT_CANON_K * d * sizeof(float);
+    if (c->lst[l].canon_c_hist) need += BCIR_EXT_CANON_K * d * sizeof(float);
+    if (c->lst[l].rec_S) need += 2u * H * dh * dh * sizeof(double);
     if (lo->mixer == BCIR_MIXER_GQA || lo->mixer == BCIR_MIXER_SWA) {
-      total += 2u * (size_t)c->max_seq * kvd * sizeof(float);
+      need += 2u * (size_t)pos * kvd * sizeof(float);
     } else if (lo->mixer == BCIR_MIXER_MLA) {
-      total += 2u * (size_t)c->max_seq * d * sizeof(float);
-      if (lo->use_rope) total += (size_t)c->max_seq * dr * sizeof(float);
+      need += 2u * (size_t)pos * d * sizeof(float);
+      if (lo->use_rope) need += (size_t)pos * dr * sizeof(float);
     }
   }
-  return total;
+  return need;
+}
+
+size_t bcir_fwp_episode_max_bytes(const bcir_stateful_ctx *c) {
+  if (!c) return 0u;
+  return episode_serialized_bytes(c, c->max_seq);
 }
 
 int bcir_fwp_episode_save(const bcir_stateful_ctx *c, void *dst, size_t dst_cap, size_t *out_written) {
   if (!c || !dst) return 1;
   size_t d = c->sp.width, H = c->sp.heads, KH = c->sp.kvheads, dh = d / H;
   size_t kvd = KH * dh, dr = c->sp.mla_dr, pos = c->pos;
-  size_t need = 4u * sizeof(uint64_t) + pos * sizeof(uint32_t);
-  for (uint32_t l = 0; l < c->sp.layers; ++l) {
-    const layer_offs *lo = &c->loff[l];
-    if (c->lst[l].canon_a_hist) need += BCIR_EXT_CANON_K * d * sizeof(float);
-    if (c->lst[l].canon_c_hist) need += BCIR_EXT_CANON_K * d * sizeof(float);
-    if (c->lst[l].rec_S) need += 2u * H * dh * dh * sizeof(double);
-    if (lo->mixer == BCIR_MIXER_GQA || lo->mixer == BCIR_MIXER_SWA) need += 2u * pos * kvd * sizeof(float);
-    else if (lo->mixer == BCIR_MIXER_MLA) {
-      need += 2u * pos * d * sizeof(float);
-      if (lo->use_rope) need += pos * dr * sizeof(float);
-    }
-  }
+  size_t need = episode_serialized_bytes(c, c->pos);
   if (dst_cap < need) return 2;
   unsigned char *p = (unsigned char *)dst;
-  uint64_t hdr[4] = { FWP_EP_MAGIC, (uint64_t)pos, (uint64_t)c->sp.layers, (uint64_t)need };
+  uint64_t hdr[5] = {
+    FWP_EP_MAGIC,
+    (uint64_t)pos,
+    (uint64_t)c->sp.layers,
+    (uint64_t)need,
+    stateful_layout_fingerprint(c),
+  };
   memcpy(p, hdr, sizeof(hdr)); p += sizeof(hdr);
   if (pos > 0u) { memcpy(p, c->tok_hist, pos * sizeof(uint32_t)); p += pos * sizeof(uint32_t); }
   for (uint32_t l = 0; l < c->sp.layers; ++l) {
@@ -1324,13 +1348,18 @@ int bcir_fwp_episode_save(const bcir_stateful_ctx *c, void *dst, size_t dst_cap,
 }
 
 int bcir_fwp_episode_restore(bcir_stateful_ctx *c, const void *src, size_t src_bytes) {
-  if (!c || !src || src_bytes < 4u * sizeof(uint64_t)) return 1;
+  if (!c || !src || src_bytes < 5u * sizeof(uint64_t)) return 1;
   const unsigned char *p = (const unsigned char *)src;
-  uint64_t hdr[4];
+  uint64_t hdr[5];
   memcpy(hdr, p, sizeof(hdr)); p += sizeof(hdr);
-  if (hdr[0] != FWP_EP_MAGIC || hdr[2] != (uint64_t)c->sp.layers || hdr[3] != (uint64_t)src_bytes) return 2;
+  if (hdr[0] != FWP_EP_MAGIC || hdr[2] != (uint64_t)c->sp.layers ||
+      hdr[4] != stateful_layout_fingerprint(c)) {
+    return 2;
+  }
+  if (hdr[1] > (uint64_t)c->max_seq) return 3;
   uint32_t pos = (uint32_t)hdr[1];
-  if (pos > c->max_seq) return 3;
+  size_t expected = episode_serialized_bytes(c, pos);
+  if (hdr[3] != (uint64_t)expected || src_bytes != expected) return 4;
   size_t d = c->sp.width, H = c->sp.heads, KH = c->sp.kvheads, dh = d / H;
   size_t kvd = KH * dh, dr = c->sp.mla_dr;
   c->pos = pos;
@@ -1358,7 +1387,7 @@ int bcir_fwp_episode_restore(bcir_stateful_ctx *c, const void *src, size_t src_b
       }
     }
   }
-  return ((size_t)(p - (const unsigned char *)src) == src_bytes) ? 0 : 4;
+  return ((size_t)(p - (const unsigned char *)src) == expected) ? 0 : 5;
 }
 
 int bcir_fwp_revise_state(bcir_stateful_ctx *c,
@@ -1695,8 +1724,9 @@ static uint32_t sample_top_k_temp(const float *raw_logits,
       top_idx[pos] = (uint32_t)v;
     }
   }
+  double top_max = top_val[0];
   double sum_p = 0.0;
-  for (uint32_t i = 0; i < k; ++i) { top_val[i] = exp(top_val[i] - top_val[0]); sum_p += top_val[i]; }
+  for (uint32_t i = 0; i < k; ++i) { top_val[i] = exp(top_val[i] - top_max); sum_p += top_val[i]; }
   double u = sp_u01(sp_splitmix64(rng)) * sum_p;
   double acc = 0.0;
   uint32_t chosen = top_idx[k - 1u];

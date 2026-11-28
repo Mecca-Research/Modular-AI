@@ -17,7 +17,8 @@ Every C11 extension passed strict Gate 0 parity before running Experiments A–F
 |---|---:|---|
 | `BCIR-Arch7d-10M` stateful decode vs `bcir_ext_forward` (`T=64`) | `max_abs_logit_diff = 1.24e-5` | **PASS** |
 | `BCIR-FWP-Snapshot` exact episode save/restore (`T=32`, `1.69 MiB`) | `episode_restore_max_diff = 0.0` | **PASS** |
-| `BCIR-FWP-Snapshot` compact `GDN-2` fast-weight state (`3×8×64×64`) | `786,464 B` (`0.750 MiB`) FP64 (`135.7 us` save / `139.2 us` restore); `393,248 B` (`0.375 MiB`) FP32 (`1.91e-6` max logit diff) | **PASS** |
+| `BCIR-FWP-Snapshot` compact `GDN-2` fast-weight state (`3×8×64×64`) | `786,464 B` (`0.750 MiB`) FP64 (`134.1 us` save / `130.6 us` restore); `393,248 B` (`0.375 MiB`) FP32 (`1.91e-6` max logit diff) | **PASS** |
+| `bcir_fwp_episode_restore` mismatched-width fail-closed guard (`16 -> 32`, `1L`) | Rejected atomically (`rc=2`, `pos` unchanged, 0 ASan findings) | **PASS** |
 | `bcir_fwp_revise_state` backward rank-1 delta-rule erasure (`24/24` heads) | `mean_retain_cos = 0.9785`, `mean_drift_norm = 7.43`, `max_sigma1 = 9.72` | **PASS** |
 | Established `COMP-1` factorization parity vs `common_10m.py` | `comp1_parity_max_diff = 0.0` | **PASS** |
 | `bcir_es_perturb_slices` antithetic invertibility (`+s` then `-s`) | `5.96e-8` | **PASS** |
@@ -75,7 +76,7 @@ Every C11 extension passed strict Gate 0 parity before running Experiments A–F
 | **`Mode3_FWP_Rollback_Plus_Revise` (rollback + rank-1 delta erasure)** | **`76.56` (`+49.13`)** | **`28.1%`** | **`0.812`** | `5.56` | **`0.9697`** | `728.6` |
 
 - **Direct Prefix-Memory Retention Probe (`16` WikiText-2 passages after forced 16-token echo excursion):** `Oracle_NoStall = 1.45177 CE` (`4.271` PPL) vs `Forward_AfterStall = 1.52065` (`+0.06888`) vs `Blind_Full_Reset = 1.58869` (`+0.13692`) vs **`FWP_Rollback = 1.45177` (`+0.00000`, bit-exact Oracle)** vs **`FWP_Rollback_Revise = 1.45399` (`+0.00222`, recovering `96.8%` of stall damage and `98.4%` of blind-reset forgetting!)**.
-- **Snapshot Sizing & Microsecond Overhead:** `GDN-2` fast-weight state $S_t$ is fixed at **`0.750 MiB` FP64** (`135.7 us` save / `139.2 us` restore) or **`0.375 MiB` FP32**; full episode snapshot (`S_t` + `L3` MLA KV + `Canon-AC` ring) is `1.81 / 2.06 / 2.56 MiB` at `T=64 / 128 / 256` (`411–628 us` restore).
+- **Snapshot Sizing & Microsecond Overhead:** `GDN-2` fast-weight state $S_t$ is fixed at **`0.750 MiB` FP64** (`134.1 us` save / `130.6 us` restore) or **`0.375 MiB` FP32**; full episode snapshot (`S_t` + `L3` MLA KV + `Canon-AC` ring + layout fingerprint header) is `1.81 / 2.06 / 2.56 MiB` at `T=64 / 128 / 256` (`425–601 us` restore).
 
 ---
 
@@ -128,15 +129,15 @@ Sequential 4-domain continual evolution (`D1 Prose → D2 Structured → D3 Shor
 | `RandomSearch_LowDim520` | `32` | `31.05` (`-0.23`) | `79.2%` | `+0.00041` | `0.00036` | `311.4 ms/p` | Inference only |
 | `MeZO_Antithetic_LowDim520` | `32` | `34.63` (`+3.35`) | `75.0%` | `+0.00006` | `0.00011` | `312.4 ms/p` | Inference only |
 | **`ES_Antithetic_LowDim520`** | `32` | **`36.71` (`+5.43`)** | **`70.8%`** | **`-0.00019`** | **`0.00016`** | `388.7 ms/p`† | Inference only |
-| **`TestTimeSearch_BestOf4`** | `0` | **`99.93` (`+68.65`)** | **`0.0%`** | **`+0.00000`** | **`0.00000`** | `2043.1 ms/p` (`6.58×`) | Inference only (0 edits) |
-| **`TestTimeSearch_BestOf8`** | `0` | **`99.97` (`+68.69`)** | **`0.0%`** | **`+0.00000`** | **`0.00000`** | `3424.5 ms/p` (`11.03×`) | Inference only (0 edits) |
+| **`TestTimeSearch_BestOf4`** | `0` | **`98.98` (`+67.69`)** | **`0.0%`** | **`+0.00000`** | **`0.00000`** | `1355.6 ms/p` (`4.37×`) | Inference only (0 edits) |
+| **`TestTimeSearch_BestOf8`** | `0` | **`99.52` (`+68.24`)** | **`0.0%`** | **`+0.00000`** | **`0.00000`** | `2456.5 ms/p` (`7.91×`) | Inference only (0 edits) |
 | `COMP1_1bit_Base` | `0` | `62.47` | `45.8%` | `+0.00000` | `0.00000` | `304.1 ms/p` | Inference only (`COMP-1`) |
 | **`COMP1_1bit_ES_12Scales`** | `24` | **`66.19` (`+3.72`)** | **`41.7%`** | **`-0.01608`** | `0.00743` | `301.8 ms/p` | Inference only (`COMP-1`) |
 
 †Identical model topology to `Clean_Base_Q8`; `388.7 ms/p` reflects transient host jitter during that run (`~310 ms/p` nominal).
 
-- **Amortization vs Search Boundary (`arXiv:2607.12227`):** When `6.6–11.0×` per-query latency is affordable and an online verifier exists, zero-edit `Best-of-4` crushes static weight `ES` (`99.93` vs `36.71`, `0.0%` loops, `0.0` KL). When `1×` serving latency (`~310 ms/p`) is binding, `ES` beats `MeZO` and `RandomSearch` on the `520`-param Tier-2 surface (`+5.43` pts, `-0.00019` dCE) and recovers **`-0.01608` nats CE + `+3.72` pts** on `COMP-1` `12` MLP scales in `24` forward rollouts with zero training RAM.
-- **Part E2 — Idea-Level Critic Pre-Screening (`arXiv:2610.08993`):** Trained strictly on `D1..D3` (`60` real C11 proposals, `0` `D4` data), the deterministic `0.179 ms` Ridge critic achieves **Spearman `ρ = 0.8271`** on strictly held-out `D4 COMP-1` (`20` proposals) and recovers **`100.0%` of the oracle-best proposal (`99.015`) within Top-3**, saving **`85.0%` of C11 verification rollouts (`6.67×` speedup, `6.43 s` vs `40.89 s`)**.
+- **Amortization vs Search Boundary (`arXiv:2607.12227`):** When `4.4–7.9×` per-query latency is affordable and an online verifier exists, zero-edit `Best-of-4` crushes static weight `ES` (`98.98` vs `36.71`, `0.0%` loops, `0.0` KL). When `1×` serving latency (`~310 ms/p`) is binding, `ES` beats `MeZO` and `RandomSearch` on the `520`-param Tier-2 surface (`+5.43` pts, `-0.00019` dCE) and recovers **`-0.01608` nats CE + `+3.72` pts** on `COMP-1` `12` MLP scales in `24` forward rollouts with zero training RAM.
+- **Part E2 — Idea-Level Critic Pre-Screening (`arXiv:2610.08993`):** Trained strictly on `D1..D3` (`60` real C11 proposals, `0` `D4` data), the deterministic `0.179 ms` Ridge critic achieves **tie-aware Spearman `ρ = 0.8271`** on strictly held-out `D4 COMP-1` (`20` proposals) and recovers **`100.0%` of the oracle-best proposal (`99.015`) within Top-3**, saving **`85.0%` of C11 verification rollouts (`6.67×` speedup, `6.06 s` vs `39.77 s`)**.
 
 ---
 

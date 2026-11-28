@@ -273,6 +273,7 @@ def run_part_e1_es_mezo_vs_search(
             e1_state["es_evolve_trace"] = es_trace
             _eval_and_store("ES_Antithetic_LowDim520", write_surface_vec(w_base, slices, best_es_theta), w_base, q8_test_logits, budget_evals, es_s, "inference_only")
 
+        if submode in ("bestofk", "e1b", "e1", "all"):
             # 4. Matched-Budget Test-Time Search Baseline (Best-of-K, K=4 and K=8)
             model.set_weights(w_base)
             st.sync_weights()
@@ -296,6 +297,8 @@ def run_part_e1_es_mezo_vs_search(
                 }
                 e1_state["rows_by_arm"][arm_nm] = row
                 print(f"[E1] {arm_nm:28s} test_score={row['test_score']:6.2f} loop={row['loop_rate_pct']:5.1f}% dCE=+0.00000 KL=0.00000 inf_ms={row['test_ms_per_prompt']:.1f}", flush=True)
+
+        if submode in ("e1b", "e1", "all"):
 
             # 5. Forward-only ES on established COMP-1 1-bit per-tensor MLP scale gains (12 scalars, 24 rollouts!)
             mlp_tis = [t for t in tinfos if t["region"] == 2 and min(t["rows"], t["cols"]) >= 512]
@@ -454,10 +457,27 @@ def run_part_e2_idea_level_critic(
     pred_te = Xte @ w_critic
     critic_ms = (time.perf_counter() - t_fit0) * 1000.0
 
-    # Spearman rank correlation on held-out D4 COMP-1
-    r_true = np.argsort(np.argsort(yte)).astype(np.float64)
-    r_pred = np.argsort(np.argsort(pred_te)).astype(np.float64)
-    spearman = float(np.corrcoef(r_true, r_pred)[0, 1])
+    # Tie-aware Spearman rank correlation on held-out D4 COMP-1 (handles ties & constant arrays)
+    def average_ranks(vals: np.ndarray) -> np.ndarray:
+        order = np.argsort(vals, kind="mergesort")
+        sorted_v = vals[order]
+        ranks = np.empty(len(vals), dtype=np.float64)
+        i = 0
+        n_v = len(vals)
+        while i < n_v:
+            j = i + 1
+            while j < n_v and sorted_v[j] == sorted_v[i]:
+                j += 1
+            ranks[order[i:j]] = 0.5 * (i + j - 1)
+            i = j
+        return ranks
+
+    r_true = average_ranks(yte)
+    r_pred = average_ranks(pred_te)
+    if float(np.std(r_true)) <= 1e-12 or float(np.std(r_pred)) <= 1e-12:
+        spearman = 0.0
+    else:
+        spearman = float(np.corrcoef(r_true, r_pred)[0, 1])
 
     order_pred = np.argsort(-pred_te)
     oracle_best = float(np.max(yte))
@@ -492,7 +512,7 @@ def main() -> None:
     import json
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=("e1a", "e1b", "e1", "e2", "finalize", "all"), default="all")
+    ap.add_argument("--only", choices=("e1a", "e1b", "bestofk", "e1", "e2", "finalize", "all"), default="all")
     args = ap.parse_args()
 
     t0 = time.perf_counter()
@@ -502,12 +522,12 @@ def main() -> None:
     state = json.loads(partial_p.read_text(encoding="utf-8")) if partial_p.exists() else {}
 
     sp10 = make_arch7d_10m_spec(batch=1, time_len=128, threads=2, skip_init=1)
-    if args.only in ("e1a", "e1b", "e1", "e2", "all"):
+    if args.only in ("e1a", "e1b", "bestofk", "e1", "e2", "all"):
         with Abi6UpgradesModel(sp10, opt_kind=OPT_Q8_MUON_BF16_GRAD) as m10:
             w_q8, _ = decode_bcirq8_ckpt(CKPT_10M_Q8, m10)
             w_comp1, _ = apply_established_comp1(m10, w_q8, rank=16, scale_bits=16)
 
-            if args.only in ("e1a", "e1b", "e1", "all"):
+            if args.only in ("e1a", "e1b", "bestofk", "e1", "all"):
                 e1_st = state.get("part_e1", {})
                 state["part_e1"] = run_part_e1_es_mezo_vs_search(m10, w_q8, w_comp1, va, te, e1_st, submode=args.only)
                 write_json(partial_p, state)

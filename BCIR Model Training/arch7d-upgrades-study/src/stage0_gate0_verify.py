@@ -153,6 +153,42 @@ def main() -> None:
             out_t, _, _ = stb.generate_batch(pr, gen_len=16)
             assert out_t.shape == (4, 28) and int(out_t.max()) < 1024
     report["vocab_1024_mt_safe"] = True
+
+    # 6. Mismatched-width episode snapshot fail-closed regression test (same layers=1, width 16 -> 32)
+    sp_w16 = make_arch7d_2m_spec(batch=1, time_len=16, threads=1)
+    sp_w16.layers = 1
+    sp_w16.width = 16
+    sp_w16.heads = 2
+    sp_w16.kvheads = 2
+    sp_w16.ff = 32
+    sp_w16.mla_dc = 8
+    sp_w16.mla_dr = 4
+    sp_w16.gate_rank = 8
+    sp_w32 = make_arch7d_2m_spec(batch=1, time_len=16, threads=1)
+    sp_w32.layers = 1
+    sp_w32.width = 32
+    sp_w32.heads = 2
+    sp_w32.kvheads = 2
+    sp_w32.ff = 64
+    sp_w32.mla_dc = 8
+    sp_w32.mla_dr = 4
+    sp_w32.gate_rank = 8
+    with Abi6UpgradesModel(sp_w16, opt_kind=OPT_Q8_MUON_BF16_GRAD) as m16, \
+         Abi6UpgradesModel(sp_w32, opt_kind=OPT_Q8_MUON_BF16_GRAD) as m32:
+        with StatefulV2(m16, max_seq=32) as st16, StatefulV2(m32, max_seq=32) as st32:
+            st16.step(65)
+            st16.step(66)
+            snap16 = st16.episode_save()
+            st32.step(67)
+            assert st32.pos() == 1
+            rejected = False
+            try:
+                st32.episode_restore(snap16)
+            except RuntimeError:
+                rejected = True
+            assert rejected, "mismatched-width snapshot must be rejected"
+            assert st32.pos() == 1, "destination state must not be mutated on rejected restore"
+    report["episode_restore_mismatch_rejected"] = True
     report["elapsed_s"] = round(time.perf_counter() - t0, 3)
 
     write_json(RESULTS_DIR / "stage0_gate0_verify.json", report)

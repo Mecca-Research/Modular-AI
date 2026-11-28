@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 0.18,
+  "elapsed_s": 0.16,
   "experiment": "ExpE_Upgrade6_ForwardOnly_ES_MeZO_Critic_TestTimeSearch",
   "part_e1_es_mezo_vs_search": {
     "comp1_es_gains": [
@@ -93,26 +93,26 @@
       {
         "arm": "TestTimeSearch_BestOf4",
         "delta_ce": 0.0,
-        "dist4": 0.9986,
+        "dist4": 0.9795,
         "evolve_rollouts": 0,
         "kl_vs_base": 0.0,
         "loop_rate_pct": 0.0,
         "memory_regime": "inference_only_0_edits",
         "opt_wall_s": 0.0,
-        "test_ms_per_prompt": 2043.13,
-        "test_score": 99.932
+        "test_ms_per_prompt": 1355.56,
+        "test_score": 98.975
       },
       {
         "arm": "TestTimeSearch_BestOf8",
         "delta_ce": 0.0,
-        "dist4": 0.9993,
+        "dist4": 0.9904,
         "evolve_rollouts": 0,
         "kl_vs_base": 0.0,
         "loop_rate_pct": 0.0,
         "memory_regime": "inference_only_0_edits",
         "opt_wall_s": 0.0,
-        "test_ms_per_prompt": 3424.54,
-        "test_score": 99.966
+        "test_ms_per_prompt": 2456.47,
+        "test_score": 99.522
       },
       {
         "arm": "COMP1_1bit_Base",
@@ -143,7 +143,7 @@
     "surface_pct_of_10m": 0.00518
   },
   "part_e2_idea_level_critic": {
-    "bruteforce_wall_s": 40.894,
+    "bruteforce_wall_s": 39.767,
     "critic_fit_score_ms": 0.179,
     "heldout_d4_oracle_best": 99.015,
     "heldout_d4_proposals": 20,
@@ -155,7 +155,7 @@
         "pct_of_oracle_best": 100.0,
         "top_k_verified": 3,
         "verification_speedup_x": 6.67,
-        "verify_wall_s": 6.433
+        "verify_wall_s": 6.061
       },
       {
         "best_d4_score_found": 99.015,
@@ -163,7 +163,7 @@
         "pct_of_oracle_best": 100.0,
         "top_k_verified": 5,
         "verification_speedup_x": 4.0,
-        "verify_wall_s": 10.463
+        "verify_wall_s": 9.927
       },
       {
         "best_d4_score_found": 99.015,
@@ -171,7 +171,7 @@
         "pct_of_oracle_best": 100.0,
         "top_k_verified": 8,
         "verification_speedup_x": 2.5,
-        "verify_wall_s": 16.479
+        "verify_wall_s": 15.687
       },
       {
         "best_d4_score_found": 99.015,
@@ -179,7 +179,7 @@
         "pct_of_oracle_best": 100.0,
         "top_k_verified": 20,
         "verification_speedup_x": 1.0,
-        "verify_wall_s": 40.894
+        "verify_wall_s": 39.767
       }
     ],
     "train_proposals": 60
