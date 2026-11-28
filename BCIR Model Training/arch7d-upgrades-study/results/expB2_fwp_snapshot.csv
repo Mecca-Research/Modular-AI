@@ -1,0 +1,5 @@
+avg_fwp_retain_cos,dist4,loop_rate_pct,mean_rollbacks,mode,ms_per_prompt,rep4,test_score
+1.0,0.4549,90.62,0.0,Mode0_Forward_Only,610.76,0.5451,27.433
+1.0,0.5507,93.75,6.0,Mode1_Blind_Full_Reset,622.07,0.4493,30.661
+1.0,0.7997,34.38,5.5,Mode2_FWP_Snapshot_Rollback,731.33,0.2003,72.797
+0.96967,0.8125,28.12,5.56,Mode3_FWP_Rollback_Plus_Revise,728.61,0.1875,76.562

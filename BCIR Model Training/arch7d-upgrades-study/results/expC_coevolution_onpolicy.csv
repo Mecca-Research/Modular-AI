@@ -1,0 +1,6 @@
+arm,test_ce,test_ppl,no_harness_score,no_harness_loop_pct,no_harness_dist4,with_harness_score,with_harness_loop_pct,with_harness_dist4,delta_ce_vs_base,delta_with_harness,delta_no_harness,train_seconds
+Base_Student,2.12786,8.3968,13.294,100.0,0.2659,55.789,62.5,0.7408,0.0,0.0,0.0,0.0
+OffPolicy_FullImitation,2.20595,9.0789,17.623,100.0,0.3525,64.703,46.88,0.7628,0.07809,8.914,4.329,13.823
+OnPolicy_FullHarness,2.35078,10.4938,4.073,100.0,0.0815,37.935,93.75,0.6962,0.22292,-17.854,-9.221,13.931
+OnPolicy_Localized_NoReplay,2.25309,9.5171,12.218,100.0,0.2444,39.242,90.62,0.6911,0.12523,-16.547,-1.076,13.825
+OnPolicy_Localized_Anchored,2.14918,8.5778,9.964,100.0,0.1993,71.542,34.38,0.7746,0.02132,15.753,-3.33,13.866

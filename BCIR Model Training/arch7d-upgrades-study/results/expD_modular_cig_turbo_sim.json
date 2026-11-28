@@ -1,0 +1,549 @@
+{
+  "domain_order": [
+    "D1_Prose",
+    "D2_Structured",
+    "D3_ShortPrefix",
+    "D4_COMP1_1bit"
+  ],
+  "elapsed_s": 593.19,
+  "experiment": "ExpD_Upgrade5_Modular_CIG_Turbo_SIM",
+  "runs": [
+    {
+      "elapsed_s": 185.393,
+      "eval_matrix": {
+        "D1_Prose": {
+          "D1_Prose": 99.057,
+          "D2_Structured": 83.669,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 84.819
+        },
+        "D2_Structured": {
+          "D1_Prose": 90.325,
+          "D2_Structured": 97.664,
+          "D3_ShortPrefix": 94.703,
+          "D4_COMP1_1bit": 98.525
+        },
+        "D3_ShortPrefix": {
+          "D1_Prose": 99.057,
+          "D2_Structured": 83.669,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 84.819
+        },
+        "D4_COMP1_1bit": {
+          "D1_Prose": 90.325,
+          "D2_Structured": 97.664,
+          "D3_ShortPrefix": 94.703,
+          "D4_COMP1_1bit": 98.525
+        }
+      },
+      "final_test_scores": {
+        "D1_Prose": 90.325,
+        "D2_Structured": 97.664,
+        "D3_ShortPrefix": 94.703,
+        "D4_COMP1_1bit": 98.525
+      },
+      "method": "Monolithic_Transfer",
+      "uncached_evals": 48
+    },
+    {
+      "banned_traps": [
+        "clean",
+        "comp1_extreme_trap",
+        "comp1_smooth",
+        "high_gain_trap",
+        "ng_mild",
+        "short_anti_loop",
+        "ssp_mild",
+        "ssp_strong"
+      ],
+      "elapsed_s": 137.058,
+      "eval_matrix": {
+        "D1_Prose": {
+          "D1_Prose": 99.057,
+          "D2_Structured": 83.669,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 84.819
+        },
+        "D2_Structured": {
+          "D1_Prose": 90.325,
+          "D2_Structured": 97.664,
+          "D3_ShortPrefix": 94.703,
+          "D4_COMP1_1bit": 98.525
+        },
+        "D3_ShortPrefix": {
+          "D1_Prose": 99.139,
+          "D2_Structured": 86.589,
+          "D3_ShortPrefix": 98.811,
+          "D4_COMP1_1bit": 97.917
+        },
+        "D4_COMP1_1bit": {
+          "D1_Prose": 90.325,
+          "D2_Structured": 97.664,
+          "D3_ShortPrefix": 94.703,
+          "D4_COMP1_1bit": 98.525
+        }
+      },
+      "final_test_scores": {
+        "D1_Prose": 90.325,
+        "D2_Structured": 97.664,
+        "D3_ShortPrefix": 94.703,
+        "D4_COMP1_1bit": 98.525
+      },
+      "ledger_entries": 18,
+      "method": "Flat_SIM_v1",
+      "uncached_evals": 30
+    },
+    {
+      "cig_banned_families": [
+        "comp1",
+        "ngram",
+        "ssp",
+        "trap"
+      ],
+      "cig_nodes": 18,
+      "cig_sample_edges": [
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ngram",
+            "id": "ng_mild"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 96.175,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ngram",
+            "id": "ng_strong"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 98.361,
+            "status": "improved"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ssp",
+            "id": "ssp_mild"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 96.516,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ssp",
+            "id": "ssp_strong"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 95.97,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "boundary",
+            "id": "struct_sharp"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 91.746,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D2_Structured",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 83.701,
+            "prec": "bcirq8",
+            "struct_density": 0.112
+          },
+          "hypothesis": "High structured-delimiter density benefits from sharper output boundary + moderate ngram guard",
+          "intervention": {
+            "family": "boundary",
+            "id": "struct_sharp"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 97.951,
+            "status": "improved"
+          },
+          "schema": "bcir.sim.cig.v2"
+        }
+      ],
+      "elapsed_s": 106.068,
+      "eval_matrix": {
+        "D1_Prose": {
+          "D1_Prose": 99.139,
+          "D2_Structured": 85.292,
+          "D3_ShortPrefix": 95.943,
+          "D4_COMP1_1bit": 97.869
+        },
+        "D2_Structured": {
+          "D1_Prose": 99.139,
+          "D2_Structured": 97.5,
+          "D3_ShortPrefix": 95.943,
+          "D4_COMP1_1bit": 97.869
+        },
+        "D3_ShortPrefix": {
+          "D1_Prose": 99.139,
+          "D2_Structured": 97.5,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 97.869
+        },
+        "D4_COMP1_1bit": {
+          "D1_Prose": 99.139,
+          "D2_Structured": 97.5,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 98.73
+        }
+      },
+      "final_stage_route_accuracy_pct": 100.0,
+      "final_test_scores": {
+        "D1_Prose": 99.139,
+        "D2_Structured": 97.5,
+        "D3_ShortPrefix": 99.467,
+        "D4_COMP1_1bit": 98.73
+      },
+      "method": "Factorized_Harmony_CIG",
+      "overlays": {
+        "D1_Prose": {
+          "ngram_block_penalty": 4.5,
+          "rep_penalty": 1.12,
+          "state_echo_damp": 0.35
+        },
+        "D2_Structured": {
+          "final_norm_gain": 1.25,
+          "ngram_block_penalty": 3.5,
+          "presence_penalty": 0.25,
+          "rep_penalty": 1.08
+        },
+        "D3_ShortPrefix": {
+          "gdn_erase_shift": 0.9,
+          "ngram_block_penalty": 5.5,
+          "presence_penalty": 0.45,
+          "rep_penalty": 1.2,
+          "rep_window": 24,
+          "state_echo_damp": 0.5
+        },
+        "D4_COMP1_1bit": {
+          "final_norm_gain": 1.25,
+          "ngram_block_penalty": 3.5,
+          "presence_penalty": 0.25,
+          "rep_penalty": 1.08
+        }
+      },
+      "uncached_evals": 25,
+      "universal_core": {
+        "gdn_erase_shift": 0.5,
+        "ngram_block_penalty": 2.0,
+        "state_echo_damp": 0.3
+      }
+    },
+    {
+      "cig_banned_families": [
+        "comp1",
+        "ngram",
+        "ssp",
+        "trap"
+      ],
+      "cig_nodes": 18,
+      "cig_sample_edges": [
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ngram",
+            "id": "ng_mild"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 96.175,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ngram",
+            "id": "ng_strong"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 98.361,
+            "status": "improved"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ssp",
+            "id": "ssp_mild"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 96.516,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "ssp",
+            "id": "ssp_strong"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 95.97,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D1_Prose",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 96.175,
+            "prec": "bcirq8",
+            "struct_density": 0.0286
+          },
+          "hypothesis": "Standard prose requires balanced SSP-Live + ngram guard without over-penalizing fluency",
+          "intervention": {
+            "family": "boundary",
+            "id": "struct_sharp"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 91.746,
+            "status": "no_gain"
+          },
+          "schema": "bcir.sim.cig.v2"
+        },
+        {
+          "domain": "D2_Structured",
+          "evidence": {
+            "base_loop": 0.0,
+            "base_score": 83.701,
+            "prec": "bcirq8",
+            "struct_density": 0.112
+          },
+          "hypothesis": "High structured-delimiter density benefits from sharper output boundary + moderate ngram guard",
+          "intervention": {
+            "family": "boundary",
+            "id": "struct_sharp"
+          },
+          "outcome": {
+            "loop_rate": 0.0,
+            "score": 97.951,
+            "status": "improved"
+          },
+          "schema": "bcir.sim.cig.v2"
+        }
+      ],
+      "elapsed_s": 164.673,
+      "eval_matrix": {
+        "D1_Prose": {
+          "D1_Prose": 99.139,
+          "D2_Structured": 86.591,
+          "D3_ShortPrefix": 98.811,
+          "D4_COMP1_1bit": 97.918
+        },
+        "D2_Structured": {
+          "D1_Prose": 99.098,
+          "D2_Structured": 96.982,
+          "D3_ShortPrefix": 98.443,
+          "D4_COMP1_1bit": 98.689
+        },
+        "D3_ShortPrefix": {
+          "D1_Prose": 99.098,
+          "D2_Structured": 96.982,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 98.689
+        },
+        "D4_COMP1_1bit": {
+          "D1_Prose": 99.098,
+          "D2_Structured": 96.982,
+          "D3_ShortPrefix": 99.467,
+          "D4_COMP1_1bit": 98.73
+        }
+      },
+      "final_stage_route_accuracy_pct": 93.75,
+      "final_test_scores": {
+        "D1_Prose": 99.098,
+        "D2_Structured": 96.982,
+        "D3_ShortPrefix": 99.467,
+        "D4_COMP1_1bit": 98.73
+      },
+      "method": "Factorized_CIG_TurboRouter",
+      "overlays": {
+        "D1_Prose": {
+          "ngram_block_penalty": 4.5,
+          "rep_penalty": 1.12,
+          "state_echo_damp": 0.35
+        },
+        "D2_Structured": {
+          "final_norm_gain": 1.25,
+          "ngram_block_penalty": 3.5,
+          "presence_penalty": 0.25,
+          "rep_penalty": 1.08
+        },
+        "D3_ShortPrefix": {
+          "gdn_erase_shift": 0.9,
+          "ngram_block_penalty": 5.5,
+          "presence_penalty": 0.45,
+          "rep_penalty": 1.2,
+          "rep_window": 24,
+          "state_echo_damp": 0.5
+        },
+        "D4_COMP1_1bit": {
+          "final_norm_gain": 1.25,
+          "ngram_block_penalty": 3.5,
+          "presence_penalty": 0.25,
+          "rep_penalty": 1.08
+        }
+      },
+      "uncached_evals": 43,
+      "universal_core": {
+        "gdn_erase_shift": 0.5,
+        "ngram_block_penalty": 2.0,
+        "state_echo_damp": 0.3
+      }
+    }
+  ],
+  "summary": [
+    {
+      "d1_prose_final": 90.325,
+      "d2_struct_final": 97.664,
+      "d3_short_final": 94.703,
+      "d4_comp1_final": 98.525,
+      "elapsed_s": 185.393,
+      "final_mean_all4": 95.304,
+      "max_backward_forgetting": 8.732,
+      "mean_backward_forgetting": 4.499,
+      "mean_forward_adapt": 98.678,
+      "method": "Monolithic_Transfer",
+      "uncached_evals": 48
+    },
+    {
+      "d1_prose_final": 90.325,
+      "d2_struct_final": 97.664,
+      "d3_short_final": 94.703,
+      "d4_comp1_final": 98.525,
+      "elapsed_s": 137.058,
+      "final_mean_all4": 95.304,
+      "max_backward_forgetting": 8.732,
+      "mean_backward_forgetting": 4.28,
+      "mean_forward_adapt": 98.514,
+      "method": "Flat_SIM_v1",
+      "uncached_evals": 30
+    },
+    {
+      "d1_prose_final": 99.139,
+      "d2_struct_final": 97.5,
+      "d3_short_final": 99.467,
+      "d4_comp1_final": 98.73,
+      "elapsed_s": 106.068,
+      "final_mean_all4": 98.709,
+      "max_backward_forgetting": 0.0,
+      "mean_backward_forgetting": 0.0,
+      "mean_forward_adapt": 98.709,
+      "method": "Factorized_Harmony_CIG",
+      "uncached_evals": 25
+    },
+    {
+      "d1_prose_final": 99.098,
+      "d2_struct_final": 96.982,
+      "d3_short_final": 99.467,
+      "d4_comp1_final": 98.73,
+      "elapsed_s": 164.673,
+      "final_mean_all4": 98.569,
+      "max_backward_forgetting": 0.041,
+      "mean_backward_forgetting": 0.014,
+      "mean_forward_adapt": 98.579,
+      "method": "Factorized_CIG_TurboRouter",
+      "uncached_evals": 43
+    }
+  ]
+}

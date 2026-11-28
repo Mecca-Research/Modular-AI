@@ -1,0 +1,5 @@
+regime,mean_test_ce,std_test_ce,mean_test_ppl,mean_val_ce,mean_tok_per_s,mean_train_s,kahan_delta_kib,mean_adagc_hits
+Baseline_GlobalGC,2.28916,0.00056,9.8666,2.29141,890.0,46.027,0.0,0.0
+AdaGC_Only,2.288,0.0005,9.8552,2.29099,895.8,45.721,0.0,1545.0
+AdaGC_Kahan_StaticLR,2.28944,0.00151,9.8694,2.2903,897.2,45.659,522.25,1475.0
+AdaGC_Kahan_ReactiveOPAL,2.3089,0.00698,10.0636,2.31187,881.1,46.491,522.25,1465.0
