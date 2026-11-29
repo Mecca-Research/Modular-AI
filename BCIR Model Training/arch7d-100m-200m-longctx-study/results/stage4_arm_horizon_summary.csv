@@ -1,0 +1,7 @@
+arm,t_train,in_dist_t512_recall,max_t_ge_95pct,max_t_ge_90pct,max_t_ge_80pct,max_t_ge_50pct,t8k_exact_recall,t16k_exact_recall,t32k_exact_recall,t64k_exact_recall,max_measured_T,max_measured_state_mib
+Arch7d_NoPE_MLA,512,0.8889,0,0,1024,2048,0.1667,0.0,0.1111,0.2222,65536,16.108
+Arch7d_NoPE_LogN_Lin_k050,512,0.8889,0,0,1024,2048,0.1667,0.0,0.1111,0.2222,65536,16.108
+Arch7d_RoPE_MLA,512,0.9444,0,2048,2048,4096,0.25,0.0833,0.0,0.1111,65536,24.108
+Arch7a_Pure_GDN2,512,1.0,2048,2048,4096,8192,0.5,0.0833,0.0,0.0,65536,0.141
+GQA_Full_RoPE10k,512,0.8333,0,0,512,512,0.0833,0.0,,,16384,31.992
+GQA_Full_RoPE_NTK500k,512,0.7222,0,0,0,1024,0.0833,0.0,,,16384,31.992

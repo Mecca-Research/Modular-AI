@@ -1,0 +1,5 @@
+regime,stream_32k_ce,stream_32k_ppl,stream_32k_bpb,stream_32k_acc,fixed_tail_64k_ce,fixed_tail_64k_ppl,fixed_tail_64k_acc,fixed_tail_64k_entropy,mean_attn_entropy_32k,mean_attn_sink_32k,mean_far_attn_mass_32k,max_gdn_state_norm,copy_near_64_512_acc,copy_mid_512_4k_acc,copy_far_4k_32k_acc,copy_near_prob,copy_mid_prob,copy_far_prob,copy_events_total,stream_32k_tok_per_s,nonfinite
+Unscaled_NoPE,1.46791,4.3401,2.1177,0.5692,1.39756,4.0453,0.5625,10.4771,8.7772,0.00023,0.9197,25.3679,0.7184,0.6498,0.8102,0.6153,0.5579,0.7112,5279,109.0,0
+LogN_Sqrt_Qwen,1.46814,4.3412,2.1181,0.5692,1.39529,4.0362,0.5547,10.0306,8.4901,0.00022,0.9198,25.3679,0.7184,0.6495,0.8094,0.6155,0.5579,0.711,5279,104.8,0
+LogN_Linear_k015,1.46904,4.3451,2.1194,0.5692,1.39692,4.0427,0.5547,9.4667,8.1514,0.00022,0.9199,25.3679,0.7184,0.6498,0.8085,0.6158,0.5579,0.7107,5279,102.5,0
+LogN_Linear_k030,1.47063,4.352,2.1217,0.5692,1.39985,4.0546,0.5391,8.3829,7.4702,0.0002,0.92,25.3679,0.7211,0.6498,0.8094,0.6161,0.5579,0.7104,5279,104.4,0
