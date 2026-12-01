@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage 4: Controlled Long-Context Recall & Accuracy Cliff Study (T = 256 -> 65,536 = 128x Train T).
-Trains 4 parameter-matched (~0.74M, d=128, L=4) architectures on the exact same 3-phase
+Trains 4 parameter-matched (~0.67-0.72M, d=128, L=4) architectures on the exact same 3-phase
 WSD Short-to-Long Curriculum (P1_T48 induction grokking -> P2_T256 -> P3_T512 joint WikiText-2
 + variable-position Multi-Key Associative Recall inside untouched WikiText-2 haystacks):
   1. Arch7d_NoPE_MLA       (3x GDN-2 + 1x NoPE-MLA + G1 + QK-Norm + Canon-AC + mHC C=2)
@@ -16,8 +16,8 @@ Token space (vocab=256):
   - 160..175: 16 unique value tokens V_0..V_15 (random exact-match chance = 6.25%)
   - 192 / 193: BIND / QUERY delimiters ([BIND, K, V] ... [QUERY, K] -> V)
 
-Evaluates exact NIAH recall (depths 15%/50%/85%, 9..15 probes/horizon), 4-key MQAR,
-and untouched WikiText-2 LM PPL/Acc from T=256 to T=65,536 (128x T_train=512)."""
+Evaluates exact NIAH recall (depths 15%/50%/85%, 6..18 probes/horizon) and 4-key MQAR
+from T=256 to T=65,536 (128x T_train=512)."""
 from __future__ import annotations
 
 import argparse
@@ -348,23 +348,29 @@ def main() -> None:
                     cfg = lc_val.make_cfg(nope_logn_mode=mode, train_ctx=512, logn_kappa=kap)
                     rng_v = np.random.default_rng(555)
                     ex_v, ce_v = [], []
+                    nf_v = 0
                     for Tv in (2048, 4096, 8192):
                         for d in (0.15, 0.50, 0.85):
                             for _ in range(2):
                                 pt, et = make_niah_prompt(val_s, Tv - 4, d, rng_v)
                                 rv = lc_val.eval_needle_prompt(pt, et, cfg=cfg)
+                                nf_v += int(rv["nonfinite"])
                                 ex_v.append(rv["exact_match"])
                                 ce_v.append(rv["target_ce"])
-                    sc = float(np.mean(ex_v)) - 1e-3 * float(np.mean(ce_v))
+                    mean_ex = float(np.mean(ex_v))
+                    mean_ce = float(np.mean(ce_v))
+                    valid_cand = (nf_v == 0) and math.isfinite(mean_ce)
+                    sc = (mean_ex - 1e-3 * mean_ce) if valid_cand else float("-inf")
                     val_tuning.append({
                         "candidate": cname,
                         "mode": mode,
                         "kappa": kap,
-                        "val_exact_recall": round(float(np.mean(ex_v)), 4),
-                        "val_target_ce": round(float(np.mean(ce_v)), 4),
+                        "val_exact_recall": round(mean_ex, 4),
+                        "val_target_ce": round(mean_ce, 4) if math.isfinite(mean_ce) else None,
+                        "val_nonfinite": nf_v,
                     })
-                    print(f"  VAL {cname:16s}: exact={100*np.mean(ex_v):5.1f}%, ce={np.mean(ce_v):.4f}")
-                    if mode != LOGN_OFF and sc > best_val_score:
+                    print(f"  VAL {cname:16s}: exact={100*mean_ex:5.1f}%, ce={mean_ce:.4f}, nf={nf_v}")
+                    if mode != LOGN_OFF and valid_cand and sc > best_val_score:
                         best_val_score = sc
                         best_cfg_spec = (cname, mode, kap)
         print(f"  SELECTED NoPE log_n winner on validation: {best_cfg_spec}")

@@ -717,6 +717,10 @@ class Abi6Model:
         }
 
 
+def _safe_ppl(ce: float) -> float:
+    return float("nan") if not math.isfinite(ce) else float(math.exp(min(ce, 50.0)))
+
+
 class LongCtxEngine:
     def __init__(self, model: Abi6Model, max_seq: int, threads: int = 2):
         self.lib = load_lib()
@@ -805,7 +809,7 @@ class LongCtxEngine:
         if rc != 0:
             raise RuntimeError(f"bcir_lc_eval_stream rc={rc}")
         d = {k: getattr(m, k) for k, _ in LcStreamMetrics._fields_}
-        d["ppl"] = float(math.exp(min(d["ce"], 50.0)))
+        d["ppl"] = _safe_ppl(float(d["ce"]))
         d["bpb"] = float(d["ce"] / math.log(2.0))
         d["tok_per_s"] = float(n / (d["total_ms"] / 1000.0)) if d["total_ms"] > 0 else 0.0
         d["ms_per_tok"] = float(d["total_ms"] / n) if n > 0 else 0.0
@@ -816,7 +820,7 @@ class LongCtxEngine:
                     "start": int(bucket_edges[i]),
                     "end": int(bucket_edges[i + 1]),
                     "ce": float(b_ce[i]),
-                    "ppl": float(math.exp(min(b_ce[i], 50.0))) if b_cnt[i] > 0 else None,
+                    "ppl": _safe_ppl(float(b_ce[i])) if b_cnt[i] > 0 else None,
                     "accuracy": float(b_acc[i]),
                     "count": int(b_cnt[i]),
                 }
@@ -859,7 +863,7 @@ class LongCtxEngine:
         if rc != 0:
             raise RuntimeError(f"bcir_lc_eval_natural_copy_recall rc={rc}")
         d = {k: getattr(m, k) for k, _ in LcStreamMetrics._fields_}
-        d["ppl"] = float(math.exp(min(d["ce"], 50.0)))
+        d["ppl"] = _safe_ppl(float(d["ce"]))
         d["bpb"] = float(d["ce"] / math.log(2.0))
         d["distance_buckets"] = [
             {
@@ -921,7 +925,7 @@ class LongCtxEngine:
         if rc != 0:
             raise RuntimeError(f"bcir_lc_eval_stream_and_copy rc={rc}")
         d = {k: getattr(m, k) for k, _ in LcStreamMetrics._fields_}
-        d["ppl"] = float(math.exp(min(d["ce"], 50.0)))
+        d["ppl"] = _safe_ppl(float(d["ce"]))
         d["bpb"] = float(d["ce"] / math.log(2.0))
         d["tok_per_s"] = float((int(tk.size) - 1) / (d["total_ms"] / 1000.0)) if d["total_ms"] > 0 else 0.0
         d["distance_buckets"] = [
@@ -942,7 +946,7 @@ class LongCtxEngine:
                 "start": int(pos_edges[i]),
                 "end": int(pos_edges[i + 1]),
                 "ce": float(p_ce[i]),
-                "ppl": float(math.exp(min(p_ce[i], 50.0))) if p_cnt[i] > 0 else None,
+                "ppl": _safe_ppl(float(p_ce[i])) if p_cnt[i] > 0 else None,
                 "accuracy": float(p_acc[i]),
                 "count": int(p_cnt[i]),
             }

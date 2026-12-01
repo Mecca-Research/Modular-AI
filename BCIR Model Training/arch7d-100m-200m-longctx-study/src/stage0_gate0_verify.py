@@ -101,6 +101,37 @@ def check_online_entropy_and_scaling() -> dict:
             }
 
 
+def check_nonfinite_rejection() -> dict:
+    # Verify non-finite logits propagate NaN CE/PPL and exact_match=0 (never CE=0 / PPL=1).
+    sp = make_arch7d_spec(128, 4, 4, 2, 256, 64, 16, batch=1, seq=16, threads=1)
+    pol = default_policy(OPT_Q8_BF16_GRAD)
+    toks = np.array([65 + (i % 16) for i in range(16)], dtype=np.uint32)
+    tgts = np.roll(toks, -1)
+    with Abi6Model(sp, pol) as m:
+        w = m.weights_copy()
+        w[0] = np.float32("nan")
+        m.load_weights(w)
+        with LongCtxEngine(m, max_seq=32, threads=1) as lc:
+            cfg = lc.make_cfg(nope_logn_mode=LOGN_OFF)
+            sr = lc.eval_stream(toks, tgts, eval_start=8, cfg=cfg)
+            cr = lc.eval_stream_and_copy(toks, needle_len=4, min_dist=4, dist_edges=(4, 16), pos_edges=(0, 16), cfg=cfg)
+            nr = lc.eval_needle_prompt(toks[:12], toks[12:14], cfg=cfg)
+            assert sr["nonfinite"] > 0 and math.isnan(sr["ce"]) and math.isnan(sr["ppl"]), f"stream failed to reject NaN: {sr}"
+            assert cr["nonfinite"] > 0 and math.isnan(cr["ce"]) and math.isnan(cr["ppl"]), f"stream_and_copy failed to reject NaN: {cr}"
+            assert nr["nonfinite"] > 0 and math.isnan(nr["target_ce"]) and nr["exact_match"] == 0, f"needle failed to reject NaN: {nr}"
+            return {
+                "stream_nonfinite": int(sr["nonfinite"]),
+                "stream_ce_is_nan": bool(math.isnan(sr["ce"])),
+                "stream_ppl_is_nan": bool(math.isnan(sr["ppl"])),
+                "copy_stream_nonfinite": int(cr["nonfinite"]),
+                "copy_stream_ce_is_nan": bool(math.isnan(cr["ce"])),
+                "needle_nonfinite": int(nr["nonfinite"]),
+                "needle_ce_is_nan": bool(math.isnan(nr["target_ce"])),
+                "needle_exact_match": int(nr["exact_match"]),
+                "pass": True,
+            }
+
+
 def main() -> None:
     t0 = time.perf_counter()
     lib = load_lib()
@@ -116,6 +147,7 @@ def main() -> None:
         check_parity("BCIR_Arch7d_200M_Init", make_arch7d_200m_spec(batch=1, seq=8, threads=2, skip_init=0), seq=8, tol=5e-4),
     ]
     ent_check = check_online_entropy_and_scaling()
+    nf_check = check_nonfinite_rejection()
 
     out = {
         "stage": "stage0_gate0_verify",
@@ -123,9 +155,10 @@ def main() -> None:
         "provenance": host_provenance(),
         "parity_checks": checks,
         "online_entropy_and_logn_check": ent_check,
+        "nonfinite_rejection_check": nf_check,
         "peak_rss_mib": peak_rss_mib(),
         "wall_s": time.perf_counter() - t0,
-        "all_passed": all(c["pass"] for c in checks) and ent_check["sharpening_monotonic"],
+        "all_passed": all(c["pass"] for c in checks) and ent_check["sharpening_monotonic"] and nf_check["pass"],
     }
     write_json(RESULTS_DIR / "stage0_gate0_verify.json", out)
     for c in checks:
@@ -136,7 +169,8 @@ def main() -> None:
         )
     print(
         f"PASS online_entropy_logn unscaled={ent_check['entropy_unscaled']:.4f} "
-        f"linear={ent_check['entropy_logn_linear_k035']:.4f} sqrt={ent_check['entropy_logn_sqrt']:.4f} "
+        f"linear={ent_check['entropy_logn_linear_k035']:.4f} sqrt={ent_check['entropy_logn_sqrt']:.4f} | "
+        f"nonfinite_reject=PASS (stream_nf={nf_check['stream_nonfinite']}, needle_nf={nf_check['needle_nonfinite']}) | "
         f"rss={out['peak_rss_mib']:.1f} MiB wall={out['wall_s']:.2f}s"
     )
 

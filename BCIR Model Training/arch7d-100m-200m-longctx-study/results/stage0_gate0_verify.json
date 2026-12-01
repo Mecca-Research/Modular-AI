@@ -94,7 +94,18 @@
     "entropy_logn_sqrt": 3.4926036197005157,
     "sharpening_monotonic": true
   },
-  "peak_rss_mib": 1693.1015625,
-  "wall_s": 9.232496351993177,
+  "nonfinite_rejection_check": {
+    "stream_nonfinite": 8,
+    "stream_ce_is_nan": true,
+    "stream_ppl_is_nan": true,
+    "copy_stream_nonfinite": 15,
+    "copy_stream_ce_is_nan": true,
+    "needle_nonfinite": 2,
+    "needle_ce_is_nan": true,
+    "needle_exact_match": 0,
+    "pass": true
+  },
+  "peak_rss_mib": 1693.5859375,
+  "wall_s": 14.687614096998004,
   "all_passed": true
 }

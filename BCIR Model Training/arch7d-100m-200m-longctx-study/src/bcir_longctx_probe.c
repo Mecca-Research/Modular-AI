@@ -1159,30 +1159,46 @@ int bcir_lc_step(bcir_lc_ctx *c, uint32_t token_id,
   return bcir_lc_step_internal(c, token_id, cfg, out_logits, 0);
 }
 
-static void lc_score_logits(const float *logits, size_t V, uint32_t target,
-                            double *out_ce, double *out_prob, int *out_hit, uint64_t *out_nf) {
-  double mx = -1e30;
+static int lc_score_logits(const float *logits, size_t V, uint32_t target,
+                           double *out_ce, double *out_prob, int *out_hit, uint64_t *out_nf) {
+  if (target >= V) {
+    if (out_nf) (*out_nf)++;
+    if (out_ce) *out_ce = (double)NAN;
+    if (out_prob) *out_prob = (double)NAN;
+    if (out_hit) *out_hit = 0;
+    return 1;
+  }
+  double mx = -INFINITY;
   uint32_t argmax = 0u;
   int bad = 0;
   for (size_t v = 0; v < V; ++v) {
     double lv = (double)logits[v];
-    if (!isfinite(lv)) { bad = 1; continue; }
+    if (!isfinite(lv)) { bad = 1; break; }
     if (lv > mx) { mx = lv; argmax = (uint32_t)v; }
   }
-  if (bad || !isfinite((double)logits[target])) {
+  if (bad || !isfinite(mx)) {
     if (out_nf) (*out_nf)++;
-    if (out_ce) *out_ce = 0.0;
-    if (out_prob) *out_prob = 0.0;
+    if (out_ce) *out_ce = (double)NAN;
+    if (out_prob) *out_prob = (double)NAN;
     if (out_hit) *out_hit = 0;
-    return;
+    return 1;
   }
   double z = 0.0;
   for (size_t v = 0; v < V; ++v) z += exp((double)logits[v] - mx);
   double lse = mx + log(z);
   double ce = lse - (double)logits[target];
+  double prob = exp(-ce);
+  if (!isfinite(ce) || !isfinite(prob)) {
+    if (out_nf) (*out_nf)++;
+    if (out_ce) *out_ce = (double)NAN;
+    if (out_prob) *out_prob = (double)NAN;
+    if (out_hit) *out_hit = 0;
+    return 1;
+  }
   if (out_ce) *out_ce = ce;
-  if (out_prob) *out_prob = exp(-ce);
+  if (out_prob) *out_prob = prob;
   if (out_hit) *out_hit = (argmax == target) ? 1 : 0;
+  return 0;
 }
 
 /* ==================== High-Level Long-Context Evaluators ==================== */
@@ -1221,7 +1237,7 @@ int bcir_lc_eval_stream(bcir_lc_ctx *c,
     if (i >= eval_start && targets[i] != BCIR_EXT_IGNORE && targets[i] < c->sp.vocab) {
       double ce = 0.0;
       int hit = 0;
-      lc_score_logits(c->logits_tmp, c->sp.vocab, targets[i], &ce, NULL, &hit, &nf);
+      (void)lc_score_logits(c->logits_tmp, c->sp.vocab, targets[i], &ce, NULL, &hit, &nf);
       ce_sum += ce;
       hits += (uint64_t)hit;
       ev_cnt++;
@@ -1252,7 +1268,7 @@ int bcir_lc_eval_stream(bcir_lc_ctx *c,
   }
   if (out_metrics) {
     memset(out_metrics, 0, sizeof(*out_metrics));
-    out_metrics->ce = ev_cnt > 0u ? (ce_sum / (double)ev_cnt) : 0.0;
+    out_metrics->ce = (nf > 0u) ? (double)NAN : (ev_cnt > 0u ? (ce_sum / (double)ev_cnt) : 0.0);
     out_metrics->accuracy = ev_cnt > 0u ? ((double)hits / (double)ev_cnt) : 0.0;
     out_metrics->mean_attn_entropy = attn_h_cnt > 0u ? (ent_sum / (double)attn_h_cnt) : 0.0;
     out_metrics->mean_attn_sink = attn_h_cnt > 0u ? (sink_sum / (double)attn_h_cnt) : 0.0;
@@ -1329,7 +1345,7 @@ int bcir_lc_eval_stream_and_copy(bcir_lc_ctx *c,
     uint32_t tgt = tokens[i + 1u];
     double ce = 0.0, prob = 0.0;
     int hit = 0;
-    lc_score_logits(c->logits_tmp, c->sp.vocab, tgt, &ce, &prob, &hit, &nf);
+    (void)lc_score_logits(c->logits_tmp, c->sp.vocab, tgt, &ce, &prob, &hit, &nf);
     ce_sum += ce;
     hits += (uint64_t)hit;
     ev_cnt++;
@@ -1414,7 +1430,7 @@ int bcir_lc_eval_stream_and_copy(bcir_lc_ctx *c,
   }
   if (out_metrics) {
     memset(out_metrics, 0, sizeof(*out_metrics));
-    out_metrics->ce = ev_cnt > 0u ? (ce_sum / (double)ev_cnt) : 0.0;
+    out_metrics->ce = (nf > 0u) ? (double)NAN : (ev_cnt > 0u ? (ce_sum / (double)ev_cnt) : 0.0);
     out_metrics->accuracy = ev_cnt > 0u ? ((double)hits / (double)ev_cnt) : 0.0;
     out_metrics->mean_attn_entropy = attn_h_cnt > 0u ? (ent_sum / (double)attn_h_cnt) : 0.0;
     out_metrics->mean_attn_sink = attn_h_cnt > 0u ? (sink_sum / (double)attn_h_cnt) : 0.0;
@@ -1493,9 +1509,9 @@ int bcir_lc_eval_needle_prompt(bcir_lc_ctx *c,
     }
     double ce = 0.0;
     int hit = 0;
-    lc_score_logits(c->logits_tmp, c->sp.vocab, expected_tokens[k], &ce, NULL, &hit, &nf);
+    int nf_step = lc_score_logits(c->logits_tmp, c->sp.vocab, expected_tokens[k], &ce, NULL, &hit, &nf);
     ce_sum += ce;
-    if (hit) hits++;
+    if (!nf_step && hit) hits++;
     else exact = 0;
     ent_sum += c->last_attn_ent_sum;
     sink_sum += c->last_attn_sink_sum;
@@ -1503,12 +1519,14 @@ int bcir_lc_eval_needle_prompt(bcir_lc_ctx *c,
     attn_h_cnt += c->last_attn_heads;
   }
   double total_ms = lc_now_ms() - t0;
+  double mean_ce = (nf > 0u) ? (double)NAN : (ce_sum / (double)expected_len);
+  if (nf > 0u) exact = 0;
   if (out_exact_match) *out_exact_match = exact;
   if (out_char_acc) *out_char_acc = (double)hits / (double)expected_len;
-  if (out_target_ce) *out_target_ce = ce_sum / (double)expected_len;
+  if (out_target_ce) *out_target_ce = mean_ce;
   if (out_metrics) {
     memset(out_metrics, 0, sizeof(*out_metrics));
-    out_metrics->ce = ce_sum / (double)expected_len;
+    out_metrics->ce = mean_ce;
     out_metrics->accuracy = (double)hits / (double)expected_len;
     out_metrics->mean_attn_entropy = attn_h_cnt > 0u ? (ent_sum / (double)attn_h_cnt) : 0.0;
     out_metrics->mean_attn_sink = attn_h_cnt > 0u ? (sink_sum / (double)attn_h_cnt) : 0.0;

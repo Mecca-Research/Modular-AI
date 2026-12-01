@@ -29,7 +29,7 @@ typedef struct bcir_lc_attn_cfg {
 } bcir_lc_attn_cfg;
 
 typedef struct bcir_lc_stream_metrics {
-  double ce;
+  double ce;                /* mean cross-entropy (NAN whenever nonfinite > 0) */
   double accuracy;
   double mean_attn_entropy;
   double mean_attn_sink;
