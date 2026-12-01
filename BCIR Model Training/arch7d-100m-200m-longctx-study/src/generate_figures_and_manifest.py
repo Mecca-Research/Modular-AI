@@ -336,7 +336,7 @@ def make_fig4() -> None:
         80, 5.19,
         "T=512 → 64K (128x): PPL 4.766 → 4.784 (+0.0037 nats)\n"
         "Top-1 Byte Acc: 52.34% → 52.34% (exact retention!)\n"
-        "128K probe: 15.9 tok/s, 64.8 MiB state, 0 NaN",
+        "128K tiled cache bench: 15.9 tok/s, 64.8 MiB state",
         fontsize=7.9, bbox=dict(boxstyle="round,pad=0.3", fc="#EEF4FB", ec=C_BLUE, lw=0.85),
     )
 
@@ -470,11 +470,11 @@ def make_fig6() -> None:
         ax.set_yscale("log")
         ax.set_xticks([512, 2048, 8192, 32768, 65536, 131072])
         ax.set_xticklabels(["512", "2K", "8K", "32K", "64K", "128K"])
-        ax.set_xlabel("Active Streaming Context Length T (tokens)")
+        ax.set_xlabel("Tiled Cache Occupancy Length T (tokens)")
 
     ax1.set_ylabel("Bare-Metal Decode Latency (ms/token, log, lower = better)")
     ax1.set_ylim(15, 3800)
-    ax1.set_title("A. 100M & 200M Bare-Metal Streaming Decode Latency (512 → 128K)")
+    ax1.set_title("A. 100M & 200M Decode Latency vs Tiled Cache Occupancy (512 → 128K)")
     ax1.legend(loc="upper left", fontsize=8.2, frameon=True, framealpha=0.92)
     ax1.annotate(
         "64K Speedup:\n• 100M: 4.52x faster (309 vs 1,395 ms)\n• 200M: 4.26x faster (536 vs 2,287 ms)",
@@ -486,12 +486,12 @@ def make_fig6() -> None:
 
     ax2.axhline(2600.0, color=C_RED, linestyle=":", lw=1.2)
     ax2.text(600, 2850.0, "2.6 GiB Safe State Guard (7.8 GiB Host)", fontsize=8.0, color=C_RED, fontweight="bold")
-    ax2.set_ylabel("Total Live Streaming State RAM (MiB, KV + Rec, log)")
+    ax2.set_ylabel("Total Live State RAM (MiB, KV + Rec, log)")
     ax2.set_ylim(4, 6500)
-    ax2.set_title("B. Streaming State RAM Frontier (7.8x Smaller State to 128K)")
+    ax2.set_title("B. State RAM Footprint vs Cache Occupancy (7.8x Cut to 128K)")
     ax2.legend(loc="lower right", fontsize=8.2, frameon=True, framealpha=0.92)
     ax2.annotate(
-        "Native 128K State:\n• Arch7d-100M: 389 MiB (7.9x < GQA)\n• Arch7d-200M: 520 MiB (7.9x < GQA)",
+        "128K Cache Occupancy:\n• Arch7d-100M: 389 MiB (7.9x < GQA)\n• Arch7d-200M: 520 MiB (7.9x < GQA)",
         xy=(131072, 520.1), xytext=(800, 750),
         arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.2, connectionstyle="arc3,rad=0.18"),
         fontsize=8.0, fontweight="bold", color=C_TEAL,

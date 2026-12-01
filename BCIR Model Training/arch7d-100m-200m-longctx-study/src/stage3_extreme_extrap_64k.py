@@ -223,11 +223,19 @@ def main() -> None:
 
             if args.part in ("3b_128k", "all"):
                 d128k = lc.bench_decode_at_len(test_s[:256].copy(), 131072, n_decode_steps=16, cfg=cfg_off)
+                d128k["probe_mode"] = "synthetic_tiled_cache_occupancy"
+                d128k["seed_tokens"] = 256
+                d128k["note"] = (
+                    "Synthetic tiled cache-occupancy decode latency and state-RAM benchmark "
+                    "(256-token seed tiled to 131,072 slots, 16 timed steps); does not advance "
+                    "recurrent states through intervening tokens."
+                )
                 print(
-                    f"\n  10M @ 128K (131,072 tok): decode={d128k['ms_per_tok']:.2f} ms/tok "
-                    f"({d128k['tok_per_s']:.1f} tok/s), scan={d128k['attn_scan_pct']:.1f}%, "
+                    f"\n  10M @ 128K tiled cache occupancy (131,072 slots, 256-tok seed, 16 steps): "
+                    f"decode={d128k['ms_per_tok']:.2f} ms/tok ({d128k['tok_per_s']:.1f} tok/s), "
+                    f"scan={d128k['attn_scan_pct']:.1f}%, "
                     f"state={d128k['state_bytes']/(1024**2):.2f} MiB (KV={d128k['kv_cache_bytes']/(1024**2):.2f}, "
-                    f"Rec={d128k['rec_state_bytes']/(1024**2):.2f}), nf={d128k['nonfinite']}"
+                    f"Rec={d128k['rec_state_bytes']/(1024**2):.2f})"
                 )
                 doc["decode_128k_probe"] = d128k
 

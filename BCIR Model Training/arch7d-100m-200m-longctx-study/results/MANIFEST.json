@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 23967,
-      "sha256": "e1807939b6a0c67f0c4ad1d1ffa830fec3a8d77e767f0d77a073067629f9ae49"
+      "bytes": 25185,
+      "sha256": "df926ff4e1eb03e06e27f35f5814a632b7c92ae46e1af782c9d52baacf35383b"
     },
     {
       "path": "figures/fig1_100m_200m_memory_frontier.png",
@@ -34,8 +34,8 @@
     },
     {
       "path": "figures/fig4_10m_64k_extrapolation.png",
-      "bytes": 594719,
-      "sha256": "dd2f937d336e6a4472329a8fbac2ab9d7734bbbea6be250083e529abd3c6aa4a"
+      "bytes": 593212,
+      "sha256": "dfd644a78eda638c763f4047d179f808a46962aac903a768f8c8370933261262"
     },
     {
       "path": "figures/fig5_recall_horizon_cliff_64k.png",
@@ -44,8 +44,8 @@
     },
     {
       "path": "figures/fig6_100m_200m_decode_128k.png",
-      "bytes": 613342,
-      "sha256": "24b249c4c2faa5cb67cb95e97da537052a8ba9e79cac3d128660b48c22d8b9fc"
+      "bytes": 607229,
+      "sha256": "56a63559dbd8ebe02c02b451c0c689748d90f71fd16bc56b2e2c135385e0ce75"
     },
     {
       "path": "results/stage0_gate0_verify.json",
@@ -89,8 +89,8 @@
     },
     {
       "path": "results/stage3_extreme_extrap_64k.json",
-      "bytes": 27079,
-      "sha256": "e5b338b2f0c73bc3bd6362db40f6390b3b9b3ec4ff3f649c67b6571e7638eeb9"
+      "bytes": 27361,
+      "sha256": "30cf08476693495da8fae169bd2b9810c1e84bad448b0d0831e92996f1246323"
     },
     {
       "path": "results/stage3_fixed_tail_64_to_64k.csv",
@@ -139,8 +139,8 @@
     },
     {
       "path": "results/stage5_100m_200m_longctx_perf.json",
-      "bytes": 12763,
-      "sha256": "332aff9c1df077b6686a0681f8359aa642a9e71b22dd19aeb76539ef9b69eafc"
+      "bytes": 13052,
+      "sha256": "ff138ac8f8e3f72d3d346c8e912aa5487a59e062a3108683020b72c98b19eb77"
     },
     {
       "path": "src/bcir_longctx_probe.c",
@@ -149,8 +149,8 @@
     },
     {
       "path": "src/bcir_longctx_probe.h",
-      "bytes": 7795,
-      "sha256": "70ac5ec8fefb57fe7cace6f8a9db40c5c0bf088e2b6a7e7c171611b4f7ffa326"
+      "bytes": 7929,
+      "sha256": "e557bf19d062d6c5f686ec538fcc10cc2ccd351ce947009c68664b22383d0d26"
     },
     {
       "path": "src/common_longctx.py",
@@ -159,8 +159,8 @@
     },
     {
       "path": "src/generate_figures_and_manifest.py",
-      "bytes": 25727,
-      "sha256": "f5fdf35cf37cdcb746406b80d2a7bad0729f874f3f2ccf868dfbd25143b5770c"
+      "bytes": 25726,
+      "sha256": "dd86086876a32ab6145a8fec8c32994a586d366d40e8fc6992a6271907d8f34c"
     },
     {
       "path": "src/stage0_gate0_verify.py",
@@ -179,8 +179,8 @@
     },
     {
       "path": "src/stage3_extreme_extrap_64k.py",
-      "bytes": 13869,
-      "sha256": "a552b5959137cef055738c18146b8c81ef105d506f849eadca5c9c3b63b39e7a"
+      "bytes": 14341,
+      "sha256": "332c1c070df9e562d7c96e33306425dc3734d5afe07243e6d5d576519e951f1b"
     },
     {
       "path": "src/stage4_recall_horizon_cliff.py",
@@ -189,8 +189,8 @@
     },
     {
       "path": "src/stage5_100m_200m_longctx_perf.py",
-      "bytes": 7234,
-      "sha256": "c3b0f8533f2b67b8df7d94524707e490931e69fb21fd3ee0903c73b8d86cfbe5"
+      "bytes": 7837,
+      "sha256": "e1340eb01ac4310d7af19864a71f3f571df13c631e4c7803d2891bcbc6f94b00"
     }
   ]
 }

@@ -129,10 +129,11 @@ BCIR_DT_API int bcir_lc_eval_needle_prompt(bcir_lc_ctx *c,
                                            double *out_target_ce,
                                            bcir_lc_stream_metrics *out_metrics);
 
-/* Benchmark exact decode-step latency and state footprint at cache occupancy fill_len
- * (up to max_seq - n_decode_steps). Runs real warm-up tokens to populate realistic
- * normalized latents, replicates across fill_len cache slots, and times n_decode_steps
- * full incremental steps through all layers and all cached positions. */
+/* Synthetic tiled cache-occupancy decode-latency and state-RAM benchmark at occupancy
+ * fill_len (up to max_seq - n_decode_steps). Runs real seed_len warm-up tokens, tiles the
+ * resulting cached latent/KV vectors across fill_len slots (without advancing recurrent states
+ * through intervening tokens), and times n_decode_steps full-scan decode steps. Measures
+ * decode throughput and state footprint at high cache occupancy, NOT fill_len recurrent stability. */
 BCIR_DT_API int bcir_lc_bench_decode_at_len(bcir_lc_ctx *c,
                                             const uint32_t *seed_tokens,
                                             uint32_t seed_len,

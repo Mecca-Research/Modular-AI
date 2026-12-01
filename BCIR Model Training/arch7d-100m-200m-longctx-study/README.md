@@ -10,8 +10,8 @@
 
 We answer **both** questions empirically on bare-metal CPU across `10M`, `100M` (`102.455M`), and `200M` (`208.741M`) `BCIR-Arch7d` models (`3:1 GDN-2 + NoPE-MLA + G1 + QK-Norm + Canon-AC + mHC C=2`) and controlled `6`-arm recall baselines:
 
-1. **Language-Modeling Accuracy & Perplexity Retention (`128×` Zero-Shot Extrapolation Proven to `64K`, Stable Streaming to `128K`):**
-   - On converged `BCIR-Arch7d-10M` (`T_train = 512`, `1.114M`-token tracked `BCIRQ8 v1` checkpoint from PR #230), SHA-256-verified fixed-tail evaluation across **11 doublings (`T = 64 → 65,536 = 128×`)** holds **`PPL 4.766 → 4.784` (`+0.0037` nats)** and **exact `52.34% → 52.34%` top-1 byte accuracy**, with bounded `GDN-2 ||S_t||_F = 27.86`, `attn_sink = 0.00001`, `0` non-finite events, and `32.81 MiB` total state (`64.82 MiB` at `128K`, `15.9 tok/s`).
+1. **Language-Modeling Accuracy & Perplexity Retention (`128×` Full-Stream Extrapolation Proven to `64K`, `128K` Cache-Occupancy Decode Benchmarked):**
+   - On converged `BCIR-Arch7d-10M` (`T_train = 512`, `1.114M`-token tracked `BCIRQ8 v1` checkpoint from PR #230), true full-length SHA-256-verified fixed-tail streaming across **11 doublings (`T = 64 → 65,536 = 128×`, advancing all `GDN-2` recurrent states and `MLA` caches through every token)** holds **`PPL 4.766 → 4.784` (`+0.0037` nats)** and **exact `52.34% → 52.34%` top-1 byte accuracy**, with bounded `GDN-2 ||S_t||_F = 27.86`, `attn_sink = 0.00001`, `0` non-finite events, and `32.81 MiB` total state. A separate synthetic tiled cache-occupancy decode benchmark (`256`-token seed tiled to `128K` slots, `16` timed steps) measures `64.82 MiB` state and `15.9 tok/s` at `128K` cache occupancy.
    - On newly trained **`BCIR-Arch7d-100M` (`102.455M`)** and **`BCIR-Arch7d-200M` (`208.741M`)** (`T_train = 1,024` progressive curriculum), SHA-256-verified fixed-tail (`256B` at `anchor = 8,192`, `sha = 2f3fe09d96`, `eval_start = T - 256`, zero in-distribution dilution) `4×` zero-shot extrapolation (`T = 1,024 → 4,096`) holds **`PPL 14.45 → 14.49` (`+0.0031` nats, `acc 25.4% → 25.0%`, `16.88 MiB` state)** at `100M` and **`PPL 15.86 → 15.86` (`+0.0003` nats, exact `25.8% → 25.8%`, `24.12 MiB` state)** at `200M`.
    - **Critical Mechanism Proven (`ΔH = ln 2 / doubling`):** Unscaled `NoPE-MLA` attention entropy increases strictly linearly with `ln(T)` (`5.609 → 10.492`, matching `H(512) + ln(T/512) = 10.461` to `0.03` nats) as far attention mass approaches `1 - 512/T = 99.2%`. LM accuracy stays flat because the `3× GDN-2 + Canon-AC` trunk carries local/medium prose fluency, while unscaled `NoPE-MLA` dilutes uniformly—explaining why **LM perplexity alone never reveals the exact needle-recall cliff**.
 
@@ -25,7 +25,7 @@ We answer **both** questions empirically on bare-metal CPU across `10M`, `100M` 
    - **`Arch7a_Pure_GDN2` (`0 B/t` KV, constant `0.14 MiB` state)** achieves **`100.0%` single-needle recall through `T=2,048 (4×)`**, **`83.3%` at `T=4,096 (8×)`**, and **`50.0%` at `T=8,192 (16×)`** via selective channel gating, before hitting its exact thermodynamic recurrent-overwrite wall at `16K–64K` (`8.3% → 0.0%`). Under `4-key MQAR`, `Pure_GDN2` drops to `8.3%` at `2K` (vs `Arch7d_RoPE_MLA`'s `33.3%`), demonstrating why hybrid `GDN-2 + MLA` is needed for multi-key retrieval beyond recurrent capacity.
    - **Rule of Thumb for Lossless Context Extension:** Zero-shot extrapolation on `BCIR-Arch7d` reliably preserves **LM accuracy/PPL to `128×` (`64K`)** and **exact single-needle recall to `4×–8×` `T_train`** (`2K–4K` from `T_train=512`, or `32K–64K` when fine-tuned at `T_train=4K–8K` via `TRAIN-OPT-11` layer rematerialization). Sustaining `≥90%` needle recall at `64K–128K` requires either (a) `T_train ≥ 8K–16K` long-context continuation with decoupled RoPE-MLA (or retrieval-head forcing so `G1` does not bypass `NoPE-MLA`), or (b) native `log_n` training from the start.
 
-3. **`100M` & `200M` Bare-Metal Performance Frontier (Training, Quantization, & `128K` Streaming Decode):**
+3. **`100M` & `200M` Bare-Metal Performance Frontier (Training, Quantization, & `128K` Cache-Occupancy Decode):**
    - **Canonical `100M` (`102.455M`, `d=1024, L=12`) & `200M` (`208.741M`, `d=1280, L=16`):**
      - `Opt_Q8_Muon_BF16Grad` compresses persistent training RAM by **`2.27×`** (`1,563 → 688.3 MiB` at `100M`; `3,185 → 1,400.5 MiB` at `200M`, `7.04 B/param`).
      - **Cubic-Width Muon Amortization Law (`N_break ∝ d`):** Because `NS5` scales as `O(L·d³)/step` (`~23.0 s/step` at `100M`, `~62.5 s/step` at `200M`), `Opt_Adafactor_BF16Grad` (`43.0 / 45.3 GF/s`) and `Opt_Q8_BF16Grad` (`37.4 / 37.0 GF/s`) run **`4×–9×` faster** at small interactive batches (`N = 256–1,024`), whereas `Q8-Muon` requires gradient accumulation (`N ≥ 4K–8K` at `100M`, `N ≥ 8K–16K` at `200M`) plus width-matched LR scaling (`∝ √d`) to amortize `NS5` and match AdamW's per-entry RMS step.
@@ -35,9 +35,9 @@ We answer **both** questions empirically on bare-metal CPU across `10M`, `100M` 
    - **Deployment Qualification (`BCIRQ8 v1` & `COMP-1 + IWI5`):**
      - `BCIRQ8 v1` (`3.88×` smaller): **`+0.00021` nats** at `100M` (`100.8 MiB`) and **`+0.00032` nats** at `200M` (`205.3 MiB`).
      - `COMP-1` (`~7.0×` smaller: `56.2 MiB` at `100M`, `114.1 MiB` at `200M`) + Upgrade 7 **`IWI5` Data-Free Frobenius RMS Restoration**: recovers **`-0.1728` FREE nats (`38.5%` of PTQ gap)** at `100M` and **`-0.3211` FREE nats (`51.4%` of PTQ gap!)** at `200M` with zero calibration data—confirming spectral variance restoration scales superlinearly with depth (`-0.068` at `4L 10M` → `-0.173` at `12L 100M` → `-0.321` at `16L 200M`).
-   - **Bare-Metal `128K` Streaming Decode Frontier (`512 → 131,072` tokens):**
-     - At **`T = 65,536 (64K)`**, `BCIR-Arch7d-100M` runs **`4.52×` faster (`3.24` vs `0.72 tok/s`)** with **`7.80×` smaller state (`196.9` vs `1,536.1 MiB`)** than `GQA_Full-100M`; `BCIR-Arch7d-200M` runs **`4.26×` faster (`1.86` vs `0.44 tok/s`)** with **`7.75×` smaller state (`264.1` vs `2,048.1 MiB`)** than `GQA_Full-200M`.
-     - At **`T = 131,072 (128K)`**, BOTH `BCIR-Arch7d-100M` (`388.9 MiB` state, `1.65 tok/s`, `444.7 MiB` total with `COMP-1`) and `BCIR-Arch7d-200M` (`520.1 MiB` state, `0.98 tok/s`, `633.6 MiB` total with `COMP-1`) stream natively with `0` non-finite outputs, whereas `GQA_Full` requires `3,072 / 4,096 MiB` for KV cache alone (`7.9×` larger) and exceeds our safe `7.8 GiB` host budget.
+   - **Bare-Metal `128K` Synthetic Tiled Cache-Occupancy Decode Frontier (`512 → 131,072` tokens; latency & state-RAM benchmark, not `128K` sequential recurrent updates):**
+     - At **`T = 65,536 (64K)`** cache occupancy, `BCIR-Arch7d-100M` decodes **`4.52×` faster (`3.24` vs `0.72 tok/s`)** with **`7.80×` smaller state (`196.9` vs `1,536.1 MiB`)** than `GQA_Full-100M`; `BCIR-Arch7d-200M` decodes **`4.26×` faster (`1.86` vs `0.44 tok/s`)** with **`7.75×` smaller state (`264.1` vs `2,048.1 MiB`)** than `GQA_Full-200M`.
+     - At **`T = 131,072 (128K)`** cache occupancy (`128`-token seed tiled to `128K`, `4` timed full-scan steps), BOTH `BCIR-Arch7d-100M` (`388.9 MiB` state, `1.65 tok/s`, `444.7 MiB` total with `COMP-1`) and `BCIR-Arch7d-200M` (`520.1 MiB` state, `0.98 tok/s`, `633.6 MiB` total with `COMP-1`) execute cleanly inside `7.8 GiB` host RAM, whereas `GQA_Full` requires `3,072 / 4,096 MiB` for KV cache alone (`7.9×` larger) and exceeds our safe host budget.
 
 ---
 
@@ -123,11 +123,11 @@ The pure ISO C11 streaming engine (`src/bcir_longctx_probe.c`) absorbs `W_UK^T` 
 
 ---
 
-## Stage 3: Extreme Zero-Shot Context Extrapolation to `64K` (`128×`) & `128K` on `BCIR-Arch7d-10M` (`results/stage3_*.{json,csv}`)
+## Stage 3: Extreme Zero-Shot Context Extrapolation to `64K` (`128×`) on `BCIR-Arch7d-10M` (`results/stage3_*.{json,csv}`)
 
 ![BCIR-Arch7d-10M 64K Extrapolation and Natural Copy Recall](figures/fig4_10m_64k_extrapolation.png)
 
-SHA-256 of the 256 scored target bytes across 4 disjoint WikiText-2 test anchors (`[70K, 140K, 210K, 280K]`): `b5a944c8b00d...1d918926` (verified bit-identical at every horizon).
+SHA-256 of the 256 scored target bytes across 4 disjoint WikiText-2 test anchors (`[70K, 140K, 210K, 280K]`): `b5a944c8b00d...1d918926` (verified bit-identical at every horizon). Every row through `T = 65,536` runs a true full-length sequential stream through all `GDN-2` recurrent states and `MLA` caches (`0` non-finite events); the separate `131,072` (`128K`) probe is a synthetic tiled cache-occupancy decode-latency and state-RAM benchmark (`256`-token seed tiled to `128K`, `16` timed steps).
 
 | Horizon `T` (`× T_train`) | Fixed-Tail CE | Fixed-Tail PPL | Top-1 Byte Acc | `NoPE-MLA` Entropy `H` | `Attn Sink` | `Far Mass (>512)` | `GDN-2 \|\|S_t\|\|_F` | State (`MiB`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -138,8 +138,8 @@ SHA-256 of the 256 scored target bytes across 4 disjoint WikiText-2 test anchors
 | `4,096` (`8.00×`) | `1.5676` | `4.795` | `51.95%` | `7.740` | `0.00026` | `0.870` | `22.65` | `2.81` |
 | `16,384` (`32.0×`) | `1.5638` | `4.777` | `51.95%` | `9.132` | `0.00005` | `0.968` | `27.86` | `8.81` |
 | `32,768` (`64.0×`) | `1.5637` | `4.776` | **`52.34%`** | `9.816` | `0.00003` | `0.984` | `27.86` | `16.81` |
-| **`65,536` (`128.0×`)** | **`1.5653`** | **`4.784`** | **`52.34%`** | **`10.492`** | **`0.00001`** | **`0.992`** | **`27.86`** | **`32.81`** |
-| `131,072` (`128K` decode probe) | — | — | — | `11.211` | `0.000005` | `0.996` | `8.64` | **`64.82`** (`15.9 tok/s`, `0` NaN) |
+| **`65,536` (`128.0×`, full stream)** | **`1.5653`** | **`4.784`** | **`52.34%`** | **`10.492`** | **`0.00001`** | **`0.992`** | **`27.86`** | **`32.81`** |
+| `131,072` *(tiled `128K` cache-occupancy bench, 16 steps)* | — | — | — | — | — | — | — | **`64.82`** (`15.9 tok/s`) |
 
 - **Zero-Retrain `NoPE log_n` Audit (`32K` continuous stream + `5,279` natural 8-gram copy events + `64K` fixed-tail):**
   - `Unscaled_NoPE`: `32K PPL = 4.340`, `64K Tail PPL = 4.045` (`H = 10.48`), natural copy acc `near/mid/far = 71.8% / 65.0% / 81.0%`.
@@ -167,16 +167,18 @@ Six evaluated arms (`4` parameter-matched `~0.67–0.72M`, `d=128, L=4` architec
 
 ---
 
-## Stage 5: Bare-Metal `100M` & `200M` Streaming Decode Frontier (`512 → 128K`, `results/stage5_100m_200m_decode_128k.csv`)
+## Stage 5: Bare-Metal `100M` & `200M` Synthetic Tiled Cache-Occupancy Decode Frontier (`512 → 128K`, `results/stage5_100m_200m_decode_128k.csv`)
 
-![100M and 200M Streaming Decode Latency and State RAM to 128K](figures/fig6_100m_200m_decode_128k.png)
+![100M and 200M Decode Latency and State RAM vs Tiled Cache Occupancy to 128K](figures/fig6_100m_200m_decode_128k.png)
 
-| Model | `T = 512` (`ms/t`, `MiB`) | `T = 2,048` (`ms/t`, `MiB`) | `T = 8,192` (`ms/t`, `MiB`) | `T = 32,768` (`ms/t`, `MiB`) | **`T = 65,536 (64K)`** | **`T = 131,072 (128K)`** |
+*Method note:* Uses `bcir_lc_bench_decode_at_len` (`128`-token real seed tiled across `T` cache slots, followed by `4–6` timed full-scan decode steps) to benchmark per-token decode latency, attention-scan share, and live state RAM at cache occupancy up to `128K` without running `128K` sequential recurrent updates.
+
+| Model (`weights_source`) | `T = 512` (`ms/t`, `MiB`) | `T = 2,048` (`ms/t`, `MiB`) | `T = 8,192` (`ms/t`, `MiB`) | `T = 32,768` (`ms/t`, `MiB`) | **`T = 65,536 (64K)`** | **`T = 131,072 (128K)`** |
 |---|---:|---:|---:|---:|---:|---:|
-| **`BCIR-Arch7d-100M`** | `24.35 ms` (`6.4`) | `29.13 ms` (`10.9`) | `50.04 ms` (`28.9`, scan `54%`) | `154.05 ms` (`100.9`) | **`308.66 ms` (`3.24 tok/s`, `196.9 MiB`)** | **`607.26 ms` (`1.65 tok/s`, `388.9 MiB`)** |
-| `GQA_Full-100M` | `24.95 ms` (`12.1`) | `41.69 ms` (`48.1`, scan `51%`) | `122.75 ms` (`192.1`) | `690.22 ms` (`768.1`) | `1,395.12 ms` (`0.72 tok/s`, `1,536.1 MiB`) | *Skipped (`3,072 MiB` KV > host guard)* |
-| **`BCIR-Arch7d-200M`** | `47.73 ms` (`10.2`) | `55.76 ms` (`16.1`) | `89.29 ms` (`40.1`, scan `50%`) | `261.08 ms` (`136.2`) | **`536.38 ms` (`1.86 tok/s`, `264.1 MiB`)** | **`1,025.16 ms` (`0.98 tok/s`, `520.1 MiB`)** |
-| `GQA_Full-200M` | `48.71 ms` (`16.2`) | `84.59 ms` (`64.2`, scan `46%`) | `200.17 ms` (`256.2`) | `1,098.63 ms` (`1,024.2`) | `2,286.69 ms` (`0.44 tok/s`, `2,048.1 MiB`) | *Skipped (`4,096 MiB` KV > host guard)* |
+| **`BCIR-Arch7d-100M`** (`trained_stage2`) | `24.35 ms` (`6.4`) | `29.13 ms` (`10.9`) | `50.04 ms` (`28.9`, scan `54%`) | `154.05 ms` (`100.9`) | **`308.66 ms` (`3.24 tok/s`, `196.9 MiB`)** | **`607.26 ms` (`1.65 tok/s`, `388.9 MiB`)** |
+| `GQA_Full-100M` (`seeded_init`) | `24.95 ms` (`12.1`) | `41.69 ms` (`48.1`, scan `51%`) | `122.75 ms` (`192.1`) | `690.22 ms` (`768.1`) | `1,395.12 ms` (`0.72 tok/s`, `1,536.1 MiB`) | *Skipped (`3,072 MiB` KV > host guard)* |
+| **`BCIR-Arch7d-200M`** (`trained_stage2`) | `47.73 ms` (`10.2`) | `55.76 ms` (`16.1`) | `89.29 ms` (`40.1`, scan `50%`) | `261.08 ms` (`136.2`) | **`536.38 ms` (`1.86 tok/s`, `264.1 MiB`)** | **`1,025.16 ms` (`0.98 tok/s`, `520.1 MiB`)** |
+| `GQA_Full-200M` (`seeded_init`) | `48.71 ms` (`16.2`) | `84.59 ms` (`64.2`, scan `46%`) | `200.17 ms` (`256.2`) | `1,098.63 ms` (`1,024.2`) | `2,286.69 ms` (`0.44 tok/s`, `2,048.1 MiB`) | *Skipped (`4,096 MiB` KV > host guard)* |
 
 ---
 

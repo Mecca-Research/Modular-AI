@@ -1,5 +1,8 @@
 {
   "stage": "stage5_100m_200m_longctx_perf",
+  "benchmark_mode": "synthetic_tiled_cache_occupancy",
+  "seed_tokens": 128,
+  "note": "Measures decode latency, attention-scan share, and live state RAM at tiled cache occupancy T (4-6 full-scan steps after 128-token seed); does not advance recurrent states through intervening tokens.",
   "provenance": {
     "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
     "cpu_cores": 2,

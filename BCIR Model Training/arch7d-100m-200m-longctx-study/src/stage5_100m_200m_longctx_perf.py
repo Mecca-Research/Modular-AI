@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Stage 5: Bare-Metal Long-Context Streaming Decode Throughput, Scan Share & State-RAM
-Frontier (T = 512 -> 131,072 = 128K!) on Trained BCIR-Arch7d-100M (102.455M) and
-BCIR-Arch7d-200M (208.741M) vs GQA_Full-100M and GQA_Full-200M."""
+"""Stage 5: Bare-Metal Synthetic Tiled Cache-Occupancy Decode Throughput, Scan Share &
+State-RAM Frontier (T = 512 -> 131,072 = 128K) on Trained BCIR-Arch7d-100M (102.455M) and
+BCIR-Arch7d-200M (208.741M) vs GQA_Full-100M and GQA_Full-200M.
+Note: uses bcir_lc_bench_decode_at_len (128-token seed tiled to fill_len slots, 4..6 timed
+full-scan decode steps) to measure decode latency and state footprint at high cache occupancy,
+NOT full 128K sequential recurrent-state stability."""
 from __future__ import annotations
 
 import time
@@ -137,7 +140,7 @@ def main() -> None:
     gqa100_fn = lambda batch=1, seq=64, skip_init=0: make_gqa_spec(1024, 12, 16, 4, 1920, batch=batch, seq=seq, skip_init=skip_init)
     gqa200_fn = lambda batch=1, seq=64, skip_init=0: make_gqa_spec(1280, 16, 20, 4, 2432, batch=batch, seq=seq, skip_init=skip_init)
 
-    print("=== 5. BARE-METAL 100M & 200M STREAMING DECODE FRONTIER (T = 512 -> 131,072 = 128K) ===")
+    print("=== 5. BARE-METAL 100M & 200M SYNTHETIC TILED CACHE-OCCUPANCY DECODE FRONTIER (T = 512 -> 131,072 = 128K) ===")
     all_rows: List[Dict[str, Any]] = []
     all_rows.extend(
         bench_model_streaming(
@@ -159,6 +162,9 @@ def main() -> None:
         RESULTS_DIR / "stage5_100m_200m_longctx_perf.json",
         {
             "stage": "stage5_100m_200m_longctx_perf",
+            "benchmark_mode": "synthetic_tiled_cache_occupancy",
+            "seed_tokens": int(seed_toks.size),
+            "note": "Measures decode latency, attention-scan share, and live state RAM at tiled cache occupancy T (4-6 full-scan steps after 128-token seed); does not advance recurrent states through intervening tokens.",
             "provenance": host_provenance(),
             "decode_frontier": all_rows,
             "peak_rss_mib": peak_rss_mib(),

@@ -1007,6 +1007,9 @@
     "tok_per_s": 15.929858158426491,
     "attn_scan_ms_per_tok": 59.779045121744275,
     "proj_ms_per_tok": 2.99424331728369,
-    "attn_scan_pct": 95.22717096355633
+    "attn_scan_pct": 95.22717096355633,
+    "probe_mode": "synthetic_tiled_cache_occupancy",
+    "seed_tokens": 256,
+    "note": "Synthetic tiled cache-occupancy decode latency and state-RAM benchmark (256-token seed tiled to 131,072 slots, 16 timed steps); does not advance recurrent states through intervening tokens."
   }
 }
