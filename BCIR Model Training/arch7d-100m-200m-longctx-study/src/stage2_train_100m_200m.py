@@ -5,6 +5,7 @@ BCIROPT1 v2 0-Bit-Drift Resume, Matched 100M/200M Controls, Multi-Horizon Eval
 for BCIR-Arch7d-100M (102.455M) and BCIR-Arch7d-200M (208.741M)."""
 from __future__ import annotations
 
+import hashlib
 import math
 import time
 from pathlib import Path
@@ -69,22 +70,41 @@ def group_cos_summary(tels: List[Dict[str, Any]]) -> Dict[str, float]:
     return {g: round(float(np.mean(vs)), 5) for g, vs in sorted(buckets.items())}
 
 
-def eval_multi_horizon(spec_fn, weights: np.ndarray, test_stream: np.ndarray, horizons: List[int]) -> List[Dict[str, Any]]:
+def eval_multi_horizon(
+    spec_fn,
+    weights: np.ndarray,
+    test_stream: np.ndarray,
+    horizons: List[int],
+    *,
+    anchor: int = 8192,
+    tail_len: int = 256,
+) -> List[Dict[str, Any]]:
     rows = []
+    max_h = max(horizons)
+    assert anchor > max_h and anchor < len(test_stream), f"anchor={anchor} invalid for max_h={max_h}"
+    assert min(horizons) >= tail_len, f"min horizon {min(horizons)} < tail_len={tail_len}"
+    ref_tail_bytes = test_stream[anchor - tail_len : anchor].astype(np.uint8).tobytes()
+    tail_sha256 = hashlib.sha256(ref_tail_bytes).hexdigest()
+
     sp0 = spec_fn(batch=1, seq=256, skip_init=1)
     with Abi6Model(sp0, default_policy(OPT_Q8_BF16_GRAD)) as m:
         m.load_weights(weights)
-        max_h = max(horizons)
-        # Use absorbed-MLA streaming engine for clean O(1)/O(T) eval across T=256..4096
+        # Absorbed-MLA streaming engine over identical SHA-256-verified target tail bytes
         with LongCtxEngine(m, max_seq=max_h + 16, threads=2) as lc:
             cfg = lc.make_cfg()
             for T in horizons:
-                # Identical untouched WikiText-2 test offset for each horizon
-                tk = test_stream[:T].copy()
-                tg = test_stream[1 : T + 1].copy()
-                res = lc.eval_stream(tk, tg, eval_start=0, cfg=cfg)
+                tk = test_stream[anchor - T - 1 : anchor - 1].copy()
+                tg = test_stream[anchor - T : anchor].copy()
+                eval_start = T - tail_len
+                scored_sha = hashlib.sha256(tg[eval_start:].astype(np.uint8).tobytes()).hexdigest()
+                assert scored_sha == tail_sha256, f"fixed-tail SHA mismatch at T={T}"
+                res = lc.eval_stream(tk, tg, eval_start=eval_start, cfg=cfg)
                 row = {
                     "horizon_T": T,
+                    "eval_start": eval_start,
+                    "fixed_tail_bytes": tail_len,
+                    "anchor_offset": anchor,
+                    "fixed_tail_sha256": tail_sha256,
                     "ce": round(res["ce"], 5),
                     "ppl": round(res["ppl"], 3),
                     "bpb": round(res["bpb"], 4),
@@ -97,7 +117,8 @@ def eval_multi_horizon(spec_fn, weights: np.ndarray, test_stream: np.ndarray, ho
                 }
                 rows.append(row)
                 print(
-                    f"  HORIZON T={T:4d}: ce={row['ce']:.4f} (PPL {row['ppl']:.2f}, acc {100*row['accuracy']:.1f}%) | "
+                    f"  HORIZON T={T:4d} (eval_start={eval_start:4d}, tail={tail_len}B sha={tail_sha256[:10]}): "
+                    f"ce={row['ce']:.4f} (PPL {row['ppl']:.2f}, acc {100*row['accuracy']:.1f}%) | "
                     f"H={row['mean_attn_entropy']:.3f} sink={row['mean_attn_sink']:.4f} "
                     f"||S||={row['max_gdn_state_norm']:.2f} | state={row['state_mib']:.2f}MiB | {row['stream_tok_per_s']:.1f} tok/s"
                 )
@@ -440,10 +461,7 @@ def main() -> None:
         w200 = np.load("/tmp/arch7d_200m_trained.npy")
         h200_a = eval_multi_horizon(make_arch7d_200m_spec, w200, test_s, [256, 512, 1024, 2048])
         del w200
-        hmap = {int(r["horizon_T"]): r for r in doc.setdefault("arch7d_200m", {}).get("multi_horizon_eval", [])}
-        for r in h200_a:
-            hmap[int(r["horizon_T"])] = r
-        doc["arch7d_200m"]["multi_horizon_eval"] = [hmap[k] for k in sorted(hmap.keys())]
+        doc.setdefault("arch7d_200m", {})["multi_horizon_eval"] = h200_a
 
     if args.part in ("eval200_q", "all"):
         print("\n=== 2B-EVAL-Q. BCIR-Arch7d-200M HORIZON T=4096 & DEPLOYMENT QUAL ===")
