@@ -1,0 +1,89 @@
+BCIR-Model600M { iso(1) identified-organization(3) dod(6) internet(1)
+                 private(4) enterprise(1) 62596 600 }
+DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+  -- Fixed-size 256-token chunk over a 4096-entry byte-level BPE vocabulary.
+  -- Under X.691 UPER each element is exactly 12 bits (2 tokens / 3 octets):
+  -- 384 octets per chunk vs 512 octets raw uint16 (25.0% smaller) and
+  -- 1024 octets raw uint32 (62.5% smaller), with zero length prefix.
+  TokenId4096 ::= INTEGER (0..4095)
+  TokenChunk256 ::= SEQUENCE (SIZE (256)) OF TokenId4096
+
+  -- Concrete numerical precision tags matching BCIR-FP P1/P2 contracts.
+  PrecisionRule ::= ENUMERATED {
+      fp16F16c(0),
+      bcirq8G32(1),
+      mxfp6E2m3(2),
+      uperQ4G32(3),
+      comp1DualSvid(4)
+  }
+
+  -- Heterogeneous per-tensor / per-role block descriptor using ASN.1 CHOICE
+  -- (compiles via cgen.py to a zero-heap tagged C union).
+  Fp16BlockDesc ::= SEQUENCE {
+      rows        INTEGER (1..65535),
+      cols        INTEGER (1..65535),
+      payloadOff  INTEGER (0..4294967295),
+      payloadLen  INTEGER (0..4294967295)
+  }
+
+  GroupedQuantDesc ::= SEQUENCE {
+      rows        INTEGER (1..65535),
+      cols        INTEGER (1..65535),
+      groupSize   INTEGER (16..128),
+      scaleOff    INTEGER (0..4294967295),
+      codeOff     INTEGER (0..4294967295),
+      codeLen     INTEGER (0..4294967295)
+  }
+
+  Comp1SvidDesc ::= SEQUENCE {
+      rows        INTEGER (1..65535),
+      cols        INTEGER (1..65535),
+      rank        INTEGER (1..64),
+      bitmapOff   INTEGER (0..4294967295),
+      scaleOff    INTEGER (0..4294967295)
+  }
+
+  TensorBlockDesc ::= CHOICE {
+      fp16      Fp16BlockDesc,
+      bcirq8    GroupedQuantDesc,
+      mxfp6     GroupedQuantDesc,
+      uperQ4    GroupedQuantDesc,
+      comp1     Comp1SvidDesc
+  }
+
+  -- Zero-copy COER sparse MoE routing envelope exploiting X.696 cl. 16.2
+  -- OPTIONAL presence bitmaps: when confidence margin allows dynamic k=1
+  -- routing (or skips an optional residual correction), absent fields cost
+  -- 1 presence bit and zero payload octets.
+  MoETokenRoute ::= SEQUENCE {
+      layerId           INTEGER (0..63),
+      primaryExpert     INTEGER (0..15),
+      primaryWeightQ15  INTEGER (0..32767),
+      secondExpert      INTEGER (0..15) OPTIONAL,
+      secondWeightQ15   INTEGER (0..32767) OPTIONAL,
+      residualScaleQ15  INTEGER (0..32767) OPTIONAL
+  }
+
+  -- Canonical model manifest binding architecture geometry, precision
+  -- policy, tokenizer digest, StreamPack v4 digest, and shard digest.
+  Model600MManifest ::= SEQUENCE {
+      schemaVersion     INTEGER (1..255),
+      vocabSize         INTEGER (256..65536),
+      dModel            INTEGER (128..8192),
+      nLayers           INTEGER (1..128),
+      nHeads            INTEGER (1..128),
+      mlaDc             INTEGER (0..2048),
+      mlaDr             INTEGER (0..256),
+      nRoutedExperts    INTEGER (0..64),
+      topKMax           INTEGER (1..8),
+      embedPrecision    PrecisionRule,
+      gdnPrecision      PrecisionRule,
+      mlaPrecision      PrecisionRule,
+      mlpPrecision      PrecisionRule,
+      tokenizerSha256   OCTET STRING (SIZE (32)),
+      streampackSha256  OCTET STRING (SIZE (32)),
+      weightsSha256     OCTET STRING (SIZE (32))
+  }
+
+END

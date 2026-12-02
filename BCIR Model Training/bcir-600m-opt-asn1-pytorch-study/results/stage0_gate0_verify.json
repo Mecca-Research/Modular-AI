@@ -1,0 +1,116 @@
+{
+  "gate0_passed": true,
+  "wall_s": 126.01973391801585,
+  "corpus": {
+    "vocab_size": 4096,
+    "n_merges": 3840,
+    "source_files": 1956,
+    "raw_utf8_bytes": 26816224,
+    "raw_utf8_mib": 25.573944091796875,
+    "corpus_sha256": "ae97810b765692b0e7848af95ff6dcc6764d899de40f86de27d432e496c2f778",
+    "tokenizer_sha256": "2c6f84395463ece45a43a3d1a81d0ef487e2493d87eb0eca31c09be032cbef47",
+    "tokenizer_train_s": 13.87592156798928,
+    "native_bpe_encode_ms": 4167.374697,
+    "native_bpe_encode_mb_s": 6.136703788648279,
+    "native_bpe_encode_mtok_s": 2.518281355299019,
+    "native_bpe_roundtrip_verified": true,
+    "total_bpe_tokens": 10494622,
+    "bytes_per_token": 2.5552348621989434,
+    "btks_bytes": 20989308,
+    "btks_payload_sha256": "a91f15a2116ae2ff21a88586fe473af4e132128d8a79dd62b3a0b0f521dc05e1",
+    "uper12_chunks": 40994,
+    "uper12_bytes": 15741696,
+    "uper12_vs_btks_savings_pct": 25.0
+  },
+  "btks_native_windows_t256": 40994,
+  "asn1_ecn_law_a3": {
+    "asn1_module": "BCIR-Model600M",
+    "asn1_types": 9,
+    "ecn_module": "Model600MWeightEncodings",
+    "ecn_classes": 6,
+    "ecn_objects": 10,
+    "ecn_transforms": 1,
+    "uper12_bytes": 384,
+    "coer_chunk_bytes": 515,
+    "uper12_c_vs_python_oracle_exact": true,
+    "law_a3_24L_streampack_native_bytes": 7435,
+    "law_a3_24L_streampack_der_bytes": 4003,
+    "law_a3_c_rail_byte_identical": true,
+    "law_a3_der_to_native_us": 192.63754
+  },
+  "exact_ad": {
+    "arch7d_moe": {
+      "name": "Arch7d_MoE_Mini",
+      "params": 226608,
+      "probed_coords": 160,
+      "ad_cosine": 0.9999972478138697,
+      "ad_rel_l2": 0.0023464729691878815,
+      "eval_loss": 4.228618910913048
+    },
+    "gqa": {
+      "name": "GQA_Mini",
+      "params": 69952,
+      "probed_coords": 160,
+      "ad_cosine": 0.9999994372936306,
+      "ad_rel_l2": 0.0010888853053011372,
+      "eval_loss": 4.223608224724801
+    }
+  },
+  "determinism_and_packed_decode": {
+    "train_eval_loss_diff": 0.0,
+    "train_1t_2t_bit_diffs": 0,
+    "packed_decode_modes": {
+      "FP32_AVX2_4Row": {
+        "max_logit_abs_diff": 4.76837158203125e-07,
+        "kl_div_vs_f32": 1.9417647879323973e-14,
+        "top1_match": 1,
+        "decode_1t_2t_bit_diffs": 0,
+        "paged_kv_pages_used": 1,
+        "paged_kv_data_gen": 32,
+        "coer_route_bytes_per_tok": 0.0
+      },
+      "FP16_F16C_4Row": {
+        "max_logit_abs_diff": 0.0014267712831497192,
+        "kl_div_vs_f32": 1.0979202977018968e-07,
+        "top1_match": 1,
+        "decode_1t_2t_bit_diffs": 0,
+        "paged_kv_pages_used": 1,
+        "paged_kv_data_gen": 32,
+        "coer_route_bytes_per_tok": 0.0
+      },
+      "BCIRQ8_I8_vpmaddubsw": {
+        "max_logit_abs_diff": 0.03520001471042633,
+        "kl_div_vs_f32": 0.00012580241577450407,
+        "top1_match": 1,
+        "decode_1t_2t_bit_diffs": 0,
+        "paged_kv_pages_used": 1,
+        "paged_kv_data_gen": 32,
+        "coer_route_bytes_per_tok": 0.0
+      },
+      "BCIR_Opt_Hetero_FP16_Q8_Q4": {
+        "max_logit_abs_diff": 0.18337194249033928,
+        "kl_div_vs_f32": 0.0036886196923165368,
+        "top1_match": 1,
+        "decode_1t_2t_bit_diffs": 0,
+        "paged_kv_pages_used": 1,
+        "paged_kv_data_gen": 32,
+        "coer_route_bytes_per_tok": 0.0
+      },
+      "BCIR_ASN1_Hetero_FP16_Q8_MX6_Q4_COER": {
+        "max_logit_abs_diff": 0.26290538907051086,
+        "kl_div_vs_f32": 0.0058768566284717666,
+        "top1_match": 1,
+        "decode_1t_2t_bit_diffs": 0,
+        "paged_kv_pages_used": 1,
+        "paged_kv_data_gen": 32,
+        "coer_route_bytes_per_tok": 24.125
+      }
+    }
+  },
+  "clang23_asan_lsan_ubsan": {
+    "available": true,
+    "compiler": "clang version 23.1.6 (https://github.com/conda-forge/clangdev-feedstock 2607ad814147f37fdd84f5bb58ac45576da1a85b)",
+    "passed": true,
+    "stdout": "CLANG23_ASAN_LSAN_UBSAN_PASS"
+  }
+}

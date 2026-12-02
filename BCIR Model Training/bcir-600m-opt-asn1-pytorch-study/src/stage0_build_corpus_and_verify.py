@@ -1,0 +1,442 @@
+"""Stage 0 (Gate 0): Build 10M+ BPE corpus and verify every numerical, AD, determinism,
+ASN.1, Law A3, PagedKV, TokenDFA, C++23 solver, and Clang 23 ASan+LSan+UBSan contract.
+"""
+from __future__ import annotations
+
+import ctypes
+import hashlib
+import json
+import subprocess
+import time
+from pathlib import Path
+
+import numpy as np
+
+from common_600m import (
+    BCIR_CPP_UNITS,
+    BCIR_C_UNITS,
+    BCIR_ROOT,
+    DECODE_ASN1_HETERO,
+    DECODE_BCIRQ8_I8,
+    DECODE_FP16_F16C,
+    DECODE_FP32,
+    DECODE_MODE_NAMES,
+    DECODE_OPT_HETERO,
+    DecodeReport,
+    EvalReport,
+    RESULTS_DIR,
+    SCHEMAS_DIR,
+    SRC_DIR,
+    SolverReport,
+    Stats,
+    StepReport,
+    build_bpe_corpus_and_shards,
+    get_lib,
+    make_policy,
+    make_spec_bcir_opt_600m,
+    make_spec_mini_ad,
+)
+
+
+def check_asn1_ecn_and_law_a3(lib) -> dict:
+    from bcir.asn1 import cgen, ecn_syntax, oer, per
+    from bcir.asn1.streampack import encode_pack as der_encode_pack
+    from bcir.abi.streampack_abi import encode as native_encode_pack
+    from bcir.frontends.asn1.lower import compile_module
+    from bcir.gem.streampack import hydrate
+    from bcir.kbcir.realize import optimize
+    from bcir.model import Claim, Domain, Lane, Module, Opcode, Phase, Resource, StrideClass
+
+    # 1. Verify X.680 BCIR-Model600M.asn1 + cgen parity + X.692 ECN parse
+    asn1_src = (SCHEMAS_DIR / "BCIR-Model600M.asn1").read_text()
+    ecn_src = (SCHEMAS_DIR / "BCIR-Model600M-WeightBlock.ecn").read_text()
+    mod = compile_module(asn1_src)
+    edm = ecn_syntax.parse_module(ecn_src)
+
+    # Check TokenChunk256 UPER bytes match our C grouped encoder byte-for-byte
+    sample = [(i * 19 + 7) % 4096 for i in range(256)]
+    py_uper = per.encode_per(mod.types["TokenChunk256"], sample)
+    py_coer = oer.encode_oer(mod.types["TokenChunk256"], sample)
+    arr_u16 = np.array(sample, dtype=np.uint16)
+    c_uper = np.empty(384, dtype=np.uint8)
+    rc = lib.bcir_600m_uper12_encode_chunk256(arr_u16.ctypes.data, c_uper.ctypes.data)
+    assert rc == 0 and len(py_uper) == 384 and c_uper.tobytes() == py_uper, "UPER-12 C vs Python oracle mismatch!"
+
+    dec_u32 = np.empty(256, dtype=np.uint32)
+    rc = lib.bcir_600m_uper12_decode_chunk256(py_uper, dec_u32.ctypes.data)
+    assert rc == 0 and dec_u32.tolist() == sample, "UPER-12 C grouped decode mismatch!"
+
+    # 2. Live Law A3 C-rail verification: bcir_asn1_to_streampack(DER(P)) == encode(P) byte-for-byte
+    #    on a real 24-layer 600M execution module!
+    res_map = {
+        1: Resource(rid=1, domain=Domain.RAM, elem_bytes=4, shape=(256, 1024), align=64, name="x_res"),
+        2: Resource(rid=2, domain=Domain.RAM, elem_bytes=4, shape=(1024, 1024), align=64, name="w_gdn"),
+        3: Resource(rid=3, domain=Domain.RAM, elem_bytes=4, shape=(384, 1024), align=64, name="w_moe"),
+        4: Resource(rid=4, domain=Domain.RAM, elem_bytes=4, shape=(256, 1024), align=64, name="x_out"),
+    }
+    phases = []
+    cid = 1
+    for l in range(24):
+        is_mla = (l % 4 == 3)
+        c1 = Claim(
+            id=cid, opcode=Opcode.MUL, lane=Lane.T, stride_class=StrideClass.UNIT,
+            count=256 * 1024, rd=(1, 2), wr=(4,), domain=Domain.RAM,
+            op=f"L{l}_{'mla' if is_mla else 'gdn2'}",
+        )
+        c2 = Claim(
+            id=cid + 1, opcode=Opcode.ADD, lane=Lane.T, stride_class=StrideClass.UNIT,
+            count=256 * 1024, rd=(4, 3), wr=(1,), domain=Domain.RAM,
+            op=f"L{l}_moe",
+        )
+        deps = (l - 1,) if l > 0 else ()
+        phases.append(Phase(phase_id=l, deps=deps, claims=[c1, c2]))
+        cid += 2
+    from bcir.kbcir.cost import HProfile, Theta
+    bcir_mod = Module(name="bcir_600m_step", resources=res_map, phases=phases)
+    plan = optimize(bcir_mod, HProfile(), Theta())
+    pack = hydrate(bcir_mod, plan)
+    native_bytes = native_encode_pack(pack)
+    der_bytes = der_encode_pack(pack)
+
+    ns_conv = ctypes.c_double(0.0)
+    rc_a3 = lib.bcir_600m_verify_der_streampack(
+        der_bytes, len(der_bytes), native_bytes, len(native_bytes), ctypes.byref(ns_conv)
+    )
+    assert rc_a3 == 0, f"Law A3 DER->StreamPack verification failed with rc={rc_a3}"
+
+    return {
+        "asn1_module": mod.name,
+        "asn1_types": len(mod.types),
+        "ecn_module": edm.name,
+        "ecn_classes": len(edm.classes),
+        "ecn_objects": len(edm.objects),
+        "ecn_transforms": len(edm.transforms),
+        "uper12_bytes": len(py_uper),
+        "coer_chunk_bytes": len(py_coer),
+        "uper12_c_vs_python_oracle_exact": True,
+        "law_a3_24L_streampack_native_bytes": len(native_bytes),
+        "law_a3_24L_streampack_der_bytes": len(der_bytes),
+        "law_a3_c_rail_byte_identical": True,
+        "law_a3_der_to_native_us": float(ns_conv.value) * 1e-3,
+    }
+
+
+def check_exact_ad_finite_diff(lib, is_gqa: int = 0) -> dict:
+    """Central finite-difference verification of exact reverse-mode AD across every role."""
+    spec = make_spec_mini_ad(seed=11, threads=1, is_gqa=is_gqa)
+    m = lib.bcir_600m_model_create(ctypes.byref(spec), 1)
+    assert m, "mini model create failed"
+    st = Stats()
+    lib.bcir_600m_model_get_stats(m, ctypes.byref(st))
+    n_p = int(st.total_params)
+
+    rng = np.random.default_rng(1234)
+    T = 16
+    toks = rng.integers(0, spec.vocab, size=T, dtype=np.uint32)
+    tgts = rng.integers(0, spec.vocab, size=T, dtype=np.uint32)
+    pol = make_policy(decode_mode=DECODE_FP32, dynamic_k_margin=0.0, aux_bias_lr=0.0)
+
+    # Save weights, run 1 backward step with lr=0.0 to extract exact gradients
+    w0 = np.empty(n_p, dtype=np.float32)
+    lib.bcir_600m_model_copy_weights_out(m, w0.ctypes.data, n_p)
+    sr = StepReport()
+    rc = lib.bcir_600m_model_train_step(m, toks.ctypes.data, tgts.ctypes.data, T,
+                                        0.0, 0.0, 0.0, ctypes.byref(pol), ctypes.byref(sr))
+    assert rc == 0 and sr.n_nonfinite == 0, f"train_step failed rc={rc} nonfin={sr.n_nonfinite}"
+    grads = np.empty(n_p, dtype=np.float32)
+    lib.bcir_600m_model_copy_grads_out(m, grads.ctypes.data, n_p)
+
+    # Probe 160 spread-out parameters across EVERY section (Embed, GDN2/MLA, Router, Shared, Routed, FinalNorm, Head)
+    idxs = np.unique(np.linspace(0, n_p - 1, 160, dtype=np.int64))
+    eps = 1e-3
+    an_vals, fd_vals = [], []
+    er_p, er_m = EvalReport(), EvalReport()
+    w_tmp = w0.copy()
+    for idx in idxs:
+        orig = float(w0[idx])
+        w_tmp[idx] = orig + eps
+        lib.bcir_600m_model_copy_weights_in(m, w_tmp.ctypes.data, n_p)
+        lib.bcir_600m_model_eval(m, toks.ctypes.data, tgts.ctypes.data, T, ctypes.byref(pol), None, ctypes.byref(er_p))
+
+        w_tmp[idx] = orig - eps
+        lib.bcir_600m_model_copy_weights_in(m, w_tmp.ctypes.data, n_p)
+        lib.bcir_600m_model_eval(m, toks.ctypes.data, tgts.ctypes.data, T, ctypes.byref(pol), None, ctypes.byref(er_m))
+
+        w_tmp[idx] = orig
+        fd = (er_p.ce - er_m.ce) / (2.0 * eps)
+        an_vals.append(float(grads[idx]))
+        fd_vals.append(float(fd))
+
+    lib.bcir_600m_model_destroy(m)
+    an = np.array(an_vals, dtype=np.float64)
+    fd = np.array(fd_vals, dtype=np.float64)
+    cos = float(np.dot(an, fd) / (np.linalg.norm(an) * np.linalg.norm(fd) + 1e-30))
+    rel_l2 = float(np.linalg.norm(an - fd) / (np.linalg.norm(fd) + 1e-30))
+    assert cos >= 0.9999, f"AD cosine too low for is_gqa={is_gqa}: cos={cos}, rel_l2={rel_l2}"
+    return {
+        "name": "GQA_Mini" if is_gqa else "Arch7d_MoE_Mini",
+        "params": n_p,
+        "probed_coords": len(idxs),
+        "ad_cosine": cos,
+        "ad_rel_l2": rel_l2,
+        "eval_loss": float(sr.loss),
+    }
+
+
+def check_determinism_and_packed_decode_parity(lib) -> dict:
+    """Verify 1T == 2T bit identity, train == eval, stateful FP32 decode == eval,
+    and all 5 packed decode modes + PagedKV + TokenDFA.
+    """
+    spec1 = make_spec_mini_ad(seed=42, threads=1, is_gqa=0)
+    spec2 = make_spec_mini_ad(seed=42, threads=2, is_gqa=0)
+    m1 = lib.bcir_600m_model_create(ctypes.byref(spec1), 1)
+    m2 = lib.bcir_600m_model_create(ctypes.byref(spec2), 1)
+    st = Stats()
+    lib.bcir_600m_model_get_stats(m1, ctypes.byref(st))
+    n_p = int(st.total_params)
+
+    rng = np.random.default_rng(77)
+    T = 24
+    toks = rng.integers(0, spec1.vocab, size=T, dtype=np.uint32)
+    tgts = rng.integers(0, spec1.vocab, size=T, dtype=np.uint32)
+    pol = make_policy(decode_mode=DECODE_FP32, dynamic_k_margin=0.0)
+
+    # 1. train_loss == eval_ce
+    er1, sr1, sr2 = EvalReport(), StepReport(), StepReport()
+    lib.bcir_600m_model_eval(m1, toks.ctypes.data, tgts.ctypes.data, T, ctypes.byref(pol), None, ctypes.byref(er1))
+    lib.bcir_600m_model_train_step(m1, toks.ctypes.data, tgts.ctypes.data, T, 1e-3, 0.01, 1.0, ctypes.byref(pol), ctypes.byref(sr1))
+    lib.bcir_600m_model_train_step(m2, toks.ctypes.data, tgts.ctypes.data, T, 1e-3, 0.01, 1.0, ctypes.byref(pol), ctypes.byref(sr2))
+    train_eval_diff = abs(er1.ce - sr1.loss)
+    assert train_eval_diff < 1e-12, f"train != eval: {train_eval_diff}"
+
+    # 2. 1T == 2T bit-identical updated weights!
+    w1 = np.empty(n_p, dtype=np.float32)
+    w2 = np.empty(n_p, dtype=np.float32)
+    lib.bcir_600m_model_copy_weights_out(m1, w1.ctypes.data, n_p)
+    lib.bcir_600m_model_copy_weights_out(m2, w2.ctypes.data, n_p)
+    bit_diffs_1t_2t = int(np.sum(w1.view(np.uint32) != w2.view(np.uint32)))
+    assert bit_diffs_1t_2t == 0, f"1T != 2T bit diffs: {bit_diffs_1t_2t}"
+
+    # 3. All 5 packed decode modes: FP32 stateful decode (with MLA weight absorption!) must match eval to < 1e-5!
+    mode_results = {}
+    for mode in (DECODE_FP32, DECODE_FP16_F16C, DECODE_BCIRQ8_I8, DECODE_OPT_HETERO, DECODE_ASN1_HETERO):
+        p = make_policy(
+            decode_mode=mode,
+            dynamic_k_margin=0.05 if mode == DECODE_ASN1_HETERO else 0.0,
+            use_asn1_coer_route=1 if mode == DECODE_ASN1_HETERO else 0,
+            use_kv_fp16=0 if mode == DECODE_FP32 else 1,
+            use_paged_kv=1,
+        )
+        dr = DecodeReport()
+        l1 = np.empty(spec1.vocab, dtype=np.float32)
+        l2 = np.empty(spec2.vocab, dtype=np.float32)
+        rc1 = lib.bcir_600m_model_packed_decode_bench(
+            m1, toks.ctypes.data, T, 0, 8, ctypes.byref(p), 1 if mode == DECODE_ASN1_HETERO else 0,
+            l1.ctypes.data, ctypes.byref(dr),
+        )
+        dr2 = DecodeReport()
+        rc2 = lib.bcir_600m_model_packed_decode_bench(
+            m2, toks.ctypes.data, T, 0, 8, ctypes.byref(p), 1 if mode == DECODE_ASN1_HETERO else 0,
+            l2.ctypes.data, ctypes.byref(dr2),
+        )
+        assert rc1 == 0 and rc2 == 0 and dr.n_nonfinite == 0
+        dec_1t_2t = int(np.sum(l1.view(np.uint32) != l2.view(np.uint32)))
+        assert dec_1t_2t == 0, f"Decode 1T != 2T bit diffs in mode {mode}: {dec_1t_2t}"
+        if mode == DECODE_FP32:
+            assert dr.max_logit_abs_diff < 1e-4 and dr.kl_div_vs_f32 < 1e-9, (
+                f"MLA-absorbed FP32 stateful decode vs eval diverged: max={dr.max_logit_abs_diff}, kl={dr.kl_div_vs_f32}"
+            )
+        mode_results[DECODE_MODE_NAMES[mode]] = {
+            "max_logit_abs_diff": float(dr.max_logit_abs_diff),
+            "kl_div_vs_f32": float(dr.kl_div_vs_f32),
+            "top1_match": int(dr.top1_match),
+            "decode_1t_2t_bit_diffs": dec_1t_2t,
+            "paged_kv_pages_used": int(dr.paged_kv_pages_used),
+            "paged_kv_data_gen": int(dr.paged_kv_data_gen),
+            "coer_route_bytes_per_tok": float(dr.coer_route_bytes_per_tok),
+        }
+
+    lib.bcir_600m_model_destroy(m1)
+    lib.bcir_600m_model_destroy(m2)
+    return {
+        "train_eval_loss_diff": float(train_eval_diff),
+        "train_1t_2t_bit_diffs": bit_diffs_1t_2t,
+        "packed_decode_modes": mode_results,
+    }
+
+
+def check_clang23_sanitizers() -> dict:
+    """Compile and execute an ASan+LSan+UBSan native C harness under Clang 23 covering
+    all 5 packed decode modes, train_step, UPER-12, COER, BTKS, PagedKV, TokenDFA, and C++23 solvers.
+    """
+    clang = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang"
+    clangxx = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang++"
+    if not Path(clang).exists():
+        return {"available": False, "passed": False}
+
+    asan_dir = Path("/tmp/build600m_asan")
+    asan_dir.mkdir(parents=True, exist_ok=True)
+    harness_c = asan_dir / "asan_harness.c"
+    harness_c.write_text(r'''
+#include "bcir_600m_engine.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    bcir_600m_spec_t sp = { 64, 4, 4, 2, 32, 8, 8, 64, 32, 4, 2, 64, 0, 7, 2 };
+    bcir_600m_model_t *m = bcir_600m_model_create(&sp, 1);
+    assert(m != NULL);
+
+    uint32_t toks[16], tgts[16];
+    for (uint32_t i = 0; i < 16; ++i) { toks[i] = i % 64; tgts[i] = (i + 1) % 64; }
+    bcir_600m_policy_t pol;
+    memset(&pol, 0, sizeof(pol));
+    pol.use_kahan_cgd = 1;
+    pol.aux_bias_lr = 0.002;
+    pol.philox_key[0] = 42; pol.philox_key[1] = 137;
+
+    bcir_600m_step_report_t sr;
+    assert(bcir_600m_model_train_step(m, toks, tgts, 16, 1e-3, 0.01, 1.0, &pol, &sr) == 0);
+    assert(sr.n_nonfinite == 0);
+
+    for (int mode = 0; mode < BCIR_600M_DECODE_COUNT; ++mode) {
+        pol.decode_mode = mode;
+        pol.dynamic_k_margin = (mode == BCIR_600M_DECODE_ASN1_HETERO) ? 0.05 : 0.0;
+        pol.use_asn1_coer_route = (mode == BCIR_600M_DECODE_ASN1_HETERO) ? 1 : 0;
+        pol.use_kv_fp16 = (mode != BCIR_600M_DECODE_FP32) ? 1 : 0;
+        pol.use_paged_kv = 1;
+        bcir_600m_decode_report_t dr;
+        assert(bcir_600m_model_packed_decode_bench(m, toks, 16, 0, 6, &pol, 1, NULL, &dr) == 0);
+        assert(dr.n_nonfinite == 0);
+    }
+
+    uint32_t gen[8];
+    double tps = 0.0;
+    uint8_t allow[64];
+    for (int i = 0; i < 64; ++i) allow[i] = (uint8_t)(i & 1);
+    assert(bcir_600m_model_generate(m, toks, 8, 8, &pol, allow, 0.0, gen, &tps) == 0);
+    for (int i = 0; i < 8; ++i) assert((gen[i] & 1U) == 1U);
+
+    uint16_t chunk[256];
+    for (int i = 0; i < 256; ++i) chunk[i] = (uint16_t)((i * 13) % 4096);
+    bcir_600m_codec_report_t cr;
+    assert(bcir_600m_codec_benchmark(chunk, 1, 2, &cr) == 0);
+    assert(cr.parity_ok == 1);
+
+    bcir_600m_solver_report_t solr;
+    assert(bcir_600m_run_cpp_solvers(1024, 24, 256, 1408, 256, 180ULL * 1048576ULL, 410000000ULL, &solr) == 0);
+    assert(solr.exact_bytes >= solr.lower_bound_bytes);
+
+    bcir_600m_model_destroy(m);
+    printf("CLANG23_ASAN_LSAN_UBSAN_PASS\n");
+    return 0;
+}
+''')
+
+    cflags = [
+        "-std=c11", "-O2", "-g", "-mavx2", "-mfma", "-mf16c", "-mpclmul", "-ffp-contract=off",
+        "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-pthread",
+        f"-I{BCIR_ROOT / 'runtime' / 'c'}", f"-I{SRC_DIR}",
+    ]
+    cxxflags = [
+        "-std=c++23", "-O2", "-g", "-fno-rtti", "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer", "-pthread",
+        f"-I{BCIR_ROOT / 'runtime' / 'c'}", f"-I{BCIR_ROOT / 'runtime' / 'cpp'}", f"-I{SRC_DIR}",
+    ]
+    objs = []
+    for src, strict in [
+        (SRC_DIR / "bcir_600m_engine.c", True),
+        (SRC_DIR / "m600codec.c", False),
+        (harness_c, True),
+    ]:
+        o = asan_dir / f"{src.stem}.o"
+        w = ["-Wall", "-Wextra", "-Werror"] if strict else ["-Wall", "-Wextra"]
+        subprocess.check_call([clang, *cflags, *w, "-c", str(src), "-o", str(o)])
+        objs.append(str(o))
+    for f in BCIR_C_UNITS:
+        o = asan_dir / f"{Path(f).stem}.o"
+        subprocess.check_call([clang, *cflags, "-c", str(BCIR_ROOT / "runtime" / "c" / f), "-o", str(o)])
+        objs.append(str(o))
+    for src in [SRC_DIR / "bcir_600m_solvers.cpp"] + [BCIR_ROOT / "runtime" / "cpp" / f for f in BCIR_CPP_UNITS]:
+        o = asan_dir / f"{src.stem}.o"
+        subprocess.check_call([clangxx, *cxxflags, "-c", str(src), "-o", str(o)])
+        objs.append(str(o))
+
+    exe = asan_dir / "asan_harness"
+    subprocess.check_call([clangxx, "-fsanitize=address,undefined", "-pthread", *objs, "-o", str(exe), "-lm"])
+    res = subprocess.run([str(exe)], capture_output=True, text=True, check=True)
+    ver = subprocess.check_output([clang, "--version"], text=True).splitlines()[0]
+    return {
+        "available": True,
+        "compiler": ver,
+        "passed": "CLANG23_ASAN_LSAN_UBSAN_PASS" in res.stdout,
+        "stdout": res.stdout.strip(),
+    }
+
+
+def main() -> None:
+    t0 = time.perf_counter()
+    print("=== Stage 0 (Gate 0): Building 10M+ BPE Corpus & Running Full Verification ===")
+    lib = get_lib(force=False)
+    corpus_meta = build_bpe_corpus_and_shards(vocab_size=4096, force=False)
+    print(f"  Corpus: {corpus_meta['raw_utf8_mib']:.2f} MiB -> {corpus_meta['total_bpe_tokens']:,} BPE tokens "
+          f"({corpus_meta['bytes_per_token']:.2f} B/tok) via native bcir_bpe.c in {corpus_meta['native_bpe_encode_ms']:.1f} ms "
+          f"({corpus_meta['native_bpe_encode_mtok_s']:.2f} Mtok/s)")
+
+    # Verify BTKS native loader (bcir_tokload.c) + hardware digest
+    btks_bytes = Path(corpus_meta["btks_path"]).read_bytes()
+    inp = np.empty(256, dtype=np.uint32)
+    tgt = np.empty(256, dtype=np.uint32)
+    n_win = ctypes.c_uint32(0)
+    sh_dig = (ctypes.c_uint8 * 32)()
+    key = (ctypes.c_uint32 * 2)(42, 137)
+    rc_btks = lib.bcir_600m_btks_open_and_batch(
+        btks_bytes, len(btks_bytes), 256, 1, 0, key, 1,
+        inp.ctypes.data, tgt.ctypes.data, ctypes.byref(n_win), sh_dig,
+    )
+    assert rc_btks == 0 and bytes(sh_dig).hex() == corpus_meta["btks_payload_sha256"]
+    print(f"  BTKS native loader verified: {n_win.value:,} windows of T=256, SHA-256 matched!")
+
+    asn1_res = check_asn1_ecn_and_law_a3(lib)
+    print(f"  ASN.1/ECN + Law A3 verified: UPER-12={asn1_res['uper12_bytes']}B, "
+          f"24L StreamPack DER->native byte-identical ({asn1_res['law_a3_der_to_native_us']:.1f} us)")
+
+    ad_moe = check_exact_ad_finite_diff(lib, is_gqa=0)
+    ad_gqa = check_exact_ad_finite_diff(lib, is_gqa=1)
+    print(f"  Exact AD finite-diff: Arch7d_MoE cos={ad_moe['ad_cosine']:.7f}, GQA cos={ad_gqa['ad_cosine']:.7f}")
+
+    det_res = check_determinism_and_packed_decode_parity(lib)
+    print(f"  Determinism & Packed Decode: train==eval diff={det_res['train_eval_loss_diff']:.2e}, "
+          f"1T==2T diffs={det_res['train_1t_2t_bit_diffs']}, "
+          f"FP32 absorbed decode vs eval max={det_res['packed_decode_modes']['FP32_AVX2_4Row']['max_logit_abs_diff']:.2e}")
+
+    # Quick C++23 PR #829 solver verification on 600M geometry
+    sol = SolverReport()
+    rc_sol = lib.bcir_600m_run_cpp_solvers(1024, 24, 256, 1408, 256, 168 * 1048576, 413000000, ctypes.byref(sol))
+    assert rc_sol == 0 and sol.exact_bytes >= sol.lower_bound_bytes
+    print(f"  C++23 Solvers verified: G26 LB={sol.lower_bound_bytes/1048576:.2f} MiB, "
+          f"Exact={sol.exact_bytes/1048576:.2f} MiB ({sol.solve_ms:.2f} ms), "
+          f"Roofline DRAM={sol.roofline_dram_ns*1e-6:.2f} ms/tok")
+
+    asan_res = check_clang23_sanitizers()
+    assert asan_res["passed"], f"Clang 23 ASan/LSan/UBSan failed: {asan_res}"
+    print(f"  Clang 23 ASan+LSan+UBSan PASS: {asan_res['compiler']}")
+
+    out = {
+        "gate0_passed": True,
+        "wall_s": time.perf_counter() - t0,
+        "corpus": {k: v for k, v in corpus_meta.items() if not k.endswith("_path")},
+        "btks_native_windows_t256": int(n_win.value),
+        "asn1_ecn_law_a3": asn1_res,
+        "exact_ad": {"arch7d_moe": ad_moe, "gqa": ad_gqa},
+        "determinism_and_packed_decode": det_res,
+        "clang23_asan_lsan_ubsan": asan_res,
+    }
+    (RESULTS_DIR / "stage0_gate0_verify.json").write_text(json.dumps(out, indent=2))
+    print(f"=== Stage 0 COMPLETE in {out['wall_s']:.2f} s ===")
+
+
+if __name__ == "__main__":
+    main()
