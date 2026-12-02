@@ -176,9 +176,36 @@ def check_formats_and_sr() -> Dict[str, Any]:
         assert math.isnan(float(nf_dst[2])), f"{FMT_NAMES[fmt]} failed to preserve NaN"
         assert np.all(nf_dst[3:] == 0.0), f"{FMT_NAMES[fmt]} corrupted zeros in zero-block"
 
+    # Verify BCIRQ8 no-clipping bound across extreme finite FP32 magnitudes (3e38f, FLT_MAX, 1e-38f)
+    big_src = np.zeros(32, dtype=np.float32)
+    big_src[0] = np.float32(3.0e38)
+    big_src[1] = np.float32(-3.0e38)
+    big_src[2] = np.finfo(np.float32).max
+    big_src[3] = np.float32(1.0e-38)
+    big_dst = np.empty_like(big_src)
+    big_st = QuantStats()
+    rc = lib.bcir_fp_quantize_array(
+        big_src.ctypes.data_as(ct.POINTER(ct.c_float)),
+        big_dst.ctypes.data_as(ct.POINTER(ct.c_float)),
+        len(big_src),
+        FMT_BCIRQ8,
+        key,
+        3030,
+        0,
+        ct.byref(big_st),
+    )
+    assert rc == 0 and int(big_st.n_overflow_clip) == 0 and int(big_st.n_nonfinite) == 0, (
+        f"BCIRQ8 clipped or overflowed large finite inputs: clips={big_st.n_overflow_clip} nf={big_st.n_nonfinite}"
+    )
+    assert np.all(np.isfinite(big_dst)), f"BCIRQ8 produced nonfinite outputs: {big_dst[:4]}"
+    assert float(big_st.max_bound_ratio) <= 1.0001, (
+        f"BCIRQ8 violated |w - w_hat| <= 2^(e-1) on 3e38f/FLT_MAX: ratio={big_st.max_bound_ratio}"
+    )
+
     return {
         "formats_verified": len(fmt_checks),
         "nonfinite_zero_block_formats_verified": len(FMT_NAMES),
+        "bcirq8_extreme_finite_max_bound_ratio": round(float(big_st.max_bound_ratio), 6),
         "format_table": fmt_checks,
         "bf16_sr_unbiasedness": {
             "target_val": float(target_val),
@@ -371,6 +398,26 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 loss_end = sr["loss"]
             assert math.isfinite(loss_end) and loss_end < loss0, f"{label} failed to descend: {loss0} -> {loss_end}"
 
+            # Verify Kahan+AEDACI RMSNorm fallback triggers on 1e20f inputs (prevents xt[i]^2 FP32 overflow!)
+            w_orig = m2.copy_weights_out()
+            w_huge = w_orig.copy()
+            w_huge[: sp2.vocab * sp2.d] = np.float32(1.0e20)
+            m2.copy_weights_in(w_huge)
+            pol_ka = make_policy(FMT_FP32, use_kahan_norm=1, aedaci_guard=1, aedaci_kappa_thresh=500.0)
+            ev_ka, _, _ = m2.eval_seq(toks[:8], tgts[:8], pol_ka)
+            assert math.isfinite(ev_ka["ce"]) and ev_ka["n_nonfinite"] == 0 and ev_ka["n_aedaci_escalations"] > 0, (
+                f"{label} Kahan+AEDACI failed to guard 1e20f RMSNorm overflow: {ev_ka}"
+            )
+            m2.copy_weights_in(w_orig)
+
+            # Verify MPAT APT escalates grad_fmt and act_fmt when layer_fmts upgrades FP16 -> BF16 -> FP32
+            pol_apt = make_policy(FMT_FP16_RNE, embed_fmt=FMT_FP32, act_fmt=FMT_FP16_RNE, grad_fmt=FMT_FP16_RNE, apt_enable=1)
+            lfmts_fp32 = np.full(sp2.layers, FMT_FP32, dtype=np.int32)
+            sr_esc = m2.train_step(toks[:8], tgts[:8], 0.0, 0.0, 1.0, pol_apt, layer_fmts=lfmts_fp32)
+            assert sr_esc["n_overflow_clip"] == 0 and sr_esc["n_underflow_zero"] == 0 and sr_esc["n_subnormal"] == 0, (
+                f"{label} APT-escalated FP32 layer still ran FP16 act/grad quantization: {sr_esc}"
+            )
+
             results[label] = {
                 "n_params": m1.n_params,
                 "fwd_1t_2t_bit_diffs": bit_diff_1t_2t,
@@ -383,6 +430,8 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 "packed_f32_vs_eval_max_logit_diff": pd["max_logit_abs_diff"],
                 "kv_cache_bytes_per_tok": pd["kv_cache_bytes_per_tok"],
                 "rec_state_bytes": pd["rec_state_bytes"],
+                "kahan_aedaci_1e20_escalations": int(ev_ka["n_aedaci_escalations"]),
+                "apt_fp32_escalated_subnormals": int(sr_esc["n_subnormal"]),
             }
     return results
 

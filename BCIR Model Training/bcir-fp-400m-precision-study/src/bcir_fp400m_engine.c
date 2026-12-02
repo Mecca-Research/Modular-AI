@@ -8,6 +8,7 @@
 #include "bcir_fp400m_engine.h"
 #include "bcir_rng.h"
 
+#include <float.h>
 #include <immintrin.h>
 #include <math.h>
 #include <pthread.h>
@@ -419,8 +420,8 @@ int bcir_fp_quantize_array(const float *src,
                 continue;
             }
             int e = (int)ceil(log2((double)max_abs / 127.0));
-            if (e < -120) e = -120;
-            if (e > 120) e = 120;
+            if (e < -160) e = -160;
+            if (e > 128) e = 128;
             double step = ldexp(1.0, e);
             double inv_step = ldexp(1.0, -e);
             double half_step = 0.5 * step;
@@ -432,6 +433,8 @@ int bcir_fp_quantize_array(const float *src,
                 else if (q < -127.0) { q = -127.0; n_ovf++; }
                 if (x != 0.0f && q == 0.0) n_uf++;
                 double rec = q * step;
+                if (rec > (double)FLT_MAX) rec = (double)FLT_MAX;
+                else if (rec < -(double)FLT_MAX) rec = -(double)FLT_MAX;
                 dst[i] = (float)rec;
                 double ratio = fabs((double)x - rec) / half_step;
                 if (ratio > max_bound_ratio) max_bound_ratio = ratio;
@@ -1562,33 +1565,35 @@ static void rmsnorm_f32(const float *x, const float *g, float *y, uint32_t T, ui
     for (uint32_t t = 0; t < T; t++) {
         const float *xt = x + (size_t)t * d;
         float *yt = y + (size_t)t * d;
-        double ss = 0.0;
+        float s = 0.0f, mx = 0.0f;
         if (use_kahan) {
-            float s = 0.0f, c = 0.0f;
+            float c = 0.0f;
             for (uint32_t i = 0; i < d; i++) {
+                float ax = fabsf(xt[i]);
+                if (ax > mx) mx = ax;
                 float v = xt[i] * xt[i] - c;
                 float tmp = s + v;
                 c = (tmp - s) - v;
                 s = tmp;
             }
-            ss = (double)s;
         } else {
-            float s = 0.0f, mx = 0.0f;
             for (uint32_t i = 0; i < d; i++) {
                 float ax = fabsf(xt[i]);
                 if (ax > mx) mx = ax;
                 s += xt[i] * xt[i];
             }
-            /* AEDACI guard: if dynamic range squared ratio exceeds threshold or nonfinite, promote to FP64 */
-            double dr_ratio = (s > 0.0f) ? (((double)mx * (double)mx * (double)d) / (double)s) : 1e30;
-            if (aedaci_guard && (!isfinite(s) || dr_ratio > aedaci_thresh)) {
-                double s64 = 0.0;
-                for (uint32_t i = 0; i < d; i++) s64 += (double)xt[i] * (double)xt[i];
-                ss = s64;
-                if (n_esc) (*n_esc)++;
-            } else {
-                ss = (double)s;
-            }
+        }
+        /* AEDACI guard: apply after EITHER Kahan or standard reduction whenever nonfinite
+         * or dynamic-range squared ratio exceeds threshold (Kahan cannot prevent xt[i]*xt[i] overflow!). */
+        double ss = 0.0;
+        double dr_ratio = (isfinite(s) && s > 0.0f) ? (((double)mx * (double)mx * (double)d) / (double)s) : 1e30;
+        if (aedaci_guard && (!isfinite(s) || dr_ratio > aedaci_thresh)) {
+            double s64 = 0.0;
+            for (uint32_t i = 0; i < d; i++) s64 += (double)xt[i] * (double)xt[i];
+            ss = s64;
+            if (n_esc) (*n_esc)++;
+        } else {
+            ss = (double)s;
         }
         float inv = (float)(1.0 / sqrt(ss / (double)d + (double)eps));
         for (uint32_t i = 0; i < d; i++) {
@@ -2014,6 +2019,19 @@ typedef struct {
     float *S;
 } layer_fwd_scratch_t;
 
+static inline int apt_fmt_rank(int fmt) {
+    if (fmt == BCIR_FP_FMT_FP64 || fmt == BCIR_FP_FMT_FP32) return 3;
+    if (fmt == BCIR_FP_FMT_BF16_RNE || fmt == BCIR_FP_FMT_BF16_SR) return 2;
+    if (fmt == BCIR_FP_FMT_FP16_RNE || fmt == BCIR_FP_FMT_FP16_SR) return 1;
+    return 0;
+}
+
+/* Derive effective activation / gradient format when MPAT APT escalates a layer's precision. */
+static inline int apt_effective_fmt(int base_fmt, int layer_fmt, int apt_enable) {
+    if (!apt_enable) return base_fmt;
+    return (apt_fmt_rank(layer_fmt) > apt_fmt_rank(base_fmt)) ? layer_fmt : base_fmt;
+}
+
 /* Shared exact layer forward (RMSNorm1 + ActQ + Canon-AC + GQA/MLA-QKNorm-G1/GDN2 + RMSNorm2 + SwiGLU).
  * Called identically by bcir_fp_model_eval, bcir_fp_model_train_step, and bcir_fp_model_layer_sensitivity. */
 static void forward_layer_f32(const bcir_fp_model_t *m,
@@ -2024,6 +2042,7 @@ static void forward_layer_f32(const bcir_fp_model_t *m,
                               uint32_t T,
                               int mix_fmt,
                               int mlp_fmt,
+                              int act_fmt,
                               const bcir_fp_policy_t *policy,
                               layer_fwd_scratch_t *sc,
                               bcir_fp_eval_report_t *rep) {
@@ -2042,9 +2061,9 @@ static void forward_layer_f32(const bcir_fp_model_t *m,
     rmsnorm_f32(xin, m->weights + lo->norm1_off, sc->xn_pre, T, d,
                 policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh,
                 rep ? &rep->n_aedaci_escalations : NULL);
-    if (policy->act_fmt != BCIR_FP_FMT_FP32 && policy->act_fmt != BCIR_FP_FMT_FP64) {
+    if (act_fmt != BCIR_FP_FMT_FP32 && act_fmt != BCIR_FP_FMT_FP64) {
         bcir_fp_quant_stats_t aqs;
-        bcir_fp_quantize_array(sc->xn_pre, sc->xn_pre, (size_t)T * d, policy->act_fmt,
+        bcir_fp_quantize_array(sc->xn_pre, sc->xn_pre, (size_t)T * d, act_fmt,
                                policy->philox_key, tensor_sr_stream(step, lg, SR_SLOT_ACT1),
                                step * 1000003ULL, &aqs);
         if (rep) {
@@ -2268,7 +2287,7 @@ int bcir_fp_model_eval(const bcir_fp_model_t *m,
     double max_abs = 0.0;
     for (uint32_t l = 0; l < L; l++) {
         int mix_fmt = (m->spec.is_gqa || m->lo[l].is_mla) ? policy->mla_fmt : policy->gdn_fmt;
-        forward_layer_f32(m, l, x, NULL, x, T, mix_fmt, policy->mlp_fmt, policy, &sc, &rep);
+        forward_layer_f32(m, l, x, NULL, x, T, mix_fmt, policy->mlp_fmt, policy->act_fmt, policy, &sc, &rep);
         double lss = 0.0;
         for (size_t i = 0; i < (size_t)T * d; i++) {
             double ax = fabs((double)x[i]); if (ax > max_abs) max_abs = ax;
@@ -2473,7 +2492,8 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
         float *xout = ckpt_x + (size_t)(l + 1) * T * d;
         int mix_fmt = layer_fmts_inout ? layer_fmts_inout[l] : ((m->spec.is_gqa || m->lo[l].is_mla) ? policy->mla_fmt : policy->gdn_fmt);
         int mlp_fmt = layer_fmts_inout ? layer_fmts_inout[l] : policy->mlp_fmt;
-        forward_layer_f32(m, l, xin, xmid, xout, T, mix_fmt, mlp_fmt, policy, &sc, &qrep);
+        int act_fmt = layer_fmts_inout ? apt_effective_fmt(policy->act_fmt, layer_fmts_inout[l], policy->apt_enable) : policy->act_fmt;
+        forward_layer_f32(m, l, xin, xmid, xout, T, mix_fmt, mlp_fmt, act_fmt, policy, &sc, &qrep);
     }
 
     /* Final norm + lm_head + CE loss + dlogits */
@@ -2521,11 +2541,13 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
         const float *xmid = ckpt_mid + (size_t)l * T * d;
         int mix_fmt = layer_fmts_inout ? layer_fmts_inout[l] : ((m->spec.is_gqa || lo->is_mla) ? policy->mla_fmt : policy->gdn_fmt);
         int mlp_fmt = layer_fmts_inout ? layer_fmts_inout[l] : policy->mlp_fmt;
+        int act_fmt = layer_fmts_inout ? apt_effective_fmt(policy->act_fmt, layer_fmts_inout[l], policy->apt_enable) : policy->act_fmt;
+        int grad_fmt = layer_fmts_inout ? apt_effective_fmt(policy->grad_fmt, layer_fmts_inout[l], policy->apt_enable) : policy->grad_fmt;
 
-        /* Optional backward gradient quantization (e.g. FP8 E5M2 / BF16 / FP16 / MXFP8) */
-        if (policy->grad_fmt != BCIR_FP_FMT_FP32 && policy->grad_fmt != BCIR_FP_FMT_FP64) {
+        /* Optional backward gradient quantization (escalated dynamically by APT when layer_fmts_inout upgrades!) */
+        if (grad_fmt != BCIR_FP_FMT_FP32 && grad_fmt != BCIR_FP_FMT_FP64) {
             bcir_fp_quant_stats_t gqs;
-            bcir_fp_quantize_array(dx, dx, (size_t)T * d, policy->grad_fmt, policy->philox_key,
+            bcir_fp_quantize_array(dx, dx, (size_t)T * d, grad_fmt, policy->philox_key,
                                    tensor_sr_stream(step, lg, SR_SLOT_GRAD_DX), step * 1000003ULL, &gqs);
             qrep.n_overflow_clip += gqs.n_overflow_clip;
             qrep.n_underflow_zero += gqs.n_underflow_zero;
@@ -2583,8 +2605,8 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
         /* 2. Exact Mixer Rematerialization & Reverse-Mode AD (GQA / MLA+QKNorm+G1 / GDN-2 BPTT + Canon-AC) */
         rmsnorm_f32(xin, m->weights + lo->norm1_off, sc.xn_pre, T, d,
                     policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, NULL);
-        if (policy->act_fmt != BCIR_FP_FMT_FP32 && policy->act_fmt != BCIR_FP_FMT_FP64) {
-            bcir_fp_quantize_array(sc.xn_pre, sc.xn_pre, (size_t)T * d, policy->act_fmt,
+        if (act_fmt != BCIR_FP_FMT_FP32 && act_fmt != BCIR_FP_FMT_FP64) {
+            bcir_fp_quantize_array(sc.xn_pre, sc.xn_pre, (size_t)T * d, act_fmt,
                                    policy->philox_key, tensor_sr_stream(step, lg, SR_SLOT_ACT1),
                                    step * 1000003ULL, NULL);
         }
@@ -3244,16 +3266,16 @@ static void *packed_gemv_worker(void *arg) {
     } else if (p->fmt == BCIR_FP_FMT_BCIRQ8 || p->fmt == BCIR_FP_FMT_MXINT8) {
         const int8_t *W = (const int8_t *)p->packed_data;
         int is_bcirq8 = (p->fmt == BCIR_FP_FMT_BCIRQ8);
-        float norm_f = is_bcirq8 ? 1.0f : (1.0f / 64.0f);
+        double norm_d = is_bcirq8 ? 1.0 : (1.0 / 64.0);
         for (uint32_t r = p->r0; r < p->r1; r++) {
             const int8_t *wr = W + (size_t)r * cols;
             const int8_t *er8 = is_bcirq8 ? NULL : (p->block_exps + (size_t)r * nblk_row);
             const int16_t *er16 = is_bcirq8 ? (p->block_exps_i16 + (size_t)r * nblk_row) : NULL;
-            float sum = 0.0f;
+            double sum = 0.0;
             for (uint32_t b = 0; b < nblk_row; b++) {
                 uint32_t c0 = b * 32;
                 int e = is_bcirq8 ? (int)er16[b] : (int)er8[b];
-                float sc = ldexpf(norm_f, e);
+                double sc = ldexp(norm_d, e);
                 __m256 acc = _mm256_setzero_ps();
                 for (uint32_t j = 0; j < 32 && c0 + j + 8 <= cols; j += 8) {
                     __m128i q8 = _mm_loadl_epi64((const __m128i *)(wr + c0 + j));
@@ -3261,9 +3283,10 @@ static void *packed_gemv_worker(void *arg) {
                     acc = _mm256_add_ps(acc, _mm256_mul_ps(qf, _mm256_loadu_ps(p->x + c0 + j)));
                 }
                 float tmp[8]; _mm256_storeu_ps(tmp, acc);
-                sum += sc * (((tmp[0]+tmp[1])+(tmp[2]+tmp[3]))+((tmp[4]+tmp[5])+(tmp[6]+tmp[7])));
+                double blk_dot = (double)(((tmp[0]+tmp[1])+(tmp[2]+tmp[3]))+((tmp[4]+tmp[5])+(tmp[6]+tmp[7])));
+                sum += sc * blk_dot;
             }
-            p->y[r] = sum;
+            p->y[r] = (float)sum;
         }
     } else if (p->fmt == BCIR_FP_FMT_MXFP8_E4M3 || p->fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
         const uint8_t *W = p->packed_data;
@@ -3355,13 +3378,16 @@ static void decode_packed_row(const uint8_t *pdata, const int8_t *bexps, const i
     } else if (fmt == BCIR_FP_FMT_BCIRQ8 || fmt == BCIR_FP_FMT_MXINT8) {
         const int8_t *w = (const int8_t *)pdata;
         int is_b8 = (fmt == BCIR_FP_FMT_BCIRQ8);
-        float nf = is_b8 ? 1.0f : (1.0f / 64.0f);
+        double nf = is_b8 ? 1.0 : (1.0 / 64.0);
         uint32_t nb = (cols + 31U) / 32U;
         for (uint32_t b = 0; b < nb; b++) {
             int e = is_b8 ? (int)bexps_i16[b] : (int)bexps[b];
-            float sc = ldexpf(nf, e);
+            double sc = ldexp(nf, e);
             for (uint32_t j = 0; j < 32U && b * 32U + j < cols; j++) {
-                dst[b * 32U + j] = (float)w[b * 32U + j] * sc;
+                double rec = (double)w[b * 32U + j] * sc;
+                if (rec > (double)FLT_MAX) rec = (double)FLT_MAX;
+                else if (rec < -(double)FLT_MAX) rec = -(double)FLT_MAX;
+                dst[b * 32U + j] = (float)rec;
             }
         }
     } else if (fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
@@ -3476,16 +3502,16 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
             uint64_t start = (uint64_t)b * 32ULL;
             uint64_t end = (start + 32ULL < N) ? (start + 32ULL) : N;
             float mx = 0.0f;
-            for (uint64_t i = start; i < end; i++) { float a = fabsf(m->weights[i]); if (a > mx) mx = a; }
+            for (uint64_t i = start; i < end; i++) { float a = fabsf(m->weights[i]); if (isfinite(a) && a > mx) mx = a; }
             if (fmt == BCIR_FP_FMT_BCIRQ8) {
-                int e = (mx > 0.0f) ? (int)ceil(log2((double)mx / 127.0)) : -120;
-                if (e < -120) e = -120;
-                if (e > 120) e = 120;
+                int e = (mx > 0.0f) ? (int)ceil(log2((double)mx / 127.0)) : -160;
+                if (e < -160) e = -160;
+                if (e > 128) e = 128;
                 bexps_i16[b] = (int16_t)e;
-                float inv = ldexpf(1.0f, -e);
+                double inv = ldexp(1.0, -e);
                 int8_t *dst = (int8_t *)pdata;
                 for (uint64_t i = start; i < end; i++) {
-                    int q = (int)nearbyintf(m->weights[i] * inv);
+                    int q = (int)nearbyint((double)m->weights[i] * inv);
                     if (q > 127) q = 127;
                     if (q < -127) q = -127;
                     dst[i] = (int8_t)q;
@@ -3875,7 +3901,7 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
     for (uint32_t l = 0; l < L; l++) {
         /* 1. Complete FP32 residual layer (RMSNorm1 + Canon-AC + GDN-2/MLA/GQA mixer + RMSNorm2 + SwiGLU MLP) */
         double t0 = now_ns();
-        forward_layer_f32(m, l, x, xmid, y_fp32, T, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
+        forward_layer_f32(m, l, x, xmid, y_fp32, T, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
         double t1 = now_ns();
         out_layer_ms[l] = (t1 - t0) * 1e-6;
 
@@ -3883,7 +3909,7 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
         if (probe_fmt == BCIR_FP_FMT_FP32 || probe_fmt == BCIR_FP_FMT_FP64) {
             out_local_err_l2[l] = 0.0;
         } else {
-            forward_layer_f32(m, l, x, xmid, y_q, T, probe_fmt, probe_fmt, &pol, &sc, NULL);
+            forward_layer_f32(m, l, x, xmid, y_q, T, probe_fmt, probe_fmt, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
             double sse = 0.0;
             for (size_t i = 0; i < (size_t)T * d; i++) {
                 double df = (double)y_q[i] - (double)y_fp32[i];
@@ -3900,7 +3926,7 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
             x_pert[i] = x[i] + eps * u;
             un2 += (double)(eps * u) * (double)(eps * u);
         }
-        forward_layer_f32(m, l, x_pert, xmid, y_pert, T, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
+        forward_layer_f32(m, l, x_pert, xmid, y_pert, T, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
         double dy2 = 0.0;
         for (size_t i = 0; i < (size_t)T * d; i++) {
             double df = (double)y_pert[i] - (double)y_fp32[i];

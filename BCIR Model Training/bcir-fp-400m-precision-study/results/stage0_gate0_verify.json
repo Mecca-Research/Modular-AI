@@ -11,6 +11,7 @@
   "format_and_sr_verification": {
     "formats_verified": 17,
     "nonfinite_zero_block_formats_verified": 17,
+    "bcirq8_extreme_finite_max_bound_ratio": 0.847458,
     "format_table": [
       {
         "fmt": "FP64",
@@ -216,7 +217,9 @@
       "train_6step_loss_drop": 3.3784,
       "packed_f32_vs_eval_max_logit_diff": 4.76837158203125e-07,
       "kv_cache_bytes_per_tok": 128,
-      "rec_state_bytes": 57344
+      "rec_state_bytes": 57344,
+      "kahan_aedaci_1e20_escalations": 72,
+      "apt_fp32_escalated_subnormals": 0
     },
     "GQA_Mini": {
       "n_params": 658560,
@@ -235,7 +238,9 @@
       "train_6step_loss_drop": 2.9156,
       "packed_f32_vs_eval_max_logit_diff": 0.0,
       "kv_cache_bytes_per_tok": 2048,
-      "rec_state_bytes": 8192
+      "rec_state_bytes": 8192,
+      "kahan_aedaci_1e20_escalations": 72,
+      "apt_fp32_escalated_subnormals": 0
     }
   },
   "clang23_asan_ubsan": {
@@ -244,6 +249,6 @@
     "status": "PASS",
     "output": "CLANG23_ASAN_UBSAN_ALL_PASS"
   },
-  "peak_rss_mib": 60.22,
-  "wall_s": 56.19
+  "peak_rss_mib": 65.91,
+  "wall_s": 30.14
 }
