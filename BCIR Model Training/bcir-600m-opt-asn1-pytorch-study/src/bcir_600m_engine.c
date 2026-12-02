@@ -850,6 +850,31 @@ static inline int32_t hsum256_epi32(__m256i v) {
     return _mm_cvtsi128_si32(s);
 }
 
+static inline __m256i decode_mxfp6_32_avx2(const uint8_t *ptr24) {
+    const __m128i mask0f = _mm_set1_epi8(0x0F);
+    const __m256i lut_hi = _mm256_setr_epi8(
+        16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 52, 56, 60,
+        16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 52, 56, 60);
+    const __m256i shuf_m = _mm256_setr_epi8(
+        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
+        2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3);
+    const __m256i bit_m = _mm256_setr_epi8(
+        1, 2, 4, 8, 16, 32, 64, (char)0x80, 1, 2, 4, 8, 16, 32, 64, (char)0x80,
+        1, 2, 4, 8, 16, 32, 64, (char)0x80, 1, 2, 4, 8, 16, 32, 64, (char)0x80);
+    const __m256i ones8 = _mm256_set1_epi8(1);
+
+    __m128i q = _mm_loadu_si128((const __m128i *)ptr24);
+    __m256i idx = _mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(q, 4), mask0f),
+                                   _mm_and_si128(q, mask0f));
+    uint32_t hb = 0U, sb = 0U;
+    memcpy(&hb, ptr24 + 16U, 4U);
+    memcpy(&sb, ptr24 + 20U, 4U);
+    __m256i mh = _mm256_cmpeq_epi8(_mm256_and_si256(_mm256_shuffle_epi8(_mm256_set1_epi32((int)hb), shuf_m), bit_m), bit_m);
+    __m256i ms = _mm256_cmpeq_epi8(_mm256_and_si256(_mm256_shuffle_epi8(_mm256_set1_epi32((int)sb), shuf_m), bit_m), bit_m);
+    __m256i mg = _mm256_blendv_epi8(idx, _mm256_shuffle_epi8(lut_hi, idx), mh);
+    return _mm256_sign_epi8(mg, _mm256_or_si256(ms, ones8));
+}
+
 typedef struct {
     const packed_mat_t *pm;
     const float *x;
@@ -1012,30 +1037,6 @@ static void gemv_rows_range(const packed_mat_t *pm, const float *x,
         /* 4-row unrolled branchless AVX2 X.692 ECN bit-plane MXFP6_E2M3 -> exact int8 [-60..+60] -> vpmaddubsw! */
         const size_t row_stride = (size_t)ng * 25U;
         const uint8_t *base = (const uint8_t *)pm->data;
-        const __m128i mask0f = _mm_set1_epi8(0x0F);
-        const __m256i lut_hi = _mm256_setr_epi8(
-            16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 52, 56, 60,
-            16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 52, 56, 60);
-        const __m256i shuf_m = _mm256_setr_epi8(
-            0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
-            2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3);
-        const __m256i bit_m = _mm256_setr_epi8(
-            1, 2, 4, 8, 16, 32, 64, (char)0x80, 1, 2, 4, 8, 16, 32, 64, (char)0x80,
-            1, 2, 4, 8, 16, 32, 64, (char)0x80, 1, 2, 4, 8, 16, 32, 64, (char)0x80);
-        const __m256i ones8 = _mm256_set1_epi8(1);
-
-#define DECODE_MXFP6_32(ptr24, out_v) do { \
-            __m128i _q = _mm_loadu_si128((const __m128i *)(ptr24)); \
-            __m256i _idx = _mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(_q, 4), mask0f), \
-                                            _mm_and_si128(_q, mask0f)); \
-            uint32_t _hb = 0U, _sb = 0U; \
-            memcpy(&_hb, (ptr24) + 16U, 4U); \
-            memcpy(&_sb, (ptr24) + 20U, 4U); \
-            __m256i _mh = _mm256_cmpeq_epi8(_mm256_and_si256(_mm256_shuffle_epi8(_mm256_set1_epi32((int)_hb), shuf_m), bit_m), bit_m); \
-            __m256i _ms = _mm256_cmpeq_epi8(_mm256_and_si256(_mm256_shuffle_epi8(_mm256_set1_epi32((int)_sb), shuf_m), bit_m), bit_m); \
-            __m256i _mg = _mm256_blendv_epi8(_idx, _mm256_shuffle_epi8(lut_hi, _idx), _mh); \
-            (out_v) = _mm256_sign_epi8(_mg, _mm256_or_si256(_ms, ones8)); \
-        } while (0)
 
         uint32_t r = r0;
         for (; r + 4U <= r1; r += 4U) {
@@ -1055,11 +1056,10 @@ static void gemv_rows_range(const packed_mat_t *pm, const float *x,
                 __m256i ax = _mm256_abs_epi8(vx);
                 float xs = xsc[g];
 
-                __m256i w0, w1, w2, w3;
-                DECODE_MXFP6_32(p0 + 1U, w0);
-                DECODE_MXFP6_32(p1 + 1U, w1);
-                DECODE_MXFP6_32(p2 + 1U, w2);
-                DECODE_MXFP6_32(p3 + 1U, w3);
+                __m256i w0 = decode_mxfp6_32_avx2(p0 + 1U);
+                __m256i w1 = decode_mxfp6_32_avx2(p1 + 1U);
+                __m256i w2 = decode_mxfp6_32_avx2(p2 + 1U);
+                __m256i w3 = decode_mxfp6_32_avx2(p3 + 1U);
 
                 __m256i d0 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w0, vx)), ones16);
                 __m256i d1 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w1, vx)), ones16);
@@ -1085,8 +1085,7 @@ static void gemv_rows_range(const packed_mat_t *pm, const float *x,
             for (uint32_t g = 0; g < ng; ++g) {
                 __m256i vx = _mm256_loadu_si256((const __m256i *)(xq + (size_t)g * 32U));
                 __m256i ax = _mm256_abs_epi8(vx);
-                __m256i w0;
-                DECODE_MXFP6_32(pr + 1U, w0);
+                __m256i w0 = decode_mxfp6_32_avx2(pr + 1U);
                 __m256i d0 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w0, vx)), ones16);
                 float wsc = (pr[0] == 0U) ? 0.0f : pow2_exp_f32((int)pr[0] - 130);
                 s += (float)hsum256_epi32(d0) * (wsc * xsc[g]);
@@ -1094,7 +1093,6 @@ static void gemv_rows_range(const packed_mat_t *pm, const float *x,
             }
             y[r] = s;
         }
-#undef DECODE_MXFP6_32
         return;
     }
 
@@ -4184,10 +4182,24 @@ int bcir_600m_model_packed_decode_bench(const bcir_600m_model_t *m,
         }
     }
 
-    /* Reset counters and time n_decode_steps genuine autoregressive steps! */
+    /* Reset counters and select the true first autoregressive decode token from prefill cur_logits! */
     st->k1_cnt = 0; st->tot_rt = 0; st->coer_bytes = 0;
-    uint32_t cur_tok = seed_tokens[seed_len - 1U];
     uint32_t dfa_state = 0U;
+    uint32_t cur_tok = 0U;
+    if (test_tokendfa != 0) {
+        uint32_t next_tok = 0U, next_st = 0U;
+        if (bcir_dfa_step(&dfa, dfa_state, cur_logits, V, &next_tok, &next_st) == BCIR_DFA_OK) {
+            cur_tok = next_tok;
+            dfa_state = next_st;
+        }
+    } else {
+        uint32_t best = 0U;
+        float mx = cur_logits[0];
+        for (uint32_t v = 1U; v < V; ++v) {
+            if (cur_logits[v] > mx) { mx = cur_logits[v]; best = v; }
+        }
+        cur_tok = best;
+    }
     double dfa_ns = 0.0;
 
     double t0 = now_ns();
@@ -4411,5 +4423,230 @@ int bcir_600m_model_layer_sensitivity(const bcir_600m_model_t *m,
 
     layer_act_free(act);
     free(pert_out); free(pert_in); free(nxt); free(cur);
+    return 0;
+}
+
+static double logits_target_ce_f64(const float *logits, uint32_t V, uint32_t target) {
+    double mx = -1e300;
+    for (uint32_t i = 0; i < V; ++i) {
+        double v = (double)logits[i];
+        if (v > mx) mx = v;
+    }
+    double sum_e = 0.0;
+    for (uint32_t i = 0; i < V; ++i) {
+        sum_e += exp((double)logits[i] - mx);
+    }
+    double lse = mx + log(sum_e);
+    return lse - (double)logits[target];
+}
+
+int bcir_600m_verify_mxfp6_simd_vs_scalar(uint32_t *out_codepoint_diffs,
+                                          uint32_t *out_matvec_bit_diffs,
+                                          float *out_matvec_max_abs_diff) {
+    uint32_t cp_diffs = 0U;
+
+    /* Part A: Exhaustively verify all 64 OCP MX v1.0 MXFP6_E2M3 codepoints [0..63]
+     * through the exact X.692 ECN bit-plane layout and decode_mxfp6_32_avx2(). */
+    for (uint32_t half = 0U; half < 2U; ++half) {
+        uint8_t payload[24];
+        memset(payload, 0, sizeof(payload));
+        uint32_t hi_mask = 0U;
+        uint32_t sign_mask = 0U;
+        for (uint32_t i = 0U; i < 16U; ++i) {
+            uint8_t c0 = (uint8_t)(half * 32U + i);
+            uint8_t c1 = (uint8_t)(half * 32U + i + 16U);
+            payload[i] = (uint8_t)((c0 & 0x0FU) | ((c1 & 0x0FU) << 4));
+        }
+        for (uint32_t i = 0U; i < 32U; ++i) {
+            uint8_t c = (uint8_t)(half * 32U + i);
+            if ((c & 16U) != 0U) hi_mask   |= (1U << i);
+            if ((c & 32U) != 0U) sign_mask |= (1U << i);
+        }
+        memcpy(payload + 16U, &hi_mask, 4U);
+        memcpy(payload + 20U, &sign_mask, 4U);
+
+        __m256i v = decode_mxfp6_32_avx2(payload);
+        int8_t dec[32];
+        _mm256_storeu_si256((__m256i *)dec, v);
+        for (uint32_t i = 0U; i < 32U; ++i) {
+            uint8_t c = (uint8_t)(half * 32U + i);
+            if (dec[i] != kMX6_E2M3_INT8[c]) {
+                cp_diffs++;
+            }
+        }
+    }
+
+    /* Part B: Compare full production 4-row AVX2 + remainder-tail gemv_rows_range()
+     * against an independent scalar bit-plane unpack + kMX6_E2M3_INT8 matvec on 67 x 128
+     * (16 four-row AVX2 blocks + 3 tail rows, including exact-zero and extreme groups). */
+    const uint32_t rows = 67U;
+    const uint32_t cols = 128U;
+    const uint32_t ng = cols / 32U;
+    float *W = (float *)alloc_aligned64((size_t)rows * cols * sizeof(float));
+    float *x = (float *)alloc_aligned64((size_t)cols * sizeof(float));
+    int8_t *xq = (int8_t *)alloc_aligned64((size_t)cols);
+    float *xsc = (float *)alloc_aligned64((size_t)ng * sizeof(float));
+    float *y_simd = (float *)alloc_aligned64((size_t)rows * sizeof(float));
+    float *y_scalar = (float *)alloc_aligned64((size_t)rows * sizeof(float));
+    if (!W || !x || !xq || !xsc || !y_simd || !y_scalar) {
+        free(W); free(x); free(xq); free(xsc); free(y_simd); free(y_scalar);
+        return -2;
+    }
+
+    uint64_t rng = 0x51A7F00D9E3779B9ULL;
+    for (uint32_t r = 0U; r < rows; ++r) {
+        for (uint32_t c = 0U; c < cols; ++c) {
+            if (r == 0U || (r == 5U && c < 32U)) {
+                W[(size_t)r * cols + c] = 0.0f;
+            } else {
+                rng = rng * 6364136223846793005ULL + 1442695040888963407ULL;
+                int32_t sv = (int32_t)(rng >> 33) - (1 << 30);
+                float scale = ((r & 3U) == 0U) ? 8.0f : (((r & 3U) == 1U) ? 0.0625f : 1.0f);
+                W[(size_t)r * cols + c] = ((float)sv / (float)(1 << 30)) * scale;
+            }
+        }
+    }
+    for (uint32_t c = 0U; c < cols; ++c) {
+        rng = rng * 6364136223846793005ULL + 1442695040888963407ULL;
+        int32_t sv = (int32_t)(rng >> 33) - (1 << 30);
+        x[c] = ((float)sv / (float)(1 << 30)) * 2.5f;
+    }
+
+    packed_mat_t pm;
+    if (packed_mat_pack(&pm, W, rows, cols, PMAT_KIND_MXFP6) != 0) {
+        free(W); free(x); free(xq); free(xsc); free(y_simd); free(y_scalar);
+        return -3;
+    }
+    quantize_act_q8_g32(x, cols, xq, xsc);
+    gemv_rows_range(&pm, x, xq, xsc, y_simd, 0U, rows);
+
+    const uint8_t *base = (const uint8_t *)pm.data;
+    const size_t row_stride = (size_t)ng * 25U;
+    for (uint32_t r = 0U; r < rows; ++r) {
+        const uint8_t *pr = base + (size_t)r * row_stride;
+        float s = 0.0f;
+        for (uint32_t g = 0U; g < ng; ++g) {
+            uint8_t e8m0 = pr[0];
+            const uint8_t *lo4 = pr + 1U;
+            uint32_t hb = 0U, sb = 0U;
+            memcpy(&hb, pr + 17U, 4U);
+            memcpy(&sb, pr + 21U, 4U);
+            int32_t acc = 0;
+            for (uint32_t i = 0U; i < 32U; ++i) {
+                uint8_t nib = (i < 16U) ? (uint8_t)(lo4[i] & 0x0FU) : (uint8_t)((lo4[i - 16U] >> 4) & 0x0FU);
+                uint8_t hi = (uint8_t)(((hb >> i) & 1U) << 4);
+                uint8_t sg = (uint8_t)(((sb >> i) & 1U) << 5);
+                uint8_t code = (uint8_t)(nib | hi | sg);
+                acc += (int32_t)kMX6_E2M3_INT8[code] * (int32_t)xq[(size_t)g * 32U + i];
+            }
+            float wsc = (e8m0 == 0U) ? 0.0f : pow2_exp_f32((int)e8m0 - 130);
+            s += (float)acc * (wsc * xsc[g]);
+            pr += 25U;
+        }
+        y_scalar[r] = s;
+    }
+
+    uint32_t mv_bit_diffs = 0U;
+    float mv_max_abs = 0.0f;
+    for (uint32_t r = 0U; r < rows; ++r) {
+        uint32_t bs = 0U, bv = 0U;
+        memcpy(&bs, &y_scalar[r], 4U);
+        memcpy(&bv, &y_simd[r], 4U);
+        if (bs != bv) mv_bit_diffs++;
+        float d = fabsf(y_simd[r] - y_scalar[r]);
+        if (d > mv_max_abs) mv_max_abs = d;
+    }
+
+    if (out_codepoint_diffs != NULL) *out_codepoint_diffs = cp_diffs;
+    if (out_matvec_bit_diffs != NULL) *out_matvec_bit_diffs = mv_bit_diffs;
+    if (out_matvec_max_abs_diff != NULL) *out_matvec_max_abs_diff = mv_max_abs;
+
+    packed_mat_free(&pm);
+    free(W); free(x); free(xq); free(xsc); free(y_simd); free(y_scalar);
+    return (cp_diffs == 0U && mv_bit_diffs == 0U && mv_max_abs == 0.0f) ? 0 : -1;
+}
+
+int bcir_600m_model_packed_eval_p4(const bcir_600m_model_t *m,
+                                   const uint32_t *tokens,
+                                   const uint32_t *targets,
+                                   uint32_t seq_len,
+                                   const bcir_600m_policy_t *policy,
+                                   bcir_600m_p4_report_t *out_report) {
+    if (m == NULL || tokens == NULL || targets == NULL || seq_len == 0U ||
+        policy == NULL || out_report == NULL) {
+        return -1;
+    }
+    memset(out_report, 0, sizeof(*out_report));
+
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t V = s->vocab;
+
+    /* 1. Exact FP32 reference logits across every position [0..seq_len-1] */
+    bcir_600m_policy_t ref_pol = *policy;
+    ref_pol.decode_mode = BCIR_600M_DECODE_FP32;
+    ref_pol.dynamic_k_margin = 0.0;
+    ref_pol.use_asn1_coer_route = 0;
+
+    float *all_ref = (float *)alloc_aligned64((size_t)seq_len * V * sizeof(float));
+    float *cur_logits = (float *)alloc_aligned64((size_t)V * sizeof(float));
+    if (!all_ref || !cur_logits) {
+        free(all_ref); free(cur_logits);
+        return -2;
+    }
+    bcir_600m_eval_report_t er;
+    if (bcir_600m_model_eval(m, tokens, targets, seq_len, &ref_pol, all_ref, &er) != 0) {
+        free(all_ref); free(cur_logits);
+        return -3;
+    }
+
+    /* 2. Build 100%-packed candidate model and step through the same sequence */
+    packed_model_t *pm = packed_model_build(m, policy->decode_mode);
+    if (pm == NULL) {
+        free(all_ref); free(cur_logits);
+        return -4;
+    }
+    decode_state_t *st = decode_state_create(s, seq_len + 4U, policy->use_kv_fp16, policy->use_paged_kv);
+    if (st == NULL) {
+        packed_model_destroy(pm);
+        free(all_ref); free(cur_logits);
+        return -5;
+    }
+
+    double sum_ref_ce = 0.0;
+    double sum_cand_ce = 0.0;
+    double sum_kl = 0.0;
+    double max_abs = 0.0;
+    uint32_t top1_hits = 0U;
+    uint64_t tot_nf = 0U;
+
+    for (uint32_t t = 0U; t < seq_len; ++t) {
+        (void)packed_decode_step(m->pool, pm, st, tokens[t], policy, cur_logits);
+        const float *ref_t = all_ref + (size_t)t * V;
+        double ma = 0.0, rl2 = 0.0, kl = 0.0;
+        int t1 = 0;
+        uint64_t nf = 0U;
+        compute_logit_metrics(ref_t, cur_logits, V, &ma, &rl2, &kl, &t1, &nf);
+        if (ma > max_abs) max_abs = ma;
+        sum_kl += kl;
+        if (t1 != 0) top1_hits++;
+        tot_nf += nf;
+
+        uint32_t tgt = (targets[t] < V) ? targets[t] : 0U;
+        sum_ref_ce += logits_target_ce_f64(ref_t, V, tgt);
+        sum_cand_ce += logits_target_ce_f64(cur_logits, V, tgt);
+    }
+
+    out_report->ref_ce = sum_ref_ce / (double)seq_len;
+    out_report->cand_ce = sum_cand_ce / (double)seq_len;
+    out_report->delta_ce = out_report->cand_ce - out_report->ref_ce;
+    out_report->mean_kl_vs_f32 = sum_kl / (double)seq_len;
+    out_report->max_logit_abs_diff = max_abs;
+    out_report->top1_agree = (double)top1_hits / (double)seq_len;
+    out_report->n_nonfinite = tot_nf;
+
+    decode_state_destroy(st);
+    packed_model_destroy(pm);
+    free(all_ref);
+    free(cur_logits);
     return 0;
 }

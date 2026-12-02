@@ -21,8 +21,28 @@ RESULTS_DIR = STUDY_ROOT / "results"
 FIGURES_DIR = STUDY_ROOT / "figures"
 WORK_DIR = Path("/tmp/bcir_600m_work")
 
-# Locate BCIR repo cleanly
-BCIR_ROOT = Path("/home/antigravity/Mecca-Research/Binary-Correspondence-Intermediate-Representation")
+# Locate BCIR repo cleanly via BCIR_ROOT env var or sibling checkout discovery
+# Required BCIR revision: main >= 46ade582 (post PR #814, #827-#829, #834)
+def _discover_bcir_root() -> Path:
+    env_p = os.environ.get("BCIR_ROOT")
+    candidates = []
+    if env_p:
+        candidates.append(Path(env_p).expanduser())
+    # Sibling checkout beside Modular-AI (e.g. ../Binary-Correspondence-Intermediate-Representation)
+    for parent in STUDY_ROOT.parents:
+        candidates.append(parent / "Binary-Correspondence-Intermediate-Representation")
+    candidates.append(Path.cwd() / "Binary-Correspondence-Intermediate-Representation")
+    for cand in candidates:
+        if (cand / "bcir").is_dir() and (cand / "runtime" / "c" / "bcir_tensor.c").is_file():
+            return cand.resolve()
+    raise FileNotFoundError(
+        "Could not locate the BCIR repository checkout (required revision: main >= 46ade582). "
+        "Set BCIR_ROOT=/path/to/Binary-Correspondence-Intermediate-Representation or clone it "
+        "beside Modular-AI."
+    )
+
+
+BCIR_ROOT = _discover_bcir_root()
 if str(BCIR_ROOT) not in sys.path:
     sys.path.insert(0, str(BCIR_ROOT))
 
@@ -194,6 +214,18 @@ class SolverReport(ctypes.Structure):
         ("roofline_dram_ns", ctypes.c_double),
         ("dispatch_rail", ctypes.c_int),
         ("dispatch_budget", ctypes.c_int64),
+    ]
+
+
+class P4Report(ctypes.Structure):
+    _fields_ = [
+        ("ref_ce", ctypes.c_double),
+        ("cand_ce", ctypes.c_double),
+        ("delta_ce", ctypes.c_double),
+        ("mean_kl_vs_f32", ctypes.c_double),
+        ("max_logit_abs_diff", ctypes.c_double),
+        ("top1_agree", ctypes.c_double),
+        ("n_nonfinite", ctypes.c_uint64),
     ]
 
 
@@ -376,6 +408,19 @@ def get_lib(force: bool = False) -> ctypes.CDLL:
         ctypes.c_void_p, ctypes.POINTER(ctypes.c_double),
     ]
     lib.bcir_600m_model_generate.restype = ctypes.c_int
+
+    lib.bcir_600m_verify_mxfp6_simd_vs_scalar.argtypes = [
+        ctypes.POINTER(ctypes.c_uint32),
+        ctypes.POINTER(ctypes.c_uint32),
+        ctypes.POINTER(ctypes.c_float),
+    ]
+    lib.bcir_600m_verify_mxfp6_simd_vs_scalar.restype = ctypes.c_int
+
+    lib.bcir_600m_model_packed_eval_p4.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32,
+        ctypes.POINTER(Policy), ctypes.POINTER(P4Report),
+    ]
+    lib.bcir_600m_model_packed_eval_p4.restype = ctypes.c_int
 
     lib.bcir_600m_model_layer_sensitivity.argtypes = [
         ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int,

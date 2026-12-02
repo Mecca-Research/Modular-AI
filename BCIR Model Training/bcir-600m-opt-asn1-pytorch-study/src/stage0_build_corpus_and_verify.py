@@ -265,9 +265,64 @@ def check_determinism_and_packed_decode_parity(lib) -> dict:
     }
 
 
+def check_mxfp6_simd_vs_scalar(lib) -> dict:
+    """Direct exhaustive verification of all 64 OCP MXFP6_E2M3 codepoints and
+    full 67x128 4-row+tail AVX2 matvec against an independent scalar bit-plane reference.
+    """
+    cp_diffs = ctypes.c_uint32(999)
+    mv_bit_diffs = ctypes.c_uint32(999)
+    mv_max_abs = ctypes.c_float(999.0)
+    rc = lib.bcir_600m_verify_mxfp6_simd_vs_scalar(
+        ctypes.byref(cp_diffs), ctypes.byref(mv_bit_diffs), ctypes.byref(mv_max_abs)
+    )
+    assert rc == 0 and cp_diffs.value == 0 and mv_bit_diffs.value == 0 and mv_max_abs.value == 0.0, (
+        f"MXFP6 SIMD vs scalar mismatch: rc={rc}, cp={cp_diffs.value}, bits={mv_bit_diffs.value}, max={mv_max_abs.value}"
+    )
+    return {
+        "all_64_codepoints_checked": True,
+        "codepoint_mismatches": int(cp_diffs.value),
+        "matvec_shape": "67x128",
+        "matvec_bit_diffs": int(mv_bit_diffs.value),
+        "matvec_max_abs_diff": float(mv_max_abs.value),
+        "bit_identical": True,
+    }
+
+
+def check_pytorch_cached_causal_mask() -> dict:
+    """Verify GQABlock and MoEBlock produce identical logits when prefilling a multi-token
+    chunk into a non-empty KV cache (pos > 0) vs full-sequence uncached causal forward.
+    """
+    import torch
+    from pytorch_600m_models import PyTorchDense600M, PyTorchMoE600M
+
+    torch.manual_seed(17)
+    toks = torch.randint(0, 64, (1, 14), dtype=torch.long)
+    pre_len = 8
+
+    out = {}
+    for label, model in [
+        ("PyTorchDense600M_Mini", PyTorchDense600M(vocab=64, d=64, layers=2, heads=4, kv_heads=2, ff=96, max_ctx=32, use_checkpoint=False)),
+        ("PyTorchMoE600M_Mini", PyTorchMoE600M(vocab=64, d=64, layers=2, heads=4, kv_heads=2, ff_shared=64, ff_exp=32, n_experts=4, top_k=2, max_ctx=32, use_checkpoint=False)),
+    ]:
+        model.eval()
+        with torch.inference_mode():
+            full_logits = model(toks)
+            kv = [
+                (torch.zeros(1, model.kv_heads, 32, model.dh), torch.zeros(1, model.kv_heads, 32, model.dh))
+                for _ in range(model.layers)
+            ]
+            _ = model(toks[:, :pre_len], kv_caches=kv, pos=0)
+            chunk_logits = model(toks[:, pre_len:], kv_caches=kv, pos=pre_len)
+            max_diff = float((full_logits[:, pre_len:, :] - chunk_logits).abs().max().item())
+        assert max_diff < 1e-5, f"{label} cached causal mask mismatch at pos={pre_len}: max_diff={max_diff}"
+        out[label] = {"pre_pos": pre_len, "chunk_len": 14 - pre_len, "max_abs_diff": max_diff, "passed": True}
+    return out
+
+
 def check_clang23_sanitizers() -> dict:
     """Compile and execute an ASan+LSan+UBSan native C harness under Clang 23 covering
-    all 5 packed decode modes, train_step, UPER-12, COER, BTKS, PagedKV, TokenDFA, and C++23 solvers.
+    all 5 packed decode modes, MXFP6 scalar-vs-SIMD parity, P4 eval, train_step,
+    UPER-12, COER, BTKS, PagedKV, TokenDFA, and C++23 solvers.
     """
     clang = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang"
     clangxx = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang++"
@@ -285,6 +340,11 @@ def check_clang23_sanitizers() -> dict:
 #include <string.h>
 
 int main(void) {
+    uint32_t cp_diffs = 99U, mv_bits = 99U;
+    float mv_max = 99.0f;
+    assert(bcir_600m_verify_mxfp6_simd_vs_scalar(&cp_diffs, &mv_bits, &mv_max) == 0);
+    assert(cp_diffs == 0U && mv_bits == 0U && mv_max == 0.0f);
+
     bcir_600m_spec_t sp = { 64, 4, 4, 2, 32, 8, 8, 64, 32, 4, 2, 64, 0, 7, 2 };
     bcir_600m_model_t *m = bcir_600m_model_create(&sp, 1);
     assert(m != NULL);
@@ -310,6 +370,9 @@ int main(void) {
         bcir_600m_decode_report_t dr;
         assert(bcir_600m_model_packed_decode_bench(m, toks, 16, 0, 6, &pol, 1, NULL, &dr) == 0);
         assert(dr.n_nonfinite == 0);
+        bcir_600m_p4_report_t p4;
+        assert(bcir_600m_model_packed_eval_p4(m, toks, tgts, 16, &pol, &p4) == 0);
+        assert(p4.n_nonfinite == 0);
     }
 
     uint32_t gen[8];
@@ -403,6 +466,13 @@ def main() -> None:
     print(f"  ASN.1/ECN + Law A3 verified: UPER-12={asn1_res['uper12_bytes']}B, "
           f"24L StreamPack DER->native byte-identical ({asn1_res['law_a3_der_to_native_us']:.1f} us)")
 
+    mxfp6_res = check_mxfp6_simd_vs_scalar(lib)
+    print(f"  MXFP6_E2M3 AVX2 vs scalar verified: 64/64 codepoints exact, 67x128 matvec bit_diffs={mxfp6_res['matvec_bit_diffs']}, max_abs={mxfp6_res['matvec_max_abs_diff']:.2e}")
+
+    pt_mask_res = check_pytorch_cached_causal_mask()
+    print(f"  PyTorch cached causal-mask verified: Dense max_diff={pt_mask_res['PyTorchDense600M_Mini']['max_abs_diff']:.2e}, "
+          f"MoE max_diff={pt_mask_res['PyTorchMoE600M_Mini']['max_abs_diff']:.2e}")
+
     ad_moe = check_exact_ad_finite_diff(lib, is_gqa=0)
     ad_gqa = check_exact_ad_finite_diff(lib, is_gqa=1)
     print(f"  Exact AD finite-diff: Arch7d_MoE cos={ad_moe['ad_cosine']:.7f}, GQA cos={ad_gqa['ad_cosine']:.7f}")
@@ -430,6 +500,8 @@ def main() -> None:
         "corpus": {k: v for k, v in corpus_meta.items() if not k.endswith("_path")},
         "btks_native_windows_t256": int(n_win.value),
         "asn1_ecn_law_a3": asn1_res,
+        "mxfp6_simd_vs_scalar": mxfp6_res,
+        "pytorch_cached_causal_mask": pt_mask_res,
         "exact_ad": {"arch7d_moe": ad_moe, "gqa": ad_gqa},
         "determinism_and_packed_decode": det_res,
         "clang23_asan_lsan_ubsan": asan_res,

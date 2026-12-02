@@ -170,14 +170,27 @@ def fig2_context_scaling_128k(s1: dict) -> Path:
         ax1.plot(xs, ys, mk, color=col, lw=2.0, markersize=6, label=lbl)
         ax2.plot(xs, mems, mk, color=col, lw=2.0, markersize=6, label=lbl)
 
-    # Clean non-overlapping endpoint annotations
-    ax1.annotate("1.14 tok/s\n(128K)", (131072, 1.14), textcoords="offset points", xytext=(-6, 10), ha="right", fontsize=7.8, color=C_ASN1, fontweight="bold")
-    ax1.annotate("0.34 tok/s\n(22.5× slower)", (16384, 0.34), textcoords="offset points", xytext=(0, 9), ha="center", fontsize=7.6, color=C_PT, fontweight="bold")
-    ax1.annotate("5.45", (4096, 5.45), textcoords="offset points", xytext=(6, 2), fontsize=7.6, color=C_PTMOE, fontweight="bold")
+    # Dynamic non-overlapping endpoint annotations from measured data
+    asn1_128k = next(r for r in by_m["BCIR-ASN1-600M"] if int(r["context_len"]) == 131072)
+    opt_128k = next(r for r in by_m["BCIR-Opt-600M"] if int(r["context_len"]) == 131072)
+    asn1_16k = next(r for r in by_m["BCIR-ASN1-600M"] if int(r["context_len"]) == 16384)
+    pt_16k = next(r for r in by_m["PyTorch-600M"] if int(r["context_len"]) == 16384)
+    ptm_4k = next(r for r in by_m["PyTorch-MoE-600M"] if int(r["context_len"]) == 4096)
+    ratio_16k = float(asn1_16k["tok_per_s"]) / float(pt_16k["tok_per_s"])
 
-    ax2.annotate("802 MiB (ASN1)\n822 MiB (Opt)", (131072, 822), textcoords="offset points", xytext=(-8, 12), ha="right", fontsize=7.8, color=C_ASN1, fontweight="bold")
-    ax2.annotate("3,089 MiB\n(@16K)", (16384, 3089), textcoords="offset points", xytext=(-6, 10), ha="right", fontsize=7.8, color=C_PT, fontweight="bold")
-    ax2.annotate("2,374 MiB", (4096, 2374), textcoords="offset points", xytext=(-6, -16), ha="right", fontsize=7.6, color=C_PTMOE, fontweight="bold")
+    ax1.annotate(f"{float(asn1_128k['tok_per_s']):.2f} tok/s\n(128K)", (131072, float(asn1_128k["tok_per_s"])),
+                 textcoords="offset points", xytext=(-6, 10), ha="right", fontsize=7.8, color=C_ASN1, fontweight="bold")
+    ax1.annotate(f"{float(pt_16k['tok_per_s']):.2f} tok/s\n({ratio_16k:.1f}× slower)", (16384, float(pt_16k["tok_per_s"])),
+                 textcoords="offset points", xytext=(0, 9), ha="center", fontsize=7.6, color=C_PT, fontweight="bold")
+    ax1.annotate(f"{float(ptm_4k['tok_per_s']):.2f}", (4096, float(ptm_4k["tok_per_s"])),
+                 textcoords="offset points", xytext=(6, 2), fontsize=7.6, color=C_PTMOE, fontweight="bold")
+
+    ax2.annotate(f"{float(asn1_128k['total_deploy_plus_ctx_mib']):.0f} MiB (ASN1)\n{float(opt_128k['total_deploy_plus_ctx_mib']):.0f} MiB (Opt)",
+                 (131072, float(opt_128k["total_deploy_plus_ctx_mib"])), textcoords="offset points", xytext=(-8, 12), ha="right", fontsize=7.8, color=C_ASN1, fontweight="bold")
+    ax2.annotate(f"{float(pt_16k['total_deploy_plus_ctx_mib']):,.0f} MiB\n(@16K)", (16384, float(pt_16k["total_deploy_plus_ctx_mib"])),
+                 textcoords="offset points", xytext=(-6, 10), ha="right", fontsize=7.8, color=C_PT, fontweight="bold")
+    ax2.annotate(f"{float(ptm_4k['total_deploy_plus_ctx_mib']):,.0f} MiB", (4096, float(ptm_4k["total_deploy_plus_ctx_mib"])),
+                 textcoords="offset points", xytext=(-6, -16), ha="right", fontsize=7.6, color=C_PTMOE, fontweight="bold")
 
     pt_128k_mib = next(r["deploy_plus_128k_mib"] for r in s1["atlas"] if "PyTorch-600M" in r["model"])
     pt_pts = sorted(by_m["PyTorch-600M"], key=lambda r: int(r["context_len"]))
@@ -214,9 +227,10 @@ def fig2_context_scaling_128k(s1: dict) -> Path:
     return out
 
 
-def fig3_training_curves_and_ctx_sweep(s2: dict) -> Path:
+def fig3_training_curves_and_ctx_sweep(s0: dict, s2: dict) -> Path:
     traj = load_csv("stage2_600m_training_trajectories.csv")
     ctx = s2["context_train_sweep"]
+    corpus_m = float(s0["corpus"]["total_bpe_tokens"]) / 1e6
 
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.6, 4.7))
     m_styles = {
@@ -290,7 +304,7 @@ def fig3_training_curves_and_ctx_sweep(s2: dict) -> Path:
     ax3.grid(True, ls="--", alpha=0.65)
     ax3.legend(loc="lower right", fontsize=7.8)
 
-    fig.suptitle("Live 600M Training Race (10.49M Native-BPE Corpus, AdaBF16+Kahan vs PyTorch Adafactor+Checkpoint)", fontsize=11.3, fontweight="bold", y=0.98)
+    fig.suptitle(f"Live 600M Training Race ({corpus_m:.2f}M Native-BPE Corpus, AdaBF16+Kahan vs PyTorch Adafactor+Checkpoint)", fontsize=11.3, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig3_600m_training_curves_eqtime_eqtok.png"
     fig.savefig(out, dpi=300)
@@ -492,31 +506,37 @@ def fig6_coherence_mqar_and_p4(s2: dict) -> Path:
         "BCIR-ASN1-600M": (C_ASN1, "o-"),
         "PyTorch-600M": (C_PT, "D--"),
     }
+    all_ys = []
+    dy_map = {"BCIR-ASN1-600M": -12, "BCIR-Opt-600M": -12, "PyTorch-600M": 6}
     for m, (col, mk) in m_styles.items():
         pts = mqar.get(m, [])
         xs = [int(r["context_len"]) for r in pts]
         ys = [float(r["tail_ce_with_needle"]) for r in pts]
+        all_ys.extend(ys)
         ax2.plot(xs, ys, mk, color=col, lw=2.0, markersize=6, label=m)
+        dy = dy_map.get(m, 6)
         for xi, yi in zip(xs, ys):
-            ax2.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(0, 6), ha="center", fontsize=7.5, color=col)
+            ax2.annotate(f"{yi:.2f}", (xi, yi), textcoords="offset points", xytext=(0, dy), ha="center", fontsize=7.5, color=col)
     ax2.set_xscale("log", base=2)
     ax2.set_xticks([256, 512, 1024])
     ax2.set_xticklabels(["256", "512", "1024"])
-    ax2.set_ylim(8.11, 8.375)
+    if all_ys:
+        span = max(max(all_ys) - min(all_ys), 0.12)
+        ax2.set_ylim(min(all_ys) - 0.18 * span, max(all_ys) + 0.36 * span)
     ax2.set_xlabel("Needle-to-Query Context Distance T (tokens)")
     ax2.set_ylabel("Needle Tail Cross-Entropy (nats, lower = better)")
     ax2.set_title("B. Long-Range Needle Probe (T = 256 → 1024)")
     ax2.grid(True, ls="--", alpha=0.65)
-    ax2.legend(loc="lower right", fontsize=7.8)
+    ax2.legend(loc="upper right", fontsize=7.6)
 
     # Panel C: Trained-Checkpoint Co-Gated P4 Fidelity (KL_f64 vs Decode tok/s)
     callouts = {
-        "FP32":                 ("FP32 (24.8 tok/s)",         (12,  -4), "left"),
-        "FP16_F16C":            ("FP16 F16C (34.8 tok/s)",    (-65, -24), "right"),
-        "BCIRQ8_I8":            ("BCIRQ8 (36.0 tok/s)",       (-68,  -4), "right"),
-        "ASN1_CHOICE_StaticK2": ("ASN1 StaticK2 (36.7)",      (-68,  16), "right"),
-        "BCIR_Opt_Hetero":      ("Opt Hetero (39.2)",         (-55,  24), "right"),
-        "ASN1_CHOICE_DynK_m003":("ASN1 Dyn-K (39.1)",         (10,   14), "left"),
+        "FP32":                 ("FP32",          (12,  -4), "left"),
+        "FP16_F16C":            ("FP16 F16C",     (-65, -24), "right"),
+        "BCIRQ8_I8":            ("BCIRQ8",        (-68,  -4), "right"),
+        "ASN1_CHOICE_StaticK2": ("ASN1 StaticK2", (-68,  16), "right"),
+        "BCIR_Opt_Hetero":      ("Opt Hetero",    (-55,  24), "right"),
+        "ASN1_CHOICE_DynK_m003":("ASN1 Dyn-K",    (10,   14), "left"),
     }
     for r in ptq:
         kl = max(float(r["kl_vs_f32"]), 1e-12)
@@ -524,21 +544,22 @@ def fig6_coherence_mqar_and_p4(s2: dict) -> Path:
         col = C_ASN1 if "ASN1" in r["model"] else C_OPT
         mk = "o" if int(r["p4_cogated_pass"]) == 1 else "X"
         ax3.scatter([kl], [tps], color=col, marker=mk, s=75, edgecolor="#222", lw=0.7, zorder=5)
-        lbl, offset, ha = callouts.get(r["format"], (r["format"], (8, 4), "left"))
+        short_name, offset, ha = callouts.get(r["format"], (r["format"], (8, 4), "left"))
+        lbl = f"{short_name} ({tps:.1f})"
         ax3.annotate(
             lbl, (kl, tps), textcoords="offset points", xytext=offset, ha=ha, fontsize=7.2,
             fontweight="bold" if int(r["p4_cogated_pass"]) == 1 else "normal",
             arrowprops=dict(arrowstyle="-", color="#666666", lw=0.6),
         )
-    ax3.axvline(0.01, color=C_PT, ls="--", lw=1.2, label="P4 KL ≤ 0.01 (●=top1 pass, ✖=flip)")
+    ax3.axvline(0.01, color=C_PT, ls="--", lw=1.2, label="P4: |ΔCE|≤0.04, KL≤0.01, top1≥90% (●/✖)")
     ax3.set_xscale("log")
     ax3.set_xlim(1e-13, 12.0)
     ax3.set_ylim(20, 47)
-    ax3.set_xlabel("Trained-Checkpoint KL_f64 vs FP32 Reference (log)")
+    ax3.set_xlabel("Trained-Checkpoint Mean KL_f64 vs FP32 (32-tok, log)")
     ax3.set_ylabel("Decode Throughput (tokens / second)")
     ax3.set_title("C. Trained 600M Co-Gated P4 Frontier")
     ax3.grid(True, ls="--", alpha=0.65)
-    ax3.legend(loc="lower left", fontsize=7.1)
+    ax3.legend(loc="lower left", fontsize=6.9)
 
     fig.suptitle("600M Coherence, Long-Range Recall & Co-Gated P4 Quantization Fidelity (Post 180s Live Training)", fontsize=11.3, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
@@ -584,7 +605,7 @@ def main() -> None:
     figs = [
         fig1_tokens_per_sec_frontier(s1, s2),
         fig2_context_scaling_128k(s1),
-        fig3_training_curves_and_ctx_sweep(s2),
+        fig3_training_curves_and_ctx_sweep(s0, s2),
         fig4_asn1_codecs_coer_uper12_hwcrc(s0, s1),
         fig5_cpp23_solvers_roofline_and_pareto24l(s1, s2),
         fig6_coherence_mqar_and_p4(s2),

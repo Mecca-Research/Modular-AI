@@ -1,28 +1,28 @@
 {
   "gate0_passed": true,
-  "wall_s": 126.01973391801585,
+  "wall_s": 148.4212591270043,
   "corpus": {
     "vocab_size": 4096,
     "n_merges": 3840,
-    "source_files": 1956,
-    "raw_utf8_bytes": 26816224,
-    "raw_utf8_mib": 25.573944091796875,
-    "corpus_sha256": "ae97810b765692b0e7848af95ff6dcc6764d899de40f86de27d432e496c2f778",
-    "tokenizer_sha256": "2c6f84395463ece45a43a3d1a81d0ef487e2493d87eb0eca31c09be032cbef47",
-    "tokenizer_train_s": 13.87592156798928,
-    "native_bpe_encode_ms": 4167.374697,
-    "native_bpe_encode_mb_s": 6.136703788648279,
-    "native_bpe_encode_mtok_s": 2.518281355299019,
+    "source_files": 1957,
+    "raw_utf8_bytes": 26844697,
+    "raw_utf8_mib": 25.60109806060791,
+    "corpus_sha256": "2be7ec0b3993baeffcad5dd93d70d829f9d73e092b9adc8101dadf08c28a5042",
+    "tokenizer_sha256": "b11ee705ea53d56ecdbb5319d048d497c8f6d1de82397e17645216443f9cd821",
+    "tokenizer_train_s": 14.200777121004649,
+    "native_bpe_encode_ms": 4039.090707,
+    "native_bpe_encode_mb_s": 6.338332044942588,
+    "native_bpe_encode_mtok_s": 2.6020123741677588,
     "native_bpe_roundtrip_verified": true,
-    "total_bpe_tokens": 10494622,
-    "bytes_per_token": 2.5552348621989434,
-    "btks_bytes": 20989308,
-    "btks_payload_sha256": "a91f15a2116ae2ff21a88586fe473af4e132128d8a79dd62b3a0b0f521dc05e1",
-    "uper12_chunks": 40994,
-    "uper12_bytes": 15741696,
+    "total_bpe_tokens": 10509764,
+    "bytes_per_token": 2.554262588579534,
+    "btks_bytes": 21019592,
+    "btks_payload_sha256": "b6dd5c9b29bd14c0f97b9c79b618ca931162a481fcbfa938a678b9554a5467ab",
+    "uper12_chunks": 41053,
+    "uper12_bytes": 15764352,
     "uper12_vs_btks_savings_pct": 25.0
   },
-  "btks_native_windows_t256": 40994,
+  "btks_native_windows_t256": 41053,
   "asn1_ecn_law_a3": {
     "asn1_module": "BCIR-Model600M",
     "asn1_types": 9,
@@ -36,7 +36,29 @@
     "law_a3_24L_streampack_native_bytes": 7435,
     "law_a3_24L_streampack_der_bytes": 4003,
     "law_a3_c_rail_byte_identical": true,
-    "law_a3_der_to_native_us": 192.63754
+    "law_a3_der_to_native_us": 187.876316
+  },
+  "mxfp6_simd_vs_scalar": {
+    "all_64_codepoints_checked": true,
+    "codepoint_mismatches": 0,
+    "matvec_shape": "67x128",
+    "matvec_bit_diffs": 0,
+    "matvec_max_abs_diff": 0.0,
+    "bit_identical": true
+  },
+  "pytorch_cached_causal_mask": {
+    "PyTorchDense600M_Mini": {
+      "pre_pos": 8,
+      "chunk_len": 6,
+      "max_abs_diff": 5.010515451431274e-07,
+      "passed": true
+    },
+    "PyTorchMoE600M_Mini": {
+      "pre_pos": 8,
+      "chunk_len": 6,
+      "max_abs_diff": 3.3527612686157227e-07,
+      "passed": true
+    }
   },
   "exact_ad": {
     "arch7d_moe": {
@@ -103,7 +125,7 @@
         "decode_1t_2t_bit_diffs": 0,
         "paged_kv_pages_used": 1,
         "paged_kv_data_gen": 32,
-        "coer_route_bytes_per_tok": 24.125
+        "coer_route_bytes_per_tok": 26.75
       }
     }
   },

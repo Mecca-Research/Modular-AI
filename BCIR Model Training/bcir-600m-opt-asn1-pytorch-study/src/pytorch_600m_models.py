@@ -98,13 +98,20 @@ class GQABlock(nn.Module):
         q = _apply_rope(q, cos[:, :, pos : pos + T, :], sin[:, :, pos : pos + T, :])
         k = _apply_rope(k, cos[:, :, pos : pos + T, :], sin[:, :, pos : pos + T, :])
 
+        attn_mask = None
         if kv_cache is not None:
             k_buf, v_buf = kv_cache
             k_buf[:, :, pos : pos + T, :] = k
             v_buf[:, :, pos : pos + T, :] = v
             k_use = k_buf[:, :, : pos + T, :]
             v_use = v_buf[:, :, : pos + T, :]
-            is_causal = T > 1
+            if T > 1 and pos > 0:
+                q_pos = torch.arange(pos, pos + T, device=x.device).unsqueeze(1)
+                k_pos = torch.arange(pos + T, device=x.device).unsqueeze(0)
+                attn_mask = k_pos <= q_pos
+                is_causal = False
+            else:
+                is_causal = T > 1
         else:
             k_use, v_use = k, v
             is_causal = True
@@ -115,7 +122,7 @@ class GQABlock(nn.Module):
         else:
             k_exp, v_exp = k_use, v_use
 
-        o = F.scaled_dot_product_attention(q, k_exp, v_exp, is_causal=is_causal)
+        o = F.scaled_dot_product_attention(q, k_exp, v_exp, attn_mask=attn_mask, is_causal=is_causal)
         o = o.transpose(1, 2).contiguous().view(B, T, D)
         x = x + self.wo(o)
 
@@ -235,13 +242,20 @@ class MoEBlock(nn.Module):
         q = _apply_rope(q, cos[:, :, pos : pos + T, :], sin[:, :, pos : pos + T, :])
         k = _apply_rope(k, cos[:, :, pos : pos + T, :], sin[:, :, pos : pos + T, :])
 
+        attn_mask = None
         if kv_cache is not None:
             k_buf, v_buf = kv_cache
             k_buf[:, :, pos : pos + T, :] = k
             v_buf[:, :, pos : pos + T, :] = v
             k_use = k_buf[:, :, : pos + T, :]
             v_use = v_buf[:, :, : pos + T, :]
-            is_causal = T > 1
+            if T > 1 and pos > 0:
+                q_pos = torch.arange(pos, pos + T, device=x.device).unsqueeze(1)
+                k_pos = torch.arange(pos + T, device=x.device).unsqueeze(0)
+                attn_mask = k_pos <= q_pos
+                is_causal = False
+            else:
+                is_causal = T > 1
         else:
             k_use, v_use = k, v
             is_causal = True
@@ -252,7 +266,7 @@ class MoEBlock(nn.Module):
         else:
             k_exp, v_exp = k_use, v_use
 
-        o = F.scaled_dot_product_attention(q, k_exp, v_exp, is_causal=is_causal)
+        o = F.scaled_dot_product_attention(q, k_exp, v_exp, attn_mask=attn_mask, is_causal=is_causal)
         o = o.transpose(1, 2).contiguous().view(B, T, D)
         x = x + self.wo(o)
 

@@ -24,6 +24,7 @@ from common_600m import (
     DECODE_OPT_HETERO,
     DecodeReport,
     EvalReport,
+    P4Report,
     RESULTS_DIR,
     Stats,
     StepReport,
@@ -34,6 +35,60 @@ from common_600m import (
     peak_rss_mib,
 )
 from pytorch_600m_models import PyTorchDense600M, PyTorchMoE600M, benchmark_pytorch_decode
+
+# Co-gated P4 contract thresholds matching bcir-fp-400m-precision-study:
+P4_MAX_ABS_DCE = 0.04
+P4_MAX_KL_F64 = 0.01
+P4_MIN_TOP1_AGREE = 0.90
+P4_EVAL_TOKENS = 32
+
+
+def _eval_trained_ptq_p4(
+    lib,
+    model_ptr,
+    model_name: str,
+    cfg_lbl: str,
+    val_pool: np.ndarray,
+    policy,
+    test_tokendfa: int,
+) -> tuple[dict, DecodeReport, P4Report]:
+    dr = DecodeReport()
+    seed_arr = np.ascontiguousarray(val_pool[:16], dtype=np.uint32)
+    rc_d = lib.bcir_600m_model_packed_decode_bench(
+        model_ptr, seed_arr.ctypes.data, 16, 0, 16, ctypes.byref(policy), test_tokendfa, None, ctypes.byref(dr)
+    )
+    assert rc_d == 0, f"packed_decode_bench failed rc={rc_d} for {model_name}/{cfg_lbl}"
+
+    p4 = P4Report()
+    inp_p4 = np.ascontiguousarray(val_pool[:P4_EVAL_TOKENS], dtype=np.uint32)
+    tgt_p4 = np.ascontiguousarray(val_pool[1 : P4_EVAL_TOKENS + 1], dtype=np.uint32)
+    rc_p4 = lib.bcir_600m_model_packed_eval_p4(
+        model_ptr, inp_p4.ctypes.data, tgt_p4.ctypes.data, P4_EVAL_TOKENS, ctypes.byref(policy), ctypes.byref(p4)
+    )
+    assert rc_p4 == 0, f"packed_eval_p4 failed rc={rc_p4} for {model_name}/{cfg_lbl}"
+
+    cogated = int(
+        abs(p4.delta_ce) <= P4_MAX_ABS_DCE
+        and p4.mean_kl_vs_f32 <= P4_MAX_KL_F64
+        and p4.top1_agree >= P4_MIN_TOP1_AGREE
+        and p4.n_nonfinite == 0
+        and dr.n_nonfinite == 0
+    )
+    row = {
+        "model": model_name,
+        "format": cfg_lbl,
+        "tok_per_s": float(dr.tok_per_s),
+        "packed_mib": float(dr.packed_total_mib),
+        "ref_ce": float(p4.ref_ce),
+        "cand_ce": float(p4.cand_ce),
+        "delta_ce": float(p4.delta_ce),
+        "kl_vs_f32": float(p4.mean_kl_vs_f32),
+        "top1_agree": float(p4.top1_agree),
+        "top1_match": int(p4.top1_agree >= P4_MIN_TOP1_AGREE),
+        "n_nonfinite": int(p4.n_nonfinite),
+        "p4_cogated_pass": cogated,
+    }
+    return row, dr, p4
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -462,14 +517,13 @@ def run_part_opt() -> dict:
 
     for cfg_lbl, dmode in [("FP32", DECODE_FP32), ("FP16_F16C", DECODE_FP16_F16C), ("BCIRQ8_I8", DECODE_BCIRQ8_I8), ("BCIR_Opt_Hetero", DECODE_OPT_HETERO)]:
         p_d = make_policy(decode_mode=dmode, use_kv_fp16=0 if dmode == DECODE_FP32 else 1, use_paged_kv=1)
-        dr = DecodeReport()
-        lib.bcir_600m_model_packed_decode_bench(m1, val_pool[:16].astype(np.uint32).ctypes.data, 16, 0, 16, ctypes.byref(p_d), 0, None, ctypes.byref(dr))
-        ptq_trained_rows.append({
-            "model": "BCIR-Opt-600M", "format": cfg_lbl, "tok_per_s": float(dr.tok_per_s),
-            "packed_mib": float(dr.packed_total_mib), "kl_vs_f32": float(dr.kl_div_vs_f32),
-            "top1_match": int(dr.top1_match), "p4_cogated_pass": int(dr.kl_div_vs_f32 <= 0.01 and dr.top1_match == 1 and dr.n_nonfinite == 0),
-        })
-        print(f"    [Trained PTQ] BCIR-Opt {cfg_lbl:16s}: {dr.tok_per_s:6.2f} tok/s, KL={dr.kl_div_vs_f32:.2e}, top1={dr.top1_match}", flush=True)
+        row_p4, dr, p4 = _eval_trained_ptq_p4(lib, m1, "BCIR-Opt-600M", cfg_lbl, val_pool, p_d, 0)
+        ptq_trained_rows.append(row_p4)
+        print(
+            f"    [Trained PTQ] BCIR-Opt {cfg_lbl:16s}: {dr.tok_per_s:6.2f} tok/s, "
+            f"dCE={p4.delta_ce:+.4f}, KL={p4.mean_kl_vs_f32:.2e}, top1={100*p4.top1_agree:.1f}%, P4={row_p4['p4_cogated_pass']}",
+            flush=True,
+        )
 
     gen_seqs_m1, gen_tps_m1, gen_samples = [], [], []
     for idx_p, pr in enumerate(prompts):
@@ -613,14 +667,14 @@ def run_part_asn1() -> dict:
         ("ASN1_CHOICE_DynK_m003", DECODE_ASN1_HETERO, dyn_margin, 1),
     ]:
         p_d = make_policy(decode_mode=dmode, dynamic_k_margin=margin, use_asn1_coer_route=coer, use_kv_fp16=1, use_paged_kv=1)
-        dr = DecodeReport()
-        lib.bcir_600m_model_packed_decode_bench(m2, val_pool[:16].astype(np.uint32).ctypes.data, 16, 0, 16, ctypes.byref(p_d), 1, None, ctypes.byref(dr))
-        ptq_trained_rows.append({
-            "model": "BCIR-ASN1-600M", "format": cfg_lbl, "tok_per_s": float(dr.tok_per_s),
-            "packed_mib": float(dr.packed_total_mib), "kl_vs_f32": float(dr.kl_div_vs_f32),
-            "top1_match": int(dr.top1_match), "p4_cogated_pass": int(dr.kl_div_vs_f32 <= 0.01 and dr.top1_match == 1 and dr.n_nonfinite == 0),
-        })
-        print(f"    [Trained PTQ] BCIR-ASN1 {cfg_lbl:22s}: {dr.tok_per_s:6.2f} tok/s, KL={dr.kl_div_vs_f32:.2e}, top1={dr.top1_match}, k1={100*dr.k1_skip_frac:.1f}%, COER={dr.coer_route_bytes_per_tok:.1f}B", flush=True)
+        row_p4, dr, p4 = _eval_trained_ptq_p4(lib, m2, "BCIR-ASN1-600M", cfg_lbl, val_pool, p_d, 1)
+        ptq_trained_rows.append(row_p4)
+        print(
+            f"    [Trained PTQ] BCIR-ASN1 {cfg_lbl:22s}: {dr.tok_per_s:6.2f} tok/s, "
+            f"dCE={p4.delta_ce:+.4f}, KL={p4.mean_kl_vs_f32:.2e}, top1={100*p4.top1_agree:.1f}%, "
+            f"P4={row_p4['p4_cogated_pass']}, k1={100*dr.k1_skip_frac:.1f}%, COER={dr.coer_route_bytes_per_tok:.1f}B",
+            flush=True,
+        )
 
     gen_seqs_m2, gen_tps_m2, gen_samples = [], [], []
     dfa_ok, dfa_tot = 0, 0

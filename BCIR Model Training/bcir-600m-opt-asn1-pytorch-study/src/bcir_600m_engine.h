@@ -261,6 +261,27 @@ int bcir_600m_model_generate(const bcir_600m_model_t *m,
                              uint32_t *out_tokens,
                              double *out_tok_per_s);
 
+typedef struct {
+    double ref_ce;
+    double cand_ce;
+    double delta_ce;
+    double mean_kl_vs_f32;
+    double max_logit_abs_diff;
+    double top1_agree;
+    uint64_t n_nonfinite;
+} bcir_600m_p4_report_t;
+
+int bcir_600m_verify_mxfp6_simd_vs_scalar(uint32_t *out_codepoint_diffs,
+                                          uint32_t *out_matvec_bit_diffs,
+                                          float *out_matvec_max_abs_diff);
+
+int bcir_600m_model_packed_eval_p4(const bcir_600m_model_t *m,
+                                   const uint32_t *tokens,
+                                   const uint32_t *targets,
+                                   uint32_t seq_len,
+                                   const bcir_600m_policy_t *policy,
+                                   bcir_600m_p4_report_t *out_report);
+
 int bcir_600m_model_layer_sensitivity(const bcir_600m_model_t *m,
                                       const uint32_t *tokens,
                                       uint32_t seq_len,
