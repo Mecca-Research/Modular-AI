@@ -53,9 +53,13 @@ def main() -> None:
             q8_bf16_mib = (np_tot * 8.05) / (1024.0 ** 2)
             q8_muon_mib = (np_tot * 7.04) / (1024.0 ** 2)
             ada_bf16_mib = (np_tot * 6.016) / (1024.0 ** 2)
-            # COMP-1 analytic deploy footprint: BCIRQ8 on non-MLP + Dual-SVID (~1.16 bpw w/ rank-16) on MLP
+            # Exact physical 2-bitmap Dual-SVID + FP16 scales + IWI5 gamma on MLP + BCIRQ8 v1 (8.50 bpw) on non-MLP
             non_mlp = np_tot - m.mlp_params
-            comp1_bytes = (non_mlp * 8.5 / 8.0) + (m.mlp_params * 1.16 / 8.0)
+            d_i, ff_i, L_i = int(sp.d), int(sp.ff), int(sp.layers)
+            mlp_mat_bytes = 2 * ((ff_i * d_i + 7) // 8) + (2 * (ff_i + d_i) + 2) * 2
+            comp1_mlp_bytes = L_i * 3 * mlp_mat_bytes
+            comp1_other_bytes = non_mlp + 2 * ((non_mlp + 31) // 32)
+            comp1_bytes = comp1_mlp_bytes + comp1_other_bytes
             comp1_mib = comp1_bytes / (1024.0 ** 2)
             s64k_mib = (m.rec_state_bytes + m.kv_bytes_per_tok * 65536) / (1024.0 ** 2)
             s128k_mib = (m.rec_state_bytes + m.kv_bytes_per_tok * 131072) / (1024.0 ** 2)

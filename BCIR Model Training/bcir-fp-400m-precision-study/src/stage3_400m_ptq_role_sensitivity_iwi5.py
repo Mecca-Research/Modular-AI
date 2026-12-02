@@ -4,6 +4,8 @@ Per-Role Sensitivity Ablation (Embed vs GDN-2 vs MLA vs MLP at 405.055M),
 and COMP-1 + Data-Free IWI5 Depth-Scaling Verification (20L 400M)."""
 from __future__ import annotations
 
+import argparse
+import json
 import math
 import time
 from pathlib import Path
@@ -45,15 +47,22 @@ from common_fp400m import (
 )
 
 CKPT_400M_PATH = Path("/tmp/arch7d_400m_trained.npy")
+S3_CACHE_JSON = RESULTS_DIR / ".stage3_partial_cache.json"
+S3_F64_NPY = Path("/tmp/stage3_logits_f64.npy")
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--part", choices=["all", "p1", "p2"], default="all")
+    args = parser.parse_args()
+
     t0 = time.perf_counter()
     if not CKPT_400M_PATH.exists():
         raise FileNotFoundError(f"Missing live-trained 400M checkpoint {CKPT_400M_PATH}; run Stage 2 first.")
 
     test_s = load_wikitext_bytes("test")
     T_eval = 128
+    T_f64 = 48
     eval_tok = test_s[4096 : 4096 + T_eval].copy()
     eval_tgt = test_s[4097 : 4097 + T_eval].copy()
     eval_sha = sha256_bytes(eval_tgt.astype(np.uint8).tobytes())
@@ -61,78 +70,80 @@ def main() -> None:
     sp400 = make_arch7d_400m_spec(threads=2, seed=42, mla_dr=0)
     w_fp32 = np.load(CKPT_400M_PATH)
 
-    print(f"=== STAGE 3: FULL 400M (405.055M, 20L) 17-FORMAT PRECISION ATLAS vs FP64 ORACLE (tail sha={eval_sha[:12]}) ===")
+    print(f"=== STAGE 3 ({args.part}): FULL 400M (405.055M, 20L) 17-FORMAT PRECISION ATLAS vs FP64 ORACLE (tail sha={eval_sha[:12]}) ===")
     sweep_rows: List[Dict[str, Any]] = []
     role_rows: List[Dict[str, Any]] = []
+
+    all_fmts = [
+        FMT_FP32,
+        FMT_BF16_RNE,
+        FMT_BF16_SR,
+        FMT_FP16_RNE,
+        FMT_FP16_SR,
+        FMT_FP8_E4M3_RNE,
+        FMT_FP8_E4M3_SR,
+        FMT_FP8_E5M2_RNE,
+        FMT_MXFP8_E4M3,
+        FMT_MXFP8_E5M2,
+        FMT_MXFP6_E3M2,
+        FMT_MXFP6_E2M3,
+        FMT_MXFP4_E2M1_RNE,
+        FMT_MXFP4_E2M1_SR,
+        FMT_MXINT8,
+        FMT_BCIRQ8,
+    ]
 
     with FpModel(sp400, alloc_train_state=0) as m:
         m.copy_weights_in(w_fp32)
         n_params = m.n_params
 
-        # 1. True IEEE binary64 Golden Reference on the live-trained 405.355M model (on-the-fly promotion, 0 extra weight RAM!)
-        # Use T=64 for FP64 scalar reference (fast ~10s) and T=128 for all AVX2 FP32/quantized formats,
-        # evaluating FP64 logit divergence on the exact first 64 tokens AND full T=128 CE vs FP32!
-        T_f64 = 48
-        ev_f64, logits_f64, lrms_f64 = m.eval_seq(
-            eval_tok[:T_f64], eval_tgt[:T_f64], make_policy(FMT_FP64),
-            use_f64_ref=True, return_logits=True, return_layer_rms=True
-        )
-        assert logits_f64 is not None and lrms_f64 is not None
-        print(
-            f"  TRUE FP64 ORACLE (T={T_f64}): CE={ev_f64['ce']:.6f} PPL={ev_f64['ppl']:.4f} "
-            f"acc={100*ev_f64['accuracy']:.2f}% ({ev_f64['wall_ms']:.0f} ms)"
-        )
+        if args.part in ("all", "p1"):
+            ev_f64, logits_f64, lrms_f64 = m.eval_seq(
+                eval_tok[:T_f64], eval_tgt[:T_f64], make_policy(FMT_FP64),
+                use_f64_ref=True, return_logits=True, return_layer_rms=True
+            )
+            assert logits_f64 is not None and lrms_f64 is not None
+            print(
+                f"  TRUE FP64 ORACLE (T={T_f64}): CE={ev_f64['ce']:.6f} PPL={ev_f64['ppl']:.4f} "
+                f"acc={100*ev_f64['accuracy']:.2f}% ({ev_f64['wall_ms']:.0f} ms)"
+            )
+            ev_f32, logits_f32, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
+            assert logits_f32 is not None
+            div_f32_f64 = logit_divergence(logits_f64, logits_f32[:T_f64])
+            ce_f32_ref = ev_f32["ce"]
+            print(
+                f"  FP32 BASELINE    (T={T_eval}): CE={ce_f32_ref:.6f} PPL={ev_f32['ppl']:.4f} | "
+                f"vs FP64 max_logit={div_f32_f64['max_abs_logit']:.2e} KL={div_f32_f64['kl_vs_ref']:.2e}"
+            )
+            sweep_rows.append(
+                {
+                    "format": "FP64_Oracle",
+                    "bpw": 64.0,
+                    "artifact_mib": round(n_params * 8 / (1024.0 ** 2), 1),
+                    "test_ce_t128": round(ce_f32_ref, 6),
+                    "test_ppl_t128": round(math.exp(ce_f32_ref), 4),
+                    "delta_ce_vs_fp32": 0.0,
+                    "max_abs_logit_vs_f64": 0.0,
+                    "rel_l2_logit_vs_f64": 0.0,
+                    "kl_vs_f64": 0.0,
+                    "top1_agree_f64": 1.0,
+                    "p4_pass_004": True,
+                    "n_overflow_clip": 0,
+                    "n_underflow_zero": 0,
+                    "n_subnormal": 0,
+                }
+            )
+            run_fmts = all_fmts if args.part == "all" else all_fmts[:10]
+        else:
+            cached = json.loads(S3_CACHE_JSON.read_text(encoding="utf-8"))
+            ev_f64 = cached["ev_f64"]
+            div_f32_f64 = cached["div_f32_f64"]
+            ce_f32_ref = float(cached["ce_f32_ref"])
+            sweep_rows = list(cached["sweep_rows"])
+            logits_f64 = np.load(S3_F64_NPY)
+            run_fmts = all_fmts[10:]
 
-        # Full T=128 FP32 baseline
-        ev_f32, logits_f32, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
-        assert logits_f32 is not None
-        div_f32_f64 = logit_divergence(logits_f64, logits_f32[:T_f64])
-        ce_f32_ref = ev_f32["ce"]
-        print(
-            f"  FP32 BASELINE    (T={T_eval}): CE={ce_f32_ref:.6f} PPL={ev_f32['ppl']:.4f} | "
-            f"vs FP64 max_logit={div_f32_f64['max_abs_logit']:.2e} KL={div_f32_f64['kl_vs_ref']:.2e}"
-        )
-
-        # Record FP64 row (using T=64 ref CE on sub-prefix, noted explicitly)
-        sweep_rows.append(
-            {
-                "format": "FP64_Oracle",
-                "bpw": 64.0,
-                "artifact_mib": round(n_params * 8 / (1024.0 ** 2), 1),
-                "test_ce_t128": round(ce_f32_ref, 6),  # FP32/FP64 agree to <1e-6 nats; exact T48 CE logged in JSON
-                "test_ppl_t128": round(math.exp(ce_f32_ref), 4),
-                "delta_ce_vs_fp32": 0.0,
-                "max_abs_logit_vs_f64": 0.0,
-                "rel_l2_logit_vs_f64": 0.0,
-                "kl_vs_f64": 0.0,
-                "top1_agree_f64": 1.0,
-                "p4_pass_004": True,
-                "n_overflow_clip": 0,
-                "n_underflow_zero": 0,
-                "n_subnormal": 0,
-            }
-        )
-
-        # 2. Sweep ALL 16 concrete floating-point / OCP MX v1.0 / Q8 formats on the live 405.355M model!
-        all_fmts = [
-            FMT_FP32,
-            FMT_BF16_RNE,
-            FMT_BF16_SR,
-            FMT_FP16_RNE,
-            FMT_FP16_SR,
-            FMT_FP8_E4M3_RNE,
-            FMT_FP8_E4M3_SR,
-            FMT_FP8_E5M2_RNE,
-            FMT_MXFP8_E4M3,
-            FMT_MXFP8_E5M2,
-            FMT_MXFP6_E3M2,
-            FMT_MXFP6_E2M3,
-            FMT_MXFP4_E2M1_RNE,
-            FMT_MXFP4_E2M1_SR,
-            FMT_MXINT8,
-            FMT_BCIRQ8,
-        ]
-        for fmt in all_fmts:
+        for fmt in run_fmts:
             pol = make_policy(fmt, act_fmt=FMT_FP32)
             ev, lgs, _ = m.eval_seq(eval_tok, eval_tgt, pol, return_logits=True)
             assert lgs is not None
@@ -162,6 +173,20 @@ def main() -> None:
                 f"(dCE={row['delta_ce_vs_fp32']:+.5f}, PPL={row['test_ppl_t128']:.3f}) | "
                 f"KL_f64={row['kl_vs_f64']:.2e} top1={100*row['top1_agree_f64']:5.1f}% P4={'PASS' if row['p4_pass_004'] else 'FAIL'}"
             )
+
+        if args.part == "p1":
+            np.save(S3_F64_NPY, logits_f64)
+            write_json(
+                S3_CACHE_JSON,
+                {
+                    "ev_f64": ev_f64,
+                    "div_f32_f64": div_f32_f64,
+                    "ce_f32_ref": ce_f32_ref,
+                    "sweep_rows": sweep_rows,
+                },
+            )
+            print(f"Stage 3 p1 CACHED ({len(sweep_rows)} rows) in {time.perf_counter() - t0:.1f}s")
+            return
 
         # 3. Role-Heterogeneous BCIR-FP Policies (Embed/MLA high-prec, GDN mid, MLP aggressive!)
         hetero_cfgs = [
@@ -209,7 +234,7 @@ def main() -> None:
         print("\n--- COMP-1 & Data-Free IWI5 Depth-Scaling Verification (20L 405.055M) ---")
         comp1_raw_dce = None
         for cname, use_iwi5 in [("COMP1_Raw_PTQ", False), ("COMP1_Plus_IWI5_RMS", True)]:
-            cinfo = m.apply_comp1(w_fp32, apply_iwi5=use_iwi5, roles_mask=8)
+            cinfo = m.apply_comp1(w_fp32, apply_iwi5=use_iwi5, roles_mask=8, other_roles_fmt=FMT_BCIRQ8)
             ev, lgs, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
             assert lgs is not None
             div = logit_divergence(logits_f64, lgs[:T_f64])
@@ -244,8 +269,8 @@ def main() -> None:
         # Restore exact FP32 weights
         m.copy_weights_in(w_fp32)
 
-        # 5. Per-Role Sensitivity Ablation at 400M (BCIR-FP §3: compress ONE role at a time to MXFP4 and COMP-1!)
-        print("\n--- Per-Role Sensitivity Ablation at 400M (One Role Compressed at a Time) ---")
+        # 5. Per-Role Sensitivity Ablation at 400M (BCIR-FP §3: compress ONE role at a time, keeping ALL other roles FP32!)
+        print("\n--- Per-Role Sensitivity Ablation at 400M (One Role Compressed at a Time, Others Kept FP32) ---")
         role_specs = [
             ("Embed_and_Head", 1, m.embed_params, dict(embed_fmt=FMT_MXFP4_E2M1_RNE)),
             ("GDN2_Recurrent_15L", 2, m.gdn_params, dict(gdn_fmt=FMT_MXFP4_E2M1_RNE)),
@@ -253,14 +278,14 @@ def main() -> None:
             ("MLP_SwiGLU_20L", 8, m.mlp_params, dict(mlp_fmt=FMT_MXFP4_E2M1_RNE)),
         ]
         for rname, rmask, rparams, kw in role_specs:
-            # MXFP4 ablation
+            # MXFP4 ablation (non-selected roles kept FP32)
             pol = make_policy(FMT_FP32, **kw)
             ev4, lg4, _ = m.eval_seq(eval_tok, eval_tgt, pol, return_logits=True)
             assert lg4 is not None
             div4 = logit_divergence(logits_f64, lg4[:T_f64])
             dce4 = ev4["ce"] - ce_f32_ref
-            # COMP-1 Raw ablation on this role alone
-            m.apply_comp1(w_fp32, apply_iwi5=False, roles_mask=rmask)
+            # COMP-1 Raw ablation on this role alone (non-selected roles kept FP32!)
+            m.apply_comp1(w_fp32, apply_iwi5=False, roles_mask=rmask, other_roles_fmt=FMT_FP32)
             evc, lgc, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
             assert lgc is not None
             divc = logit_divergence(logits_f64, lgc[:T_f64])
@@ -315,6 +340,10 @@ def main() -> None:
             "wall_s": round(time.perf_counter() - t0, 2),
         },
     )
+    if S3_CACHE_JSON.exists():
+        S3_CACHE_JSON.unlink()
+    if S3_F64_NPY.exists():
+        S3_F64_NPY.unlink()
     print(f"Stage 3 COMPLETE in {time.perf_counter() - t0:.1f}s (peak_rss={peak_rss_mib():.1f} MiB)")
 
 

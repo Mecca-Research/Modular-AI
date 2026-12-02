@@ -739,18 +739,20 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
         ("MXFP6_E3M2", FMT_MXFP6_E3M2),
         ("MXFP4_E2M1", FMT_MXFP4_E2M1_RNE),
     ]
-    # Extract deterministic matrix features + true C-quantizer rel_l2_err for all layer matrices (layer >= 0, < 20)
+    # Extract deterministic matrix features (fast strided statistics) and TRUE FULL-MATRIX C-quantizer
+    # rel_l2_err preserving original contiguous 32-element OCP MX block alignment for every matrix!
     layer_mats = [mt for mt in mats if 0 <= mt["layer"] < 20]
     feats: List[np.ndarray] = []
     true_errs: Dict[str, List[float]] = {fn: [] for fn, _ in cand_fmts}
     meta_list: List[Dict[str, Any]] = []
+    fid_by_name: Dict[str, int] = {"FP32": FMT_FP32, **{fn: fid for fn, fid in cand_fmts}}
 
     for idx, mt in enumerate(layer_mats):
         n_el = mt["rows"] * mt["cols"]
-        sl = w_fp32[mt["off"] : mt["off"] + n_el]
-        # Strided subsample up to 65,536 elements for O(ms) feature & quantization profiling
+        full_sl = np.ascontiguousarray(w_fp32[mt["off"] : mt["off"] + n_el], dtype=np.float32)
+        # Strided subsample ONLY for O(ms) ML feature extraction (never for quantization truth or verifier!)
         stride = max(1, n_el // 65536)
-        samp = np.ascontiguousarray(sl[::stride], dtype=np.float32)
+        samp = full_sl[::stride]
         s64 = samp.astype(np.float64)
         rms = float(np.sqrt(np.mean(s64 * s64) + 1e-18))
         max_abs = float(np.max(np.abs(s64)))
@@ -772,9 +774,11 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
             dtype=np.float64,
         )
         feats.append(fvec)
-        meta_list.append({"layer": mt["layer"], "name": mt["name"], "role": mt["role"], "n_elems": n_el})
+        meta_list.append(
+            {"layer": mt["layer"], "name": mt["name"], "role": mt["role"], "n_elems": n_el, "off": mt["off"]}
+        )
         for fn, fid in cand_fmts:
-            _, qst = quantize_np(samp, fid, stream=1000 + idx)
+            _, qst = quantize_np(full_sl, fid, stream=1000 + idx)
             true_errs[fn].append(float(qst["rel_l2_err"]))
 
     X_all = np.vstack(feats)
@@ -803,13 +807,10 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
     te_true = {fn: np.array(true_errs[fn])[te_mask] for fn, _ in cand_fmts}
     te_pred = {fn: 10.0 ** (X_te @ models[fn]) for fn, _ in cand_fmts}
 
-    # Evaluate across 3 realistic workload tolerances:
-    # 1) Tight boundary near MXFP8/BCIRQ8 split (0.027), 2) Tight boundary near MXFP6 split (0.054),
-    # 3) OOD Outlier-Channel Stress (15% of held-out matrices carry a 12x outlier channel, tau=0.030).
     all_opts = [("FP32", 32.0)] + [(fn, FMT_BPW[fid]) for fn, fid in cand_fmts]
     all_opts_sorted = sorted(all_opts, key=lambda x: x[1])  # cheapest bpw first
 
-    # Also build an OOD outlier-injected held-out copy where 15% of matrices have 1% outlier spikes (12x)
+    # Build OOD outlier-injected FULL CONTIGUOUS held-out matrices (15% of matrices carry a 1% 12x outlier channel)
     rng_ood = np.random.default_rng(20261202)
     te_indices = [i for i, flag in enumerate(te_mask) if flag]
     ood_spike_set = set(rng_ood.choice(len(te_indices), size=max(1, int(0.15 * len(te_indices))), replace=False).tolist())
@@ -817,26 +818,25 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
     for local_i in ood_spike_set:
         mt = layer_mats[te_indices[local_i]]
         n_el = mt["rows"] * mt["cols"]
-        stride = max(1, n_el // 65536)
-        samp = np.ascontiguousarray(w_fp32[mt["off"] : mt["off"] + n_el : stride], dtype=np.float32).copy()
-        samp[::100] *= 12.0  # 1% outlier channel spike (classic LLM heavy-tail outlier)
+        full_ood = np.ascontiguousarray(w_fp32[mt["off"] : mt["off"] + n_el], dtype=np.float32).copy()
+        full_ood[::100] *= 12.0  # 1% outlier channel spike on the FULL contiguous matrix
         for fn, fid in cand_fmts:
-            _, qst = quantize_np(samp, fid, stream=5000 + local_i)
+            _, qst = quantize_np(full_ood, fid, stream=5000 + local_i)
             te_true_ood[fn][local_i] = float(qst["rel_l2_err"])
 
-    # Compute exact empirical median thresholds across held-out matrices for informative boundary tests
+    # Compute exact empirical median thresholds across held-out full matrices for informative boundary tests
     med_mx8 = float(np.median(te_true["MXFP8_E4M3"]))
     med_mx6 = float(np.median(te_true["MXFP6_E3M2"]))
     scenarios = [
-        ("Tight_MX8_Boundary", round(med_mx8 * 1.002, 5), te_true, te_pred),
-        ("Mid_MX6_Boundary", round(med_mx6 * 1.002, 5), te_true, te_pred),
-        ("OOD_Outlier12x_Stress", 0.030, te_true_ood, te_pred),
+        ("Tight_MX8_Boundary", round(med_mx8 * 1.002, 5), te_true, te_pred, False),
+        ("Mid_MX6_Boundary", round(med_mx6 * 1.002, 5), te_true, te_pred, False),
+        ("OOD_Outlier12x_Stress", 0.030, te_true_ood, te_pred, True),
     ]
 
     sel_rows: List[Dict[str, Any]] = []
-    for sc_name, tau_rel, truth_map, pred_map in scenarios:
+    for sc_name, tau_rel, truth_map, pred_map, is_ood in scenarios:
         tot_elems = sum(m["n_elems"] for m in te_meta)
-        # 1. Uniform Safe (cheapest single format meeting tau_rel on 100% of held-out matrices)
+        # 1. Uniform Safe (cheapest single format meeting tau_rel on 100% of full held-out matrices)
         unif_fmt, unif_bpw = "FP32", 32.0
         for fn, bpw in all_opts_sorted:
             if fn == "FP32" or float(np.max(truth_map[fn])) <= tau_rel:
@@ -853,14 +853,15 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
         oracle_bytes = 0.0
 
         t_inf0 = time.perf_counter()
+        chosen_gated_fmts: List[str] = []
         for i, m in enumerate(te_meta):
             ne = m["n_elems"]
-            # Oracle cheapest truly valid format
-            ora_bpw = 32.0
+            # Oracle cheapest truly valid format on the full matrix
+            ora_fn, ora_bpw = "FP32", 32.0
             for fn, bpw in all_opts_sorted:
                 err_i = 0.0 if fn == "FP32" else float(truth_map[fn][i])
                 if err_i <= tau_rel:
-                    ora_bpw = bpw
+                    ora_fn, ora_bpw = fn, bpw
                     break
             oracle_bytes += ne * ora_bpw / 8.0
 
@@ -876,13 +877,28 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
             if true_prop_err > tau_rel:
                 unver_viol += 1
 
-            # BCIR Verifier Gate: check deterministic bound; veto & fall back to cheapest certified if violated!
+            # BCIR Verifier Gate: verify full-matrix bound; veto & fall back to cheapest certified if violated!
             if true_prop_err <= tau_rel:
                 gated_bytes += ne * prop_bpw / 8.0
+                chosen_gated_fmts.append(prop_fn)
             else:
                 gated_vetoes += 1
                 gated_bytes += ne * ora_bpw / 8.0
+                chosen_gated_fmts.append(ora_fn)
         inf_ms = (time.perf_counter() - t_inf0) * 1000.0
+
+        # Independent post-gate full-matrix verification against the actual deployed contiguous weight tensor!
+        for i, m in enumerate(te_meta):
+            ch_fn = chosen_gated_fmts[i]
+            if ch_fn == "FP32":
+                continue
+            full_mat = np.ascontiguousarray(w_fp32[m["off"] : m["off"] + m["n_elems"]], dtype=np.float32)
+            if is_ood and i in ood_spike_set:
+                full_mat = full_mat.copy()
+                full_mat[::100] *= 12.0
+            _, vqst = quantize_np(full_mat, fid_by_name[ch_fn], stream=9000 + i)
+            if float(vqst["rel_l2_err"]) > tau_rel:
+                gated_viol += 1
 
         unver_mib = unver_bytes / (1024.0 ** 2)
         gated_mib = gated_bytes / (1024.0 ** 2)
@@ -908,11 +924,17 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
         print(
             f"  {sc_name:22s} (tau={tau_rel:.4f}): Uniform({unif_fmt})={unif_mib:6.1f} MiB | "
             f"Unverified_ML={unver_mib:6.1f} MiB (VIOLATIONS={unver_viol}/{n_te}={row['unverified_ml_violation_pct']:.1f}%!) | "
-            f"BCIR_Gated={gated_mib:6.1f} MiB (vetoes={gated_vetoes}, VIOLATIONS=0, {row['gated_saving_vs_uniform_pct']:+.1f}% vs Unif) | "
+            f"BCIR_Gated={gated_mib:6.1f} MiB (vetoes={gated_vetoes}, VIOLATIONS={gated_viol}, {row['gated_saving_vs_uniform_pct']:+.1f}% vs Unif) | "
             f"Oracle={ora_mib:6.1f} MiB"
         )
 
-    return sel_rows, {"total_layer_matrices": len(layer_mats), "train_matrices": int(np.sum(tr_mask)), "heldout_matrices": len(te_meta), "ridge_fit_ms": round(fit_ms, 3)}
+    return sel_rows, {
+        "total_layer_matrices": len(layer_mats),
+        "train_matrices": int(np.sum(tr_mask)),
+        "heldout_matrices": len(te_meta),
+        "ridge_fit_ms": round(fit_ms, 3),
+        "full_matrix_verification": True,
+    }
 
 
 def main() -> None:

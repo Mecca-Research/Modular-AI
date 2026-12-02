@@ -79,7 +79,7 @@ def run_400m_live_frontier(
     T = 32
     n_steps_cmp = 4
     n_steps_ref = 12
-    lr = 3.0e-4
+    lr = 1.5e-5
     eval_tok = test_s[4096 : 4096 + 64].copy()
     eval_tgt = test_s[4097 : 4097 + 64].copy()
     batches_ref = make_slices(train_s, n_steps_ref, T, seed=202612)
@@ -258,8 +258,8 @@ def run_10m_multiseed_trajectories(
     T = 128
     n_steps = 20
     seeds = [42, 137]
-    lr_max = 8.0e-4
-    lr_min = 8.0e-5
+    lr_max = 4.0e-4
+    lr_min = 4.0e-5
     eval_tok = test_s[16384 : 16384 + 256].copy()
     eval_tgt = test_s[16385 : 16385 + 256].copy()
 
@@ -320,20 +320,27 @@ def run_10m_multiseed_trajectories(
                 ce_eqtime = None
                 st_eqtime = n_steps
                 for st in range(n_steps):
+                    prev_w = m.copy_weights_out() if (fp32_wall_budget_s is not None and ce_eqtime is None) else None
                     tok, tgt = batches[st]
                     lr_st = lr_min + 0.5 * (lr_max - lr_min) * (1.0 + math.cos(math.pi * st / max(1, n_steps - 1)))
                     sr = m.train_step(tok, tgt, lr_st, 0.01, 1.0, pol_fn(st), layer_fmts=lfmts)
                     step_ms.append(sr["wall_ms"])
-                    cum_s += sr["wall_ms"] / 1000.0
+                    next_cum_s = cum_s + sr["wall_ms"] / 1000.0
                     ovf_tot += int(sr["n_overflow_clip"])
                     uf_tot += int(sr["n_underflow_zero"])
                     sub_tot += int(sr["n_subnormal"])
                     nf_tot += int(sr["n_nonfinite"])
                     apt_tot += int(sr["n_apt_upgrades"])
-                    if fp32_wall_budget_s is not None and ce_eqtime is None and cum_s >= fp32_wall_budget_s:
+                    if fp32_wall_budget_s is not None and ce_eqtime is None and next_cum_s > fp32_wall_budget_s:
+                        # Evaluate the LAST checkpoint whose cumulative time is strictly <= fp32_wall_budget_s
+                        cur_w = m.copy_weights_out()
+                        assert prev_w is not None
+                        m.copy_weights_in(prev_w)
                         ev_t, _, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32))
                         ce_eqtime = ev_t["ce"]
-                        st_eqtime = st + 1
+                        st_eqtime = st
+                        m.copy_weights_in(cur_w)
+                    cum_s = next_cum_s
                 if pname == "FP32_Ref" and fp32_wall_budget_s is None:
                     fp32_wall_budget_s = cum_s
                     cache["fp32_10m_wall_budget_s"] = fp32_wall_budget_s
@@ -435,7 +442,11 @@ def finalize_outputs(cache: Dict[str, Any], wall_s: float) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=["all", "400m_a", "400m_b", "400m_c", "10m_a", "10m_b"], default="all")
+    parser.add_argument(
+        "--part",
+        choices=["all", "400m_a", "400m_b", "400m_c", "400m_d1", "400m_d2", "400m_e", "10m_a", "10m_b", "10m_b1", "10m_b2"],
+        default="all",
+    )
     args = parser.parse_args()
 
     t0 = time.perf_counter()
@@ -448,15 +459,24 @@ def main() -> None:
         run_10m_multiseed_trajectories(train_s, test_s, cache, None)
         finalize_outputs(cache, time.perf_counter() - t0)
     elif args.part == "400m_a":
-        run_400m_live_frontier(train_s, test_s, cache, [0, 1, 2, 3], include_gqa=False)
+        run_400m_live_frontier(train_s, test_s, cache, [0, 1], include_gqa=False)
     elif args.part == "400m_b":
-        run_400m_live_frontier(train_s, test_s, cache, [4, 5, 6], include_gqa=False)
+        run_400m_live_frontier(train_s, test_s, cache, [2, 3], include_gqa=False)
     elif args.part == "400m_c":
-        run_400m_live_frontier(train_s, test_s, cache, [7, 8], include_gqa=True)
+        run_400m_live_frontier(train_s, test_s, cache, [4, 5], include_gqa=False)
+    elif args.part == "400m_d1":
+        run_400m_live_frontier(train_s, test_s, cache, [6], include_gqa=False)
+    elif args.part == "400m_d2":
+        run_400m_live_frontier(train_s, test_s, cache, [7], include_gqa=False)
+    elif args.part == "400m_e":
+        run_400m_live_frontier(train_s, test_s, cache, [8], include_gqa=True)
     elif args.part == "10m_a":
         run_10m_multiseed_trajectories(train_s, test_s, cache, list(range(0, 7)))
-    elif args.part == "10m_b":
-        run_10m_multiseed_trajectories(train_s, test_s, cache, list(range(7, 14)))
+    elif args.part == "10m_b1":
+        run_10m_multiseed_trajectories(train_s, test_s, cache, list(range(7, 11)))
+    elif args.part in ("10m_b", "10m_b2"):
+        rng_i = list(range(7, 14)) if args.part == "10m_b" else list(range(11, 14))
+        run_10m_multiseed_trajectories(train_s, test_s, cache, rng_i)
         if len(cache.get("rows_400m", {})) >= 10 and len(cache.get("rows_10m_map", {})) >= 14:
             finalize_outputs(cache, time.perf_counter() - t0)
 

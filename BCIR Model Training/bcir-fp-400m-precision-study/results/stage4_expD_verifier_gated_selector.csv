@@ -1,4 +1,4 @@
 scenario,tau_rel_l2,heldout_matrices,uniform_safe_fmt,uniform_safe_mib,unverified_ml_mib,unverified_ml_violations,unverified_ml_violation_pct,verifier_gated_mib,verifier_gated_vetoes,verifier_gated_violations,oracle_min_mib,gated_saving_vs_uniform_pct,selector_infer_ms
-Tight_MX8_Boundary,0.03114,100,BCIRQ8_v1,201.23,197.9,26,26.0,199.3,26,0,198.18,0.96,0.27
-Mid_MX6_Boundary,0.05461,100,MXFP8_E4M3,195.31,160.76,27,27.0,173.25,27,0,164.48,11.29,0.45
-OOD_Outlier12x_Stress,0.03,100,BCIRQ8_v1,201.23,201.23,2,2.0,201.23,2,0,200.63,0.0,0.329
+Tight_MX8_Boundary,0.03122,100,BCIRQ8_v1,201.23,197.65,11,11.0,197.98,11,0,196.07,1.61,0.279
+Mid_MX6_Boundary,0.05464,100,MXFP8_E4M3,195.31,151.12,7,7.0,151.38,7,0,148.22,22.49,0.232
+OOD_Outlier12x_Stress,0.03,100,BCIRQ8_v1,201.23,201.23,2,2.0,201.23,2,0,200.63,0.0,0.314

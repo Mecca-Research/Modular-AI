@@ -368,10 +368,13 @@ def get_lib() -> ct.CDLL:
     lib.bcir_fp_model_copy_weights_out.restype = ct.c_int
     lib.bcir_fp_model_copy_weights_in.argtypes = [ct.c_void_p, ct.POINTER(ct.c_float), ct.c_size_t]
     lib.bcir_fp_model_copy_weights_in.restype = ct.c_int
+    lib.bcir_fp_model_copy_grads_out.argtypes = [ct.c_void_p, ct.POINTER(ct.c_float), ct.c_size_t]
+    lib.bcir_fp_model_copy_grads_out.restype = ct.c_int
 
     lib.bcir_fp_model_apply_comp1_ptq.argtypes = [
         ct.c_void_p,
         ct.POINTER(ct.c_float),
+        ct.c_int,
         ct.c_int,
         ct.c_int,
         ct.POINTER(ct.c_double),
@@ -568,6 +571,15 @@ class FpModel:
         if rc != 0:
             raise RuntimeError(f"copy_weights_in rc={rc}")
 
+    def copy_grads_out(self) -> np.ndarray:
+        arr = np.empty(self.n_params, dtype=np.float32)
+        rc = self.lib.bcir_fp_model_copy_grads_out(
+            self.ptr, arr.ctypes.data_as(ct.POINTER(ct.c_float)), self.n_params
+        )
+        if rc != 0:
+            raise RuntimeError(f"copy_grads_out rc={rc}")
+        return arr
+
     def eval_seq(
         self,
         tokens: np.ndarray,
@@ -635,7 +647,12 @@ class FpModel:
         return {f: getattr(rep, f) for f, _ in StepReport._fields_}
 
     def apply_comp1(
-        self, src_fp32: np.ndarray, *, apply_iwi5: bool = False, roles_mask: int = 8
+        self,
+        src_fp32: np.ndarray,
+        *,
+        apply_iwi5: bool = False,
+        roles_mask: int = 8,
+        other_roles_fmt: int = FMT_BCIRQ8,
     ) -> Dict[str, float]:
         src = np.ascontiguousarray(src_fp32, dtype=np.float32)
         mib, bpw, gam = ct.c_double(0.0), ct.c_double(0.0), ct.c_double(1.0)
@@ -644,6 +661,7 @@ class FpModel:
             src.ctypes.data_as(ct.POINTER(ct.c_float)),
             1 if apply_iwi5 else 0,
             int(roles_mask),
+            int(other_roles_fmt),
             ct.byref(mib),
             ct.byref(bpw),
             ct.byref(gam),

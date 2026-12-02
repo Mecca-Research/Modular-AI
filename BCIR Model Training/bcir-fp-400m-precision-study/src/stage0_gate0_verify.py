@@ -171,6 +171,129 @@ def check_formats_and_sr() -> Dict[str, Any]:
     }
 
 
+def _finite_diff_grad_check(m: FpModel, toks: np.ndarray, tgts: np.ndarray, is_gqa: int) -> Dict[str, Any]:
+    """Central finite-difference verification of exact reverse-mode AD across ALL parameter roles
+    (tok_emb, norm1, canon, GDN-2/MLA/GQA mixer weights & gates, MLP w1/w3/w2, norm2, final_norm, lm_head)."""
+    pol = make_policy(FMT_FP32)
+    w0 = m.copy_weights_out()
+    # lr=0.0 computes exact analytic gradients into grad_bf16 without mutating weights
+    srep = m.train_step(toks, tgts, 0.0, 0.0, 0.0, pol)
+    ev0, _, _ = m.eval_seq(toks, tgts, pol)
+    train_vs_eval_ce_diff = abs(srep["loss"] - ev0["ce"])
+    assert train_vs_eval_ce_diff < 1e-6, f"train_step loss != eval CE: {srep['loss']} vs {ev0['ce']}"
+    grads = m.copy_grads_out()
+
+    # Enumerate representative indices from EVERY tensor group matching compute_layout
+    d, L, h, ff = int(m.spec.d), int(m.spec.layers), int(m.spec.heads), int(m.spec.ff)
+    dc, gr, V, kv_d = int(m.spec.mla_dc), int(m.spec.gate_rank), int(m.spec.vocab), int(m.spec.kv_heads) * (d // h)
+    off = 0
+    probes: List[tuple[str, int]] = []
+    # tok_emb row actually visited by toks[0]
+    probes.append(("tok_emb", off + int(toks[0] % V) * d + 3))
+    off += V * d
+    for l in range(L):
+        is_mla = (is_gqa == 1) or (l % 4 == 3)
+        if l in (0, L - 1):
+            probes.append((f"L{l}.norm1", off + 5))
+        off += d
+        if l in (0, L - 1):
+            probes.append((f"L{l}.norm2", off + 7))
+        off += d
+        if l in (0, L - 1):
+            probes.append((f"L{l}.canon_tap0", off + 4 * 3 + 0))
+            probes.append((f"L{l}.canon_tap1", off + 4 * 3 + 1))
+        off += d * 4
+        if is_gqa:
+            if l == 0:
+                probes.extend([
+                    ("L0.gqa_wq", off + 13),
+                    ("L0.gqa_wk", off + d * d + 17),
+                    ("L0.gqa_wv", off + d * d + kv_d * d + 19),
+                    ("L0.gqa_wo", off + d * d + 2 * kv_d * d + 23),
+                ])
+            off += 2 * d * d + 2 * kv_d * d
+        elif is_mla:
+            probes.extend([
+                (f"L{l}.mla_wq", off + 11),
+                (f"L{l}.mla_wd_kv", off + d * d + 13),
+                (f"L{l}.mla_wu_k", off + d * d + dc * d + 17),
+                (f"L{l}.mla_wu_v", off + d * d + dc * d + d * dc + 19),
+                (f"L{l}.mla_wo", off + d * d + 3 * d * dc + 23),
+                (f"L{l}.mla_wg1", off + 2 * d * d + 3 * d * dc + 29),
+                (f"L{l}.mla_bg1", off + 3 * d * d + 3 * d * dc + 5),
+            ])
+            off += 3 * d * d + 3 * d * dc + d
+        else:
+            if l == 0:
+                probes.extend([
+                    ("L0.gdn_wq", off + 11),
+                    ("L0.gdn_wk", off + d * d + 13),
+                    ("L0.gdn_wv", off + 2 * d * d + 17),
+                    ("L0.gdn_wo", off + 3 * d * d + 19),
+                    ("L0.gdn_wa1", off + 4 * d * d + 23),
+                    ("L0.gdn_wa2", off + 4 * d * d + gr * d + 5),
+                    ("L0.gdn_wb1", off + 4 * d * d + gr * d + h * gr + 29),
+                    ("L0.gdn_wb2", off + 4 * d * d + 2 * gr * d + h * gr + 7),
+                ])
+            off += 4 * d * d + 2 * gr * d + 2 * h * gr
+        if l == 0:
+            probes.extend([
+                ("L0.mlp_w1", off + 31),
+                ("L0.mlp_w3", off + ff * d + 37),
+                ("L0.mlp_w2", off + 2 * ff * d + 41),
+            ])
+        off += 3 * ff * d
+    probes.append(("final_norm", off + 9))
+    off += d
+    probes.append(("lm_head", off + int(tgts[0] % V) * d + 11))
+
+    eps = 2.0e-3
+    w_tmp = w0.copy()
+    ana_vec: List[float] = []
+    num_vec: List[float] = []
+    max_rel_err = 0.0
+    worst_name = ""
+    for name, idx in probes:
+        # Pick an index with nontrivial gradient near idx so relative error is well-conditioned
+        best_i = idx
+        best_g = abs(float(grads[idx]))
+        for delta in range(0, min(64, len(grads) - idx)):
+            gval = abs(float(grads[idx + delta]))
+            if gval > best_g:
+                best_g = gval
+                best_i = idx + delta
+        w_tmp[best_i] = np.float32(float(w0[best_i]) + eps)
+        m.copy_weights_in(w_tmp)
+        ev_p, _, _ = m.eval_seq(toks, tgts, pol, use_f64_ref=True)
+        w_tmp[best_i] = np.float32(float(w0[best_i]) - eps)
+        m.copy_weights_in(w_tmp)
+        ev_m, _, _ = m.eval_seq(toks, tgts, pol, use_f64_ref=True)
+        w_tmp[best_i] = w0[best_i]
+        num_g = (ev_p["ce"] - ev_m["ce"]) / (2.0 * eps)
+        ana_g = float(grads[best_i])
+        ana_vec.append(ana_g)
+        num_vec.append(num_g)
+        denom = max(1e-5, abs(num_g), abs(ana_g))
+        rel = abs(ana_g - num_g) / denom
+        if rel > max_rel_err:
+            max_rel_err = rel
+            worst_name = f"{name}(ana={ana_g:.5e},num={num_g:.5e})"
+    m.copy_weights_in(w0)
+
+    a_arr = np.array(ana_vec, dtype=np.float64)
+    n_arr = np.array(num_vec, dtype=np.float64)
+    cos_sim = float(np.dot(a_arr, n_arr) / (np.linalg.norm(a_arr) * np.linalg.norm(n_arr) + 1e-18))
+    assert cos_sim > 0.9995, f"Finite-diff grad cosine too low: {cos_sim} (worst={worst_name})"
+    assert max_rel_err < 0.03, f"Finite-diff max rel err too high: {max_rel_err} ({worst_name})"
+    return {
+        "train_vs_eval_ce_diff": train_vs_eval_ce_diff,
+        "n_role_probes": len(probes),
+        "grad_cos_sim": round(cos_sim, 7),
+        "grad_max_rel_err": round(max_rel_err, 5),
+        "worst_probe": worst_name,
+    }
+
+
 def check_model_parity_and_determinism() -> Dict[str, Any]:
     toks = np.arange(32, dtype=np.uint32) % 64 + 32
     tgts = (toks + 1) % 256
@@ -190,7 +313,16 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
             f64_div = logit_divergence(lf64, l1)
             assert f64_div["max_abs_logit"] < 1e-4, f"{label} FP32 vs FP64 drift too large: {f64_div}"
 
-            # Check train step 1T == 2T determinism & loss decrease over 5 steps
+            # Central finite-difference verification of exact reverse-mode AD + train==eval CE parity
+            fd_info = _finite_diff_grad_check(m1, toks[:12], tgts[:12], is_gqa)
+
+            # Verify stateful packed FP32 decode matches bcir_fp_model_eval(FP32) on the exact prefix
+            pd = m2.packed_decode_bench(toks[:16], 6, FMT_FP32)
+            assert pd["max_logit_abs_diff"] < 1e-5 and pd["top1_match"] == 1, (
+                f"{label} stateful packed FP32 != eval(FP32): {pd}"
+            )
+
+            # Check train step 1T == 2T determinism & loss decrease over 6 steps
             s1 = m1.train_step(toks, tgts, 5e-3, 0.0, 1.0, make_policy(FMT_FP32, master_mode=MASTER_FP32_KAHAN))
             s2 = m2.train_step(toks, tgts, 5e-3, 0.0, 1.0, make_policy(FMT_FP32, master_mode=MASTER_FP32_KAHAN))
             w1 = m1.copy_weights_out()
@@ -206,18 +338,16 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 loss_end = sr["loss"]
             assert math.isfinite(loss_end) and loss_end < loss0, f"{label} failed to descend: {loss0} -> {loss_end}"
 
-            # Verify packed FP32 decode matches exact FP32
-            pd = m2.packed_decode_bench(toks[:16], 4, FMT_FP32)
-            assert pd["max_logit_abs_diff"] == 0.0 and pd["top1_match"] == 1
-
             results[label] = {
                 "n_params": m1.n_params,
                 "fwd_1t_2t_bit_diffs": bit_diff_1t_2t,
                 "train_1t_2t_bit_diffs": train_bit_diff,
                 "f64_vs_f32_max_abs_logit": f64_div["max_abs_logit"],
                 "f64_vs_f32_ce_diff": abs(rf64["ce"] - r1["ce"]),
+                "train_vs_eval_ce_diff": fd_info["train_vs_eval_ce_diff"],
+                "finite_diff_grad_check": fd_info,
                 "train_6step_loss_drop": round(loss0 - loss_end, 4),
-                "packed_f32_exact_diff": pd["max_logit_abs_diff"],
+                "packed_f32_vs_eval_max_logit_diff": pd["max_logit_abs_diff"],
             }
     return results
 
@@ -279,17 +409,21 @@ int main(void) {
 
         uint64_t np = bcir_fp_model_n_params(m);
         float *w = (float *)malloc(np * sizeof(float));
-        assert(w != NULL);
+        float *g = (float *)malloc(np * sizeof(float));
+        assert(w != NULL && g != NULL);
         assert(bcir_fp_model_copy_weights_out(m, w, np) == 0);
+        assert(bcir_fp_model_copy_grads_out(m, g, np) == 0);
         double mib = 0, bpw = 0, gam = 0;
-        assert(bcir_fp_model_apply_comp1_ptq(m, w, 1, 8, &mib, &bpw, &gam) == 0);
+        assert(bcir_fp_model_apply_comp1_ptq(m, w, 1, 8, BCIR_FP_FMT_BCIRQ8, &mib, &bpw, &gam) == 0);
+        assert(bcir_fp_model_apply_comp1_ptq(m, w, 0, 1, BCIR_FP_FMT_FP32, &mib, &bpw, &gam) == 0);
         assert(bcir_fp_model_copy_weights_in(m, w, np) == 0);
-        free(w);
+        free(w); free(g);
 
         int fmts[5] = {BCIR_FP_FMT_FP32, BCIR_FP_FMT_BF16_RNE, BCIR_FP_FMT_FP16_RNE, BCIR_FP_FMT_BCIRQ8, BCIR_FP_FMT_MXFP4_E2M1_RNE};
         for (int fi = 0; fi < 5; fi++) {
             bcir_fp_packed_decode_report_t pr;
             assert(bcir_fp_model_packed_decode_bench(m, toks, 16, 2, fmts[fi], &pr) == 0);
+            if (fmts[fi] == BCIR_FP_FMT_FP32) assert(pr.max_logit_abs_diff < 1e-5 && pr.top1_match == 1);
         }
         double loc[4], lip[4], lms[4];
         assert(bcir_fp_model_layer_sensitivity(m, toks, 16, BCIR_FP_FMT_MXFP4_E2M1_RNE, loc, lip, lms) == 0);
@@ -346,9 +480,12 @@ def main() -> None:
     )
     par_res = check_model_parity_and_determinism()
     for k, v in par_res.items():
+        fd = v["finite_diff_grad_check"]
         print(
             f"  {k:12s}: 1T==2T fwd={v['fwd_1t_2t_bit_diffs']} train={v['train_1t_2t_bit_diffs']} | "
-            f"FP64 vs FP32 max_logit={v['f64_vs_f32_max_abs_logit']:.2e} | loss drop={v['train_6step_loss_drop']:.4f}"
+            f"train==eval={v['train_vs_eval_ce_diff']:.1e} | FD-grad cos={fd['grad_cos_sim']:.6f} "
+            f"max_rel={fd['grad_max_rel_err']:.4f} ({fd['n_role_probes']} roles) | "
+            f"packed==eval={v['packed_f32_vs_eval_max_logit_diff']:.1e} | loss drop={v['train_6step_loss_drop']:.4f}"
         )
     san_res = check_clang23_asan_ubsan()
     print(f"  Sanitizer: {san_res['compiler']} ({san_res['sanitizers']}) -> {san_res['status']}")

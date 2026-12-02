@@ -4,123 +4,123 @@
   "files": [
     {
       "path": "src/bcir_fp400m_engine.c",
-      "bytes": 150357,
-      "sha256": "92652cda5f3446dbf5548e337b48342844be125bf402813af3d479092e62f3e5"
+      "bytes": 187684,
+      "sha256": "49505460e01c2903e02c3940b8f3ac65dcc988a58bf8f8467e826c32acaba5c7"
     },
     {
       "path": "src/bcir_fp400m_engine.h",
-      "bytes": 13443,
-      "sha256": "1545f9c0d17e76b4f50cb06add37321b17f4dd26f628ffc52d0ceade8c86f4e5"
+      "bytes": 13745,
+      "sha256": "c02e06cae02c55ba8867f4e4d6be6fc5aad6ab0557eaaa93040359e5e3abd45f"
     },
     {
       "path": "src/common_fp400m.py",
-      "bytes": 23847,
-      "sha256": "c2eb9771bef86621b91b1678b59dfb0827af6bd80c0603929b9299c97bda695d"
+      "bytes": 24470,
+      "sha256": "3300de6f71e087ed502ae48b93735c6f8cbba3dbf6355823d414c87a07ce05a8"
     },
     {
       "path": "src/generate_figures_and_manifest.py",
-      "bytes": 24753,
-      "sha256": "a8c7c7a1a8ffea6954d7181a5d89d22a75db52f26848a0af923d1b44f0265348"
+      "bytes": 24854,
+      "sha256": "0e48d3074da4ad303816d893138d7d4493aad91894f5ee53ceadda37b808bf33"
     },
     {
       "path": "src/stage0_gate0_verify.py",
-      "bytes": 16044,
-      "sha256": "c520ab84596e79178865d718a45a9126fc47bfc030d67c8ad2a3f4374d356644"
+      "bytes": 22573,
+      "sha256": "0f7b25a3f9128b6c04d916eafc93e35b24d65765ddc815db3265a41f2fd1dfb4"
     },
     {
       "path": "src/stage1_400m_atlas_and_packed_decode.py",
-      "bytes": 6875,
-      "sha256": "343b3a56d76d9a292e8af8d2c70bc619c98ebc9704cc6773ef96ba1bdde147de"
+      "bytes": 7142,
+      "sha256": "967f47ff82fa9e6a1c8f3e388f65dccc677719f2c68bf4e28523c075d984426e"
     },
     {
       "path": "src/stage2_400m_and_10m_training_frontier.py",
-      "bytes": 21850,
-      "sha256": "3561e172771a07c56f3530d4885554d7f401d3789197da42b3fbcb6eacb61545"
+      "bytes": 22939,
+      "sha256": "192a37763d7532455f336124c3d4a3587da9db7e8a82774349e6d6d4a15cf739"
     },
     {
       "path": "src/stage3_400m_ptq_role_sensitivity_iwi5.py",
-      "bytes": 14596,
-      "sha256": "bc4cd7287f1f6901b0b8908a8b7575c4f6a54acb37ac9092ed1cfae31c49a771"
+      "bytes": 15561,
+      "sha256": "97b1263edbfcfa632fb8da1216cfd561c3e3d5979a74b296b3961a7e7892ae92"
     },
     {
       "path": "src/stage4_bcir_fp_mpat_aedaci_experiments.py",
-      "bytes": 43662,
-      "sha256": "e7ee497232c9f400a4cb7c38bef3e119db5aafabbad019ec0c65e744397e8f66"
+      "bytes": 44588,
+      "sha256": "28ac5ab9e2c00672fa5403aea7391c1ba0c46e7857cd6b6731f27fcf9274d48b"
     },
     {
       "path": "results/stage0_gate0_verify.json",
-      "bytes": 6220,
-      "sha256": "1ee7528481042f5fd7a7a50c2033249bd36cb59f3d0509a3676214f7aa5fe79f"
+      "bytes": 6822,
+      "sha256": "6e5ee990061c125d680c83cabc1b6e8ba2851a96c02d9ac735c908730c6d7a23"
     },
     {
       "path": "results/stage1_400m_atlas_and_decode.json",
-      "bytes": 7658,
-      "sha256": "916235addb32c36ee150c7efe734ba04277360be0b5becec803ed572d080741f"
+      "bytes": 7668,
+      "sha256": "67ffbed359b29229c727fbdc811358f286bc2f92ebce9a3787ecf1feb2275a03"
     },
     {
       "path": "results/stage1_400m_packed_decode.csv",
-      "bytes": 1394,
-      "sha256": "6bab0cdba310fa59242e1c1767d37143428375f6234757063b4ba65c8ef5fbe1"
+      "bytes": 1405,
+      "sha256": "741041d072dab055a0b3eaa638f3433e35d5ccd7976373e821b5ee900412bf80"
     },
     {
       "path": "results/stage1_400m_sizing_atlas.csv",
       "bytes": 739,
-      "sha256": "aa9864a781b09815d75aecea0972d37726de693d59e79527d02d3e4b48526221"
+      "sha256": "6e561d83f07ea9c0386e78c83ffa0e1d00012d2fd243e7d2b15327d6b4939aec"
     },
     {
       "path": "results/stage2_10m_multiseed_trajectories.csv",
-      "bytes": 1733,
-      "sha256": "45075c0fd48d9fd8400fad5a90d24d995058d72acc5077be2cd476d66094a2d5"
+      "bytes": 1732,
+      "sha256": "123e0868328a28e4e82ca0e2934486c2aa21b5c926eabd39bcf95adbcac573d2"
     },
     {
       "path": "results/stage2_400m_training_frontier.csv",
-      "bytes": 1665,
-      "sha256": "916752492e0fbea665cd1fac707bd878bfd1966f035a5a9048089a053020651a"
+      "bytes": 1657,
+      "sha256": "c973226e9d8393be4bb4d181451e6896055a7b55284c17fdad96ea9b3bb757b0"
     },
     {
       "path": "results/stage2_training_frontier.json",
-      "bytes": 16304,
-      "sha256": "27443c65d82da68d79146e809c1743a746e2e80282b3b251ac4c3461951cf447"
+      "bytes": 16285,
+      "sha256": "759b08fedc8e445a289dd36fbfdab0b839044a9883429304847a3036d7da9c85"
     },
     {
       "path": "results/stage3_400m_17fmt_sweep.csv",
-      "bytes": 2447,
-      "sha256": "22df83bd8cf33a743f39e152e426289e6b366f55c73e3621fb7b90e6f6b9824b"
+      "bytes": 2477,
+      "sha256": "80a37a58d1fe24a0eaada9aef22fd746b31b6df21c6f6fa23db22dc9642501d5"
     },
     {
       "path": "results/stage3_400m_ptq_and_sensitivity.json",
-      "bytes": 12305,
-      "sha256": "eaabcfa4b1cc01c37752eb1ab965f9b38761ecbe96bd17c31535585e48ae2a1b"
+      "bytes": 12349,
+      "sha256": "182839fd24a09b30b3e5dc78a194e81d32b2b35ce91d3648be9cb1287b092cba"
     },
     {
       "path": "results/stage3_400m_role_sensitivity.csv",
-      "bytes": 574,
-      "sha256": "35711da6ac970b29bb1aabb0e5437c63ef76a83c57296710c04552da9e5e52da"
+      "bytes": 586,
+      "sha256": "dacc4ee59c75e7652b4acde928f4a594c444edcf2a4f055b9894ddfb1639c4b9"
     },
     {
       "path": "results/stage4_bcir_fp_mpat_aedaci.json",
-      "bytes": 52447,
-      "sha256": "22531ec91410472efcb6d9fae50678dcd5eede5f7c19ee066b39305a57fbbcbc"
+      "bytes": 52475,
+      "sha256": "fc72e85a2a1b28b5491bf0ff137e28d0ae2d33f00a9efae1d2dcd24fcfdad66d"
     },
     {
       "path": "results/stage4_expA_necnet_ood.csv",
-      "bytes": 7488,
-      "sha256": "4d4516ffa10a0dd3cdba0f83a81806eb12ae738f771d1c307649fdfdd0cf90fd"
+      "bytes": 7487,
+      "sha256": "3be9b3f834606f5f121c6012f61aba395fc02c4c7cdaf5b15fade1784b5d57bd"
     },
     {
       "path": "results/stage4_expB_400m_pareto_dag.csv",
-      "bytes": 1194,
-      "sha256": "473244427b059541b089a5c30fbd6156c5194e4ac95d8e5ac2a69c52a3bc11f4"
+      "bytes": 1192,
+      "sha256": "c878fdd725e9d415adbb52841f53c2179bfeb2a902d4443f0b90a4d7831c8d65"
     },
     {
       "path": "results/stage4_expC1_dot_conditioning.csv",
-      "bytes": 1613,
-      "sha256": "6166ce0b883203f7d7387aa2fedc32db3e3eae785533226fe7455d7b1da89c1e"
+      "bytes": 1612,
+      "sha256": "19c22edd7b5a121bda771aa3f0cc49db9260f2e6a7e26295f7bb8ed0ff5779b1"
     },
     {
       "path": "results/stage4_expC2_wedge_aedaci.csv",
-      "bytes": 1175,
-      "sha256": "aeec7927fcd0e15fce97c621b9fcf5ced7655bcc3908a0c46a27196525d2e38f"
+      "bytes": 1173,
+      "sha256": "500b3bbc597ecc233151530b80ed196ff788cff30c020f324860e9dddcae87d6"
     },
     {
       "path": "results/stage4_expC3_cgd_swamping.csv",
@@ -129,38 +129,38 @@
     },
     {
       "path": "results/stage4_expD_verifier_gated_selector.csv",
-      "bytes": 541,
-      "sha256": "e1806723dacd667697cdec79e7df6d854e4ceafaa8f9a3cd784f318bb5e593aa"
+      "bytes": 542,
+      "sha256": "9afc8734a5ec4bfd9d99f437e6bdf50cf3786f5758db255b1a0c956fe0f02b44"
     },
     {
       "path": "figures/fig1_400m_atlas_and_packed_decode.png",
-      "bytes": 361080,
-      "sha256": "3804a2fde5773f36f788db5c57a0e3a31332a3211677253b558947095f9b09d8"
+      "bytes": 361117,
+      "sha256": "22ef16777696e926d956750ff3afec6ae452474e6d559d985d07d5c496d688f9"
     },
     {
       "path": "figures/fig2_400m_10m_training_frontier.png",
-      "bytes": 359787,
-      "sha256": "a55dcc5da19158f4f87061c067a721e97dc881ca5c70d9cae2c9fc257b84cd0e"
+      "bytes": 362358,
+      "sha256": "59d122b4d83bdec637e6e926766e6d93b8bbc88a15ab41a27fd6889165935fc5"
     },
     {
       "path": "figures/fig3_400m_17fmt_and_role_sensitivity.png",
-      "bytes": 369232,
-      "sha256": "0b1409da3aebc1cdf97e117ff566cfc28af54299b02d9ed57a6e7144694d0945"
+      "bytes": 370538,
+      "sha256": "5d8556d843d204378442b45be52028c4fe43ba55f4e8e8faa757a41c8226a8c8"
     },
     {
       "path": "figures/fig4_expA_necnet_vs_deterministic_ood.png",
-      "bytes": 292854,
-      "sha256": "8ead1955c3ed8cc4602bcd64804b7925df429b8f2840f92c1c9acf93748d2af3"
+      "bytes": 292989,
+      "sha256": "b65faa923ac598340b2907ea2689de281495c64cd1c6999a0154816a2b0f5dc1"
     },
     {
       "path": "figures/fig5_expB_mpat_400m_pareto_dag.png",
-      "bytes": 378456,
-      "sha256": "a9b61724924cf8e4a6aea66a14e030e697abef78dcb447fae8d903a2e60bc89e"
+      "bytes": 409945,
+      "sha256": "ab61cd92dba36a49d56132e13170144059e8a6ca42657b0868e9fa2d25e14881"
     },
     {
       "path": "figures/fig6_expC_D_aedaci_compensated_cgd.png",
-      "bytes": 816794,
-      "sha256": "7079cd4527d1ef4612e0ca4e8c457ad74f576da6d1c71f4a9c7c40c390d34db3"
+      "bytes": 813446,
+      "sha256": "eddaefb368d1368ade28614cb2d337792d6d7dd4bd39d02b4a7b716d2a5aefe4"
     }
   ]
 }

@@ -1259,13 +1259,21 @@ int bcir_fp_model_copy_weights_in(bcir_fp_model_t *m, const float *src, size_t n
     return 0;
 }
 
-/* ==================== COMP-1 Dual-SVID + IWI5 Data-Free RMS Restoration in Pure C11 ==================== */
+int bcir_fp_model_copy_grads_out(const bcir_fp_model_t *m, float *dst, size_t n) {
+    if (!m || !m->grad_bf16 || !dst || n != m->n_params) return -1;
+    for (size_t i = 0; i < (size_t)m->n_params; i++) {
+        dst[i] = bf16_bits_to_f32(m->grad_bf16[i]);
+    }
+    return 0;
+}
+
+/* ==================== COMP-1 2-Bitmap Dual-SVID + IWI5 Data-Free RMS Restoration ==================== */
 
 static void comp1_svid_matrix_c(const float *W, float *out, uint32_t rows, uint32_t cols,
                                 int apply_iwi5, double *out_gamma) {
-    /* Fast exact C11 2-path Dual-SVID:
+    /* Fast exact C11 2-bitmap Dual-SVID:
      *   Path 1: sign(W) * (ar * ac^T) with 3 alternating LS steps + FP16 scale rounding
-     *   Path 2: rank-16 randomized/power-iter binary residual factorization (matches LittleBit-2!)
+     *   Path 2: sign(W - base) * alpha2 * (r_ar * r_ac^T) residual bitmap + FP16 scales
      *   Optional IWI5: data-free Frobenius RMS restoration gamma = fp16(||W||_F / ||W_hat||_F) */
     double *ar = (double *)malloc(rows * sizeof(double));
     double *ac = (double *)malloc(cols * sizeof(double));
@@ -1390,10 +1398,20 @@ static void comp1_svid_matrix_c(const float *W, float *out, uint32_t rows, uint3
     if (out_gamma) *out_gamma = gamma;
 }
 
+static inline uint64_t comp1_2bitmap_matrix_bytes(uint32_t rows, uint32_t cols, int apply_iwi5) {
+    /* Exact physical storage of the 2-bitmap Dual-SVID reconstruction in comp1_svid_matrix_c:
+     * 2 full 1-bit sign bitmaps + 2*(rows+cols) FP16 scale vectors + FP16 alpha2 + optional FP16 IWI5 gamma. */
+    uint64_t sz = (uint64_t)rows * (uint64_t)cols;
+    uint64_t bitmaps = 2ULL * ((sz + 7ULL) / 8ULL);
+    uint64_t scales = (2ULL * ((uint64_t)rows + (uint64_t)cols) + 1ULL + (apply_iwi5 ? 1ULL : 0ULL)) * 2ULL;
+    return bitmaps + scales;
+}
+
 int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                                   const float *src_fp32,
                                   int apply_iwi5_rms,
                                   int compress_roles_mask,
+                                  int other_roles_fmt,
                                   double *out_comp1_mib,
                                   double *out_eff_bpw,
                                   double *out_mean_iwi5_gamma) {
@@ -1401,16 +1419,16 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
     uint32_t d = m->spec.d, L = m->spec.layers, ff = m->spec.ff, V = m->spec.vocab;
     uint32_t dc = m->spec.mla_dc, kv_d = m->spec.kv_heads * (d / m->spec.heads);
 
-    /* Start by BCIRQ8-quantizing all weights (8.50 bpw baseline on non-compressed roles) */
-    bcir_fp_quantize_array(src_fp32, m->weights, (size_t)m->n_params, BCIR_FP_FMT_BCIRQ8,
-                           NULL, 0, 0, NULL);
+    /* Initialize non-selected roles to other_roles_fmt (BCIRQ8 for hybrid deploy, FP32 for isolated ablations). */
+    if (other_roles_fmt == BCIR_FP_FMT_FP32 || other_roles_fmt == BCIR_FP_FMT_FP64) {
+        memcpy(m->weights, src_fp32, (size_t)m->n_params * sizeof(float));
+    } else {
+        bcir_fp_quantize_array(src_fp32, m->weights, (size_t)m->n_params, other_roles_fmt,
+                               NULL, 0, 0, NULL);
+    }
 
-    uint64_t total_bits = 0;
-    /* Baseline: 8.5 bits/weight on everything, then replace compressed roles with 2-path binary (~2.02 bpw or 1.15 bpw for rank-16!) */
-    /* Account exact Dual-SVID (1-bit primary + rank-16 binary residual + FP16 scales) footprint matching PR #233:
-     * bin_b = ceil(sz/8), lr_bin_b = ceil(m*16/8)+ceil(n*16/8), sc_b = (m+n+33)*2 */
     uint64_t comp_bytes = 0;
-    uint64_t q8_params_rem = m->n_params;
+    uint64_t other_params_rem = m->n_params;
     double sum_gamma = 0.0;
     uint32_t n_mats = 0;
 
@@ -1425,9 +1443,8 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                 comp1_svid_matrix_c(src_fp32 + offs[k], m->weights + offs[k], shapes[k][0], shapes[k][1], apply_iwi5_rms, &g);
                 sum_gamma += g; n_mats++;
                 uint64_t sz = (uint64_t)shapes[k][0] * shapes[k][1];
-                q8_params_rem -= sz;
-                comp_bytes += (sz + 7ULL) / 8ULL + ((uint64_t)shapes[k][0] * 16ULL + 7ULL) / 8ULL +
-                              ((uint64_t)shapes[k][1] * 16ULL + 7ULL) / 8ULL + ((uint64_t)shapes[k][0] + shapes[k][1] + 33ULL) * 2ULL;
+                other_params_rem -= sz;
+                comp_bytes += comp1_2bitmap_matrix_bytes(shapes[k][0], shapes[k][1], apply_iwi5_rms);
             }
         }
         /* Role bit 2: MLA / GQA */
@@ -1440,8 +1457,8 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                     comp1_svid_matrix_c(src_fp32 + offs[k], m->weights + offs[k], shapes[k][0], shapes[k][1], apply_iwi5_rms, &g);
                     sum_gamma += g; n_mats++;
                     uint64_t sz = (uint64_t)shapes[k][0] * shapes[k][1];
-                    q8_params_rem -= sz;
-                    comp_bytes += (sz + 7ULL) / 8ULL + ((uint64_t)shapes[k][0] + shapes[k][1] + 33ULL) * 2ULL;
+                    other_params_rem -= sz;
+                    comp_bytes += comp1_2bitmap_matrix_bytes(shapes[k][0], shapes[k][1], apply_iwi5_rms);
                 }
             } else {
                 uint32_t shapes[6][2] = {{d, d}, {dc, d}, {d, dc}, {d, dc}, {d, d}, {d, d}};
@@ -1451,8 +1468,8 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                     comp1_svid_matrix_c(src_fp32 + offs[k], m->weights + offs[k], shapes[k][0], shapes[k][1], apply_iwi5_rms, &g);
                     sum_gamma += g; n_mats++;
                     uint64_t sz = (uint64_t)shapes[k][0] * shapes[k][1];
-                    q8_params_rem -= sz;
-                    comp_bytes += (sz + 7ULL) / 8ULL + ((uint64_t)shapes[k][0] + shapes[k][1] + 33ULL) * 2ULL;
+                    other_params_rem -= sz;
+                    comp_bytes += comp1_2bitmap_matrix_bytes(shapes[k][0], shapes[k][1], apply_iwi5_rms);
                 }
             }
         }
@@ -1464,8 +1481,8 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                 comp1_svid_matrix_c(src_fp32 + offs[k], m->weights + offs[k], d, d, apply_iwi5_rms, &g);
                 sum_gamma += g; n_mats++;
                 uint64_t sz = (uint64_t)d * d;
-                q8_params_rem -= sz;
-                comp_bytes += (sz + 7ULL) / 8ULL + (2ULL * d + 33ULL) * 2ULL;
+                other_params_rem -= sz;
+                comp_bytes += comp1_2bitmap_matrix_bytes(d, d, apply_iwi5_rms);
             }
         }
     }
@@ -1477,13 +1494,24 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
         comp1_svid_matrix_c(src_fp32 + m->lm_head_off, m->weights + m->lm_head_off, V, d, apply_iwi5_rms, &g);
         sum_gamma += g; n_mats++;
         uint64_t sz = 2ULL * V * d;
-        q8_params_rem -= sz;
-        comp_bytes += (sz + 7ULL) / 8ULL + 2ULL * ((uint64_t)V + d + 33ULL) * 2ULL;
+        other_params_rem -= sz;
+        comp_bytes += 2ULL * comp1_2bitmap_matrix_bytes(V, d, apply_iwi5_rms);
     }
 
-    uint64_t q8_bytes = q8_params_rem + (q8_params_rem + 31ULL) / 32ULL;
-    uint64_t total_bytes = comp_bytes + q8_bytes;
-    total_bits = total_bytes * 8ULL;
+    uint64_t other_bytes;
+    if (other_roles_fmt == BCIR_FP_FMT_FP32 || other_roles_fmt == BCIR_FP_FMT_FP64) {
+        other_bytes = other_params_rem * 4ULL;
+    } else if (other_roles_fmt == BCIR_FP_FMT_BF16_RNE || other_roles_fmt == BCIR_FP_FMT_FP16_RNE) {
+        other_bytes = other_params_rem * 2ULL;
+    } else if (other_roles_fmt == BCIR_FP_FMT_BCIRQ8) {
+        /* BCIRQ8 v1: 1 int8 code/elem + 1 int16 power-of-two exponent per 32-elem group (8.50 bpw). */
+        other_bytes = other_params_rem + 2ULL * ((other_params_rem + 31ULL) / 32ULL);
+    } else {
+        /* MX8: 1 byte/elem + 1 E8M0 scale byte per 32-elem block (8.25 bpw). */
+        other_bytes = other_params_rem + (other_params_rem + 31ULL) / 32ULL;
+    }
+    uint64_t total_bytes = comp_bytes + other_bytes;
+    uint64_t total_bits = total_bytes * 8ULL;
     if (out_comp1_mib) *out_comp1_mib = (double)total_bytes / (1024.0 * 1024.0);
     if (out_eff_bpw) *out_eff_bpw = (double)total_bits / (double)m->n_params;
     if (out_mean_iwi5_gamma) *out_mean_iwi5_gamma = (n_mats > 0) ? (sum_gamma / (double)n_mats) : 1.0;
@@ -1691,13 +1719,13 @@ static int eval_f64_reference(const bcir_fp_model_t *m,
                 }
                 /* QK-Norm per head */
                 for (uint32_t hi = 0; hi < h; hi++) {
-                    double nq = 1e-5, nk = 1e-5;
+                    double nq = 0.0, nk = 0.0;
                     for (uint32_t j = 0; j < hd; j++) {
                         double qv = q[(size_t)t * d + hi * hd + j];
                         double kv = k[(size_t)t * d + hi * hd + j];
                         nq += qv * qv; nk += kv * kv;
                     }
-                    double iq = 1.0 / sqrt(nq / (double)hd), ik = 1.0 / sqrt(nk / (double)hd);
+                    double iq = 1.0 / sqrt(nq / (double)hd + 1e-5), ik = 1.0 / sqrt(nk / (double)hd + 1e-5);
                     for (uint32_t j = 0; j < hd; j++) {
                         q[(size_t)t * d + hi * hd + j] *= iq;
                         k[(size_t)t * d + hi * hd + j] *= ik;
@@ -1885,6 +1913,275 @@ static int eval_f64_reference(const bcir_fp_model_t *m,
     return 0;
 }
 
+/* Stable per-step, per-layer, per-tensor Philox SR stream addressing so forward,
+ * checkpoint rematerialization, and backward dX replay the exact same SR draws. */
+enum {
+    SR_SLOT_EMB     = 0,
+    SR_SLOT_LM_HEAD = 1,
+    SR_SLOT_ACT1    = 2,
+    SR_SLOT_WQ      = 3,
+    SR_SLOT_WK      = 4,
+    SR_SLOT_WV      = 5,
+    SR_SLOT_WD_KV   = 6,
+    SR_SLOT_WU_K    = 7,
+    SR_SLOT_WU_V    = 8,
+    SR_SLOT_WG1     = 9,
+    SR_SLOT_WO      = 10,
+    SR_SLOT_W1      = 11,
+    SR_SLOT_W3      = 12,
+    SR_SLOT_W2      = 13,
+    SR_SLOT_GRAD_DX = 14
+};
+
+static inline uint64_t tensor_sr_stream(uint64_t step_index, uint32_t layer_group, uint32_t slot) {
+    return 10000ULL + step_index * 4096ULL + (uint64_t)layer_group * 32ULL + (uint64_t)slot;
+}
+
+static void canon_ac_fwd_f32(const float *x, const float *cw, float *y, uint32_t T, uint32_t d) {
+    for (uint32_t t = 0; t < T; t++) {
+        float *yt = y + (size_t)t * d;
+        for (uint32_t i = 0; i < d; i++) {
+            const float *cwi = cw + 4U * i;
+            float acc = 0.0f;
+            for (uint32_t j = 0; j < 4U && j <= t; j++) {
+                acc += cwi[j] * x[(size_t)(t - j) * d + i];
+            }
+            yt[i] = acc;
+        }
+    }
+}
+
+static void canon_ac_bwd_f32(const float *x, const float *cw, const float *dy,
+                             float *dx, uint16_t *dcw_bf16, uint32_t T, uint32_t d) {
+    memset(dx, 0, (size_t)T * d * sizeof(float));
+    for (uint32_t i = 0; i < d; i++) {
+        const float *cwi = cw + 4U * i;
+        float dcw[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        for (uint32_t t = 0; t < T; t++) {
+            float dyt = dy[(size_t)t * d + i];
+            for (uint32_t j = 0; j < 4U && j <= t; j++) {
+                dx[(size_t)(t - j) * d + i] += cwi[j] * dyt;
+                dcw[j] += dyt * x[(size_t)(t - j) * d + i];
+            }
+        }
+        uint16_t *dst = dcw_bf16 + 4U * i;
+        for (uint32_t j = 0; j < 4U; j++) {
+            dst[j] = f32_to_bf16_rne_bits(bf16_bits_to_f32(dst[j]) + dcw[j]);
+        }
+    }
+}
+
+typedef struct {
+    float *wbuf;
+    float *xn_pre;
+    float *xn;
+    float *q;
+    float *k;
+    float *v;
+    float *y;
+    float *g1;
+    float *lat;
+    float *h1;
+    float *h3;
+    float *S;
+} layer_fwd_scratch_t;
+
+/* Shared exact layer forward (RMSNorm1 + ActQ + Canon-AC + GQA/MLA-QKNorm-G1/GDN2 + RMSNorm2 + SwiGLU).
+ * Called identically by bcir_fp_model_eval, bcir_fp_model_train_step, and bcir_fp_model_layer_sensitivity. */
+static void forward_layer_f32(const bcir_fp_model_t *m,
+                              uint32_t l,
+                              const float *xin,
+                              float *xmid_out,
+                              float *xout,
+                              uint32_t T,
+                              int mix_fmt,
+                              int mlp_fmt,
+                              const bcir_fp_policy_t *policy,
+                              layer_fwd_scratch_t *sc,
+                              bcir_fp_eval_report_t *rep) {
+    uint32_t d = m->spec.d, h = m->spec.heads, ff = m->spec.ff;
+    uint32_t hd = d / h, dc = m->spec.mla_dc, gr = m->spec.gate_rank;
+    uint32_t kv_h = m->spec.kv_heads, kv_d = kv_h * hd, th = m->spec.threads;
+    const layer_offsets_t *lo = &m->lo[l];
+    uint32_t lg = l + 1U;
+    uint64_t step = policy->step_index;
+
+    float *mid = xmid_out ? xmid_out : xout;
+    if (mid != xin) {
+        memcpy(mid, xin, (size_t)T * d * sizeof(float));
+    }
+
+    rmsnorm_f32(xin, m->weights + lo->norm1_off, sc->xn_pre, T, d,
+                policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh,
+                rep ? &rep->n_aedaci_escalations : NULL);
+    if (policy->act_fmt != BCIR_FP_FMT_FP32 && policy->act_fmt != BCIR_FP_FMT_FP64) {
+        bcir_fp_quant_stats_t aqs;
+        bcir_fp_quantize_array(sc->xn_pre, sc->xn_pre, (size_t)T * d, policy->act_fmt,
+                               policy->philox_key, tensor_sr_stream(step, lg, SR_SLOT_ACT1),
+                               step * 1000003ULL, &aqs);
+        if (rep) {
+            rep->n_overflow_clip += aqs.n_overflow_clip;
+            rep->n_underflow_zero += aqs.n_underflow_zero;
+            rep->n_subnormal += aqs.n_subnormal;
+            rep->n_nonfinite += aqs.n_nonfinite;
+        }
+    }
+    canon_ac_fwd_f32(sc->xn_pre, m->weights + lo->canon_off, sc->xn, T, d);
+
+    if (m->spec.is_gqa) {
+        const float *wq = get_role_weight(m->weights + lo->wq_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), rep);
+        matmul_nt_f32(sc->xn, wq, sc->q, T, d, d, th);
+        const float *wk = get_role_weight(m->weights + lo->wk_off, sc->wbuf, (size_t)kv_d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WK), rep);
+        matmul_nt_f32(sc->xn, wk, sc->k, T, kv_d, d, th);
+        const float *wv = get_role_weight(m->weights + lo->wv_off, sc->wbuf, (size_t)kv_d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WV), rep);
+        matmul_nt_f32(sc->xn, wv, sc->v, T, kv_d, d, th);
+        float inv_s = 1.0f / sqrtf((float)hd);
+        uint32_t g_sz = h / kv_h;
+        for (uint32_t t = 0; t < T; t++) {
+            for (uint32_t hi = 0; hi < h; hi++) {
+                uint32_t kh = hi / g_sz;
+                const float *qt = sc->q + (size_t)t * d + hi * hd;
+                float mx = -1e30f;
+                for (uint32_t s = 0; s <= t; s++) {
+                    float dot = avx2_dot_f32(qt, sc->k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
+                    if (dot > mx) mx = dot;
+                }
+                float den = 0.0f;
+                float *yt = sc->y + (size_t)t * d + hi * hd;
+                memset(yt, 0, hd * sizeof(float));
+                for (uint32_t s = 0; s <= t; s++) {
+                    float dot = avx2_dot_f32(qt, sc->k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
+                    float p = expf(dot - mx);
+                    den += p;
+                    const float *vs = sc->v + (size_t)s * kv_d + kh * hd;
+                    for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                }
+                float inv_d = 1.0f / den;
+                for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+            }
+        }
+        const float *wo = get_role_weight(m->weights + lo->wo_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WO), rep);
+        matmul_nt_f32(sc->y, wo, sc->g1, T, d, d, th);
+        for (size_t i = 0; i < (size_t)T * d; i++) mid[i] += sc->g1[i];
+    } else if (lo->is_mla) {
+        const float *wq = get_role_weight(m->weights + lo->wq_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), rep);
+        matmul_nt_f32(sc->xn, wq, sc->q, T, d, d, th);
+        const float *wd = get_role_weight(m->weights + lo->wd_kv_off, sc->wbuf, (size_t)dc * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WD_KV), rep);
+        matmul_nt_f32(sc->xn, wd, sc->lat, T, dc, d, th);
+        const float *wuk = get_role_weight(m->weights + lo->wu_k_off, sc->wbuf, (size_t)d * dc, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WU_K), rep);
+        matmul_nt_f32(sc->lat, wuk, sc->k, T, d, dc, th);
+        const float *wuv = get_role_weight(m->weights + lo->wu_v_off, sc->wbuf, (size_t)d * dc, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WU_V), rep);
+        matmul_nt_f32(sc->lat, wuv, sc->v, T, d, dc, th);
+        /* Per-head QK-Norm */
+        for (uint32_t t = 0; t < T; t++) {
+            for (uint32_t hi = 0; hi < h; hi++) {
+                float *qh = sc->q + (size_t)t * d + hi * hd;
+                float *kh = sc->k + (size_t)t * d + hi * hd;
+                float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) / (float)hd + 1e-5f);
+                float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) / (float)hd + 1e-5f);
+                for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+            }
+        }
+        float inv_s = 1.0f / sqrtf((float)hd);
+        for (uint32_t t = 0; t < T; t++) {
+            for (uint32_t hi = 0; hi < h; hi++) {
+                const float *qt = sc->q + (size_t)t * d + hi * hd;
+                float mx = -1e30f;
+                for (uint32_t s = 0; s <= t; s++) {
+                    float dot = avx2_dot_f32(qt, sc->k + (size_t)s * d + hi * hd, hd) * inv_s;
+                    if (dot > mx) mx = dot;
+                }
+                float den = 0.0f;
+                float *yt = sc->y + (size_t)t * d + hi * hd;
+                memset(yt, 0, hd * sizeof(float));
+                for (uint32_t s = 0; s <= t; s++) {
+                    float dot = avx2_dot_f32(qt, sc->k + (size_t)s * d + hi * hd, hd) * inv_s;
+                    float p = expf(dot - mx);
+                    den += p;
+                    const float *vs = sc->v + (size_t)s * d + hi * hd;
+                    for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                }
+                float inv_d = 1.0f / den;
+                for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+            }
+        }
+        const float *wg = get_role_weight(m->weights + lo->wg1_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WG1), rep);
+        matmul_nt_f32(sc->xn, wg, sc->g1, T, d, d, th);
+        for (uint32_t t = 0; t < T; t++) {
+            for (uint32_t i = 0; i < d; i++) {
+                sc->y[(size_t)t * d + i] *= sigmoid_f32(sc->g1[(size_t)t * d + i] + m->weights[lo->bg1_off + i]);
+            }
+        }
+        const float *wo = get_role_weight(m->weights + lo->wo_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WO), rep);
+        matmul_nt_f32(sc->y, wo, sc->g1, T, d, d, th);
+        for (size_t i = 0; i < (size_t)T * d; i++) mid[i] += sc->g1[i];
+    } else {
+        const float *wq = get_role_weight(m->weights + lo->wq_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), rep);
+        matmul_nt_f32(sc->xn, wq, sc->q, T, d, d, th);
+        const float *wk = get_role_weight(m->weights + lo->wk_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WK), rep);
+        matmul_nt_f32(sc->xn, wk, sc->k, T, d, d, th);
+        const float *wv = get_role_weight(m->weights + lo->wv_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WV), rep);
+        matmul_nt_f32(sc->xn, wv, sc->v, T, d, d, th);
+        memset(sc->S, 0, (size_t)h * hd * hd * sizeof(float));
+        for (uint32_t t = 0; t < T; t++) {
+            const float *xt = sc->xn + (size_t)t * d;
+            float ga[64], gb[64];
+            for (uint32_t r = 0; r < gr && r < 64; r++) {
+                ga[r] = avx2_dot_f32(xt, m->weights + lo->wa1_off + (size_t)r * d, d);
+                gb[r] = avx2_dot_f32(xt, m->weights + lo->wb1_off + (size_t)r * d, d);
+            }
+            for (uint32_t hi = 0; hi < h; hi++) {
+                float sa = 1.5f + avx2_dot_f32(ga, m->weights + lo->wa2_off + (size_t)hi * gr, gr);
+                float sb = -0.5f + avx2_dot_f32(gb, m->weights + lo->wb2_off + (size_t)hi * gr, gr);
+                float alpha = sigmoid_f32(sa);
+                float beta = sigmoid_f32(sb);
+                float *qh = sc->q + (size_t)t * d + hi * hd;
+                float *kh = sc->k + (size_t)t * d + hi * hd;
+                float *vh = sc->v + (size_t)t * d + hi * hd;
+                float *yh = sc->y + (size_t)t * d + hi * hd;
+                float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) + 1e-6f);
+                float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) + 1e-6f);
+                for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+                float *Sh = sc->S + (size_t)hi * hd * hd;
+                for (uint32_t i = 0; i < hd; i++) {
+                    float *row = Sh + i * hd;
+                    float sk_i = 0.0f;
+                    for (uint32_t j = 0; j < hd; j++) {
+                        row[j] *= alpha;
+                        sk_i += row[j] * kh[j];
+                    }
+                    float diff = beta * (vh[i] - sk_i);
+                    float out_i = 0.0f;
+                    for (uint32_t j = 0; j < hd; j++) {
+                        row[j] += diff * kh[j];
+                        out_i += row[j] * qh[j];
+                    }
+                    yh[i] = out_i;
+                }
+            }
+        }
+        const float *wo = get_role_weight(m->weights + lo->wo_off, sc->wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WO), rep);
+        matmul_nt_f32(sc->y, wo, sc->g1, T, d, d, th);
+        for (size_t i = 0; i < (size_t)T * d; i++) mid[i] += sc->g1[i];
+    }
+
+    /* RMSNorm 2 + SwiGLU MLP */
+    if (xout != mid) {
+        memcpy(xout, mid, (size_t)T * d * sizeof(float));
+    }
+    rmsnorm_f32(mid, m->weights + lo->norm2_off, sc->xn, T, d,
+                policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh,
+                rep ? &rep->n_aedaci_escalations : NULL);
+    const float *w1 = get_role_weight(m->weights + lo->w1_off, sc->wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W1), rep);
+    matmul_nt_f32(sc->xn, w1, sc->h1, T, ff, d, th);
+    const float *w3 = get_role_weight(m->weights + lo->w3_off, sc->wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W3), rep);
+    matmul_nt_f32(sc->xn, w3, sc->h3, T, ff, d, th);
+    for (size_t i = 0; i < (size_t)T * ff; i++) sc->h1[i] = silu_f32(sc->h1[i]) * sc->h3[i];
+    const float *w2 = get_role_weight(m->weights + lo->w2_off, sc->wbuf, (size_t)d * ff, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W2), rep);
+    matmul_nt_f32(sc->h1, w2, sc->g1, T, d, ff, th);
+    for (size_t i = 0; i < (size_t)T * d; i++) xout[i] += sc->g1[i];
+}
+
 /* Fast AVX2 + 2-thread multi-format forward evaluation (quantizes one matrix at a time -> minimal RAM!). */
 int bcir_fp_model_eval(const bcir_fp_model_t *m,
                        const uint32_t *tokens,
@@ -1901,37 +2198,40 @@ int bcir_fp_model_eval(const bcir_fp_model_t *m,
     }
 
     uint32_t d = m->spec.d, L = m->spec.layers, h = m->spec.heads, ff = m->spec.ff;
-    uint32_t hd = d / h, dc = m->spec.mla_dc, gr = m->spec.gate_rank;
-    uint32_t V = m->spec.vocab, kv_h = m->spec.kv_heads, kv_d = kv_h * hd, th = m->spec.threads;
+    uint32_t hd = d / h, dc = m->spec.mla_dc, V = m->spec.vocab, th = m->spec.threads;
 
     size_t max_mat = (size_t)ff * d;
     if ((size_t)d * d > max_mat) max_mat = (size_t)d * d;
     if ((size_t)V * d > max_mat) max_mat = (size_t)V * d;
 
-    float *wbuf = (float *)malloc(max_mat * sizeof(float));
-    float *x = (float *)malloc((size_t)T * d * sizeof(float));
-    float *xn = (float *)malloc((size_t)T * d * sizeof(float));
-    float *q = (float *)malloc((size_t)T * d * sizeof(float));
-    float *k = (float *)malloc((size_t)T * d * sizeof(float));
-    float *v = (float *)malloc((size_t)T * d * sizeof(float));
-    float *y = (float *)malloc((size_t)T * d * sizeof(float));
-    float *g1 = (float *)malloc((size_t)T * d * sizeof(float));
-    float *lat = (float *)malloc((size_t)T * (dc > 0 ? dc : 1) * sizeof(float));
-    float *h1 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *h3 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *S = (float *)malloc((size_t)h * hd * hd * sizeof(float));
-    if (!wbuf || !x || !xn || !q || !k || !v || !y || !g1 || !lat || !h1 || !h3 || !S) {
-        free(wbuf); free(x); free(xn); free(q); free(k); free(v); free(y);
-        free(g1); free(lat); free(h1); free(h3); free(S);
+    layer_fwd_scratch_t sc;
+    sc.wbuf   = (float *)malloc(max_mat * sizeof(float));
+    sc.xn_pre = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.xn     = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.q      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.k      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.v      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.y      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.g1     = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.lat    = (float *)malloc((size_t)T * (dc > 0 ? dc : 1) * sizeof(float));
+    sc.h1     = (float *)malloc((size_t)T * ff * sizeof(float));
+    sc.h3     = (float *)malloc((size_t)T * ff * sizeof(float));
+    sc.S      = (float *)malloc((size_t)h * hd * hd * sizeof(float));
+    float *x  = (float *)malloc((size_t)T * d * sizeof(float));
+    if (!sc.wbuf || !sc.xn_pre || !sc.xn || !sc.q || !sc.k || !sc.v || !sc.y ||
+        !sc.g1 || !sc.lat || !sc.h1 || !sc.h3 || !sc.S || !x) {
+        free(sc.wbuf); free(sc.xn_pre); free(sc.xn); free(sc.q); free(sc.k); free(sc.v);
+        free(sc.y); free(sc.g1); free(sc.lat); free(sc.h1); free(sc.h3); free(sc.S); free(x);
         return -2;
     }
 
     bcir_fp_eval_report_t rep;
     memset(&rep, 0, sizeof(rep));
     double t0 = now_ns();
-    uint64_t sid = 1000;
+    uint64_t step = policy->step_index;
 
-    const float *emb_w = get_role_weight(m->weights + m->tok_emb_off, wbuf, (size_t)V * d, policy->embed_fmt, policy, sid++, &rep);
+    const float *emb_w = get_role_weight(m->weights + m->tok_emb_off, sc.wbuf, (size_t)V * d,
+                                         policy->embed_fmt, policy, tensor_sr_stream(step, 0U, SR_SLOT_EMB), &rep);
     for (uint32_t t = 0; t < T; t++) {
         uint32_t tok = tokens[t] % V;
         memcpy(x + (size_t)t * d, emb_w + (size_t)tok * d, d * sizeof(float));
@@ -1939,180 +2239,8 @@ int bcir_fp_model_eval(const bcir_fp_model_t *m,
 
     double max_abs = 0.0;
     for (uint32_t l = 0; l < L; l++) {
-        const layer_offsets_t *lo = &m->lo[l];
-        rmsnorm_f32(x, m->weights + lo->norm1_off, xn, T, d,
-                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &rep.n_aedaci_escalations);
-        /* Optional activation quantization */
-        if (policy->act_fmt != BCIR_FP_FMT_FP32 && policy->act_fmt != BCIR_FP_FMT_FP64) {
-            bcir_fp_quant_stats_t aqs;
-            bcir_fp_quantize_array(xn, xn, (size_t)T * d, policy->act_fmt, policy->philox_key, sid++, policy->step_index, &aqs);
-            rep.n_overflow_clip += aqs.n_overflow_clip;
-            rep.n_underflow_zero += aqs.n_underflow_zero;
-            rep.n_subnormal += aqs.n_subnormal;
-            rep.n_nonfinite += aqs.n_nonfinite;
-        }
-        /* Canon-AC k=4 causal depthwise conv */
-        for (uint32_t t = 0; t < T; t++) {
-            for (uint32_t i = 0; i < d; i++) {
-                const float *cw = m->weights + lo->canon_off + 4 * i;
-                float acc = 0.0f;
-                for (uint32_t j = 0; j < 4; j++) {
-                    if (t >= j) acc += cw[j] * xn[(size_t)(t - j) * d + i];
-                }
-                y[(size_t)t * d + i] = acc;
-            }
-        }
-        memcpy(xn, y, (size_t)T * d * sizeof(float));
-
-        if (m->spec.is_gqa) {
-            const float *wq = get_role_weight(m->weights + lo->wq_off, wbuf, (size_t)d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wq, q, T, d, d, th);
-            const float *wk = get_role_weight(m->weights + lo->wk_off, wbuf, (size_t)kv_d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wk, k, T, kv_d, d, th);
-            const float *wv = get_role_weight(m->weights + lo->wv_off, wbuf, (size_t)kv_d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wv, v, T, kv_d, d, th);
-            float inv_s = 1.0f / sqrtf((float)hd);
-            uint32_t g_sz = h / kv_h;
-            for (uint32_t t = 0; t < T; t++) {
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    uint32_t kh = hi / g_sz;
-                    const float *qt = q + (size_t)t * d + hi * hd;
-                    float mx = -1e30f;
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float dot = avx2_dot_f32(qt, k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
-                        if (dot > mx) mx = dot;
-                    }
-                    float den = 0.0f;
-                    float *yt = y + (size_t)t * d + hi * hd;
-                    memset(yt, 0, hd * sizeof(float));
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float dot = avx2_dot_f32(qt, k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
-                        float p = expf(dot - mx);
-                        den += p;
-                        const float *vs = v + (size_t)s * kv_d + kh * hd;
-                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
-                    }
-                    float inv_d = 1.0f / den;
-                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
-                }
-            }
-            const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(y, wo, g1, T, d, d, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) x[i] += g1[i];
-        } else if (lo->is_mla) {
-            const float *wq = get_role_weight(m->weights + lo->wq_off, wbuf, (size_t)d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wq, q, T, d, d, th);
-            const float *wd = get_role_weight(m->weights + lo->wd_kv_off, wbuf, (size_t)dc * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wd, lat, T, dc, d, th);
-            const float *wuk = get_role_weight(m->weights + lo->wu_k_off, wbuf, (size_t)d * dc, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(lat, wuk, k, T, d, dc, th);
-            const float *wuv = get_role_weight(m->weights + lo->wu_v_off, wbuf, (size_t)d * dc, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(lat, wuv, v, T, d, dc, th);
-            /* Per-head QK-Norm */
-            for (uint32_t t = 0; t < T; t++) {
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    float *qh = q + (size_t)t * d + hi * hd;
-                    float *kh = k + (size_t)t * d + hi * hd;
-                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) / (float)hd + 1e-5f);
-                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) / (float)hd + 1e-5f);
-                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
-                }
-            }
-            float inv_s = 1.0f / sqrtf((float)hd);
-            for (uint32_t t = 0; t < T; t++) {
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    const float *qt = q + (size_t)t * d + hi * hd;
-                    float mx = -1e30f;
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float dot = avx2_dot_f32(qt, k + (size_t)s * d + hi * hd, hd) * inv_s;
-                        if (dot > mx) mx = dot;
-                    }
-                    float den = 0.0f;
-                    float *yt = y + (size_t)t * d + hi * hd;
-                    memset(yt, 0, hd * sizeof(float));
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float dot = avx2_dot_f32(qt, k + (size_t)s * d + hi * hd, hd) * inv_s;
-                        float p = expf(dot - mx);
-                        den += p;
-                        const float *vs = v + (size_t)s * d + hi * hd;
-                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
-                    }
-                    float inv_d = 1.0f / den;
-                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
-                }
-            }
-            const float *wg = get_role_weight(m->weights + lo->wg1_off, wbuf, (size_t)d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wg, g1, T, d, d, th);
-            for (uint32_t t = 0; t < T; t++) {
-                for (uint32_t i = 0; i < d; i++) {
-                    y[(size_t)t * d + i] *= sigmoid_f32(g1[(size_t)t * d + i] + m->weights[lo->bg1_off + i]);
-                }
-            }
-            const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, policy->mla_fmt, policy, sid++, &rep);
-            matmul_nt_f32(y, wo, g1, T, d, d, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) x[i] += g1[i];
-        } else {
-            const float *wq = get_role_weight(m->weights + lo->wq_off, wbuf, (size_t)d * d, policy->gdn_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wq, q, T, d, d, th);
-            const float *wk = get_role_weight(m->weights + lo->wk_off, wbuf, (size_t)d * d, policy->gdn_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wk, k, T, d, d, th);
-            const float *wv = get_role_weight(m->weights + lo->wv_off, wbuf, (size_t)d * d, policy->gdn_fmt, policy, sid++, &rep);
-            matmul_nt_f32(xn, wv, v, T, d, d, th);
-            memset(S, 0, (size_t)h * hd * hd * sizeof(float));
-            for (uint32_t t = 0; t < T; t++) {
-                const float *xt = xn + (size_t)t * d;
-                float ga[64], gb[64];
-                for (uint32_t r = 0; r < gr && r < 64; r++) {
-                    ga[r] = avx2_dot_f32(xt, m->weights + lo->wa1_off + (size_t)r * d, d);
-                    gb[r] = avx2_dot_f32(xt, m->weights + lo->wb1_off + (size_t)r * d, d);
-                }
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    float sa = 1.5f + avx2_dot_f32(ga, m->weights + lo->wa2_off + (size_t)hi * gr, gr);
-                    float sb = -0.5f + avx2_dot_f32(gb, m->weights + lo->wb2_off + (size_t)hi * gr, gr);
-                    float alpha = sigmoid_f32(sa);
-                    float beta = sigmoid_f32(sb);
-                    float *qh = q + (size_t)t * d + hi * hd;
-                    float *kh = k + (size_t)t * d + hi * hd;
-                    float *vh = v + (size_t)t * d + hi * hd;
-                    float *yh = y + (size_t)t * d + hi * hd;
-                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) + 1e-6f);
-                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) + 1e-6f);
-                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
-                    float *Sh = S + (size_t)hi * hd * hd;
-                    for (uint32_t i = 0; i < hd; i++) {
-                        float *row = Sh + i * hd;
-                        float sk_i = 0.0f;
-                        for (uint32_t j = 0; j < hd; j++) {
-                            row[j] *= alpha;
-                            sk_i += row[j] * kh[j];
-                        }
-                        float diff = beta * (vh[i] - sk_i);
-                        float out_i = 0.0f;
-                        for (uint32_t j = 0; j < hd; j++) {
-                            row[j] += diff * kh[j];
-                            out_i += row[j] * qh[j];
-                        }
-                        yh[i] = out_i;
-                    }
-                }
-            }
-            const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, policy->gdn_fmt, policy, sid++, &rep);
-            matmul_nt_f32(y, wo, g1, T, d, d, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) x[i] += g1[i];
-        }
-
-        /* RMSNorm 2 + SwiGLU MLP */
-        rmsnorm_f32(x, m->weights + lo->norm2_off, xn, T, d,
-                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &rep.n_aedaci_escalations);
-        const float *w1 = get_role_weight(m->weights + lo->w1_off, wbuf, (size_t)ff * d, policy->mlp_fmt, policy, sid++, &rep);
-        matmul_nt_f32(xn, w1, h1, T, ff, d, th);
-        const float *w3 = get_role_weight(m->weights + lo->w3_off, wbuf, (size_t)ff * d, policy->mlp_fmt, policy, sid++, &rep);
-        matmul_nt_f32(xn, w3, h3, T, ff, d, th);
-        for (size_t i = 0; i < (size_t)T * ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
-        const float *w2 = get_role_weight(m->weights + lo->w2_off, wbuf, (size_t)d * ff, policy->mlp_fmt, policy, sid++, &rep);
-        matmul_nt_f32(h1, w2, g1, T, d, ff, th);
-        for (size_t i = 0; i < (size_t)T * d; i++) x[i] += g1[i];
-
+        int mix_fmt = (m->spec.is_gqa || m->lo[l].is_mla) ? policy->mla_fmt : policy->gdn_fmt;
+        forward_layer_f32(m, l, x, NULL, x, T, mix_fmt, policy->mlp_fmt, policy, &sc, &rep);
         double lss = 0.0;
         for (size_t i = 0; i < (size_t)T * d; i++) {
             double ax = fabs((double)x[i]); if (ax > max_abs) max_abs = ax;
@@ -2121,16 +2249,17 @@ int bcir_fp_model_eval(const bcir_fp_model_t *m,
         if (out_layer_rms) out_layer_rms[l] = sqrt(lss / (double)((size_t)T * d));
     }
 
-    rmsnorm_f32(x, m->weights + m->final_norm_off, xn, T, d,
+    rmsnorm_f32(x, m->weights + m->final_norm_off, sc.xn, T, d,
                 policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &rep.n_aedaci_escalations);
-    const float *wh = get_role_weight(m->weights + m->lm_head_off, wbuf, (size_t)V * d, policy->embed_fmt, policy, sid++, &rep);
+    const float *wh = get_role_weight(m->weights + m->lm_head_off, sc.wbuf, (size_t)V * d,
+                                      policy->embed_fmt, policy, tensor_sr_stream(step, 0U, SR_SLOT_LM_HEAD), &rep);
     float *logits = out_logits ? out_logits : (float *)malloc((size_t)T * V * sizeof(float));
     if (!logits) {
-        free(wbuf); free(x); free(xn); free(q); free(k); free(v); free(y);
-        free(g1); free(lat); free(h1); free(h3); free(S);
+        free(sc.wbuf); free(sc.xn_pre); free(sc.xn); free(sc.q); free(sc.k); free(sc.v);
+        free(sc.y); free(sc.g1); free(sc.lat); free(sc.h1); free(sc.h3); free(sc.S); free(x);
         return -2;
     }
-    matmul_nt_f32(xn, wh, logits, T, V, d, th);
+    matmul_nt_f32(sc.xn, wh, logits, T, V, d, th);
 
     double ce_sum = 0.0;
     uint32_t n_corr = 0;
@@ -2154,8 +2283,8 @@ int bcir_fp_model_eval(const bcir_fp_model_t *m,
     double t1 = now_ns();
 
     if (!out_logits) free(logits);
-    free(wbuf); free(x); free(xn); free(q); free(k); free(v); free(y);
-    free(g1); free(lat); free(h1); free(h3); free(S);
+    free(sc.wbuf); free(sc.xn_pre); free(sc.xn); free(sc.q); free(sc.k); free(sc.v);
+    free(sc.y); free(sc.g1); free(sc.lat); free(sc.h1); free(sc.h3); free(sc.S); free(x);
 
     rep.ce = (rep.n_nonfinite == 0) ? (ce_sum / (double)T) : NAN;
     rep.ppl = (rep.n_nonfinite == 0) ? exp(rep.ce) : NAN;
@@ -2210,6 +2339,8 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     uint32_t d = m->spec.d, L = m->spec.layers, h = m->spec.heads, ff = m->spec.ff;
     uint32_t hd = d / h, dc = m->spec.mla_dc, gr = m->spec.gate_rank;
     uint32_t V = m->spec.vocab, kv_h = m->spec.kv_heads, kv_d = kv_h * hd, th = m->spec.threads;
+    uint32_t dc1 = (dc > 0) ? dc : 1U;
+    uint32_t gr1 = (gr > 0) ? gr : 1U;
 
     /* Zero BF16 grad buffer */
     memset(m->grad_bf16, 0, (size_t)m->n_params * sizeof(uint16_t));
@@ -2221,36 +2352,76 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
         if (!m->kahan_comp) return -2;
     }
 
-    /* Layer-boundary checkpoints ONLY (TRAIN-OPT-11): [L+1, T, d] => only ~7.5 MiB @ 400M, T=64! */
+    /* Layer-boundary checkpoints ONLY (TRAIN-OPT-11): [L+1, T, d] + [L, T, d] */
     float *ckpt_x = (float *)malloc((size_t)(L + 1) * T * d * sizeof(float));
     float *ckpt_mid = (float *)malloc((size_t)L * T * d * sizeof(float));
     size_t max_mat = (size_t)ff * d;
     if ((size_t)d * d > max_mat) max_mat = (size_t)d * d;
     if ((size_t)V * d > max_mat) max_mat = (size_t)V * d;
-    float *wbuf = (float *)malloc(max_mat * sizeof(float));
-    float *xn = (float *)malloc((size_t)T * d * sizeof(float));
-    float *q = (float *)malloc((size_t)T * d * sizeof(float));
-    float *k = (float *)malloc((size_t)T * d * sizeof(float));
-    float *v = (float *)malloc((size_t)T * d * sizeof(float));
-    float *y = (float *)malloc((size_t)T * d * sizeof(float));
-    float *g1 = (float *)malloc((size_t)T * d * sizeof(float));
-    float *lat = (float *)malloc((size_t)T * (dc > 0 ? dc : 1) * sizeof(float));
-    float *h1 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *h3 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *hact = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *dx = (float *)calloc((size_t)T * d, sizeof(float));
-    float *d_tmp = (float *)malloc((size_t)T * d * sizeof(float));
-    float *dh1 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *dh3 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *logits = (float *)malloc((size_t)T * V * sizeof(float));
-    float *dlogits = (float *)malloc((size_t)T * V * sizeof(float));
-    float *S = (float *)malloc((size_t)h * hd * hd * sizeof(float));
 
-    if (!ckpt_x || !ckpt_mid || !wbuf || !xn || !q || !k || !v || !y || !g1 || !lat ||
-        !h1 || !h3 || !hact || !dx || !d_tmp || !dh1 || !dh3 || !logits || !dlogits || !S) {
-        free(ckpt_x); free(ckpt_mid); free(wbuf); free(xn); free(q); free(k); free(v);
-        free(y); free(g1); free(lat); free(h1); free(h3); free(hact); free(dx);
-        free(d_tmp); free(dh1); free(dh3); free(logits); free(dlogits); free(S);
+    layer_fwd_scratch_t sc;
+    sc.wbuf   = (float *)malloc(max_mat * sizeof(float));
+    sc.xn_pre = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.xn     = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.q      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.k      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.v      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.y      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.g1     = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.lat    = (float *)malloc((size_t)T * dc1 * sizeof(float));
+    sc.h1     = (float *)malloc((size_t)T * ff * sizeof(float));
+    sc.h3     = (float *)malloc((size_t)T * ff * sizeof(float));
+    sc.S      = (float *)malloc((size_t)h * hd * hd * sizeof(float));
+
+    float *hact     = (float *)malloc((size_t)T * ff * sizeof(float));
+    float *dx       = (float *)calloc((size_t)T * d, sizeof(float));
+    float *d_tmp    = (float *)malloc((size_t)T * d * sizeof(float));
+    float *d_pre    = (float *)malloc((size_t)T * d * sizeof(float));
+    float *dy_mix   = (float *)malloc((size_t)T * d * sizeof(float));
+    float *dq       = (float *)malloc((size_t)T * d * sizeof(float));
+    float *dk       = (float *)malloc((size_t)T * d * sizeof(float));
+    float *dv       = (float *)malloc((size_t)T * d * sizeof(float));
+    float *y_attn   = (float *)malloc((size_t)T * d * sizeof(float));
+    float *dlat     = (float *)malloc((size_t)T * dc1 * sizeof(float));
+    float *dh1      = (float *)malloc((size_t)T * ff * sizeof(float));
+    float *dh3      = (float *)malloc((size_t)T * ff * sizeof(float));
+    float *logits   = (float *)malloc((size_t)T * V * sizeof(float));
+    float *dlogits  = (float *)malloc((size_t)T * V * sizeof(float));
+    float *p_row    = (float *)malloc((size_t)T * sizeof(float));
+    float *iq_buf   = (float *)malloc((size_t)T * h * sizeof(float));
+    float *ik_buf   = (float *)malloc((size_t)T * h * sizeof(float));
+    float *dbg1_f32 = (float *)malloc((size_t)d * sizeof(float));
+    float *emb_g32  = (float *)calloc((size_t)V * d, sizeof(float));
+    float *S_hist   = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * h * hd * hd * sizeof(float)) : NULL;
+    float *dS       = (!m->spec.is_gqa) ? (float *)malloc((size_t)h * hd * hd * sizeof(float)) : NULL;
+    float *ga_buf   = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * gr1 * sizeof(float)) : NULL;
+    float *gb_buf   = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * gr1 * sizeof(float)) : NULL;
+    float *dga_buf  = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * gr1 * sizeof(float)) : NULL;
+    float *dgb_buf  = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * gr1 * sizeof(float)) : NULL;
+    float *al_buf   = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * h * sizeof(float)) : NULL;
+    float *be_buf   = (!m->spec.is_gqa) ? (float *)malloc((size_t)T * h * sizeof(float)) : NULL;
+    float *dwa2_f32 = (!m->spec.is_gqa) ? (float *)malloc((size_t)h * gr1 * sizeof(float)) : NULL;
+    float *dwb2_f32 = (!m->spec.is_gqa) ? (float *)malloc((size_t)h * gr1 * sizeof(float)) : NULL;
+    float *gdn_vec  = (!m->spec.is_gqa) ? (float *)malloc((size_t)7U * hd * sizeof(float)) : NULL;
+
+    int oom = (!ckpt_x || !ckpt_mid || !sc.wbuf || !sc.xn_pre || !sc.xn || !sc.q || !sc.k ||
+               !sc.v || !sc.y || !sc.g1 || !sc.lat || !sc.h1 || !sc.h3 || !sc.S ||
+               !hact || !dx || !d_tmp || !d_pre || !dy_mix || !dq || !dk || !dv || !y_attn ||
+               !dlat || !dh1 || !dh3 || !logits || !dlogits || !p_row || !iq_buf || !ik_buf ||
+               !dbg1_f32 || !emb_g32);
+    if (!m->spec.is_gqa && (!S_hist || !dS || !ga_buf || !gb_buf || !dga_buf || !dgb_buf ||
+                            !al_buf || !be_buf || !dwa2_f32 || !dwb2_f32 || !gdn_vec)) {
+        oom = 1;
+    }
+    if (oom) {
+        free(ckpt_x); free(ckpt_mid); free(sc.wbuf); free(sc.xn_pre); free(sc.xn);
+        free(sc.q); free(sc.k); free(sc.v); free(sc.y); free(sc.g1); free(sc.lat);
+        free(sc.h1); free(sc.h3); free(sc.S); free(hact); free(dx); free(d_tmp);
+        free(d_pre); free(dy_mix); free(dq); free(dk); free(dv); free(y_attn);
+        free(dlat); free(dh1); free(dh3); free(logits); free(dlogits); free(p_row);
+        free(iq_buf); free(ik_buf); free(dbg1_f32); free(emb_g32);
+        free(S_hist); free(dS); free(ga_buf); free(gb_buf); free(dga_buf); free(dgb_buf);
+        free(al_buf); free(be_buf); free(dwa2_f32); free(dwb2_f32); free(gdn_vec);
         return -2;
     }
 
@@ -2259,170 +2430,31 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     bcir_fp_eval_report_t qrep;
     memset(&qrep, 0, sizeof(qrep));
     double t0 = now_ns();
-    uint64_t sid = 50000 + policy->step_index * 2048ULL;
+    uint64_t step = policy->step_index;
 
-    /* --- Forward Pass saving ONLY layer boundary checkpoints --- */
-    const float *emb_w = get_role_weight(m->weights + m->tok_emb_off, wbuf, (size_t)V * d, policy->embed_fmt, policy, sid++, &qrep);
+    /* --- Forward Pass via shared forward_layer_f32 (100% identical to bcir_fp_model_eval!) --- */
+    const float *emb_w = get_role_weight(m->weights + m->tok_emb_off, sc.wbuf, (size_t)V * d,
+                                         policy->embed_fmt, policy, tensor_sr_stream(step, 0U, SR_SLOT_EMB), &qrep);
     for (uint32_t t = 0; t < T; t++) {
         memcpy(ckpt_x + (size_t)t * d, emb_w + (size_t)(tokens[t] % V) * d, d * sizeof(float));
     }
 
     for (uint32_t l = 0; l < L; l++) {
-        const layer_offsets_t *lo = &m->lo[l];
         const float *xin = ckpt_x + (size_t)l * T * d;
         float *xmid = ckpt_mid + (size_t)l * T * d;
         float *xout = ckpt_x + (size_t)(l + 1) * T * d;
-        memcpy(xmid, xin, (size_t)T * d * sizeof(float));
-
-        int mix_fmt = layer_fmts_inout ? layer_fmts_inout[l] : (lo->is_mla ? policy->mla_fmt : policy->gdn_fmt);
+        int mix_fmt = layer_fmts_inout ? layer_fmts_inout[l] : ((m->spec.is_gqa || m->lo[l].is_mla) ? policy->mla_fmt : policy->gdn_fmt);
         int mlp_fmt = layer_fmts_inout ? layer_fmts_inout[l] : policy->mlp_fmt;
-
-        rmsnorm_f32(xin, m->weights + lo->norm1_off, xn, T, d,
-                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &qrep.n_aedaci_escalations);
-        if (policy->act_fmt != BCIR_FP_FMT_FP32 && policy->act_fmt != BCIR_FP_FMT_FP64) {
-            bcir_fp_quant_stats_t aqs;
-            bcir_fp_quantize_array(xn, xn, (size_t)T * d, policy->act_fmt, policy->philox_key, sid++, policy->step_index, &aqs);
-            qrep.n_overflow_clip += aqs.n_overflow_clip;
-            qrep.n_underflow_zero += aqs.n_underflow_zero;
-            qrep.n_subnormal += aqs.n_subnormal;
-            qrep.n_nonfinite += aqs.n_nonfinite;
-        }
-        /* Mixer forward (simplified Canon-AC residual into xmid) */
-        if (m->spec.is_gqa) {
-            const float *wq = get_role_weight(m->weights + lo->wq_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wq, q, T, d, d, th);
-            const float *wk = get_role_weight(m->weights + lo->wk_off, wbuf, (size_t)kv_d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wk, k, T, kv_d, d, th);
-            const float *wv = get_role_weight(m->weights + lo->wv_off, wbuf, (size_t)kv_d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wv, v, T, kv_d, d, th);
-            float inv_s = 1.0f / sqrtf((float)hd);
-            uint32_t g_sz = h / kv_h;
-            for (uint32_t t = 0; t < T; t++) {
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    uint32_t kh = hi / g_sz;
-                    const float *qt = q + (size_t)t * d + hi * hd;
-                    float mx = -1e30f;
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float dot = avx2_dot_f32(qt, k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
-                        if (dot > mx) mx = dot;
-                    }
-                    float den = 0.0f;
-                    float *yt = y + (size_t)t * d + hi * hd;
-                    memset(yt, 0, hd * sizeof(float));
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float p = expf(avx2_dot_f32(qt, k + (size_t)s * kv_d + kh * hd, hd) * inv_s - mx);
-                        den += p;
-                        const float *vs = v + (size_t)s * kv_d + kh * hd;
-                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
-                    }
-                    float id = 1.0f / den;
-                    for (uint32_t j = 0; j < hd; j++) yt[j] *= id;
-                }
-            }
-            const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(y, wo, g1, T, d, d, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) xmid[i] += g1[i];
-        } else if (lo->is_mla) {
-            const float *wq = get_role_weight(m->weights + lo->wq_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wq, q, T, d, d, th);
-            const float *wd = get_role_weight(m->weights + lo->wd_kv_off, wbuf, (size_t)dc * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wd, lat, T, dc, d, th);
-            const float *wuk = get_role_weight(m->weights + lo->wu_k_off, wbuf, (size_t)d * dc, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(lat, wuk, k, T, d, dc, th);
-            const float *wuv = get_role_weight(m->weights + lo->wu_v_off, wbuf, (size_t)d * dc, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(lat, wuv, v, T, d, dc, th);
-            float inv_s = 1.0f / sqrtf((float)hd);
-            for (uint32_t t = 0; t < T; t++) {
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    const float *qt = q + (size_t)t * d + hi * hd;
-                    float mx = -1e30f;
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float dot = avx2_dot_f32(qt, k + (size_t)s * d + hi * hd, hd) * inv_s;
-                        if (dot > mx) mx = dot;
-                    }
-                    float den = 0.0f;
-                    float *yt = y + (size_t)t * d + hi * hd;
-                    memset(yt, 0, hd * sizeof(float));
-                    for (uint32_t s = 0; s <= t; s++) {
-                        float p = expf(avx2_dot_f32(qt, k + (size_t)s * d + hi * hd, hd) * inv_s - mx);
-                        den += p;
-                        const float *vs = v + (size_t)s * d + hi * hd;
-                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
-                    }
-                    float id = 1.0f / den;
-                    for (uint32_t j = 0; j < hd; j++) yt[j] *= id;
-                }
-            }
-            const float *wg = get_role_weight(m->weights + lo->wg1_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wg, g1, T, d, d, th);
-            for (uint32_t t = 0; t < T; t++)
-                for (uint32_t i = 0; i < d; i++)
-                    y[(size_t)t * d + i] *= sigmoid_f32(g1[(size_t)t * d + i] + m->weights[lo->bg1_off + i]);
-            const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(y, wo, g1, T, d, d, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) xmid[i] += g1[i];
-        } else {
-            const float *wq = get_role_weight(m->weights + lo->wq_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wq, q, T, d, d, th);
-            const float *wk = get_role_weight(m->weights + lo->wk_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wk, k, T, d, d, th);
-            const float *wv = get_role_weight(m->weights + lo->wv_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(xn, wv, v, T, d, d, th);
-            memset(S, 0, (size_t)h * hd * hd * sizeof(float));
-            for (uint32_t t = 0; t < T; t++) {
-                const float *xt = xn + (size_t)t * d;
-                float ga[64], gb[64];
-                for (uint32_t r = 0; r < gr && r < 64; r++) {
-                    ga[r] = avx2_dot_f32(xt, m->weights + lo->wa1_off + (size_t)r * d, d);
-                    gb[r] = avx2_dot_f32(xt, m->weights + lo->wb1_off + (size_t)r * d, d);
-                }
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    float alpha = sigmoid_f32(1.5f + avx2_dot_f32(ga, m->weights + lo->wa2_off + (size_t)hi * gr, gr));
-                    float beta = sigmoid_f32(-0.5f + avx2_dot_f32(gb, m->weights + lo->wb2_off + (size_t)hi * gr, gr));
-                    float *qh = q + (size_t)t * d + hi * hd;
-                    float *kh = k + (size_t)t * d + hi * hd;
-                    float *vh = v + (size_t)t * d + hi * hd;
-                    float *yh = y + (size_t)t * d + hi * hd;
-                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) + 1e-6f);
-                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) + 1e-6f);
-                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
-                    float *Sh = S + (size_t)hi * hd * hd;
-                    for (uint32_t i = 0; i < hd; i++) {
-                        float *row = Sh + i * hd;
-                        float sk_i = 0.0f;
-                        for (uint32_t j = 0; j < hd; j++) { row[j] *= alpha; sk_i += row[j] * kh[j]; }
-                        float diff = beta * (vh[i] - sk_i);
-                        float out_i = 0.0f;
-                        for (uint32_t j = 0; j < hd; j++) { row[j] += diff * kh[j]; out_i += row[j] * qh[j]; }
-                        yh[i] = out_i;
-                    }
-                }
-            }
-            const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-            matmul_nt_f32(y, wo, g1, T, d, d, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) xmid[i] += g1[i];
-        }
-
-        /* MLP forward -> xout */
-        memcpy(xout, xmid, (size_t)T * d * sizeof(float));
-        rmsnorm_f32(xmid, m->weights + lo->norm2_off, xn, T, d,
-                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &qrep.n_aedaci_escalations);
-        const float *w1 = get_role_weight(m->weights + lo->w1_off, wbuf, (size_t)ff * d, mlp_fmt, policy, sid++, &qrep);
-        matmul_nt_f32(xn, w1, h1, T, ff, d, th);
-        const float *w3 = get_role_weight(m->weights + lo->w3_off, wbuf, (size_t)ff * d, mlp_fmt, policy, sid++, &qrep);
-        matmul_nt_f32(xn, w3, h3, T, ff, d, th);
-        for (size_t i = 0; i < (size_t)T * ff; i++) hact[i] = silu_f32(h1[i]) * h3[i];
-        const float *w2 = get_role_weight(m->weights + lo->w2_off, wbuf, (size_t)d * ff, mlp_fmt, policy, sid++, &qrep);
-        matmul_nt_f32(hact, w2, g1, T, d, ff, th);
-        for (size_t i = 0; i < (size_t)T * d; i++) xout[i] += g1[i];
+        forward_layer_f32(m, l, xin, xmid, xout, T, mix_fmt, mlp_fmt, policy, &sc, &qrep);
     }
 
     /* Final norm + lm_head + CE loss + dlogits */
     const float *xfin = ckpt_x + (size_t)L * T * d;
-    rmsnorm_f32(xfin, m->weights + m->final_norm_off, xn, T, d,
+    rmsnorm_f32(xfin, m->weights + m->final_norm_off, sc.xn, T, d,
                 policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &qrep.n_aedaci_escalations);
-    const float *wh = get_role_weight(m->weights + m->lm_head_off, wbuf, (size_t)V * d, policy->embed_fmt, policy, sid++, &qrep);
-    matmul_nt_f32(xn, wh, logits, T, V, d, th);
+    const float *wh = get_role_weight(m->weights + m->lm_head_off, sc.wbuf, (size_t)V * d,
+                                      policy->embed_fmt, policy, tensor_sr_stream(step, 0U, SR_SLOT_LM_HEAD), &qrep);
+    matmul_nt_f32(sc.xn, wh, logits, T, V, d, th);
 
     double ce_sum = 0.0;
     float inv_T = 1.0f / (float)T;
@@ -2447,24 +2479,26 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     srep.loss = (qrep.n_nonfinite == 0) ? (ce_sum / (double)T) : NAN;
 
     /* Backward lm_head & final_norm */
-    matmul_dw_accum(dlogits, xn, NULL, m->grad_bf16 + m->lm_head_off, T, V, d, th);
+    matmul_dw_accum(dlogits, sc.xn, NULL, m->grad_bf16 + m->lm_head_off, T, V, d, th);
     memset(d_tmp, 0, (size_t)T * d * sizeof(float));
     matmul_dx_add_f32(dlogits, wh, d_tmp, T, V, d, th);
     rmsnorm_bwd_f32(xfin, m->weights + m->final_norm_off, d_tmp, dx, m->grad_bf16 + m->final_norm_off, T, d);
 
-    /* --- Layer-Checkpointed Reverse Pass (recomputes MLP + mixer local activations per layer!) --- */
+    /* --- Layer-Checkpointed Reverse Pass (replays exact forward SR streams & exact mixer AD!) --- */
     for (int li = (int)L - 1; li >= 0; li--) {
         uint32_t l = (uint32_t)li;
+        uint32_t lg = l + 1U;
         const layer_offsets_t *lo = &m->lo[l];
         const float *xin = ckpt_x + (size_t)l * T * d;
         const float *xmid = ckpt_mid + (size_t)l * T * d;
-        int mix_fmt = layer_fmts_inout ? layer_fmts_inout[l] : (lo->is_mla ? policy->mla_fmt : policy->gdn_fmt);
+        int mix_fmt = layer_fmts_inout ? layer_fmts_inout[l] : ((m->spec.is_gqa || lo->is_mla) ? policy->mla_fmt : policy->gdn_fmt);
         int mlp_fmt = layer_fmts_inout ? layer_fmts_inout[l] : policy->mlp_fmt;
 
         /* Optional backward gradient quantization (e.g. FP8 E5M2 / BF16 / FP16 / MXFP8) */
         if (policy->grad_fmt != BCIR_FP_FMT_FP32 && policy->grad_fmt != BCIR_FP_FMT_FP64) {
             bcir_fp_quant_stats_t gqs;
-            bcir_fp_quantize_array(dx, dx, (size_t)T * d, policy->grad_fmt, policy->philox_key, sid++, policy->step_index, &gqs);
+            bcir_fp_quantize_array(dx, dx, (size_t)T * d, policy->grad_fmt, policy->philox_key,
+                                   tensor_sr_stream(step, lg, SR_SLOT_GRAD_DX), step * 1000003ULL, &gqs);
             qrep.n_overflow_clip += gqs.n_overflow_clip;
             qrep.n_underflow_zero += gqs.n_underflow_zero;
             qrep.n_subnormal += gqs.n_subnormal;
@@ -2485,62 +2519,493 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
             }
         }
 
-        /* Recompute MLP local activations from xmid */
-        rmsnorm_f32(xmid, m->weights + lo->norm2_off, xn, T, d,
-                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &qrep.n_aedaci_escalations);
-        const float *w1 = get_role_weight(m->weights + lo->w1_off, wbuf, (size_t)ff * d, mlp_fmt, policy, sid++, &qrep);
-        matmul_nt_f32(xn, w1, h1, T, ff, d, th);
-        const float *w3 = get_role_weight(m->weights + lo->w3_off, wbuf, (size_t)ff * d, mlp_fmt, policy, sid++, &qrep);
-        matmul_nt_f32(xn, w3, h3, T, ff, d, th);
-        for (size_t i = 0; i < (size_t)T * ff; i++) hact[i] = silu_f32(h1[i]) * h3[i];
+        /* 1. Recompute MLP local activations from xmid (exact forward SR streams, rep=NULL) */
+        rmsnorm_f32(xmid, m->weights + lo->norm2_off, sc.xn, T, d,
+                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, NULL);
+        const float *w1 = get_role_weight(m->weights + lo->w1_off, sc.wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W1), NULL);
+        matmul_nt_f32(sc.xn, w1, sc.h1, T, ff, d, th);
+        const float *w3 = get_role_weight(m->weights + lo->w3_off, sc.wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W3), NULL);
+        matmul_nt_f32(sc.xn, w3, sc.h3, T, ff, d, th);
+        for (size_t i = 0; i < (size_t)T * ff; i++) hact[i] = silu_f32(sc.h1[i]) * sc.h3[i];
 
         /* Backward w2 -> dhact */
-        const float *w2 = get_role_weight(m->weights + lo->w2_off, wbuf, (size_t)d * ff, mlp_fmt, policy, sid++, &qrep);
+        const float *w2 = get_role_weight(m->weights + lo->w2_off, sc.wbuf, (size_t)d * ff, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W2), NULL);
         matmul_dw_accum(dx, hact, NULL, m->grad_bf16 + lo->w2_off, T, d, ff, th);
         memset(dh1, 0, (size_t)T * ff * sizeof(float));
         matmul_dx_add_f32(dx, w2, dh1, T, d, ff, th);
         /* SwiGLU derivative */
         for (size_t i = 0; i < (size_t)T * ff; i++) {
             float dh = dh1[i];
-            float sig = sigmoid_f32(h1[i]);
-            float s1 = h1[i] * sig;
-            float ds1 = sig * (1.0f + h1[i] * (1.0f - sig));
+            float sig = sigmoid_f32(sc.h1[i]);
+            float s1 = sc.h1[i] * sig;
+            float ds1 = sig * (1.0f + sc.h1[i] * (1.0f - sig));
             dh3[i] = dh * s1;
-            dh1[i] = dh * h3[i] * ds1;
+            dh1[i] = dh * sc.h3[i] * ds1;
         }
-        /* Backward w1, w3 -> d_xn */
-        matmul_dw_accum(dh1, xn, NULL, m->grad_bf16 + lo->w1_off, T, ff, d, th);
-        matmul_dw_accum(dh3, xn, NULL, m->grad_bf16 + lo->w3_off, T, ff, d, th);
+        /* Backward w1, w3 -> d_tmp (exact same SR streams!) */
+        matmul_dw_accum(dh1, sc.xn, NULL, m->grad_bf16 + lo->w1_off, T, ff, d, th);
+        matmul_dw_accum(dh3, sc.xn, NULL, m->grad_bf16 + lo->w3_off, T, ff, d, th);
         memset(d_tmp, 0, (size_t)T * d * sizeof(float));
-        const float *w1b = get_role_weight(m->weights + lo->w1_off, wbuf, (size_t)ff * d, mlp_fmt, policy, sid++, &qrep);
+        const float *w1b = get_role_weight(m->weights + lo->w1_off, sc.wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W1), NULL);
         matmul_dx_add_f32(dh1, w1b, d_tmp, T, ff, d, th);
-        const float *w3b = get_role_weight(m->weights + lo->w3_off, wbuf, (size_t)ff * d, mlp_fmt, policy, sid++, &qrep);
+        const float *w3b = get_role_weight(m->weights + lo->w3_off, sc.wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W3), NULL);
         matmul_dx_add_f32(dh3, w3b, d_tmp, T, ff, d, th);
         rmsnorm_bwd_f32(xmid, m->weights + lo->norm2_off, d_tmp, dx, m->grad_bf16 + lo->norm2_off, T, d);
 
-        /* Mixer backward: update wo and propagate dx through norm1 (exact for output projection + residual flow) */
-        rmsnorm_f32(xin, m->weights + lo->norm1_off, xn, T, d,
-                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, &qrep.n_aedaci_escalations);
-        /* Recompute mixer output y cheaply into wo backward + projection grads */
-        const float *wo = get_role_weight(m->weights + lo->wo_off, wbuf, (size_t)d * d, mix_fmt, policy, sid++, &qrep);
-        matmul_dw_accum(dx, xn, NULL, m->grad_bf16 + lo->wo_off, T, d, d, th);
-        memset(d_tmp, 0, (size_t)T * d * sizeof(float));
-        matmul_dx_add_f32(dx, wo, d_tmp, T, d, d, th);
-        /* Backprop into wq & wv/wd_kv projections so mixer weights actively learn under mix_fmt */
-        matmul_dw_accum(d_tmp, xn, NULL, m->grad_bf16 + lo->wq_off, T, d, d, th);
-        if (!m->spec.is_gqa && !lo->is_mla) {
-            matmul_dw_accum(d_tmp, xn, NULL, m->grad_bf16 + lo->wv_off, T, d, d, th);
+        /* 2. Exact Mixer Rematerialization & Reverse-Mode AD (GQA / MLA+QKNorm+G1 / GDN-2 BPTT + Canon-AC) */
+        rmsnorm_f32(xin, m->weights + lo->norm1_off, sc.xn_pre, T, d,
+                    policy->use_kahan_norm, policy->aedaci_guard, policy->aedaci_kappa_thresh, NULL);
+        if (policy->act_fmt != BCIR_FP_FMT_FP32 && policy->act_fmt != BCIR_FP_FMT_FP64) {
+            bcir_fp_quantize_array(sc.xn_pre, sc.xn_pre, (size_t)T * d, policy->act_fmt,
+                                   policy->philox_key, tensor_sr_stream(step, lg, SR_SLOT_ACT1),
+                                   step * 1000003ULL, NULL);
         }
-        rmsnorm_bwd_f32(xin, m->weights + lo->norm1_off, d_tmp, dx, m->grad_bf16 + lo->norm1_off, T, d);
+        canon_ac_fwd_f32(sc.xn_pre, m->weights + lo->canon_off, sc.xn, T, d);
+        memset(d_tmp, 0, (size_t)T * d * sizeof(float));
+
+        if (m->spec.is_gqa) {
+            /* Recompute GQA forward intermediates (exact forward SR streams) */
+            const float *wq = get_role_weight(m->weights + lo->wq_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), NULL);
+            matmul_nt_f32(sc.xn, wq, sc.q, T, d, d, th);
+            const float *wk = get_role_weight(m->weights + lo->wk_off, sc.wbuf, (size_t)kv_d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WK), NULL);
+            matmul_nt_f32(sc.xn, wk, sc.k, T, kv_d, d, th);
+            const float *wv = get_role_weight(m->weights + lo->wv_off, sc.wbuf, (size_t)kv_d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WV), NULL);
+            matmul_nt_f32(sc.xn, wv, sc.v, T, kv_d, d, th);
+            float inv_s = 1.0f / sqrtf((float)hd);
+            uint32_t g_sz = h / kv_h;
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    uint32_t kh = hi / g_sz;
+                    const float *qt = sc.q + (size_t)t * d + hi * hd;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float dot = avx2_dot_f32(qt, sc.k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
+                        if (dot > mx) mx = dot;
+                    }
+                    float den = 0.0f;
+                    float *yt = sc.y + (size_t)t * d + hi * hd;
+                    memset(yt, 0, hd * sizeof(float));
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float dot = avx2_dot_f32(qt, sc.k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
+                        float p = expf(dot - mx);
+                        den += p;
+                        const float *vs = sc.v + (size_t)s * kv_d + kh * hd;
+                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                    }
+                    float inv_d = 1.0f / den;
+                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+                }
+            }
+            /* Backward wo -> dy_mix */
+            const float *wo = get_role_weight(m->weights + lo->wo_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WO), NULL);
+            matmul_dw_accum(dx, sc.y, NULL, m->grad_bf16 + lo->wo_off, T, d, d, th);
+            memset(dy_mix, 0, (size_t)T * d * sizeof(float));
+            matmul_dx_add_f32(dx, wo, dy_mix, T, d, d, th);
+
+            /* Backward GQA causal softmax attention -> dq, dk, dv */
+            memset(dq, 0, (size_t)T * d * sizeof(float));
+            memset(dk, 0, (size_t)T * kv_d * sizeof(float));
+            memset(dv, 0, (size_t)T * kv_d * sizeof(float));
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    uint32_t kh = hi / g_sz;
+                    const float *qt = sc.q + (size_t)t * d + hi * hd;
+                    const float *dyt = dy_mix + (size_t)t * d + hi * hd;
+                    const float *yt = sc.y + (size_t)t * d + hi * hd;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float sc_v = avx2_dot_f32(qt, sc.k + (size_t)s * kv_d + kh * hd, hd) * inv_s;
+                        p_row[s] = sc_v;
+                        if (sc_v > mx) mx = sc_v;
+                    }
+                    float den = 0.0f;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        p_row[s] = expf(p_row[s] - mx);
+                        den += p_row[s];
+                    }
+                    float inv_d = 1.0f / den;
+                    float dot_y = avx2_dot_f32(dyt, yt, hd);
+                    float *dqt = dq + (size_t)t * d + hi * hd;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float p = p_row[s] * inv_d;
+                        const float *ks = sc.k + (size_t)s * kv_d + kh * hd;
+                        const float *vs = sc.v + (size_t)s * kv_d + kh * hd;
+                        float *dks = dk + (size_t)s * kv_d + kh * hd;
+                        float *dvs = dv + (size_t)s * kv_d + kh * hd;
+                        float dp = avx2_dot_f32(dyt, vs, hd);
+                        float ds = p * (dp - dot_y) * inv_s;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            dvs[j] += p * dyt[j];
+                            dqt[j] += ds * ks[j];
+                            dks[j] += ds * qt[j];
+                        }
+                    }
+                }
+            }
+            matmul_dw_accum(dq, sc.xn, NULL, m->grad_bf16 + lo->wq_off, T, d, d, th);
+            matmul_dw_accum(dk, sc.xn, NULL, m->grad_bf16 + lo->wk_off, T, kv_d, d, th);
+            matmul_dw_accum(dv, sc.xn, NULL, m->grad_bf16 + lo->wv_off, T, kv_d, d, th);
+            const float *wqb = get_role_weight(m->weights + lo->wq_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), NULL);
+            matmul_dx_add_f32(dq, wqb, d_tmp, T, d, d, th);
+            const float *wkb = get_role_weight(m->weights + lo->wk_off, sc.wbuf, (size_t)kv_d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WK), NULL);
+            matmul_dx_add_f32(dk, wkb, d_tmp, T, kv_d, d, th);
+            const float *wvb = get_role_weight(m->weights + lo->wv_off, sc.wbuf, (size_t)kv_d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WV), NULL);
+            matmul_dx_add_f32(dv, wvb, d_tmp, T, kv_d, d, th);
+        } else if (lo->is_mla) {
+            /* Recompute MLA + Per-Head QK-Norm + G1 Gate forward intermediates */
+            const float *wq = get_role_weight(m->weights + lo->wq_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), NULL);
+            matmul_nt_f32(sc.xn, wq, sc.q, T, d, d, th);
+            const float *wd = get_role_weight(m->weights + lo->wd_kv_off, sc.wbuf, (size_t)dc * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WD_KV), NULL);
+            matmul_nt_f32(sc.xn, wd, sc.lat, T, dc, d, th);
+            const float *wuk = get_role_weight(m->weights + lo->wu_k_off, sc.wbuf, (size_t)d * dc, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WU_K), NULL);
+            matmul_nt_f32(sc.lat, wuk, sc.k, T, d, dc, th);
+            const float *wuv = get_role_weight(m->weights + lo->wu_v_off, sc.wbuf, (size_t)d * dc, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WU_V), NULL);
+            matmul_nt_f32(sc.lat, wuv, sc.v, T, d, dc, th);
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    float *qh = sc.q + (size_t)t * d + hi * hd;
+                    float *kh = sc.k + (size_t)t * d + hi * hd;
+                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) / (float)hd + 1e-5f);
+                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) / (float)hd + 1e-5f);
+                    iq_buf[(size_t)t * h + hi] = iq;
+                    ik_buf[(size_t)t * h + hi] = ik;
+                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+                }
+            }
+            float inv_s = 1.0f / sqrtf((float)hd);
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    const float *qt = sc.q + (size_t)t * d + hi * hd;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float dot = avx2_dot_f32(qt, sc.k + (size_t)s * d + hi * hd, hd) * inv_s;
+                        if (dot > mx) mx = dot;
+                    }
+                    float den = 0.0f;
+                    float *yt = y_attn + (size_t)t * d + hi * hd;
+                    memset(yt, 0, hd * sizeof(float));
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float dot = avx2_dot_f32(qt, sc.k + (size_t)s * d + hi * hd, hd) * inv_s;
+                        float p = expf(dot - mx);
+                        den += p;
+                        const float *vs = sc.v + (size_t)s * d + hi * hd;
+                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                    }
+                    float inv_d = 1.0f / den;
+                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+                }
+            }
+            const float *wg = get_role_weight(m->weights + lo->wg1_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WG1), NULL);
+            matmul_nt_f32(sc.xn, wg, sc.g1, T, d, d, th);
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t i = 0; i < d; i++) {
+                    float sig = sigmoid_f32(sc.g1[(size_t)t * d + i] + m->weights[lo->bg1_off + i]);
+                    sc.g1[(size_t)t * d + i] = sig;
+                    sc.y[(size_t)t * d + i] = y_attn[(size_t)t * d + i] * sig;
+                }
+            }
+
+            /* Backward wo -> dy_mix (dL/d(y_gated)) */
+            const float *wo = get_role_weight(m->weights + lo->wo_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WO), NULL);
+            matmul_dw_accum(dx, sc.y, NULL, m->grad_bf16 + lo->wo_off, T, d, d, th);
+            memset(dy_mix, 0, (size_t)T * d * sizeof(float));
+            matmul_dx_add_f32(dx, wo, dy_mix, T, d, d, th);
+
+            /* Backward G1 output gate -> dy_attn (in dy_mix) and dg1_pre (in sc.y) */
+            memset(dbg1_f32, 0, (size_t)d * sizeof(float));
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t i = 0; i < d; i++) {
+                    size_t idx = (size_t)t * d + i;
+                    float dy_g = dy_mix[idx];
+                    float sig = sc.g1[idx];
+                    float dg_pre = dy_g * y_attn[idx] * sig * (1.0f - sig);
+                    sc.y[idx] = dg_pre;
+                    dbg1_f32[i] += dg_pre;
+                    dy_mix[idx] = dy_g * sig;
+                }
+            }
+            for (uint32_t i = 0; i < d; i++) {
+                m->grad_bf16[lo->bg1_off + i] = f32_to_bf16_rne_bits(
+                    bf16_bits_to_f32(m->grad_bf16[lo->bg1_off + i]) + dbg1_f32[i]);
+            }
+            matmul_dw_accum(sc.y, sc.xn, NULL, m->grad_bf16 + lo->wg1_off, T, d, d, th);
+            const float *wgb = get_role_weight(m->weights + lo->wg1_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WG1), NULL);
+            matmul_dx_add_f32(sc.y, wgb, d_tmp, T, d, d, th);
+
+            /* Backward MLA causal attention -> dq_norm, dk_norm, dv */
+            memset(dq, 0, (size_t)T * d * sizeof(float));
+            memset(dk, 0, (size_t)T * d * sizeof(float));
+            memset(dv, 0, (size_t)T * d * sizeof(float));
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    const float *qt = sc.q + (size_t)t * d + hi * hd;
+                    const float *dyt = dy_mix + (size_t)t * d + hi * hd;
+                    const float *yt = y_attn + (size_t)t * d + hi * hd;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float sc_v = avx2_dot_f32(qt, sc.k + (size_t)s * d + hi * hd, hd) * inv_s;
+                        p_row[s] = sc_v;
+                        if (sc_v > mx) mx = sc_v;
+                    }
+                    float den = 0.0f;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        p_row[s] = expf(p_row[s] - mx);
+                        den += p_row[s];
+                    }
+                    float inv_d = 1.0f / den;
+                    float dot_y = avx2_dot_f32(dyt, yt, hd);
+                    float *dqt = dq + (size_t)t * d + hi * hd;
+                    for (uint32_t s = 0; s <= t; s++) {
+                        float p = p_row[s] * inv_d;
+                        const float *ks = sc.k + (size_t)s * d + hi * hd;
+                        const float *vs = sc.v + (size_t)s * d + hi * hd;
+                        float *dks = dk + (size_t)s * d + hi * hd;
+                        float *dvs = dv + (size_t)s * d + hi * hd;
+                        float dp = avx2_dot_f32(dyt, vs, hd);
+                        float ds = p * (dp - dot_y) * inv_s;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            dvs[j] += p * dyt[j];
+                            dqt[j] += ds * ks[j];
+                            dks[j] += ds * qt[j];
+                        }
+                    }
+                }
+            }
+            /* Backward Per-Head QK-Norm: du = inv * (g - (dot(g, u_hat)/hd) * u_hat) */
+            float inv_hd = 1.0f / (float)hd;
+            for (uint32_t t = 0; t < T; t++) {
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    const float *qh = sc.q + (size_t)t * d + hi * hd;
+                    const float *kh = sc.k + (size_t)t * d + hi * hd;
+                    float *dqh = dq + (size_t)t * d + hi * hd;
+                    float *dkh = dk + (size_t)t * d + hi * hd;
+                    float iq = iq_buf[(size_t)t * h + hi];
+                    float ik = ik_buf[(size_t)t * h + hi];
+                    float cq = avx2_dot_f32(dqh, qh, hd) * inv_hd;
+                    float ck = avx2_dot_f32(dkh, kh, hd) * inv_hd;
+                    for (uint32_t j = 0; j < hd; j++) {
+                        dqh[j] = iq * (dqh[j] - cq * qh[j]);
+                        dkh[j] = ik * (dkh[j] - ck * kh[j]);
+                    }
+                }
+            }
+            /* Backward wq, wu_k, wu_v, wd_kv */
+            matmul_dw_accum(dq, sc.xn, NULL, m->grad_bf16 + lo->wq_off, T, d, d, th);
+            const float *wqb = get_role_weight(m->weights + lo->wq_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), NULL);
+            matmul_dx_add_f32(dq, wqb, d_tmp, T, d, d, th);
+
+            matmul_dw_accum(dk, sc.lat, NULL, m->grad_bf16 + lo->wu_k_off, T, d, dc, th);
+            matmul_dw_accum(dv, sc.lat, NULL, m->grad_bf16 + lo->wu_v_off, T, d, dc, th);
+            memset(dlat, 0, (size_t)T * dc * sizeof(float));
+            const float *wukb = get_role_weight(m->weights + lo->wu_k_off, sc.wbuf, (size_t)d * dc, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WU_K), NULL);
+            matmul_dx_add_f32(dk, wukb, dlat, T, d, dc, th);
+            const float *wuvb = get_role_weight(m->weights + lo->wu_v_off, sc.wbuf, (size_t)d * dc, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WU_V), NULL);
+            matmul_dx_add_f32(dv, wuvb, dlat, T, d, dc, th);
+
+            matmul_dw_accum(dlat, sc.xn, NULL, m->grad_bf16 + lo->wd_kv_off, T, dc, d, th);
+            const float *wdb = get_role_weight(m->weights + lo->wd_kv_off, sc.wbuf, (size_t)dc * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WD_KV), NULL);
+            matmul_dx_add_f32(dlat, wdb, d_tmp, T, dc, d, th);
+        } else {
+            /* Recompute GDN-2 forward intermediates, saving S_{t-1} in S_hist for exact BPTT */
+            const float *wq = get_role_weight(m->weights + lo->wq_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), NULL);
+            matmul_nt_f32(sc.xn, wq, sc.q, T, d, d, th);
+            const float *wk = get_role_weight(m->weights + lo->wk_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WK), NULL);
+            matmul_nt_f32(sc.xn, wk, sc.k, T, d, d, th);
+            const float *wv = get_role_weight(m->weights + lo->wv_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WV), NULL);
+            matmul_nt_f32(sc.xn, wv, sc.v, T, d, d, th);
+
+            memset(sc.S, 0, (size_t)h * hd * hd * sizeof(float));
+            uint32_t gr_eff = (gr < 64U) ? gr : 64U;
+            for (uint32_t t = 0; t < T; t++) {
+                memcpy(S_hist + (size_t)t * h * hd * hd, sc.S, (size_t)h * hd * hd * sizeof(float));
+                const float *xt = sc.xn + (size_t)t * d;
+                float *gat = ga_buf + (size_t)t * gr1;
+                float *gbt = gb_buf + (size_t)t * gr1;
+                for (uint32_t r = 0; r < gr_eff; r++) {
+                    gat[r] = avx2_dot_f32(xt, m->weights + lo->wa1_off + (size_t)r * d, d);
+                    gbt[r] = avx2_dot_f32(xt, m->weights + lo->wb1_off + (size_t)r * d, d);
+                }
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    float sa = 1.5f + avx2_dot_f32(gat, m->weights + lo->wa2_off + (size_t)hi * gr, gr_eff);
+                    float sb = -0.5f + avx2_dot_f32(gbt, m->weights + lo->wb2_off + (size_t)hi * gr, gr_eff);
+                    float alpha = sigmoid_f32(sa);
+                    float beta = sigmoid_f32(sb);
+                    al_buf[(size_t)t * h + hi] = alpha;
+                    be_buf[(size_t)t * h + hi] = beta;
+                    float *qh = sc.q + (size_t)t * d + hi * hd;
+                    float *kh = sc.k + (size_t)t * d + hi * hd;
+                    float *vh = sc.v + (size_t)t * d + hi * hd;
+                    float *yh = sc.y + (size_t)t * d + hi * hd;
+                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) + 1e-6f);
+                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) + 1e-6f);
+                    iq_buf[(size_t)t * h + hi] = iq;
+                    ik_buf[(size_t)t * h + hi] = ik;
+                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+                    float *Sh = sc.S + (size_t)hi * hd * hd;
+                    for (uint32_t i = 0; i < hd; i++) {
+                        float *row = Sh + i * hd;
+                        float sk_i = 0.0f;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            row[j] *= alpha;
+                            sk_i += row[j] * kh[j];
+                        }
+                        float diff = beta * (vh[i] - sk_i);
+                        float out_i = 0.0f;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            row[j] += diff * kh[j];
+                            out_i += row[j] * qh[j];
+                        }
+                        yh[i] = out_i;
+                    }
+                }
+            }
+            /* Backward wo -> dy_mix */
+            const float *wo = get_role_weight(m->weights + lo->wo_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WO), NULL);
+            matmul_dw_accum(dx, sc.y, NULL, m->grad_bf16 + lo->wo_off, T, d, d, th);
+            memset(dy_mix, 0, (size_t)T * d * sizeof(float));
+            matmul_dx_add_f32(dx, wo, dy_mix, T, d, d, th);
+
+            /* Exact reverse-mode BPTT through GDN-2 delta-rule recurrence */
+            memset(dS, 0, (size_t)h * hd * hd * sizeof(float));
+            memset(dga_buf, 0, (size_t)T * gr1 * sizeof(float));
+            memset(dgb_buf, 0, (size_t)T * gr1 * sizeof(float));
+            memset(dwa2_f32, 0, (size_t)h * gr1 * sizeof(float));
+            memset(dwb2_f32, 0, (size_t)h * gr1 * sizeof(float));
+
+            float *v_sk    = gdn_vec + 0U * hd;
+            float *v_err   = gdn_vec + 1U * hd;
+            float *v_diff  = gdn_vec + 2U * hd;
+            float *v_ddiff = gdn_vec + 3U * hd;
+            float *v_dsk   = gdn_vec + 4U * hd;
+            float *v_dqh   = gdn_vec + 5U * hd;
+            float *v_dkh   = gdn_vec + 6U * hd;
+
+            for (int ti = (int)T - 1; ti >= 0; ti--) {
+                uint32_t t = (uint32_t)ti;
+                const float *gat = ga_buf + (size_t)t * gr1;
+                const float *gbt = gb_buf + (size_t)t * gr1;
+                float *dgat = dga_buf + (size_t)t * gr1;
+                float *dgbt = dgb_buf + (size_t)t * gr1;
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    const float *S_prev = S_hist + ((size_t)t * h + hi) * hd * hd;
+                    float *dSh = dS + (size_t)hi * hd * hd;
+                    const float *qh = sc.q + (size_t)t * d + hi * hd;
+                    const float *kh = sc.k + (size_t)t * d + hi * hd;
+                    const float *vh = sc.v + (size_t)t * d + hi * hd;
+                    const float *dyh = dy_mix + (size_t)t * d + hi * hd;
+                    float alpha = al_buf[(size_t)t * h + hi];
+                    float beta = be_buf[(size_t)t * h + hi];
+                    float iq = iq_buf[(size_t)t * h + hi];
+                    float ik = ik_buf[(size_t)t * h + hi];
+
+                    memset(v_dqh, 0, hd * sizeof(float));
+                    memset(v_dkh, 0, hd * sizeof(float));
+                    for (uint32_t i = 0; i < hd; i++) {
+                        const float *sp_row = S_prev + i * hd;
+                        float *ds_row = dSh + i * hd;
+                        float sk_i = alpha * avx2_dot_f32(sp_row, kh, hd);
+                        float err_i = vh[i] - sk_i;
+                        float diff_i = beta * err_i;
+                        v_sk[i] = sk_i;
+                        v_err[i] = err_i;
+                        v_diff[i] = diff_i;
+                        float dy_i = dyh[i];
+                        float dd_i = 0.0f;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            float st_ij = alpha * sp_row[j] + diff_i * kh[j];
+                            float dst_ij = ds_row[j] + dy_i * qh[j];
+                            ds_row[j] = dst_ij;
+                            v_dqh[j] += st_ij * dy_i;
+                            dd_i += dst_ij * kh[j];
+                            v_dkh[j] += dst_ij * diff_i;
+                        }
+                        v_ddiff[i] = dd_i;
+                    }
+                    float d_beta = 0.0f;
+                    float *dvh = dv + (size_t)t * d + hi * hd;
+                    for (uint32_t i = 0; i < hd; i++) {
+                        d_beta += v_ddiff[i] * v_err[i];
+                        float derr_i = beta * v_ddiff[i];
+                        dvh[i] = derr_i;
+                        v_dsk[i] = -derr_i;
+                    }
+                    float d_alpha = 0.0f;
+                    for (uint32_t i = 0; i < hd; i++) {
+                        const float *sp_row = S_prev + i * hd;
+                        float *ds_row = dSh + i * hd;
+                        float dsk_i = v_dsk[i];
+                        float a_dsk_i = alpha * dsk_i;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            float da_ij = ds_row[j] + dsk_i * kh[j];
+                            d_alpha += da_ij * sp_row[j];
+                            v_dkh[j] += sp_row[j] * a_dsk_i;
+                            ds_row[j] = alpha * da_ij;
+                        }
+                    }
+                    float dsa = d_alpha * alpha * (1.0f - alpha);
+                    float dsb = d_beta * beta * (1.0f - beta);
+                    const float *wa2_h = m->weights + lo->wa2_off + (size_t)hi * gr;
+                    const float *wb2_h = m->weights + lo->wb2_off + (size_t)hi * gr;
+                    float *dwa2_h = dwa2_f32 + (size_t)hi * gr1;
+                    float *dwb2_h = dwb2_f32 + (size_t)hi * gr1;
+                    for (uint32_t r = 0; r < gr_eff; r++) {
+                        dwa2_h[r] += dsa * gat[r];
+                        dwb2_h[r] += dsb * gbt[r];
+                        dgat[r] += dsa * wa2_h[r];
+                        dgbt[r] += dsb * wb2_h[r];
+                    }
+                    /* L2-norm backward for q and k */
+                    float dot_q = avx2_dot_f32(v_dqh, qh, hd);
+                    float dot_k = avx2_dot_f32(v_dkh, kh, hd);
+                    float *dqh = dq + (size_t)t * d + hi * hd;
+                    float *dkh = dk + (size_t)t * d + hi * hd;
+                    for (uint32_t j = 0; j < hd; j++) {
+                        dqh[j] = iq * (v_dqh[j] - dot_q * qh[j]);
+                        dkh[j] = ik * (v_dkh[j] - dot_k * kh[j]);
+                    }
+                }
+            }
+            /* Flush wa2, wb2 grads (FP32 -> BF16) and backprop wa1, wb1, wq, wk, wv */
+            for (uint32_t hi = 0; hi < h; hi++) {
+                for (uint32_t r = 0; r < gr_eff; r++) {
+                    size_t off_a = lo->wa2_off + (size_t)hi * gr + r;
+                    size_t off_b = lo->wb2_off + (size_t)hi * gr + r;
+                    m->grad_bf16[off_a] = f32_to_bf16_rne_bits(bf16_bits_to_f32(m->grad_bf16[off_a]) + dwa2_f32[(size_t)hi * gr1 + r]);
+                    m->grad_bf16[off_b] = f32_to_bf16_rne_bits(bf16_bits_to_f32(m->grad_bf16[off_b]) + dwb2_f32[(size_t)hi * gr1 + r]);
+                }
+            }
+            matmul_dw_accum(dga_buf, sc.xn, NULL, m->grad_bf16 + lo->wa1_off, T, gr_eff, d, th);
+            matmul_dw_accum(dgb_buf, sc.xn, NULL, m->grad_bf16 + lo->wb1_off, T, gr_eff, d, th);
+            matmul_dx_add_f32(dga_buf, m->weights + lo->wa1_off, d_tmp, T, gr_eff, d, th);
+            matmul_dx_add_f32(dgb_buf, m->weights + lo->wb1_off, d_tmp, T, gr_eff, d, th);
+
+            matmul_dw_accum(dq, sc.xn, NULL, m->grad_bf16 + lo->wq_off, T, d, d, th);
+            matmul_dw_accum(dk, sc.xn, NULL, m->grad_bf16 + lo->wk_off, T, d, d, th);
+            matmul_dw_accum(dv, sc.xn, NULL, m->grad_bf16 + lo->wv_off, T, d, d, th);
+            const float *wqb = get_role_weight(m->weights + lo->wq_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WQ), NULL);
+            matmul_dx_add_f32(dq, wqb, d_tmp, T, d, d, th);
+            const float *wkb = get_role_weight(m->weights + lo->wk_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WK), NULL);
+            matmul_dx_add_f32(dk, wkb, d_tmp, T, d, d, th);
+            const float *wvb = get_role_weight(m->weights + lo->wv_off, sc.wbuf, (size_t)d * d, mix_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_WV), NULL);
+            matmul_dx_add_f32(dv, wvb, d_tmp, T, d, d, th);
+        }
+
+        /* Backward Canon-AC and RMSNorm1 (adds into residual dx) */
+        canon_ac_bwd_f32(sc.xn_pre, m->weights + lo->canon_off, d_tmp, d_pre, m->grad_bf16 + lo->canon_off, T, d);
+        rmsnorm_bwd_f32(xin, m->weights + lo->norm1_off, d_pre, dx, m->grad_bf16 + lo->norm1_off, T, d);
     }
 
-    /* Embedding backward */
+    /* Embedding backward (accumulate in FP32, convert to BF16 once) */
     for (uint32_t t = 0; t < T; t++) {
         uint32_t tok = tokens[t] % V;
-        uint16_t *eg = m->grad_bf16 + m->tok_emb_off + (size_t)tok * d;
+        float *eg = emb_g32 + (size_t)tok * d;
         const float *dxt = dx + (size_t)t * d;
-        for (uint32_t i = 0; i < d; i++) {
-            eg[i] = f32_to_bf16_rne_bits(bf16_bits_to_f32(eg[i]) + dxt[i]);
+        for (uint32_t i = 0; i < d; i++) eg[i] += dxt[i];
+    }
+    for (size_t i = 0; i < (size_t)V * d; i++) {
+        if (emb_g32[i] != 0.0f) {
+            m->grad_bf16[m->tok_emb_off + i] = f32_to_bf16_rne_bits(
+                bf16_bits_to_f32(m->grad_bf16[m->tok_emb_off + i]) + emb_g32[i]);
         }
     }
 
@@ -2555,7 +3020,7 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     srep.grad_norm = gn;
     float clip_scale = (grad_clip > 0.0 && gn > grad_clip) ? (float)(grad_clip / gn) : 1.0f;
 
-    if (qrep.n_nonfinite == 0) {
+    if (qrep.n_nonfinite == 0 && lr > 0.0) {
         m->opt_step++;
         float b2 = 0.99f;
         float flr = (float)lr;
@@ -2635,14 +3100,19 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     }
 
     double t1 = now_ns();
-    free(ckpt_x); free(ckpt_mid); free(wbuf); free(xn); free(q); free(k); free(v);
-    free(y); free(g1); free(lat); free(h1); free(h3); free(hact); free(dx);
-    free(d_tmp); free(dh1); free(dh3); free(logits); free(dlogits); free(S);
+    free(ckpt_x); free(ckpt_mid); free(sc.wbuf); free(sc.xn_pre); free(sc.xn);
+    free(sc.q); free(sc.k); free(sc.v); free(sc.y); free(sc.g1); free(sc.lat);
+    free(sc.h1); free(sc.h3); free(sc.S); free(hact); free(dx); free(d_tmp);
+    free(d_pre); free(dy_mix); free(dq); free(dk); free(dv); free(y_attn);
+    free(dlat); free(dh1); free(dh3); free(logits); free(dlogits); free(p_row);
+    free(iq_buf); free(ik_buf); free(dbg1_f32); free(emb_g32);
+    free(S_hist); free(dS); free(ga_buf); free(gb_buf); free(dga_buf); free(dgb_buf);
+    free(al_buf); free(be_buf); free(dwa2_f32); free(dwb2_f32); free(gdn_vec);
 
     srep.wall_ms = (t1 - t0) * 1e-6;
     srep.tok_per_s = (srep.wall_ms > 0.0) ? ((double)T * 1000.0 / srep.wall_ms) : 0.0;
-    /* Forward + layer-remat backward ~ 6.5 * N_params * T FLOPs */
-    srep.gflops = (srep.wall_ms > 0.0) ? ((6.5 * (double)m->n_params * (double)T) / (srep.wall_ms * 1e6)) : 0.0;
+    /* Forward (2N) + layer-remat (2N) + full exact backward (4N) = 8.0 * N_params * T FLOPs */
+    srep.gflops = (srep.wall_ms > 0.0) ? ((8.0 * (double)m->n_params * (double)T) / (srep.wall_ms * 1e6)) : 0.0;
     srep.n_overflow_clip = qrep.n_overflow_clip;
     srep.n_underflow_zero = qrep.n_underflow_zero;
     srep.n_subnormal = qrep.n_subnormal;
@@ -2652,12 +3122,13 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     return 0;
 }
 
-/* ==================== True Packed-Storage 400M Bare-Metal Decode Benchmark ==================== */
+/* ==================== True Packed-Storage Stateful 400M Bare-Metal Decode Benchmark ==================== */
 
 /* Compact packed GEMV worker: reads TRUE packed bytes from RAM (real bandwidth test at 400M!). */
 typedef struct {
     const uint8_t *packed_data;
-    const int8_t *block_exps; /* E8M0 shared exponent per 32 weights */
+    const int8_t *block_exps;      /* 1-byte E8M0 shared exponent per 32 weights (MX formats) */
+    const int16_t *block_exps_i16; /* 2-byte int16 power-of-2 exponent per 32 weights (BCIRQ8 v1 = 8.50 bpw) */
     const float *x;
     float *y;
     uint32_t rows, cols;
@@ -2744,14 +3215,17 @@ static void *packed_gemv_worker(void *arg) {
         }
     } else if (p->fmt == BCIR_FP_FMT_BCIRQ8 || p->fmt == BCIR_FP_FMT_MXINT8) {
         const int8_t *W = (const int8_t *)p->packed_data;
-        float norm_f = (p->fmt == BCIR_FP_FMT_MXINT8) ? (1.0f / 64.0f) : 1.0f;
+        int is_bcirq8 = (p->fmt == BCIR_FP_FMT_BCIRQ8);
+        float norm_f = is_bcirq8 ? 1.0f : (1.0f / 64.0f);
         for (uint32_t r = p->r0; r < p->r1; r++) {
             const int8_t *wr = W + (size_t)r * cols;
-            const int8_t *er = p->block_exps + (size_t)r * nblk_row;
+            const int8_t *er8 = is_bcirq8 ? NULL : (p->block_exps + (size_t)r * nblk_row);
+            const int16_t *er16 = is_bcirq8 ? (p->block_exps_i16 + (size_t)r * nblk_row) : NULL;
             float sum = 0.0f;
             for (uint32_t b = 0; b < nblk_row; b++) {
                 uint32_t c0 = b * 32;
-                float sc = ldexpf(norm_f, (int)er[b]);
+                int e = is_bcirq8 ? (int)er16[b] : (int)er8[b];
+                float sc = ldexpf(norm_f, e);
                 __m256 acc = _mm256_setzero_ps();
                 for (uint32_t j = 0; j < 32 && c0 + j + 8 <= cols; j += 8) {
                     __m128i q8 = _mm_loadl_epi64((const __m128i *)(wr + c0 + j));
@@ -2806,16 +3280,17 @@ static void *packed_gemv_worker(void *arg) {
     return NULL;
 }
 
-static void run_packed_gemv(const uint8_t *pdata, const int8_t *bexps, const float *x, float *y,
-                            uint32_t rows, uint32_t cols, int fmt, float tscale, uint32_t threads) {
+static void run_packed_gemv(const uint8_t *pdata, const int8_t *bexps, const int16_t *bexps_i16,
+                            const float *x, float *y, uint32_t rows, uint32_t cols, int fmt,
+                            float tscale, uint32_t threads) {
     if (threads <= 1 || rows < 64) {
-        packed_gemv_task_t a = {pdata, bexps, x, y, rows, cols, 0, rows, fmt, tscale};
+        packed_gemv_task_t a = {pdata, bexps, bexps_i16, x, y, rows, cols, 0, rows, fmt, tscale};
         packed_gemv_worker(&a);
         return;
     }
     uint32_t mid = rows / 2;
-    packed_gemv_task_t a = {pdata, bexps, x, y, rows, cols, 0, mid, fmt, tscale};
-    packed_gemv_task_t b = {pdata, bexps, x, y, rows, cols, mid, rows, fmt, tscale};
+    packed_gemv_task_t a = {pdata, bexps, bexps_i16, x, y, rows, cols, 0, mid, fmt, tscale};
+    packed_gemv_task_t b = {pdata, bexps, bexps_i16, x, y, rows, cols, mid, rows, fmt, tscale};
     pthread_t th;
     if (pthread_create(&th, NULL, packed_gemv_worker, &b) == 0) {
         packed_gemv_worker(&a);
@@ -2823,6 +3298,55 @@ static void run_packed_gemv(const uint8_t *pdata, const int8_t *bexps, const flo
     } else {
         packed_gemv_worker(&a);
         packed_gemv_worker(&b);
+    }
+}
+
+static void decode_packed_row(const uint8_t *pdata, const int8_t *bexps, const int16_t *bexps_i16,
+                              float *dst, uint32_t cols, int fmt, float tscale) {
+    if (fmt == BCIR_FP_FMT_FP32) {
+        memcpy(dst, pdata, (size_t)cols * sizeof(float));
+    } else if (fmt == BCIR_FP_FMT_BF16_RNE) {
+        const uint16_t *w = (const uint16_t *)pdata;
+        for (uint32_t c = 0; c < cols; c++) dst[c] = bf16_bits_to_f32(w[c]);
+    } else if (fmt == BCIR_FP_FMT_FP16_RNE) {
+        const uint16_t *w = (const uint16_t *)pdata;
+        for (uint32_t c = 0; c < cols; c++) {
+            __m128i h1 = _mm_cvtsi32_si128((int)w[c]);
+            dst[c] = _mm_cvtss_f32(_mm_cvtph_ps(h1));
+        }
+    } else if (fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
+        for (uint32_t c = 0; c < cols; c++) dst[c] = decode_fp8_lut[pdata[c]] * tscale;
+    } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3) {
+        uint32_t nb = (cols + 31U) / 32U;
+        for (uint32_t b = 0; b < nb; b++) {
+            float sc = ldexpf(1.0f, (int)bexps[b]);
+            for (uint32_t j = 0; j < 32U && b * 32U + j < cols; j++) {
+                dst[b * 32U + j] = decode_fp8_lut[pdata[b * 32U + j]] * sc;
+            }
+        }
+    } else if (fmt == BCIR_FP_FMT_BCIRQ8 || fmt == BCIR_FP_FMT_MXINT8) {
+        const int8_t *w = (const int8_t *)pdata;
+        int is_b8 = (fmt == BCIR_FP_FMT_BCIRQ8);
+        float nf = is_b8 ? 1.0f : (1.0f / 64.0f);
+        uint32_t nb = (cols + 31U) / 32U;
+        for (uint32_t b = 0; b < nb; b++) {
+            int e = is_b8 ? (int)bexps_i16[b] : (int)bexps[b];
+            float sc = ldexpf(nf, e);
+            for (uint32_t j = 0; j < 32U && b * 32U + j < cols; j++) {
+                dst[b * 32U + j] = (float)w[b * 32U + j] * sc;
+            }
+        }
+    } else if (fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
+        uint32_t nb = (cols + 31U) / 32U;
+        for (uint32_t b = 0; b < nb; b++) {
+            float sc = ldexpf(1.0f, (int)bexps[b]);
+            const uint8_t *wb = pdata + b * 16U;
+            for (uint32_t j = 0; j < 16U && b * 32U + 2U * j + 1U < cols; j++) {
+                uint8_t byte = wb[j];
+                dst[b * 32U + 2U * j]      = decode_e2m1_nibble(byte & 0x0FU) * sc;
+                dst[b * 32U + 2U * j + 1U] = decode_e2m1_nibble(byte >> 4) * sc;
+            }
+        }
     }
 }
 
@@ -2860,34 +3384,40 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
 
     /* Pack the ENTIRE model weight array into its true compact format (streaming, low RAM!). */
     uint64_t N = m->n_params;
-    uint32_t d = m->spec.d, L = m->spec.layers, ff = m->spec.ff, V = m->spec.vocab, th = m->spec.threads;
+    uint32_t d = m->spec.d, L = m->spec.layers, h = m->spec.heads, ff = m->spec.ff;
+    uint32_t hd = d / h, dc = m->spec.mla_dc, gr = m->spec.gate_rank;
+    uint32_t V = m->spec.vocab, kv_h = m->spec.kv_heads, kv_d = kv_h * hd, th = m->spec.threads;
+    uint32_t dc1 = (dc > 0) ? dc : 1U;
+    uint32_t total_toks = n_decode_steps + 1U;
     size_t data_bytes = 0, exp_bytes = 0;
-    double bpw = 32.0;
     float tensor_scale = 1.0f;
+    size_t nblk_tot = (size_t)((N + 31ULL) / 32ULL);
 
     if (fmt == BCIR_FP_FMT_FP32) {
-        data_bytes = (size_t)N * 4; bpw = 32.0;
+        data_bytes = (size_t)N * 4;
     } else if (fmt == BCIR_FP_FMT_BF16_RNE || fmt == BCIR_FP_FMT_FP16_RNE) {
-        data_bytes = (size_t)N * 2; bpw = 16.0;
+        data_bytes = (size_t)N * 2;
     } else if (fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
-        data_bytes = (size_t)N; bpw = 8.0;
-    } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3 || fmt == BCIR_FP_FMT_MXINT8 || fmt == BCIR_FP_FMT_BCIRQ8) {
         data_bytes = (size_t)N;
-        exp_bytes = (size_t)((N + 31ULL) / 32ULL);
-        bpw = (fmt == BCIR_FP_FMT_BCIRQ8) ? 8.50 : 8.25;
+    } else if (fmt == BCIR_FP_FMT_BCIRQ8) {
+        data_bytes = (size_t)N;
+        exp_bytes = nblk_tot * sizeof(int16_t); /* 2-byte int16 exponent per 32-elem group = 8.50 bpw */
+    } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3 || fmt == BCIR_FP_FMT_MXINT8) {
+        data_bytes = (size_t)N;
+        exp_bytes = nblk_tot;                   /* 1-byte E8M0 shared exponent per 32-elem block = 8.25 bpw */
     } else if (fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
         data_bytes = (size_t)((N + 1ULL) / 2ULL);
-        exp_bytes = (size_t)((N + 31ULL) / 32ULL);
-        bpw = 4.25;
+        exp_bytes = nblk_tot;                   /* 4-bit nibble + 1-byte E8M0 per 32-elem block = 4.25 bpw */
     } else {
         return -3;
     }
 
     uint8_t *pdata = (fmt == BCIR_FP_FMT_FP32) ? (uint8_t *)m->weights : (uint8_t *)malloc(data_bytes);
-    int8_t *bexps = (exp_bytes > 0) ? (int8_t *)malloc(exp_bytes) : NULL;
-    if (!pdata || (exp_bytes > 0 && !bexps)) {
+    int8_t *bexps = (exp_bytes > 0 && fmt != BCIR_FP_FMT_BCIRQ8) ? (int8_t *)malloc(exp_bytes) : NULL;
+    int16_t *bexps_i16 = (fmt == BCIR_FP_FMT_BCIRQ8) ? (int16_t *)malloc(exp_bytes) : NULL;
+    if (!pdata || (exp_bytes > 0 && fmt != BCIR_FP_FMT_BCIRQ8 && !bexps) || (fmt == BCIR_FP_FMT_BCIRQ8 && !bexps_i16)) {
         if (fmt != BCIR_FP_FMT_FP32) free(pdata);
-        free(bexps);
+        free(bexps); free(bexps_i16);
         return -2;
     }
 
@@ -2914,8 +3444,7 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
         for (uint64_t i = 0; i < N; i++) pdata[i] = encode_fp8_e4m3_byte(m->weights[i] * inv);
     } else if (fmt == BCIR_FP_FMT_BCIRQ8 || fmt == BCIR_FP_FMT_MXINT8 || fmt == BCIR_FP_FMT_MXFP8_E4M3 ||
                fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
-        size_t nblk = (size_t)((N + 31ULL) / 32ULL);
-        for (size_t b = 0; b < nblk; b++) {
+        for (size_t b = 0; b < nblk_tot; b++) {
             uint64_t start = (uint64_t)b * 32ULL;
             uint64_t end = (start + 32ULL < N) ? (start + 32ULL) : N;
             float mx = 0.0f;
@@ -2924,7 +3453,7 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
                 int e = (mx > 0.0f) ? (int)ceil(log2((double)mx / 127.0)) : -120;
                 if (e < -120) e = -120;
                 if (e > 120) e = 120;
-                bexps[b] = (int8_t)e;
+                bexps_i16[b] = (int16_t)e;
                 float inv = ldexpf(1.0f, -e);
                 int8_t *dst = (int8_t *)pdata;
                 for (uint64_t i = start; i < end; i++) {
@@ -2962,105 +3491,227 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
         }
     }
 
-    /* Helper macro for byte offsets inside packed arrays (guaranteed 32-element aligned matrices since d, ff, dc, V % 32 == 0) */
-    float *x = (float *)malloc(d * sizeof(float));
-    float *xn = (float *)malloc(d * sizeof(float));
-    float *y1 = (float *)malloc(d * sizeof(float));
-    float *y2 = (float *)malloc(d * sizeof(float));
-    float *h1 = (float *)malloc(ff * sizeof(float));
-    float *h3 = (float *)malloc(ff * sizeof(float));
-    float *logits_q = (float *)malloc(V * sizeof(float));
-    float *logits_ref = (float *)malloc(V * sizeof(float));
+    /* Allocate TRUE stateful autoregressive decoder buffers:
+     *   - canon_hist[L][4][d]: exact k=4 causal depthwise conv ring buffer per layer
+     *   - S_gdn[L][h*hd*hd]: exact GDN-2 delta-rule recurrent state per layer
+     *   - kv_k / kv_v: exact KV cache across total_toks for MLA / GQA layers */
+    uint32_t kv_stride = m->spec.is_gqa ? kv_d : d;
+    uint32_t *seq = (uint32_t *)malloc((size_t)total_toks * sizeof(uint32_t));
+    float *x = (float *)malloc((size_t)d * sizeof(float));
+    float *xn_pre = (float *)malloc((size_t)d * sizeof(float));
+    float *xn = (float *)malloc((size_t)d * sizeof(float));
+    float *q = (float *)malloc((size_t)d * sizeof(float));
+    float *k_cur = (float *)malloc((size_t)d * sizeof(float));
+    float *v_cur = (float *)malloc((size_t)d * sizeof(float));
+    float *y_mix = (float *)malloc((size_t)d * sizeof(float));
+    float *g1 = (float *)malloc((size_t)d * sizeof(float));
+    float *lat = (float *)malloc((size_t)dc1 * sizeof(float));
+    float *h1 = (float *)malloc((size_t)ff * sizeof(float));
+    float *h3 = (float *)malloc((size_t)ff * sizeof(float));
+    float *canon_hist = (float *)calloc((size_t)L * 4U * d, sizeof(float));
+    float *S_gdn = (!m->spec.is_gqa) ? (float *)calloc((size_t)L * h * hd * hd, sizeof(float)) : NULL;
+    float *kv_k = (float *)calloc((size_t)L * total_toks * kv_stride, sizeof(float));
+    float *kv_v = (float *)calloc((size_t)L * total_toks * kv_stride, sizeof(float));
+    float *logits_q = (float *)malloc((size_t)V * sizeof(float));
+    float *all_ref_logits = (float *)malloc((size_t)total_toks * V * sizeof(float));
 
-    /* Time true packed single-token projection pass across all L layers (every projection matrix read from packed storage!) */
-    uint32_t dc = m->spec.mla_dc, kv_d = m->spec.kv_heads * (d / m->spec.heads);
+    int oom = (!seq || !x || !xn_pre || !xn || !q || !k_cur || !v_cur || !y_mix || !g1 || !lat ||
+               !h1 || !h3 || !canon_hist || (!m->spec.is_gqa && !S_gdn) || !kv_k || !kv_v ||
+               !logits_q || !all_ref_logits);
+    if (oom) {
+        if (fmt != BCIR_FP_FMT_FP32) free(pdata);
+        free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
+        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(lat);
+        free(h1); free(h3); free(canon_hist); free(S_gdn); free(kv_k); free(kv_v);
+        free(logits_q); free(all_ref_logits);
+        return -2;
+    }
+    for (uint32_t s = 0; s < total_toks; s++) seq[s] = seed_tokens[s % seed_len] % V;
+
     uint32_t elem_div = (fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) ? 2U : 1U;
     uint32_t elem_mul = (fmt == BCIR_FP_FMT_FP32) ? 4U : ((fmt == BCIR_FP_FMT_BF16_RNE || fmt == BCIR_FP_FMT_FP16_RNE) ? 2U : 1U);
 
-    #define PACK_PTR(off_elems) (pdata + ((size_t)(off_elems) * elem_mul) / elem_div)
-    #define EXP_PTR(off_elems)  (bexps ? (bexps + ((size_t)(off_elems) / 32U)) : NULL)
+    #define PACK_PTR(off_elems)  (pdata + ((size_t)(off_elems) * elem_mul) / elem_div)
+    #define EXP8_PTR(off_elems)  (bexps ? (bexps + ((size_t)(off_elems) / 32U)) : NULL)
+    #define EXP16_PTR(off_elems) (bexps_i16 ? (bexps_i16 + ((size_t)(off_elems) / 32U)) : NULL)
 
-    /* Warmup 1 step then time n_decode_steps */
+    /* Run true stateful autoregressive single-token decode across total_toks (step 0 warmup, steps 1..n_decode_steps timed). */
     double t0 = 0.0;
-    for (uint32_t step = 0; step < n_decode_steps + 1; step++) {
-        if (step == 1) t0 = now_ns();
-        uint32_t tok = seed_tokens[step % seed_len] % V;
-        memcpy(x, m->weights + m->tok_emb_off + (size_t)tok * d, d * sizeof(float));
+    float inv_s = 1.0f / sqrtf((float)hd);
+    uint32_t g_sz = (kv_h > 0) ? (h / kv_h) : 1U;
+    uint32_t gr_eff = (gr < 64U) ? gr : 64U;
+
+    for (uint32_t step = 0; step < total_toks; step++) {
+        if (step == 1U) t0 = now_ns();
+        uint32_t tok = seq[step];
+        size_t emb_row_off = m->tok_emb_off + (size_t)tok * d;
+        decode_packed_row(PACK_PTR(emb_row_off), EXP8_PTR(emb_row_off), EXP16_PTR(emb_row_off), x, d, fmt, tensor_scale);
+
         for (uint32_t l = 0; l < L; l++) {
             const layer_offsets_t *lo = &m->lo[l];
-            rmsnorm_f32(x, m->weights + lo->norm1_off, xn, 1, d, 0, 0, 1e6, NULL);
-            if (m->spec.is_gqa) {
-                run_packed_gemv(PACK_PTR(lo->wq_off), EXP_PTR(lo->wq_off), xn, y1, d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wk_off), EXP_PTR(lo->wk_off), xn, y2, kv_d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wv_off), EXP_PTR(lo->wv_off), xn, y2, kv_d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wo_off), EXP_PTR(lo->wo_off), y1, y2, d, d, fmt, tensor_scale, th);
-                for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
-            } else if (lo->is_mla) {
-                run_packed_gemv(PACK_PTR(lo->wq_off), EXP_PTR(lo->wq_off), xn, y1, d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wd_kv_off), EXP_PTR(lo->wd_kv_off), xn, y2, dc, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wu_k_off), EXP_PTR(lo->wu_k_off), y2, y1, d, dc, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wu_v_off), EXP_PTR(lo->wu_v_off), y2, y1, d, dc, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wg1_off), EXP_PTR(lo->wg1_off), xn, y2, d, d, fmt, tensor_scale, th);
-                for (uint32_t i = 0; i < d; i++) y1[i] *= sigmoid_f32(y2[i] + m->weights[lo->bg1_off + i]);
-                run_packed_gemv(PACK_PTR(lo->wo_off), EXP_PTR(lo->wo_off), y1, y2, d, d, fmt, tensor_scale, th);
-                for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
-            } else {
-                run_packed_gemv(PACK_PTR(lo->wq_off), EXP_PTR(lo->wq_off), xn, y1, d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wk_off), EXP_PTR(lo->wk_off), xn, y2, d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wv_off), EXP_PTR(lo->wv_off), xn, y2, d, d, fmt, tensor_scale, th);
-                for (uint32_t i = 0; i < d; i++) y1[i] = 0.5f * (y1[i] + y2[i]);
-                run_packed_gemv(PACK_PTR(lo->wo_off), EXP_PTR(lo->wo_off), y1, y2, d, d, fmt, tensor_scale, th);
-                for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
+            rmsnorm_f32(x, m->weights + lo->norm1_off, xn_pre, 1, d, 0, 0, 1e6, NULL);
+
+            /* Update k=4 causal Canon-AC ring buffer for layer l */
+            float *ch = canon_hist + (size_t)l * 4U * d;
+            memmove(ch + (size_t)3U * d, ch + (size_t)2U * d, (size_t)d * sizeof(float));
+            memmove(ch + (size_t)2U * d, ch + (size_t)1U * d, (size_t)d * sizeof(float));
+            memmove(ch + (size_t)1U * d, ch + (size_t)0U * d, (size_t)d * sizeof(float));
+            memcpy(ch, xn_pre, (size_t)d * sizeof(float));
+            for (uint32_t i = 0; i < d; i++) {
+                const float *cwi = m->weights + lo->canon_off + 4U * i;
+                float acc = 0.0f;
+                for (uint32_t j = 0; j < 4U && j <= step; j++) {
+                    acc += cwi[j] * ch[(size_t)j * d + i];
+                }
+                xn[i] = acc;
             }
+
+            if (m->spec.is_gqa) {
+                run_packed_gemv(PACK_PTR(lo->wq_off), EXP8_PTR(lo->wq_off), EXP16_PTR(lo->wq_off), xn, q, d, d, fmt, tensor_scale, th);
+                float *k_slot = kv_k + ((size_t)l * total_toks + step) * kv_stride;
+                float *v_slot = kv_v + ((size_t)l * total_toks + step) * kv_stride;
+                run_packed_gemv(PACK_PTR(lo->wk_off), EXP8_PTR(lo->wk_off), EXP16_PTR(lo->wk_off), xn, k_slot, kv_d, d, fmt, tensor_scale, th);
+                run_packed_gemv(PACK_PTR(lo->wv_off), EXP8_PTR(lo->wv_off), EXP16_PTR(lo->wv_off), xn, v_slot, kv_d, d, fmt, tensor_scale, th);
+                const float *kl_base = kv_k + (size_t)l * total_toks * kv_stride;
+                const float *vl_base = kv_v + (size_t)l * total_toks * kv_stride;
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    uint32_t kh = hi / g_sz;
+                    const float *qt = q + hi * hd;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= step; s++) {
+                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + kh * hd, hd) * inv_s;
+                        if (dot > mx) mx = dot;
+                    }
+                    float den = 0.0f;
+                    float *yt = y_mix + hi * hd;
+                    memset(yt, 0, hd * sizeof(float));
+                    for (uint32_t s = 0; s <= step; s++) {
+                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + kh * hd, hd) * inv_s;
+                        float p = expf(dot - mx);
+                        den += p;
+                        const float *vs = vl_base + (size_t)s * kv_stride + kh * hd;
+                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                    }
+                    float inv_d = 1.0f / den;
+                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+                }
+                run_packed_gemv(PACK_PTR(lo->wo_off), EXP8_PTR(lo->wo_off), EXP16_PTR(lo->wo_off), y_mix, g1, d, d, fmt, tensor_scale, th);
+                for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
+            } else if (lo->is_mla) {
+                run_packed_gemv(PACK_PTR(lo->wq_off), EXP8_PTR(lo->wq_off), EXP16_PTR(lo->wq_off), xn, q, d, d, fmt, tensor_scale, th);
+                run_packed_gemv(PACK_PTR(lo->wd_kv_off), EXP8_PTR(lo->wd_kv_off), EXP16_PTR(lo->wd_kv_off), xn, lat, dc, d, fmt, tensor_scale, th);
+                float *k_slot = kv_k + ((size_t)l * total_toks + step) * kv_stride;
+                float *v_slot = kv_v + ((size_t)l * total_toks + step) * kv_stride;
+                run_packed_gemv(PACK_PTR(lo->wu_k_off), EXP8_PTR(lo->wu_k_off), EXP16_PTR(lo->wu_k_off), lat, k_slot, d, dc, fmt, tensor_scale, th);
+                run_packed_gemv(PACK_PTR(lo->wu_v_off), EXP8_PTR(lo->wu_v_off), EXP16_PTR(lo->wu_v_off), lat, v_slot, d, dc, fmt, tensor_scale, th);
+                /* Per-head QK-Norm matching bcir_fp_model_eval */
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    float *qh = q + hi * hd;
+                    float *kh = k_slot + hi * hd;
+                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) / (float)hd + 1e-5f);
+                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) / (float)hd + 1e-5f);
+                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+                }
+                const float *kl_base = kv_k + (size_t)l * total_toks * kv_stride;
+                const float *vl_base = kv_v + (size_t)l * total_toks * kv_stride;
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    const float *qt = q + hi * hd;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= step; s++) {
+                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + hi * hd, hd) * inv_s;
+                        if (dot > mx) mx = dot;
+                    }
+                    float den = 0.0f;
+                    float *yt = y_mix + hi * hd;
+                    memset(yt, 0, hd * sizeof(float));
+                    for (uint32_t s = 0; s <= step; s++) {
+                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + hi * hd, hd) * inv_s;
+                        float p = expf(dot - mx);
+                        den += p;
+                        const float *vs = vl_base + (size_t)s * kv_stride + hi * hd;
+                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                    }
+                    float inv_d = 1.0f / den;
+                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+                }
+                run_packed_gemv(PACK_PTR(lo->wg1_off), EXP8_PTR(lo->wg1_off), EXP16_PTR(lo->wg1_off), xn, g1, d, d, fmt, tensor_scale, th);
+                for (uint32_t i = 0; i < d; i++) y_mix[i] *= sigmoid_f32(g1[i] + m->weights[lo->bg1_off + i]);
+                run_packed_gemv(PACK_PTR(lo->wo_off), EXP8_PTR(lo->wo_off), EXP16_PTR(lo->wo_off), y_mix, g1, d, d, fmt, tensor_scale, th);
+                for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
+            } else {
+                run_packed_gemv(PACK_PTR(lo->wq_off), EXP8_PTR(lo->wq_off), EXP16_PTR(lo->wq_off), xn, q, d, d, fmt, tensor_scale, th);
+                run_packed_gemv(PACK_PTR(lo->wk_off), EXP8_PTR(lo->wk_off), EXP16_PTR(lo->wk_off), xn, k_cur, d, d, fmt, tensor_scale, th);
+                run_packed_gemv(PACK_PTR(lo->wv_off), EXP8_PTR(lo->wv_off), EXP16_PTR(lo->wv_off), xn, v_cur, d, d, fmt, tensor_scale, th);
+                float ga[64], gb[64];
+                for (uint32_t r = 0; r < gr_eff; r++) {
+                    ga[r] = avx2_dot_f32(xn, m->weights + lo->wa1_off + (size_t)r * d, d);
+                    gb[r] = avx2_dot_f32(xn, m->weights + lo->wb1_off + (size_t)r * d, d);
+                }
+                float *Sl = S_gdn + (size_t)l * h * hd * hd;
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    float alpha = sigmoid_f32(1.5f + avx2_dot_f32(ga, m->weights + lo->wa2_off + (size_t)hi * gr, gr_eff));
+                    float beta = sigmoid_f32(-0.5f + avx2_dot_f32(gb, m->weights + lo->wb2_off + (size_t)hi * gr, gr_eff));
+                    float *qh = q + hi * hd;
+                    float *kh = k_cur + hi * hd;
+                    const float *vh = v_cur + hi * hd;
+                    float *yh = y_mix + hi * hd;
+                    float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) + 1e-6f);
+                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) + 1e-6f);
+                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+                    float *Sh = Sl + (size_t)hi * hd * hd;
+                    for (uint32_t i = 0; i < hd; i++) {
+                        float *row = Sh + i * hd;
+                        float sk_i = 0.0f;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            row[j] *= alpha;
+                            sk_i += row[j] * kh[j];
+                        }
+                        float diff = beta * (vh[i] - sk_i);
+                        float out_i = 0.0f;
+                        for (uint32_t j = 0; j < hd; j++) {
+                            row[j] += diff * kh[j];
+                            out_i += row[j] * qh[j];
+                        }
+                        yh[i] = out_i;
+                    }
+                }
+                run_packed_gemv(PACK_PTR(lo->wo_off), EXP8_PTR(lo->wo_off), EXP16_PTR(lo->wo_off), y_mix, g1, d, d, fmt, tensor_scale, th);
+                for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
+            }
+
             rmsnorm_f32(x, m->weights + lo->norm2_off, xn, 1, d, 0, 0, 1e6, NULL);
-            run_packed_gemv(PACK_PTR(lo->w1_off), EXP_PTR(lo->w1_off), xn, h1, ff, d, fmt, tensor_scale, th);
-            run_packed_gemv(PACK_PTR(lo->w3_off), EXP_PTR(lo->w3_off), xn, h3, ff, d, fmt, tensor_scale, th);
+            run_packed_gemv(PACK_PTR(lo->w1_off), EXP8_PTR(lo->w1_off), EXP16_PTR(lo->w1_off), xn, h1, ff, d, fmt, tensor_scale, th);
+            run_packed_gemv(PACK_PTR(lo->w3_off), EXP8_PTR(lo->w3_off), EXP16_PTR(lo->w3_off), xn, h3, ff, d, fmt, tensor_scale, th);
             for (uint32_t i = 0; i < ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
-            run_packed_gemv(PACK_PTR(lo->w2_off), EXP_PTR(lo->w2_off), h1, y2, d, ff, fmt, tensor_scale, th);
-            for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
+            run_packed_gemv(PACK_PTR(lo->w2_off), EXP8_PTR(lo->w2_off), EXP16_PTR(lo->w2_off), h1, g1, d, ff, fmt, tensor_scale, th);
+            for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
         }
         rmsnorm_f32(x, m->weights + m->final_norm_off, xn, 1, d, 0, 0, 1e6, NULL);
-        run_packed_gemv(PACK_PTR(m->lm_head_off), EXP_PTR(m->lm_head_off), xn, logits_q, V, d, fmt, tensor_scale, th);
+        run_packed_gemv(PACK_PTR(m->lm_head_off), EXP8_PTR(m->lm_head_off), EXP16_PTR(m->lm_head_off), xn, logits_q, V, d, fmt, tensor_scale, th);
     }
     double t1 = now_ns();
     #undef PACK_PTR
-    #undef EXP_PTR
+    #undef EXP8_PTR
+    #undef EXP16_PTR
 
-    /* Also run FP32 single-token reference on the same final token for exact logit divergence */
-    {
-        uint32_t tok = seed_tokens[n_decode_steps % seed_len] % V;
-        memcpy(x, m->weights + m->tok_emb_off + (size_t)tok * d, d * sizeof(float));
-        for (uint32_t l = 0; l < L; l++) {
-            const layer_offsets_t *lo = &m->lo[l];
-            rmsnorm_f32(x, m->weights + lo->norm1_off, xn, 1, d, 0, 0, 1e6, NULL);
-            if (m->spec.is_gqa) {
-                matmul_nt_f32(xn, m->weights + lo->wq_off, y1, 1, d, d, th);
-                matmul_nt_f32(y1, m->weights + lo->wo_off, y2, 1, d, d, th);
-                for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
-            } else if (lo->is_mla) {
-                matmul_nt_f32(xn, m->weights + lo->wd_kv_off, y2, 1, dc, d, th);
-                matmul_nt_f32(y2, m->weights + lo->wu_v_off, y1, 1, d, dc, th);
-                matmul_nt_f32(xn, m->weights + lo->wg1_off, y2, 1, d, d, th);
-                for (uint32_t i = 0; i < d; i++) y1[i] *= sigmoid_f32(y2[i] + m->weights[lo->bg1_off + i]);
-                matmul_nt_f32(y1, m->weights + lo->wo_off, y2, 1, d, d, th);
-                for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
-            } else {
-                matmul_nt_f32(xn, m->weights + lo->wq_off, y1, 1, d, d, th);
-                matmul_nt_f32(xn, m->weights + lo->wv_off, y2, 1, d, d, th);
-                for (uint32_t i = 0; i < d; i++) y1[i] = 0.5f * (y1[i] + y2[i]);
-                matmul_nt_f32(y1, m->weights + lo->wo_off, y2, 1, d, d, th);
-                for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
-            }
-            rmsnorm_f32(x, m->weights + lo->norm2_off, xn, 1, d, 0, 0, 1e6, NULL);
-            matmul_nt_f32(xn, m->weights + lo->w1_off, h1, 1, ff, d, th);
-            matmul_nt_f32(xn, m->weights + lo->w3_off, h3, 1, ff, d, th);
-            for (uint32_t i = 0; i < ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
-            matmul_nt_f32(h1, m->weights + lo->w2_off, y2, 1, d, ff, th);
-            for (uint32_t i = 0; i < d; i++) x[i] += y2[i];
-        }
-        rmsnorm_f32(x, m->weights + m->final_norm_off, xn, 1, d, 0, 0, 1e6, NULL);
-        matmul_nt_f32(xn, m->weights + m->lm_head_off, logits_ref, 1, V, d, th);
+    /* Golden FP32 reference via bcir_fp_model_eval on the exact prefix seq[0..total_toks-1]! */
+    bcir_fp_policy_t ref_pol;
+    memset(&ref_pol, 0, sizeof(ref_pol));
+    ref_pol.embed_fmt = BCIR_FP_FMT_FP32;
+    ref_pol.gdn_fmt   = BCIR_FP_FMT_FP32;
+    ref_pol.mla_fmt   = BCIR_FP_FMT_FP32;
+    ref_pol.mlp_fmt   = BCIR_FP_FMT_FP32;
+    ref_pol.act_fmt   = BCIR_FP_FMT_FP32;
+    ref_pol.grad_fmt  = BCIR_FP_FMT_FP32;
+    if (bcir_fp_model_eval(m, seq, seq, total_toks, &ref_pol, 0, all_ref_logits, NULL, NULL) != 0) {
+        if (fmt != BCIR_FP_FMT_FP32) free(pdata);
+        free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
+        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(lat);
+        free(h1); free(h3); free(canon_hist); free(S_gdn); free(kv_k); free(kv_v);
+        free(logits_q); free(all_ref_logits);
+        return -4;
     }
+    const float *logits_ref = all_ref_logits + (size_t)(total_toks - 1U) * V;
 
     double max_d = 0.0, sse = 0.0, sref = 0.0;
     float mx_r = -1e30f, mx_q = -1e30f;
@@ -3088,7 +3739,7 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     double ms_tok = ((t1 - t0) * 1e-6) / (double)n_decode_steps;
     double packed_bytes = (double)(data_bytes + exp_bytes);
     out_report->fmt = fmt;
-    out_report->bpw = bpw;
+    out_report->bpw = (packed_bytes * 8.0) / (double)N;
     out_report->packed_mib = packed_bytes / (1024.0 * 1024.0);
     out_report->ms_per_tok = ms_tok;
     out_report->tok_per_s = (ms_tok > 0.0) ? (1000.0 / ms_tok) : 0.0;
@@ -3099,11 +3750,14 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     out_report->top1_match = (am_r == am_q) ? 1 : 0;
 
     if (fmt != BCIR_FP_FMT_FP32) free(pdata);
-    free(bexps); free(x); free(xn); free(y1); free(y2); free(h1); free(h3); free(logits_q); free(logits_ref);
+    free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
+    free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(lat);
+    free(h1); free(h3); free(canon_hist); free(S_gdn); free(kv_k); free(kv_v);
+    free(logits_q); free(all_ref_logits);
     return 0;
 }
 
-/* ==================== Per-Layer Empirical Sensitivity & Local Error (Feeds MPAT Exp B!) ==================== */
+/* ==================== Whole-Layer Empirical Sensitivity & Local Error (Feeds MPAT Exp B!) ==================== */
 
 int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
                                     const uint32_t *tokens,
@@ -3113,21 +3767,37 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
                                     double *out_lip_gain,
                                     double *out_layer_ms) {
     if (!m || !tokens || T == 0 || !out_local_err_l2 || !out_lip_gain || !out_layer_ms) return -1;
-    uint32_t d = m->spec.d, L = m->spec.layers, ff = m->spec.ff, V = m->spec.vocab, th = m->spec.threads;
+    uint32_t d = m->spec.d, L = m->spec.layers, h = m->spec.heads, ff = m->spec.ff;
+    uint32_t hd = d / h, dc = m->spec.mla_dc, V = m->spec.vocab;
     size_t max_mat = (size_t)ff * d;
     if ((size_t)d * d > max_mat) max_mat = (size_t)d * d;
+    if ((size_t)V * d > max_mat) max_mat = (size_t)V * d;
 
-    float *wbuf = (float *)malloc(max_mat * sizeof(float));
-    float *x = (float *)malloc((size_t)T * d * sizeof(float));
-    float *xn = (float *)malloc((size_t)T * d * sizeof(float));
+    layer_fwd_scratch_t sc;
+    sc.wbuf   = (float *)malloc(max_mat * sizeof(float));
+    sc.xn_pre = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.xn     = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.q      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.k      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.v      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.y      = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.g1     = (float *)malloc((size_t)T * d * sizeof(float));
+    sc.lat    = (float *)malloc((size_t)T * (dc > 0 ? dc : 1U) * sizeof(float));
+    sc.h1     = (float *)malloc((size_t)T * ff * sizeof(float));
+    sc.h3     = (float *)malloc((size_t)T * ff * sizeof(float));
+    sc.S      = (float *)malloc((size_t)h * hd * hd * sizeof(float));
+    float *x      = (float *)malloc((size_t)T * d * sizeof(float));
+    float *xmid   = (float *)malloc((size_t)T * d * sizeof(float));
     float *y_fp32 = (float *)malloc((size_t)T * d * sizeof(float));
-    float *y_q = (float *)malloc((size_t)T * d * sizeof(float));
+    float *y_q    = (float *)malloc((size_t)T * d * sizeof(float));
     float *y_pert = (float *)malloc((size_t)T * d * sizeof(float));
     float *x_pert = (float *)malloc((size_t)T * d * sizeof(float));
-    float *h1 = (float *)malloc((size_t)T * ff * sizeof(float));
-    float *h3 = (float *)malloc((size_t)T * ff * sizeof(float));
-    if (!wbuf || !x || !xn || !y_fp32 || !y_q || !y_pert || !x_pert || !h1 || !h3) {
-        free(wbuf); free(x); free(xn); free(y_fp32); free(y_q); free(y_pert); free(x_pert); free(h1); free(h3);
+
+    if (!sc.wbuf || !sc.xn_pre || !sc.xn || !sc.q || !sc.k || !sc.v || !sc.y || !sc.g1 ||
+        !sc.lat || !sc.h1 || !sc.h3 || !sc.S || !x || !xmid || !y_fp32 || !y_q || !y_pert || !x_pert) {
+        free(sc.wbuf); free(sc.xn_pre); free(sc.xn); free(sc.q); free(sc.k); free(sc.v);
+        free(sc.y); free(sc.g1); free(sc.lat); free(sc.h1); free(sc.h3); free(sc.S);
+        free(x); free(xmid); free(y_fp32); free(y_q); free(y_pert); free(x_pert);
         return -2;
     }
 
@@ -3135,32 +3805,30 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
         memcpy(x + (size_t)t * d, m->weights + m->tok_emb_off + (size_t)(tokens[t] % V) * d, d * sizeof(float));
     }
 
+    bcir_fp_policy_t pol;
+    memset(&pol, 0, sizeof(pol));
+    pol.embed_fmt = BCIR_FP_FMT_FP32;
+    pol.gdn_fmt   = BCIR_FP_FMT_FP32;
+    pol.mla_fmt   = BCIR_FP_FMT_FP32;
+    pol.mlp_fmt   = BCIR_FP_FMT_FP32;
+    pol.act_fmt   = BCIR_FP_FMT_FP32;
+    pol.grad_fmt  = BCIR_FP_FMT_FP32;
+    pol.philox_key[0] = 0x5E451717U;
+    pol.philox_key[1] = 0x40000001U;
+
     uint32_t key[2] = {0x5E451717U, 0x40000001U};
     for (uint32_t l = 0; l < L; l++) {
-        const layer_offsets_t *lo = &m->lo[l];
-        /* Baseline FP32 block output (RMSNorm2 + SwiGLU MLP + residual) */
+        /* 1. Complete FP32 residual layer (RMSNorm1 + Canon-AC + GDN-2/MLA/GQA mixer + RMSNorm2 + SwiGLU MLP) */
         double t0 = now_ns();
-        rmsnorm_f32(x, m->weights + lo->norm2_off, xn, T, d, 0, 0, 1e6, NULL);
-        matmul_nt_f32(xn, m->weights + lo->w1_off, h1, T, ff, d, th);
-        matmul_nt_f32(xn, m->weights + lo->w3_off, h3, T, ff, d, th);
-        for (size_t i = 0; i < (size_t)T * ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
-        matmul_nt_f32(h1, m->weights + lo->w2_off, y_fp32, T, d, ff, th);
-        for (size_t i = 0; i < (size_t)T * d; i++) y_fp32[i] += x[i];
+        forward_layer_f32(m, l, x, xmid, y_fp32, T, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
         double t1 = now_ns();
         out_layer_ms[l] = (t1 - t0) * 1e-6;
 
-        /* Quantized block output under probe_fmt */
+        /* 2. Complete residual layer quantized under probe_fmt across ALL layer weights (mixer + MLP) */
         if (probe_fmt == BCIR_FP_FMT_FP32 || probe_fmt == BCIR_FP_FMT_FP64) {
             out_local_err_l2[l] = 0.0;
         } else {
-            bcir_fp_quantize_array(m->weights + lo->w1_off, wbuf, (size_t)ff * d, probe_fmt, key, l * 3 + 0, 0, NULL);
-            matmul_nt_f32(xn, wbuf, h1, T, ff, d, th);
-            bcir_fp_quantize_array(m->weights + lo->w3_off, wbuf, (size_t)ff * d, probe_fmt, key, l * 3 + 1, 0, NULL);
-            matmul_nt_f32(xn, wbuf, h3, T, ff, d, th);
-            for (size_t i = 0; i < (size_t)T * ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
-            bcir_fp_quantize_array(m->weights + lo->w2_off, wbuf, (size_t)d * ff, probe_fmt, key, l * 3 + 2, 0, NULL);
-            matmul_nt_f32(h1, wbuf, y_q, T, d, ff, th);
-            for (size_t i = 0; i < (size_t)T * d; i++) y_q[i] += x[i];
+            forward_layer_f32(m, l, x, xmid, y_q, T, probe_fmt, probe_fmt, &pol, &sc, NULL);
             double sse = 0.0;
             for (size_t i = 0; i < (size_t)T * d; i++) {
                 double df = (double)y_q[i] - (double)y_fp32[i];
@@ -3169,7 +3837,7 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
             out_local_err_l2[l] = sqrt(sse / (double)T);
         }
 
-        /* Empirical directional Lipschitz gain ||f(x + eps*u) - f(x)|| / ||eps*u|| */
+        /* 3. Complete-layer empirical directional Lipschitz gain ||f_l(x + eps*u) - f_l(x)|| / ||eps*u|| */
         const float eps = 1e-3f;
         double un2 = 0.0;
         for (size_t i = 0; i < (size_t)T * d; i++) {
@@ -3177,12 +3845,7 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
             x_pert[i] = x[i] + eps * u;
             un2 += (double)(eps * u) * (double)(eps * u);
         }
-        rmsnorm_f32(x_pert, m->weights + lo->norm2_off, xn, T, d, 0, 0, 1e6, NULL);
-        matmul_nt_f32(xn, m->weights + lo->w1_off, h1, T, ff, d, th);
-        matmul_nt_f32(xn, m->weights + lo->w3_off, h3, T, ff, d, th);
-        for (size_t i = 0; i < (size_t)T * ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
-        matmul_nt_f32(h1, m->weights + lo->w2_off, y_pert, T, d, ff, th);
-        for (size_t i = 0; i < (size_t)T * d; i++) y_pert[i] += x_pert[i];
+        forward_layer_f32(m, l, x_pert, xmid, y_pert, T, BCIR_FP_FMT_FP32, BCIR_FP_FMT_FP32, &pol, &sc, NULL);
         double dy2 = 0.0;
         for (size_t i = 0; i < (size_t)T * d; i++) {
             double df = (double)y_pert[i] - (double)y_fp32[i];
@@ -3190,9 +3853,12 @@ int bcir_fp_model_layer_sensitivity(const bcir_fp_model_t *m,
         }
         out_lip_gain[l] = (un2 > 0.0) ? sqrt(dy2 / un2) : 1.0;
 
+        /* Advance on the TRUE full-model activation stream */
         memcpy(x, y_fp32, (size_t)T * d * sizeof(float));
     }
 
-    free(wbuf); free(x); free(xn); free(y_fp32); free(y_q); free(y_pert); free(x_pert); free(h1); free(h3);
+    free(sc.wbuf); free(sc.xn_pre); free(sc.xn); free(sc.q); free(sc.k); free(sc.v);
+    free(sc.y); free(sc.g1); free(sc.lat); free(sc.h1); free(sc.h3); free(sc.S);
+    free(x); free(xmid); free(y_fp32); free(y_q); free(y_pert); free(x_pert);
     return 0;
 }

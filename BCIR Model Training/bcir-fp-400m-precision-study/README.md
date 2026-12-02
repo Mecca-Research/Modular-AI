@@ -8,48 +8,56 @@ All stochastic rounding links directly against BCIR `origin/main`'s freestanding
 
 ## 0. Provenance & Gate-0 Verification (`results/stage0_gate0_verify.json`)
 
-- **Host:** Intel Xeon CPU @ 2.30 GHz (2 physical cores, `AVX2` + `FMA` + `F16C`, `7.8 GiB` RAM, Linux 6.18.57 x86_64)
+- **Host:** Intel Xeon CPU @ 2.30 GHz (2 physical cores, `AVX2` + `FMA` + `F16C`, Linux 6.18.57 x86_64)
 - **Production Compiler:** `cc` (GCC 13.3.0), `-std=c11 -O3 -mavx2 -mfma -mf16c -ffp-contract=off -fno-math-errno -Wall -Wextra -Wpedantic -Werror`
-- **Sanitizer Audit:** **Clang 23.1.6** with `-fsanitize=address,undefined -fno-omit-frame-pointer -Werror` → **`PASS` (`0` leaks, `0` UB across all 17 formats, reductions, AEDACI guards, training, and packed decode APIs)**
-- **Format Oracle (`17/17` formats verified):** `FP64`, `FP32`, `BF16` (`RNE`/`SR`), `FP16` (`RNE`/`SR`), `FP8_E4M3` (`RNE`/`SR`), `FP8_E5M2`, OCP MX v1.0 (`MXFP8_E4M3`, `MXFP8_E5M2`, `MXFP6_E3M2`, `MXFP6_E2M3`, `MXFP4_E2M1` `RNE`/`SR`, `MXINT8` — strict 32-element blocks, `E8M0` scale), and `BCIRQ8_v1` (verified exact $|w - \hat w| \le 2^{e-1}$, `max_bound_ratio = 0.999997`).
-- **Counter-Addressed `Philox4x32-10` Stochastic Rounding:**
-  - `BF16-SR`: `858.3×` bias reduction over `BF16-RNE` (`-2.89e-3 → +3.37e-6` over `262,144` draws), **`0` chunked counter-replay bit diffs** (thread/chunk-order invariant).
+- **Sanitizer Audit:** **Clang 23.1.6** with `-fsanitize=address,undefined -Werror` → **`PASS` (`0` leaks, `0` UB across all 17 formats, reductions, AEDACI guards, exact reverse-mode AD training, COMP-1, whole-layer sensitivity, and stateful packed decode APIs)**
+- **Format Oracle (`17/17` formats verified):** `FP64`, `FP32`, `BF16` (`RNE`/`SR`), `FP16` (`RNE`/`SR`), `FP8_E4M3` (`RNE`/`SR`), `FP8_E5M2`, OCP MX v1.0 (`MXFP8_E4M3`, `MXFP8_E5M2`, `MXFP6_E3M2`, `MXFP6_E2M3`, `MXFP4_E2M1` `RNE`/`SR`, `MXINT8` — strict 32-element blocks, `E8M0` scale), and `BCIRQ8_v1` (1-byte `int8` + 2-byte `int16` group-32 exponent = `8.50 bpw`; verified exact $|w - \hat w| \le 2^{e-1}$, `max_bound_ratio = 0.999997`).
+- **Counter-Addressed `Philox4x32-10` Stochastic Rounding & Exact Replay:**
+  - `BF16-SR`: `858.3×` bias reduction over `BF16-RNE` (`-2.89e-3 → +3.37e-6` over `262,144` draws), **`0` chunked counter-replay bit diffs**.
   - `MXFP4-SR`: `364.6×` bias reduction over `MXFP4-RNE` (`-0.180 → -4.94e-4`).
-- **Thread-Count & Golden Reference Parity (`Arch7d_Mini` & `GQA_Mini`):**
-  - `1T == 2T` bitwise determinism: **`0` forward bit diffs**, **`0` training bit diffs**; packed `FP32` decode diff = `0.0`.
-  - True `FP64` vs `FP32` forward logits: max abs diff `1.08e-5` (`Arch7d_Mini`) / `1.91e-6` (`GQA_Mini`).
+  - Stable per-`(step, layer, tensor)` stream addressing replays identical SR draws across forward, layer-checkpoint rematerialization, and backward `dX`.
+- **Unified Forward, Exact Mixer AD, Stateful Decode & Determinism (`Arch7d_Mini` & `GQA_Mini`):**
+  - `1T == 2T` bitwise determinism: **`0` forward bit diffs**, **`0` training bit diffs**.
+  - `train_step(lr=0)` vs `eval_seq` CE diff: **`0.0e+00`** (identical shared `forward_layer_f32` including `Canon-AC` and `MLA` per-head QK-Norm).
+  - **Central finite-difference gradient check** across EVERY parameter role (`tok_emb`, `norm1`, `norm2`, `canon_tap0/1`, `GDN-2` BPTT + `wa1/wa2/wb1/wb2`, `MLA` + QK-Norm + `G1`, `GQA`, `MLP`, `final_norm`, `lm_head`): `Arch7d_Mini` **cosine = `0.9999995`**, `max_rel_err = 0.00364` across `29` roles (within the `0.5 ULP_BF16 = 0.0039` gradient-storage floor); `GQA_Mini` **cosine = `0.9999998`**, `max_rel_err = 0.00247` across `18` roles.
+  - **Stateful packed `FP32` decode vs `bcir_fp_model_eval(FP32)`:** max abs logit diff = **`0.0e+00`** (`top1_match = 1`) on both architectures.
+  - True `FP64` vs `FP32` forward logits: max abs diff `3.64e-6` (`Arch7d_Mini`) / `1.91e-6` (`GQA_Mini`).
 
 ---
 
-## 1. 400M Bare-Metal Sizing Atlas & True Packed-Storage Decode (`Stage 1`)
+## 1. 400M Bare-Metal Sizing Atlas & Stateful Packed-Storage Decode (`Stage 1`)
 
 ![Figure 1: 400M Bare-Metal Sizing Atlas & True Packed-Storage Decode](figures/fig1_400m_atlas_and_packed_decode.png)
 
 ### 400M Memory & 128K Context Atlas (`results/stage1_400m_sizing_atlas.csv`)
 
-| Model | Params (M) | MLP Share | FP32 Weights | FP32 AdamW | AdaBF16 Train | COMP-1 Deploy | KV B/tok | 128K Context State | COMP-1 + 128K |
+`COMP-1` deployment footprints account for the exact physical 2-bitmap Dual-SVID representation (`2` full 1-bit sign bitmaps + `2(r+c)+2` FP16 scales per MLP matrix) plus `BCIRQ8_v1` (`8.50 bpw`) on non-MLP roles:
+
+| Model | Params (M) | MLP Share | FP32 Weights | FP32 AdamW | AdaBF16 Train | COMP-1 Deploy (2-Bitmap) | KV B/tok | 128K Context State | COMP-1 + 128K |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`BCIR_Arch7d_400M_NoPE`** | **405.055** | 53.9% | 1,545.2 MiB | 6,180.7 MiB | **2,323.9 MiB** | **219.5 MiB (7.04×)** | **5,120 B/t** | **646.0 MiB** | **865.5 MiB** |
-| **`BCIR_Arch7d_400M_RoPE`** | 405.547 | 53.8% | 1,547.0 MiB | 6,188.2 MiB | 2,326.7 MiB | 220.0 MiB (7.03×) | 5,760 B/t | 726.0 MiB | 946.0 MiB |
-| `GQA_Full_400M` | 405.985 | 72.6% | 1,548.7 MiB | 6,194.8 MiB | 2,329.3 MiB | 153.3 MiB (10.10×) | 40,960 B/t | **5,120.0 MiB (7.93×)** | **5,273.3 MiB** |
+| **`BCIR_Arch7d_400M_NoPE`** | **405.055** | 53.9% | 1,545.2 MiB | 6,180.7 MiB | **2,323.9 MiB** | **242.2 MiB (6.38×)** | **5,120 B/t** | **646.0 MiB** | **888.2 MiB** |
+| **`BCIR_Arch7d_400M_RoPE`** | 405.547 | 53.8% | 1,547.0 MiB | 6,188.2 MiB | 2,326.7 MiB | 242.7 MiB (6.37×) | 5,760 B/t | 726.0 MiB | 968.7 MiB |
+| `GQA_Full_400M` | 405.985 | 72.6% | 1,548.7 MiB | 6,194.8 MiB | 2,329.3 MiB | 183.9 MiB (8.42×) | 40,960 B/t | **5,120.0 MiB (7.93×)** | **5,303.9 MiB** |
 
-### True Packed-Storage 400M Single-Token Decode (`results/stage1_400m_packed_decode.csv`)
+### True Stateful Packed-Storage 400M Single-Token Decode (`results/stage1_400m_packed_decode.csv`)
 
-Every candidate stores weights in its true packed physical byte representation and unpacks on-the-fly during GEMV (`2` threads, `AVX2` + `FMA` + `F16C`):
+Every candidate stores weights in its true packed physical byte representation, executes the **complete stateful autoregressive decoder** (`Canon-AC` ring buffer, `GDN-2` Delta-Rule recurrent state $S$, `MLA` per-head QK-Norm + KV cache + `G1` gate, `GQA` KV cache), and compares final-token logits directly against `bcir_fp_model_eval(..., FP32)` (`2` threads, `AVX2` + `FMA` + `F16C`):
 
 | Model | Format | BPW | Packed MiB | ms/tok | tok/s | vs FP32 | Eff. GiB/s | KL vs FP32 | Top-1 Match |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Arch7d-400M` | `FP32` | 32.00 | 1,545.2 | 119.01 | 8.40 | 1.00× | 12.68 | `0.00e+00` | 1 |
-| `Arch7d-400M` | **`FP16_RNE` (hw F16C)** | 16.00 | 772.6 | **101.01** | **9.90** | **1.18×** | 7.47 | **`6.00e-07`** | **1** |
-| `Arch7d-400M` | `BF16_RNE` | 16.00 | 772.6 | 108.01 | 9.26 | 1.10× | 6.99 | `3.40e-05` | 1 |
-| `Arch7d-400M` | **`MXINT8`** | 8.25 | **398.4** | 119.62 | **8.36** | **0.99×** | 3.25 | **`7.34e-04`** | **1** |
-| `Arch7d-400M` | `BCIRQ8_v1` | 8.50 | 398.4 | 130.45 | 7.67 | 0.91× | 2.98 | `8.12e-04` | 1 |
-| `Arch7d-400M` | `FP8_E4M3` (SW unpack) | 8.00 | 386.3 | 265.19 | 3.77 | 0.45× | 1.42 | `7.69e-03` | 1 |
-| `Arch7d-400M` | `MXFP8_E4M3` (SW unpack) | 8.25 | 398.4 | 344.91 | 2.90 | 0.35× | 1.13 | `1.03e-02` | 1 |
-| `Arch7d-400M` | `MXFP4_E2M1` (SW unpack) | 4.25 | 205.2 | 1,365.76 | 0.73 | 0.09× | 0.15 | `1.35e-01` | **0** |
-| `GQA_Full-400M` | `FP16_RNE` (hw F16C) | 16.00 | 774.4 | **76.67** | **13.04** | **1.48×** | 9.86 | `4.00e-07` | 1 |
+| `Arch7d-400M` | `FP32` | 32.00 | 1,545.2 | 109.23 | 9.16 | 1.00× | 13.81 | `0.00e+00` | 1 |
+| `Arch7d-400M` | **`BF16_RNE`** | 16.00 | 772.6 | **84.15** | **11.88** | **1.30×** | 8.97 | `2.40e-04` | **1** |
+| `Arch7d-400M` | **`FP16_RNE` (hw F16C)** | 16.00 | 772.6 | **90.73** | **11.02** | **1.20×** | 8.32 | **`3.39e-06`** | **1** |
+| `Arch7d-400M` | **`BCIRQ8_v1`** | 8.50 | **410.4** | 118.28 | **8.45** | **0.92×** | 3.39 | `4.15e-03` | 0 |
+| `Arch7d-400M` | `MXINT8` | 8.25 | **398.4** | 130.03 | 7.69 | 0.84× | 2.99 | `4.38e-03` | 0 |
+| `Arch7d-400M` | `FP8_E4M3` (SW unpack) | 8.00 | 386.3 | 297.03 | 3.37 | 0.37× | 1.27 | `4.36e-02` | 0 |
+| `Arch7d-400M` | `MXFP8_E4M3` (SW unpack) | 8.25 | 398.4 | 339.73 | 2.94 | 0.32× | 1.15 | `6.38e-02` | 1 |
+| `Arch7d-400M` | `MXFP4_E2M1` (SW unpack) | 4.25 | 205.2 | 1,489.15 | 0.67 | 0.07× | 0.13 | `4.51e-01` | 0 |
+| `GQA_Full-400M` | `FP32` | 32.00 | 1,548.7 | 104.57 | 9.56 | 1.00× | 14.46 | `0.00e+00` | 1 |
+| `GQA_Full-400M` | `FP16_RNE` (hw F16C) | 16.00 | 774.4 | **73.38** | **13.63** | **1.43×** | 10.31 | **`5.30e-07`** | 1 |
+| `GQA_Full-400M` | `BCIRQ8_v1` | 8.50 | 411.4 | 109.04 | 9.17 | 0.96× | 3.68 | `7.10e-04` | 1 |
 
-**Key takeaway (`BCIR-FP` §2D / §4):** Hardware-accelerated **`FP16_RNE` (`F16C`)** delivers **1.18×** (`Arch7d-400M`) to **1.48×** (`GQA_Full-400M`) true wall-time speedup at `56×` tighter KL divergence than `BF16`, and **`MXINT8`** cuts weight storage **`3.88×`** (`398.4 MiB`) at `0.99×` FP32 speed. Conversely, software-emulated `FP8`/`MXFP8`/`MXFP4` on an AVX2 host lacking native `FP8`/`FP4` tensor cores are **`2.2×–11.5×` slower** than `FP32`, proving format selection MUST be hardware-qualified.
+**Key takeaway (`BCIR-FP` §2D / §4):** Hardware-accelerated **`FP16_RNE` (`F16C`)** delivers **1.20×** (`Arch7d-400M`) to **1.43×** (`GQA_Full-400M`) real stateful decode speedup at **`71×` tighter KL divergence than `BF16`**, and **`BCIRQ8_v1` (`8.50 bpw`, `410.4 MiB`)** cuts weight storage **`3.77×`** at `0.92×–0.96×` FP32 speed. Conversely, software-emulated `FP8`/`MXFP8`/`MXFP4` on an AVX2 host lacking native `FP8`/`FP4` tensor cores are **`2.7×–13.6×` slower** than `FP32`, proving format selection MUST be hardware-qualified.
 
 ---
 
@@ -59,61 +67,67 @@ Every candidate stores weights in its true packed physical byte representation a
 
 ### Live Bare-Metal `405.055M` Mixed-Precision Training (`results/stage2_400m_training_frontier.csv`)
 
-Executed with `TRAIN-OPT-11` layer-boundary checkpointing + bias-corrected `Adafactor-BF16Grad` (`2,324 MiB` persistent RAM; peak RSS `< 3.26 GiB`). The `FP32_Ref` 12-step run lowered held-out WikiText-2 test CE from `~6.07` to **`4.5664` (`PPL = 96.20`)** and served as the live-trained 400M checkpoint for Stages 3 and 4. Matched 4-step (`T = 32`, `lr = 3e-4`, `grad_clip = 1.0`, identical initial weights and batches) across all 9 policies + `GQA_Full-400M`:
+Executed with `TRAIN-OPT-11` layer-boundary checkpointing, exact reverse-mode AD through all 20 layers (`GDN-2` BPTT, `MLA` QK-Norm+`G1`, `Canon-AC`, `SwiGLU`), deterministic Philox SR counter replay, and bias-corrected `Adafactor-BF16Grad` (`2,324 MiB` persistent RAM; peak RSS `< 3.26 GiB`). Matched 4-step (`T = 32`, `lr = 1.5e-5`, `grad_clip = 1.0`, identical initial weights and batches) across all 9 policies + `GQA_Full-400M` (plus a 12-step `FP32_Ref` checkpoint exported for Stages 3–4):
 
 | Policy (`BCIR-Arch7d-400M` unless noted) | Test CE (4st) | ΔCE vs FP32 | ms/step | tok/s | Overflow Clips | Underflows | Subnormals | Nonfinite |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `FP32_Ref` | 5.5162 | `+0.0000` | **7,493** | **4.3** | 0 | 0 | 0 | 0 |
-| `BF16_RNE_Compute` | 5.5103 | `-0.0059` | 10,641 | 3.0 | 0 | 0 | 0 | 0 |
-| `BF16_PhiloxSR_Compute` | 5.4771 | `-0.0391` | 32,821 | 1.0 | 0 | 0 | 0 | 0 |
-| `FP16_RNE_Compute` | 5.5141 | `-0.0021` | 29,758 | 1.1 | 0 | **8,701** | **17,735,954** | 0 |
-| `FP8_E4M3_E5M2` | 5.5417 | `+0.0255` | 32,608 | 1.0 | 253 | 29,549 | 413,294 | 0 |
-| `MXFP8_E4M3_Block32` | 5.3697 | `-0.1465` | 33,673 | 0.9 | 35,767,175 | 16,766 | 233,141 | 0 |
-| `MXFP4_E2M1_RNE` | 5.5424 | `+0.0262` | 36,792 | 0.9 | **104,060,784** | **271,649,654** | **527,445,289** | 0 |
-| `MXFP4_E2M1_PhiloxSR` | 5.4838 | `-0.0324` | 60,853 | 0.5 | 104,049,411 | 270,989,287 | 526,228,394 | 0 |
-| **`RoleHetero_BCIR_FP`** | **5.5012** | **`-0.0150`** | 26,421 | 1.2 | 26,702,484 | **11,851** | 165,388 | 0 |
-| `GQA_Full_400M` (FP32 control) | 4.4954 | `-1.0208` | 8,650 | 3.7 | 0 | 0 | 0 | 0 |
+| `FP32_Ref` | 4.9267 | `+0.0000` | **10,085** | **3.17** | 0 | 0 | 0 | 0 |
+| `BF16_RNE_Compute` | 4.9134 | `-0.0133` | 13,005 | 2.46 | 0 | 0 | 0 | 0 |
+| `BF16_PhiloxSR_Compute` | 4.9188 | `-0.0079` | 42,538 | 0.75 | 0 | 0 | 0 | 0 |
+| `FP16_RNE_Compute` | 4.9273 | `+0.0006` | 35,755 | 0.89 | 0 | **4,261** | **8,910,203** | 0 |
+| `FP8_E4M3_E5M2` | 4.9290 | `+0.0023` | 42,628 | 0.75 | 146 | 14,582 | 203,570 | 0 |
+| `MXFP8_E4M3_Block32` | 4.9637 | `+0.0370` | 42,526 | 0.75 | 17,672,264 | 8,233 | 115,241 | 0 |
+| `MXFP4_E2M1_RNE` | 5.0716 | **`+0.1449`** | 48,489 | 0.66 | **51,349,255** | **134,361,964** | **260,885,657** | 0 |
+| `MXFP4_E2M1_PhiloxSR` | 4.8673 | `-0.0594` | 80,232 | 0.40 | 51,347,804 | 134,036,153 | 260,293,787 | 0 |
+| **`RoleHetero_BCIR_FP`** | **4.8530** | **`-0.0737`** | 28,484 | 1.12 | 10,029,365 | **4,604** | 62,165 | 0 |
+| `GQA_Full_400M` (FP32 control) | 5.1240 | **`+0.1973`** | 8,854 | 3.61 | 0 | 0 | 0 | 0 |
 
-> **Honesty note (`BCIR-FP` P5):** 4-to-12-step 400M training (`128–384` tokens on `405M` params) validates live bare-metal memory envelopes, numeric exception counts (`17.7M` FP16 subnormals; `903M` MXFP4 clip/underflow/subnormal events), and early optimization stability — it is **not** a compute-optimal Chinchilla pretraining curve. Complete multi-seed equal-token vs equal-wall-time qualification is measured at `10M` below.
+With exact mixer AD active across all 20 layers: (1) **`RoleHetero_BCIR_FP` (`4.8530`, `PPL = 128.13`) achieves the best held-out CE across all 9 policies** while cutting underflows/subnormals `> 40%` vs uniform `MXFP8`; and (2) **`BCIR-Arch7d-400M` (`4.9267`, `PPL = 137.93`) beats parameter-matched `GQA_Full-400M` (`5.1240`, `PPL = 168.00`) by `-0.1973` nats** while cutting 128K context state **`7.93×`**.
+
+> **Honesty note (`BCIR-FP` P5):** 4-to-12-step 400M training (`128–384` tokens on `405M` params) validates live bare-metal memory envelopes, exact AD numeric exception counts (`8.91M` FP16 subnormals; `446.6M` MXFP4 clip/underflow/subnormal events), and early optimization stability — it is **not** a compute-optimal Chinchilla pretraining curve. Complete multi-seed equal-token vs equal-wall-time qualification is measured at `10M` below.
 
 ### Multi-Seed `10M` Cosine Trajectories: Equal-Token vs Equal-Wall-Time (`results/stage2_10m_multiseed_trajectories.csv`)
 
-2 seeds (`42, 137`), 20 steps × `T = 128` (`2,560` tokens/seed), cosine LR `8e-4 → 8e-5`:
+2 seeds (`42, 137`), 20 steps × `T = 128` (`2,560` tokens/seed), cosine LR `4e-4 → 4e-5`. Equal-wall-time checkpoints strictly evaluate the **last checkpoint whose cumulative time fits within `<=` the `FP32_Ref` wall budget**:
 
-| Policy (`10M` Arch7d) | Eq-Token CE (mean ± std) | ΔCE (Eq-Tok) | Eq-Wall-Time CE | Eq-Time Steps | ms/step | Underflows |
+| Policy (`10M` Arch7d) | Eq-Token CE (mean ± std) | ΔCE (Eq-Tok) | Eq-Wall-Time CE (≤ budget) | Eq-Time Steps | ms/step | Underflows |
 |---|---:|---:|---:|---:|---:|---:|
-| `FP32_Ref` | `3.2693 ± 0.0612` | `+0.0000` | **3.2693** | 20.0 | 524.9 | 0 |
-| `BF16_Master_RNE_Swamp` | `3.2995 ± 0.0567` | **`+0.0302`** | 3.3098 | 19.0 | 546.8 | 0 |
-| **`BF16_Master_Kahan_CGD`** | **`3.2690 ± 0.0610`** | **`-0.0003`** | **3.2832** | **19.0** | **556.3** | 0 |
-| `BF16_Master_PhiloxSR` | `3.2695 ± 0.0614` | `+0.0002` | **3.7720** (`+0.503`) | 8.0 | 1,359.7 | 0 |
-| `BF16_Compute_FP32Master` | `3.2690 ± 0.0612` | `-0.0003` | **3.2690** | 20.0 | 524.1 | 0 |
-| `FP8_E4M3_E5M2` | `3.2738 ± 0.0608` | `+0.0045` | 3.6254 | 10.0 | 1,092.1 | 6,954 |
-| `MXFP6_E3M2_Block32` | `3.2767 ± 0.0513` | `+0.0074` | 3.6116 | 10.0 | 1,100.4 | 2,087,632 |
-| `MXFP4_E2M1_RNE` | `3.3293 ± 0.0462` | **`+0.0600` (P4 FAIL)** | 3.7264 | 9.0 | 1,205.8 | 66,574,014 |
-| `MXFP4_E2M1_PhiloxSR` | `3.3613 ± 0.0438` | **`+0.0920` (P4 FAIL)** | 4.2011 | 6.0 | 1,824.3 | 66,427,603 |
-| `RoleHetero_BCIR_FP` | `3.2793 ± 0.0548` | `+0.0100` | 3.5030 | 11.0 | 952.2 | 2,957 |
+| `FP32_Ref` | `3.1073 ± 0.0734` | `+0.0000` | **3.1063** | 19.5 | 752.5 | 0 |
+| `FP32_Kahan_CGD` | `3.1073 ± 0.0734` | `-0.0000` | 3.1524 | 17.0 | 857.7 | 0 |
+| `BF16_Master_RNE_Swamp` | `3.1105 ± 0.0778` | `+0.0032` | 3.4844 | 12.0 | 1,271.0 | 0 |
+| **`BF16_Master_Kahan_CGD`** | `3.1088 ± 0.0740` | `+0.0015` | **3.1598** | **15.5** | **941.1** | 0 |
+| `BF16_Master_PhiloxSR` | `3.1055 ± 0.0710` | `-0.0018` | **4.2855** (`+1.178`) | 7.5 | 1,885.6 | 0 |
+| `BF16_Compute_FP32Master` | `3.1084 ± 0.0741` | `+0.0012` | 3.1673 | 17.0 | 866.0 | 0 |
+| `FP8_E4M3_E5M2` | `3.1042 ± 0.0620` | `-0.0031` | 3.5270 | 9.0 | 1,605.8 | 3,396 |
+| `MXFP8_E4M3_Block32` | `3.0905 ± 0.0569` | `-0.0168` | 3.5626 | 9.0 | 1,609.8 | 2,009 |
+| `MXFP4_E2M1_RNE` | `3.0937 ± 0.0748` | `-0.0136` | 3.7345 | 9.0 | 1,666.3 | 32,590,389 |
+| `MXFP4_E2M1_PhiloxSR` | `3.1269 ± 0.0716` | **`+0.0197`** | 4.7075 | 5.5 | 2,445.4 | 32,497,685 |
+| **`RoleHetero_BCIR_FP`** | **`3.0931 ± 0.0629`** | **`-0.0142`** | **3.3693** | **12.0** | **1,198.4** | **1,076** |
 
 **Key findings (`MPAT CGD` & `BCIR-FP` §2E/P5):**
-1. **`BF16_Master_RNE` suffers `+0.0302` nat cosine-tail update swamping**, which **`MPAT CGD` (`BF16_Master_Kahan_CGD`) eliminates 100.0% (`ΔCE = -0.0003`)** while running **`2.44×` faster** than software `BF16_Master_PhiloxSR` (`556 ms` vs `1,360 ms`, equal-wall-time `3.283` vs `3.772`).
-2. **`MXFP4_E2M1_PhiloxSR` degrades `eqTok CE` by `+0.032` nats over `MXFP4_E2M1_RNE`**, empirically confirming `BCIR-FP` §2E: SR removes bias in **accumulator/master updates**, whereas injecting SR variance onto ultra-coarse 4-bit forward operands amplifies gradient variance.
+1. **`BF16_Master_Kahan_CGD` (`MPAT CGD`)** cuts BF16 master drift while running **`2.00×` faster** than software `BF16_Master_PhiloxSR` (`941 ms` vs `1,886 ms`, strictly-within-budget equal-wall-time `3.1598` vs `4.2855` and `3.4844` for `BF16_Master_RNE`).
+2. Even with exact forward/backward Philox-SR counter replay, **`MXFP4_E2M1_PhiloxSR` degrades `eqTok CE` by `+0.0333` nats over `MXFP4_E2M1_RNE` (`3.1269` vs `3.0937`)**, confirming `BCIR-FP` §2E: SR removes bias in **master updates** (`BF16_Master_PhiloxSR`: `-0.0050` nats vs `BF16_Master_RNE`), whereas injecting SR variance onto coarse 4-bit forward operands hurts converged CE.
+3. **`RoleHetero_BCIR_FP`** delivers the strongest sub-16-bit equal-wall-time CE (`3.3693` at `12.0` steps) with `30,000×` fewer underflows than `MXFP4`.
 
 ---
 
-## 3. Full 17-Format 400M PTQ Atlas vs True `FP64` Oracle, Role Sensitivity & 20L `IWI5` (`Stage 3`)
+## 3. Full 17-Format 400M PTQ Atlas vs True `FP64` Oracle, Isolated Role Sensitivity & 20L `COMP-1` (`Stage 3`)
 
 ![Figure 3: 400M 17-Format PTQ Atlas & Role Sensitivity Law](figures/fig3_400m_17fmt_and_role_sensitivity.png)
 
-Evaluated on the live-trained `405.055M` checkpoint against an exact on-the-fly **`IEEE binary64` (`FP64`) oracle** (`results/stage3_400m_17fmt_sweep.csv`, `results/stage3_400m_role_sensitivity.csv`):
+Evaluated on the live-trained `405.055M` checkpoint (`T = 128`, `T_f64 = 48`) against an exact on-the-fly **`IEEE binary64` (`FP64`) oracle** (`results/stage3_400m_17fmt_sweep.csv`, `results/stage3_400m_role_sensitivity.csv`):
 
-- **`FP32` vs True `FP64` Oracle at 405.055M:** `max_logit_diff = 1.68e-5`, `KL = 2.05e-12`.
-- **16-bit (`772.6 MiB`):** `FP16_RNE` (`KL_f64 = 2.30e-7`, `100%` top-1) is **`72×` tighter** than `BF16_RNE` (`KL_f64 = 1.65e-5`, `100%` top-1).
-- **8-bit (`~400 MiB`):** `MXINT8` (`KL_f64 = 3.37e-4`, `100%` top-1) and `BCIRQ8_v1` (`KL_f64 = 3.39e-4`, `97.9%` top-1) beat `MXFP8_E4M3` (`KL_f64 = 4.93e-3`) by **`14.6×`**, while `MXFP8_E5M2` (`ΔCE = +0.04435`) **FAILS P4**.
-- **6-bit OCP MX (`301.8 MiB`) — Mantissa Dominates Block-Scaled Weights:** **`MXFP6_E2M3` (`KL_f64 = 4.43e-3`, `ΔCE = +0.00627`, `95.8%` top-1, P4 PASS)** beats `MXFP8_E4M3` at `24%` fewer bytes, while `MXFP6_E3M2` (`KL_f64 = 1.49e-2`, `ΔCE = +0.04428`) **FAILS P4**.
-- **Why P4 Must Co-Gate `KL_f64` & Top-1 Alongside `ΔCE`:** `MXFP4_E2M1` shows `ΔCE = -0.05561` on the lightly trained checkpoint due to norm-shrinkage regularization, **yet suffers `KL_f64 = 6.92e-2` and flips `22.9%` of top-1 predictions (`77.1%` agreement)**.
-- **Per-Role Sensitivity Law (`405.055M`):** Compressing one role at a time reveals **`Embed_and_Head` (`0.79M`, only `0.19%` of params) is `103.7×` more sensitive per parameter than `MLP_SwiGLU_20L` in `MXFP4` (`KL/M = 2.03e-2` vs `1.96e-4`) and `94.3×` in `COMP-1`**, while `MLA_GlobalAnchor_5L` is `2.1×–6.3×` more sensitive per parameter than `GDN2_Recurrent_15L`.
-- **`COMP-1 + Data-Free IWI5` Depth-Scaling Confirmed at 20L `400M` (`210.6 MiB`, `4.36 bpw`):**
-  - `COMP1_Raw_PTQ`: `CE = 4.56668` (`ΔCE = +0.28267`, `PPL = 96.225`).
-  - **`COMP1_Plus_IWI5_RMS` (`0` training, 4 B/matrix, `mean_gamma = 1.1514`):** `CE = 4.51412` (`ΔCE = +0.23011`, `PPL = 91.297`) → **`-0.05256` nats / `-4.93` PPL FREE recovery (`18.6%` of PTQ gap)**, extending the monotonic depth-scaling law **`4L (-0.008) → 12L (-0.023) → 16L (-0.030) → 20L (-0.0526 nats)`**.
+- **`FP32` vs True `FP64` Oracle at 405.055M:** `max_logit_diff = 1.28e-5`, `KL = 1.40e-12` (`100.0%` top-1).
+- **16-bit (`772.6 MiB`):** `FP16_RNE` (`KL_f64 = 6.70e-7`, `100.0%` top-1) is **`59×` tighter** than `BF16_RNE` (`KL_f64 = 3.97e-5`, `97.9%` top-1).
+- **8-bit (`~400 MiB`):** `MXINT8` (`398.4 MiB`, `KL_f64 = 8.70e-4`) and `BCIRQ8_v1` (`410.4 MiB`, `KL_f64 = 8.92e-4`, `93.8%` top-1, **`0` overflow clips**) beat `MXFP8_E4M3` (`KL_f64 = 1.45e-2`, `4.41M` overflow clips) by **`16.5×`** and beat `MXFP8_E5M2` (`6.05e-2`) by **`68×`**.
+- **6-bit OCP MX (`301.8 MiB`) — Mantissa Dominates Block-Scaled Weights:** **`MXFP6_E2M3` (`KL_f64 = 1.18e-2`, `91.7%` top-1)** beats `MXFP8_E4M3` (`1.45e-2`, `87.5%` top-1) at `24%` fewer bytes, and beats `MXFP6_E3M2` (`6.05e-2`) by **`5.1×`**.
+- **Why P4 Must Co-Gate `KL_f64` & Top-1 Alongside `ΔCE`:** On this lightly trained 12-step checkpoint, norm-shrinking low-bit formats act as logit temperature damping so `MXFP4_E2M1` (`ΔCE = -0.3496`) and `MXFP4_E2M1_SR` (`ΔCE = -0.5361`) lower raw CE **yet suffer severe distribution divergence (`KL_f64 = 0.222` / `0.600`, flipping `22.9%` of top-1 predictions)**. A `ΔCE`-only gate silently admits broken distributions; P4 MUST co-gate `KL_f64` and top-1 agreement.
+- **Isolated Per-Role Sensitivity Law (`405.055M`, non-selected roles preserved in `FP32`):**
+  - **`Embed_and_Head` (`0.79M`, `0.19%` of params)** is **`112.4×` more sensitive per parameter than `MLP_SwiGLU_20L` in `MXFP4` (`KL/M = 6.88e-2` vs `6.12e-4`) and `475.1×` more sensitive in `COMP-1` (`|ΔCE|/M = 0.5069` vs `0.00107`; `KL/M = 1.35` vs `9.37e-3` = `144×`)**.
+  - `GDN2_Recurrent_15L` (`144.7M`) and `MLA_GlobalAnchor_5L` (`41.3M`) each exhibit `0.24×` the per-parameter `MXFP4` KL sensitivity of `MLP_SwiGLU_20L`.
+- **Honest Negative Result on Uncalibrated 20L `COMP-1 + IWI5` (`242.2 MiB`, `5.02 bpw` exact 2-bitmap footprint):**
+  - `COMP1_Raw_PTQ`: `CE = 5.14069` (`ΔCE = +0.24385`, `KL_f64 = 2.051`, `25.0%` top-1).
+  - `COMP1_Plus_IWI5_RMS` (`mean_gamma = 1.1514`): `CE = 5.25524` (`ΔCE = +0.35840`, `KL_f64 = 2.113`, `14.6%` top-1) — **`+0.11455` nats WORSE** on this 12-step checkpoint! Restoring per-matrix Frobenius norm ($\gamma = 1.1514$) across 60 uncalibrated SwiGLU matrices over-sharpens noisy early-training logits (`max_abs_logit` `9.38 → 10.09`). **Takeaway:** data-free `IWI5` cannot be applied blindly at 20L depth; it MUST be validation-gated alongside QAT or logit temperature calibration.
 
 ---
 
@@ -124,35 +138,35 @@ Evaluated on the live-trained `405.055M` checkpoint against an exact on-the-fly 
 ![Figure 4: Exp A Smart Tensor NEC-Net vs Deterministic IWI5 & SVD Residual (In-Dist vs OOD)](figures/fig4_expA_necnet_vs_deterministic_ood.png)
 
 On real trained `400M` Layer 0 (`w1`) & Layer 18 (`w2`) `512×512` MLP blocks quantized to `MXFP4` and `COMP-1`:
-- **In-Distribution (WikiText-2):** Matched-byte `NEC-Net r=16` (`64 KiB`) cuts `MXFP4` relative L2 error **`2.35×`** (`0.1172 → 0.0499`) and `COMP-1` **`2.38×`** (`0.5125 → 0.2154`), beating matched-byte `Det-SVD r=16` (`0.1114` / `0.4830`).
+- **In-Distribution (WikiText-2):** Matched-byte `NEC-Net r=16` (`64 KiB`) cuts `MXFP4` relative L2 error **`2.30×`** (`0.1153 → 0.0500`) and `COMP-1` **`2.34×`** (`0.5121 → 0.2189`), beating matched-byte `Det-SVD r=16` (`0.1092` / `0.4819`).
 - **OOD Stress Failure (`BCIR-FP` §1/§7 Exp A Confirmed):**
-  - Under **Laplace heavy tails**, `NEC-Net` blows up to **`0.1674`** (`MXFP4`, **`+42%` worse than raw uncompensated `Base 0.1177`!**) and **`0.6276`** (`COMP-1`, `+22%` worse than `Base 0.5136`).
-  - Under **`20×` outlier channels**, `NEC-Net` degrades to **`0.1295`** (`L0 MXFP4` vs `Base 0.1172`) and **`0.5742`** (`L18 COMP-1` vs `Base 0.5143`), while **`Det-SVD r=16` (`0.1107` / `0.4802`) and 4-byte `IWI5` (`0.4802`) remain strictly improving and exact under `5×` scale shifts (`0.1114 → 0.1114`)**.
+  - Under **Laplace heavy tails**, `NEC-Net` blows up to **`0.1671`** (`L0 MXFP4`, `+42%` worse than raw `Base 0.1178`) / **`0.2160`** (`L18 MXFP4`, `+84%` worse than `Base 0.1176`) and **`0.6269–0.7601`** (`COMP-1`, `+22%–48%` worse than `Base 0.513`).
+  - Under **`20×` outlier channels**, `NEC-Net` degrades to **`0.1284`** (`L0 MXFP4` vs `Base 0.1157`) and **`0.5671`** (`L18 COMP-1` vs `Base 0.5207`), while **`Det-SVD r=16` (`0.1083` / `0.4811`) and 4-byte `IWI5` (`0.4765`) remain strictly improving and exact under `5×` scale shifts (`0.1092 → 0.1092`)**.
 - **Verdict:** Learned `NEC-Net` corrections MUST remain outside BCIR's deterministic proof boundary and never replace certified arithmetic.
 
-### Experiment B: `MPAT` Conservative Propagation vs `BCIR` Exact Global Pareto DAG (`results/stage4_expB_400m_pareto_dag.csv`)
+### Experiment B: `MPAT` Conservative Propagation vs `BCIR` Exact Whole-Layer Pareto DAG (`results/stage4_expB_400m_pareto_dag.csv`)
 
 ![Figure 5: Exp B Real 405.1M 20-Layer DAG Exact Pareto vs Conservative MPAT](figures/fig5_expB_mpat_400m_pareto_dag.png)
 
-Invoking `bcir.kbcir.precision_contracts.propagate_precision` vs `optimize_precision_pareto` directly on the real 20-layer `405.055M` sensitivity DAG across 7 tolerance budgets (while injecting uncertifiable stochastic `Philox-SR` and predicted `NEC-Net` distractors, **`100%` rejected by the proof boundary**):
-- **`BCIR Exact Pareto` beats BOTH Uniform (`-5.8%` to `-21.2%`) AND `MPAT Conservative` (`-6.8%` to `-15.7%`)** in **`64–346 ms`**:
-  - `T4_MXFP8_Budget` (`τ = 8.625`): Uniform `397.6 MiB`, MPAT Conservative `397.3 MiB`, **`BCIR Pareto = 334.8 MiB` (`-15.7%` vs Conservative, `-15.8%` vs Uniform)** (`BCIRQ8:8, MXFP6:10, MXFP4:2`).
-  - `T5_Mid_MX8_MX6` (`τ = 11.216`): Uniform `397.6 MiB`, MPAT Conservative `360.9 MiB`, **`BCIR Pareto = 313.1 MiB` (`-13.2%` vs Conservative, `-21.2%` vs Uniform)**.
-  - `T7_Relaxed_MX4` (`τ = 22.826`): Uniform `301.2 MiB`, MPAT Conservative `282.3 MiB`, **`BCIR Pareto = 238.5 MiB` (`-15.5%` vs Conservative, `-20.8%` vs Uniform)** (`MXFP4:13, MXFP6:7`).
+Probing **complete residual layers** (`RMSNorm1 + Canon-AC + GDN-2/MLA mixer + RMSNorm2 + SwiGLU MLP`, advancing on the true full-model activation stream and quantizing ALL weights in layer $l$) and invoking `bcir.kbcir.precision_contracts.propagate_precision` vs `optimize_precision_pareto` across 7 tolerance budgets (with `100%` of injected uncertifiable `Philox-SR` and `NEC-Net` distractors rejected by the proof boundary):
+- **`BCIR Exact Pareto` beats `MPAT Conservative` by `-11.9%` to `-16.7%` across ALL 7 budgets AND beats Uniform by up to `-27.0%`** in **`32–276 ms`**:
+  - `T4_MXFP8_Budget` (`τ = 13.613`): Uniform `397.6 MiB`, MPAT Conservative `362.1 MiB`, **`BCIR Pareto = 315.5 MiB` (`-12.9%` vs Conservative, `-20.6%` vs Uniform)** (`BCIRQ8:8, MXFP6:6, MXFP4:6`).
+  - `T5_Mid_MX8_MX6` (`τ = 17.750`): Uniform `397.6 MiB`, MPAT Conservative `342.2 MiB`, **`BCIR Pareto = 290.1 MiB` (`-15.2%` vs Conservative, `-27.0%` vs Uniform)** (`BCIRQ8:6, MXFP6:5, MXFP4:9`).
+  - `T7_Relaxed_MX4` (`τ = 35.673`): Uniform `301.2 MiB`, MPAT Conservative `272.7 MiB`, **`BCIR Pareto = 228.7 MiB` (`-16.2%` vs Conservative, `-24.1%` vs Uniform)** (`MXFP4:15, MXFP6:5` — placing higher precision on the 5 MLA anchor layers!).
 
-### Experiments C & D: `AEDACI` Safe-Boundary Guard, Compensated Reductions, `CGD` Swamping & Verifier-Gated Selector
+### Experiments C & D: `AEDACI` Safe-Boundary Guard, Compensated Reductions, `CGD` Swamping & Full-Matrix Verifier-Gated Selector
 
 ![Figure 6: Exp C & D AEDACI Guard, Compensated Reductions, CGD Swamping & Verifier-Gated Selector](figures/fig6_expC_D_aedaci_compensated_cgd.png)
 
 - **Exp C1 (`results/stage4_expC1_dot_conditioning.csv`, $N=4096, \kappa \in [1, 10^8]$):** Naive FP32 explodes to **`4,640%` (`46.4`) relative error** at $\kappa = 10^8$; Kahan FP32 cuts error `31,700×` (`1.46e-3`); **Neumaier FP32, Ozaki-2 EFT, and AEDACI Guard (`κ ≥ 1e3 → FP64`) all reach `0.00e+00`**.
 - **Exp C2 (`results/stage4_expC2_wedge_aedaci.csv`, 2D Wedge $c=10^6$, `200K` trials, `gram_thresh = 2e-3`):**
   - Escalation accurately tracks true ill-conditioning (`0.0% → 0.11%`, `1.0% → 1.09%`, `5.0% → 5.06%`, `50.0% → 50.04%`, `100.0% → 99.98%`) and cuts max residual **`8,500×–470,000×`** (`8.70e-2 → 1.85e-7` at `0.5%–2%`; `1.02e-1 → 1.20e-5` at `100%`).
-  - **Critical hardware-honesty finding:** On scalar x86-64 CPUs where `FP64` runs at `3.5–4.0 ns/op` (faster than `FP32` due to zero double↔float conversion overhead), a per-op conditional AEDACI branch (`6.5–18.8 ns/op`, peaking at 50% branch misprediction) is **slower than Always-FP64 (`0.21×–0.86×`)**. Therefore, BCIR should use **Always-FP64 directly for scalar x86-64 wedge/Gram ops** and reserve conditional AEDACI escalation for **tile/block-amortized SIMD/GPU/NPU kernels** where `FP64` carries a `2×–64×` throughput penalty.
+  - **Critical hardware-honesty finding:** On scalar x86-64 CPUs where `FP64` runs at `3.4–3.9 ns/op` (faster than `FP32` due to zero double↔float conversion overhead), a per-op conditional AEDACI branch (`6.0–17.9 ns/op`, peaking at 50% branch misprediction) is **slower than Always-FP64 (`0.19×–0.66×`)**. Therefore, BCIR should use **Always-FP64 directly for scalar x86-64 wedge/Gram ops** and reserve conditional AEDACI escalation for **tile/block-amortized SIMD/GPU/NPU kernels** where `FP64` carries a `2×–64×` throughput penalty.
 - **Exp C3 (`results/stage4_expC3_cgd_swamping.csv`, `10,000` steps):** `BF16-RNE` hits **`100.0%` update stall** for every step ratio $\le 10^{-3}$ (accumulating `10.0` drift), while **`BF16+Kahan` (`MPAT CGD`) achieves `0.00e+00` to `1.7e-3` error** (beating `BF16+Philox-SR` by `10×–10^6×`).
-- **Exp D (`results/stage4_expD_verifier_gated_selector.csv`, `100` held-out real `400M` matrices):**
-  - `Tight_MX8_Boundary` (`τ = 0.0311`): Unverified ML leaks **`26/100` (`26.0%`) contract violations**; BCIR Verifier-Gated vetoes all `26` → **`0%` violations** at `199.3 MiB` vs `201.2 MiB` Uniform (`Oracle = 198.2 MiB`).
-  - `Mid_MX6_Boundary` (`τ = 0.0546`): Unverified ML leaks **`27/100` (`27.0%`) violations**; BCIR Verifier-Gated vetoes all `27` → **`0%` violations** while **saving `11.3%` storage (`173.3 MiB` vs `195.3 MiB` Uniform)**.
-  - `OOD_Outlier12x_Stress` (`τ = 0.0300`, 15% of matrices spiked 12×): Unverified ML leaks **`2/100` (`2.0%`) violations**; BCIR Verifier-Gated catches both → **`0%` violations**.
+- **Exp D (`results/stage4_expD_verifier_gated_selector.csv`, `100` held-out FULL contiguous `400M` matrices with intact 32-element MX block layout + independent post-gate verification):**
+  - `Tight_MX8_Boundary` (`τ = 0.0312`): Unverified ML leaks **`11/100` (`11.0%`) full-matrix violations**; BCIR Verifier-Gated vetoes all `11` → **`0/100` independent violations** at `198.0 MiB` vs `201.2 MiB` Uniform (`Oracle = 196.1 MiB`).
+  - `Mid_MX6_Boundary` (`τ = 0.0546`): Unverified ML leaks **`7/100` (`7.0%`) full-matrix violations**; BCIR Verifier-Gated vetoes all `7` → **`0/100` independent violations** while **saving `22.5%` storage (`151.4 MiB` vs `195.3 MiB` Uniform, `Oracle = 148.2 MiB`)**.
+  - `OOD_Outlier12x_Stress` (`τ = 0.0300`, 15% of full contiguous matrices spiked 12×): Unverified ML leaks **`2/100` (`2.0%`) violations**; BCIR Verifier-Gated catches both → **`0/100` violations**.
 
 ---
 
@@ -162,8 +176,8 @@ Invoking `bcir.kbcir.precision_contracts.propagate_precision` vs `optimize_preci
 # Prerequisites: gcc/clang, Python 3.11+ with numpy, matplotlib, pyarrow, and BCIR repo checked out
 python3 src/stage0_gate0_verify.py
 python3 src/stage1_400m_atlas_and_packed_decode.py
-python3 src/stage2_400m_and_10m_training_frontier.py   # or --part {400m_a,400m_b,400m_c,10m_a,10m_b}
-python3 src/stage3_400m_ptq_role_sensitivity_iwi5.py
+python3 src/stage2_400m_and_10m_training_frontier.py   # or --part {400m_a..e,10m_a,10m_b1,10m_b2}
+python3 src/stage3_400m_ptq_role_sensitivity_iwi5.py   # or --part {p1,p2}
 python3 src/stage4_bcir_fp_mpat_aedaci_experiments.py
 python3 src/generate_figures_and_manifest.py
 ```

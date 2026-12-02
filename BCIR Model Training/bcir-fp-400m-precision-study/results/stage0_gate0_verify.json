@@ -202,10 +202,18 @@
       "n_params": 732800,
       "fwd_1t_2t_bit_diffs": 0,
       "train_1t_2t_bit_diffs": 0,
-      "f64_vs_f32_max_abs_logit": 1.0848045349121094e-05,
-      "f64_vs_f32_ce_diff": 7.766270115894258e-08,
-      "train_6step_loss_drop": 6.0675,
-      "packed_f32_exact_diff": 0.0
+      "f64_vs_f32_max_abs_logit": 3.635883331298828e-06,
+      "f64_vs_f32_ce_diff": 1.5700008404451182e-08,
+      "train_vs_eval_ce_diff": 0.0,
+      "finite_diff_grad_check": {
+        "train_vs_eval_ce_diff": 0.0,
+        "n_role_probes": 29,
+        "grad_cos_sim": 0.9999995,
+        "grad_max_rel_err": 0.00364,
+        "worst_probe": "L3.mla_wu_v(ana=-1.67236e-02,num=-1.66627e-02)"
+      },
+      "train_6step_loss_drop": 3.3784,
+      "packed_f32_vs_eval_max_logit_diff": 0.0
     },
     "GQA_Mini": {
       "n_params": 658560,
@@ -213,8 +221,16 @@
       "train_1t_2t_bit_diffs": 0,
       "f64_vs_f32_max_abs_logit": 1.9073486328125e-06,
       "f64_vs_f32_ce_diff": 4.4364953488695846e-08,
-      "train_6step_loss_drop": 4.1403,
-      "packed_f32_exact_diff": 0.0
+      "train_vs_eval_ce_diff": 0.0,
+      "finite_diff_grad_check": {
+        "train_vs_eval_ce_diff": 0.0,
+        "n_role_probes": 18,
+        "grad_cos_sim": 0.9999998,
+        "grad_max_rel_err": 0.00247,
+        "worst_probe": "L3.norm2(ana=-4.76074e-02,num=-4.74900e-02)"
+      },
+      "train_6step_loss_drop": 2.9156,
+      "packed_f32_vs_eval_max_logit_diff": 0.0
     }
   },
   "clang23_asan_ubsan": {
@@ -223,6 +239,6 @@
     "status": "PASS",
     "output": "CLANG23_ASAN_UBSAN_ALL_PASS"
   },
-  "peak_rss_mib": 56.5,
-  "wall_s": 19.02
+  "peak_rss_mib": 59.16,
+  "wall_s": 29.34
 }

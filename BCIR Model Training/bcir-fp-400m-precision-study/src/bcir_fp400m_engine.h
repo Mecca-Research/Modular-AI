@@ -251,16 +251,19 @@ uint64_t bcir_fp_model_kv_bytes_per_tok(const bcir_fp_model_t *m);
 uint64_t bcir_fp_model_rec_state_bytes(const bcir_fp_model_t *m);
 uint64_t bcir_fp_model_persistent_train_bytes(const bcir_fp_model_t *m);
 
-/* Copy flat FP32 weights in/out (for checkpointing, COMP-1, and IWI5 tests). */
+/* Copy flat FP32 weights in/out (for checkpointing, COMP-1, and IWI5 tests), and copy BF16 grads out. */
 int bcir_fp_model_copy_weights_out(const bcir_fp_model_t *m, float *dst, size_t n);
 int bcir_fp_model_copy_weights_in(bcir_fp_model_t *m, const float *src, size_t n);
+int bcir_fp_model_copy_grads_out(const bcir_fp_model_t *m, float *dst, size_t n);
 
-/* Apply COMP-1 Dual-SVID (+ optional IWI5 Frobenius RMS restoration) in-place on MLP weights
- * and BCIRQ8 on non-MLP weights, returning exact byte footprint and weight error stats. */
+/* Apply COMP-1 2-bitmap SVID (+ optional IWI5 Frobenius RMS restoration) on roles in compress_roles_mask
+ * and quantize non-selected roles to other_roles_fmt (e.g., BCIRQ8 for hybrid deploy or FP32 for isolated
+ * per-role sensitivity ablations), returning exact byte footprint matching the reconstructed representation. */
 int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                                   const float *src_fp32,
                                   int apply_iwi5_rms,
                                   int compress_roles_mask, /* bit0=embed, bit1=gdn, bit2=mla, bit3=mlp */
+                                  int other_roles_fmt,
                                   double *out_comp1_mib,
                                   double *out_eff_bpw,
                                   double *out_mean_iwi5_gamma);

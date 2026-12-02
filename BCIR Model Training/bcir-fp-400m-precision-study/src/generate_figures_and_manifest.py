@@ -103,7 +103,13 @@ def make_fig1(s1: Dict[str, Any]) -> None:
     sizes = [max(55, m / 6.0) for m in mibs]
     ax2.scatter(kls, tok_s, s=sizes, c=colors, edgecolors="black", linewidth=0.8, zorder=4)
     ax2.set_xscale("log")
-    ax2.axhline(dec[0]["tok_per_s"], color=C_GREY, linestyle="--", linewidth=1.0, label="FP32 Baseline (8.40 tok/s)")
+    ax2.axhline(
+        dec[0]["tok_per_s"],
+        color=C_GREY,
+        linestyle="--",
+        linewidth=1.0,
+        label=f"FP32 Baseline ({dec[0]['tok_per_s']:.2f} tok/s)",
+    )
 
     offsets = {
         "FP32": (12, -4),
@@ -112,8 +118,8 @@ def make_fig1(s1: Dict[str, Any]) -> None:
         "MXINT8": (11, 2),
         "BCIRQ8_v1": (-88, -14),
         "FP8_E4M3": (-86, 6),
-        "MXFP8_E4M3": (11, -6),
-        "MXFP4_E2M1": (-90, 10),
+        "MXFP8_E4M3": (11, -12),
+        "MXFP4_E2M1": (-92, 10),
     }
     for f, kl, ts, mb in zip(fmts, kls, tok_s, mibs):
         dx, dy = offsets.get(f, (8, 5))
@@ -127,7 +133,7 @@ def make_fig1(s1: Dict[str, Any]) -> None:
         )
     ax2.set_xlabel("Logit KL Divergence vs FP32 (log scale; FP32 pinned at 1e-7)")
     ax2.set_ylabel("True Packed Decode Throughput (tok/s, 2-core AVX2+F16C)")
-    ax2.set_xlim(5e-8, 0.6)
+    ax2.set_xlim(5e-8, 2.5)
     ax2.set_ylim(0, max(tok_s) * 1.22)
     ax2.set_title("B. 405.1M Packed-Storage Decode: Hardware F16C/INT8 vs SW-Emulated FP8/FP4")
     ax2.legend(loc="lower left", frameon=True)
@@ -203,7 +209,7 @@ def make_fig2(s2: Dict[str, Any]) -> None:
     ax2.set_xlim(lo_x, hi_x)
     ax2.set_xlabel("Held-Out WikiText-2 Test Cross-Entropy (nats; lower is better)")
     ax2.set_title("B. 10M Multi-Seed Trajectories: Equal-Token vs Equal-Wall-Time (CGD, SR, APT)")
-    ax2.legend(loc="lower right", frameon=True)
+    ax2.legend(loc="upper right", frameon=True)
 
     fig.savefig(FIG_DIR / "fig2_400m_10m_training_frontier.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -239,8 +245,8 @@ def make_fig3(s3: Dict[str, Any]) -> None:
         "MXFP4_E2M1": (-28, -22),
         "BCIR_FP_Hetero_Q8_MX6": (26, -18),
         "BCIR_FP_Hetero_Q8_MX4": (52, 16),
-        "COMP1_Raw_PTQ": (22, 14),
-        "COMP1_Plus_IWI5_RMS": (22, -6),
+        "COMP1_Raw_PTQ": (28, 10),
+        "COMP1_Plus_IWI5_RMS": (28, -10),
     }
     for r in rows:
         fmt = r["format"]
@@ -260,7 +266,7 @@ def make_fig3(s3: Dict[str, Any]) -> None:
     ax1.set_xlabel("Effective Storage Precision (bits per weight)")
     ax1.set_ylabel("KL Divergence vs True IEEE FP64 Oracle (log scale)")
     ax1.set_xlim(0.2, 34.5)
-    ax1.set_ylim(2e-11, 2.5)
+    ax1.set_ylim(2e-11, 14.0)
     ax1.set_title("A. 405.1M 17-Format + Hetero + COMP-1 Atlas vs True FP64 Oracle")
     ax1.scatter([], [], marker="o", color=C_GREEN, edgecolors="black", label="Uniform P4 PASS (ΔCE ≤ 0.04)")
     ax1.scatter([], [], marker="D", color=C_BLUE, edgecolors="black", label="BCIR Role-Hetero / COMP-1+IWI5")
@@ -480,7 +486,7 @@ def make_fig6(s4: Dict[str, Any]) -> None:
             )
     for bar, r in zip(b_gat, expd):
         sav = r["gated_saving_vs_uniform_pct"]
-        sav_txt = f"-{sav:.0f}%" if sav >= 0 else f"+{-sav:.0f}%"
+        sav_txt = "0%" if abs(sav) < 0.5 else (f"-{sav:.0f}%" if sav > 0 else f"+{-sav:.0f}%")
         ax4.text(
             bar.get_x() + bar.get_width() / 2.0,
             bar.get_height() + 5,
