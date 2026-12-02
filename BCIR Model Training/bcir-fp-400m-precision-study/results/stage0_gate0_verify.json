@@ -10,6 +10,7 @@
   },
   "format_and_sr_verification": {
     "formats_verified": 17,
+    "nonfinite_zero_block_formats_verified": 17,
     "format_table": [
       {
         "fmt": "FP64",
@@ -243,6 +244,6 @@
     "status": "PASS",
     "output": "CLANG23_ASAN_UBSAN_ALL_PASS"
   },
-  "peak_rss_mib": 58.22,
-  "wall_s": 31.09
+  "peak_rss_mib": 60.22,
+  "wall_s": 56.19
 }

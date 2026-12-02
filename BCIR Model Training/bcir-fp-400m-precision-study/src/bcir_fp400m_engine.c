@@ -295,7 +295,11 @@ int bcir_fp_quantize_array(const float *src,
     double max_bound_ratio = 0.0;
 
     if (fmt == BCIR_FP_FMT_FP64 || fmt == BCIR_FP_FMT_FP32) {
-        memcpy(dst, src, n * sizeof(float));
+        for (size_t i = 0; i < n; i++) {
+            float x = src[i];
+            if (!isfinite(x)) n_nf++;
+            dst[i] = x;
+        }
     } else if (fmt == BCIR_FP_FMT_BF16_RNE) {
         for (size_t i = 0; i < n; i++) {
             float x = src[i];
@@ -366,7 +370,10 @@ int bcir_fp_quantize_array(const float *src,
                 if (isfinite(ax) && ax > max_abs) max_abs = ax;
             }
             if (max_abs == 0.0f) {
-                for (size_t i = b; i < end; i++) dst[i] = 0.0f;
+                for (size_t i = b; i < end; i++) {
+                    if (!isfinite(src[i])) { n_nf++; dst[i] = src[i]; }
+                    else { dst[i] = 0.0f; }
+                }
                 continue;
             }
             int sh = ocp_mx_shared_exp(max_abs, elem_max_exp);
@@ -405,7 +412,10 @@ int bcir_fp_quantize_array(const float *src,
                 if (isfinite(ax) && ax > max_abs) max_abs = ax;
             }
             if (max_abs == 0.0f) {
-                for (size_t i = b; i < end; i++) dst[i] = 0.0f;
+                for (size_t i = b; i < end; i++) {
+                    if (!isfinite(src[i])) { n_nf++; dst[i] = src[i]; }
+                    else { dst[i] = 0.0f; }
+                }
                 continue;
             }
             int e = (int)ceil(log2((double)max_abs / 127.0));

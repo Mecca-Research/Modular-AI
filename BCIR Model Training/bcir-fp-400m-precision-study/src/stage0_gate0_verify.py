@@ -151,8 +151,34 @@ def check_formats_and_sr() -> Dict[str, Any]:
     assert abs(m4_sr_bias) < 2e-3, f"MXFP4-SR bias too large: {m4_sr_bias}"
     assert abs(m4_rne_bias) > 0.15, f"Expected large MXFP4-RNE bias: {m4_rne_bias}"
 
+    # Verify nonfinite values (+Inf, -Inf, NaN) in zero-magnitude blocks are preserved and counted across ALL 17 formats
+    nf_src = np.zeros(32, dtype=np.float32)
+    nf_src[0] = np.float32(np.inf)
+    nf_src[1] = np.float32(-np.inf)
+    nf_src[2] = np.float32(np.nan)
+    nf_dst = np.empty_like(nf_src)
+    for fmt in sorted(FMT_NAMES):
+        st = QuantStats()
+        rc = lib.bcir_fp_quantize_array(
+            nf_src.ctypes.data_as(ct.POINTER(ct.c_float)),
+            nf_dst.ctypes.data_as(ct.POINTER(ct.c_float)),
+            len(nf_src),
+            fmt,
+            key,
+            2026 + fmt,
+            0,
+            ct.byref(st),
+        )
+        assert rc == 0, f"nonfinite zero-block check rc={rc} for {FMT_NAMES[fmt]}"
+        assert int(st.n_nonfinite) == 3, f"{FMT_NAMES[fmt]} dropped nonfinites in zero-block: n_nonfinite={st.n_nonfinite}"
+        assert math.isinf(float(nf_dst[0])) and float(nf_dst[0]) > 0, f"{FMT_NAMES[fmt]} failed to preserve +Inf"
+        assert math.isinf(float(nf_dst[1])) and float(nf_dst[1]) < 0, f"{FMT_NAMES[fmt]} failed to preserve -Inf"
+        assert math.isnan(float(nf_dst[2])), f"{FMT_NAMES[fmt]} failed to preserve NaN"
+        assert np.all(nf_dst[3:] == 0.0), f"{FMT_NAMES[fmt]} corrupted zeros in zero-block"
+
     return {
         "formats_verified": len(fmt_checks),
+        "nonfinite_zero_block_formats_verified": len(FMT_NAMES),
         "format_table": fmt_checks,
         "bf16_sr_unbiasedness": {
             "target_val": float(target_val),
