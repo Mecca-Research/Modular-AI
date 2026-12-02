@@ -1,0 +1,196 @@
+{
+  "study": "arch7d-100m-200m-longctx-study",
+  "file_count": 38,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 167,
+      "sha256": "afdafd15ead4d4f640478ca39a55efae0381db7cc25a46ac778106fc3cc43a03"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 690,
+      "sha256": "33df6ff3c42f58f1e9188444a383618c411d5fde6506d77840ae64d4a2266362"
+    },
+    {
+      "path": "README.md",
+      "bytes": 25185,
+      "sha256": "df926ff4e1eb03e06e27f35f5814a632b7c92ae46e1af782c9d52baacf35383b"
+    },
+    {
+      "path": "figures/fig1_100m_200m_memory_frontier.png",
+      "bytes": 530275,
+      "sha256": "ec4d2126c94d90e924af329f1191cf2abcfbf7b8c42d607b88540ad0066dae58"
+    },
+    {
+      "path": "figures/fig2_muon_cubic_amortization.png",
+      "bytes": 464404,
+      "sha256": "afb837a9ed061b25d5499a136222ccf1913b7efbfc8303e0e622900faafba89e"
+    },
+    {
+      "path": "figures/fig3_100m_200m_training_and_comp1.png",
+      "bytes": 530441,
+      "sha256": "245af8369fd9f28aff24d9e98a7188b64ebd2ad16a5c4cc5921515bc63a60b95"
+    },
+    {
+      "path": "figures/fig4_10m_64k_extrapolation.png",
+      "bytes": 593212,
+      "sha256": "dfd644a78eda638c763f4047d179f808a46962aac903a768f8c8370933261262"
+    },
+    {
+      "path": "figures/fig5_recall_horizon_cliff_64k.png",
+      "bytes": 753673,
+      "sha256": "babe29115c67c3c3a50612d30702d22e9115d349f1f4ea4701e3bde5e0f6340f"
+    },
+    {
+      "path": "figures/fig6_100m_200m_decode_128k.png",
+      "bytes": 607229,
+      "sha256": "56a63559dbd8ebe02c02b451c0c689748d90f71fd16bc56b2e2c135385e0ce75"
+    },
+    {
+      "path": "results/stage0_gate0_verify.json",
+      "bytes": 3352,
+      "sha256": "dd1bef96e84de66d1b25c4b2653ada229220c34077f7d67fbb5a125feb0ff9d6"
+    },
+    {
+      "path": "results/stage1_arch_sizing_100m_200m.csv",
+      "bytes": 3659,
+      "sha256": "db2209cc7d29c31bd5ba0c544d3f6d9eed4c47a395de4bea8aba0cf4ee40318d"
+    },
+    {
+      "path": "results/stage1_arena_context_scaling.csv",
+      "bytes": 1885,
+      "sha256": "a9863a1fa5c12aee7dd34009f22210bb80d2edf9536d9231bf4f6aaadb60bead"
+    },
+    {
+      "path": "results/stage1_optimizer_amortization.csv",
+      "bytes": 3137,
+      "sha256": "0d7bcfe962d8b23acd0721631b0065642c1f32204b2c1db8d052ac063fe135d3"
+    },
+    {
+      "path": "results/stage1_scale_sizing_memory.json",
+      "bytes": 35359,
+      "sha256": "26e846b2e569c4c07eb2b92a9cd116a29c4b66b3797867f9bd96903e6662b243"
+    },
+    {
+      "path": "results/stage2_controls_100m_200m.csv",
+      "bytes": 1025,
+      "sha256": "74f4cba5aac8ced1e0d6aa50b85bbf7411d2960628938f60f418452439a3de41"
+    },
+    {
+      "path": "results/stage2_train_100m_200m.json",
+      "bytes": 35444,
+      "sha256": "a2f3a6ab4401edc62cd1f3803e4f2eb26e0cd1c7327668cc4680869f202e4455"
+    },
+    {
+      "path": "results/stage2_train_100m_200m_steps.csv",
+      "bytes": 4529,
+      "sha256": "acf90324d811d5e8869da4a13b06ef4f3ee4280db0ec33310ed3742f1987e36b"
+    },
+    {
+      "path": "results/stage3_extreme_extrap_64k.json",
+      "bytes": 27361,
+      "sha256": "30cf08476693495da8fae169bd2b9810c1e84bad448b0d0831e92996f1246323"
+    },
+    {
+      "path": "results/stage3_fixed_tail_64_to_64k.csv",
+      "bytes": 1268,
+      "sha256": "b15753d1cc703ecef7c2e1b0a683f71284a8e9a435489e6910d60ff1aba7c873"
+    },
+    {
+      "path": "results/stage3_logn_regimes_64k.csv",
+      "bytes": 1013,
+      "sha256": "71b31d704189219d07c42df00bcf9d2788f6e9a66936f80bdbda40f87cb8cab4"
+    },
+    {
+      "path": "results/stage3_natural_copy_recall_32k.csv",
+      "bytes": 3114,
+      "sha256": "f37a99de0e5f959c371f1764e707183b12bc21c2bd5bc2aac7f445d5b4605e31"
+    },
+    {
+      "path": "results/stage3_stream32k_pos_buckets.csv",
+      "bytes": 2603,
+      "sha256": "555e8e74925c2ea02ee04d89e350e142f3a7bee7898bede3641f1c7b51fdcd41"
+    },
+    {
+      "path": "results/stage4_arm_horizon_summary.csv",
+      "bytes": 661,
+      "sha256": "5c492008cfc23188335cd15e1b0b2607d4b2b157605b45ea0f65d1225c9f9c78"
+    },
+    {
+      "path": "results/stage4_mqar_4key.csv",
+      "bytes": 957,
+      "sha256": "b999e431619f3247ca128393820af33656f9d0169531cdd4a04e591d8a720260"
+    },
+    {
+      "path": "results/stage4_recall_cliff_256_to_64k.csv",
+      "bytes": 5275,
+      "sha256": "cdc7ef60caa4ceb62391a7a842687b4df1e0e22900ce8466b4de5f9928a61b28"
+    },
+    {
+      "path": "results/stage4_recall_horizon_cliff.json",
+      "bytes": 38096,
+      "sha256": "cbecf0b5d617d3595b49081ae099a5b11a54a22f2b62cbf3ff929989ecda85f6"
+    },
+    {
+      "path": "results/stage5_100m_200m_decode_128k.csv",
+      "bytes": 2953,
+      "sha256": "3dc135456f8878d5f8e8fb19eb4eaac3e077eb0e08bc268576ee283b78b28f46"
+    },
+    {
+      "path": "results/stage5_100m_200m_longctx_perf.json",
+      "bytes": 13052,
+      "sha256": "ff138ac8f8e3f72d3d346c8e912aa5487a59e062a3108683020b72c98b19eb77"
+    },
+    {
+      "path": "src/bcir_longctx_probe.c",
+      "bytes": 67369,
+      "sha256": "d471f64584927b121b76f42b3fdfcd55bbb7006f9b995eb08d57a2695054ed4f"
+    },
+    {
+      "path": "src/bcir_longctx_probe.h",
+      "bytes": 7929,
+      "sha256": "e557bf19d062d6c5f686ec538fcc10cc2ccd351ce947009c68664b22383d0d26"
+    },
+    {
+      "path": "src/common_longctx.py",
+      "bytes": 49684,
+      "sha256": "76bffbb9b8bbcbe60d060ebc817950ff67be1189ec3f78da03038770a742b31d"
+    },
+    {
+      "path": "src/generate_figures_and_manifest.py",
+      "bytes": 25726,
+      "sha256": "dd86086876a32ab6145a8fec8c32994a586d366d40e8fc6992a6271907d8f34c"
+    },
+    {
+      "path": "src/stage0_gate0_verify.py",
+      "bytes": 8388,
+      "sha256": "5dafe5be5611afd5deac0887e4a4ab6bec542d956fca349ebd24714e11b7cc0f"
+    },
+    {
+      "path": "src/stage1_scale_sizing_memory.py",
+      "bytes": 16152,
+      "sha256": "b5a3bcdc6ec6c85344fc6255c7435e9460b24403f4b9cd2c644e4e4a858ccd56"
+    },
+    {
+      "path": "src/stage2_train_100m_200m.py",
+      "bytes": 23253,
+      "sha256": "7b2355d05dc588dd102aff99263f0fcaff06ce83a1c567620879c44b2a441a88"
+    },
+    {
+      "path": "src/stage3_extreme_extrap_64k.py",
+      "bytes": 14341,
+      "sha256": "332c1c070df9e562d7c96e33306425dc3734d5afe07243e6d5d576519e951f1b"
+    },
+    {
+      "path": "src/stage4_recall_horizon_cliff.py",
+      "bytes": 25496,
+      "sha256": "b14b578fcf2121297e802dddb4b3e07791380704c15801666b55dc68914815b2"
+    },
+    {
+      "path": "src/stage5_100m_200m_longctx_perf.py",
+      "bytes": 7837,
+      "sha256": "e1340eb01ac4310d7af19864a71f3f571df13c631e4c7803d2891bcbc6f94b00"
+    }
+  ]
+}

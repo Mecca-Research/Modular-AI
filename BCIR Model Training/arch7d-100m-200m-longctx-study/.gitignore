@@ -1,0 +1,9 @@
+# Build artifacts and temporary checkpoints (keep study lightweight and reproducible)
+build/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.tmp
+checkpoints/*.bin
+checkpoints/*.opt.bin
