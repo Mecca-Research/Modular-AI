@@ -1,0 +1,24 @@
+{
+  "arch7d_10m_parity": {
+    "boundary_noop_kl": 0.0,
+    "episode_restore_max_diff": 0.0,
+    "episode_snap_t32_bytes": 1769640,
+    "fw_fp32_bytes": 393248,
+    "fw_fp32_restore_max_logit_diff": 1.9073486328125e-06,
+    "fw_fp64_bytes": 786464,
+    "fw_fp64_restore_us": 130.64,
+    "fw_fp64_save_us": 134.07,
+    "fwp_revision_check": {
+      "max_sigma1": 9.723101471711667,
+      "mean_drift_norm": 7.430183832961235,
+      "mean_retain_cos": 0.978462956614586,
+      "revised_heads": 24
+    },
+    "max_abs_logit_diff": 1.239776611328125e-05
+  },
+  "comp1_parity_max_diff": 0.0,
+  "elapsed_s": 8.745,
+  "episode_restore_mismatch_rejected": true,
+  "es_perturb_invertibility_err": 5.960464477539063e-08,
+  "vocab_1024_mt_safe": true
+}

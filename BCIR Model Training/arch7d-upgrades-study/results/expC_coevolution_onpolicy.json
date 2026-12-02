@@ -1,0 +1,88 @@
+{
+  "arms": [
+    {
+      "arm": "Base_Student",
+      "delta_ce_vs_base": 0.0,
+      "delta_no_harness": 0.0,
+      "delta_with_harness": 0.0,
+      "no_harness_dist4": 0.2659,
+      "no_harness_loop_pct": 100.0,
+      "no_harness_score": 13.294,
+      "test_ce": 2.12786,
+      "test_ppl": 8.3968,
+      "train_seconds": 0.0,
+      "with_harness_dist4": 0.7408,
+      "with_harness_loop_pct": 62.5,
+      "with_harness_score": 55.789
+    },
+    {
+      "arm": "OffPolicy_FullImitation",
+      "delta_ce_vs_base": 0.07809,
+      "delta_no_harness": 4.329,
+      "delta_with_harness": 8.914,
+      "no_harness_dist4": 0.3525,
+      "no_harness_loop_pct": 100.0,
+      "no_harness_score": 17.623,
+      "test_ce": 2.20595,
+      "test_ppl": 9.0789,
+      "train_seconds": 13.823,
+      "with_harness_dist4": 0.7628,
+      "with_harness_loop_pct": 46.88,
+      "with_harness_score": 64.703
+    },
+    {
+      "arm": "OnPolicy_FullHarness",
+      "delta_ce_vs_base": 0.22292,
+      "delta_no_harness": -9.221,
+      "delta_with_harness": -17.854,
+      "no_harness_dist4": 0.0815,
+      "no_harness_loop_pct": 100.0,
+      "no_harness_score": 4.073,
+      "test_ce": 2.35078,
+      "test_ppl": 10.4938,
+      "train_seconds": 13.931,
+      "with_harness_dist4": 0.6962,
+      "with_harness_loop_pct": 93.75,
+      "with_harness_score": 37.935
+    },
+    {
+      "arm": "OnPolicy_Localized_NoReplay",
+      "delta_ce_vs_base": 0.12523,
+      "delta_no_harness": -1.076,
+      "delta_with_harness": -16.547,
+      "no_harness_dist4": 0.2444,
+      "no_harness_loop_pct": 100.0,
+      "no_harness_score": 12.218,
+      "test_ce": 2.25309,
+      "test_ppl": 9.5171,
+      "train_seconds": 13.825,
+      "with_harness_dist4": 0.6911,
+      "with_harness_loop_pct": 90.62,
+      "with_harness_score": 39.242
+    },
+    {
+      "arm": "OnPolicy_Localized_Anchored",
+      "delta_ce_vs_base": 0.02132,
+      "delta_no_harness": -3.33,
+      "delta_with_harness": 15.753,
+      "no_harness_dist4": 0.1993,
+      "no_harness_loop_pct": 100.0,
+      "no_harness_score": 9.964,
+      "test_ce": 2.14918,
+      "test_ppl": 8.5778,
+      "train_seconds": 13.866,
+      "with_harness_dist4": 0.7746,
+      "with_harness_loop_pct": 34.38,
+      "with_harness_score": 71.542
+    }
+  ],
+  "dataset_stats": {
+    "localized_mask_sparsity_pct": 68.75,
+    "n_prompts": 32,
+    "n_prompts_with_failure": 32,
+    "off_policy_supervised_tokens": 2048,
+    "on_policy_localized_supervised_tokens": 640
+  },
+  "elapsed_s": 182.44,
+  "experiment": "ExpC_Upgrade4_OnPolicy_Localized_Coevolution"
+}

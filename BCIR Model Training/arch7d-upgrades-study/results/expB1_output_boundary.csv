@@ -1,0 +1,7 @@
+arm,delta_ce,dist4,gen_ms_per_prompt,kl_vs_base,loop_rate_pct,mean_entropy,n_boundary_scalars,rep4,test_ce,test_score
+Clean_Base,0.0,0.4549,302.64,0.0,90.62,1.3227,0,0.5451,1.41321,27.433
+Boundary_FinalNorm_Only,0.09244,0.4549,293.0,0.087193,90.62,1.8504,1,0.5451,1.50565,27.433
+Boundary_CtrlBias_Only,0.03692,0.7725,306.21,0.041011,34.38,1.5016,12,0.2275,1.45013,71.44
+Boundary_FinalNorm_Plus_CtrlBias,0.13441,0.8847,302.71,0.134125,9.38,1.9705,13,0.1153,1.54762,89.549
+SSP_Live_GDN2_Only,0.00958,0.3852,296.08,0.006489,90.62,1.3003,0,0.6148,1.42279,23.95
+Composed_Boundary_Plus_SSP_Live,0.14233,0.8412,304.14,0.139729,15.62,1.9599,13,0.1588,1.55554,84.247

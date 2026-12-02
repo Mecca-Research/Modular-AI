@@ -1,0 +1,5 @@
+method,mean_forward_adapt,final_mean_all4,d1_prose_final,d2_struct_final,d3_short_final,d4_comp1_final,mean_backward_forgetting,max_backward_forgetting,uncached_evals,elapsed_s
+Monolithic_Transfer,98.678,95.304,90.325,97.664,94.703,98.525,4.499,8.732,48,185.393
+Flat_SIM_v1,98.514,95.304,90.325,97.664,94.703,98.525,4.28,8.732,30,137.058
+Factorized_Harmony_CIG,98.709,98.709,99.139,97.5,99.467,98.73,0.0,0.0,25,106.068
+Factorized_CIG_TurboRouter,98.579,98.569,99.098,96.982,99.467,98.73,0.014,0.041,43,164.673

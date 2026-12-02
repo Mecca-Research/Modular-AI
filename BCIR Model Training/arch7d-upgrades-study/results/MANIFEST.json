@@ -1,0 +1,185 @@
+{
+  "files": [
+    {
+      "bytes": 1188,
+      "path": "Makefile",
+      "sha256": "069e2eb19d225205278c75784fdf1226fd6038eec0b88d2f80e64da88c2adc9e"
+    },
+    {
+      "bytes": 18920,
+      "path": "README.md",
+      "sha256": "7ff71c743f4e395df4c453cd312b5cfca6bb71ef37a96efce5fbcdf5485ded75"
+    },
+    {
+      "bytes": 6750,
+      "path": "docs/LITERATURE_SYNTHESIS_7_UPGRADES.md",
+      "sha256": "b6c2b825693e493519c9336eef71dafbd6a072e45414f56e8bb32d96d6b3b674"
+    },
+    {
+      "bytes": 77646,
+      "path": "src/bcir_stateful_probe_v2.c",
+      "sha256": "00aa62eae12a1524b5e776157564de71ed2b0bfc94808cb395ea014cc8dd8939"
+    },
+    {
+      "bytes": 10069,
+      "path": "src/bcir_stateful_probe_v2.h",
+      "sha256": "83758a0aa75680c22f7923b018c94e1e49f40e5d022d1a75e6ed04dd14ed382d"
+    },
+    {
+      "bytes": 37365,
+      "path": "src/common_upgrades.py",
+      "sha256": "32e57cb38c6367eb15adc0bf623fb36f66fbccad22aa8e0f38c7657fc529faf5"
+    },
+    {
+      "bytes": 17065,
+      "path": "src/expA_adagc_kahan_pergroup.py",
+      "sha256": "7f38cccab25123fb17adaf40604eee963330130a90afeefb41f4840dff4fbc33"
+    },
+    {
+      "bytes": 19591,
+      "path": "src/expB_boundary_and_fwp_snapshot.py",
+      "sha256": "64557b03cae65b2326ace4964506daf24bf8dd24e3f545a6b4359bd7c10d34d6"
+    },
+    {
+      "bytes": 12975,
+      "path": "src/expC_coevolution_onpolicy.py",
+      "sha256": "bae8ddeb4cb16176b6a6a12e28f6e49f9e2797078c4f8374d22e07af05ee8ac4"
+    },
+    {
+      "bytes": 22938,
+      "path": "src/expD_modular_cig_turbo_sim.py",
+      "sha256": "2e464a81c1bc3167c79edc3984702270c457e2da3bba8e4aa40bcc31bd5f593c"
+    },
+    {
+      "bytes": 25097,
+      "path": "src/expE_es_mezo_critic_scaling.py",
+      "sha256": "7997c0831a8cc37854ad0c507fcf27d8102707180c6da14328760954be5bbaf3"
+    },
+    {
+      "bytes": 30586,
+      "path": "src/expF_weightwatcher_tracr_iwi.py",
+      "sha256": "97901aaf9c969e7d1d9e624df208f1a1199a71c981239d8694f00c16fc5b14cd"
+    },
+    {
+      "bytes": 20294,
+      "path": "src/plot_all_figures.py",
+      "sha256": "467e8a54af483da14aac313032e0d1c829e039b226ce74a3e0d8db729c3ec144"
+    },
+    {
+      "bytes": 8612,
+      "path": "src/stage0_gate0_verify.py",
+      "sha256": "78d25dd2b5f8d7e724038932a9de3f5d4704a8009b4cd18e211d9c8893636f8a"
+    },
+    {
+      "bytes": 38153,
+      "path": "results/expA_adagc_kahan_pergroup.json",
+      "sha256": "2f4b0171b2e2228a2b38b8dac1029318b43c092699d6b2f3b197f07193147087"
+    },
+    {
+      "bytes": 412,
+      "path": "results/expA_summary_2m.csv",
+      "sha256": "bc1349f2a04016fedce70acead096439b61f331a63c9f33c2b7da5cfbfdb8171"
+    },
+    {
+      "bytes": 658,
+      "path": "results/expB1_output_boundary.csv",
+      "sha256": "238d108202122e50baac029769b49f07900fabd78cc844959c2ddc12669d24bc"
+    },
+    {
+      "bytes": 361,
+      "path": "results/expB2_fwp_snapshot.csv",
+      "sha256": "cc1106d9249d18107c402becbf6ea0c4fe82b3d837d55d34e9b10ad1828abca5"
+    },
+    {
+      "bytes": 7157,
+      "path": "results/expB_boundary_and_fwp_snapshot.json",
+      "sha256": "ee2a733bb559bfe787c25e40e895f02d4bf22e29ed5d2c2594aa758a713890e5"
+    },
+    {
+      "bytes": 720,
+      "path": "results/expC_coevolution_onpolicy.csv",
+      "sha256": "676103ae79ad4ae69f4cbc9411ebe917686133b565673b67856331a79f051f9e"
+    },
+    {
+      "bytes": 2568,
+      "path": "results/expC_coevolution_onpolicy.json",
+      "sha256": "154722f60bc2f4cbc1f6aa8ecad988db8e5a2cda6412bfdf5ed56d876263ad97"
+    },
+    {
+      "bytes": 15428,
+      "path": "results/expD_modular_cig_turbo_sim.json",
+      "sha256": "37659b81cc85cd8b4bc74651efef5a4f7c7036b9c6e9ad19ccc7a36d6697dc94"
+    },
+    {
+      "bytes": 510,
+      "path": "results/expD_summary.csv",
+      "sha256": "5e57d249b38299213b878bce8dd196d19ccb7c76a9110b6b7c12c5d6c0176833"
+    },
+    {
+      "bytes": 800,
+      "path": "results/expE1_es_mezo_vs_search.csv",
+      "sha256": "4e76e6491af47553a2766f0d8fdab0e6ec54abf91974a5c959e342b64441a4fb"
+    },
+    {
+      "bytes": 234,
+      "path": "results/expE2_idea_critic.csv",
+      "sha256": "54cf7c8d630893d80d773d49ec9e82defc651868a212870ebb104e0320d35548"
+    },
+    {
+      "bytes": 4715,
+      "path": "results/expE_es_mezo_critic_scaling.json",
+      "sha256": "a18306e2fcdc823af4057208e44d9a68352d3b9a77aa3dc96df2ece4bfcaea98"
+    },
+    {
+      "bytes": 680,
+      "path": "results/expF1_weightwatcher.csv",
+      "sha256": "841beb70e90711609046fc9f01c442231c890cf814a7561329aa34dbeb93bc68"
+    },
+    {
+      "bytes": 596,
+      "path": "results/expF3_iwibench.csv",
+      "sha256": "c0c536bf6db32b846855ae39f536ba480c3ec0d342316d73f16cd40bd0d8ce50"
+    },
+    {
+      "bytes": 35542,
+      "path": "results/expF_weightwatcher_tracr_iwi.json",
+      "sha256": "22a5bf529d9667b9e385bee40d44bf1cf4820b9570495918b7c5a30e08ae248f"
+    },
+    {
+      "bytes": 742,
+      "path": "results/stage0_gate0_verify.json",
+      "sha256": "125b4b0672aae0a8b57b001d9bc5a4086e3584e9b9d6532cf3f3dd2cf2b169d1"
+    },
+    {
+      "bytes": 189926,
+      "path": "figures/fig1_upgrade1_adagc_kahan.png",
+      "sha256": "0b94047431794e35dfc967aa12272519379579e3aa5f6b5543ddec79a596c3e7"
+    },
+    {
+      "bytes": 174542,
+      "path": "figures/fig2_upgrades2_3_boundary_fwp.png",
+      "sha256": "5600f78b317ab6875e172800b72e58569ab1956d37d6e314898942c089b5d5b8"
+    },
+    {
+      "bytes": 134610,
+      "path": "figures/fig3_upgrade4_coevolution.png",
+      "sha256": "cf1cf3c19dddb11ab0c934b3b66b527bb175b73edeab2e3558ca1b777dabb043"
+    },
+    {
+      "bytes": 137185,
+      "path": "figures/fig4_upgrade5_modular_cig_turbo.png",
+      "sha256": "226902f1ad715dd2833735e382b6ad1c60923a55ac28e09a905542555b18810b"
+    },
+    {
+      "bytes": 144477,
+      "path": "figures/fig5_upgrade6_es_mezo_critic.png",
+      "sha256": "726087553a352a0eb7569704bff108d675549bdf3c2750a49231354e085e47cc"
+    },
+    {
+      "bytes": 186419,
+      "path": "figures/fig6_upgrade7_ww_tracr_iwi.png",
+      "sha256": "e2612f5ffcee98d8946a10ad12f7c86d7beb605f32c87fc4077e192e2ebd8ebf"
+    }
+  ],
+  "schema": "bcir.study.manifest.v1"
+}
