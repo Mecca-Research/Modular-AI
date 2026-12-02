@@ -165,13 +165,15 @@ def main() -> None:
 
         for fmt in run_fmts:
             pol = make_policy(fmt, act_fmt=FMT_FP32)
-            ev, lgs, _ = m.eval_seq(eval_tok, eval_tgt, pol, return_logits=True)
+            qst = m.quantize_weights_by_role(w_fp32, pol)
+            ev, lgs, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
             assert lgs is not None
             div = logit_divergence(logits_f64, lgs[:T_f64])
             dce = ev["ce"] - ce_f32_ref
             bpw = FMT_BPW[fmt]
             mib = (n_params * bpw / 8.0) / (1024.0 ** 2)
-            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], int(ev["n_nonfinite"]))
+            n_nf = int(qst["n_nonfinite"]) + int(ev["n_nonfinite"])
+            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], n_nf)
             row = {
                 "format": FMT_NAMES[fmt],
                 "bpw": bpw,
@@ -184,9 +186,9 @@ def main() -> None:
                 "kl_vs_f64": round(div["kl_vs_ref"], 8),
                 "top1_agree_f64": round(div["top1_agree"], 4),
                 **gates,
-                "n_overflow_clip": int(ev["n_overflow_clip"]),
-                "n_underflow_zero": int(ev["n_underflow_zero"]),
-                "n_subnormal": int(ev["n_subnormal"]),
+                "n_overflow_clip": int(qst["n_overflow_clip"]),
+                "n_underflow_zero": int(qst["n_underflow_zero"]),
+                "n_subnormal": int(qst["n_subnormal"]),
             }
             sweep_rows.append(row)
             print(
@@ -196,6 +198,7 @@ def main() -> None:
                 f"P4_cogated={'PASS' if row['p4_cogated_pass'] else 'FAIL'} "
                 f"(CE_only={'PASS' if row['p4_ce_only_pass'] else 'FAIL'})"
             )
+        m.copy_weights_in(w_fp32)
 
         if args.part == "p1":
             np.save(S3_F64_NPY, logits_f64)
@@ -211,7 +214,7 @@ def main() -> None:
             print(f"Stage 3 p1 CACHED ({len(sweep_rows)} rows) in {time.perf_counter() - t0:.1f}s")
             return
 
-        # 3. Role-Heterogeneous BCIR-FP Policies (Embed/MLA high-prec, GDN mid, MLP aggressive!)
+        # 3. Role-Heterogeneous BCIR-FP Policies (100% of every role's weights quantized in its assigned format!)
         hetero_cfgs = [
             ("BCIR_FP_Hetero_Q8_MX6", FMT_BCIRQ8, FMT_BCIRQ8, FMT_BCIRQ8, FMT_MXFP6_E3M2),
             ("BCIR_FP_Hetero_Q8_MX4", FMT_BCIRQ8, FMT_BCIRQ8, FMT_BCIRQ8, FMT_MXFP4_E2M1_RNE),
@@ -219,7 +222,8 @@ def main() -> None:
         ]
         for hname, ef, gf, mf, pf in hetero_cfgs:
             pol = make_policy(FMT_FP32, embed_fmt=ef, gdn_fmt=gf, mla_fmt=mf, mlp_fmt=pf)
-            ev, lgs, _ = m.eval_seq(eval_tok, eval_tgt, pol, return_logits=True)
+            qst = m.quantize_weights_by_role(w_fp32, pol)
+            ev, lgs, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
             assert lgs is not None
             div = logit_divergence(logits_f64, lgs[:T_f64])
             dce = ev["ce"] - ce_f32_ref
@@ -230,7 +234,8 @@ def main() -> None:
                 + m.mlp_params * FMT_BPW[pf]
             ) / n_params
             mib = (n_params * eff_bpw / 8.0) / (1024.0 ** 2)
-            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], int(ev["n_nonfinite"]))
+            n_nf = int(qst["n_nonfinite"]) + int(ev["n_nonfinite"])
+            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], n_nf)
             row = {
                 "format": hname,
                 "bpw": round(eff_bpw, 2),
@@ -243,9 +248,9 @@ def main() -> None:
                 "kl_vs_f64": round(div["kl_vs_ref"], 8),
                 "top1_agree_f64": round(div["top1_agree"], 4),
                 **gates,
-                "n_overflow_clip": int(ev["n_overflow_clip"]),
-                "n_underflow_zero": int(ev["n_underflow_zero"]),
-                "n_subnormal": int(ev["n_subnormal"]),
+                "n_overflow_clip": int(qst["n_overflow_clip"]),
+                "n_underflow_zero": int(qst["n_underflow_zero"]),
+                "n_subnormal": int(qst["n_subnormal"]),
             }
             sweep_rows.append(row)
             print(
@@ -255,6 +260,7 @@ def main() -> None:
                 f"P4_cogated={'PASS' if row['p4_cogated_pass'] else 'FAIL'} "
                 f"(CE_only={'PASS' if row['p4_ce_only_pass'] else 'FAIL'})"
             )
+        m.copy_weights_in(w_fp32)
 
         # 4. COMP-1 Raw vs COMP-1 + Data-Free IWI5 Frobenius RMS Restoration at 20L 400M!
         print("\n--- COMP-1 & Data-Free IWI5 Depth-Scaling Verification (20L 405.055M) ---")
@@ -297,7 +303,7 @@ def main() -> None:
         # Restore exact FP32 weights
         m.copy_weights_in(w_fp32)
 
-        # 5. Per-Role Sensitivity Ablation at 400M (BCIR-FP §3: compress ONE role at a time, keeping ALL other roles FP32!)
+        # 5. Per-Role Sensitivity Ablation at 400M (BCIR-FP §3: compress 100% of ONE role at a time, keeping ALL other roles FP32!)
         print("\n--- Per-Role Sensitivity Ablation at 400M (One Role Compressed at a Time, Others Kept FP32) ---")
         role_specs = [
             ("Embed_and_Head", 1, m.embed_params, dict(embed_fmt=FMT_MXFP4_E2M1_RNE)),
@@ -306,9 +312,10 @@ def main() -> None:
             ("MLP_SwiGLU_20L", 8, m.mlp_params, dict(mlp_fmt=FMT_MXFP4_E2M1_RNE)),
         ]
         for rname, rmask, rparams, kw in role_specs:
-            # MXFP4 ablation (non-selected roles kept FP32)
+            # MXFP4 ablation (100% of selected role quantized including auxiliary tensors; non-selected roles kept FP32)
             pol = make_policy(FMT_FP32, **kw)
-            ev4, lg4, _ = m.eval_seq(eval_tok, eval_tgt, pol, return_logits=True)
+            m.quantize_weights_by_role(w_fp32, pol)
+            ev4, lg4, _ = m.eval_seq(eval_tok, eval_tgt, make_policy(FMT_FP32), return_logits=True)
             assert lg4 is not None
             div4 = logit_divergence(logits_f64, lg4[:T_f64])
             dce4 = ev4["ce"] - ce_f32_ref

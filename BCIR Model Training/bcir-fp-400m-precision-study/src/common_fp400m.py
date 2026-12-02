@@ -395,6 +395,14 @@ def get_lib() -> ct.CDLL:
     ]
     lib.bcir_fp_model_apply_comp1_ptq.restype = ct.c_int
 
+    lib.bcir_fp_model_quantize_weights_by_role.argtypes = [
+        ct.c_void_p,
+        ct.POINTER(ct.c_float),
+        ct.POINTER(PrecisionPolicy),
+        ct.POINTER(QuantStats),
+    ]
+    lib.bcir_fp_model_quantize_weights_by_role.restype = ct.c_int
+
     lib.bcir_fp_model_eval.argtypes = [
         ct.c_void_p,
         ct.POINTER(ct.c_uint32),
@@ -681,6 +689,21 @@ class FpModel:
         if rc != 0:
             raise RuntimeError(f"apply_comp1 rc={rc}")
         return {"comp1_mib": mib.value, "eff_bpw": bpw.value, "mean_iwi5_gamma": gam.value}
+
+    def quantize_weights_by_role(
+        self, src_fp32: np.ndarray, policy: PrecisionPolicy
+    ) -> Dict[str, Any]:
+        src = np.ascontiguousarray(src_fp32, dtype=np.float32)
+        qs = QuantStats()
+        rc = self.lib.bcir_fp_model_quantize_weights_by_role(
+            self.ptr,
+            src.ctypes.data_as(ct.POINTER(ct.c_float)),
+            ct.byref(policy),
+            ct.byref(qs),
+        )
+        if rc != 0:
+            raise RuntimeError(f"quantize_weights_by_role rc={rc}")
+        return {f: getattr(qs, f) for f, _ in QuantStats._fields_}
 
     def packed_decode_bench(
         self, seed_tokens: np.ndarray, n_decode_steps: int, fmt: int

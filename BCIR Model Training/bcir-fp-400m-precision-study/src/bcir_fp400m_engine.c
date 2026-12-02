@@ -328,14 +328,15 @@ int bcir_fp_quantize_array(const float *src,
                fmt == BCIR_FP_FMT_FP8_E5M2_RNE) {
         int is_e5m2 = (fmt == BCIR_FP_FMT_FP8_E5M2_RNE);
         int sr = (fmt == BCIR_FP_FMT_FP8_E4M3_SR);
-        float max_abs = 0.0f;
+        double max_abs = 0.0;
         for (size_t i = 0; i < n; i++) {
             float ax = fabsf(src[i]);
-            if (isfinite(ax) && ax > max_abs) max_abs = ax;
+            if (isfinite(ax) && (double)ax > max_abs) max_abs = (double)ax;
         }
-        float fmt_max = is_e5m2 ? 57344.0f : 448.0f;
-        float scale = (max_abs > 0.0f) ? (max_abs / fmt_max) : 1.0f;
-        float inv_scale = 1.0f / scale;
+        double fmt_max_d = is_e5m2 ? 57344.0 : 448.0;
+        float fmt_max = (float)fmt_max_d;
+        double scale = (max_abs > 0.0) ? (max_abs / fmt_max_d) : 1.0;
+        double inv_scale = 1.0 / scale;
         int ebits = is_e5m2 ? 5 : 4;
         int mbits = is_e5m2 ? 2 : 3;
         int bias  = is_e5m2 ? 15 : 7;
@@ -343,8 +344,13 @@ int bcir_fp_quantize_array(const float *src,
             float x = src[i];
             if (!isfinite(x)) { n_nf++; dst[i] = x; continue; }
             uint32_t r = sr ? bcir_rng_u32(key, stream_id, base_elem_idx + (uint64_t)i) : 0U;
-            float q = quant_fpx_scalar(x * inv_scale, ebits, mbits, bias, fmt_max, sr, r, &n_ovf, &n_uf, &n_sub);
-            dst[i] = q * scale;
+            float xs = (float)((double)x * inv_scale);
+            float q = quant_fpx_scalar(xs, ebits, mbits, bias, fmt_max, sr, r, &n_ovf, &n_uf, &n_sub);
+            double rec = (double)q * scale;
+            if (rec > (double)FLT_MAX) rec = (double)FLT_MAX;
+            else if (rec < -(double)FLT_MAX) rec = -(double)FLT_MAX;
+            dst[i] = (float)rec;
+            if (!isfinite(dst[i])) n_nf++;
         }
     } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3 || fmt == BCIR_FP_FMT_MXFP8_E5M2 ||
                fmt == BCIR_FP_FMT_MXFP6_E3M2 || fmt == BCIR_FP_FMT_MXFP6_E2M3 ||
@@ -446,7 +452,8 @@ int bcir_fp_quantize_array(const float *src,
     if (out_stats) {
         double sse = 0.0, ssig = 0.0, max_e = 0.0;
         for (size_t i = 0; i < n; i++) {
-            if (!isfinite(src[i]) || !isfinite(dst[i])) continue;
+            if (!isfinite(src[i])) continue;
+            if (!isfinite(dst[i])) { n_nf++; continue; }
             double d = (double)src[i] - (double)dst[i];
             double ad = fabs(d);
             if (ad > max_e) max_e = ad;
@@ -1549,6 +1556,94 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
     return 0;
 }
 
+static int quant_role_slice(const float *src, float *dst, size_t n, int fmt,
+                            const bcir_fp_policy_t *pol, uint64_t stream_id,
+                            bcir_fp_quant_stats_t *acc, uint64_t *counted) {
+    bcir_fp_quant_stats_t qs;
+    memset(&qs, 0, sizeof(qs));
+    int rc = bcir_fp_quantize_array(src, dst, n, fmt, pol->philox_key, stream_id,
+                                    pol->step_index * 1000003ULL, &qs);
+    if (rc != 0) return rc;
+    if (acc) {
+        acc->n_elems += qs.n_elems;
+        acc->n_overflow_clip += qs.n_overflow_clip;
+        acc->n_underflow_zero += qs.n_underflow_zero;
+        acc->n_subnormal += qs.n_subnormal;
+        acc->n_nonfinite += qs.n_nonfinite;
+        if (qs.max_abs_err > acc->max_abs_err) acc->max_abs_err = qs.max_abs_err;
+        if (qs.max_bound_ratio > acc->max_bound_ratio) acc->max_bound_ratio = qs.max_bound_ratio;
+    }
+    *counted += (uint64_t)n;
+    return 0;
+}
+
+int bcir_fp_model_quantize_weights_by_role(bcir_fp_model_t *m,
+                                           const float *src_fp32,
+                                           const bcir_fp_policy_t *policy,
+                                           bcir_fp_quant_stats_t *out_stats) {
+    if (!m || !src_fp32 || !policy) return -1;
+    uint32_t d = m->spec.d, L = m->spec.layers, h = m->spec.heads, ff = m->spec.ff;
+    uint32_t dc = m->spec.mla_dc, dr = m->spec.mla_dr, gr = m->spec.gate_rank;
+    uint32_t V = m->spec.vocab, kv_d = m->spec.kv_heads * (d / h);
+
+    bcir_fp_quant_stats_t acc;
+    memset(&acc, 0, sizeof(acc));
+    uint64_t counted = 0ULL;
+    uint64_t sid = 10000ULL;
+
+    #define Q_SLICE(off, len, fmt) do { \
+        int _rc = quant_role_slice(src_fp32 + (off), m->weights + (off), (size_t)(len), (fmt), \
+                                   policy, sid++, &acc, &counted); \
+        if (_rc != 0) return _rc; \
+    } while (0)
+
+    Q_SLICE(m->tok_emb_off, (size_t)V * d, policy->embed_fmt);
+    for (uint32_t l = 0; l < L; l++) {
+        const layer_offsets_t *lo = &m->lo[l];
+        int mix_fmt = (m->spec.is_gqa || lo->is_mla) ? policy->mla_fmt : policy->gdn_fmt;
+        Q_SLICE(lo->norm1_off, d, mix_fmt);
+        Q_SLICE(lo->norm2_off, d, mix_fmt);
+        Q_SLICE(lo->canon_off, (size_t)d * 4U, mix_fmt);
+        if (m->spec.is_gqa) {
+            Q_SLICE(lo->wq_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wk_off, (size_t)kv_d * d, mix_fmt);
+            Q_SLICE(lo->wv_off, (size_t)kv_d * d, mix_fmt);
+            Q_SLICE(lo->wo_off, (size_t)d * d, mix_fmt);
+        } else if (lo->is_mla) {
+            Q_SLICE(lo->wq_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wd_kv_off, (size_t)dc * d, mix_fmt);
+            Q_SLICE(lo->wu_k_off, (size_t)d * dc, mix_fmt);
+            Q_SLICE(lo->wu_v_off, (size_t)d * dc, mix_fmt);
+            if (dr > 0) {
+                Q_SLICE(lo->wk_r_off, (size_t)dr * d, mix_fmt);
+                Q_SLICE(lo->wq_r_off, (size_t)dr * d, mix_fmt);
+            }
+            Q_SLICE(lo->wo_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wg1_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->bg1_off, d, mix_fmt);
+        } else {
+            Q_SLICE(lo->wq_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wk_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wv_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wo_off, (size_t)d * d, mix_fmt);
+            Q_SLICE(lo->wa1_off, (size_t)gr * d, mix_fmt);
+            Q_SLICE(lo->wa2_off, (size_t)h * gr, mix_fmt);
+            Q_SLICE(lo->wb1_off, (size_t)gr * d, mix_fmt);
+            Q_SLICE(lo->wb2_off, (size_t)h * gr, mix_fmt);
+        }
+        Q_SLICE(lo->w1_off, (size_t)ff * d, policy->mlp_fmt);
+        Q_SLICE(lo->w3_off, (size_t)ff * d, policy->mlp_fmt);
+        Q_SLICE(lo->w2_off, (size_t)d * ff, policy->mlp_fmt);
+    }
+    Q_SLICE(m->final_norm_off, d, policy->embed_fmt);
+    Q_SLICE(m->lm_head_off, (size_t)V * d, policy->embed_fmt);
+    #undef Q_SLICE
+
+    if (counted != m->n_params) return -5;
+    if (out_stats) *out_stats = acc;
+    return 0;
+}
+
 /* ==================== Layer Forward (FP32 / Role-Quantized / True FP64 Reference) ==================== */
 
 static inline float silu_f32(float x) {
@@ -1561,7 +1656,7 @@ static inline float sigmoid_f32(float x) {
 
 static void rmsnorm_f32(const float *x, const float *g, float *y, uint32_t T, uint32_t d,
                         int use_kahan, int aedaci_guard, double aedaci_thresh, uint64_t *n_esc) {
-    const float eps = 1e-5f;
+    const double eps = 1e-5;
     for (uint32_t t = 0; t < T; t++) {
         const float *xt = x + (size_t)t * d;
         float *yt = y + (size_t)t * d;
@@ -1595,9 +1690,9 @@ static void rmsnorm_f32(const float *x, const float *g, float *y, uint32_t T, ui
         } else {
             ss = (double)s;
         }
-        float inv = (float)(1.0 / sqrt(ss / (double)d + (double)eps));
+        double inv = 1.0 / sqrt(ss / (double)d + eps);
         for (uint32_t i = 0; i < d; i++) {
-            yt[i] = xt[i] * inv * g[i];
+            yt[i] = (float)(((double)xt[i] * inv) * (double)g[i]);
         }
     }
 }
@@ -2346,28 +2441,50 @@ int bcir_fp_model_eval(const bcir_fp_model_t *m,
 /* ==================== Layer-Checkpointed (TRAIN-OPT-11) Bare-Metal 400M Training Step ==================== */
 
 static void rmsnorm_bwd_f32(const float *x, const float *g, const float *dy,
-                            float *dx, uint16_t *dg_bf16, uint32_t T, uint32_t d) {
-    float *dg = (float *)calloc(d, sizeof(float));
+                            float *dx, uint16_t *dg_bf16, uint32_t T, uint32_t d,
+                            int aedaci_guard, double aedaci_thresh) {
+    double *dg = (double *)calloc(d, sizeof(double));
     if (!dg) return;
     for (uint32_t t = 0; t < T; t++) {
         const float *xt = x + (size_t)t * d;
         const float *dyt = dy + (size_t)t * d;
         float *dxt = dx + (size_t)t * d;
-        float ss = avx2_dot_f32(xt, xt, d) / (float)d + 1e-5f;
-        float inv = 1.0f / sqrtf(ss);
-        float c = 0.0f;
-        for (uint32_t i = 0; i < d; i++) {
-            float gi = dyt[i] * g[i];
-            dg[i] += dyt[i] * xt[i] * inv;
-            c += gi * xt[i];
+        float s = avx2_dot_f32(xt, xt, d);
+        double ss = (double)s;
+        if (aedaci_guard) {
+            float mx = 0.0f;
+            for (uint32_t i = 0; i < d; i++) {
+                float ax = fabsf(xt[i]);
+                if (ax > mx) mx = ax;
+            }
+            double dr_ratio = (isfinite(s) && s > 0.0f) ? (((double)mx * (double)mx * (double)d) / (double)s) : 1e30;
+            if (!isfinite(s) || dr_ratio > aedaci_thresh) {
+                double s64 = 0.0;
+                for (uint32_t i = 0; i < d; i++) s64 += (double)xt[i] * (double)xt[i];
+                ss = s64;
+            }
+        } else if (!isfinite(s)) {
+            double s64 = 0.0;
+            for (uint32_t i = 0; i < d; i++) s64 += (double)xt[i] * (double)xt[i];
+            ss = s64;
         }
-        float scale = (c / (float)d) * inv * inv * inv;
+        double inv = 1.0 / sqrt(ss / (double)d + 1e-5);
+        double dot_norm = 0.0;
         for (uint32_t i = 0; i < d; i++) {
-            dxt[i] += dyt[i] * g[i] * inv - xt[i] * scale;
+            double x_norm = (double)xt[i] * inv;
+            double dy_d = (double)dyt[i];
+            dg[i] += dy_d * x_norm;
+            dot_norm += (dy_d * (double)g[i]) * x_norm;
+        }
+        double mean_dot = dot_norm / (double)d;
+        for (uint32_t i = 0; i < d; i++) {
+            double x_norm = (double)xt[i] * inv;
+            double val = inv * ((double)dyt[i] * (double)g[i] - x_norm * mean_dot);
+            dxt[i] += (float)val;
         }
     }
     for (uint32_t i = 0; i < d; i++) {
-        dg_bf16[i] = f32_to_bf16_rne_bits(bf16_bits_to_f32(dg_bf16[i]) + dg[i]);
+        dg_bf16[i] = f32_to_bf16_rne_bits(bf16_bits_to_f32(dg_bf16[i]) + (float)dg[i]);
     }
     free(dg);
 }
@@ -2530,7 +2647,8 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
     matmul_dw_accum(dlogits, sc.xn, NULL, m->grad_bf16 + m->lm_head_off, T, V, d, th);
     memset(d_tmp, 0, (size_t)T * d * sizeof(float));
     matmul_dx_add_f32(dlogits, wh, d_tmp, T, V, d, th);
-    rmsnorm_bwd_f32(xfin, m->weights + m->final_norm_off, d_tmp, dx, m->grad_bf16 + m->final_norm_off, T, d);
+    rmsnorm_bwd_f32(xfin, m->weights + m->final_norm_off, d_tmp, dx, m->grad_bf16 + m->final_norm_off, T, d,
+                    policy->aedaci_guard, policy->aedaci_kappa_thresh);
 
     /* --- Layer-Checkpointed Reverse Pass (replays exact forward SR streams & exact mixer AD!) --- */
     for (int li = (int)L - 1; li >= 0; li--) {
@@ -2600,7 +2718,8 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
         matmul_dx_add_f32(dh1, w1b, d_tmp, T, ff, d, th);
         const float *w3b = get_role_weight(m->weights + lo->w3_off, sc.wbuf, (size_t)ff * d, mlp_fmt, policy, tensor_sr_stream(step, lg, SR_SLOT_W3), NULL);
         matmul_dx_add_f32(dh3, w3b, d_tmp, T, ff, d, th);
-        rmsnorm_bwd_f32(xmid, m->weights + lo->norm2_off, d_tmp, dx, m->grad_bf16 + lo->norm2_off, T, d);
+        rmsnorm_bwd_f32(xmid, m->weights + lo->norm2_off, d_tmp, dx, m->grad_bf16 + lo->norm2_off, T, d,
+                        policy->aedaci_guard, policy->aedaci_kappa_thresh);
 
         /* 2. Exact Mixer Rematerialization & Reverse-Mode AD (GQA / MLA+QKNorm+G1 / GDN-2 BPTT + Canon-AC) */
         rmsnorm_f32(xin, m->weights + lo->norm1_off, sc.xn_pre, T, d,
@@ -3042,7 +3161,8 @@ int bcir_fp_model_train_step(bcir_fp_model_t *m,
 
         /* Backward Canon-AC and RMSNorm1 (adds into residual dx) */
         canon_ac_bwd_f32(sc.xn_pre, m->weights + lo->canon_off, d_tmp, d_pre, m->grad_bf16 + lo->canon_off, T, d);
-        rmsnorm_bwd_f32(xin, m->weights + lo->norm1_off, d_pre, dx, m->grad_bf16 + lo->norm1_off, T, d);
+        rmsnorm_bwd_f32(xin, m->weights + lo->norm1_off, d_pre, dx, m->grad_bf16 + lo->norm1_off, T, d,
+                        policy->aedaci_guard, policy->aedaci_kappa_thresh);
     }
 
     /* Embedding backward (accumulate in FP32, convert to BF16 once) */
@@ -3184,7 +3304,7 @@ typedef struct {
     uint32_t rows, cols;
     uint32_t r0, r1;
     int fmt;
-    float tensor_scale;
+    double tensor_scale;
 } packed_gemv_task_t;
 
 static float decode_fp8_lut[256];
@@ -3294,16 +3414,16 @@ static void *packed_gemv_worker(void *arg) {
         for (uint32_t r = p->r0; r < p->r1; r++) {
             const uint8_t *wr = W + (size_t)r * cols;
             const int8_t *er = is_mx ? (p->block_exps + (size_t)r * nblk_row) : NULL;
-            float sum = 0.0f;
+            double sum = 0.0;
             for (uint32_t b = 0; b < nblk_row; b++) {
                 uint32_t c0 = b * 32;
                 uint32_t c1 = (c0 + 32 < cols) ? (c0 + 32) : cols;
-                float sc = is_mx ? ldexpf(1.0f, (int)er[b]) : p->tensor_scale;
-                float bs = 0.0f;
-                for (uint32_t c = c0; c < c1; c++) bs += decode_fp8_lut[wr[c]] * p->x[c];
+                double sc = is_mx ? ldexp(1.0, (int)er[b]) : p->tensor_scale;
+                double bs = 0.0;
+                for (uint32_t c = c0; c < c1; c++) bs += (double)decode_fp8_lut[wr[c]] * (double)p->x[c];
                 sum += sc * bs;
             }
-            p->y[r] = sum;
+            p->y[r] = (float)sum;
         }
     } else if (p->fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
         /* TRUE 4-bit nibble packing: 2 weights per byte (16 bytes per 32-weight block + 1 E8M0 byte = 4.25 bpw!). */
@@ -3333,7 +3453,7 @@ static void *packed_gemv_worker(void *arg) {
 
 static void run_packed_gemv(const uint8_t *pdata, const int8_t *bexps, const int16_t *bexps_i16,
                             const float *x, float *y, uint32_t rows, uint32_t cols, int fmt,
-                            float tscale, uint32_t threads) {
+                            double tscale, uint32_t threads) {
     if (threads <= 1 || rows < 64) {
         packed_gemv_task_t a = {pdata, bexps, bexps_i16, x, y, rows, cols, 0, rows, fmt, tscale};
         packed_gemv_worker(&a);
@@ -3353,7 +3473,7 @@ static void run_packed_gemv(const uint8_t *pdata, const int8_t *bexps, const int
 }
 
 static void decode_packed_row(const uint8_t *pdata, const int8_t *bexps, const int16_t *bexps_i16,
-                              float *dst, uint32_t cols, int fmt, float tscale) {
+                              float *dst, uint32_t cols, int fmt, double tscale) {
     if (fmt == BCIR_FP_FMT_FP32) {
         memcpy(dst, pdata, (size_t)cols * sizeof(float));
     } else if (fmt == BCIR_FP_FMT_BF16_RNE) {
@@ -3366,7 +3486,7 @@ static void decode_packed_row(const uint8_t *pdata, const int8_t *bexps, const i
             dst[c] = _mm_cvtss_f32(_mm_cvtph_ps(h1));
         }
     } else if (fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
-        for (uint32_t c = 0; c < cols; c++) dst[c] = decode_fp8_lut[pdata[c]] * tscale;
+        for (uint32_t c = 0; c < cols; c++) dst[c] = (float)((double)decode_fp8_lut[pdata[c]] * tscale);
     } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3) {
         uint32_t nb = (cols + 31U) / 32U;
         for (uint32_t b = 0; b < nb; b++) {
@@ -3405,7 +3525,7 @@ static void decode_packed_row(const uint8_t *pdata, const int8_t *bexps, const i
 }
 
 static void decode_packed_slice(const uint8_t *pdata, const int8_t *bexps, const int16_t *bexps_i16,
-                                size_t off_elems, float *dst, uint32_t n_elems, int fmt, float tscale) {
+                                size_t off_elems, float *dst, uint32_t n_elems, int fmt, double tscale) {
     if (fmt == BCIR_FP_FMT_FP32) {
         memcpy(dst, (const float *)pdata + off_elems, (size_t)n_elems * sizeof(float));
     } else if (fmt == BCIR_FP_FMT_BF16_RNE) {
@@ -3418,7 +3538,7 @@ static void decode_packed_slice(const uint8_t *pdata, const int8_t *bexps, const
             dst[k] = _mm_cvtss_f32(_mm_cvtph_ps(h1));
         }
     } else if (fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
-        for (uint32_t k = 0; k < n_elems; k++) dst[k] = decode_fp8_lut[pdata[off_elems + k]] * tscale;
+        for (uint32_t k = 0; k < n_elems; k++) dst[k] = (float)((double)decode_fp8_lut[pdata[off_elems + k]] * tscale);
     } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3) {
         for (uint32_t k = 0; k < n_elems; k++) {
             size_t idx = off_elems + (size_t)k;
@@ -3489,7 +3609,7 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     uint32_t dc1 = (dc > 0) ? dc : 1U;
     uint32_t total_toks = n_decode_steps + 1U;
     size_t data_bytes = 0, exp_bytes = 0;
-    float tensor_scale = 1.0f;
+    double tensor_scale = 1.0;
     size_t nblk_tot = (size_t)((N + 31ULL) / 32ULL);
 
     if (fmt == BCIR_FP_FMT_FP32) {
@@ -3536,11 +3656,11 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
             dst[i] = (uint16_t)_mm_extract_epi16(_mm_cvtps_ph(vf, _MM_FROUND_TO_NEAREST_INT), 0);
         }
     } else if (fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
-        float mx = 0.0f;
-        for (uint64_t i = 0; i < N; i++) { float a = fabsf(m->weights[i]); if (a > mx) mx = a; }
-        tensor_scale = (mx > 0.0f) ? (mx / 448.0f) : 1.0f;
-        float inv = 1.0f / tensor_scale;
-        for (uint64_t i = 0; i < N; i++) pdata[i] = encode_fp8_e4m3_byte(m->weights[i] * inv);
+        double mx = 0.0;
+        for (uint64_t i = 0; i < N; i++) { float a = fabsf(m->weights[i]); if (isfinite(a) && (double)a > mx) mx = (double)a; }
+        tensor_scale = (mx > 0.0) ? (mx / 448.0) : 1.0;
+        double inv = 1.0 / tensor_scale;
+        for (uint64_t i = 0; i < N; i++) pdata[i] = encode_fp8_e4m3_byte((float)((double)m->weights[i] * inv));
     } else if (fmt == BCIR_FP_FMT_BCIRQ8 || fmt == BCIR_FP_FMT_MXINT8 || fmt == BCIR_FP_FMT_MXFP8_E4M3 ||
                fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
         for (size_t b = 0; b < nblk_tot; b++) {

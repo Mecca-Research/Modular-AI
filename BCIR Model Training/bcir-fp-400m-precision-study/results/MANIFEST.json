@@ -4,18 +4,18 @@
   "files": [
     {
       "path": "src/bcir_fp400m_engine.c",
-      "bytes": 196601,
-      "sha256": "598d4ca5b6ce062867f8acdd40cbd26e4bf2b11634684bb78974475c63494f3f"
+      "bytes": 202363,
+      "sha256": "f5815177fd2e2384ae92992cf44957f0f9764f48fb86e12e0b98ffa1fba54d02"
     },
     {
       "path": "src/bcir_fp400m_engine.h",
-      "bytes": 14190,
-      "sha256": "94300ccf7ca9ca1ddcc612ac5babf5d269f6564535e5a72bb41d21ae475bc980"
+      "bytes": 14763,
+      "sha256": "d69a7b8550df79215653a2d7f50a7dbc6bf04494c6abc7ad7c85e532e18857c1"
     },
     {
       "path": "src/common_fp400m.py",
-      "bytes": 24825,
-      "sha256": "59953719bb55046f0e397efb2746914605e307962183d78dc077f0f2fe821e3e"
+      "bytes": 25650,
+      "sha256": "0048304f9d40b78ce42061184fd8b6bff41b818f594db8e17d433b87cbe36718"
     },
     {
       "path": "src/generate_figures_and_manifest.py",
@@ -24,8 +24,8 @@
     },
     {
       "path": "src/stage0_gate0_verify.py",
-      "bytes": 29741,
-      "sha256": "45c2168c861a3b7600321924c51c5bee94e1f91ede6a414d9e5b6c8c2e1fc189"
+      "bytes": 32656,
+      "sha256": "916919fa9a4723eaf452fd638f5c6c3833d24afda0510475cdfc05ce47507682"
     },
     {
       "path": "src/stage1_400m_atlas_and_packed_decode.py",
@@ -39,8 +39,8 @@
     },
     {
       "path": "src/stage3_400m_ptq_role_sensitivity_iwi5.py",
-      "bytes": 16915,
-      "sha256": "49da87dba5d6bb8177e9e5c516ac77a0a6593843081b05301d3fe564914941eb"
+      "bytes": 17397,
+      "sha256": "66e3573ba67d17ccb1302fc1c0d39decbf2025f1c308c86789a13999f893bea3"
     },
     {
       "path": "src/stage4_bcir_fp_mpat_aedaci_experiments.py",
@@ -49,8 +49,8 @@
     },
     {
       "path": "results/stage0_gate0_verify.json",
-      "bytes": 7345,
-      "sha256": "b63aa4aebed2b3e9ee36a2d409e75889b254ce9d85e129b934fbb748f5abdbb4"
+      "bytes": 7567,
+      "sha256": "6cd06404a469b364fc659e07f7fe3ba9fed9e87ab7d05f7aaca3d80f376cdbc4"
     },
     {
       "path": "results/stage1_400m_atlas_and_decode.json",
@@ -85,17 +85,17 @@
     {
       "path": "results/stage3_400m_17fmt_sweep.csv",
       "bytes": 2621,
-      "sha256": "2b815041b701e4253e2391fc5d033e1cccb4475c6a250f82d70f3f195e6574b5"
+      "sha256": "9df0ab952dce6c6a2382a9b9bd54b2e26d241004e5efa526b6fb1dbfd46dc578"
     },
     {
       "path": "results/stage3_400m_ptq_and_sensitivity.json",
-      "bytes": 13255,
-      "sha256": "d06302402446a5eab1dce5aee2b7f3518ff991e5f061e3e75882fbf9f2f601b7"
+      "bytes": 13253,
+      "sha256": "19f27a78a35e5ef57aba09834ac5a19bca8f4c7a6c7e66e5209ff38ddc40825e"
     },
     {
       "path": "results/stage3_400m_role_sensitivity.csv",
-      "bytes": 586,
-      "sha256": "dacc4ee59c75e7652b4acde928f4a594c444edcf2a4f055b9894ddfb1639c4b9"
+      "bytes": 584,
+      "sha256": "c5bc3380475624d14082c6d5a5ff21bb8e7a660badfe00db99f4ba5207ac356f"
     },
     {
       "path": "results/stage4_bcir_fp_mpat_aedaci.json",
@@ -144,8 +144,8 @@
     },
     {
       "path": "figures/fig3_400m_17fmt_and_role_sensitivity.png",
-      "bytes": 387088,
-      "sha256": "c7b54b813f45f6a51b871b51b5037dccc793a663e5ec7de5f819a118ed5c0ce1"
+      "bytes": 386530,
+      "sha256": "391a5c5595612f370e6b42cbe627a76970882a236a09cb8a23a7faff2bd37b6c"
     },
     {
       "path": "figures/fig4_expA_necnet_vs_deterministic_ood.png",

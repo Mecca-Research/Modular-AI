@@ -202,9 +202,35 @@ def check_formats_and_sr() -> Dict[str, Any]:
         f"BCIRQ8 violated |w - w_hat| <= 2^(e-1) on 3e38f/FLT_MAX: ratio={big_st.max_bound_ratio}"
     )
 
+    # Verify tiny finite tensors ([1e-38f, 0, ...]) stay finite across ALL 17 formats
+    # (prevents subnormal FP8 scale reciprocal 1.0f/scale overflowing to +Inf/NaN!)
+    tiny_src = np.zeros(32, dtype=np.float32)
+    tiny_src[0] = np.float32(1.0e-38)
+    tiny_dst = np.empty_like(tiny_src)
+    for fmt in sorted(FMT_NAMES):
+        tst = QuantStats()
+        rc = lib.bcir_fp_quantize_array(
+            tiny_src.ctypes.data_as(ct.POINTER(ct.c_float)),
+            tiny_dst.ctypes.data_as(ct.POINTER(ct.c_float)),
+            len(tiny_src),
+            fmt,
+            key,
+            4040 + fmt,
+            0,
+            ct.byref(tst),
+        )
+        assert rc == 0 and int(tst.n_nonfinite) == 0, f"{FMT_NAMES[fmt]} failed tiny-tensor check: nf={tst.n_nonfinite}"
+        assert np.all(np.isfinite(tiny_dst)), f"{FMT_NAMES[fmt]} produced nonfinite on [1e-38f, 0]: {tiny_dst[:4]}"
+        assert np.all(tiny_dst[1:] == 0.0), f"{FMT_NAMES[fmt]} corrupted zeros on [1e-38f, 0]: {tiny_dst[:4]}"
+        if fmt in (FMT_FP8_E4M3_RNE, FMT_FP8_E4M3_SR, FMT_FP8_E5M2_RNE):
+            assert abs(float(tiny_dst[0]) - 1.0e-38) <= 2.0e-39, (
+                f"{FMT_NAMES[fmt]} inaccurate on 1e-38f: got {tiny_dst[0]}"
+            )
+
     return {
         "formats_verified": len(fmt_checks),
         "nonfinite_zero_block_formats_verified": len(FMT_NAMES),
+        "tiny_1e38_formats_verified": len(FMT_NAMES),
         "bcirq8_extreme_finite_max_bound_ratio": round(float(big_st.max_bound_ratio), 6),
         "format_table": fmt_checks,
         "bf16_sr_unbiasedness": {
@@ -438,7 +464,8 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 loss_end = sr["loss"]
             assert math.isfinite(loss_end) and loss_end < loss0, f"{label} failed to descend: {loss0} -> {loss_end}"
 
-            # Verify Kahan+AEDACI RMSNorm fallback triggers on 1e20f inputs (prevents xt[i]^2 FP32 overflow!)
+            # Verify Kahan+AEDACI RMSNorm fallback triggers on 1e20f inputs in BOTH forward AND backward
+            # (prevents xt[i]^2 FP32 overflow from producing NaN forward or silently zeroing norm gradients!)
             w_orig = m2.copy_weights_out()
             w_huge = w_orig.copy()
             w_huge[: sp2.vocab * sp2.d] = np.float32(1.0e20)
@@ -447,6 +474,25 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
             ev_ka, _, _ = m2.eval_seq(toks[:8], tgts[:8], pol_ka)
             assert math.isfinite(ev_ka["ce"]) and ev_ka["n_nonfinite"] == 0 and ev_ka["n_aedaci_escalations"] > 0, (
                 f"{label} Kahan+AEDACI failed to guard 1e20f RMSNorm overflow: {ev_ka}"
+            )
+            sr_ka = m2.train_step(toks[:8], tgts[:8], 0.0, 0.0, 1.0, pol_ka)
+            assert math.isfinite(sr_ka["loss"]) and sr_ka["n_nonfinite"] == 0, (
+                f"{label} guarded 1e20f train_step failed: {sr_ka}"
+            )
+            g_ka = m2.copy_grads_out()
+            l0_norm1_off = sp2.vocab * sp2.d
+            fn_off = m2.n_params - sp2.vocab * sp2.d - sp2.d
+            norm1_gmax = float(np.max(np.abs(g_ka[l0_norm1_off : l0_norm1_off + sp2.d])))
+            fn_gmax = float(np.max(np.abs(g_ka[fn_off : fn_off + sp2.d])))
+            assert np.all(np.isfinite(g_ka)) and fn_gmax > 1e-4 and norm1_gmax > 0.0, (
+                f"{label} guarded 1e20f RMSNorm backward dropped norm gradients: norm1={norm1_gmax}, final_norm={fn_gmax}"
+            )
+            m2.copy_weights_in(w_orig)
+
+            # Verify quantize_weights_by_role quantizes 100% of n_params (including auxiliary tensors)
+            q_all = m2.quantize_weights_by_role(w_orig, make_policy(FMT_BF16_RNE))
+            assert int(q_all["n_elems"]) == m2.n_params and int(q_all["n_nonfinite"]) == 0, (
+                f"{label} quantize_weights_by_role param mismatch: {q_all['n_elems']} vs {m2.n_params}"
             )
             m2.copy_weights_in(w_orig)
 
@@ -472,6 +518,8 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 "kv_cache_bytes_per_tok": pd["kv_cache_bytes_per_tok"],
                 "rec_state_bytes": pd["rec_state_bytes"],
                 "kahan_aedaci_1e20_escalations": int(ev_ka["n_aedaci_escalations"]),
+                "kahan_aedaci_1e20_final_norm_gmax": round(fn_gmax, 6),
+                "quantize_by_role_elems": int(q_all["n_elems"]),
                 "apt_fp32_escalated_subnormals": int(sr_esc["n_subnormal"]),
             }
     return results
@@ -541,6 +589,9 @@ int main(void) {
         assert(w != NULL && g != NULL);
         assert(bcir_fp_model_copy_weights_out(m, w, np) == 0);
         assert(bcir_fp_model_copy_grads_out(m, g, np) == 0);
+        bcir_fp_quant_stats_t rqs;
+        assert(bcir_fp_model_quantize_weights_by_role(m, w, &pol, &rqs) == 0);
+        assert(rqs.n_elems == np && rqs.n_nonfinite == 0);
         double mib = 0, bpw = 0, gam = 0;
         assert(bcir_fp_model_apply_comp1_ptq(m, w, 1, 8, BCIR_FP_FMT_BCIRQ8, &mib, &bpw, &gam) == 0);
         assert(bcir_fp_model_apply_comp1_ptq(m, w, 0, 1, BCIR_FP_FMT_FP32, &mib, &bpw, &gam) == 0);

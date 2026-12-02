@@ -278,6 +278,14 @@ int bcir_fp_model_apply_comp1_ptq(bcir_fp_model_t *m,
                                   double *out_eff_bpw,
                                   double *out_mean_iwi5_gamma);
 
+/* Quantize 100% of model weights (all linear matrices + norms, Canon-AC, MLA bg1, GDN wa1/wa2/wb1/wb2)
+ * per-tensor from src_fp32 into m->weights according to policy's per-role formats so Stage 3 PTQ evaluation
+ * matches its exact accounted storage footprint parameter-for-parameter. */
+int bcir_fp_model_quantize_weights_by_role(bcir_fp_model_t *m,
+                                           const float *src_fp32,
+                                           const bcir_fp_policy_t *policy,
+                                           bcir_fp_quant_stats_t *out_stats);
+
 /* Evaluate sequence [0..seq_len-1] predicting targets [0..seq_len-1] under policy.
  * If out_logits != NULL, writes seq_len * vocab logits (FP32).
  * If use_f64_ref != 0, executes every op in true IEEE binary64 (on-the-fly weight promotion, 0 extra weight RAM!). */
