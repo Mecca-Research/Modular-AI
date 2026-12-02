@@ -255,6 +255,8 @@ class PackedDecodeReport(ct.Structure):
         ("rel_logit_l2_diff", ct.c_double),
         ("kl_div_vs_f32", ct.c_double),
         ("top1_match", ct.c_int),
+        ("kv_cache_bytes_per_tok", ct.c_uint64),
+        ("rec_state_bytes", ct.c_uint64),
     ]
 
 
@@ -315,6 +317,16 @@ def get_lib() -> ct.CDLL:
         ct.POINTER(QuantStats),
     ]
     lib.bcir_fp_quantize_array.restype = ct.c_int
+
+    lib.bcir_fp_comp1_svid_matrix.argtypes = [
+        ct.POINTER(ct.c_float),
+        ct.POINTER(ct.c_float),
+        ct.c_uint32,
+        ct.c_uint32,
+        ct.c_int,
+        ct.POINTER(ct.c_double),
+    ]
+    lib.bcir_fp_comp1_svid_matrix.restype = ct.c_int
 
     lib.bcir_fp_dot_suite.argtypes = [
         ct.POINTER(ct.c_float),

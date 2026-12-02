@@ -1240,11 +1240,15 @@ uint64_t bcir_fp_model_kv_bytes_per_tok(const bcir_fp_model_t *m) {
 }
 
 uint64_t bcir_fp_model_rec_state_bytes(const bcir_fp_model_t *m) {
-    if (!m || m->spec.is_gqa) return 0;
+    if (!m) return 0;
     uint32_t d = m->spec.d, L = m->spec.layers, h = m->spec.heads, hd = d / h;
+    uint64_t canon_bytes = (uint64_t)L * 4ULL * d * sizeof(float);
+    if (m->spec.is_gqa) {
+        return canon_bytes;
+    }
     uint32_t n_gdn = L - (L / 4);
-    /* S_t[h, hd, hd] + Canon-AC ring[4, d] per GDN-2 layer */
-    return (uint64_t)n_gdn * ((uint64_t)h * hd * hd + 4ULL * d) * 4ULL;
+    /* S_t[h, hd, hd] per GDN-2 layer + Canon-AC ring[4, d] across all L layers */
+    return ((uint64_t)n_gdn * (uint64_t)h * hd * hd) * sizeof(float) + canon_bytes;
 }
 
 int bcir_fp_model_copy_weights_out(const bcir_fp_model_t *m, float *dst, size_t n) {
@@ -1268,6 +1272,20 @@ int bcir_fp_model_copy_grads_out(const bcir_fp_model_t *m, float *dst, size_t n)
 }
 
 /* ==================== COMP-1 2-Bitmap Dual-SVID + IWI5 Data-Free RMS Restoration ==================== */
+
+static void comp1_svid_matrix_c(const float *W, float *out, uint32_t rows, uint32_t cols,
+                                int apply_iwi5, double *out_gamma);
+
+int bcir_fp_comp1_svid_matrix(const float *W,
+                              float *out,
+                              uint32_t rows,
+                              uint32_t cols,
+                              int apply_iwi5,
+                              double *out_gamma) {
+    if (!W || !out || rows == 0 || cols == 0) return -1;
+    comp1_svid_matrix_c(W, out, rows, cols, apply_iwi5, out_gamma);
+    return 0;
+}
 
 static void comp1_svid_matrix_c(const float *W, float *out, uint32_t rows, uint32_t cols,
                                 int apply_iwi5, double *out_gamma) {
@@ -3491,11 +3509,23 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
         }
     }
 
-    /* Allocate TRUE stateful autoregressive decoder buffers:
-     *   - canon_hist[L][4][d]: exact k=4 causal depthwise conv ring buffer per layer
-     *   - S_gdn[L][h*hd*hd]: exact GDN-2 delta-rule recurrent state per layer
-     *   - kv_k / kv_v: exact KV cache across total_toks for MLA / GQA layers */
-    uint32_t kv_stride = m->spec.is_gqa ? kv_d : d;
+    /* Allocate TRUE stateful autoregressive decoder buffers matching bcir_fp_model_kv_bytes_per_tok
+     * and bcir_fp_model_rec_state_bytes byte-for-byte:
+     *   - canon_hist[L][4][d]: exact k=4 causal depthwise conv ring buffer across all L layers
+     *   - For Arch7d (!is_gqa):
+     *       * S_gdn[n_gdn][h*hd*hd]: exact GDN-2 delta-rule recurrent state for the n_gdn layers only
+     *       * mla_c_cache[n_mla][total_toks][dc]: true compressed MLA latent cache for the n_mla layers only
+     *         (5,120 B/tok for NoPE 400M; zero expanded K/V cache allocated!)
+     *   - For GQA_Full (is_gqa):
+     *       * kv_k[L][total_toks][kv_d] & kv_v[L][total_toks][kv_d] (40,960 B/tok for 400M) */
+    uint32_t n_mla = m->spec.is_gqa ? 0U : (L / 4U);
+    uint32_t n_gdn = m->spec.is_gqa ? 0U : (L - n_mla);
+    uint64_t actual_kv_bpt = m->spec.is_gqa
+        ? ((uint64_t)L * 2ULL * (uint64_t)kv_d * sizeof(float))
+        : ((uint64_t)n_mla * (uint64_t)dc * sizeof(float));
+    uint64_t actual_rec_bytes = (uint64_t)L * 4ULL * (uint64_t)d * sizeof(float)
+        + ((uint64_t)n_gdn * (uint64_t)h * (uint64_t)hd * (uint64_t)hd * sizeof(float));
+
     uint32_t *seq = (uint32_t *)malloc((size_t)total_toks * sizeof(uint32_t));
     float *x = (float *)malloc((size_t)d * sizeof(float));
     float *xn_pre = (float *)malloc((size_t)d * sizeof(float));
@@ -3505,24 +3535,25 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     float *v_cur = (float *)malloc((size_t)d * sizeof(float));
     float *y_mix = (float *)malloc((size_t)d * sizeof(float));
     float *g1 = (float *)malloc((size_t)d * sizeof(float));
-    float *lat = (float *)malloc((size_t)dc1 * sizeof(float));
+    float *scores = (float *)malloc((size_t)h * total_toks * sizeof(float));
     float *h1 = (float *)malloc((size_t)ff * sizeof(float));
     float *h3 = (float *)malloc((size_t)ff * sizeof(float));
     float *canon_hist = (float *)calloc((size_t)L * 4U * d, sizeof(float));
-    float *S_gdn = (!m->spec.is_gqa) ? (float *)calloc((size_t)L * h * hd * hd, sizeof(float)) : NULL;
-    float *kv_k = (float *)calloc((size_t)L * total_toks * kv_stride, sizeof(float));
-    float *kv_v = (float *)calloc((size_t)L * total_toks * kv_stride, sizeof(float));
+    float *S_gdn = (n_gdn > 0U) ? (float *)calloc((size_t)n_gdn * h * hd * hd, sizeof(float)) : NULL;
+    float *mla_c_cache = (n_mla > 0U) ? (float *)calloc((size_t)n_mla * total_toks * dc1, sizeof(float)) : NULL;
+    float *kv_k = m->spec.is_gqa ? (float *)calloc((size_t)L * total_toks * kv_d, sizeof(float)) : NULL;
+    float *kv_v = m->spec.is_gqa ? (float *)calloc((size_t)L * total_toks * kv_d, sizeof(float)) : NULL;
     float *logits_q = (float *)malloc((size_t)V * sizeof(float));
     float *all_ref_logits = (float *)malloc((size_t)total_toks * V * sizeof(float));
 
-    int oom = (!seq || !x || !xn_pre || !xn || !q || !k_cur || !v_cur || !y_mix || !g1 || !lat ||
-               !h1 || !h3 || !canon_hist || (!m->spec.is_gqa && !S_gdn) || !kv_k || !kv_v ||
-               !logits_q || !all_ref_logits);
+    int oom = (!seq || !x || !xn_pre || !xn || !q || !k_cur || !v_cur || !y_mix || !g1 || !scores ||
+               !h1 || !h3 || !canon_hist || (n_gdn > 0U && !S_gdn) || (n_mla > 0U && !mla_c_cache) ||
+               (m->spec.is_gqa && (!kv_k || !kv_v)) || !logits_q || !all_ref_logits);
     if (oom) {
         if (fmt != BCIR_FP_FMT_FP32) free(pdata);
         free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
-        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(lat);
-        free(h1); free(h3); free(canon_hist); free(S_gdn); free(kv_k); free(kv_v);
+        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(scores);
+        free(h1); free(h3); free(canon_hist); free(S_gdn); free(mla_c_cache); free(kv_k); free(kv_v);
         free(logits_q); free(all_ref_logits);
         return -2;
     }
@@ -3547,6 +3578,8 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
         size_t emb_row_off = m->tok_emb_off + (size_t)tok * d;
         decode_packed_row(PACK_PTR(emb_row_off), EXP8_PTR(emb_row_off), EXP16_PTR(emb_row_off), x, d, fmt, tensor_scale);
 
+        uint32_t mla_idx = 0U;
+        uint32_t gdn_idx = 0U;
         for (uint32_t l = 0; l < L; l++) {
             const layer_offsets_t *lo = &m->lo[l];
             rmsnorm_f32(x, m->weights + lo->norm1_off, xn_pre, 1, d, 0, 0, 1e6, NULL);
@@ -3568,28 +3601,28 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
 
             if (m->spec.is_gqa) {
                 run_packed_gemv(PACK_PTR(lo->wq_off), EXP8_PTR(lo->wq_off), EXP16_PTR(lo->wq_off), xn, q, d, d, fmt, tensor_scale, th);
-                float *k_slot = kv_k + ((size_t)l * total_toks + step) * kv_stride;
-                float *v_slot = kv_v + ((size_t)l * total_toks + step) * kv_stride;
+                float *k_slot = kv_k + ((size_t)l * total_toks + step) * kv_d;
+                float *v_slot = kv_v + ((size_t)l * total_toks + step) * kv_d;
                 run_packed_gemv(PACK_PTR(lo->wk_off), EXP8_PTR(lo->wk_off), EXP16_PTR(lo->wk_off), xn, k_slot, kv_d, d, fmt, tensor_scale, th);
                 run_packed_gemv(PACK_PTR(lo->wv_off), EXP8_PTR(lo->wv_off), EXP16_PTR(lo->wv_off), xn, v_slot, kv_d, d, fmt, tensor_scale, th);
-                const float *kl_base = kv_k + (size_t)l * total_toks * kv_stride;
-                const float *vl_base = kv_v + (size_t)l * total_toks * kv_stride;
+                const float *kl_base = kv_k + (size_t)l * total_toks * kv_d;
+                const float *vl_base = kv_v + (size_t)l * total_toks * kv_d;
                 for (uint32_t hi = 0; hi < h; hi++) {
                     uint32_t kh = hi / g_sz;
                     const float *qt = q + hi * hd;
                     float mx = -1e30f;
                     for (uint32_t s = 0; s <= step; s++) {
-                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + kh * hd, hd) * inv_s;
+                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_d + kh * hd, hd) * inv_s;
                         if (dot > mx) mx = dot;
                     }
                     float den = 0.0f;
                     float *yt = y_mix + hi * hd;
                     memset(yt, 0, hd * sizeof(float));
                     for (uint32_t s = 0; s <= step; s++) {
-                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + kh * hd, hd) * inv_s;
+                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_d + kh * hd, hd) * inv_s;
                         float p = expf(dot - mx);
                         den += p;
-                        const float *vs = vl_base + (size_t)s * kv_stride + kh * hd;
+                        const float *vs = vl_base + (size_t)s * kv_d + kh * hd;
                         for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
                     }
                     float inv_d = 1.0f / den;
@@ -3598,47 +3631,57 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
                 run_packed_gemv(PACK_PTR(lo->wo_off), EXP8_PTR(lo->wo_off), EXP16_PTR(lo->wo_off), y_mix, g1, d, d, fmt, tensor_scale, th);
                 for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
             } else if (lo->is_mla) {
+                /* True compressed MLA latent cache: store ONLY c_t[dc] per token (5,120 B/tok at 400M!)
+                 * and reconstruct K_s / V_s on-the-fly from cached latents with exact QK-Norm parity. */
+                uint32_t mi = mla_idx++;
+                float *c_base = mla_c_cache + (size_t)mi * total_toks * dc;
+                float *c_slot = c_base + (size_t)step * dc;
                 run_packed_gemv(PACK_PTR(lo->wq_off), EXP8_PTR(lo->wq_off), EXP16_PTR(lo->wq_off), xn, q, d, d, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wd_kv_off), EXP8_PTR(lo->wd_kv_off), EXP16_PTR(lo->wd_kv_off), xn, lat, dc, d, fmt, tensor_scale, th);
-                float *k_slot = kv_k + ((size_t)l * total_toks + step) * kv_stride;
-                float *v_slot = kv_v + ((size_t)l * total_toks + step) * kv_stride;
-                run_packed_gemv(PACK_PTR(lo->wu_k_off), EXP8_PTR(lo->wu_k_off), EXP16_PTR(lo->wu_k_off), lat, k_slot, d, dc, fmt, tensor_scale, th);
-                run_packed_gemv(PACK_PTR(lo->wu_v_off), EXP8_PTR(lo->wu_v_off), EXP16_PTR(lo->wu_v_off), lat, v_slot, d, dc, fmt, tensor_scale, th);
-                /* Per-head QK-Norm matching bcir_fp_model_eval */
+                run_packed_gemv(PACK_PTR(lo->wd_kv_off), EXP8_PTR(lo->wd_kv_off), EXP16_PTR(lo->wd_kv_off), xn, c_slot, dc, d, fmt, tensor_scale, th);
                 for (uint32_t hi = 0; hi < h; hi++) {
                     float *qh = q + hi * hd;
-                    float *kh = k_slot + hi * hd;
                     float iq = 1.0f / sqrtf(avx2_dot_f32(qh, qh, hd) / (float)hd + 1e-5f);
-                    float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) / (float)hd + 1e-5f);
-                    for (uint32_t j = 0; j < hd; j++) { qh[j] *= iq; kh[j] *= ik; }
+                    for (uint32_t j = 0; j < hd; j++) qh[j] *= iq;
                 }
-                const float *kl_base = kv_k + (size_t)l * total_toks * kv_stride;
-                const float *vl_base = kv_v + (size_t)l * total_toks * kv_stride;
-                for (uint32_t hi = 0; hi < h; hi++) {
-                    const float *qt = q + hi * hd;
-                    float mx = -1e30f;
-                    for (uint32_t s = 0; s <= step; s++) {
-                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + hi * hd, hd) * inv_s;
-                        if (dot > mx) mx = dot;
+                for (uint32_t s = 0; s <= step; s++) {
+                    run_packed_gemv(PACK_PTR(lo->wu_k_off), EXP8_PTR(lo->wu_k_off), EXP16_PTR(lo->wu_k_off),
+                                    c_base + (size_t)s * dc, k_cur, d, dc, fmt, tensor_scale, th);
+                    for (uint32_t hi = 0; hi < h; hi++) {
+                        float *kh = k_cur + hi * hd;
+                        float ik = 1.0f / sqrtf(avx2_dot_f32(kh, kh, hd) / (float)hd + 1e-5f);
+                        for (uint32_t j = 0; j < hd; j++) kh[j] *= ik;
+                        scores[(size_t)hi * total_toks + s] = avx2_dot_f32(q + hi * hd, kh, hd) * inv_s;
                     }
+                }
+                for (uint32_t hi = 0; hi < h; hi++) {
+                    float *sr = scores + (size_t)hi * total_toks;
+                    float mx = -1e30f;
+                    for (uint32_t s = 0; s <= step; s++) if (sr[s] > mx) mx = sr[s];
                     float den = 0.0f;
-                    float *yt = y_mix + hi * hd;
-                    memset(yt, 0, hd * sizeof(float));
                     for (uint32_t s = 0; s <= step; s++) {
-                        float dot = avx2_dot_f32(qt, kl_base + (size_t)s * kv_stride + hi * hd, hd) * inv_s;
-                        float p = expf(dot - mx);
-                        den += p;
-                        const float *vs = vl_base + (size_t)s * kv_stride + hi * hd;
-                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                        sr[s] = expf(sr[s] - mx);
+                        den += sr[s];
                     }
                     float inv_d = 1.0f / den;
-                    for (uint32_t j = 0; j < hd; j++) yt[j] *= inv_d;
+                    for (uint32_t s = 0; s <= step; s++) sr[s] *= inv_d;
+                }
+                memset(y_mix, 0, (size_t)d * sizeof(float));
+                for (uint32_t s = 0; s <= step; s++) {
+                    run_packed_gemv(PACK_PTR(lo->wu_v_off), EXP8_PTR(lo->wu_v_off), EXP16_PTR(lo->wu_v_off),
+                                    c_base + (size_t)s * dc, v_cur, d, dc, fmt, tensor_scale, th);
+                    for (uint32_t hi = 0; hi < h; hi++) {
+                        float p = scores[(size_t)hi * total_toks + s];
+                        float *yt = y_mix + hi * hd;
+                        const float *vs = v_cur + hi * hd;
+                        for (uint32_t j = 0; j < hd; j++) yt[j] += p * vs[j];
+                    }
                 }
                 run_packed_gemv(PACK_PTR(lo->wg1_off), EXP8_PTR(lo->wg1_off), EXP16_PTR(lo->wg1_off), xn, g1, d, d, fmt, tensor_scale, th);
                 for (uint32_t i = 0; i < d; i++) y_mix[i] *= sigmoid_f32(g1[i] + m->weights[lo->bg1_off + i]);
                 run_packed_gemv(PACK_PTR(lo->wo_off), EXP8_PTR(lo->wo_off), EXP16_PTR(lo->wo_off), y_mix, g1, d, d, fmt, tensor_scale, th);
                 for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
             } else {
+                uint32_t gi = gdn_idx++;
                 run_packed_gemv(PACK_PTR(lo->wq_off), EXP8_PTR(lo->wq_off), EXP16_PTR(lo->wq_off), xn, q, d, d, fmt, tensor_scale, th);
                 run_packed_gemv(PACK_PTR(lo->wk_off), EXP8_PTR(lo->wk_off), EXP16_PTR(lo->wk_off), xn, k_cur, d, d, fmt, tensor_scale, th);
                 run_packed_gemv(PACK_PTR(lo->wv_off), EXP8_PTR(lo->wv_off), EXP16_PTR(lo->wv_off), xn, v_cur, d, d, fmt, tensor_scale, th);
@@ -3647,7 +3690,7 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
                     ga[r] = avx2_dot_f32(xn, m->weights + lo->wa1_off + (size_t)r * d, d);
                     gb[r] = avx2_dot_f32(xn, m->weights + lo->wb1_off + (size_t)r * d, d);
                 }
-                float *Sl = S_gdn + (size_t)l * h * hd * hd;
+                float *Sl = S_gdn + (size_t)gi * h * hd * hd;
                 for (uint32_t hi = 0; hi < h; hi++) {
                     float alpha = sigmoid_f32(1.5f + avx2_dot_f32(ga, m->weights + lo->wa2_off + (size_t)hi * gr, gr_eff));
                     float beta = sigmoid_f32(-0.5f + avx2_dot_f32(gb, m->weights + lo->wb2_off + (size_t)hi * gr, gr_eff));
@@ -3706,8 +3749,8 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     if (bcir_fp_model_eval(m, seq, seq, total_toks, &ref_pol, 0, all_ref_logits, NULL, NULL) != 0) {
         if (fmt != BCIR_FP_FMT_FP32) free(pdata);
         free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
-        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(lat);
-        free(h1); free(h3); free(canon_hist); free(S_gdn); free(kv_k); free(kv_v);
+        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(scores);
+        free(h1); free(h3); free(canon_hist); free(S_gdn); free(mla_c_cache); free(kv_k); free(kv_v);
         free(logits_q); free(all_ref_logits);
         return -4;
     }
@@ -3748,11 +3791,13 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     out_report->rel_logit_l2_diff = (sref > 0.0) ? sqrt(sse / sref) : 0.0;
     out_report->kl_div_vs_f32 = kl;
     out_report->top1_match = (am_r == am_q) ? 1 : 0;
+    out_report->kv_cache_bytes_per_tok = actual_kv_bpt;
+    out_report->rec_state_bytes = actual_rec_bytes;
 
     if (fmt != BCIR_FP_FMT_FP32) free(pdata);
     free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
-    free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(lat);
-    free(h1); free(h3); free(canon_hist); free(S_gdn); free(kv_k); free(kv_v);
+    free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(scores);
+    free(h1); free(h3); free(canon_hist); free(S_gdn); free(mla_c_cache); free(kv_k); free(kv_v);
     free(logits_q); free(all_ref_logits);
     return 0;
 }

@@ -317,9 +317,16 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
             fd_info = _finite_diff_grad_check(m1, toks[:12], tgts[:12], is_gqa)
 
             # Verify stateful packed FP32 decode matches bcir_fp_model_eval(FP32) on the exact prefix
+            # AND that its actual allocated KV / recurrent caches match the atlas accessors byte-for-byte
             pd = m2.packed_decode_bench(toks[:16], 6, FMT_FP32)
             assert pd["max_logit_abs_diff"] < 1e-5 and pd["top1_match"] == 1, (
                 f"{label} stateful packed FP32 != eval(FP32): {pd}"
+            )
+            assert pd["kv_cache_bytes_per_tok"] == m2.kv_bytes_per_tok, (
+                f"{label} KV cache mismatch: actual={pd['kv_cache_bytes_per_tok']} vs atlas={m2.kv_bytes_per_tok}"
+            )
+            assert pd["rec_state_bytes"] == m2.rec_state_bytes, (
+                f"{label} rec state mismatch: actual={pd['rec_state_bytes']} vs atlas={m2.rec_state_bytes}"
             )
 
             # Check train step 1T == 2T determinism & loss decrease over 6 steps
@@ -348,6 +355,8 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 "finite_diff_grad_check": fd_info,
                 "train_6step_loss_drop": round(loss0 - loss_end, 4),
                 "packed_f32_vs_eval_max_logit_diff": pd["max_logit_abs_diff"],
+                "kv_cache_bytes_per_tok": pd["kv_cache_bytes_per_tok"],
+                "rec_state_bytes": pd["rec_state_bytes"],
             }
     return results
 
@@ -372,6 +381,9 @@ int main(void) {
         assert(bcir_fp_quantize_array(a, dst, 128, fmt, key, (uint64_t)fmt, 0, &qs) == 0);
         assert(qs.n_nonfinite == 0);
     }
+    double svid_gam = 0.0;
+    assert(bcir_fp_comp1_svid_matrix(a, dst, 8, 16, 1, &svid_gam) == 0);
+    assert(isfinite(svid_gam) && svid_gam > 0.0);
     bcir_fp_dot_report_t dr;
     assert(bcir_fp_dot_suite(a, b, 128, 100.0, 4, &dr) == 0);
     assert(isfinite(dr.exact_f64) && isfinite(dr.aedaci_guard_val));

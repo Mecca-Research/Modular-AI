@@ -324,7 +324,7 @@ def make_fig4(s4: Dict[str, Any]) -> None:
 
     for ax, qname, title in [
         (ax1, "MXFP4_E2M1", "A. 400M L0 MLP_W1 Quantized to MXFP4 (4.25 bpw): In-Dist vs OOD"),
-        (ax2, "COMP1_Ternary", "B. 400M L0 MLP_W1 Quantized to COMP-1 Ternary: In-Dist vs OOD"),
+        (ax2, "COMP1_DualSVID", "B. 400M L0 MLP_W1 Quantized to COMP-1 (2-Bitmap Dual-SVID): In-Dist vs OOD"),
     ]:
         sub = [r for r in rows if r["matrix"] == "400M_L0_MLP_W1" and r["quantizer"] == qname]
         x = np.arange(len(regimes))
@@ -359,7 +359,7 @@ def make_fig4(s4: Dict[str, Any]) -> None:
 
 
 def make_fig5(s4: Dict[str, Any]) -> None:
-    """Fig 5: BCIR-FP Exp B — Real 405.1M 20-Layer DAG: Uniform vs MPAT Conservative vs BCIR Exact Pareto."""
+    """Fig 5: BCIR-FP Exp B — Real 405.1M 20-Layer Unclipped Empirical-Probe DAG."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.1), constrained_layout=True)
     rows = s4["exp_b"]["rows"]
     prof = s4["exp_b"]["meta"]["per_layer_profile"]
@@ -390,9 +390,9 @@ def make_fig5(s4: Dict[str, Any]) -> None:
         )
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=7.6)
-    ax1.set_ylabel("Certified 20-Layer Weight Storage (MiB)")
+    ax1.set_ylabel("Planned 20-Layer Weight Storage (MiB)")
     ax1.set_ylim(0, max(max(u_mib), max(c_mib)) * 1.18)
-    ax1.set_title("A. 405.1M 20-Layer DAG: Exact Pareto Cuts Storage vs Conservative MPAT")
+    ax1.set_title("A. 405.1M Unclipped Empirical-Probe DAG: Exact Pareto vs Conservative MPAT")
     ax1.legend(loc="upper right", frameon=True)
 
     # Panel B: Measured Per-Layer Local Error Profile across All 20 Layers of 405.1M Arch7d
@@ -409,7 +409,7 @@ def make_fig5(s4: Dict[str, Any]) -> None:
     ax2.set_xticks(ls)
     ax2.set_xlabel("Layer Index (shaded = MLA global anchor layers 3, 7, 11, 15, 19)")
     ax2.set_ylabel("Measured Layer Local L2 Error vs FP32 (log scale)")
-    ax2.set_title("B. Real 405.1M Layer-Wise Quantization Error Profile Feeding BCIR DAG")
+    ax2.set_title("B. Real 405.1M Whole-Layer Error Profile Feeding Empirical-Probe DAG")
     ax2.legend(loc="center right", ncol=2, fontsize=7.5, frameon=True, framealpha=0.95)
 
     fig.savefig(FIG_DIR / "fig5_expB_mpat_400m_pareto_dag.png", dpi=300, bbox_inches="tight")

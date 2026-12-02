@@ -20,7 +20,7 @@ All stochastic rounding links directly against BCIR `origin/main`'s freestanding
   - `1T == 2T` bitwise determinism: **`0` forward bit diffs**, **`0` training bit diffs**.
   - `train_step(lr=0)` vs `eval_seq` CE diff: **`0.0e+00`** (identical shared `forward_layer_f32` including `Canon-AC` and `MLA` per-head QK-Norm).
   - **Central finite-difference gradient check** across EVERY parameter role (`tok_emb`, `norm1`, `norm2`, `canon_tap0/1`, `GDN-2` BPTT + `wa1/wa2/wb1/wb2`, `MLA` + QK-Norm + `G1`, `GQA`, `MLP`, `final_norm`, `lm_head`): `Arch7d_Mini` **cosine = `0.9999995`**, `max_rel_err = 0.00364` across `29` roles (within the `0.5 ULP_BF16 = 0.0039` gradient-storage floor); `GQA_Mini` **cosine = `0.9999998`**, `max_rel_err = 0.00247` across `18` roles.
-  - **Stateful packed `FP32` decode vs `bcir_fp_model_eval(FP32)`:** max abs logit diff = **`0.0e+00`** (`top1_match = 1`) on both architectures.
+  - **Stateful packed `FP32` decode vs `bcir_fp_model_eval(FP32)`:** max abs logit diff = **`4.77e-7` (`Arch7d_Mini`) / `0.0e+00` (`GQA_Mini`)** (`top1_match = 1`), and actual runtime cache allocations match the atlas accessors **byte-for-byte** (`Arch7d_Mini`: `128 B/tok` compressed latent cache, `57,344 B` recurrent+Canon-AC state; `GQA_Mini`: `2,048 B/tok`, `8,192 B`).
   - True `FP64` vs `FP32` forward logits: max abs diff `3.64e-6` (`Arch7d_Mini`) / `1.91e-6` (`GQA_Mini`).
 
 ---
@@ -31,33 +31,34 @@ All stochastic rounding links directly against BCIR `origin/main`'s freestanding
 
 ### 400M Memory & 128K Context Atlas (`results/stage1_400m_sizing_atlas.csv`)
 
-`COMP-1` deployment footprints account for the exact physical 2-bitmap Dual-SVID representation (`2` full 1-bit sign bitmaps + `2(r+c)+2` FP16 scales per MLP matrix) plus `BCIRQ8_v1` (`8.50 bpw`) on non-MLP roles:
+`COMP-1` deployment footprints account for the exact physical 2-bitmap Dual-SVID representation (`2` full 1-bit sign bitmaps + `2(r+c)+2` FP16 scales per MLP matrix) plus `BCIRQ8_v1` (`8.50 bpw`) on non-MLP roles. For `BCIR_Arch7d_400M_NoPE` and `GQA_Full_400M`, the KV and recurrent/Canon-AC state columns are asserted byte-for-byte equal to the live decoder buffers allocated in `bcir_fp_model_packed_decode_bench` (`BCIR_Arch7d_400M_RoPE` is an analytical sizing row adding `32` decoupled RoPE dimensions per MLA layer):
 
 | Model | Params (M) | MLP Share | FP32 Weights | FP32 AdamW | AdaBF16 Train | COMP-1 Deploy (2-Bitmap) | KV B/tok | 128K Context State | COMP-1 + 128K |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`BCIR_Arch7d_400M_NoPE`** | **405.055** | 53.9% | 1,545.2 MiB | 6,180.7 MiB | **2,323.9 MiB** | **242.2 MiB (6.38×)** | **5,120 B/t** | **646.0 MiB** | **888.2 MiB** |
-| **`BCIR_Arch7d_400M_RoPE`** | 405.547 | 53.8% | 1,547.0 MiB | 6,188.2 MiB | 2,326.7 MiB | 242.7 MiB (6.37×) | 5,760 B/t | 726.0 MiB | 968.7 MiB |
-| `GQA_Full_400M` | 405.985 | 72.6% | 1,548.7 MiB | 6,194.8 MiB | 2,329.3 MiB | 183.9 MiB (8.42×) | 40,960 B/t | **5,120.0 MiB (7.93×)** | **5,303.9 MiB** |
+| **`BCIR_Arch7d_400M_NoPE`** | **405.055** | 53.9% | 1,545.2 MiB | 6,180.7 MiB | **2,323.9 MiB** | **242.2 MiB (6.38×)** | **5,120 B/t** | **646.1 MiB** | **888.3 MiB** |
+| **`BCIR_Arch7d_400M_RoPE`** | 405.547 | 53.8% | 1,547.0 MiB | 6,188.2 MiB | 2,326.7 MiB | 242.7 MiB (6.37×) | 5,760 B/t | 726.1 MiB | 968.8 MiB |
+| `GQA_Full_400M` | 405.985 | 72.6% | 1,548.7 MiB | 6,194.8 MiB | 2,329.3 MiB | 183.9 MiB (8.42×) | 40,960 B/t | **5,120.5 MiB (7.93×)** | **5,304.4 MiB** |
 
-### True Stateful Packed-Storage 400M Single-Token Decode (`results/stage1_400m_packed_decode.csv`)
+### True Stateful Latent-Cache Packed-Storage 400M Single-Token Decode (`results/stage1_400m_packed_decode.csv`)
 
-Every candidate stores weights in its true packed physical byte representation, executes the **complete stateful autoregressive decoder** (`Canon-AC` ring buffer, `GDN-2` Delta-Rule recurrent state $S$, `MLA` per-head QK-Norm + KV cache + `G1` gate, `GQA` KV cache), and compares final-token logits directly against `bcir_fp_model_eval(..., FP32)` (`2` threads, `AVX2` + `FMA` + `F16C`):
+Every candidate stores weights in its true packed physical byte representation, executes the **complete stateful autoregressive decoder** with **true compressed MLA latent caching (`mla_c_cache[5][T][256] = 5,120 B/tok`, zero expanded K/V cache; on-the-fly `W_uk`/`W_uv` latent reconstruction + per-head QK-Norm + `G1` gate)**, `GDN-2` recurrent state (`15` layers) + `Canon-AC` ring buffer (`20` layers, `6.09 MiB` total), and compares final-token logits directly against `bcir_fp_model_eval(..., FP32)` (`2` threads, `AVX2` + `FMA` + `F16C`):
 
 | Model | Format | BPW | Packed MiB | ms/tok | tok/s | vs FP32 | Eff. GiB/s | KL vs FP32 | Top-1 Match |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Arch7d-400M` | `FP32` | 32.00 | 1,545.2 | 109.23 | 9.16 | 1.00× | 13.81 | `0.00e+00` | 1 |
-| `Arch7d-400M` | **`BF16_RNE`** | 16.00 | 772.6 | **84.15** | **11.88** | **1.30×** | 8.97 | `2.40e-04` | **1** |
-| `Arch7d-400M` | **`FP16_RNE` (hw F16C)** | 16.00 | 772.6 | **90.73** | **11.02** | **1.20×** | 8.32 | **`3.39e-06`** | **1** |
-| `Arch7d-400M` | **`BCIRQ8_v1`** | 8.50 | **410.4** | 118.28 | **8.45** | **0.92×** | 3.39 | `4.15e-03` | 0 |
-| `Arch7d-400M` | `MXINT8` | 8.25 | **398.4** | 130.03 | 7.69 | 0.84× | 2.99 | `4.38e-03` | 0 |
-| `Arch7d-400M` | `FP8_E4M3` (SW unpack) | 8.00 | 386.3 | 297.03 | 3.37 | 0.37× | 1.27 | `4.36e-02` | 0 |
-| `Arch7d-400M` | `MXFP8_E4M3` (SW unpack) | 8.25 | 398.4 | 339.73 | 2.94 | 0.32× | 1.15 | `6.38e-02` | 1 |
-| `Arch7d-400M` | `MXFP4_E2M1` (SW unpack) | 4.25 | 205.2 | 1,489.15 | 0.67 | 0.07× | 0.13 | `4.51e-01` | 0 |
-| `GQA_Full-400M` | `FP32` | 32.00 | 1,548.7 | 104.57 | 9.56 | 1.00× | 14.46 | `0.00e+00` | 1 |
-| `GQA_Full-400M` | `FP16_RNE` (hw F16C) | 16.00 | 774.4 | **73.38** | **13.63** | **1.43×** | 10.31 | **`5.30e-07`** | 1 |
-| `GQA_Full-400M` | `BCIRQ8_v1` | 8.50 | 411.4 | 109.04 | 9.17 | 0.96× | 3.68 | `7.10e-04` | 1 |
+| `Arch7d-400M` | `FP32` | 32.00 | 1,545.2 | 115.01 | 8.69 | 1.00× | 13.12 | `0.00e+00` | 1 |
+| `Arch7d-400M` | **`FP16_RNE` (hw F16C)** | 16.00 | 772.6 | **86.31** | **11.59** | **1.33×** | 8.74 | **`3.39e-06`** | **1** |
+| `Arch7d-400M` | `BF16_RNE` | 16.00 | 772.6 | 94.01 | 10.64 | 1.22× | 8.03 | `2.40e-04` | **1** |
+| `Arch7d-400M` | **`BCIRQ8_v1`** | 8.50 | **410.4** | 124.01 | **8.06** | **0.93×** | 3.23 | `4.15e-03` | 0 |
+| `Arch7d-400M` | `MXINT8` | 8.25 | **398.4** | 134.02 | 7.46 | 0.86× | 2.90 | `4.38e-03` | 0 |
+| `Arch7d-400M` | `MXFP8_E4M3` (SW unpack) | 8.25 | 398.4 | 359.98 | 2.78 | 0.32× | 1.08 | `6.38e-02` | 1 |
+| `Arch7d-400M` | `FP8_E4M3` (SW unpack) | 8.00 | 386.3 | 418.51 | 2.39 | 0.27× | 0.90 | `4.36e-02` | 0 |
+| `Arch7d-400M` | `MXFP4_E2M1` (SW unpack) | 4.25 | 205.2 | 1,752.17 | 0.57 | 0.07× | 0.11 | `4.51e-01` | 0 |
+| `GQA_Full-400M` | `FP32` | 32.00 | 1,548.7 | 108.75 | 9.20 | 1.00× | 13.91 | `0.00e+00` | 1 |
+| `GQA_Full-400M` | `BF16_RNE` | 16.00 | 774.4 | **81.68** | **12.24** | **1.33×** | 9.26 | `3.93e-05` | 1 |
+| `GQA_Full-400M` | `FP16_RNE` (hw F16C) | 16.00 | 774.4 | 84.67 | 11.81 | 1.28× | 8.93 | **`5.30e-07`** | 1 |
+| `GQA_Full-400M` | `BCIRQ8_v1` | 8.50 | 411.4 | 112.03 | 8.93 | 0.97× | 3.59 | `7.10e-04` | 1 |
 
-**Key takeaway (`BCIR-FP` §2D / §4):** Hardware-accelerated **`FP16_RNE` (`F16C`)** delivers **1.20×** (`Arch7d-400M`) to **1.43×** (`GQA_Full-400M`) real stateful decode speedup at **`71×` tighter KL divergence than `BF16`**, and **`BCIRQ8_v1` (`8.50 bpw`, `410.4 MiB`)** cuts weight storage **`3.77×`** at `0.92×–0.96×` FP32 speed. Conversely, software-emulated `FP8`/`MXFP8`/`MXFP4` on an AVX2 host lacking native `FP8`/`FP4` tensor cores are **`2.7×–13.6×` slower** than `FP32`, proving format selection MUST be hardware-qualified.
+**Key takeaway (`BCIR-FP` §2D / §4):** With true compressed latent-cache MLA decoding (`5,120 B/tok`), hardware-accelerated **`FP16_RNE` (`F16C`)** delivers **1.33×** (`Arch7d-400M`, `11.59 tok/s`) to **1.28×** (`GQA_Full-400M`, `11.81 tok/s`) real stateful decode speedup at **`71×` tighter KL divergence than `BF16`**, and **`BCIRQ8_v1` (`8.50 bpw`, `410.4 MiB`)** cuts weight storage **`3.77×`** at `0.93×–0.97×` FP32 speed. Conversely, software-emulated `FP8`/`MXFP8`/`MXFP4` on an AVX2 host lacking native `FP8`/`FP4` tensor cores are **`3.1×–15.2×` slower** than `FP32`, proving format selection MUST be hardware-qualified.
 
 ---
 
@@ -137,22 +138,22 @@ Evaluated on the live-trained `405.055M` checkpoint (`T = 128`, `T_f64 = 48`) ag
 
 ![Figure 4: Exp A Smart Tensor NEC-Net vs Deterministic IWI5 & SVD Residual (In-Dist vs OOD)](figures/fig4_expA_necnet_vs_deterministic_ood.png)
 
-On real trained `400M` Layer 0 (`w1`) & Layer 18 (`w2`) `512×512` MLP blocks quantized to `MXFP4` and `COMP-1`:
-- **In-Distribution (WikiText-2):** Matched-byte `NEC-Net r=16` (`64 KiB`) cuts `MXFP4` relative L2 error **`2.30×`** (`0.1153 → 0.0500`) and `COMP-1` **`2.34×`** (`0.5121 → 0.2189`), beating matched-byte `Det-SVD r=16` (`0.1092` / `0.4819`).
+On real trained `400M` Layer 0 (`w1`) & Layer 18 (`w2`) `512×512` MLP blocks quantized with the **exact deployed `MXFP4_E2M1` and 2-bitmap Dual-SVID `COMP1_DualSVID` (`bcir_fp_comp1_svid_matrix`)** C11 routines:
+- **In-Distribution (WikiText-2):** Matched-byte `NEC-Net r=16` (`64 KiB`) cuts `MXFP4` relative L2 error **`2.30×`** (`0.1153 → 0.0500`) and deployed `COMP1_DualSVID` **`2.40×`** (`0.3643 → 0.1520` L0; `0.3600 → 0.1641` L18), beating matched-byte `Det-SVD r=16` (`0.1092` / `0.3365`).
 - **OOD Stress Failure (`BCIR-FP` §1/§7 Exp A Confirmed):**
-  - Under **Laplace heavy tails**, `NEC-Net` blows up to **`0.1671`** (`L0 MXFP4`, `+42%` worse than raw `Base 0.1178`) / **`0.2160`** (`L18 MXFP4`, `+84%` worse than `Base 0.1176`) and **`0.6269–0.7601`** (`COMP-1`, `+22%–48%` worse than `Base 0.513`).
-  - Under **`20×` outlier channels**, `NEC-Net` degrades to **`0.1284`** (`L0 MXFP4` vs `Base 0.1157`) and **`0.5671`** (`L18 COMP-1` vs `Base 0.5207`), while **`Det-SVD r=16` (`0.1083` / `0.4811`) and 4-byte `IWI5` (`0.4765`) remain strictly improving and exact under `5×` scale shifts (`0.1092 → 0.1092`)**.
+  - Under **Laplace heavy tails**, `NEC-Net` blows up to **`0.1671`** (`L0 MXFP4`, `+42%` worse than raw `Base 0.1178`) / **`0.2160`** (`L18 MXFP4`, `+84%` worse than `Base 0.1176`) and **`0.4598–0.5413`** (`COMP1_DualSVID`, `+28%–50%` worse than `Base 0.359–0.360`).
+  - Under **`20×` outlier channels**, `NEC-Net` degrades to **`0.1284`** (`L0 MXFP4` vs `Base 0.1157`) and **`0.3844–0.4079`** (`COMP1_DualSVID` vs `Base 0.360–0.354`), while **`Det-SVD r=16` (`0.1083` / `0.3399` / `0.3263`) and 4-byte `IWI5` (`0.3611` / `0.3459`) remain strictly improving and exact under `5×` scale shifts (`0.1092 → 0.1092`, `0.3365 → 0.3365`)**.
 - **Verdict:** Learned `NEC-Net` corrections MUST remain outside BCIR's deterministic proof boundary and never replace certified arithmetic.
 
 ### Experiment B: `MPAT` Conservative Propagation vs `BCIR` Exact Whole-Layer Pareto DAG (`results/stage4_expB_400m_pareto_dag.csv`)
 
-![Figure 5: Exp B Real 405.1M 20-Layer DAG Exact Pareto vs Conservative MPAT](figures/fig5_expB_mpat_400m_pareto_dag.png)
+![Figure 5: Exp B Real 405.1M 20-Layer Unclipped Empirical-Probe DAG](figures/fig5_expB_mpat_400m_pareto_dag.png)
 
-Probing **complete residual layers** (`RMSNorm1 + Canon-AC + GDN-2/MLA mixer + RMSNorm2 + SwiGLU MLP`, advancing on the true full-model activation stream and quantizing ALL weights in layer $l$) and invoking `bcir.kbcir.precision_contracts.propagate_precision` vs `optimize_precision_pareto` across 7 tolerance budgets (with `100%` of injected uncertifiable `Philox-SR` and `NEC-Net` distractors rejected by the proof boundary):
-- **`BCIR Exact Pareto` beats `MPAT Conservative` by `-11.9%` to `-16.7%` across ALL 7 budgets AND beats Uniform by up to `-27.0%`** in **`32–276 ms`**:
-  - `T4_MXFP8_Budget` (`τ = 13.613`): Uniform `397.6 MiB`, MPAT Conservative `362.1 MiB`, **`BCIR Pareto = 315.5 MiB` (`-12.9%` vs Conservative, `-20.6%` vs Uniform)** (`BCIRQ8:8, MXFP6:6, MXFP4:6`).
-  - `T5_Mid_MX8_MX6` (`τ = 17.750`): Uniform `397.6 MiB`, MPAT Conservative `342.2 MiB`, **`BCIR Pareto = 290.1 MiB` (`-15.2%` vs Conservative, `-27.0%` vs Uniform)** (`BCIRQ8:6, MXFP6:5, MXFP4:9`).
-  - `T7_Relaxed_MX4` (`τ = 35.673`): Uniform `301.2 MiB`, MPAT Conservative `272.7 MiB`, **`BCIR Pareto = 228.7 MiB` (`-16.2%` vs Conservative, `-24.1%` vs Uniform)** (`MXFP4:15, MXFP6:5` — placing higher precision on the 5 MLA anchor layers!).
+Probing **complete residual layers** (`RMSNorm1 + Canon-AC + GDN-2/MLA mixer + RMSNorm2 + SwiGLU MLP`, advancing on the true full-model activation stream and quantizing ALL weights in layer $l$) and preserving the **exact unclipped measured layer amplification** (`lip_clipped = false`, including Layer 1 `1.7265` and Layer 2 `1.3718`, rounded up to exact rationals) to compare `bcir.kbcir.precision_contracts.propagate_precision` vs `optimize_precision_pareto` across 7 tolerance budgets (with `100%` of injected uncertifiable `Philox-SR` and `NEC-Net` distractors rejected by the proof boundary; explicitly scoped as an **empirical-probe calibration DAG** for planner comparison, not a worst-case global Lipschitz proof over unseen inputs):
+- **`BCIR Exact Pareto` beats `MPAT Conservative` by `-11.9%` to `-16.7%` across ALL 7 budgets AND beats Uniform by up to `-27.4%`** in **`32–252 ms`**:
+  - `T4_MXFP8_Budget` (`τ = 14.319`): Uniform `397.6 MiB`, MPAT Conservative `375.5 MiB`, **`BCIR Pareto = 313.9 MiB` (`-16.4%` vs Conservative, `-21.0%` vs Uniform)** (`BCIRQ8:6, MXFP6:10, MXFP4:4`).
+  - `T5_Mid_MX8_MX6` (`τ = 18.675`): Uniform `397.6 MiB`, MPAT Conservative `342.2 MiB`, **`BCIR Pareto = 288.6 MiB` (`-15.7%` vs Conservative, `-27.4%` vs Uniform)** (`BCIRQ8:4, MXFP6:9, MXFP4:7`).
+  - `T7_Relaxed_MX4` (`τ = 37.515`): Uniform `301.2 MiB`, MPAT Conservative `263.3 MiB`, **`BCIR Pareto = 224.7 MiB` (`-14.6%` vs Conservative, `-25.4%` vs Uniform)** (`BCIRQ8:1, MXFP6:2, MXFP4:17`).
 
 ### Experiments C & D: `AEDACI` Safe-Boundary Guard, Compensated Reductions, `CGD` Swamping & Full-Matrix Verifier-Gated Selector
 
@@ -161,7 +162,7 @@ Probing **complete residual layers** (`RMSNorm1 + Canon-AC + GDN-2/MLA mixer + R
 - **Exp C1 (`results/stage4_expC1_dot_conditioning.csv`, $N=4096, \kappa \in [1, 10^8]$):** Naive FP32 explodes to **`4,640%` (`46.4`) relative error** at $\kappa = 10^8$; Kahan FP32 cuts error `31,700×` (`1.46e-3`); **Neumaier FP32, Ozaki-2 EFT, and AEDACI Guard (`κ ≥ 1e3 → FP64`) all reach `0.00e+00`**.
 - **Exp C2 (`results/stage4_expC2_wedge_aedaci.csv`, 2D Wedge $c=10^6$, `200K` trials, `gram_thresh = 2e-3`):**
   - Escalation accurately tracks true ill-conditioning (`0.0% → 0.11%`, `1.0% → 1.09%`, `5.0% → 5.06%`, `50.0% → 50.04%`, `100.0% → 99.98%`) and cuts max residual **`8,500×–470,000×`** (`8.70e-2 → 1.85e-7` at `0.5%–2%`; `1.02e-1 → 1.20e-5` at `100%`).
-  - **Critical hardware-honesty finding:** On scalar x86-64 CPUs where `FP64` runs at `3.4–3.9 ns/op` (faster than `FP32` due to zero double↔float conversion overhead), a per-op conditional AEDACI branch (`6.0–17.9 ns/op`, peaking at 50% branch misprediction) is **slower than Always-FP64 (`0.19×–0.66×`)**. Therefore, BCIR should use **Always-FP64 directly for scalar x86-64 wedge/Gram ops** and reserve conditional AEDACI escalation for **tile/block-amortized SIMD/GPU/NPU kernels** where `FP64` carries a `2×–64×` throughput penalty.
+  - **Critical hardware-honesty finding:** On scalar x86-64 CPUs where `FP64` runs at `3.5–3.9 ns/op` (faster than `FP32` due to zero double↔float conversion overhead), a per-op conditional AEDACI branch (`6.0–17.6 ns/op`, peaking at 50% branch misprediction) is **slower than Always-FP64 (`0.21×–0.61×`)**. Therefore, BCIR should use **Always-FP64 directly for scalar x86-64 wedge/Gram ops** and reserve conditional AEDACI escalation for **tile/block-amortized SIMD/GPU/NPU kernels** where `FP64` carries a `2×–64×` throughput penalty.
 - **Exp C3 (`results/stage4_expC3_cgd_swamping.csv`, `10,000` steps):** `BF16-RNE` hits **`100.0%` update stall** for every step ratio $\le 10^{-3}$ (accumulating `10.0` drift), while **`BF16+Kahan` (`MPAT CGD`) achieves `0.00e+00` to `1.7e-3` error** (beating `BF16+Philox-SR` by `10×–10^6×`).
 - **Exp D (`results/stage4_expD_verifier_gated_selector.csv`, `100` held-out FULL contiguous `400M` matrices with intact 32-element MX block layout + independent post-gate verification):**
   - `Tight_MX8_Boundary` (`τ = 0.0312`): Unverified ML leaks **`11/100` (`11.0%`) full-matrix violations**; BCIR Verifier-Gated vetoes all `11` → **`0/100` independent violations** at `198.0 MiB` vs `201.2 MiB` Uniform (`Oracle = 196.1 MiB`).

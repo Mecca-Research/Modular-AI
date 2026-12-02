@@ -213,7 +213,9 @@
         "worst_probe": "L3.mla_wu_v(ana=-1.67236e-02,num=-1.66627e-02)"
       },
       "train_6step_loss_drop": 3.3784,
-      "packed_f32_vs_eval_max_logit_diff": 0.0
+      "packed_f32_vs_eval_max_logit_diff": 4.76837158203125e-07,
+      "kv_cache_bytes_per_tok": 128,
+      "rec_state_bytes": 57344
     },
     "GQA_Mini": {
       "n_params": 658560,
@@ -230,7 +232,9 @@
         "worst_probe": "L3.norm2(ana=-4.76074e-02,num=-4.74900e-02)"
       },
       "train_6step_loss_drop": 2.9156,
-      "packed_f32_vs_eval_max_logit_diff": 0.0
+      "packed_f32_vs_eval_max_logit_diff": 0.0,
+      "kv_cache_bytes_per_tok": 2048,
+      "rec_state_bytes": 8192
     }
   },
   "clang23_asan_ubsan": {
@@ -239,6 +243,6 @@
     "status": "PASS",
     "output": "CLANG23_ASAN_UBSAN_ALL_PASS"
   },
-  "peak_rss_mib": 59.16,
-  "wall_s": 29.34
+  "peak_rss_mib": 58.22,
+  "wall_s": 31.09
 }

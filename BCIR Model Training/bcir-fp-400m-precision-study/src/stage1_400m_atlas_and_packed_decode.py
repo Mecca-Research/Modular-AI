@@ -116,6 +116,12 @@ def main() -> None:
             fp32_ms = None
             for fmt in fmts:
                 rep = m.packed_decode_bench(seed_toks, n_decode_steps=n_dec, fmt=fmt)
+                assert rep["kv_cache_bytes_per_tok"] == m.kv_bytes_per_tok, (
+                    f"{cname} KV cache mismatch: actual={rep['kv_cache_bytes_per_tok']} vs atlas={m.kv_bytes_per_tok}"
+                )
+                assert rep["rec_state_bytes"] == m.rec_state_bytes, (
+                    f"{cname} rec state mismatch: actual={rep['rec_state_bytes']} vs atlas={m.rec_state_bytes}"
+                )
                 if fmt == FMT_FP32:
                     fp32_ms = rep["ms_per_tok"]
                 spd = (fp32_ms / rep["ms_per_tok"]) if (fp32_ms and rep["ms_per_tok"] > 0) else 1.0
@@ -125,6 +131,8 @@ def main() -> None:
                     "format": FMT_NAMES[fmt],
                     "bpw": rep["bpw"],
                     "packed_mib": round(rep["packed_mib"], 1),
+                    "kv_cache_bytes_per_tok": int(rep["kv_cache_bytes_per_tok"]),
+                    "rec_state_mib": round(rep["rec_state_bytes"] / (1024.0 ** 2), 2),
                     "ms_per_tok": round(rep["ms_per_tok"], 2),
                     "tok_per_s": round(rep["tok_per_s"], 2),
                     "speedup_vs_fp32": round(spd, 2),

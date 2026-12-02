@@ -202,6 +202,8 @@ typedef struct {
     double rel_logit_l2_diff;
     double kl_div_vs_f32;
     int top1_match;
+    uint64_t kv_cache_bytes_per_tok;
+    uint64_t rec_state_bytes;
 } bcir_fp_packed_decode_report_t;
 
 typedef struct bcir_fp_model bcir_fp_model_t;
@@ -215,6 +217,14 @@ int bcir_fp_quantize_array(const float *src,
                            uint64_t stream_id,
                            uint64_t base_elem_idx,
                            bcir_fp_quant_stats_t *out_stats);
+
+/* Deployed 2-bitmap Dual-SVID COMP-1 matrix reconstruction (+ optional FP16 IWI5 Frobenius scale). */
+int bcir_fp_comp1_svid_matrix(const float *W,
+                              float *out,
+                              uint32_t rows,
+                              uint32_t cols,
+                              int apply_iwi5,
+                              double *out_gamma);
 
 int bcir_fp_dot_suite(const float *a,
                       const float *b,

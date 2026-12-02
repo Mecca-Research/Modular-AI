@@ -89,12 +89,23 @@ def quantize_np(arr: np.ndarray, fmt: int, stream: int = 1) -> Tuple[np.ndarray,
     return dst.reshape(arr.shape), info
 
 
-def quantize_comp1_ternary(w: np.ndarray) -> np.ndarray:
-    """Exact COMP-1 per-row ternary quantization: alpha_r = mean(|W_r|), q in {-1, 0, +1}."""
-    alpha = np.mean(np.abs(w), axis=1, keepdims=True)
-    thr = 0.5 * alpha
-    q = np.where(w > thr, 1.0, np.where(w < -thr, -1.0, 0.0)).astype(np.float32)
-    return (q * alpha).astype(np.float32)
+def quantize_comp1_svid(w: np.ndarray, apply_iwi5: bool = False) -> Tuple[np.ndarray, float]:
+    """Exact deployed C11 2-bitmap Dual-SVID COMP-1 reconstruction (+ optional FP16 IWI5 scale)."""
+    lib = get_lib()
+    src = np.ascontiguousarray(w, dtype=np.float32)
+    dst = np.empty_like(src)
+    gamma = ct.c_double(1.0)
+    rc = lib.bcir_fp_comp1_svid_matrix(
+        src.ctypes.data_as(ct.POINTER(ct.c_float)),
+        dst.ctypes.data_as(ct.POINTER(ct.c_float)),
+        int(src.shape[0]),
+        int(src.shape[1]),
+        1 if apply_iwi5 else 0,
+        ct.byref(gamma),
+    )
+    if rc != 0:
+        raise RuntimeError(f"bcir_fp_comp1_svid_matrix rc={rc}")
+    return dst, float(gamma.value)
 
 
 def enumerate_400m_matrices(spec: Any) -> List[Dict[str, Any]]:
@@ -260,16 +271,19 @@ def run_exp_a(w_fp32: np.ndarray, mats: List[Dict[str, Any]], test_s: np.ndarray
 
     for mat_label, W in [("400M_L0_MLP_W1", W_l0), ("400M_L18_MLP_W2", W_l18)]:
         W64 = W.astype(np.float64)
-        for q_label in ("MXFP4_E2M1", "COMP1_Ternary"):
+        for q_label in ("MXFP4_E2M1", "COMP1_DualSVID"):
             if q_label == "MXFP4_E2M1":
                 Wq, _ = quantize_np(W, FMT_MXFP4_E2M1_RNE, stream=77)
+                Wq64 = Wq.astype(np.float64)
+                # 1. IWI5 exact data-free Frobenius scale (4 bytes)
+                gamma_iwi5 = float(np.linalg.norm(W64) / max(1e-12, float(np.linalg.norm(Wq64))))
+                Wq_iwi5_64 = gamma_iwi5 * Wq64
             else:
-                Wq = quantize_comp1_ternary(W)
-            Wq64 = Wq.astype(np.float64)
+                Wq, _ = quantize_comp1_svid(W, apply_iwi5=False)
+                Wq_iwi5, gamma_iwi5 = quantize_comp1_svid(W, apply_iwi5=True)
+                Wq64 = Wq.astype(np.float64)
+                Wq_iwi5_64 = Wq_iwi5.astype(np.float64)
             E64 = W64 - Wq64
-
-            # 1. IWI5 exact data-free Frobenius scale (4 bytes)
-            gamma_iwi5 = float(np.linalg.norm(W64) / max(1e-12, float(np.linalg.norm(Wq64))))
 
             # 2. Deterministic truncated SVD of E = W - Q(W) at rank r (exact byte match to NEC-Net!)
             U, S, Vt = np.linalg.svd(E64, full_matrices=False)
@@ -288,7 +302,7 @@ def run_exp_a(w_fp32: np.ndarray, mats: List[Dict[str, Any]], test_s: np.ndarray
             for reg_name, X_eval in regimes:
                 y_true = X_eval @ W64.T
                 y_base = X_eval @ Wq64.T
-                y_iwi5 = gamma_iwi5 * y_base
+                y_iwi5 = X_eval @ Wq_iwi5_64.T
                 y_svd = y_base + (X_eval @ Vtr.T) @ Us.T
                 y_necs = y_base + np.tanh(X_eval @ nw1_s + nb1_s) @ nw2_s + nb2_s
                 y_necl = y_base + np.tanh(X_eval @ nw1_l + nb1_l) @ nw2_l + nb2_l
@@ -379,12 +393,12 @@ def run_exp_b(w_fp32: np.ndarray, test_s: np.ndarray) -> Tuple[List[Dict[str, An
     per_layer_profile: List[Dict[str, Any]] = []
 
     for l in range(L):
-        # Residual block Lipschitz gain >= 1.0 (quantized to exact Fraction with 4 decimal places)
+        # Preserve exact measured directional amplification >= 1.0 without downward clipping
+        # (rounded UP to exact rational). Note: single-probe directional gains form an
+        # empirical calibration model for planner comparison, NOT a global worst-case
+        # Lipschitz proof over unseen inputs.
         raw_lip = max(1.0, float(lip_gains[l]))
-        # Cap extreme probe noise gently to realistic observed local Jacobian gain [1.00, 1.35]
-        # while recording raw probe in profile
-        eff_lip = min(1.35, raw_lip)
-        lip_frac = Fraction(int(math.ceil(eff_lip * 1000)), 1000)
+        lip_frac = Fraction(int(math.ceil(raw_lip * 1000)), 1000)
 
         opts: List[PrecisionOption] = []
         for fname, fid, rep_name, blk, sfmt in probe_fmts:
@@ -393,7 +407,7 @@ def run_exp_b(w_fp32: np.ndarray, test_s: np.ndarray) -> Tuple[List[Dict[str, An
                 e_frac = Fraction(0)
                 assurance = "exact"
             else:
-                # 1.25x conservative certificate envelope rounded UP to exact rational
+                # 1.25x empirical-probe safety margin rounded UP to exact rational
                 e_frac = Fraction(max(1, int(math.ceil(e_raw * 1.25 * SCALE))), SCALE)
                 assurance = "bounded"
             cost_bytes = int(round(layer_params[l] * FMT_BPW[fid] / 8.0))
@@ -467,7 +481,7 @@ def run_exp_b(w_fp32: np.ndarray, test_s: np.ndarray) -> Tuple[List[Dict[str, An
             }
         )
 
-    # Evaluate uniform baselines' exact forward error on the same DAG
+    # Evaluate uniform baselines' exact forward error on the same empirical-probe DAG
     def eval_uniform_forward(fmt_name: str) -> Tuple[Fraction, int]:
         fwd: Dict[str, Fraction] = {}
         tot_c = 0
@@ -482,7 +496,7 @@ def run_exp_b(w_fp32: np.ndarray, test_s: np.ndarray) -> Tuple[List[Dict[str, An
     for fname, _, _, _, _ in probe_fmts:
         ferr, fcost = eval_uniform_forward(fname)
         unif_stats[fname] = {"forward_err": float(ferr), "mib": round(fcost / (1024.0 ** 2), 2), "bytes": fcost}
-        print(f"  Uniform {fname:12s}: {fcost/(1024**2):7.2f} MiB | certified DAG output bound = {float(ferr):.5f}")
+        print(f"  Uniform {fname:12s}: {fcost/(1024**2):7.2f} MiB | empirical-probe DAG output bound = {float(ferr):.5f}")
 
     # Pick 7 tolerances spanning from FP16-class up to MXFP4-class
     e_fp16 = unif_stats["FP16_RNE"]["forward_err"]
@@ -555,7 +569,17 @@ def run_exp_b(w_fp32: np.ndarray, test_s: np.ndarray) -> Tuple[List[Dict[str, An
             f"{ms_pareto:.1f} ms) | {row['pareto_layer_histogram']}"
         )
 
-    return dag_rows, {"uniform_baselines": unif_stats, "per_layer_profile": per_layer_profile}
+    return dag_rows, {
+        "bound_scope": "empirical_probe_calibration",
+        "lip_clipped": False,
+        "scope_note": (
+            "Unclipped single-probe directional amplification factors on the 405.055M calibration "
+            "sequence (empirical calibration DAG for planner comparison, not a worst-case global "
+            "Lipschitz certificate over unseen inputs)."
+        ),
+        "uniform_baselines": unif_stats,
+        "per_layer_profile": per_layer_profile,
+    }
 
 
 # ---------------------------------------------------------------------------
