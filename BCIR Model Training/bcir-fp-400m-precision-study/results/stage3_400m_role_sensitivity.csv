@@ -1,0 +1,5 @@
+role,params_m,param_share_pct,mxfp4_delta_ce,mxfp4_kl_f64,mxfp4_kl_per_mparam,comp1_delta_ce,comp1_kl_f64,comp1_dce_per_mparam,mxfp4_rel_sens_vs_mlp,comp1_rel_sens_vs_mlp
+Embed_and_Head,0.788,0.19,-0.019616,0.01600452,0.020311135,0.096229,0.21700195,0.122123,103.71,94.3
+GDN2_Recurrent_15L,144.691,35.72,-0.014144,0.00616362,4.2598e-05,0.005503,0.03524983,3.8e-05,0.22,0.03
+MLA_GlobalAnchor_5L,41.341,10.21,-0.01351,0.00367413,8.8873e-05,0.010512,0.02992347,0.000254,0.45,0.2
+MLP_SwiGLU_20L,218.235,53.88,-0.009833,0.04274126,0.00019585,0.282673,0.51940046,0.001295,1.0,1.0
