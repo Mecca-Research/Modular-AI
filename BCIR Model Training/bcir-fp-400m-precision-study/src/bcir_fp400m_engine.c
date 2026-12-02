@@ -3404,6 +3404,51 @@ static void decode_packed_row(const uint8_t *pdata, const int8_t *bexps, const i
     }
 }
 
+static void decode_packed_slice(const uint8_t *pdata, const int8_t *bexps, const int16_t *bexps_i16,
+                                size_t off_elems, float *dst, uint32_t n_elems, int fmt, float tscale) {
+    if (fmt == BCIR_FP_FMT_FP32) {
+        memcpy(dst, (const float *)pdata + off_elems, (size_t)n_elems * sizeof(float));
+    } else if (fmt == BCIR_FP_FMT_BF16_RNE) {
+        const uint16_t *w = (const uint16_t *)pdata + off_elems;
+        for (uint32_t k = 0; k < n_elems; k++) dst[k] = bf16_bits_to_f32(w[k]);
+    } else if (fmt == BCIR_FP_FMT_FP16_RNE) {
+        const uint16_t *w = (const uint16_t *)pdata + off_elems;
+        for (uint32_t k = 0; k < n_elems; k++) {
+            __m128i h1 = _mm_cvtsi32_si128((int)w[k]);
+            dst[k] = _mm_cvtss_f32(_mm_cvtph_ps(h1));
+        }
+    } else if (fmt == BCIR_FP_FMT_FP8_E4M3_RNE) {
+        for (uint32_t k = 0; k < n_elems; k++) dst[k] = decode_fp8_lut[pdata[off_elems + k]] * tscale;
+    } else if (fmt == BCIR_FP_FMT_MXFP8_E4M3) {
+        for (uint32_t k = 0; k < n_elems; k++) {
+            size_t idx = off_elems + (size_t)k;
+            float sc = ldexpf(1.0f, (int)bexps[idx >> 5]);
+            dst[k] = decode_fp8_lut[pdata[idx]] * sc;
+        }
+    } else if (fmt == BCIR_FP_FMT_BCIRQ8 || fmt == BCIR_FP_FMT_MXINT8) {
+        const int8_t *w = (const int8_t *)pdata;
+        int is_b8 = (fmt == BCIR_FP_FMT_BCIRQ8);
+        double nf = is_b8 ? 1.0 : (1.0 / 64.0);
+        for (uint32_t k = 0; k < n_elems; k++) {
+            size_t idx = off_elems + (size_t)k;
+            size_t b = idx >> 5;
+            int e = is_b8 ? (int)bexps_i16[b] : (int)bexps[b];
+            double rec = (double)w[idx] * ldexp(nf, e);
+            if (rec > (double)FLT_MAX) rec = (double)FLT_MAX;
+            else if (rec < -(double)FLT_MAX) rec = -(double)FLT_MAX;
+            dst[k] = (float)rec;
+        }
+    } else if (fmt == BCIR_FP_FMT_MXFP4_E2M1_RNE) {
+        for (uint32_t k = 0; k < n_elems; k++) {
+            size_t idx = off_elems + (size_t)k;
+            float sc = ldexpf(1.0f, (int)bexps[idx >> 5]);
+            uint8_t byte = pdata[idx >> 1];
+            uint8_t nib = (idx & 1U) ? (uint8_t)(byte >> 4) : (uint8_t)(byte & 0x0FU);
+            dst[k] = decode_e2m1_nibble(nib) * sc;
+        }
+    }
+}
+
 static uint8_t encode_fp8_e4m3_byte(float x) {
     uint8_t sign = (x < 0.0f) ? 0x80U : 0x00U;
     float ax = fabsf(x);
@@ -3571,6 +3616,11 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     float *v_cur = (float *)malloc((size_t)d * sizeof(float));
     float *y_mix = (float *)malloc((size_t)d * sizeof(float));
     float *g1 = (float *)malloc((size_t)d * sizeof(float));
+    float *aux_d = (float *)malloc((size_t)d * sizeof(float));
+    float *aux_canon = (float *)malloc((size_t)4U * d * sizeof(float));
+    size_t w2_len = ((size_t)h * gr > 0U) ? ((size_t)h * gr) : 1U;
+    float *aux_wa2 = (float *)malloc(w2_len * sizeof(float));
+    float *aux_wb2 = (float *)malloc(w2_len * sizeof(float));
     float *scores = (float *)malloc((size_t)h * total_toks * sizeof(float));
     float *h1 = (float *)malloc((size_t)ff * sizeof(float));
     float *h3 = (float *)malloc((size_t)ff * sizeof(float));
@@ -3582,13 +3632,15 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     float *logits_q = (float *)malloc((size_t)V * sizeof(float));
     float *all_ref_logits = (float *)malloc((size_t)total_toks * V * sizeof(float));
 
-    int oom = (!seq || !x || !xn_pre || !xn || !q || !k_cur || !v_cur || !y_mix || !g1 || !scores ||
+    int oom = (!seq || !x || !xn_pre || !xn || !q || !k_cur || !v_cur || !y_mix || !g1 ||
+               !aux_d || !aux_canon || !aux_wa2 || !aux_wb2 || !scores ||
                !h1 || !h3 || !canon_hist || (n_gdn > 0U && !S_gdn) || (n_mla > 0U && !mla_c_cache) ||
                (m->spec.is_gqa && (!kv_k || !kv_v)) || !logits_q || !all_ref_logits);
     if (oom) {
         if (fmt != BCIR_FP_FMT_FP32) free(pdata);
         free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
-        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(scores);
+        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1);
+        free(aux_d); free(aux_canon); free(aux_wa2); free(aux_wb2); free(scores);
         free(h1); free(h3); free(canon_hist); free(S_gdn); free(mla_c_cache); free(kv_k); free(kv_v);
         free(logits_q); free(all_ref_logits);
         return -2;
@@ -3602,7 +3654,9 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     #define EXP8_PTR(off_elems)  (bexps ? (bexps + ((size_t)(off_elems) / 32U)) : NULL)
     #define EXP16_PTR(off_elems) (bexps_i16 ? (bexps_i16 + ((size_t)(off_elems) / 32U)) : NULL)
 
-    /* Run true stateful autoregressive single-token decode across total_toks (step 0 warmup, steps 1..n_decode_steps timed). */
+    /* Run true stateful autoregressive single-token decode across total_toks (step 0 warmup, steps 1..n_decode_steps timed).
+     * EVERY parameter (embeddings, norms, Canon-AC, MLA bg1, GDN wa1/wa2/wb1/wb2, and all linear projections)
+     * is decoded strictly from the counted packed representation (pdata, bexps, bexps_i16); m->weights is never read here. */
     double t0 = 0.0;
     float inv_s = 1.0f / sqrtf((float)hd);
     uint32_t g_sz = (kv_h > 0) ? (h / kv_h) : 1U;
@@ -3618,16 +3672,18 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
         uint32_t gdn_idx = 0U;
         for (uint32_t l = 0; l < L; l++) {
             const layer_offsets_t *lo = &m->lo[l];
-            rmsnorm_f32(x, m->weights + lo->norm1_off, xn_pre, 1, d, 0, 0, 1e6, NULL);
+            decode_packed_slice(pdata, bexps, bexps_i16, lo->norm1_off, aux_d, d, fmt, tensor_scale);
+            rmsnorm_f32(x, aux_d, xn_pre, 1, d, 0, 0, 1e6, NULL);
 
-            /* Update k=4 causal Canon-AC ring buffer for layer l */
+            /* Update k=4 causal Canon-AC ring buffer for layer l using packed Canon-AC weights */
             float *ch = canon_hist + (size_t)l * 4U * d;
             memmove(ch + (size_t)3U * d, ch + (size_t)2U * d, (size_t)d * sizeof(float));
             memmove(ch + (size_t)2U * d, ch + (size_t)1U * d, (size_t)d * sizeof(float));
             memmove(ch + (size_t)1U * d, ch + (size_t)0U * d, (size_t)d * sizeof(float));
             memcpy(ch, xn_pre, (size_t)d * sizeof(float));
+            decode_packed_slice(pdata, bexps, bexps_i16, lo->canon_off, aux_canon, 4U * d, fmt, tensor_scale);
             for (uint32_t i = 0; i < d; i++) {
-                const float *cwi = m->weights + lo->canon_off + 4U * i;
+                const float *cwi = aux_canon + 4U * i;
                 float acc = 0.0f;
                 for (uint32_t j = 0; j < 4U && j <= step; j++) {
                     acc += cwi[j] * ch[(size_t)j * d + i];
@@ -3713,7 +3769,8 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
                     }
                 }
                 run_packed_gemv(PACK_PTR(lo->wg1_off), EXP8_PTR(lo->wg1_off), EXP16_PTR(lo->wg1_off), xn, g1, d, d, fmt, tensor_scale, th);
-                for (uint32_t i = 0; i < d; i++) y_mix[i] *= sigmoid_f32(g1[i] + m->weights[lo->bg1_off + i]);
+                decode_packed_slice(pdata, bexps, bexps_i16, lo->bg1_off, aux_d, d, fmt, tensor_scale);
+                for (uint32_t i = 0; i < d; i++) y_mix[i] *= sigmoid_f32(g1[i] + aux_d[i]);
                 run_packed_gemv(PACK_PTR(lo->wo_off), EXP8_PTR(lo->wo_off), EXP16_PTR(lo->wo_off), y_mix, g1, d, d, fmt, tensor_scale, th);
                 for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
             } else {
@@ -3722,14 +3779,30 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
                 run_packed_gemv(PACK_PTR(lo->wk_off), EXP8_PTR(lo->wk_off), EXP16_PTR(lo->wk_off), xn, k_cur, d, d, fmt, tensor_scale, th);
                 run_packed_gemv(PACK_PTR(lo->wv_off), EXP8_PTR(lo->wv_off), EXP16_PTR(lo->wv_off), xn, v_cur, d, d, fmt, tensor_scale, th);
                 float ga[64], gb[64];
-                for (uint32_t r = 0; r < gr_eff; r++) {
-                    ga[r] = avx2_dot_f32(xn, m->weights + lo->wa1_off + (size_t)r * d, d);
-                    gb[r] = avx2_dot_f32(xn, m->weights + lo->wb1_off + (size_t)r * d, d);
+                if (((lo->wa1_off & 31U) == 0U) && ((d & 31U) == 0U)) {
+                    run_packed_gemv(PACK_PTR(lo->wa1_off), EXP8_PTR(lo->wa1_off), EXP16_PTR(lo->wa1_off),
+                                    xn, ga, gr_eff, d, fmt, tensor_scale, 1);
+                } else {
+                    for (uint32_t r = 0; r < gr_eff; r++) {
+                        decode_packed_slice(pdata, bexps, bexps_i16, lo->wa1_off + (size_t)r * d, aux_d, d, fmt, tensor_scale);
+                        ga[r] = avx2_dot_f32(xn, aux_d, d);
+                    }
                 }
+                if (((lo->wb1_off & 31U) == 0U) && ((d & 31U) == 0U)) {
+                    run_packed_gemv(PACK_PTR(lo->wb1_off), EXP8_PTR(lo->wb1_off), EXP16_PTR(lo->wb1_off),
+                                    xn, gb, gr_eff, d, fmt, tensor_scale, 1);
+                } else {
+                    for (uint32_t r = 0; r < gr_eff; r++) {
+                        decode_packed_slice(pdata, bexps, bexps_i16, lo->wb1_off + (size_t)r * d, aux_d, d, fmt, tensor_scale);
+                        gb[r] = avx2_dot_f32(xn, aux_d, d);
+                    }
+                }
+                decode_packed_slice(pdata, bexps, bexps_i16, lo->wa2_off, aux_wa2, h * gr, fmt, tensor_scale);
+                decode_packed_slice(pdata, bexps, bexps_i16, lo->wb2_off, aux_wb2, h * gr, fmt, tensor_scale);
                 float *Sl = S_gdn + (size_t)gi * h * hd * hd;
                 for (uint32_t hi = 0; hi < h; hi++) {
-                    float alpha = sigmoid_f32(1.5f + avx2_dot_f32(ga, m->weights + lo->wa2_off + (size_t)hi * gr, gr_eff));
-                    float beta = sigmoid_f32(-0.5f + avx2_dot_f32(gb, m->weights + lo->wb2_off + (size_t)hi * gr, gr_eff));
+                    float alpha = sigmoid_f32(1.5f + avx2_dot_f32(ga, aux_wa2 + (size_t)hi * gr, gr_eff));
+                    float beta = sigmoid_f32(-0.5f + avx2_dot_f32(gb, aux_wb2 + (size_t)hi * gr, gr_eff));
                     float *qh = q + hi * hd;
                     float *kh = k_cur + hi * hd;
                     const float *vh = v_cur + hi * hd;
@@ -3758,14 +3831,16 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
                 for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
             }
 
-            rmsnorm_f32(x, m->weights + lo->norm2_off, xn, 1, d, 0, 0, 1e6, NULL);
+            decode_packed_slice(pdata, bexps, bexps_i16, lo->norm2_off, aux_d, d, fmt, tensor_scale);
+            rmsnorm_f32(x, aux_d, xn, 1, d, 0, 0, 1e6, NULL);
             run_packed_gemv(PACK_PTR(lo->w1_off), EXP8_PTR(lo->w1_off), EXP16_PTR(lo->w1_off), xn, h1, ff, d, fmt, tensor_scale, th);
             run_packed_gemv(PACK_PTR(lo->w3_off), EXP8_PTR(lo->w3_off), EXP16_PTR(lo->w3_off), xn, h3, ff, d, fmt, tensor_scale, th);
             for (uint32_t i = 0; i < ff; i++) h1[i] = silu_f32(h1[i]) * h3[i];
             run_packed_gemv(PACK_PTR(lo->w2_off), EXP8_PTR(lo->w2_off), EXP16_PTR(lo->w2_off), h1, g1, d, ff, fmt, tensor_scale, th);
             for (uint32_t i = 0; i < d; i++) x[i] += g1[i];
         }
-        rmsnorm_f32(x, m->weights + m->final_norm_off, xn, 1, d, 0, 0, 1e6, NULL);
+        decode_packed_slice(pdata, bexps, bexps_i16, m->final_norm_off, aux_d, d, fmt, tensor_scale);
+        rmsnorm_f32(x, aux_d, xn, 1, d, 0, 0, 1e6, NULL);
         run_packed_gemv(PACK_PTR(m->lm_head_off), EXP8_PTR(m->lm_head_off), EXP16_PTR(m->lm_head_off), xn, logits_q, V, d, fmt, tensor_scale, th);
     }
     double t1 = now_ns();
@@ -3785,7 +3860,8 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
     if (bcir_fp_model_eval(m, seq, seq, total_toks, &ref_pol, 0, all_ref_logits, NULL, NULL) != 0) {
         if (fmt != BCIR_FP_FMT_FP32) free(pdata);
         free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
-        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(scores);
+        free(q); free(k_cur); free(v_cur); free(y_mix); free(g1);
+        free(aux_d); free(aux_canon); free(aux_wa2); free(aux_wb2); free(scores);
         free(h1); free(h3); free(canon_hist); free(S_gdn); free(mla_c_cache); free(kv_k); free(kv_v);
         free(logits_q); free(all_ref_logits);
         return -4;
@@ -3832,7 +3908,8 @@ int bcir_fp_model_packed_decode_bench(const bcir_fp_model_t *m,
 
     if (fmt != BCIR_FP_FMT_FP32) free(pdata);
     free(bexps); free(bexps_i16); free(seq); free(x); free(xn_pre); free(xn);
-    free(q); free(k_cur); free(v_cur); free(y_mix); free(g1); free(scores);
+    free(q); free(k_cur); free(v_cur); free(y_mix); free(g1);
+    free(aux_d); free(aux_canon); free(aux_wa2); free(aux_wb2); free(scores);
     free(h1); free(h3); free(canon_hist); free(S_gdn); free(mla_c_cache); free(kv_k); free(kv_v);
     free(logits_q); free(all_ref_logits);
     return 0;

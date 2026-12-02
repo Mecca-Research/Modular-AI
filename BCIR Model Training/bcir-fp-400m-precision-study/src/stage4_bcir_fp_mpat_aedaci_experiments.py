@@ -771,11 +771,10 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
     meta_list: List[Dict[str, Any]] = []
     fid_by_name: Dict[str, int] = {"FP32": FMT_FP32, **{fn: fid for fn, fid in cand_fmts}}
 
-    for idx, mt in enumerate(layer_mats):
-        n_el = mt["rows"] * mt["cols"]
-        full_sl = np.ascontiguousarray(w_fp32[mt["off"] : mt["off"] + n_el], dtype=np.float32)
+    def _extract_matrix_features(full_sl: np.ndarray, role: str) -> np.ndarray:
+        n_el_f = int(full_sl.size)
         # Strided subsample ONLY for O(ms) ML feature extraction (never for quantization truth or verifier!)
-        stride = max(1, n_el // 65536)
+        stride = max(1, n_el_f // 65536)
         samp = full_sl[::stride]
         s64 = samp.astype(np.float64)
         rms = float(np.sqrt(np.mean(s64 * s64) + 1e-18))
@@ -784,20 +783,24 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
         m4 = float(np.mean((s64 - np.mean(s64)) ** 4))
         v2 = float(np.var(s64) + 1e-18)
         kurt = m4 / (v2 * v2)
-        fvec = np.array(
+        return np.array(
             [
                 1.0,
-                1.0 if mt["role"] == "mlp" else 0.0,
-                1.0 if mt["role"] == "gdn" else 0.0,
-                1.0 if mt["role"] == "mla" else 0.0,
-                math.log10(max(1, n_el)),
+                1.0 if role == "mlp" else 0.0,
+                1.0 if role == "gdn" else 0.0,
+                1.0 if role == "mla" else 0.0,
+                math.log10(max(1, n_el_f)),
                 math.log10(max(1e-12, rms)),
                 outlier_ratio,
                 math.log10(max(1.0, kurt)),
             ],
             dtype=np.float64,
         )
-        feats.append(fvec)
+
+    for idx, mt in enumerate(layer_mats):
+        n_el = mt["rows"] * mt["cols"]
+        full_sl = np.ascontiguousarray(w_fp32[mt["off"] : mt["off"] + n_el], dtype=np.float32)
+        feats.append(_extract_matrix_features(full_sl, mt["role"]))
         meta_list.append(
             {"layer": mt["layer"], "name": mt["name"], "role": mt["role"], "n_elems": n_el, "off": mt["off"]}
         )
@@ -829,24 +832,30 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
     # Evaluate on held-out odd layers across 3 target relative-error tolerances
     te_meta = [m for m, flag in zip(meta_list, te_mask) if flag]
     te_true = {fn: np.array(true_errs[fn])[te_mask] for fn, _ in cand_fmts}
-    te_pred = {fn: 10.0 ** (X_te @ models[fn]) for fn, _ in cand_fmts}
+    te_pred = {fn: 10.0 ** np.clip(X_te @ models[fn], -12.0, 6.0) for fn, _ in cand_fmts}
 
     all_opts = [("FP32", 32.0)] + [(fn, FMT_BPW[fid]) for fn, fid in cand_fmts]
     all_opts_sorted = sorted(all_opts, key=lambda x: x[1])  # cheapest bpw first
 
     # Build OOD outlier-injected FULL CONTIGUOUS held-out matrices (15% of matrices carry a 1% 12x outlier channel)
+    # AND re-extract + standardize the selector's input features on each modified matrix so predictions reflect
+    # a live selector invocation on the OOD weights (never stale clean-matrix features!).
     rng_ood = np.random.default_rng(20261202)
     te_indices = [i for i, flag in enumerate(te_mask) if flag]
     ood_spike_set = set(rng_ood.choice(len(te_indices), size=max(1, int(0.15 * len(te_indices))), replace=False).tolist())
     te_true_ood = {fn: te_true[fn].copy() for fn, _ in cand_fmts}
+    X_te_ood_raw = X_te_raw.copy()
     for local_i in ood_spike_set:
         mt = layer_mats[te_indices[local_i]]
         n_el = mt["rows"] * mt["cols"]
         full_ood = np.ascontiguousarray(w_fp32[mt["off"] : mt["off"] + n_el], dtype=np.float32).copy()
         full_ood[::100] *= 12.0  # 1% outlier channel spike on the FULL contiguous matrix
+        X_te_ood_raw[local_i] = _extract_matrix_features(full_ood, mt["role"])
         for fn, fid in cand_fmts:
             _, qst = quantize_np(full_ood, fid, stream=5000 + local_i)
             te_true_ood[fn][local_i] = float(qst["rel_l2_err"])
+    X_te_ood = np.hstack([X_te_ood_raw[:, :1], (X_te_ood_raw[:, 1:] - mu) / sd])
+    te_pred_ood = {fn: 10.0 ** np.clip(X_te_ood @ models[fn], -12.0, 6.0) for fn, _ in cand_fmts}
 
     # Compute exact empirical median thresholds across held-out full matrices for informative boundary tests
     med_mx8 = float(np.median(te_true["MXFP8_E4M3"]))
@@ -854,7 +863,7 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
     scenarios = [
         ("Tight_MX8_Boundary", round(med_mx8 * 1.002, 5), te_true, te_pred, False),
         ("Mid_MX6_Boundary", round(med_mx6 * 1.002, 5), te_true, te_pred, False),
-        ("OOD_Outlier12x_Stress", 0.030, te_true_ood, te_pred, True),
+        ("OOD_Outlier12x_Stress", 0.030, te_true_ood, te_pred_ood, True),
     ]
 
     sel_rows: List[Dict[str, Any]] = []
@@ -958,6 +967,7 @@ def run_exp_d(w_fp32: np.ndarray, mats: List[Dict[str, Any]]) -> Tuple[List[Dict
         "heldout_matrices": len(te_meta),
         "ridge_fit_ms": round(fit_ms, 3),
         "full_matrix_verification": True,
+        "ood_features_recomputed": True,
     }
 
 

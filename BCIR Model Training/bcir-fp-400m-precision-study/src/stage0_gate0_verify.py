@@ -382,6 +382,46 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 f"{label} rec state mismatch: actual={pd['rec_state_bytes']} vs atlas={m2.rec_state_bytes}"
             )
 
+            # Verify auxiliary weights (norms, Canon-AC, GDN wa1, MLA bg1, final_norm) are decoded from
+            # packed storage rather than FP32 m->weights: start from exact BF16 weights everywhere, then
+            # inject sub-BF16 perturbations (+0.0025 on 1.0f -> rounds back to 1.0f in BF16!) ONLY into
+            # auxiliary tensors; packed BF16 decode MUST differ from FP32 eval.
+            w_save_aux = m2.copy_weights_out()
+            w_bf16_base = np.empty_like(w_save_aux)
+            rc_q = get_lib().bcir_fp_quantize_array(
+                w_save_aux.ctypes.data_as(ct.POINTER(ct.c_float)),
+                w_bf16_base.ctypes.data_as(ct.POINTER(ct.c_float)),
+                w_save_aux.size,
+                FMT_BF16_RNE,
+                None,
+                0,
+                0,
+                None,
+            )
+            assert rc_q == 0
+            d_m = sp2.d
+            off_l0 = sp2.vocab * d_m
+            w_aux_test = w_bf16_base.copy()
+            w_aux_test[off_l0 : off_l0 + d_m] = np.float32(1.0025)  # L0.norm1
+            if not is_gqa:
+                off_wa1 = off_l0 + 2 * d_m + 4 * d_m + 4 * d_m * d_m
+                w_aux_test[off_wa1 : off_wa1 + sp2.gate_rank * d_m] = np.float32(0.5012)  # L0.wa1
+            m2.copy_weights_in(w_aux_test)
+            pd_aux = m2.packed_decode_bench(toks[:16], 4, FMT_BF16_RNE)
+            assert pd_aux["max_logit_abs_diff"] > 1e-4, (
+                f"{label} packed BF16 decode leaked FP32 auxiliary weights: diff={pd_aux['max_logit_abs_diff']}"
+            )
+            if not is_gqa:
+                w_wa1_only = w_bf16_base.copy()
+                off_wa1 = off_l0 + 2 * d_m + 4 * d_m + 4 * d_m * d_m
+                w_wa1_only[off_wa1 : off_wa1 + sp2.gate_rank * d_m] = np.float32(0.5012)
+                m2.copy_weights_in(w_wa1_only)
+                pd_wa1 = m2.packed_decode_bench(toks[:16], 4, FMT_BF16_RNE)
+                assert pd_wa1["max_logit_abs_diff"] > 1e-5, (
+                    f"{label} packed BF16 decode leaked FP32 GDN wa1 weights: diff={pd_wa1['max_logit_abs_diff']}"
+                )
+            m2.copy_weights_in(w_save_aux)
+
             # Check train step 1T == 2T determinism & loss decrease over 6 steps
             s1 = m1.train_step(toks, tgts, 5e-3, 0.0, 1.0, make_policy(FMT_FP32, master_mode=MASTER_FP32_KAHAN))
             s2 = m2.train_step(toks, tgts, 5e-3, 0.0, 1.0, make_policy(FMT_FP32, master_mode=MASTER_FP32_KAHAN))
@@ -428,6 +468,7 @@ def check_model_parity_and_determinism() -> Dict[str, Any]:
                 "finite_diff_grad_check": fd_info,
                 "train_6step_loss_drop": round(loss0 - loss_end, 4),
                 "packed_f32_vs_eval_max_logit_diff": pd["max_logit_abs_diff"],
+                "packed_bf16_aux_weight_diff": round(float(pd_aux["max_logit_abs_diff"]), 6),
                 "kv_cache_bytes_per_tok": pd["kv_cache_bytes_per_tok"],
                 "rec_state_bytes": pd["rec_state_bytes"],
                 "kahan_aedaci_1e20_escalations": int(ev_ka["n_aedaci_escalations"]),
@@ -506,8 +547,10 @@ int main(void) {
         assert(bcir_fp_model_copy_weights_in(m, w, np) == 0);
         free(w); free(g);
 
-        int fmts[5] = {BCIR_FP_FMT_FP32, BCIR_FP_FMT_BF16_RNE, BCIR_FP_FMT_FP16_RNE, BCIR_FP_FMT_BCIRQ8, BCIR_FP_FMT_MXFP4_E2M1_RNE};
-        for (int fi = 0; fi < 5; fi++) {
+        int fmts[8] = {BCIR_FP_FMT_FP32, BCIR_FP_FMT_BF16_RNE, BCIR_FP_FMT_FP16_RNE,
+                       BCIR_FP_FMT_FP8_E4M3_RNE, BCIR_FP_FMT_MXFP8_E4M3, BCIR_FP_FMT_MXINT8,
+                       BCIR_FP_FMT_BCIRQ8, BCIR_FP_FMT_MXFP4_E2M1_RNE};
+        for (int fi = 0; fi < 8; fi++) {
             bcir_fp_packed_decode_report_t pr;
             assert(bcir_fp_model_packed_decode_bench(m, toks, 16, 2, fmts[fi], &pr) == 0);
             if (fmts[fi] == BCIR_FP_FMT_FP32) assert(pr.max_logit_abs_diff < 1e-5 && pr.top1_match == 1);

@@ -219,17 +219,17 @@ def make_fig3(s3: Dict[str, Any]) -> None:
     """Fig 3: 400M Full 17-Format PTQ Atlas vs FP64 Oracle & Per-Role Sensitivity + IWI5 Depth Scaling."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2), constrained_layout=True)
 
-    # Panel A: 400M 17-Format + Hetero + COMP-1 Pareto Curve (BPW vs KL_f64 & dCE)
+    # Panel A: 400M 17-Format + Hetero + COMP-1 Pareto Curve (BPW vs KL_f64 & Co-Gated P4)
     rows = [r for r in s3["format_sweep_400m"] if r["format"] != "FP64_Oracle"]
     bpws = [float(r["bpw"]) for r in rows]
     kls = [max(1e-10, float(r["kl_vs_f64"])) for r in rows]
-    p4 = [bool(r["p4_pass_004"]) for r in rows]
+    p4 = [bool(r["p4_cogated_pass"]) for r in rows]
 
     for r, b, k, ok in zip(rows, bpws, kls, p4):
         fmt = r["format"]
         is_special = fmt.startswith(("BCIR_FP", "COMP1"))
         marker = "D" if is_special else ("o" if ok else "X")
-        col = C_GREEN if (ok and not is_special) else (C_BLUE if is_special and ok else C_VERM)
+        col = C_GREEN if (ok and not is_special) else (C_BLUE if (is_special and ok) else (C_ORANGE if is_special else C_VERM))
         ax1.scatter(b, k, s=75 if is_special else 52, marker=marker, color=col, edgecolors="black", linewidth=0.7, zorder=4)
 
     # Annotate key formats cleanly with subtle leader arrows and zero overlap
@@ -262,16 +262,17 @@ def make_fig3(s3: Dict[str, Any]) -> None:
                 arrowprops=dict(arrowstyle="-", color="#999999", lw=0.6, shrinkA=0, shrinkB=3),
                 bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.85),
             )
+    ax1.axhline(0.01, color=C_GREY, linestyle=":", linewidth=0.9)
     ax1.set_yscale("log")
     ax1.set_xlabel("Effective Storage Precision (bits per weight)")
     ax1.set_ylabel("KL Divergence vs True IEEE FP64 Oracle (log scale)")
     ax1.set_xlim(0.2, 34.5)
     ax1.set_ylim(2e-11, 14.0)
     ax1.set_title("A. 405.1M 17-Format + Hetero + COMP-1 Atlas vs True FP64 Oracle")
-    ax1.scatter([], [], marker="o", color=C_GREEN, edgecolors="black", label="Uniform P4 PASS (ΔCE ≤ 0.04)")
-    ax1.scatter([], [], marker="D", color=C_BLUE, edgecolors="black", label="BCIR Role-Hetero / COMP-1+IWI5")
-    ax1.scatter([], [], marker="X", color=C_VERM, edgecolors="black", label="P4 FAIL (ΔCE > 0.04)")
-    ax1.legend(loc="lower left", frameon=True)
+    ax1.scatter([], [], marker="o", color=C_GREEN, edgecolors="black", label="Uniform P4 Co-Gated PASS (|ΔCE|≤0.04, KL≤0.01, top-1≥90%)")
+    ax1.scatter([], [], marker="D", color=C_ORANGE, edgecolors="black", label="BCIR Role-Hetero / COMP-1 PTQ (fails co-gated P4; QAT req.)")
+    ax1.scatter([], [], marker="X", color=C_VERM, edgecolors="black", label="Uniform P4 Co-Gated FAIL")
+    ax1.legend(loc="lower left", frameon=True, fontsize=7.2)
 
     # Panel B: Per-Role Per-Parameter Sensitivity at 405.1M (MXFP4 & COMP-1 normalized to MLP = 1.0x)
     roles = s3["role_sensitivity_400m"]

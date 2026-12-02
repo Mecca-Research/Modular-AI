@@ -50,6 +50,26 @@ CKPT_400M_PATH = Path("/tmp/arch7d_400m_trained.npy")
 S3_CACHE_JSON = RESULTS_DIR / ".stage3_partial_cache.json"
 S3_F64_NPY = Path("/tmp/stage3_logits_f64.npy")
 
+# Co-gated P4 contract thresholds: prevents logit-damping artifacts (lower CE + broken KL/top-1)
+# from passing as faithful quantized deployments.
+P4_MAX_ABS_DCE = 0.04
+P4_MAX_KL_F64 = 0.01
+P4_MIN_TOP1_AGREE = 0.90
+
+
+def p4_gate_flags(dce: float, kl_vs_f64: float, top1_agree: float, n_nonfinite: int) -> Dict[str, bool]:
+    ce_only = bool(dce <= P4_MAX_ABS_DCE and n_nonfinite == 0)
+    cogated = bool(
+        abs(dce) <= P4_MAX_ABS_DCE
+        and kl_vs_f64 <= P4_MAX_KL_F64
+        and top1_agree >= P4_MIN_TOP1_AGREE
+        and n_nonfinite == 0
+    )
+    return {
+        "p4_ce_only_pass": ce_only,
+        "p4_cogated_pass": cogated,
+    }
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -127,7 +147,7 @@ def main() -> None:
                     "rel_l2_logit_vs_f64": 0.0,
                     "kl_vs_f64": 0.0,
                     "top1_agree_f64": 1.0,
-                    "p4_pass_004": True,
+                    **p4_gate_flags(0.0, 0.0, 1.0, 0),
                     "n_overflow_clip": 0,
                     "n_underflow_zero": 0,
                     "n_subnormal": 0,
@@ -151,6 +171,7 @@ def main() -> None:
             dce = ev["ce"] - ce_f32_ref
             bpw = FMT_BPW[fmt]
             mib = (n_params * bpw / 8.0) / (1024.0 ** 2)
+            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], int(ev["n_nonfinite"]))
             row = {
                 "format": FMT_NAMES[fmt],
                 "bpw": bpw,
@@ -162,7 +183,7 @@ def main() -> None:
                 "rel_l2_logit_vs_f64": round(div["rel_l2_logit"], 6),
                 "kl_vs_f64": round(div["kl_vs_ref"], 8),
                 "top1_agree_f64": round(div["top1_agree"], 4),
-                "p4_pass_004": bool(dce <= 0.04 and ev["n_nonfinite"] == 0),
+                **gates,
                 "n_overflow_clip": int(ev["n_overflow_clip"]),
                 "n_underflow_zero": int(ev["n_underflow_zero"]),
                 "n_subnormal": int(ev["n_subnormal"]),
@@ -171,7 +192,9 @@ def main() -> None:
             print(
                 f"  {row['format']:16s} ({bpw:5.2f} bpw, {mib:6.1f} MiB): CE={row['test_ce_t128']:.5f} "
                 f"(dCE={row['delta_ce_vs_fp32']:+.5f}, PPL={row['test_ppl_t128']:.3f}) | "
-                f"KL_f64={row['kl_vs_f64']:.2e} top1={100*row['top1_agree_f64']:5.1f}% P4={'PASS' if row['p4_pass_004'] else 'FAIL'}"
+                f"KL_f64={row['kl_vs_f64']:.2e} top1={100*row['top1_agree_f64']:5.1f}% "
+                f"P4_cogated={'PASS' if row['p4_cogated_pass'] else 'FAIL'} "
+                f"(CE_only={'PASS' if row['p4_ce_only_pass'] else 'FAIL'})"
             )
 
         if args.part == "p1":
@@ -207,6 +230,7 @@ def main() -> None:
                 + m.mlp_params * FMT_BPW[pf]
             ) / n_params
             mib = (n_params * eff_bpw / 8.0) / (1024.0 ** 2)
+            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], int(ev["n_nonfinite"]))
             row = {
                 "format": hname,
                 "bpw": round(eff_bpw, 2),
@@ -218,7 +242,7 @@ def main() -> None:
                 "rel_l2_logit_vs_f64": round(div["rel_l2_logit"], 6),
                 "kl_vs_f64": round(div["kl_vs_ref"], 8),
                 "top1_agree_f64": round(div["top1_agree"], 4),
-                "p4_pass_004": bool(dce <= 0.04 and ev["n_nonfinite"] == 0),
+                **gates,
                 "n_overflow_clip": int(ev["n_overflow_clip"]),
                 "n_underflow_zero": int(ev["n_underflow_zero"]),
                 "n_subnormal": int(ev["n_subnormal"]),
@@ -227,7 +251,9 @@ def main() -> None:
             print(
                 f"  {hname:24s} ({eff_bpw:4.2f} bpw, {mib:5.1f} MiB): CE={row['test_ce_t128']:.5f} "
                 f"(dCE={row['delta_ce_vs_fp32']:+.5f}, PPL={row['test_ppl_t128']:.3f}) | "
-                f"KL_f64={row['kl_vs_f64']:.2e} P4={'PASS' if row['p4_pass_004'] else 'FAIL'}"
+                f"KL_f64={row['kl_vs_f64']:.2e} top1={100*row['top1_agree_f64']:5.1f}% "
+                f"P4_cogated={'PASS' if row['p4_cogated_pass'] else 'FAIL'} "
+                f"(CE_only={'PASS' if row['p4_ce_only_pass'] else 'FAIL'})"
             )
 
         # 4. COMP-1 Raw vs COMP-1 + Data-Free IWI5 Frobenius RMS Restoration at 20L 400M!
@@ -241,6 +267,7 @@ def main() -> None:
             dce = ev["ce"] - ce_f32_ref
             if not use_iwi5:
                 comp1_raw_dce = dce
+            gates = p4_gate_flags(dce, div["kl_vs_ref"], div["top1_agree"], int(ev["n_nonfinite"]))
             row = {
                 "format": cname,
                 "bpw": round(cinfo["eff_bpw"], 2),
@@ -252,7 +279,7 @@ def main() -> None:
                 "rel_l2_logit_vs_f64": round(div["rel_l2_logit"], 6),
                 "kl_vs_f64": round(div["kl_vs_ref"], 8),
                 "top1_agree_f64": round(div["top1_agree"], 4),
-                "p4_pass_004": bool(dce <= 0.04 and ev["n_nonfinite"] == 0),
+                **gates,
                 "n_overflow_clip": 0,
                 "n_underflow_zero": 0,
                 "n_subnormal": 0,
@@ -264,7 +291,8 @@ def main() -> None:
                 extra = f" | IWI5 FREE RECOVERY = {-rec:+.5f} nats ({100*rec/comp1_raw_dce:.1f}% of PTQ gap, mean_gamma={cinfo['mean_iwi5_gamma']:.4f})"
             print(
                 f"  {cname:22s} ({cinfo['eff_bpw']:.2f} bpw, {cinfo['comp1_mib']:.1f} MiB): "
-                f"CE={row['test_ce_t128']:.5f} (dCE={dce:+.5f}, PPL={row['test_ppl_t128']:.3f}){extra}"
+                f"CE={row['test_ce_t128']:.5f} (dCE={dce:+.5f}, PPL={row['test_ppl_t128']:.3f}) "
+                f"P4_cogated={'PASS' if row['p4_cogated_pass'] else 'FAIL'}{extra}"
             )
         # Restore exact FP32 weights
         m.copy_weights_in(w_fp32)
@@ -326,6 +354,11 @@ def main() -> None:
             "stage": "stage3_400m_ptq_and_sensitivity",
             "provenance": host_provenance(),
             "eval_target_sha256": eval_sha,
+            "p4_cogated_thresholds": {
+                "max_abs_delta_ce": P4_MAX_ABS_DCE,
+                "max_kl_vs_f64": P4_MAX_KL_F64,
+                "min_top1_agree_f64": P4_MIN_TOP1_AGREE,
+            },
             "fp64_oracle_t48": {
                 "ce": round(ev_f64["ce"], 6),
                 "ppl": round(ev_f64["ppl"], 4),
