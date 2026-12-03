@@ -275,6 +275,8 @@ int bcir_600m_verify_mxfp6_simd_vs_scalar(uint32_t *out_codepoint_diffs,
                                           uint32_t *out_matvec_bit_diffs,
                                           float *out_matvec_max_abs_diff);
 
+int bcir_600m_verify_kl_logspace(double *out_kl);
+
 int bcir_600m_model_packed_eval_p4(const bcir_600m_model_t *m,
                                    const uint32_t *tokens,
                                    const uint32_t *targets,

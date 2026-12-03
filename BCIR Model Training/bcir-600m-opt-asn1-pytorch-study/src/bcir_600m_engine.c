@@ -4032,11 +4032,19 @@ static void compute_logit_metrics(const float *ref, const float *cand, uint32_t 
         sr += exp((double)ref[i] - mr);
         sc += exp((double)cand[i] - mc);
     }
+    double log_zr = mr + log(sr);
+    double log_zc = mc + log(sc);
     double kl = 0.0;
     for (uint32_t i = 0; i < V; ++i) {
-        double pr = exp((double)ref[i] - mr) / sr;
-        double pc = exp((double)cand[i] - mc) / sc;
-        if (pr > 1e-30 && pc > 1e-30) kl += pr * log(pr / pc);
+        double lr = (double)ref[i] - log_zr;
+        double lc = (double)cand[i] - log_zc;
+        double pr = exp(lr);
+        if (pr > 0.0) {
+            kl += pr * (lr - lc);
+        }
+    }
+    if (kl < 0.0 && kl > -1e-12) {
+        kl = 0.0;
     }
     *max_abs = ma;
     *rel_l2 = (r2 > 0.0) ? sqrt(d2 / r2) : 0.0;
@@ -4649,4 +4657,17 @@ int bcir_600m_model_packed_eval_p4(const bcir_600m_model_t *m,
     free(all_ref);
     free(cur_logits);
     return 0;
+}
+
+int bcir_600m_verify_kl_logspace(double *out_kl) {
+    const float ref[3] = { 1.0f, 0.0f, -4.0f };
+    const float cand[3] = { 1.0f, 0.0f, -104.0f };
+    double ma = 0.0, rl2 = 0.0, kl = 0.0;
+    int t1 = 0;
+    uint64_t nf = 0U;
+    compute_logit_metrics(ref, cand, 3U, &ma, &rl2, &kl, &t1, &nf);
+    if (out_kl != NULL) {
+        *out_kl = kl;
+    }
+    return (nf == 0U && t1 == 1 && kl > 0.48 && kl < 0.49) ? 0 : -1;
 }

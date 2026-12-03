@@ -257,19 +257,39 @@ BCIR_CPP_UNITS = [
 _LIB_CACHE: dict[str, ctypes.CDLL] = {}
 
 
+def _collect_build_deps() -> tuple[list[Path], list[Path]]:
+    study_srcs = [
+        SRC_DIR / "bcir_600m_engine.c",
+        SRC_DIR / "m600codec.c",
+        SRC_DIR / "bcir_600m_solvers.cpp",
+    ]
+    bcir_srcs = (
+        [BCIR_ROOT / "runtime" / "c" / f for f in BCIR_C_UNITS]
+        + [BCIR_ROOT / "runtime" / "cpp" / f for f in BCIR_CPP_UNITS]
+    )
+    hdrs: list[Path] = []
+    for d in (SRC_DIR, BCIR_ROOT / "runtime" / "c", BCIR_ROOT / "runtime" / "cpp"):
+        if d.is_dir():
+            hdrs.extend(sorted(p for p in d.iterdir() if p.is_file() and p.suffix in (".h", ".hpp")))
+    return study_srcs + bcir_srcs, hdrs
+
+
+def _build_fingerprint(cflags: list[str], cxxflags: list[str], srcs: list[Path], hdrs: list[Path]) -> str:
+    h = hashlib.sha256()
+    h.update(f"bcir_root={BCIR_ROOT}\n".encode())
+    h.update(("cflags=" + " ".join(cflags) + "\n").encode())
+    h.update(("cxxflags=" + " ".join(cxxflags) + "\n").encode())
+    for p in sorted(set(srcs + hdrs)):
+        st = p.stat()
+        h.update(f"{p.resolve()}|{st.st_size}|{st.st_mtime_ns}\n".encode())
+    return h.hexdigest()
+
+
 def build_native_lib(force: bool = False) -> Path:
     build_dir = Path("/tmp/build600m")
     build_dir.mkdir(parents=True, exist_ok=True)
     so_path = build_dir / "libbcir_600m.so"
-    if so_path.exists() and not force:
-        src_mtime = max(
-            (SRC_DIR / "bcir_600m_engine.c").stat().st_mtime,
-            (SRC_DIR / "bcir_600m_engine.h").stat().st_mtime,
-            (SRC_DIR / "bcir_600m_solvers.cpp").stat().st_mtime,
-            (SRC_DIR / "m600codec.c").stat().st_mtime,
-        )
-        if so_path.stat().st_mtime >= src_mtime:
-            return so_path
+    state_path = build_dir / ".build_state.json"
 
     cflags = [
         "-std=c11", "-O3", "-fPIC", "-mavx2", "-mfma", "-mf16c", "-mpclmul",
@@ -284,36 +304,82 @@ def build_native_lib(force: bool = False) -> Path:
         f"-I{SRC_DIR}",
     ]
 
+    all_srcs, all_hdrs = _collect_build_deps()
+    fp = _build_fingerprint(cflags, cxxflags, all_srcs, all_hdrs)
+    max_hdr_ns = max((p.stat().st_mtime_ns for p in all_hdrs), default=0)
+
+    prev_state: dict = {}
+    if state_path.exists():
+        try:
+            prev_state = json.loads(state_path.read_text())
+        except Exception:
+            prev_state = {}
+
+    if (
+        so_path.exists()
+        and not force
+        and prev_state.get("fingerprint") == fp
+        and prev_state.get("bcir_root") == str(BCIR_ROOT)
+    ):
+        return so_path
+
+    # Invalidate cached objects if BCIR_ROOT, flags, or any header changed
+    hdr_fp = hashlib.sha256(
+        "\n".join(f"{p.resolve()}|{p.stat().st_size}|{p.stat().st_mtime_ns}" for p in sorted(all_hdrs)).encode()
+    ).hexdigest()
+    rebuild_all = (
+        force
+        or prev_state.get("bcir_root") != str(BCIR_ROOT)
+        or prev_state.get("hdr_fp") != hdr_fp
+        or prev_state.get("cflags") != cflags
+        or prev_state.get("cxxflags") != cxxflags
+    )
+
+    def _compile_if_needed(cmd_prefix: list[str], src: Path, obj: Path) -> None:
+        if rebuild_all or not obj.exists():
+            subprocess.check_call([*cmd_prefix, "-c", str(src), "-o", str(obj)])
+            return
+        obj_ns = obj.stat().st_mtime_ns
+        if obj_ns < src.stat().st_mtime_ns or obj_ns < max_hdr_ns:
+            subprocess.check_call([*cmd_prefix, "-c", str(src), "-o", str(obj)])
+
     objs = []
     # Study sources with strict -Werror
     o_eng = build_dir / "bcir_600m_engine.o"
-    subprocess.check_call(["gcc", *cflags, "-Wall", "-Wextra", "-Wpedantic", "-Werror",
-                           "-c", str(SRC_DIR / "bcir_600m_engine.c"), "-o", str(o_eng)])
+    _compile_if_needed(["gcc", *cflags, "-Wall", "-Wextra", "-Wpedantic", "-Werror"],
+                       SRC_DIR / "bcir_600m_engine.c", o_eng)
     objs.append(str(o_eng))
 
     o_cod = build_dir / "m600codec.o"
-    subprocess.check_call(["gcc", *cflags, "-Wall", "-Wextra", "-Werror",
-                           "-c", str(SRC_DIR / "m600codec.c"), "-o", str(o_cod)])
+    _compile_if_needed(["gcc", *cflags, "-Wall", "-Wextra", "-Werror"],
+                       SRC_DIR / "m600codec.c", o_cod)
     objs.append(str(o_cod))
 
     o_sol = build_dir / "bcir_600m_solvers.o"
-    subprocess.check_call(["g++", *cxxflags, "-Wall", "-Wextra", "-Wpedantic", "-Werror",
-                           "-c", str(SRC_DIR / "bcir_600m_solvers.cpp"), "-o", str(o_sol)])
+    _compile_if_needed(["g++", *cxxflags, "-Wall", "-Wextra", "-Wpedantic", "-Werror"],
+                       SRC_DIR / "bcir_600m_solvers.cpp", o_sol)
     objs.append(str(o_sol))
 
     for f in BCIR_C_UNITS:
+        src = BCIR_ROOT / "runtime" / "c" / f
         o = build_dir / f"{Path(f).stem}.o"
-        if not o.exists() or force:
-            subprocess.check_call(["gcc", *cflags, "-c", str(BCIR_ROOT / "runtime" / "c" / f), "-o", str(o)])
+        _compile_if_needed(["gcc", *cflags], src, o)
         objs.append(str(o))
 
     for f in BCIR_CPP_UNITS:
+        src = BCIR_ROOT / "runtime" / "cpp" / f
         o = build_dir / f"{Path(f).stem}.o"
-        if not o.exists() or force:
-            subprocess.check_call(["g++", *cxxflags, "-c", str(BCIR_ROOT / "runtime" / "cpp" / f), "-o", str(o)])
+        _compile_if_needed(["g++", *cxxflags], src, o)
         objs.append(str(o))
 
     subprocess.check_call(["g++", "-shared", "-pthread", *objs, "-o", str(so_path), "-lm"])
+    state_path.write_text(json.dumps({
+        "fingerprint": fp,
+        "bcir_root": str(BCIR_ROOT),
+        "hdr_fp": hdr_fp,
+        "cflags": cflags,
+        "cxxflags": cxxflags,
+    }, indent=2))
     return so_path
 
 
@@ -415,6 +481,9 @@ def get_lib(force: bool = False) -> ctypes.CDLL:
         ctypes.POINTER(ctypes.c_float),
     ]
     lib.bcir_600m_verify_mxfp6_simd_vs_scalar.restype = ctypes.c_int
+
+    lib.bcir_600m_verify_kl_logspace.argtypes = [ctypes.POINTER(ctypes.c_double)]
+    lib.bcir_600m_verify_kl_logspace.restype = ctypes.c_int
 
     lib.bcir_600m_model_packed_eval_p4.argtypes = [
         ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32,

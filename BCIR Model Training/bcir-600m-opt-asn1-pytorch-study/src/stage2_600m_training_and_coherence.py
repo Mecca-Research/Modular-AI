@@ -744,10 +744,7 @@ def run_part_asn1() -> dict:
     return out
 
 
-def run_part_pytorch() -> dict:
-    t_part = time.perf_counter()
-    torch.set_num_threads(2)
-    ctx = _load_stage2_context()
+def _run_pytorch_dense_600m(ctx: dict) -> tuple[dict, list[dict], list[dict], list[dict], list[dict]]:
     lib = ctx["lib"]; tok_bytes = ctx["tok_bytes"]; bpt = ctx["bpt"]
     train_pool = ctx["train_pool"]; val_pool = ctx["val_pool"]
     T_TRAIN = ctx["T_TRAIN"]; WALL_BUDGET_S = ctx["WALL_BUDGET_S"]
@@ -772,6 +769,7 @@ def run_part_pytorch() -> dict:
         loss.backward()
         dt_ms = (time.perf_counter() - t0) * 1000.0
         opt_pt.zero_grad(set_to_none=True)
+        del loss, inp_t, tgt_t
         tps = Tc / (dt_ms * 1e-3)
         gfl = (8.0 * pt_n * Tc) / (dt_ms * 1e6)
         ctx_sweep_rows.append({
@@ -805,6 +803,9 @@ def run_part_pytorch() -> dict:
         loss.backward()
         gn = float(torch.nn.utils.clip_grad_norm_(pt_m.parameters(), 1.0).item())
         opt_pt.step()
+        opt_pt.zero_grad(set_to_none=True)
+        loss_val = float(loss.item())
+        del logits, loss, inp_t, tgt_t
         dt_ms = (time.perf_counter() - t0) * 1000.0
         tps = T_TRAIN / (dt_ms * 1e-3)
         gfl = (8.0 * pt_n * T_TRAIN) / (dt_ms * 1e6)
@@ -814,11 +815,11 @@ def run_part_pytorch() -> dict:
         step_tps_pt.append(tps)
         traj_rows.append({
             "model": "PyTorch-600M", "step": steps_pt, "tokens_seen": steps_pt * T_TRAIN,
-            "cum_wall_s": elapsed_pt, "lr": lr, "train_loss": float(loss.item()),
+            "cum_wall_s": elapsed_pt, "lr": lr, "train_loss": loss_val,
             "grad_norm": gn, "step_ms": dt_ms, "train_tok_per_s": tps, "gflops": gfl,
             "k1_skip_frac": 0.0, "expert_load_cv": 0.0,
         })
-        print(f"    step {steps_pt:2d} ({elapsed_pt:5.1f}s): loss={loss.item():.4f}, {tps:.1f} tok/s, gnorm={gn:.3f}", flush=True)
+        print(f"    step {steps_pt:2d} ({elapsed_pt:5.1f}s): loss={loss_val:.4f}, {tps:.1f} tok/s, gnorm={gn:.3f}", flush=True)
         if steps_pt == EQ_TOK_STEPS:
             val_eqtok_pt = eval_pytorch_heldout(pt_m, val_pool, n_windows=6, T=T_TRAIN, bpt=bpt)
             print(f"    -> EqTok({steps_pt*T_TRAIN} tok) Val: CE={val_eqtok_pt['val_ce']:.4f}, PPL={val_eqtok_pt['val_ppl']:.1f}, Top1={100*val_eqtok_pt['val_top1']:.2f}%", flush=True)
@@ -888,10 +889,11 @@ def run_part_pytorch() -> dict:
         "dfa_compliance_pct": 0.0,
         "peak_rss_mib": peak_rss_mib(),
     }
+    return summary_row, ctx_sweep_rows, traj_rows, gen_samples, mqar_pt
 
-    del opt_pt, pt_m
-    gc.collect()
 
+def _run_pytorch_moe_ctrl(ctx: dict) -> float:
+    T_TRAIN = ctx["T_TRAIN"]; PEAK_LR = ctx["PEAK_LR"]; train_batches = ctx["train_batches"]
     print("  --- [Control] PyTorch-MoE-600M Training Throughput Reference (3 steps @ T=256) ---", flush=True)
     torch.manual_seed(42)
     pt_moe = PyTorchMoE600M(vocab=4096, d=1024, layers=24, heads=16, kv_heads=4,
@@ -909,10 +911,23 @@ def run_part_pytorch() -> dict:
         loss.backward()
         torch.nn.utils.clip_grad_norm_(pt_moe.parameters(), 1.0)
         opt_pm.step()
+        opt_pm.zero_grad(set_to_none=True)
+        loss_val = float(loss.item())
+        del loss, inp_t, tgt_t
         dt_ms = (time.perf_counter() - t0) * 1000.0
         pm_tps.append(T_TRAIN / (dt_ms * 1e-3))
-        print(f"    PyTorch-MoE step {step+1}: {pm_tps[-1]:.1f} train tok/s ({dt_ms/1000:.2f} s/step, loss={loss.item():.4f})", flush=True)
-    del opt_pm, pt_moe
+        print(f"    PyTorch-MoE step {step+1}: {pm_tps[-1]:.1f} train tok/s ({dt_ms/1000:.2f} s/step, loss={loss_val:.4f})", flush=True)
+    return float(np.mean(pm_tps))
+
+
+def run_part_pytorch() -> dict:
+    t_part = time.perf_counter()
+    torch.set_num_threads(2)
+    ctx = _load_stage2_context()
+
+    summary_row, ctx_sweep_rows, traj_rows, gen_samples, mqar_pt = _run_pytorch_dense_600m(ctx)
+    gc.collect()
+    pm_mean_tps = _run_pytorch_moe_ctrl(ctx)
     gc.collect()
 
     out = {
@@ -923,7 +938,7 @@ def run_part_pytorch() -> dict:
         "traj_rows": traj_rows,
         "generation_samples": gen_samples,
         "mqar": mqar_pt,
-        "pytorch_moe_train_tok_per_s_ctrl": float(np.mean(pm_tps)),
+        "pytorch_moe_train_tok_per_s_ctrl": pm_mean_tps,
     }
     (RESULTS_DIR / "_stage2_part_pytorch.json").write_text(json.dumps(out, indent=2))
     print(f"=== Stage 2 [part=pytorch] COMPLETE in {out['wall_s']:.1f} s (peak RSS {out['peak_rss_mib']:.1f} MiB) ===", flush=True)

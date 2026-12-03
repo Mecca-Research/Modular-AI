@@ -344,6 +344,8 @@ int main(void) {
     float mv_max = 99.0f;
     assert(bcir_600m_verify_mxfp6_simd_vs_scalar(&cp_diffs, &mv_bits, &mv_max) == 0);
     assert(cp_diffs == 0U && mv_bits == 0U && mv_max == 0.0f);
+    double kl_tail = 0.0;
+    assert(bcir_600m_verify_kl_logspace(&kl_tail) == 0 && kl_tail > 0.48 && kl_tail < 0.49);
 
     bcir_600m_spec_t sp = { 64, 4, 4, 2, 32, 8, 8, 64, 32, 4, 2, 64, 0, 7, 2 };
     bcir_600m_model_t *m = bcir_600m_model_create(&sp, 1);
@@ -469,6 +471,11 @@ def main() -> None:
     mxfp6_res = check_mxfp6_simd_vs_scalar(lib)
     print(f"  MXFP6_E2M3 AVX2 vs scalar verified: 64/64 codepoints exact, 67x128 matvec bit_diffs={mxfp6_res['matvec_bit_diffs']}, max_abs={mxfp6_res['matvec_max_abs_diff']:.2e}")
 
+    kl_tail = ctypes.c_double(0.0)
+    rc_kl = lib.bcir_600m_verify_kl_logspace(ctypes.byref(kl_tail))
+    assert rc_kl == 0 and 0.48 < kl_tail.value < 0.49, f"Log-space KL check failed: rc={rc_kl}, kl={kl_tail.value}"
+    print(f"  Exact log-space KL tail-drop check verified: kl([1,0,-4] || [1,0,-104]) = {kl_tail.value:.6f}")
+
     pt_mask_res = check_pytorch_cached_causal_mask()
     print(f"  PyTorch cached causal-mask verified: Dense max_diff={pt_mask_res['PyTorchDense600M_Mini']['max_abs_diff']:.2e}, "
           f"MoE max_diff={pt_mask_res['PyTorchMoE600M_Mini']['max_abs_diff']:.2e}")
@@ -501,6 +508,7 @@ def main() -> None:
         "btks_native_windows_t256": int(n_win.value),
         "asn1_ecn_law_a3": asn1_res,
         "mxfp6_simd_vs_scalar": mxfp6_res,
+        "kl_logspace_tail_drop": {"ref": [1.0, 0.0, -4.0], "cand": [1.0, 0.0, -104.0], "kl": float(kl_tail.value), "passed": True},
         "pytorch_cached_causal_mask": pt_mask_res,
         "exact_ad": {"arch7d_moe": ad_moe, "gqa": ad_gqa},
         "determinism_and_packed_decode": det_res,

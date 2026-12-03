@@ -1,7 +1,7 @@
 {
   "study": "bcir-600m-opt-asn1-pytorch-study",
   "file_count": 31,
-  "total_bytes": 3351811,
+  "total_bytes": 3356081,
   "files": [
     {
       "path": "schemas/BCIR-Model600M-WeightBlock.ecn",
@@ -15,13 +15,13 @@
     },
     {
       "path": "src/bcir_600m_engine.c",
-      "bytes": 209854,
-      "sha256": "26ef6d93c326d718b090d110ca928b5fbd2eb84b4c418dbbbb13ed4e4cc26c9b"
+      "bytes": 210427,
+      "sha256": "c060ee1085fd5e0aa4ce92418ade4a2acbcaaaff4863b4254ada63e9a4ea944c"
     },
     {
       "path": "src/bcir_600m_engine.h",
-      "bytes": 13154,
-      "sha256": "44986ea1d61bd0f51dfd74251459965ba88ee36b6f9a0f12b2a7b174a34c8b28"
+      "bytes": 13205,
+      "sha256": "fa955b3ef4146ea6bf3cdc9137c4ae949e90443b92ffb71010d8af13f2253b58"
     },
     {
       "path": "src/bcir_600m_solvers.cpp",
@@ -30,8 +30,8 @@
     },
     {
       "path": "src/common_600m.py",
-      "bytes": 28228,
-      "sha256": "ca74018efb69156038461956eb1e6f9e4211f480743d5c1516019e096739084b"
+      "bytes": 30608,
+      "sha256": "ff2e5cf56ed160222e3fb6b02f376673f8f2cb689ca9f367062bfdd9d3bbf74b"
     },
     {
       "path": "src/generate_figures_and_manifest.py",
@@ -55,8 +55,8 @@
     },
     {
       "path": "src/stage0_build_corpus_and_verify.py",
-      "bytes": 23167,
-      "sha256": "ab84ae2fe24cc248aff887f4963481c1904e5c5264145f61c6db5663d8f0e7e9"
+      "bytes": 23748,
+      "sha256": "2e3be1b2c956ab62162d89c49e30fb515afb07655b08fff0f03fb54679d06898"
     },
     {
       "path": "src/stage1_600m_atlas_solvers_and_throughput.py",
@@ -65,8 +65,8 @@
     },
     {
       "path": "src/stage2_600m_training_and_coherence.py",
-      "bytes": 46576,
-      "sha256": "5d68f43e23df84ffb7d53002a0ad7cb33689ea714bc17f0b471dcc22bfe39cd5"
+      "bytes": 47261,
+      "sha256": "1f975e769c5c0b6115fee1f98a3feba9b1ee9d7c14cd2b6eee38e63afee2732a"
     },
     {
       "path": "results/stage0_gate0_verify.json",
