@@ -17,7 +17,7 @@ Direct hardware probing (`lscpu`, `/sys/devices/system/cpu/cpu0/cache`, `/proc/m
 | **AVX-512 / AMX / SHA-NI** | **`AVX-512 = False`, `AMX = False`, `SHA-NI = False`** | Strictly worked within `AVX2+FMA+F16C+PCLMULQDQ` + 2-thread determinism |
 | **Cache Hierarchy** | `L1d = 32 KiB`, `L1i = 32 KiB`, `L2 = 256 KiB`, **`L3 = 45.0 MiB` (`46080K`)** | `45 MiB` L3 holds 600M active layer weights + 64-slot HAM cache |
 | **Physical RAM** | **`7.77 GiB`** (`8,342 MiB` MemTotal) | Forces memory-budget discipline (`PyTorch AdamW` 9.3 GiB OOMs) |
-| **Tier 3 Disk / Storage** | `585.5 MB/s` cold seq (`POSIX_FADV_DONTNEED`), `1.58 ms` median random `675 KiB` shard read | Immutable `SHA-256` + `PCLMULQDQ` `CRC-32` expert shard pool |
+| **Tier 3 Disk / Storage** | `661.2 MB/s` cold seq (`POSIX_FADV_DONTNEED`), `1.55 ms` median random `675 KiB` shard read | Immutable `SHA-256` + `PCLMULQDQ` `CRC-32` expert shard pool |
 | **Toolchains** | GCC `13.3` (`-O3 -mavx2 -mfma -mf16c -mpclmul -ffp-contract=off -Wall -Wextra -Wpedantic -Werror`), Clang `23.1.6` (`-fsanitize=address,leak,undefined`), `PyTorch 2.15.0+cpu` (`oneDNN/MKL`) | Links **21 production BCIR C11/C++23 units** (`bcir_shard_manifest.c` + `bcir_control_plane.c` added) |
 
 ---
@@ -27,10 +27,10 @@ Direct hardware probing (`lscpu`, `/sys/devices/system/cpu/cpu0/cache`, `/proc/m
 | Metric (`V = 4,096` native `bcir_bpe.c`, `2.554` UTF-8 B/tok) | `PyTorch-600M` (Dense GQA, FP32 MKL) | `PyTorch-MoE-600M` (Control, FP32 MKL) | `BCIR-Dense-600M` (Control, C11 AVX2) | `BCIR-Opt-600M` (Arch7d-MoE, C11) | `BCIR-ASN1-600M` (Arch7d-MoE + ASN.1) | Best Gain vs `PyTorch-600M` |
 |---|---:|---:|---:|---:|---:|---:|
 | **Total / Active Parameters** | `608.4M / 608.4M` | `571.9M / 175.6M` | `608.4M / 608.4M` | `604.9M / 204.3M` | `604.9M / 184.8M` *(dyn-K)* | `3.29×` less active |
-| **Deploy Weight Footprint (MiB)** | `2,320.8 MiB` | `2,181.7 MiB` | `475.1 MiB` *(het)* | `384.9 MiB` | **`364.7 MiB`** *(HAM 64-slot: `154 MiB`)* | **`6.36×` smaller** (`15.1×` w/ HAM) |
-| **Active Read / Token (MiB/tok)** | `2,332.8 MiB` | `681.7 MiB` | `475.1 MiB` | `164.4 MiB` | **`134.4 MiB`** *(L3 `B=8`: `18.0 MiB`)* | **`17.36×` less DRAM** |
+| **Deploy Weight Footprint (MiB)** | `2,320.8 MiB` | `2,181.7 MiB` | `475.1 MiB` *(het)* | `384.9 MiB` | **`364.7 MiB`** *(HAM 64-slot proj. packed: `162.2 MiB`)* | **`6.36×` smaller** (`14.3×` w/ HAM) |
+| **Active Read / Token (MiB/tok)** | `2,332.8 MiB` | `681.7 MiB` | `475.1 MiB` | `164.3 MiB` *(L3 `B=8`: `39.5`)* | **`136.9 MiB`** *(L3 `B=8` exact distinct-exp: **`33.4 MiB`**)* | **`17.0×` less DRAM** (`B=1`) |
 | **Autoregressive Decode (`B = 1`)** | `7.26 tok/s` *(Dyn QINT8: `13.42`)* | `15.53 tok/s` | `15.81 tok/s` *(FP32: `9.41`)* | `38.86 tok/s` | **`41.46 tok/s`** *(trained P4: **`40.81`**)* | **`5.71×`** (`3.09×` vs QINT8) |
-| **Tier 1 `L3–L1` Batch Decode (`B = 8`)** | — | — | — | `50.27 tok/s` *(0 bit diffs)* | **`53.95 tok/s` (`0` bit diffs vs `B=1`)** | **`7.43×`** vs `PyTorch-600M` |
+| **Tier 1 `L3–L1` Batch Decode (`B = 4 / 8`)** | — | — | — | `40.79 /` **`55.71 tok/s`** *(0 bit diffs)* | **`55.46 / 54.71 tok/s`** *(0 bit diffs vs `B=1`)* | **`7.64×–7.67×`** vs `PyTorch-600M` |
 | **Decode @ `T = 4,096` Context** | `1.29 tok/s` | `5.43 tok/s` | — | `18.57 tok/s` | **`21.08 tok/s`** | **`16.34×` faster** |
 | **Decode @ `T = 16,384` Context** | `0.32 tok/s` (`3,089 MiB`) | — | — | `8.42 tok/s` (`444 MiB`) | **`8.53 tok/s` (`424 MiB`)** | **`26.66×` faster** (`7.3×` less RAM) |
 | **Decode @ `T = 131,072` (128K!)** | *Exceeds `7.8 GiB`* (`8,465 MiB`) | *Exceeds `7.8 GiB`* (`8,326 MiB`) | — | `1.26 tok/s` (`821.8 MiB`) | **`1.27 tok/s` (`801.5 MiB`)** | **`10.56×` smaller** |
@@ -67,18 +67,20 @@ Direct hardware probing (`lscpu`, `/sys/devices/system/cpu/cpu0/cache`, `/proc/m
 ### 3.3 Target (3): 3-Tier `BCIR-HAM` Sharding/Caching, `L3–L1` Hotpath Batch Decode, `BSHM` v0 & `TMSAO` Basis
 
 - **Live 3-Tier `HAM` Sharded Decode (`BCIR-ASN1-600M`, `384` `UPER-Q4` experts = `243.0 MiB` on Tier 3 Disk, `POSIX_FADV_DONTNEED`, `SHA-256` + `PCLMULQDQ` `CRC-32`, `0` bit diffs vs All-in-RAM & `R11 data_gen` epoch invalidation verified on all 19 configs — `results/stage3_ham_sharding_sweep.csv`):**
-  - `All_In_RAM` ceiling (`243.0 MiB` experts): **`40.66 tok/s`** (`24.6 ms/tok`, `io = 0.0 ms`).
-  - `NoCache_ColdDisk` (`0` slots): **`11.41 tok/s`** (`87.6 ms/tok`, `io = 59.0 ms`).
-  - **Scan-Thrashing Cliff (`32` slots = `20.2 MiB` = `8.3%` of disk pool, `< L × k_avg`):** `HAM_LRU` collapses to **`0.0%` hit / `10.65 tok/s`**, whereas scan-resistant **`HAM_LFU_HotPin` achieves `71.5%` hit and `22.42 tok/s` (`2.11×` faster than LRU, `1.96×` faster than cold disk)**!
-  - **Working-Set Knee (`64` slots = `40.5 MiB` = `16.7%` of disk pool, fits inside `45 MiB` L3!):** **`HAM_LRU` reaches `99.4%` hit and `40.98 tok/s` (`io = 0.5 ms`) — matching `All_In_RAM` (`40.66 tok/s`) while shrinking resident expert RAM `6.0×` (`243 → 40.5 MiB`, total resident model `154 MiB`)**!
-  - **2-vCPU Async Prefetcher Finding:** `HAM_Lookahead_Prefetch` cuts I/O stalls to `0.0–0.8 ms`, but spawning a 3rd userspace `pthread` on a 2-vCPU host steals cycles from the 2 AVX2 compute workers (`comp` `24.5 → 33.2–36.0 ms/tok`), directly motivating **zero-thread `io_uring`/DMA completion queues (`HAM-UPG-3`)** for small-core edge CPUs.
-  - **Uniform-Routing Control (`zipf_domain_trace = 0`):** `64` slots achieves `10.1%` (`LRU`, `12.48 tok/s`) / `16.6%` (`LFU_HotPin`, `13.22 tok/s`), and `144` slots achieves `40.5%` (`13.94 tok/s`), honestly bounding HAM's benefit to domain-local/Zipfian routing.
-- **Tier 1 `L3–L1` Hotpath Multi-Token Batch Decode (`results/stage3_l3_hotpath_batch.csv`, raw `bit_diffs_vs_b1 == 0`):**
-  - `BCIR-ASN1-600M`: `41.17 tok/s (B=1, 144 MiB/tok)` → `47.59 (B=2)` → `52.51 (B=4, 36 MiB/tok)` → **`53.95 tok/s (B=8, 18 MiB/tok, 7.43× PyTorch-600M)`**!
-  - `BCIR-Opt-600M`: `40.37 (B=1)` → `49.01 (B=2)` → `51.31 (B=4)` → `50.27 tok/s (B=8, 1.45× direct)`.
+  - *Memory accounting discipline:* In every bounded-cache / disk-backed HAM run (`packed_experts_freed_before_timing = 1`), all `384` packed expert payloads (`243.0 MiB`) are physically `free()`d and nulled before creating the bounded Tier 2 cache and timing decode. Because the multi-config benchmark harness retains the caller's FP32 parent model across sweep points to avoid rebuilding 2.4 GiB weights 19 times, `projected_packed_serving_mib` (`backbone_l3_mib + ram_cache_mib`) reports the standalone packed serving footprint rather than total harness process RSS.
+  - `All_In_RAM` ceiling (`384` slots / `243.0 MiB` experts, `364.65 MiB` packed serving): **`41.26 tok/s`** (`24.2 ms/tok`, `io = 0.0 ms`).
+  - `NoCache_ColdDisk` (`0` slots / `121.65 MiB` backbone): **`11.13 tok/s`** (`89.9 ms/tok`, `io = 62.1 ms`).
+  - **Scan-Thrashing Cliff (`32` slots = `20.2 MiB` = `8.3%` of disk pool, `< L × k_avg`):** `HAM_LRU` collapses to **`0.0%` hit / `10.32 tok/s`**, whereas scan-resistant **`HAM_LFU_HotPin` achieves `71.6%` hit and `20.43 tok/s` (`1.98×` faster than LRU, `1.84×` faster than cold disk)**!
+  - **Working-Set Knee (`64` slots = `40.5 MiB` = `16.7%` of disk pool, fits inside `45 MiB` L3!):** **`HAM_LRU` reaches `99.5%` hit (`3` misses in 16 steps) and `40.40 tok/s` (`io = 0.2 ms`)** (`HAM_LFU_HotPin`: `99.5%` hit, `39.25 tok/s`) — achieving **`97.9%` of `All_In_RAM` (`41.26 tok/s`)** while shrinking packed expert RAM **`6.0×`** (`243.0 → 40.5 MiB`, projected standalone packed serving footprint `162.15 MiB` vs `364.65 MiB`)!
+  - **2-vCPU Async Prefetcher Finding:** `HAM_Lookahead_Prefetch` keeps I/O stalls at `0.2 ms`, but spawning a 3rd userspace `pthread` on a 2-vCPU host steals cycles from the 2 AVX2 compute workers (`comp` `24.2 → 33.7–35.8 ms/tok`, `27.8–29.4 tok/s`), directly motivating **zero-thread `io_uring`/DMA completion queues (`HAM-UPG-3`)** for small-core edge CPUs.
+  - **Uniform-Routing Control (`zipf_domain_trace = 0`):** `64` slots achieves `10.1%` (`LRU`, `11.57 tok/s`) / `16.7%` (`LFU_HotPin`, `11.23 tok/s`), and `144` slots achieves `40.5%` (`14.27 tok/s`), honestly bounding HAM's benefit to domain-local/Zipfian routing.
+- **Tier 1 `L3–L1` Hotpath Multi-Token Batch Decode (`results/stage3_l3_hotpath_batch.csv`, raw `bit_diffs_vs_b1 == 0`, exact shared backbone + per-token MLA `wkv_b` + distinct selected routed experts per batch):**
+  - `BCIR-ASN1-600M`: `41.77 tok/s (B=1, 136.9 MiB/tok)` → `46.87 (B=2, batch 160.2 MiB = 80.1 MiB/tok)` → **`55.46 (B=4, batch 203.1 MiB = 50.8 MiB/tok, 1.41× direct, 7.64× PyTorch-600M)`** → `54.71 tok/s (B=8, batch 267.4 MiB = 33.4 MiB/tok < 45 MiB L3, 1.32× direct)`.
+  - `BCIR-Opt-600M`: `38.27 (B=1, 164.3 MiB/tok)` → `39.19 (B=2, 97.1 MiB/tok)` → `40.79 (B=4, 60.9 MiB/tok)` → **`55.71 tok/s (B=8, batch 316.3 MiB = 39.5 MiB/tok < 45 MiB L3, 1.42× direct, 7.67× PyTorch-600M)`**.
+  - *Why distinct-expert accounting matters:* With disjoint token streams at `B = 8`, shared layers (`~100.3 MiB`) amortize `8×`, while disjoint routing activates `~9.3` distinct experts/layer (`~141.5 MiB`) for `BCIR-ASN1` (`33.4 MiB/tok`, not `137 / 8`) and `~12` distinct experts/layer for `BCIR-Opt` (`39.5 MiB/tok`).
 - **Compiler Lowering, `BSHM` v0 Sharding, 5-Level `bcir_io_roofline` & Honest `TMSAO-1..4` Ledger (`results/stage3_ham_5level_roofline.csv`):**
-  - Lowered a full 24-layer `BCIR-ASN1-600M` `HAMWorkload` (`72` resources, `72` accesses) through `bcir.kbcir.ham.lower_ham_workload()` → **`359` verified actions (`0` `verify_ham_plan()` errors)** → canonical `75,401 B` `StreamPack v4` → cut into `4` freestanding `BSHM` v0 shards (`bcir_shard_manifest.c`) in `4.68 ms`, reassembled **byte-identically** in `3.19 ms`, and **refused 1-bit tamper (`tamper_refused = True`)**.
-  - **5-Level `bcir_io_roofline`:** Shows `B = 1` All-in-RAM (`136.3 tok/s` ceiling) is `DRAM_18GBs`-bound (`7.34 ms`), `B = 2/4/8` L3-Hotpath (`191.2 tok/s`) shifts into `Compute_AVX2_FMA`-bound (`dram = 0.00 ms` at `B = 4, 8`), `HAM 95% hit` stays `DRAM`-bound (`disk = 2.10 ms < dram = 7.34 ms` — holding even for projected `1.2B-MoE` at `111.7 tok/s` and `2.4B-MoE` at `91.9 tok/s` ceilings!), while `<= 75%` hit transitions to `Tier3_Disk_IO`-bound.
+  - Lowered a full 24-layer `BCIR-ASN1-600M` `HAMWorkload` (`72` resources, `72` accesses) through `bcir.kbcir.ham.lower_ham_workload()` → **`359` verified actions (`0` `verify_ham_plan()` errors)** → canonical `75,401 B` `StreamPack v4` → cut into `4` freestanding `BSHM` v0 shards (`bcir_shard_manifest.c`), reassembled **byte-identically**, and **refused 1-bit tamper (`tamper_refused = True`)**.
+  - **5-Level `bcir_io_roofline` (using exact measured `eff_mib_per_tok`):** Shows `B = 1` All-in-RAM (`136.9 MiB/tok`, `136.7 tok/s` ceiling) is `DRAM_18GBs`-bound (`7.32 ms`), `B = 2/4/8` L3-Hotpath (`80.1 / 50.8 / 33.4 MiB/tok`, `191.2 tok/s` ceiling) shifts into `Compute_AVX2_FMA`-bound (`dram = 0.00 ms` at `B = 8`), `HAM 95% hit` stays `DRAM`-bound (`disk = 1.85 ms < dram = 7.32 ms` — holding even for projected `1.2B-MoE` at `111.7 tok/s` and `2.4B-MoE` at `91.9 tok/s` ceilings!), while `<= 75%` hit transitions to `Tier3_Disk_IO`-bound (`107.8 / 53.9 / 26.9 tok/s`).
   - **Honest `TMSAO-1..4` Classification:** `TMSAO-1` verified on closed subproblems (`bcir_static_memory` `G26` exact `6.625 MiB`, `24L` `optimize_precision_pareto` exact DAG); `TMSAO-2` verified with explicit `(L, U)` roofline/pebble gaps; **`TMSAO-3` EXPLICITLY REFUSED** per BCIR `G7` / Stage 6 two-target bare-metal PMU rule (single virtualized KVM host); `TMSAO-4` verified end-to-end. Five concrete BCIR HAM upgrades (`HAM-UPG-1..5`) are archived in `stage3_600m_wy_sparse_ham_tmsao.json`.
 
 ---
@@ -87,8 +89,8 @@ Direct hardware probing (`lscpu`, `/sys/devices/system/cpu/cpu0/cache`, `/proc/m
 
 Every single check in [`results/stage0_gate0_verify.json`](results/stage0_gate0_verify.json) passed **100%**:
 - **Real 10.51M BPE Corpus (`bcir_bpe.c` + `bcir_tokload.c`):** `25.60 MiB` → `10,512,967` BPE tokens (`V = 4,096`, `2.554 B/tok`, `2.64 Mtok/s`, lossless round-trip, `41,066` `BTKS` windows SHA-256 verified).
-- **ASN.1 / ECN / Law A3 / `BSHM` v0:** `UPER-12` byte-identical (`384 B`, `2,441 Mtok/s` grouped decode); Law A3 24L `DER (4,003 B) → Native (7,435 B)` byte-identical (`184.5 µs`); `PCLMULQDQ` CRC-32 = `15,999 MB/s` (`9.96×` vs slicing-by-8); `lower_ham_workload()` + `BSHM` v0 byte-identical & tamper-refused.
-- **Exact AD, Determinism, `MXFP6`, `WY`, `P5-A/B`, `HAM`, `L3`:** `Arch7d_MoE_Mini cos = 0.9999968`, `GQA_Mini cos = 0.9999994`, `train == eval = 0.0`, **`1T == 2T = 0` bit diffs** across train, all 5 decode modes, WY GDN-2, Tiled Attn, Parallel MoE, and Sparse `AdaBF16`; `MXFP6_E2M3` `64/64` codepoints & `67 × 128` matvec `0` bit diffs; `P5-A` `5.96e-8` / `0.00e+00` loss diff; `P5-B` `1.19e-7` vs naive `3.55e-3`; `HAM` `0` bit diffs & `coherency_invalidation_ok = 1`; `L3 B=4` `0` bit diffs.
+- **ASN.1 / ECN / Law A3 / `BSHM` v0:** `UPER-12` byte-identical (`384 B`, `2,441 Mtok/s` grouped decode); Law A3 24L `DER (4,003 B) → Native (7,435 B)` byte-identical (`225.3 µs`); `PCLMULQDQ` CRC-32 = `15,999 MB/s` (`9.96×` vs slicing-by-8); `lower_ham_workload()` + `BSHM` v0 byte-identical & tamper-refused.
+- **Exact AD, Determinism, `MXFP6`, `WY`, `P5-A/B`, `HAM`, `L3`:** `Arch7d_MoE_Mini cos = 0.9999968`, `GQA_Mini cos = 0.9999994`, `train == eval = 0.0`, **`1T == 2T = 0` bit diffs** across train, all 5 decode modes, WY GDN-2, Tiled Attn, Parallel MoE, and Sparse `AdaBF16`; `MXFP6_E2M3` `64/64` codepoints & `67 × 128` matvec `0` bit diffs; `P5-A` `5.96e-8` / `0.00e+00` loss diff; `P5-B` `1.19e-7` vs naive `3.55e-3`; `HAM` `0` bit diffs & `coherency_invalidation_ok = 1` (with packed experts freed before timing and race-free worker/foreground telemetry); `L3 B=4` `0` bit diffs.
 - **Clang `23.1.6` ASan + LSan + UBSan:** **`CLANG23_ASAN_LSAN_UBSAN_PASS`** (`0` errors, `0` leaks, `0` UB across all 21 linked BCIR C/C++23 units + `m600codec.c` + WY + P5 + HAM async prefetcher + L3 batch decode + 5-level roofline).
 
 ---
@@ -103,16 +105,18 @@ Every single check in [`results/stage0_gate0_verify.json`](results/stage0_gate0_
 | [`figures/fig4_asn1_codecs_coer_uper12_hwcrc.png`](figures/fig4_asn1_codecs_coer_uper12_hwcrc.png) | `UPER-12` grouped (`2,441 Mtok/s`, `-25%` bytes), COER `OPTIONAL` `MoETokenRoute`, PCLMULQDQ CRC-32 (`9.96×`), and Law A3 proof. |
 | [`figures/fig5_cpp23_solvers_roofline_and_pareto24l.png`](figures/fig5_cpp23_solvers_roofline_and_pareto24l.png) | PR #829 C++23 `G26` static-memory optimum, DRAM roofline vs measured decode, and PR #834 24L exact Pareto-DAG precision savings (`-23%` to `-32%`). |
 | [`figures/fig6_600m_coherence_mqar_and_p4_fidelity.png`](figures/fig6_600m_coherence_mqar_and_p4_fidelity.png) | Post-training accuracy/diversity, long-range needle probe (`T = 256..1024`), and trained-checkpoint 4-way co-gated `P4` frontier (`ASN1 Dyn-K` **`40.8 tok/s`**, `BCIRQ8` `34.5 tok/s`). |
-| [`figures/fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png`](figures/fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png) | **New:** 4-panel Kernel Targets (1)–(3) synthesis — Chunkwise WY `GDN-2` prefill (`1.61×`), `P5` Sparse `AdaBF16` training recovery (`+93%–+205%`, `opt` `12×` faster), live 3-tier `BCIR-HAM` sharded decode (`41.0 tok/s` in `40.5 MiB` cache; `LFU` `2.11×` over `LRU` at `20.2 MiB`), and Tier 1 `L3–L1` batch decode (`53.95 tok/s` at `B = 8`) vs 5-level `bcir_io_roofline`. |
+| [`figures/fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png`](figures/fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png) | **New:** 4-panel Kernel Targets (1)–(3) synthesis — Chunkwise WY `GDN-2` prefill (`1.61×`), `P5` Sparse `AdaBF16` training recovery (`+93%–+205%`, `opt` `12×` faster), live 3-tier `BCIR-HAM` sharded decode (`40.4 tok/s` in `40.5 MiB` cache; `LFU` `1.98×` over `LRU` at `20.2 MiB`), and Tier 1 `L3–L1` batch decode (`55.5–55.7 tok/s`) vs 5-level `bcir_io_roofline`. |
 
 ---
 
 ## 6. Reproduction
 
-Requires `Mecca-Research/Binary-Correspondence-Intermediate-Representation` at **`main >= 46ade582`**, GCC 13+ / G++ 13+, and Python 3.12+ with `torch` (`2.15+cpu`), `numpy`, and `matplotlib`:
+Requires `Mecca-Research/Binary-Correspondence-Intermediate-Representation` at **`main >= 46ade582`**, GCC 13+ / G++ 13+, **Clang 18–23 / Clang++ with C++23 + ASan/LSan/UBSan runtime** (for Stage 0 sanitizer verification; auto-discovered from `BCIR_CLANG` / `BCIR_CLANGXX`, `PATH`, or BCIR's `tools/local/latest_toolchain.py` mamba env at `~/.cache/bcir/mamba/envs/m23`), and Python 3.12+ with `torch` (`2.15+cpu`), `numpy`, and `matplotlib`:
 
 ```bash
 export BCIR_ROOT=/path/to/Binary-Correspondence-Intermediate-Representation
+# Optional: override sanitizer compilers if clang-18..23 is not on PATH
+# export BCIR_CLANG=/path/to/clang-23 BCIR_CLANGXX=/path/to/clang++-23
 python3 -u src/stage0_build_corpus_and_verify.py
 python3 -u src/stage1_600m_atlas_solvers_and_throughput.py --part bcir
 python3 -u src/stage1_600m_atlas_solvers_and_throughput.py --part pytorch

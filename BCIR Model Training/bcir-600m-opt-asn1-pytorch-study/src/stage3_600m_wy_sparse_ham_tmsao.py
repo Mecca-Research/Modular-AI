@@ -497,7 +497,8 @@ def run_part_ham_l3() -> dict:
             "disk_pool_mib": round(float(hr.disk_pool_mib), 2),
             "ram_cache_mib": round(float(hr.ram_cache_mib), 2),
             "backbone_l3_mib": round(float(hr.backbone_l3_mib), 2),
-            "total_resident_mib": round(float(hr.backbone_l3_mib) + float(hr.ram_cache_mib), 2),
+            "projected_packed_serving_mib": round(float(hr.backbone_l3_mib) + float(hr.ram_cache_mib), 2),
+            "packed_experts_freed_before_timing": int(hpol != HAM_ALL_IN_RAM),
             "hit_rate": round(float(hr.hit_rate), 4),
             "prefetch_hit_rate": round(float(hr.prefetch_hit_rate), 4),
             "cache_hits": int(hr.cache_hits),
@@ -514,11 +515,12 @@ def run_part_ham_l3() -> dict:
             "coherency_invalidation_ok": int(hr.coherency_invalidation_ok),
         }
         ham_rows.append(row)
-        print(f"  HAM {regime:19s} {row['policy']:22s} slots={slots:3d} ({row['ram_cache_mib']:5.1f} MiB): "
+        print(f"  HAM {regime:19s} {row['policy']:22s} slots={row['cache_slots']:3d} ({row['ram_cache_mib']:5.1f} MiB, "
+              f"serving={row['projected_packed_serving_mib']:5.1f} MiB): "
               f"hit={row['hit_rate']*100:5.1f}% (pf={row['prefetch_hit_rate']*100:4.1f}%) | "
               f"{row['tok_per_s']:5.2f} tok/s ({row['ms_per_tok']:6.1f} ms/tok: comp={row['compute_ms_per_tok']:5.1f}, io={row['io_stall_ms_per_tok']:5.1f}) | bits=0 coh=1")
 
-    # Clean up 253 MiB disk shard file after sweep
+    # Clean up 243 MiB disk shard file after sweep
     for p in shard_dir.glob("*"):
         p.unlink(missing_ok=True)
     shard_dir.rmdir()
@@ -553,13 +555,20 @@ def run_part_ham_l3() -> dict:
             }
             l3_rows.append(row)
             print(f"  L3-Hotpath {model_name:14s} B={B}: {row['tok_per_s']:6.2f} tok/s "
-                  f"({row['speedup_vs_b1_direct']:.2f}x vs B=1) | eff={row['eff_mib_per_tok']:5.1f} MiB/tok | bits=0")
+                  f"({row['speedup_vs_b1_direct']:.2f}x vs B=1) | batch={row['active_weight_mib']:5.1f} MiB "
+                  f"-> eff={row['eff_mib_per_tok']:5.1f} MiB/tok | bits=0")
 
     lib.bcir_600m_model_destroy(m_moe)
 
     out = {
         "wall_s": round(time.perf_counter() - t0, 2),
         "peak_rss_mib": round(peak_rss_mib(), 2),
+        "footprint_methodology": (
+            "In every bounded-cache / disk-backed HAM run, all 384 packed expert weight payloads (243.0 MiB) "
+            "are physically freed from heap before creating the bounded Tier 2 cache and timing decode. "
+            "Because the multi-config harness retains the caller's FP32 parent model across sweep points, "
+            "projected_packed_serving_mib reports the standalone packed serving footprint (backbone_l3_mib + ram_cache_mib)."
+        ),
         "hardware_probe": hw_probe,
         "ham_sharding_sweep": ham_rows,
         "l3_hotpath_batch_sweep": l3_rows,
@@ -581,11 +590,19 @@ def run_part_tmsao() -> dict:
     from bcir.frontends.models.assessment import BankEnvelope, HardwareEnvelope, LinkEnvelope
     from bcir.kbcir.ham import HAMAccess, HAMResource, HAMWorkload, lower_ham_workload, verify_ham_plan
 
-    # Read measured cold disk bandwidth from part_ham_l3 if available
+    # Read measured cold disk bandwidth and exact batched eff_mib_per_tok from part_ham_l3 if available
     disk_mb_s = 187.6
+    asn_eff = {1: 137.2, 2: 80.0, 4: 55.0, 8: 40.0}
+    opt_b1_eff = 158.9
     ham_p = PART_DIR / "part_ham_l3.json"
     if ham_p.exists():
-        disk_mb_s = float(json.loads(ham_p.read_text())["hardware_probe"]["disk_cold_seq_mb_s"])
+        ham_data = json.loads(ham_p.read_text())
+        disk_mb_s = float(ham_data["hardware_probe"]["disk_cold_seq_mb_s"])
+        for r in ham_data.get("l3_hotpath_batch_sweep", []):
+            if r["model"] == "BCIR-ASN1-600M":
+                asn_eff[int(r["batch_tokens"])] = float(r["eff_mib_per_tok"])
+            elif r["model"] == "BCIR-Opt-600M" and int(r["batch_tokens"]) == 1:
+                opt_b1_eff = float(r["eff_mib_per_tok"])
 
     hsha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()
 
@@ -677,28 +694,29 @@ def run_part_tmsao() -> dict:
           f"wire={ham_compiler_summary['wire_transfer_mib']:.2f} MiB, "
           f"StreamPack v4={bshm.whole_bytes}B -> BSHM 4 shards (cut={bshm.shard_cut_us:.1f}us, reasm={bshm.reassemble_us:.1f}us, eq=1, tamper=1)")
 
-    # 2. 5-Level bcir_io_roofline Sweep across 600M (B=1..8, HAM hit rates) + Out-of-Core 1.2B / 2.4B MoE Projections
+    # 2. 5-Level bcir_io_roofline Sweep across 600M (exact measured B=1..8 traffic, HAM hit rates)
+    #    + Out-of-Core 1.2B / 2.4B MoE Projections
     #    Hardware: L1d=32KiB, L2=256KiB, L3=45MiB, DRAM=7.8GiB @ 18.0 GB/s, Tier 3 Disk @ disk_mb_s MB/s
     BOTTLENECK_NAMES = {0: "Compute_AVX2_FMA", 1: "L1d_32KiB", 2: "L2_256KiB", 3: "L3_45MiB", 4: "DRAM_18GBs", 5: "Tier3_Disk_IO"}
     l3_bytes = 45 * 1048576
     dram_bytes = 7800 * 1048576
     dram_gb_s = 18.0
 
-    # Active weights per token for BCIR-ASN1-600M: 129.6 MiB (113.8 MiB backbone + 24 * 1.48 * 0.659 MiB = ~137 MiB)
+    # Active weights per token for BCIR-ASN1-600M taken directly from measured distinct-expert traffic
     scenarios = [
         # (name, total_packed_mib, active_wt_mib_per_tok, disk_miss_mib_per_tok, flops_per_tok)
-        ("BCIR-ASN1-600M_AllRAM_B1",          369.5, 137.2, 0.0,   385_000_000),
-        ("BCIR-ASN1-600M_L3Hotpath_B2",       369.5,  72.8, 0.0,   385_000_000),
-        ("BCIR-ASN1-600M_L3Hotpath_B4",       369.5,  40.5, 0.0,   385_000_000),
-        ("BCIR-ASN1-600M_L3Hotpath_B8",       369.5,  24.2, 0.0,   385_000_000),
-        ("BCIR-ASN1-600M_HAM_95pctHit_B1",    369.5, 137.2, 1.17,  385_000_000),
-        ("BCIR-ASN1-600M_HAM_75pctHit_B1",    369.5, 137.2, 5.85,  385_000_000),
-        ("BCIR-ASN1-600M_HAM_50pctHit_B1",    369.5, 137.2, 11.70, 385_000_000),
-        ("BCIR-ASN1-600M_NoCache_ColdDisk",   369.5, 137.2, 23.40, 385_000_000),
-        ("BCIR-Opt-600M_AllRAM_B1",           388.4, 158.9, 0.0,   413_000_000),
-        ("BCIR-Dense-600M_AllRAM_B1",        1160.4, 608.4, 0.0, 1_216_000_000),
-        ("Projected_1.2B_MoE_HAM_95pctHit",   739.0, 165.0, 1.40,  460_000_000),
-        ("Projected_2.4B_MoE_HAM_95pctHit",  1478.0, 198.0, 1.65,  540_000_000),
+        ("BCIR-ASN1-600M_AllRAM_B1",          364.65, asn_eff[1], 0.0,   385_000_000),
+        ("BCIR-ASN1-600M_L3Hotpath_B2",       364.65, asn_eff[2], 0.0,   385_000_000),
+        ("BCIR-ASN1-600M_L3Hotpath_B4",       364.65, asn_eff[4], 0.0,   385_000_000),
+        ("BCIR-ASN1-600M_L3Hotpath_B8",       364.65, asn_eff[8], 0.0,   385_000_000),
+        ("BCIR-ASN1-600M_HAM_95pctHit_B1",    364.65, asn_eff[1], 1.17,  385_000_000),
+        ("BCIR-ASN1-600M_HAM_75pctHit_B1",    364.65, asn_eff[1], 5.85,  385_000_000),
+        ("BCIR-ASN1-600M_HAM_50pctHit_B1",    364.65, asn_eff[1], 11.70, 385_000_000),
+        ("BCIR-ASN1-600M_NoCache_ColdDisk",   364.65, asn_eff[1], 23.40, 385_000_000),
+        ("BCIR-Opt-600M_AllRAM_B1",           388.4,  opt_b1_eff, 0.0,   413_000_000),
+        ("BCIR-Dense-600M_AllRAM_B1",        1160.4,  608.4,      0.0, 1_216_000_000),
+        ("Projected_1.2B_MoE_HAM_95pctHit",   739.0,  165.0,      1.40,  460_000_000),
+        ("Projected_2.4B_MoE_HAM_95pctHit",  1478.0,  198.0,      1.65,  540_000_000),
     ]
 
     roofline_rows: list[dict] = []
@@ -804,9 +822,9 @@ def run_part_tmsao() -> dict:
             "title": "Zero-thread io_uring / DMA-queue cross-layer async lookahead + scan-resistant LFU hot-pinning",
             "rationale": (
                 "Measured on our 2-vCPU Haswell-EP host: at tight budgets (< L*k_avg slots = 20.2 MiB), pure LRU "
-                "suffers cyclical scan thrashing (0.0% hit, 10.65 tok/s) whereas LFU hot-pinning hits 71.5% "
-                "(22.42 tok/s, 2.11x). Meanwhile a 3rd userspace pthread prefetcher steals cycles from the 2 AVX2 "
-                "compute workers (raising comp from 24.5 -> 33-36 ms/tok). Non-blocking io_uring/DMA rings polled "
+                "suffers cyclical scan thrashing (0.0% hit, 10.32 tok/s) whereas LFU hot-pinning hits 71.6% "
+                "(20.43 tok/s, 1.98x). Meanwhile a 3rd userspace pthread prefetcher steals cycles from the 2 AVX2 "
+                "compute workers (raising comp from 24.2 -> 33.7-35.8 ms/tok). Non-blocking io_uring/DMA rings polled "
                 "at layer boundaries eliminate thread-wakeup contention while overlapping Tier 3 misses."
             ),
         },
@@ -824,9 +842,9 @@ def run_part_tmsao() -> dict:
             "component": "runtime/c/bcir_tensor.c & bcir_decode.c",
             "title": "L3-L1 hotpath register-blocked multi-token batch GEMV (B=2..8) for speculative/continuous decode",
             "rationale": (
-                "Single-token (B=1) 600M decode is strictly DRAM-bandwidth bound (~137 MiB/tok). Batching B=4..8 "
-                "tokens across each quantized weight row amortizes DRAM traffic by B-fold while keeping "
-                "intermediate activations inside 32 KiB L1d / 256 KiB L2 with 0 bit diffs vs B=1."
+                "Single-token (B=1) 600M decode is strictly DRAM-bandwidth bound (~136.9 MiB/tok). Batching B=4..8 "
+                "tokens across each quantized weight row amortizes shared backbone + overlapping expert DRAM traffic "
+                "down to 33.4 MiB/tok (BCIR-ASN1, < 45 MiB L3) while keeping activations in L1d/L2 with 0 bit diffs vs B=1."
             ),
         },
     ]
@@ -868,6 +886,7 @@ def merge_parts() -> dict:
         "p5_witness": p_wy["p5_witness"],
         "prefill_ablation": p_wy["prefill_ablation"],
         "sparse_opt_ablation": p_wy["sparse_opt_ablation"],
+        "ham_footprint_methodology": p_ham.get("footprint_methodology", ""),
         "ham_sharding_sweep": p_ham["ham_sharding_sweep"],
         "l3_hotpath_batch_sweep": p_ham["l3_hotpath_batch_sweep"],
         "ham_compiler_and_bshm": p_tm["ham_compiler_and_bshm"],

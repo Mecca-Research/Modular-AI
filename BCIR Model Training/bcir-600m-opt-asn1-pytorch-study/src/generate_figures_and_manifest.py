@@ -655,18 +655,21 @@ def fig7_wy_sparse_ham_tmsao(s3: dict) -> Path:
             ax3.plot(xs, ys, mk, color=col, lw=2.0, markersize=6, label=lbl)
             if pname == "HAM_LFU_HotPin":
                 # Highlight the scan-resistance win at 32 slots (20.2 MiB)
-                ax3.annotate(f"LFU {ys[0]:.1f} ({100*pts[0]['hit_rate']:.0f}%)", (xs[0], ys[0]),
-                             textcoords="offset points", xytext=(-6, 10), ha="center", fontsize=7.2, color=col, fontweight="bold")
+                ax3.annotate(f"LFU {ys[0]:.1f} ({100*pts[0]['hit_rate']:.1f}%)", (xs[0], ys[0]),
+                             textcoords="offset points", xytext=(-8, 6), ha="right", fontsize=7.1, color=col, fontweight="bold")
             elif pname == "HAM_LRU":
                 # Highlight the working-set knee at 64 slots (40.5 MiB < 45 MiB L3)
                 if len(pts) >= 2:
-                    ax3.annotate(f"LRU {ys[1]:.1f} ({100*pts[1]['hit_rate']:.0f}%)", (xs[1], ys[1]),
-                                 textcoords="offset points", xytext=(4, 8), ha="center", fontsize=7.3, color=col, fontweight="bold")
+                    ax3.annotate(f"LRU {ys[1]:.1f} ({100*pts[1]['hit_rate']:.1f}%)", (xs[1], ys[1]),
+                                 textcoords="offset points", xytext=(8, 6), ha="left", fontsize=7.2, color=col, fontweight="bold")
             elif pname == "HAM_Lookahead_Prefetch":
                 for j, (xi, yi, r) in enumerate(zip(xs, ys, pts)):
-                    if j in (1, 4):
-                        ax3.annotate(f"{yi:.1f} ({100*r['hit_rate']:.0f}%)", (xi, yi),
-                                     textcoords="offset points", xytext=(0, -14), ha="center", fontsize=7.1, color=col, fontweight="bold")
+                    if j == 1:
+                        ax3.annotate(f"{yi:.1f} ({100*r['hit_rate']:.1f}%)", (xi, yi),
+                                     textcoords="offset points", xytext=(6, -15), ha="left", fontsize=7.0, color=col, fontweight="bold")
+                    elif j == 4:
+                        ax3.annotate(f"{yi:.1f} ({100*r['hit_rate']:.1f}%)", (xi, yi),
+                                     textcoords="offset points", xytext=(0, -14), ha="center", fontsize=7.0, color=col, fontweight="bold")
     upts = sorted([r for r in unif_rows if r["policy"] == "HAM_Lookahead_Prefetch"], key=lambda r: float(r["ram_cache_mib"]))
     if upts:
         ax3.plot([float(r["ram_cache_mib"]) for r in upts], [float(r["tok_per_s"]) for r in upts],
@@ -682,7 +685,7 @@ def fig7_wy_sparse_ham_tmsao(s3: dict) -> Path:
     ax3.set_xlabel(f"Tier 2 Bounded RAM Expert Cache Budget (MiB; {disk_mib:.1f} MiB on Disk)")
     ax3.set_ylabel("3-Tier Sharded Decode Throughput (tokens / second)")
     ax3.set_title("C. Target (3a): Live 3-Tier HAM Sharded Decode (0 Bit Diffs, R11 Coherent)")
-    ax3.set_xlim(-10, 195)
+    ax3.set_xlim(-18, 195)
     ax3.set_ylim(0, (float(allram["tok_per_s"]) * 1.24) if allram else 48)
     ax3.grid(True, ls="--", alpha=0.65)
     ax3.legend(loc="lower right", fontsize=7.0)

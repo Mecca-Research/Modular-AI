@@ -6,6 +6,8 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -453,17 +455,63 @@ def check_wy_p5_bshm_ham_l3(lib) -> dict:
     }
 
 
+def _find_sanitizer_compilers() -> tuple[str | None, str | None]:
+    """Discover a C/C++23 Clang pair for ASan+LSan+UBSan verification.
+
+    Resolution order:
+      1. Explicit `BCIR_CLANG` / `BCIR_CLANGXX` environment variables.
+      2. `clang-23` / `clang++-23` on `PATH`.
+      3. Standard BCIR `tools/local/latest_toolchain.py` mamba env (`~/.cache/bcir/mamba/envs/m23/bin/`).
+      4. `clang-22` .. `clang-18` or `clang` paired with matching `clang++` on `PATH`.
+    """
+    env_c = os.environ.get("BCIR_CLANG")
+    env_cxx = os.environ.get("BCIR_CLANGXX")
+    if env_c:
+        c_path = shutil.which(env_c) or (env_c if Path(env_c).is_file() else None)
+        if not c_path:
+            return None, None
+        if env_cxx:
+            cxx_path = shutil.which(env_cxx) or (env_cxx if Path(env_cxx).is_file() else None)
+        else:
+            c_p = Path(c_path)
+            sib = c_p.with_name(c_p.name.replace("clang", "clang++", 1))
+            cxx_path = str(sib) if sib.is_file() else shutil.which("clang++")
+        return (c_path, cxx_path) if cxx_path else (None, None)
+
+    candidates: list[tuple[str | None, str | None]] = [
+        (shutil.which("clang-23"), shutil.which("clang++-23")),
+        (
+            str(Path.home() / ".cache/bcir/mamba/envs/m23/bin/clang"),
+            str(Path.home() / ".cache/bcir/mamba/envs/m23/bin/clang++"),
+        ),
+    ]
+    for ver in ("22", "21", "20", "19", "18"):
+        candidates.append((shutil.which(f"clang-{ver}"), shutil.which(f"clang++-{ver}")))
+    candidates.append((shutil.which("clang"), shutil.which("clang++")))
+
+    for c_bin, cxx_bin in candidates:
+        if c_bin and cxx_bin and Path(c_bin).is_file() and Path(cxx_bin).is_file():
+            return c_bin, cxx_bin
+    return None, None
+
+
 def check_clang23_sanitizers() -> dict:
-    """Compile and execute an ASan+LSan+UBSan native C harness under Clang 23 covering
-    all 5 packed decode modes, MXFP6 scalar-vs-SIMD parity, P4 eval, train_step,
+    """Compile and execute an ASan+LSan+UBSan native C harness under Clang (preferring Clang 23)
+    covering all 5 packed decode modes, MXFP6 scalar-vs-SIMD parity, P4 eval, train_step,
     Chunkwise WY GDN-2, P5-A/P5-B sparse/lazy optimizer, 3-tier HAM async prefetcher +
     data_gen coherency, L3 hotpath batch decode, UPER-12, COER, BTKS, PagedKV, TokenDFA,
     and C++23 solvers.
     """
-    clang = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang"
-    clangxx = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang++"
-    if not Path(clang).exists():
-        return {"available": False, "passed": False}
+    clang, clangxx = _find_sanitizer_compilers()
+    if not clang or not clangxx:
+        return {
+            "available": False,
+            "passed": False,
+            "error": (
+                "No Clang/Clang++ toolchain with C++23 + ASan/UBSan support found. "
+                "Install clang (e.g. clang-18..clang-23) or set BCIR_CLANG and BCIR_CLANGXX."
+            ),
+        }
 
     asan_dir = Path("/tmp/build600m_asan")
     asan_dir.mkdir(parents=True, exist_ok=True)

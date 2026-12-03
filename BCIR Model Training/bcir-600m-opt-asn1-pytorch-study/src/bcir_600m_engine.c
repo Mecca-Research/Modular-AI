@@ -6344,9 +6344,11 @@ typedef struct {
     uint8_t *pf_buf;        /* [blob_bytes] */
     uint8_t *pf_io_tmp;     /* [rec_bytes] */
 
-    /* Telemetry */
-    uint64_t hits, misses, pf_hits, disk_bytes_read, crc_passed;
+    /* Foreground-only telemetry (touched exclusively by the decode thread) */
+    uint64_t hits, misses, pf_hits, fg_disk_bytes_read, fg_crc_passed;
     double io_stall_ns;
+    /* Worker-only telemetry (updated strictly under pf_mu; combined after pthread_join) */
+    uint64_t pf_disk_bytes_read, pf_crc_passed;
 } ham_cache_t;
 
 static int ham_pread_full(int fd, void *dst, size_t n, off_t off) {
@@ -6400,8 +6402,8 @@ static void *ham_prefetch_worker(void *arg) {
         hc->pf_busy_id = -1;
         if (rc == 0) {
             hc->pf_ready_id = id;
-            hc->disk_bytes_read += (uint64_t)(sizeof(ham_shard_hdr_t) + hc->blob_bytes);
-            hc->crc_passed++;
+            hc->pf_disk_bytes_read += (uint64_t)(sizeof(ham_shard_hdr_t) + hc->blob_bytes);
+            hc->pf_crc_passed++;
         }
         pthread_cond_broadcast(&hc->pf_cv_done);
         pthread_mutex_unlock(&hc->pf_mu);
@@ -6517,8 +6519,8 @@ static const uint8_t *ham_cache_acquire(ham_cache_t *hc, uint32_t l, uint32_t e,
         if (ham_load_shard_disk(hc, id, dst_buf, sync_io_tmp) != 0) {
             return NULL;
         }
-        hc->disk_bytes_read += (uint64_t)(sizeof(ham_shard_hdr_t) + hc->blob_bytes);
-        hc->crc_passed++;
+        hc->fg_disk_bytes_read += (uint64_t)(sizeof(ham_shard_hdr_t) + hc->blob_bytes);
+        hc->fg_crc_passed++;
     }
     hc->io_stall_ns += (now_ns() - t_io0);
 
@@ -6895,6 +6897,21 @@ int bcir_600m_ham_shard_bench(const bcir_600m_model_t *m,
     }
     decode_state_destroy(st_ref);
 
+    /* For all bounded-cache / disk-backed HAM policies, physically release ALL resident packed
+     * expert payloads (243 MiB on 600M) BEFORE creating the bounded Tier 2 cache and timing
+     * decode. Metadata (.rows/.cols/.kind/.bytes) stays intact; .data is NULL so any accidental
+     * bypass of the Tier 2 HAM cache would fault immediately. */
+    if (ham_policy != BCIR_600M_HAM_ALL_IN_RAM) {
+        for (uint32_t l = 0; l < L; ++l) {
+            packed_layer_t *pl = &pm->ly[l];
+            for (uint32_t e = 0; e < E; ++e) {
+                free(pl->exp_w1[e].data); pl->exp_w1[e].data = NULL;
+                free(pl->exp_w3[e].data); pl->exp_w3[e].data = NULL;
+                free(pl->exp_w2[e].data); pl->exp_w2[e].data = NULL;
+            }
+        }
+    }
+
     /* 3. Set up Tier 2 HAM Cache (and optional async prefetcher thread) */
     ham_cache_t hc;
     memset(&hc, 0, sizeof(hc));
@@ -6943,9 +6960,20 @@ int bcir_600m_ham_shard_bench(const bcir_600m_model_t *m,
     for (uint32_t i = 0; i < seed_len; ++i) {
         (void)ham_packed_decode_step(m->pool, pm, st_ham, seed_tokens[i], policy, &hc, rec_buf, ham_logits);
     }
-    /* Reset step counters after seed warmup so hit_rate / ms_per_tok reflect steady-state decode */
+    /* Synchronously drain any in-flight warmup prefetch before resetting telemetry counters */
+    if (hc.has_prefetcher) {
+        pthread_mutex_lock(&hc.pf_mu);
+        hc.pf_req_id = -1;
+        while (hc.pf_busy_id >= 0) {
+            pthread_cond_wait(&hc.pf_cv_done, &hc.pf_mu);
+        }
+        hc.pf_ready_id = -1;
+        hc.pf_disk_bytes_read = 0U;
+        hc.pf_crc_passed = 0U;
+        pthread_mutex_unlock(&hc.pf_mu);
+    }
     hc.hits = 0U; hc.misses = 0U; hc.pf_hits = 0U;
-    hc.disk_bytes_read = 0U; hc.crc_passed = 0U; hc.io_stall_ns = 0.0;
+    hc.fg_disk_bytes_read = 0U; hc.fg_crc_passed = 0U; hc.io_stall_ns = 0.0;
 
     double t0 = now_ns();
     for (uint32_t stp = 0; stp < n_decode_steps; ++stp) {
@@ -6953,10 +6981,36 @@ int bcir_600m_ham_shard_bench(const bcir_600m_model_t *m,
     }
     double total_ms = (now_ns() - t0) * 1e-6;
 
+    /* Shut down and join async prefetcher BEFORE combining worker/foreground telemetry
+     * and BEFORE running the single-threaded post-decode coherency invalidation test. */
+    if (hc.has_prefetcher) {
+        pthread_mutex_lock(&hc.pf_mu);
+        hc.pf_stop = 1;
+        pthread_cond_signal(&hc.pf_cv_req);
+        pthread_mutex_unlock(&hc.pf_mu);
+        pthread_join(hc.pf_thread, NULL);
+        pthread_cond_destroy(&hc.pf_cv_done);
+        pthread_cond_destroy(&hc.pf_cv_req);
+        pthread_mutex_destroy(&hc.pf_mu);
+        free(hc.pf_io_tmp);
+        free(hc.pf_buf);
+        hc.pf_io_tmp = NULL;
+        hc.pf_buf = NULL;
+        hc.has_prefetcher = 0;
+    }
+
+    /* Snapshot pure timed-decode counters (worker is joined -> zero race, zero coherency-probe noise) */
+    uint64_t timed_hits = hc.hits;
+    uint64_t timed_misses = hc.misses;
+    uint64_t timed_pf_hits = hc.pf_hits;
+    uint64_t timed_disk_bytes = hc.fg_disk_bytes_read + hc.pf_disk_bytes_read;
+    uint64_t timed_crc_passed = hc.fg_crc_passed + hc.pf_crc_passed;
+    double timed_io_stall_ns = hc.io_stall_ns;
+
     /* 5. Verify 0-bit-diff cross-tier equivalence vs All-in-RAM reference! */
     diff_vec_metrics(ref_logits, ham_logits, V, &out->max_abs_diff_vs_all_ram, NULL, &out->bit_diffs_vs_all_ram);
 
-    /* 6. Live data_gen epoch-bump coherency invalidation test */
+    /* 6. Live data_gen epoch-bump coherency invalidation test (single-threaded after worker join) */
     int coh_ok = 1;
     if (eff_slots > 0U) {
         int32_t test_id = -1;
@@ -6971,39 +7025,27 @@ int bcir_600m_ham_shard_bench(const bcir_600m_model_t *m,
         }
     }
 
-    /* Shut down async prefetcher cleanly before reading final counters */
-    if (hc.has_prefetcher) {
-        pthread_mutex_lock(&hc.pf_mu);
-        hc.pf_stop = 1;
-        pthread_cond_signal(&hc.pf_cv_req);
-        pthread_mutex_unlock(&hc.pf_mu);
-        pthread_join(hc.pf_thread, NULL);
-        pthread_cond_destroy(&hc.pf_cv_done);
-        pthread_cond_destroy(&hc.pf_cv_req);
-        pthread_mutex_destroy(&hc.pf_mu);
-        free(hc.pf_io_tmp);
-        free(hc.pf_buf);
-    }
-
     size_t backbone_bytes = pm->total_packed_bytes - (size_t)tot_exp * blob_b;
-    uint64_t tot_acc = hc.hits + hc.misses;
+    uint64_t tot_acc = timed_hits + timed_misses;
     out->ham_policy = ham_policy;
-    out->cache_slots = eff_slots;
+    out->cache_slots = (ham_policy == BCIR_600M_HAM_ALL_IN_RAM) ? tot_exp : eff_slots;
     out->total_disk_experts = tot_exp;
     out->disk_pool_mib = (double)((uint64_t)tot_exp * blob_b) / 1048576.0;
-    out->ram_cache_mib = (double)((uint64_t)eff_slots * blob_b) / 1048576.0;
+    out->ram_cache_mib = (ham_policy == BCIR_600M_HAM_ALL_IN_RAM)
+                         ? out->disk_pool_mib
+                         : ((double)((uint64_t)eff_slots * blob_b) / 1048576.0);
     out->backbone_l3_mib = (double)backbone_bytes / 1048576.0;
-    out->cache_hits = hc.hits;
-    out->cache_misses = hc.misses;
-    out->hit_rate = (tot_acc > 0U) ? ((double)hc.hits / (double)tot_acc) : (ham_policy == BCIR_600M_HAM_ALL_IN_RAM ? 1.0 : 0.0);
-    out->prefetch_hit_rate = (hc.misses > 0U) ? ((double)hc.pf_hits / (double)hc.misses) : 0.0;
-    out->disk_bytes_read = hc.disk_bytes_read;
-    out->crc_checks_passed = hc.crc_passed;
+    out->cache_hits = timed_hits;
+    out->cache_misses = timed_misses;
+    out->hit_rate = (tot_acc > 0U) ? ((double)timed_hits / (double)tot_acc) : (ham_policy == BCIR_600M_HAM_ALL_IN_RAM ? 1.0 : 0.0);
+    out->prefetch_hit_rate = (timed_misses > 0U) ? ((double)timed_pf_hits / (double)timed_misses) : 0.0;
+    out->disk_bytes_read = timed_disk_bytes;
+    out->crc_checks_passed = timed_crc_passed;
     out->sha256_admits_passed = sha_ok;
-    out->avg_disk_miss_ms = (hc.misses > 0U) ? ((hc.io_stall_ns * 1e-6) / (double)hc.misses) : 0.0;
+    out->avg_disk_miss_ms = (timed_misses > 0U) ? ((timed_io_stall_ns * 1e-6) / (double)timed_misses) : 0.0;
     out->ms_per_tok = total_ms / (double)n_decode_steps;
     out->tok_per_s = (out->ms_per_tok > 0.0) ? (1000.0 / out->ms_per_tok) : 0.0;
-    out->io_stall_ms_per_tok = (hc.io_stall_ns * 1e-6) / (double)n_decode_steps;
+    out->io_stall_ms_per_tok = (timed_io_stall_ns * 1e-6) / (double)n_decode_steps;
     out->compute_ms_per_tok = out->ms_per_tok - out->io_stall_ms_per_tok;
     if (out->compute_ms_per_tok < 0.0) out->compute_ms_per_tok = 0.0;
     out->data_gen_epoch = hc.cur_data_gen;
@@ -7274,13 +7316,74 @@ static void packed_mat_gemv_batch(bcir_tensor_pool *pool, const packed_mat_t *pm
     bcir_tensor_pool_run(pool, gemv_batch_pool_worker, &ctx, tasks);
 }
 
+static void packed_model_shared_backbone_bytes(const packed_model_t *pm,
+                                               uint64_t *out_batched_once,
+                                               uint64_t *out_per_tok_non_moe) {
+    const bcir_600m_spec_t *s = &pm->spec;
+    const uint32_t d = s->d, L = s->layers, h = s->heads, dc = s->mla_dc, E = s->n_experts, ffe = s->ff_exp;
+    const uint64_t aux_b_elem = (pm->decode_mode != BCIR_600M_DECODE_FP32) ? 2ULL : 4ULL;
+    uint64_t once = (uint64_t)pm->lm_head.bytes + (uint64_t)d * aux_b_elem;
+    uint64_t per_tok = (s->vocab > 0U) ? ((uint64_t)pm->tok_emb.bytes / (uint64_t)s->vocab) : 0ULL;
+
+    for (uint32_t l = 0; l < L; ++l) {
+        const packed_layer_t *pl = &pm->ly[l];
+        once += 2ULL * (uint64_t)d * aux_b_elem; /* norm1, norm2 */
+        if (s->is_gqa == 0U) {
+            once += 4ULL * (uint64_t)d * aux_b_elem; /* canon */
+        }
+        if (s->is_gqa != 0U) {
+            once += (uint64_t)pl->wq.bytes + (uint64_t)pl->wk.bytes +
+                    (uint64_t)pl->wv.bytes + (uint64_t)pl->wo.bytes;
+        } else if (pl->is_mla) {
+            once += (uint64_t)pl->wq.bytes + (uint64_t)pl->wkv_a.bytes +
+                    (uint64_t)pl->wo.bytes + (uint64_t)pl->wg1.bytes +
+                    (uint64_t)(dc + h) * aux_b_elem;
+            /* wkv_b is scanned inside the per-stream loop (not batched across B) */
+            per_tok += (uint64_t)pl->wkv_b.bytes;
+        } else {
+            once += (uint64_t)pl->wq.bytes + (uint64_t)pl->wk.bytes +
+                    (uint64_t)pl->wv.bytes + (uint64_t)pl->wo.bytes +
+                    (uint64_t)pl->wa1.bytes + (uint64_t)pl->wa2.bytes +
+                    (uint64_t)pl->wb1.bytes + (uint64_t)pl->wb2.bytes +
+                    (uint64_t)pl->wg1.bytes + (uint64_t)h * aux_b_elem;
+        }
+        once += (uint64_t)pl->shared_w1.bytes + (uint64_t)pl->shared_w3.bytes +
+                (uint64_t)pl->shared_w2.bytes;
+        if (E > 0U && ffe > 0U) {
+            once += (uint64_t)pl->w_router.bytes + (uint64_t)E * 4ULL;
+        }
+    }
+    *out_batched_once = once;
+    *out_per_tok_non_moe = per_tok;
+}
+
 static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t *pm,
                                     decode_state_t *const *sts, const uint32_t *tokens,
                                     uint32_t B, const bcir_600m_policy_t *pol,
-                                    float *const *logits_out) {
-    if (B == 1U) {
-        return packed_decode_step(pool, pm, sts[0], tokens[0], pol, logits_out[0]);
+                                    float *const *logits_out,
+                                    uint64_t *out_batch_weight_bytes) {
+    uint64_t bb_once = 0ULL, bb_per_tok = 0ULL;
+    if (out_batch_weight_bytes != NULL) {
+        packed_model_shared_backbone_bytes(pm, &bb_once, &bb_per_tok);
     }
+    if (B == 1U) {
+        uint64_t rt0 = sts[0]->tot_rt;
+        uint64_t k10 = sts[0]->k1_cnt;
+        int rc = packed_decode_step(pool, pm, sts[0], tokens[0], pol, logits_out[0]);
+        if (rc == 0 && out_batch_weight_bytes != NULL) {
+            uint64_t drt = sts[0]->tot_rt - rt0;
+            uint64_t dk1 = sts[0]->k1_cnt - k10;
+            uint64_t n_exp = (drt >= dk1) ? (2ULL * drt - dk1) : 0ULL;
+            uint64_t one_exp = (pm->spec.n_experts > 0U && pm->spec.ff_exp > 0U)
+                               ? ((uint64_t)pm->ly[0].exp_w1[0].bytes +
+                                  (uint64_t)pm->ly[0].exp_w3[0].bytes +
+                                  (uint64_t)pm->ly[0].exp_w2[0].bytes)
+                               : 0ULL;
+            *out_batch_weight_bytes = bb_once + bb_per_tok + n_exp * one_exp;
+        }
+        return rc;
+    }
+    uint64_t batch_weight_bytes = bb_once + (uint64_t)B * bb_per_tok;
     const bcir_600m_spec_t *s = &pm->spec;
     const uint32_t d = s->d, L = s->layers, h = s->heads, dh = d / h;
     const uint32_t dc = s->mla_dc, dr = s->mla_dr, E = s->n_experts, ffs = s->ff_shared, ffe = s->ff_exp;
@@ -7535,6 +7638,9 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
                     }
                 }
                 if (nb == 0U) continue;
+                batch_weight_bytes += (uint64_t)pl->exp_w1[e].bytes +
+                                      (uint64_t)pl->exp_w3[e].bytes +
+                                      (uint64_t)pl->exp_w2[e].bytes;
                 const float *exs[HAM_L3_MAX_BATCH];
                 const int8_t *exqs[HAM_L3_MAX_BATCH];
                 const float *exscs[HAM_L3_MAX_BATCH];
@@ -7587,6 +7693,9 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
         if (sts[b]->has_paged_kv) (void)bcir_kv_append(&sts[b]->kv_tbl);
         sts[b]->pos++;
     }
+    if (out_batch_weight_bytes != NULL) {
+        *out_batch_weight_bytes = batch_weight_bytes;
+    }
     return 0;
 }
 
@@ -7636,15 +7745,18 @@ int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
         for (uint32_t b = 0; b < batch_tokens; ++b) {
             toks[b] = (b == 0U) ? seed_tokens[i] : ((seed_tokens[i] + b * 17U) % V);
         }
-        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs);
+        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs, NULL);
     }
+    uint64_t total_batch_weight_bytes = 0ULL;
     double tb0 = now_ns();
     for (uint32_t step = 0; step < n_batches; ++step) {
         for (uint32_t b = 0; b < batch_tokens; ++b) {
             toks[b] = (b == 0U) ? seed_tokens[step % seed_len]
                                 : ((seed_tokens[step % seed_len] + b * 17U) % V);
         }
-        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs);
+        uint64_t step_bytes = 0ULL;
+        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs, &step_bytes);
+        total_batch_weight_bytes += step_bytes;
     }
     double ms_per_batch = ((now_ns() - tb0) * 1e-6) / (double)n_batches;
     double tok_s = (ms_per_batch > 0.0) ? ((double)batch_tokens * 1000.0 / ms_per_batch) : 0.0;
@@ -7652,9 +7764,10 @@ int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
     uint32_t bd0 = 0U;
     diff_vec_metrics(log1, logs[0], V, NULL, NULL, &bd0);
 
+    double avg_batch_bytes = (double)total_batch_weight_bytes / (double)n_batches;
     out->batch_tokens = batch_tokens;
-    out->active_weight_mib = (double)pm->active_read_bytes_k2 / 1048576.0;
-    out->eff_mib_per_tok = out->active_weight_mib / (double)batch_tokens;
+    out->active_weight_mib = avg_batch_bytes / 1048576.0;
+    out->eff_mib_per_tok = (avg_batch_bytes / (double)batch_tokens) / 1048576.0;
     out->ms_per_batch = ms_per_batch;
     out->tok_per_s = tok_s;
     out->speedup_vs_b1 = (b1_tok_s > 0.0) ? (tok_s / b1_tok_s) : 1.0;

@@ -1,6 +1,6 @@
 {
   "gate0_passed": true,
-  "wall_s": 128.89224977200502,
+  "wall_s": 119.87776623299578,
   "corpus": {
     "vocab_size": 4096,
     "n_merges": 3840,
@@ -36,7 +36,7 @@
     "law_a3_24L_streampack_native_bytes": 7435,
     "law_a3_24L_streampack_der_bytes": 4003,
     "law_a3_c_rail_byte_identical": true,
-    "law_a3_der_to_native_us": 184.527142
+    "law_a3_der_to_native_us": 225.272642
   },
   "mxfp6_simd_vs_scalar": {
     "all_64_codepoints_checked": true,
@@ -152,7 +152,7 @@
       "attn_1t_vs_2t_bit_diffs": 0,
       "moe_par_vs_ser_max_abs": 1.7881393432617188e-06,
       "moe_1t_vs_2t_bit_diffs": 0,
-      "mini_speedup": 1.800414841449455,
+      "mini_speedup": 1.4176048838603237,
       "passed": true
     },
     "p5_sparse_opt": {
@@ -177,16 +177,16 @@
       "tamper_refused": true
     },
     "ham_mini_decode": {
-      "hit_rate": 0.5,
-      "prefetch_hit_rate": 0.18181818181818182,
-      "crc_checks_passed": 41,
+      "hit_rate": 0.5116279069767442,
+      "prefetch_hit_rate": 0.23809523809523808,
+      "crc_checks_passed": 31,
       "sha256_admits_passed": 16,
       "bit_diffs_vs_all_ram": 0,
       "coherency_invalidation_ok": true
     },
     "l3_hotpath_mini": {
       "batch_tokens": 4,
-      "speedup_vs_b1": 1.0,
+      "speedup_vs_b1": 1.1636867045220425,
       "bit_diffs_vs_b1": 0
     },
     "ham_roofline_5level_passed": true
