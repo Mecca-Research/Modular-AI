@@ -69,6 +69,8 @@ typedef struct {
     double aux_bias_lr;        /* Aux-loss-free MoE load-balancing bias step (e.g. 0.002) */
     uint32_t philox_key[2];
     uint64_t step_index;
+    int force_serial_prefill;  /* 0 = Chunkwise WY GDN-2 + Tiled GEMM Attn + Parallel MoE; 1 = legacy serial */
+    int opt_mode;              /* 0 = 2T AVX2 Sparse Active-Expert AdaBF16; 1 = 2T AVX2 Dense; 2 = Legacy Scalar Dense */
 } bcir_600m_policy_t;
 
 typedef struct {
@@ -108,6 +110,9 @@ typedef struct {
     double k1_skip_frac;
     double expert_load_cv;
     uint64_t n_nonfinite;
+    double fwd_bwd_ms;
+    double opt_ms;
+    double sparse_skip_frac;
 } bcir_600m_step_report_t;
 
 typedef struct {
@@ -291,6 +296,149 @@ int bcir_600m_model_layer_sensitivity(const bcir_600m_model_t *m,
                                       double *out_local_err_l2, /* [layers] */
                                       double *out_lip_gain,     /* [layers] */
                                       double *out_layer_ms);    /* [layers] */
+
+/* --- Target (1), Target (2) & Target (3): Chunkwise WY GDN-2, P5 Sparse AdaBF16/Lazy-AdamW,
+ *     BSHM v0 Sharding, 3-Tier HAM Decode, L3 Hotpath & 5-Level Roofline --- */
+
+int bcir_600m_model_flush_lazy_opt(bcir_600m_model_t *m);
+
+typedef struct {
+    double wy_vs_serial_max_abs;
+    double wy_vs_serial_rel_l2;
+    uint32_t wy_1t_vs_2t_bit_diffs;
+    double attn_vs_scalar_max_abs;
+    double attn_vs_scalar_rel_l2;
+    uint32_t attn_1t_vs_2t_bit_diffs;
+    double moe_par_vs_ser_max_abs;
+    uint32_t moe_1t_vs_2t_bit_diffs;
+    double serial_prefill_ms;
+    double wy_prefill_ms;
+    double speedup;
+    int passed;
+} bcir_600m_wy_verify_t;
+
+int bcir_600m_verify_wy_gdn2_and_prefill(uint32_t seq_len, uint32_t seed,
+                                         bcir_600m_wy_verify_t *out);
+
+typedef struct {
+    /* P5-A: Multi-step Sparse Active-Expert AdaBF16 vs Dense AdaBF16 on 16-expert Arch7d-MoE */
+    double p5a_max_weight_abs_diff;
+    double p5a_rel_weight_l2_diff;
+    double p5a_max_loss_abs_diff;
+    double p5a_skipped_expert_frac;
+    uint32_t p5a_1t_vs_2t_bit_diffs;
+    /* P5-B: Full AdamW (m_t, v_t) Closed-Form Geometric Catch-Up vs Dense vs Naive Skip */
+    double p5b_lazy_vs_dense_max_abs;
+    double p5b_lazy_vs_dense_rel_l2;
+    double p5b_naive_skip_max_abs;
+    double p5b_naive_skip_rel_l2;
+    int p5a_passed;
+    int p5b_passed;
+} bcir_600m_p5_report_t;
+
+int bcir_600m_verify_p5_sparse_opt(uint32_t seed, bcir_600m_p5_report_t *out);
+
+typedef struct {
+    uint32_t whole_bytes;
+    uint32_t frame_bytes;
+    uint32_t manifest_bytes;
+    uint32_t n_shards;
+    uint32_t n_segments;
+    double shard_cut_us;
+    double reassemble_us;
+    int byte_identical;
+    int tamper_refused;
+} bcir_600m_bshm_report_t;
+
+int bcir_600m_verify_bshm_shards(const uint8_t *streampack_v4, size_t len,
+                                 uint32_t world_size,
+                                 bcir_600m_bshm_report_t *out);
+
+enum {
+    BCIR_600M_HAM_NOCACHE_COLD_DISK  = 0,
+    BCIR_600M_HAM_LRU                = 1,
+    BCIR_600M_HAM_LFU_HOTPIN         = 2,
+    BCIR_600M_HAM_LOOKAHEAD_PREFETCH = 3,
+    BCIR_600M_HAM_ALL_IN_RAM         = 4
+};
+
+typedef struct {
+    int ham_policy;
+    uint32_t cache_slots;
+    uint32_t total_disk_experts;
+    double disk_pool_mib;
+    double ram_cache_mib;
+    double backbone_l3_mib;
+    double hit_rate;
+    double prefetch_hit_rate;
+    uint64_t cache_hits;
+    uint64_t cache_misses;
+    uint64_t disk_bytes_read;
+    uint64_t crc_checks_passed;
+    uint64_t sha256_admits_passed;
+    double avg_disk_miss_ms;
+    double ms_per_tok;
+    double tok_per_s;
+    double compute_ms_per_tok;
+    double io_stall_ms_per_tok;
+    uint32_t bit_diffs_vs_all_ram;
+    double max_abs_diff_vs_all_ram;
+    uint32_t data_gen_epoch;
+    int coherency_invalidation_ok;
+} bcir_600m_ham_report_t;
+
+int bcir_600m_ham_shard_bench(const bcir_600m_model_t *m,
+                              const char *shard_dir,
+                              const uint32_t *seed_tokens,
+                              uint32_t seed_len,
+                              uint32_t n_decode_steps,
+                              const bcir_600m_policy_t *policy,
+                              int ham_policy,
+                              uint32_t cache_slots,
+                              int cold_disk_evict,
+                              int zipf_domain_trace,
+                              bcir_600m_ham_report_t *out);
+
+typedef struct {
+    uint32_t batch_tokens;
+    double active_weight_mib;
+    double eff_mib_per_tok;
+    double ms_per_batch;
+    double tok_per_s;
+    double speedup_vs_b1;
+    uint32_t bit_diffs_vs_b1;
+} bcir_600m_l3_hotpath_report_t;
+
+int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
+                                     const uint32_t *seed_tokens,
+                                     uint32_t seed_len,
+                                     uint32_t batch_tokens,
+                                     uint32_t n_batches,
+                                     const bcir_600m_policy_t *policy,
+                                     bcir_600m_l3_hotpath_report_t *out);
+
+typedef struct {
+    double compute_ns;
+    double l1_ns;
+    double l2_ns;
+    double l3_ns;
+    double dram_ns;
+    double disk_ns;
+    double roofline_bound_ns;
+    double theoretical_max_tok_s;
+    int bottleneck_level; /* 0=compute, 1=L1, 2=L2, 3=L3, 4=DRAM, 5=Disk */
+    int64_t pebble_l3_excess_bytes;
+    int64_t pebble_dram_excess_bytes;
+} bcir_600m_ham_roofline_t;
+
+int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
+                               uint64_t disk_miss_bytes_per_tok,
+                               uint64_t flops_per_tok,
+                               uint64_t l3_bytes,
+                               uint64_t dram_bytes,
+                               double dram_gb_s,
+                               double disk_mb_s,
+                               bcir_600m_ham_roofline_t *out);
 
 #ifdef __cplusplus
 }

@@ -16,6 +16,7 @@ from common_600m import (
     BCIR_CPP_UNITS,
     BCIR_C_UNITS,
     BCIR_ROOT,
+    BshmReport,
     DECODE_ASN1_HETERO,
     DECODE_BCIRQ8_I8,
     DECODE_FP16_F16C,
@@ -24,12 +25,18 @@ from common_600m import (
     DECODE_OPT_HETERO,
     DecodeReport,
     EvalReport,
+    HAM_LOOKAHEAD_PREFETCH,
+    HamReport,
+    HamRooflineReport,
+    L3HotpathReport,
+    P5Report,
     RESULTS_DIR,
     SCHEMAS_DIR,
     SRC_DIR,
     SolverReport,
     Stats,
     StepReport,
+    WyVerifyReport,
     build_bpe_corpus_and_shards,
     get_lib,
     make_policy,
@@ -319,10 +326,139 @@ def check_pytorch_cached_causal_mask() -> dict:
     return out
 
 
+def check_wy_p5_bshm_ham_l3(lib) -> dict:
+    """Verify Targets (1), (2), and (3): Chunkwise WY GDN-2 + Tiled Attn + Parallel MoE,
+    P5-A Sparse AdaBF16 + P5-B Lazy-AdamW, bcir.kbcir.ham + BSHM v0 sharding/tamper,
+    3-tier HAM decode with data_gen coherency, L3 hotpath batch decode, and 5-level roofline.
+    """
+    wy = WyVerifyReport()
+    rc = lib.bcir_600m_verify_wy_gdn2_and_prefill(128, 42, ctypes.byref(wy))
+    assert rc == 0 and wy.passed == 1, f"WY verify failed: rc={rc} passed={wy.passed}"
+    assert wy.wy_1t_vs_2t_bit_diffs == 0 and wy.attn_1t_vs_2t_bit_diffs == 0 and wy.moe_1t_vs_2t_bit_diffs == 0
+
+    p5 = P5Report()
+    rc = lib.bcir_600m_verify_p5_sparse_opt(42, ctypes.byref(p5))
+    assert rc == 0 and p5.p5a_passed == 1 and p5.p5b_passed == 1, f"P5 verify failed: rc={rc}"
+    assert p5.p5a_1t_vs_2t_bit_diffs == 0
+
+    from bcir.frontends.models.assessment import BankEnvelope, HardwareEnvelope, LinkEnvelope
+    from bcir.kbcir.ham import HAMAccess, HAMResource, HAMWorkload, lower_ham_workload, verify_ham_plan
+
+    hsha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()
+    hw = HardwareEnvelope(
+        "haswell-ep-2c-7.8g", "x86_64",
+        (
+            BankEnvelope("disk", "NVM", "storage", 50 << 30, 40 << 30, 187_600_000, 150_000_000),
+            BankEnvelope("ram", "RAM", "host", 7_800_000_000, 6_000_000_000, 18_000_000_000, 14_000_000_000),
+            BankEnvelope("l3", "RAM", "host", 45 << 20, 42 << 20, 120_000_000_000, 100_000_000_000),
+        ),
+        (
+            LinkEnvelope("disk", "ram", 187_600_000, 5_000_000),
+            LinkEnvelope("ram", "disk", 150_000_000, 5_000_000),
+            LinkEnvelope("ram", "l3", 18_000_000_000, 80),
+            LinkEnvelope("l3", "ram", 18_000_000_000, 80),
+        ),
+        (),
+    )
+    res = tuple(
+        HAMResource(i + 1, f"L{i}_exp", "tensor", 691200, "disk", hsha(f"L{i}_exp"), (), False, 10)
+        for i in range(8)
+    )
+    acc = tuple(HAMAccess(i + 1, i + 1, "l3", "read", f"gem.decode.L{i}") for i in range(8))
+    wl = HAMWorkload(hw.digest, res, acc, prefetch_distance=1, max_route_hops=3)
+    lowered = lower_ham_workload(wl, hw)
+    ham_errs = verify_ham_plan(lowered.artifact, wl, hw)
+    assert not ham_errs, f"HAM plan verification errors: {ham_errs}"
+    sp_bytes = lowered.streampack_data
+
+    bshm = BshmReport()
+    rc = lib.bcir_600m_verify_bshm_shards(sp_bytes, len(sp_bytes), 4, ctypes.byref(bshm))
+    assert rc == 0 and bshm.byte_identical == 1 and bshm.tamper_refused == 1, f"BSHM verify failed: rc={rc}"
+
+    sp_mini = make_spec_mini_ad(seed=42, threads=2, is_gqa=0)
+    m = lib.bcir_600m_model_create(ctypes.byref(sp_mini), 0)
+    assert m
+    toks = (np.arange(1, 17, dtype=np.uint32) % sp_mini.vocab).copy()
+    pol = make_policy(
+        decode_mode=DECODE_ASN1_HETERO, dynamic_k_margin=0.05,
+        use_asn1_coer_route=1, use_kv_fp16=1, use_paged_kv=1,
+    )
+    shard_dir = Path("/tmp/ham_shards_gate0")
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    hr = HamReport()
+    rc = lib.bcir_600m_ham_shard_bench(
+        m, str(shard_dir).encode("utf-8"), toks.ctypes.data, 8, 8,
+        ctypes.byref(pol), HAM_LOOKAHEAD_PREFETCH, 6, 1, 1, ctypes.byref(hr),
+    )
+    assert rc == 0 and hr.bit_diffs_vs_all_ram == 0 and hr.coherency_invalidation_ok == 1, (
+        f"HAM mini verify failed: rc={rc} bits={hr.bit_diffs_vs_all_ram} coh={hr.coherency_invalidation_ok}"
+    )
+
+    l3r = L3HotpathReport()
+    rc = lib.bcir_600m_l3_hotpath_batch_bench(m, toks.ctypes.data, 8, 4, 4, ctypes.byref(pol), ctypes.byref(l3r))
+    assert rc == 0 and l3r.bit_diffs_vs_b1 == 0, f"L3 hotpath verify failed: rc={rc} bits={l3r.bit_diffs_vs_b1}"
+
+    rr = HamRooflineReport()
+    rc = lib.bcir_600m_run_ham_roofline(130 * 1048576, 3 * 1048576, 390000000, 45 * 1048576, 7800 * 1048576, 18.0, 187.6, ctypes.byref(rr))
+    assert rc == 0 and rr.theoretical_max_tok_s > 0.0
+    lib.bcir_600m_model_destroy(m)
+
+    return {
+        "wy_gdn2": {
+            "wy_vs_serial_max_abs": float(wy.wy_vs_serial_max_abs),
+            "wy_vs_serial_rel_l2": float(wy.wy_vs_serial_rel_l2),
+            "wy_1t_vs_2t_bit_diffs": int(wy.wy_1t_vs_2t_bit_diffs),
+            "attn_vs_scalar_max_abs": float(wy.attn_vs_scalar_max_abs),
+            "attn_1t_vs_2t_bit_diffs": int(wy.attn_1t_vs_2t_bit_diffs),
+            "moe_par_vs_ser_max_abs": float(wy.moe_par_vs_ser_max_abs),
+            "moe_1t_vs_2t_bit_diffs": int(wy.moe_1t_vs_2t_bit_diffs),
+            "mini_speedup": float(wy.speedup),
+            "passed": True,
+        },
+        "p5_sparse_opt": {
+            "p5a_max_weight_abs_diff": float(p5.p5a_max_weight_abs_diff),
+            "p5a_rel_weight_l2_diff": float(p5.p5a_rel_weight_l2_diff),
+            "p5a_max_loss_abs_diff": float(p5.p5a_max_loss_abs_diff),
+            "p5a_skipped_expert_frac": float(p5.p5a_skipped_expert_frac),
+            "p5a_1t_vs_2t_bit_diffs": int(p5.p5a_1t_vs_2t_bit_diffs),
+            "p5b_lazy_vs_dense_max_abs": float(p5.p5b_lazy_vs_dense_max_abs),
+            "p5b_naive_skip_max_abs": float(p5.p5b_naive_skip_max_abs),
+            "p5a_passed": True,
+            "p5b_passed": True,
+        },
+        "ham_bshm_v0": {
+            "ham_verify_errors": 0,
+            "streampack_v4_bytes": int(bshm.whole_bytes),
+            "frame_bytes": int(bshm.frame_bytes),
+            "manifest_bytes": int(bshm.manifest_bytes),
+            "n_shards": int(bshm.n_shards),
+            "n_segments": int(bshm.n_segments),
+            "byte_identical": True,
+            "tamper_refused": True,
+        },
+        "ham_mini_decode": {
+            "hit_rate": float(hr.hit_rate),
+            "prefetch_hit_rate": float(hr.prefetch_hit_rate),
+            "crc_checks_passed": int(hr.crc_checks_passed),
+            "sha256_admits_passed": int(hr.sha256_admits_passed),
+            "bit_diffs_vs_all_ram": int(hr.bit_diffs_vs_all_ram),
+            "coherency_invalidation_ok": True,
+        },
+        "l3_hotpath_mini": {
+            "batch_tokens": int(l3r.batch_tokens),
+            "speedup_vs_b1": float(l3r.speedup_vs_b1),
+            "bit_diffs_vs_b1": int(l3r.bit_diffs_vs_b1),
+        },
+        "ham_roofline_5level_passed": True,
+    }
+
+
 def check_clang23_sanitizers() -> dict:
     """Compile and execute an ASan+LSan+UBSan native C harness under Clang 23 covering
     all 5 packed decode modes, MXFP6 scalar-vs-SIMD parity, P4 eval, train_step,
-    UPER-12, COER, BTKS, PagedKV, TokenDFA, and C++23 solvers.
+    Chunkwise WY GDN-2, P5-A/P5-B sparse/lazy optimizer, 3-tier HAM async prefetcher +
+    data_gen coherency, L3 hotpath batch decode, UPER-12, COER, BTKS, PagedKV, TokenDFA,
+    and C++23 solvers.
     """
     clang = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang"
     clangxx = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang++"
@@ -331,6 +467,7 @@ def check_clang23_sanitizers() -> dict:
 
     asan_dir = Path("/tmp/build600m_asan")
     asan_dir.mkdir(parents=True, exist_ok=True)
+    Path("/tmp/ham_shards_asan").mkdir(parents=True, exist_ok=True)
     harness_c = asan_dir / "asan_harness.c"
     harness_c.write_text(r'''
 #include "bcir_600m_engine.h"
@@ -347,6 +484,16 @@ int main(void) {
     double kl_tail = 0.0;
     assert(bcir_600m_verify_kl_logspace(&kl_tail) == 0 && kl_tail > 0.48 && kl_tail < 0.49);
 
+    /* Target (1): Chunkwise WY GDN-2 + Tiled Attn + Parallel MoE under ASan/UBSan */
+    bcir_600m_wy_verify_t wy;
+    assert(bcir_600m_verify_wy_gdn2_and_prefill(64, 42, &wy) == 0 && wy.passed == 1);
+    assert(wy.wy_1t_vs_2t_bit_diffs == 0U && wy.attn_1t_vs_2t_bit_diffs == 0U && wy.moe_1t_vs_2t_bit_diffs == 0U);
+
+    /* Target (2): P5-A Sparse AdaBF16 + P5-B Lazy-AdamW under ASan/UBSan */
+    bcir_600m_p5_report_t p5;
+    assert(bcir_600m_verify_p5_sparse_opt(42, &p5) == 0 && p5.p5a_passed == 1 && p5.p5b_passed == 1);
+    assert(p5.p5a_1t_vs_2t_bit_diffs == 0U);
+
     bcir_600m_spec_t sp = { 64, 4, 4, 2, 32, 8, 8, 64, 32, 4, 2, 64, 0, 7, 2 };
     bcir_600m_model_t *m = bcir_600m_model_create(&sp, 1);
     assert(m != NULL);
@@ -362,6 +509,7 @@ int main(void) {
     bcir_600m_step_report_t sr;
     assert(bcir_600m_model_train_step(m, toks, tgts, 16, 1e-3, 0.01, 1.0, &pol, &sr) == 0);
     assert(sr.n_nonfinite == 0);
+    assert(bcir_600m_model_flush_lazy_opt(m) == 0);
 
     for (int mode = 0; mode < BCIR_600M_DECODE_COUNT; ++mode) {
         pol.decode_mode = mode;
@@ -376,6 +524,21 @@ int main(void) {
         assert(bcir_600m_model_packed_eval_p4(m, toks, tgts, 16, &pol, &p4) == 0);
         assert(p4.n_nonfinite == 0);
     }
+
+    /* Target (3): 3-tier HAM Disk->RAM->L3 async prefetcher + data_gen coherency + L3 batch decode + 5-level roofline */
+    bcir_600m_ham_report_t hr;
+    assert(bcir_600m_ham_shard_bench(m, "/tmp/ham_shards_asan", toks, 8, 6, &pol,
+                                     BCIR_600M_HAM_LOOKAHEAD_PREFETCH, 6, 1, 1, &hr) == 0);
+    assert(hr.bit_diffs_vs_all_ram == 0U && hr.coherency_invalidation_ok == 1);
+
+    bcir_600m_l3_hotpath_report_t l3r;
+    assert(bcir_600m_l3_hotpath_batch_bench(m, toks, 8, 4, 3, &pol, &l3r) == 0);
+    assert(l3r.bit_diffs_vs_b1 == 0U);
+
+    bcir_600m_ham_roofline_t rr;
+    assert(bcir_600m_run_ham_roofline(130ULL * 1048576ULL, 3ULL * 1048576ULL, 390000000ULL,
+                                      45ULL * 1048576ULL, 7800ULL * 1048576ULL, 18.0, 187.6, &rr) == 0);
+    assert(rr.theoretical_max_tok_s > 0.0);
 
     uint32_t gen[8];
     double tps = 0.0;
@@ -489,6 +652,12 @@ def main() -> None:
           f"1T==2T diffs={det_res['train_1t_2t_bit_diffs']}, "
           f"FP32 absorbed decode vs eval max={det_res['packed_decode_modes']['FP32_AVX2_4Row']['max_logit_abs_diff']:.2e}")
 
+    wy_ham_res = check_wy_p5_bshm_ham_l3(lib)
+    print(f"  WY GDN-2 + P5-A/B + HAM/BSHM/L3 verified: wy_max={wy_ham_res['wy_gdn2']['wy_vs_serial_max_abs']:.2e}, "
+          f"p5a_wmax={wy_ham_res['p5_sparse_opt']['p5a_max_weight_abs_diff']:.2e} (lmax={wy_ham_res['p5_sparse_opt']['p5a_max_loss_abs_diff']:.2e}), "
+          f"p5b_lazy={wy_ham_res['p5_sparse_opt']['p5b_lazy_vs_dense_max_abs']:.2e} vs naive={wy_ham_res['p5_sparse_opt']['p5b_naive_skip_max_abs']:.2e}, "
+          f"BSHM eq=1/tamper=1, HAM bit_diffs=0/coh=1, L3 B=4 bit_diffs=0")
+
     # Quick C++23 PR #829 solver verification on 600M geometry
     sol = SolverReport()
     rc_sol = lib.bcir_600m_run_cpp_solvers(1024, 24, 256, 1408, 256, 168 * 1048576, 413000000, ctypes.byref(sol))
@@ -512,6 +681,7 @@ def main() -> None:
         "pytorch_cached_causal_mask": pt_mask_res,
         "exact_ad": {"arch7d_moe": ad_moe, "gqa": ad_gqa},
         "determinism_and_packed_decode": det_res,
+        "wy_p5_bshm_ham_l3": wy_ham_res,
         "clang23_asan_lsan_ubsan": asan_res,
     }
     (RESULTS_DIR / "stage0_gate0_verify.json").write_text(json.dumps(out, indent=2))

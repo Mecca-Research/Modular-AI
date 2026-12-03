@@ -65,6 +65,21 @@ DECODE_MODE_NAMES = {
 }
 
 
+HAM_NOCACHE_COLD_DISK = 0
+HAM_LRU = 1
+HAM_LFU_HOTPIN = 2
+HAM_LOOKAHEAD_PREFETCH = 3
+HAM_ALL_IN_RAM = 4
+
+HAM_POLICY_NAMES = {
+    HAM_NOCACHE_COLD_DISK: "NoCache_ColdDisk",
+    HAM_LRU: "HAM_LRU",
+    HAM_LFU_HOTPIN: "HAM_LFU_HotPin",
+    HAM_LOOKAHEAD_PREFETCH: "HAM_Lookahead_Prefetch",
+    HAM_ALL_IN_RAM: "All_In_RAM",
+}
+
+
 class Spec(ctypes.Structure):
     _fields_ = [
         ("d", ctypes.c_uint32),
@@ -96,6 +111,8 @@ class Policy(ctypes.Structure):
         ("aux_bias_lr", ctypes.c_double),
         ("philox_key", ctypes.c_uint32 * 2),
         ("step_index", ctypes.c_uint64),
+        ("force_serial_prefill", ctypes.c_int),
+        ("opt_mode", ctypes.c_int),
     ]
 
 
@@ -141,6 +158,9 @@ class StepReport(ctypes.Structure):
         ("k1_skip_frac", ctypes.c_double),
         ("expert_load_cv", ctypes.c_double),
         ("n_nonfinite", ctypes.c_uint64),
+        ("fwd_bwd_ms", ctypes.c_double),
+        ("opt_ms", ctypes.c_double),
+        ("sparse_skip_frac", ctypes.c_double),
     ]
 
 
@@ -229,6 +249,108 @@ class P4Report(ctypes.Structure):
     ]
 
 
+class WyVerifyReport(ctypes.Structure):
+    _fields_ = [
+        ("wy_vs_serial_max_abs", ctypes.c_double),
+        ("wy_vs_serial_rel_l2", ctypes.c_double),
+        ("wy_1t_vs_2t_bit_diffs", ctypes.c_uint32),
+        ("attn_vs_scalar_max_abs", ctypes.c_double),
+        ("attn_vs_scalar_rel_l2", ctypes.c_double),
+        ("attn_1t_vs_2t_bit_diffs", ctypes.c_uint32),
+        ("moe_par_vs_ser_max_abs", ctypes.c_double),
+        ("moe_1t_vs_2t_bit_diffs", ctypes.c_uint32),
+        ("serial_prefill_ms", ctypes.c_double),
+        ("wy_prefill_ms", ctypes.c_double),
+        ("speedup", ctypes.c_double),
+        ("passed", ctypes.c_int),
+    ]
+
+
+class P5Report(ctypes.Structure):
+    _fields_ = [
+        ("p5a_max_weight_abs_diff", ctypes.c_double),
+        ("p5a_rel_weight_l2_diff", ctypes.c_double),
+        ("p5a_max_loss_abs_diff", ctypes.c_double),
+        ("p5a_skipped_expert_frac", ctypes.c_double),
+        ("p5a_1t_vs_2t_bit_diffs", ctypes.c_uint32),
+        ("p5b_lazy_vs_dense_max_abs", ctypes.c_double),
+        ("p5b_lazy_vs_dense_rel_l2", ctypes.c_double),
+        ("p5b_naive_skip_max_abs", ctypes.c_double),
+        ("p5b_naive_skip_rel_l2", ctypes.c_double),
+        ("p5a_passed", ctypes.c_int),
+        ("p5b_passed", ctypes.c_int),
+    ]
+
+
+class BshmReport(ctypes.Structure):
+    _fields_ = [
+        ("whole_bytes", ctypes.c_uint32),
+        ("frame_bytes", ctypes.c_uint32),
+        ("manifest_bytes", ctypes.c_uint32),
+        ("n_shards", ctypes.c_uint32),
+        ("n_segments", ctypes.c_uint32),
+        ("shard_cut_us", ctypes.c_double),
+        ("reassemble_us", ctypes.c_double),
+        ("byte_identical", ctypes.c_int),
+        ("tamper_refused", ctypes.c_int),
+    ]
+
+
+class HamReport(ctypes.Structure):
+    _fields_ = [
+        ("ham_policy", ctypes.c_int),
+        ("cache_slots", ctypes.c_uint32),
+        ("total_disk_experts", ctypes.c_uint32),
+        ("disk_pool_mib", ctypes.c_double),
+        ("ram_cache_mib", ctypes.c_double),
+        ("backbone_l3_mib", ctypes.c_double),
+        ("hit_rate", ctypes.c_double),
+        ("prefetch_hit_rate", ctypes.c_double),
+        ("cache_hits", ctypes.c_uint64),
+        ("cache_misses", ctypes.c_uint64),
+        ("disk_bytes_read", ctypes.c_uint64),
+        ("crc_checks_passed", ctypes.c_uint64),
+        ("sha256_admits_passed", ctypes.c_uint64),
+        ("avg_disk_miss_ms", ctypes.c_double),
+        ("ms_per_tok", ctypes.c_double),
+        ("tok_per_s", ctypes.c_double),
+        ("compute_ms_per_tok", ctypes.c_double),
+        ("io_stall_ms_per_tok", ctypes.c_double),
+        ("bit_diffs_vs_all_ram", ctypes.c_uint32),
+        ("max_abs_diff_vs_all_ram", ctypes.c_double),
+        ("data_gen_epoch", ctypes.c_uint32),
+        ("coherency_invalidation_ok", ctypes.c_int),
+    ]
+
+
+class L3HotpathReport(ctypes.Structure):
+    _fields_ = [
+        ("batch_tokens", ctypes.c_uint32),
+        ("active_weight_mib", ctypes.c_double),
+        ("eff_mib_per_tok", ctypes.c_double),
+        ("ms_per_batch", ctypes.c_double),
+        ("tok_per_s", ctypes.c_double),
+        ("speedup_vs_b1", ctypes.c_double),
+        ("bit_diffs_vs_b1", ctypes.c_uint32),
+    ]
+
+
+class HamRooflineReport(ctypes.Structure):
+    _fields_ = [
+        ("compute_ns", ctypes.c_double),
+        ("l1_ns", ctypes.c_double),
+        ("l2_ns", ctypes.c_double),
+        ("l3_ns", ctypes.c_double),
+        ("dram_ns", ctypes.c_double),
+        ("disk_ns", ctypes.c_double),
+        ("roofline_bound_ns", ctypes.c_double),
+        ("theoretical_max_tok_s", ctypes.c_double),
+        ("bottleneck_level", ctypes.c_int),
+        ("pebble_l3_excess_bytes", ctypes.c_int64),
+        ("pebble_dram_excess_bytes", ctypes.c_int64),
+    ]
+
+
 BCIR_C_UNITS = [
     "bcir_tensor.c",
     "bcir_bpe.c",
@@ -246,6 +368,8 @@ BCIR_C_UNITS = [
     "bcir_oer.c",
     "bcir_per.c",
     "bcir_per_plan.c",
+    "bcir_shard_manifest.c",
+    "bcir_control_plane.c",
 ]
 
 BCIR_CPP_UNITS = [
@@ -497,6 +621,44 @@ def get_lib(force: bool = False) -> ctypes.CDLL:
     ]
     lib.bcir_600m_model_layer_sensitivity.restype = ctypes.c_int
 
+    lib.bcir_600m_model_flush_lazy_opt.argtypes = [ctypes.c_void_p]
+    lib.bcir_600m_model_flush_lazy_opt.restype = ctypes.c_int
+
+    lib.bcir_600m_verify_wy_gdn2_and_prefill.argtypes = [
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(WyVerifyReport),
+    ]
+    lib.bcir_600m_verify_wy_gdn2_and_prefill.restype = ctypes.c_int
+
+    lib.bcir_600m_verify_p5_sparse_opt.argtypes = [
+        ctypes.c_uint32, ctypes.POINTER(P5Report),
+    ]
+    lib.bcir_600m_verify_p5_sparse_opt.restype = ctypes.c_int
+
+    lib.bcir_600m_verify_bshm_shards.argtypes = [
+        ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.POINTER(BshmReport),
+    ]
+    lib.bcir_600m_verify_bshm_shards.restype = ctypes.c_int
+
+    lib.bcir_600m_ham_shard_bench.argtypes = [
+        ctypes.c_void_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.POINTER(Policy), ctypes.c_int, ctypes.c_uint32,
+        ctypes.c_int, ctypes.c_int, ctypes.POINTER(HamReport),
+    ]
+    lib.bcir_600m_ham_shard_bench.restype = ctypes.c_int
+
+    lib.bcir_600m_l3_hotpath_batch_bench.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.POINTER(Policy), ctypes.POINTER(L3HotpathReport),
+    ]
+    lib.bcir_600m_l3_hotpath_batch_bench.restype = ctypes.c_int
+
+    lib.bcir_600m_run_ham_roofline.argtypes = [
+        ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64,
+        ctypes.c_uint64, ctypes.c_double, ctypes.c_double,
+        ctypes.POINTER(HamRooflineReport),
+    ]
+    lib.bcir_600m_run_ham_roofline.restype = ctypes.c_int
+
     _LIB_CACHE[key] = lib
     return lib
 
@@ -544,6 +706,8 @@ def make_policy(
     use_kahan_cgd: int = 1,
     aux_bias_lr: float = 0.002,
     seed: int = 42,
+    force_serial_prefill: int = 0,
+    opt_mode: int = 0,
 ) -> Policy:
     p = Policy()
     p.decode_mode = decode_mode
@@ -556,6 +720,8 @@ def make_policy(
     p.philox_key[0] = seed
     p.philox_key[1] = 0x9E3779B9 ^ seed
     p.step_index = 0
+    p.force_serial_prefill = force_serial_prefill
+    p.opt_mode = opt_mode
     return p
 
 

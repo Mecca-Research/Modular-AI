@@ -294,10 +294,11 @@ def fig3_training_curves_and_ctx_sweep(s0: dict, s2: dict) -> Path:
         dy = y_offs.get(m, 6)
         for xi, yi in zip(xs, ys):
             ax3.annotate(f"{yi:.1f}", (xi, yi), textcoords="offset points", xytext=(0, dy), ha="center", fontsize=7.6, color=col, fontweight="bold")
+    all_ctx_ys = [float(r["train_tok_per_s"]) for r in ctx]
     ax3.set_xscale("log", base=2)
     ax3.set_xticks([128, 256, 512, 1024])
     ax3.set_xticklabels(["128", "256", "512", "1024"])
-    ax3.set_ylim(6.0, 26.5)
+    ax3.set_ylim(0.0, max(all_ctx_ys + [28.0]) * 1.24)
     ax3.set_xlabel("Training Context Length T (BPE tokens)")
     ax3.set_ylabel("Training Step Throughput (tokens / second)")
     ax3.set_title("C. Context-Window Training Throughput Sweep")
@@ -507,7 +508,7 @@ def fig6_coherence_mqar_and_p4(s2: dict) -> Path:
         "PyTorch-600M": (C_PT, "D--"),
     }
     all_ys = []
-    dy_map = {"BCIR-ASN1-600M": -12, "BCIR-Opt-600M": -12, "PyTorch-600M": 6}
+    dy_map = {"BCIR-ASN1-600M": -14, "BCIR-Opt-600M": 8, "PyTorch-600M": 7}
     for m, (col, mk) in m_styles.items():
         pts = mqar.get(m, [])
         xs = [int(r["context_len"]) for r in pts]
@@ -532,10 +533,10 @@ def fig6_coherence_mqar_and_p4(s2: dict) -> Path:
     # Panel C: Trained-Checkpoint Co-Gated P4 Fidelity (KL_f64 vs Decode tok/s)
     callouts = {
         "FP32":                 ("FP32",          (12,  -4), "left"),
-        "FP16_F16C":            ("FP16 F16C",     (-65, -24), "right"),
-        "BCIRQ8_I8":            ("BCIRQ8",        (-68,  -4), "right"),
-        "ASN1_CHOICE_StaticK2": ("ASN1 StaticK2", (-68,  16), "right"),
-        "BCIR_Opt_Hetero":      ("Opt Hetero",    (-55,  24), "right"),
+        "FP16_F16C":            ("FP16 F16C",     (-68, -22), "right"),
+        "BCIRQ8_I8":            ("BCIRQ8",        (-68,   2), "right"),
+        "ASN1_CHOICE_StaticK2": ("ASN1 StaticK2", (-68,  14), "right"),
+        "BCIR_Opt_Hetero":      ("Opt Hetero",    (-18, -26), "center"),
         "ASN1_CHOICE_DynK_m003":("ASN1 Dyn-K",    (10,   14), "left"),
     }
     for r in ptq:
@@ -552,9 +553,10 @@ def fig6_coherence_mqar_and_p4(s2: dict) -> Path:
             arrowprops=dict(arrowstyle="-", color="#666666", lw=0.6),
         )
     ax3.axvline(0.01, color=C_PT, ls="--", lw=1.2, label="P4: |ΔCE|≤0.04, KL≤0.01, top1≥90% (●/✖)")
+    all_ptq_tps = [float(r["tok_per_s"]) for r in ptq]
     ax3.set_xscale("log")
     ax3.set_xlim(1e-13, 12.0)
-    ax3.set_ylim(20, 47)
+    ax3.set_ylim(max(0.0, min(all_ptq_tps + [20.0]) - 6.0), max(all_ptq_tps + [44.0]) + 6.0)
     ax3.set_xlabel("Trained-Checkpoint Mean KL_f64 vs FP32 (32-tok, log)")
     ax3.set_ylabel("Decode Throughput (tokens / second)")
     ax3.set_title("C. Trained 600M Co-Gated P4 Frontier")
@@ -564,6 +566,165 @@ def fig6_coherence_mqar_and_p4(s2: dict) -> Path:
     fig.suptitle("600M Coherence, Long-Range Recall & Co-Gated P4 Quantization Fidelity (Post 180s Live Training)", fontsize=11.3, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out = FIGURES_DIR / "fig6_600m_coherence_mqar_and_p4_fidelity.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
+def fig7_wy_sparse_ham_tmsao(s3: dict) -> Path:
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14.6, 9.8))
+
+    # --- Panel A: Target (1) — 600M Prefill tok/s BEFORE (Serial) vs AFTER (Chunkwise WY+Tiled+Parallel MoE) ---
+    pf = [r for r in s3["prefill_ablation"] if r["model"] in ("BCIR-Opt-600M", "BCIR-ASN1-600M")]
+    labels_a = [f"{r['model'].replace('-600M','')}\nT={r['seq_len']}" for r in pf]
+    v_bef = [float(r["before_serial_tok_s"]) for r in pf]
+    v_aft = [float(r["after_wy_tok_s"]) for r in pf]
+    v_pt = [float(r["pytorch_moe_ref_tok_s"]) for r in pf]
+    xa = np.arange(len(pf))
+    wa = 0.34
+    ax1.bar(xa - wa / 2, v_bef, width=wa, color="#9aa5b1", edgecolor="#222", lw=0.5, label="BEFORE (Serial GDN-2 + 48-Barrier MoE)")
+    ax1.bar(xa + wa / 2, v_aft, width=wa, color=[C_OPT if "Opt" in r["model"] else C_ASN1 for r in pf], edgecolor="#222", lw=0.5, label="AFTER (Chunkwise WY C=32 + Tiled + 1-Barrier MoE)")
+    for i, r in enumerate(pf):
+        if v_pt[i] > 0:
+            ax1.hlines(v_pt[i], xa[i] - 0.42, xa[i] + 0.42, colors=C_PTMOE, linestyles="--", lw=1.6,
+                       label="PyTorch-MoE-600M Ref (MKL)" if i == 1 else None)
+        ax1.text(xa[i] + wa / 2, v_aft[i] + 4.5, f"{v_aft[i]:.1f}\n({r['speedup_vs_before']:.2f}×)",
+                 ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+        ax1.text(xa[i] - wa / 2, v_bef[i] + 3.0, f"{v_bef[i]:.0f}", ha="center", va="bottom", fontsize=7.2, color="#444")
+    ax1.set_xticks(xa)
+    ax1.set_xticklabels(labels_a, fontsize=8.2)
+    ax1.set_ylabel("Prefill Throughput (BPE tokens / second)")
+    ax1.set_ylim(0, max(max(v_aft), max(v_pt) if v_pt else 0) * 1.25)
+    ax1.set_title("A. Target (1): 600M Prefill Chunkwise WY GDN-2 + Parallel MoE")
+    ax1.grid(axis="y", ls="--", alpha=0.65)
+    ax1.legend(loc="upper left", fontsize=7.5)
+
+    # --- Panel B: Target (2) — 600M Live Training tok/s & opt_ms Recovery ---
+    opt_rows = s3["sparse_opt_ablation"]
+    groups_b = [
+        ("BCIR-Opt-600M", 64, "BCIR-Opt\nT=64"),
+        ("BCIR-Opt-600M", 256, "BCIR-Opt\nT=256"),
+        ("BCIR-ASN1-600M", 64, "BCIR-ASN1\nT=64"),
+        ("BCIR-ASN1-600M", 256, "BCIR-ASN1\nT=256"),
+    ]
+    rmap = {(r["model"], int(r["seq_len"]), r["config"]): r for r in opt_rows}
+    xb = np.arange(len(groups_b))
+    wb = 0.26
+    v_leg = [float(rmap[(m, T, "Legacy_Serial_ScalarDense")]["tok_per_s"]) for m, T, _ in groups_b]
+    v_den = [float(rmap[(m, T, "WY_AVX2_2T_Dense")]["tok_per_s"]) for m, T, _ in groups_b]
+    v_sp = [float(rmap[(m, T, "WY_AVX2_2T_SparseAdaBF16")]["tok_per_s"]) for m, T, _ in groups_b]
+    ax2.bar(xb - wb, v_leg, width=wb, color="#9aa5b1", edgecolor="#222", lw=0.5, label="Legacy Serial + Scalar Dense AdaBF16")
+    ax2.bar(xb, v_den, width=wb, color=C_OPT, edgecolor="#222", lw=0.5, label="WY + 2T Row-Major AVX2 Dense AdaBF16")
+    ax2.bar(xb + wb, v_sp, width=wb, color=C_ASN1, edgecolor="#222", lw=0.5, label="WY + 2T AVX2 Sparse Active-Expert AdaBF16")
+    for i, (m, T, _) in enumerate(groups_b):
+        gain = float(rmap[(m, T, "WY_AVX2_2T_SparseAdaBF16")]["gain_vs_legacy_pct"])
+        ax2.text(xb[i] - wb, v_leg[i] + 0.8, f"{v_leg[i]:.1f}", ha="center", va="bottom", fontsize=7.2, color="#444")
+        ax2.text(xb[i], v_den[i] + 0.8, f"{v_den[i]:.1f}", ha="center", va="bottom", fontsize=7.2, color=C_OPT)
+        ax2.text(xb[i] + wb, v_sp[i] + 0.8, f"{v_sp[i]:.1f}\n(+{gain:.0f}%)", ha="center", va="bottom", fontsize=7.3, fontweight="bold", color="#0c7a44")
+    p5 = s3["p5_witness"]
+    ax2.text(
+        0.02, 0.78,
+        f"P5-A (12st Sparse AdaBF16): w_max={p5['p5a_max_weight_abs_diff']:.1e}, loss_diff={p5['p5a_max_loss_abs_diff']:.1e}, 1T==2T=0\n"
+        f"P5-B (20st Lazy-AdamW):     lazy={p5['p5b_lazy_vs_dense_max_abs']:.1e} vs naive_skip={p5['p5b_naive_skip_max_abs']:.1e}",
+        transform=ax2.transAxes, fontsize=7.1, va="top",
+        bbox=dict(boxstyle="round,pad=0.30", facecolor="#f4faf6", edgecolor=C_ASN1, lw=0.8),
+    )
+    ax2.set_xticks(xb)
+    ax2.set_xticklabels([lbl for _, _, lbl in groups_b], fontsize=8.3)
+    ax2.set_ylabel("Live 600M Training Step Throughput (tok/s)")
+    ax2.set_ylim(0, max(v_den + v_sp) * 1.48)
+    ax2.set_title("B. Target (2): 600M Training Step Recovery (Opt 12× Faster)")
+    ax2.grid(axis="y", ls="--", alpha=0.65)
+    ax2.legend(loc="upper left", fontsize=7.2)
+
+    # --- Panel C: Target (3a) — Live 3-Tier HAM Sharded Disk -> RAM Cache -> L3-L1 Decode ---
+    ham = s3["ham_sharding_sweep"]
+    zipf_rows = [r for r in ham if r["routing_regime"] == "Zipfian_DomainLocal"]
+    unif_rows = [r for r in ham if r["routing_regime"] == "Uniform_Control"]
+    disk_mib = float(zipf_rows[0]["disk_pool_mib"]) if zipf_rows else 243.0
+    pol_styles = [
+        ("HAM_LRU", C_OPT, "s-", "HAM_LRU (Zipfian Domain-Local)"),
+        ("HAM_LFU_HotPin", C_DENSE, "^-", "HAM_LFU_HotPin (Zipfian Domain-Local)"),
+        ("HAM_Lookahead_Prefetch", C_ASN1, "o-", "HAM_Lookahead_Prefetch (Async I/O, Zipfian)"),
+    ]
+    for pname, col, mk, lbl in pol_styles:
+        pts = sorted([r for r in zipf_rows if r["policy"] == pname], key=lambda r: float(r["ram_cache_mib"]))
+        if pts:
+            xs = [float(r["ram_cache_mib"]) for r in pts]
+            ys = [float(r["tok_per_s"]) for r in pts]
+            ax3.plot(xs, ys, mk, color=col, lw=2.0, markersize=6, label=lbl)
+            if pname == "HAM_LFU_HotPin":
+                # Highlight the scan-resistance win at 32 slots (20.2 MiB)
+                ax3.annotate(f"LFU {ys[0]:.1f} ({100*pts[0]['hit_rate']:.0f}%)", (xs[0], ys[0]),
+                             textcoords="offset points", xytext=(-6, 10), ha="center", fontsize=7.2, color=col, fontweight="bold")
+            elif pname == "HAM_LRU":
+                # Highlight the working-set knee at 64 slots (40.5 MiB < 45 MiB L3)
+                if len(pts) >= 2:
+                    ax3.annotate(f"LRU {ys[1]:.1f} ({100*pts[1]['hit_rate']:.0f}%)", (xs[1], ys[1]),
+                                 textcoords="offset points", xytext=(4, 8), ha="center", fontsize=7.3, color=col, fontweight="bold")
+            elif pname == "HAM_Lookahead_Prefetch":
+                for j, (xi, yi, r) in enumerate(zip(xs, ys, pts)):
+                    if j in (1, 4):
+                        ax3.annotate(f"{yi:.1f} ({100*r['hit_rate']:.0f}%)", (xi, yi),
+                                     textcoords="offset points", xytext=(0, -14), ha="center", fontsize=7.1, color=col, fontweight="bold")
+    upts = sorted([r for r in unif_rows if r["policy"] == "HAM_Lookahead_Prefetch"], key=lambda r: float(r["ram_cache_mib"]))
+    if upts:
+        ax3.plot([float(r["ram_cache_mib"]) for r in upts], [float(r["tok_per_s"]) for r in upts],
+                 "D--", color=C_PTMOE, lw=1.6, markersize=5.5, label="HAM_Lookahead_Prefetch (Uniform Control)")
+    nocache = next((r for r in zipf_rows if r["policy"] == "NoCache_ColdDisk"), None)
+    allram = next((r for r in zipf_rows if r["policy"] == "All_In_RAM"), None)
+    if allram:
+        ax3.axhline(float(allram["tok_per_s"]), color="#222222", ls=":", lw=1.3,
+                    label=f"All_In_RAM Ceiling ({allram['tok_per_s']:.1f} tok/s, {disk_mib:.0f} MiB experts)")
+    if nocache:
+        ax3.scatter([0.0], [float(nocache["tok_per_s"])], color=C_PT, marker="X", s=80, zorder=6,
+                    label=f"NoCache_ColdDisk ({nocache['tok_per_s']:.2f} tok/s)")
+    ax3.set_xlabel(f"Tier 2 Bounded RAM Expert Cache Budget (MiB; {disk_mib:.1f} MiB on Disk)")
+    ax3.set_ylabel("3-Tier Sharded Decode Throughput (tokens / second)")
+    ax3.set_title("C. Target (3a): Live 3-Tier HAM Sharded Decode (0 Bit Diffs, R11 Coherent)")
+    ax3.set_xlim(-10, 195)
+    ax3.set_ylim(0, (float(allram["tok_per_s"]) * 1.24) if allram else 48)
+    ax3.grid(True, ls="--", alpha=0.65)
+    ax3.legend(loc="lower right", fontsize=7.0)
+
+    # --- Panel D: Target (3b) — Tier 1 L3-L1 Hotpath Multi-Token Batch Decode vs 5-Level Roofline ---
+    l3_rows = s3["l3_hotpath_batch_sweep"]
+    roof_map = {r["scenario"]: float(r["theoretical_max_tok_s"]) for r in s3["roofline_5level"]}
+    bs = [1, 2, 4, 8]
+    asn_pts = [next(r for r in l3_rows if r["model"] == "BCIR-ASN1-600M" and int(r["batch_tokens"]) == b) for b in bs]
+    opt_pts = [next(r for r in l3_rows if r["model"] == "BCIR-Opt-600M" and int(r["batch_tokens"]) == b) for b in bs]
+    roof_asn = [
+        roof_map.get("BCIR-ASN1-600M_AllRAM_B1", 0),
+        roof_map.get("BCIR-ASN1-600M_L3Hotpath_B2", 0),
+        roof_map.get("BCIR-ASN1-600M_L3Hotpath_B4", 0),
+        roof_map.get("BCIR-ASN1-600M_L3Hotpath_B8", 0),
+    ]
+    xd = np.arange(len(bs))
+    wd = 0.26
+    ax4.bar(xd - wd, [float(r["tok_per_s"]) for r in opt_pts], width=wd, color=C_OPT, edgecolor="#222", lw=0.5, label="Measured BCIR-Opt-600M (0 bit diffs vs B=1)")
+    ax4.bar(xd, [float(r["tok_per_s"]) for r in asn_pts], width=wd, color=C_ASN1, edgecolor="#222", lw=0.5, label="Measured BCIR-ASN1-600M (0 bit diffs vs B=1)")
+    ax4.bar(xd + wd, roof_asn, width=wd, color="#b0c4de", edgecolor="#222", lw=0.5, hatch="//", label="5-Level bcir_io_roofline Ceiling (L3/DRAM/Comp)")
+    for i, b in enumerate(bs):
+        v_a = float(asn_pts[i]["tok_per_s"])
+        sp_a = float(asn_pts[i]["speedup_vs_b1_direct"])
+        ax4.text(xd[i], v_a + 3.0, f"{v_a:.1f}\n({sp_a:.2f}×)", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#0c7a44")
+        ax4.text(xd[i] + wd, roof_asn[i] + 3.0, f"{roof_asn[i]:.0f}", ha="center", va="bottom", fontsize=7.2, color="#335577")
+    ax4.set_xticks(xd)
+    ax4.set_xticklabels([f"B = {b}\n({asn_pts[i]['eff_mib_per_tok']:.0f} MiB/tok)" for i, b in enumerate(bs)], fontsize=8.2)
+    ax4.set_ylabel("Aggregate Decode Throughput (tokens / second)")
+    ax4.set_ylim(0, max(roof_asn + [float(r["tok_per_s"]) for r in asn_pts]) * 1.24)
+    ax4.set_title("D. Target (3b): Tier 1 L3–L1 Batch Decode vs 5-Level Roofline (TMSAO-2)")
+    ax4.grid(axis="y", ls="--", alpha=0.65)
+    ax4.legend(loc="upper left", fontsize=7.2)
+
+    hw = s3["hardware_probe"]
+    fig.suptitle(
+        f"600M Targets (1)–(3): Chunkwise WY GDN-2, P5 Sparse AdaBF16 & 3-Tier BCIR-HAM "
+        f"({hw['vcpus']}× Xeon AVX2/FMA/F16C/PCLMULQDQ, L3=45 MiB, RAM={hw['ram_gib']:.1f} GiB)",
+        fontsize=10.3, fontweight="bold", y=0.985,
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.955])
+    out = FIGURES_DIR / "fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     return out
@@ -601,6 +762,7 @@ def main() -> None:
     s0 = load_json("stage0_gate0_verify.json")
     s1 = load_json("stage1_600m_atlas_solvers_throughput.json")
     s2 = load_json("stage2_600m_training_and_coherence.json")
+    s3_path = RESULTS_DIR / "stage3_600m_wy_sparse_ham_tmsao.json"
 
     figs = [
         fig1_tokens_per_sec_frontier(s1, s2),
@@ -610,6 +772,9 @@ def main() -> None:
         fig5_cpp23_solvers_roofline_and_pareto24l(s1, s2),
         fig6_coherence_mqar_and_p4(s2),
     ]
+    if s3_path.exists():
+        s3 = json.loads(s3_path.read_text())
+        figs.append(fig7_wy_sparse_ham_tmsao(s3))
     for f in figs:
         print(f"  Generated {f.name} ({f.stat().st_size:,} B)")
     mpath = build_manifest()

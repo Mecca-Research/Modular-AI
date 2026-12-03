@@ -1,7 +1,7 @@
 {
   "study": "bcir-600m-opt-asn1-pytorch-study",
-  "file_count": 31,
-  "total_bytes": 3356081,
+  "file_count": 39,
+  "total_bytes": 4515732,
   "files": [
     {
       "path": "schemas/BCIR-Model600M-WeightBlock.ecn",
@@ -15,28 +15,28 @@
     },
     {
       "path": "src/bcir_600m_engine.c",
-      "bytes": 210427,
-      "sha256": "c060ee1085fd5e0aa4ce92418ade4a2acbcaaaff4863b4254ada63e9a4ea944c"
+      "bytes": 351459,
+      "sha256": "ed0cff260885d30a5406a7ac715d1178dad42a7ccce192ad1d35fe4172c2b6f9"
     },
     {
       "path": "src/bcir_600m_engine.h",
-      "bytes": 13205,
-      "sha256": "fa955b3ef4146ea6bf3cdc9137c4ae949e90443b92ffb71010d8af13f2253b58"
+      "bytes": 18461,
+      "sha256": "18985be66790908558eeaf64eba86db0301b563d28c5fab6a975396e139df817"
     },
     {
       "path": "src/bcir_600m_solvers.cpp",
-      "bytes": 9398,
-      "sha256": "8af218b25f90af5174c663a7375c7125a3474130f61f9d4ea83db746fa44dfe2"
+      "bytes": 16772,
+      "sha256": "e877a9ce4935e0a282ba68fb07900f8c28d134d22e284a45b581e0cb5abf2870"
     },
     {
       "path": "src/common_600m.py",
-      "bytes": 30608,
-      "sha256": "ff2e5cf56ed160222e3fb6b02f376673f8f2cb689ca9f367062bfdd9d3bbf74b"
+      "bytes": 36645,
+      "sha256": "cabd4135a011d90f6aedf3136544e3d7761a1e1660fa212993b1c4472318b2d6"
     },
     {
       "path": "src/generate_figures_and_manifest.py",
-      "bytes": 30819,
-      "sha256": "fb2ed3508b504a4a17d029def8b832ba18ffe31b3fd196092e9c9366b54d7b2a"
+      "bytes": 41727,
+      "sha256": "e886ee04ec5e3690b1155feb39e577b0fb48493f7e4eee2bd5ae6b42adea8a8d"
     },
     {
       "path": "src/m600codec.c",
@@ -55,8 +55,8 @@
     },
     {
       "path": "src/stage0_build_corpus_and_verify.py",
-      "bytes": 23748,
-      "sha256": "2e3be1b2c956ab62162d89c49e30fb515afb07655b08fff0f03fb54679d06898"
+      "bytes": 32346,
+      "sha256": "8c31b4af252fac76631c258468d5910c63f523ebebc4102a53394598a648c134"
     },
     {
       "path": "src/stage1_600m_atlas_solvers_and_throughput.py",
@@ -69,94 +69,134 @@
       "sha256": "1f975e769c5c0b6115fee1f98a3feba9b1ee9d7c14cd2b6eee38e63afee2732a"
     },
     {
+      "path": "src/stage3_600m_wy_sparse_ham_tmsao.py",
+      "bytes": 45909,
+      "sha256": "3e213f696828a61ceae94c0b3c9c12ce924c639f3b790ea813bfeb47951c741d"
+    },
+    {
       "path": "results/stage0_gate0_verify.json",
-      "bytes": 4414,
-      "sha256": "01f2e13b8204700db013d32eb14e9cef91b55e64408562c37da19c5bdc3be552"
+      "bytes": 6115,
+      "sha256": "6639c47679e8629f274450fd1bb53d84d1688b82e04a1ab2f2ec92a9e35115b1"
     },
     {
       "path": "results/stage1_600m_atlas.csv",
       "bytes": 976,
-      "sha256": "08405f5e113a5504d3e4856f5a63fe9dd3fa3972cc2ce5efd17849156630c0e1"
+      "sha256": "c83d3db1f8e5d13ad1b95f1201a94bd18bca3b155ebb6a3ac568a643ee082e82"
     },
     {
       "path": "results/stage1_600m_atlas_solvers_throughput.json",
-      "bytes": 24077,
-      "sha256": "09812c4be4f47aec2b67535a1276d7d06912ae4c37f6a348fa0c7ae31182efa5"
+      "bytes": 24037,
+      "sha256": "71f5ac74b3e0055d33daf07307531f6e5b31e0a0a1384835672e19a26af33f10"
     },
     {
       "path": "results/stage1_600m_context_scaling.csv",
-      "bytes": 2329,
-      "sha256": "b384ff6b22db9b09ad6e782dfba4b0b23022888935ffe40ebf43467d4c0928b7"
+      "bytes": 2318,
+      "sha256": "fabb1b03468fed4a931f7856f406ca26ac8d81d356349bbbc6185b714065566f"
     },
     {
       "path": "results/stage1_600m_decode_throughput.csv",
-      "bytes": 3094,
-      "sha256": "98cbaa3b3c505bfa3be1642901b49a06f4eec47cf86af88b9285d1e25ba8e157"
+      "bytes": 3123,
+      "sha256": "71d83e57628e0e0de3dd3ea7f8553fe135842c701c77c1bed83e7ab1d2d9fd54"
     },
     {
       "path": "results/stage1_600m_prefill_throughput.csv",
-      "bytes": 1425,
-      "sha256": "bcdf2e49648ae03588639a1130f79fd80e53c7418d2ed90a47c78a1cd13969b6"
+      "bytes": 1424,
+      "sha256": "ce9ab2b0a6141dac0c056d4014b0c90da11b4815f849e883576c6e5ce6a4f7ba"
     },
     {
       "path": "results/stage1_cpp_solvers.csv",
-      "bytes": 775,
-      "sha256": "4c907ac209add138bb6a3aab804b1b9eddd6fc5fe59681b954cd550b1891bcd4"
+      "bytes": 735,
+      "sha256": "f8054e1c862e005f044cd87dcd8f21ab2d4726ebbcf95d2c0375928bb957d82b"
     },
     {
       "path": "results/stage2_600m_context_train_sweep.csv",
-      "bytes": 1043,
-      "sha256": "01fb6829a847cf4ea051d268d8da8069d03d45b2dcac850a1228db6a443e31a7"
+      "bytes": 1030,
+      "sha256": "9c82fb83899808d0c455266cc5dae93a7d22c1b479b9b34db7296d1f2c42f967"
     },
     {
       "path": "results/stage2_600m_model_summary.csv",
-      "bytes": 1297,
-      "sha256": "2abff7cf4ab192fe6960c72e216b77a3c529b67fb2729a69019d1221a8cc6fc3"
+      "bytes": 1310,
+      "sha256": "c5675148e8a496a7795778befbf82aace2db4e98ebd7c638ec7bc72ba9f2dc6c"
     },
     {
       "path": "results/stage2_600m_trained_ptq_p4.csv",
-      "bytes": 1035,
-      "sha256": "48d168e5bcc0ab0f7d2d91ef4ed631f11c2d6a8140d63db24dd0c1e01366da1c"
+      "bytes": 1043,
+      "sha256": "96ddcd8ec2e0e58f2672d9909e3ef968713e83118e53da24431935ec7d6d04e1"
     },
     {
       "path": "results/stage2_600m_training_and_coherence.json",
-      "bytes": 16538,
-      "sha256": "114776bed6177ee81ef741d0462a97b3387ab12d645886bae44e27d4c0545849"
+      "bytes": 16796,
+      "sha256": "8291fb7b020de63bba2cadbb5fcb55da7a2207c2b2a6a946cd3d3d331777f0b6"
     },
     {
       "path": "results/stage2_600m_training_trajectories.csv",
-      "bytes": 5127,
-      "sha256": "f205c0473786cbaf099c032a2b9ea52c26e4fcbda01731c25aef8e262664ffe1"
+      "bytes": 9206,
+      "sha256": "afb7919284120138cccea973d1c8ff8d1f5d1fda5f227ea83c9e3b52a031801d"
+    },
+    {
+      "path": "results/stage3_600m_wy_sparse_ham_tmsao.json",
+      "bytes": 36448,
+      "sha256": "c6a507386e350cb3c30803a6a1374d5f0a013b30e849a285f4a1f056d6efd16a"
+    },
+    {
+      "path": "results/stage3_ham_5level_roofline.csv",
+      "bytes": 1636,
+      "sha256": "417881bafbfb7e361be19b3545c10f1ebce24260263534d63ff897b951eac7fa"
+    },
+    {
+      "path": "results/stage3_ham_sharding_sweep.csv",
+      "bytes": 2832,
+      "sha256": "7005778bd509bb64533055a60f08dac6e85380cf50fdfde937e71dc6cb57ca69"
+    },
+    {
+      "path": "results/stage3_l3_hotpath_batch.csv",
+      "bytes": 581,
+      "sha256": "8cc971c74172e7021e31541fb013e9dbdf674e528dd3078ae7f7ae3302e38262"
+    },
+    {
+      "path": "results/stage3_sparse_opt_ablation.csv",
+      "bytes": 1235,
+      "sha256": "703034ad297962e672877840944fa03ab341ec957184e215437411802867d399"
+    },
+    {
+      "path": "results/stage3_wy_prefill_ablation.csv",
+      "bytes": 703,
+      "sha256": "70d99700c14f0faa3a8c5a6e5d409c2ec0833054ad8fa77e9f1ce59bf3d88c3d"
     },
     {
       "path": "figures/fig1_600m_tokens_per_sec_frontier.png",
-      "bytes": 472261,
-      "sha256": "1183217cf3311926961136be51013e5a9cfacad2638702da50445897964d48d3"
+      "bytes": 475296,
+      "sha256": "6a7e70cfc45e92c69bc56f8ffa05c488aea2759ae5d98281e9e8a010681b0636"
     },
     {
       "path": "figures/fig2_600m_context_scaling_128k.png",
-      "bytes": 525036,
-      "sha256": "8c94711da95da5e110624e4bb779498a22f566713f8c3227ea26d017a392b5d9"
+      "bytes": 526175,
+      "sha256": "183187f9df5d969166a3a28f3f7d8164703452ce5456f23bd4a507395e24dcaf"
     },
     {
       "path": "figures/fig3_600m_training_curves_eqtime_eqtok.png",
-      "bytes": 547526,
-      "sha256": "c8a8123dfb97260e831fafe5c0eda4baf994457f5626eb39e06e632493ea0eb8"
+      "bytes": 536147,
+      "sha256": "f1ad492c8630d237318d8e6b2ed0683d0e177dd6b6060719845da4b2247417c8"
     },
     {
       "path": "figures/fig4_asn1_codecs_coer_uper12_hwcrc.png",
-      "bytes": 422291,
-      "sha256": "21f53bf861874330f35ec526ef992fb5226f5d68a3c8f78f46b840b7fbfd27d0"
+      "bytes": 420418,
+      "sha256": "57fea4d0c14bed2e581bdf1676a78178480ed0c44d239436b3e12df776e5e4ad"
     },
     {
       "path": "figures/fig5_cpp23_solvers_roofline_and_pareto24l.png",
-      "bytes": 389771,
-      "sha256": "308af5642c8bb4b60518888786d2177ca5089602191ee62432cc46df6197120a"
+      "bytes": 388010,
+      "sha256": "27fbb5e433cad2792cb3e1cf113926e6c2061368a945f8062f90f33d21ee170a"
     },
     {
       "path": "figures/fig6_600m_coherence_mqar_and_p4_fidelity.png",
-      "bytes": 455899,
-      "sha256": "74479c45e974c675d3afa2b2c96714706d0e9b98e5a9bd5f6ba8318422fa2c98"
+      "bytes": 466166,
+      "sha256": "88b7d8ad86ba1cfa2ac9c19c192f8abccf842076544f3498d6ef84628382a86d"
+    },
+    {
+      "path": "figures/fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png",
+      "bytes": 885691,
+      "sha256": "748ec9805350c2b464c17d41f59f4596cc90a17ebf7d63bd6d913f37cfd82e69"
     }
   ]
 }

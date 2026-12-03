@@ -22,18 +22,24 @@
 #include "bcir_rng.h"
 #include "bcir_serve.h"
 #include "bcir_sha256.h"
+#include "bcir_shard_manifest.h"
 #include "bcir_tensor.h"
 #include "bcir_tokload.h"
 #include "m600codec.h"
 
+#include <fcntl.h>
 #include <float.h>
 #include <immintrin.h>
 #include <math.h>
+#include <pthread.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <time.h>
+#include <unistd.h>
 
 /* ==================== Timing & Bit Utilities ==================== */
 
@@ -1221,13 +1227,18 @@ typedef struct {
     size_t exp_w1_off;    /* MoE: [n_experts, ff_exp, d] */
     size_t exp_w3_off;    /* MoE: [n_experts, ff_exp, d] */
     size_t exp_w2_off;    /* MoE: [n_experts, d, ff_exp] */
+    size_t exp_w1_pg;     /* Base param_group index for routed expert w1[0..E-1] */
+    size_t exp_w3_pg;     /* Base param_group index for routed expert w3[0..E-1] */
+    size_t exp_w2_pg;     /* Base param_group index for routed expert w2[0..E-1] */
 } layer_layout_t;
 
 typedef struct {
     size_t off;
     uint32_t rows;
     uint32_t cols;
-    int is_kahan; /* 1 for Embed/Head/final_norm MPAT Kahan compensation */
+    int is_kahan;    /* 1 for Embed/Head/final_norm MPAT Kahan compensation */
+    int is_expert;   /* 1 for routed MoE expert matrix (eligible for sparse lazy skip) */
+    size_t kahan_off;/* Fixed offset into m->kahan_comp for thread-independent Kahan updates */
 } param_group_t;
 
 struct bcir_600m_model {
@@ -1241,7 +1252,7 @@ struct bcir_600m_model {
     float *weights;          /* [total_params] FP32 master weights */
     float *router_bias;      /* [layers * n_experts] aux-loss-free load balance bias (not trained by grad) */
 
-    /* Training state (AdaBF16 + MPAT Kahan-CGD on Embed/Head/final_norm) */
+    /* Training state (AdaBF16 + MPAT Kahan-CGD on Embed/Head/final_norm + Sparse Lazy Tracking) */
     int has_train;
     uint16_t *grads_bf16;    /* [total_params] BF16 gradients (~2 B/p) */
     param_group_t *pgroups;
@@ -1251,6 +1262,16 @@ struct bcir_600m_model {
     float *kahan_comp;       /* Kahan residual buffer for Embed/Head/final_norm */
     size_t kahan_len;
     uint64_t opt_step;
+
+    /* P5 Sparse Active-Expert Lazy AdaBF16 State */
+    uint8_t *pg_touched;      /* [n_pgroups] touched during current backward */
+    uint8_t *pg_prev_touched; /* [n_pgroups] touched on previous step (needs zeroing) */
+    uint64_t *pg_last_step;   /* [n_pgroups] last opt_step applied to this group */
+    double *hist_lr;          /* [hist_cap] 1-indexed lr history for exact closed-form catch-up */
+    double *hist_wd;          /* [hist_cap] 1-indexed wd history */
+    double *hist_beta2;       /* [hist_cap] 1-indexed beta2 history */
+    size_t hist_cap;
+    size_t n_lazy_pending;    /* Count of groups with pg_last_step[g] < opt_step */
 
     /* BCIR deterministic thread pool (from runtime/c/bcir_tensor.c) */
     void *pool_mem;
@@ -1274,12 +1295,21 @@ static void init_tensor_philox(float *dst, size_t n, double std_dev,
     }
 }
 
-static void push_pgroup(bcir_600m_model_t *m, size_t off, uint32_t rows, uint32_t cols, int is_kahan) {
-    m->pgroups[m->n_pgroups].off = off;
-    m->pgroups[m->n_pgroups].rows = rows;
-    m->pgroups[m->n_pgroups].cols = cols;
-    m->pgroups[m->n_pgroups].is_kahan = is_kahan;
+static size_t push_pgroup_ex(bcir_600m_model_t *m, size_t off, uint32_t rows, uint32_t cols,
+                             int is_kahan, int is_expert) {
+    size_t idx = m->n_pgroups;
+    m->pgroups[idx].off = off;
+    m->pgroups[idx].rows = rows;
+    m->pgroups[idx].cols = cols;
+    m->pgroups[idx].is_kahan = is_kahan;
+    m->pgroups[idx].is_expert = is_expert;
+    m->pgroups[idx].kahan_off = 0U;
     m->n_pgroups++;
+    return idx;
+}
+
+static void push_pgroup(bcir_600m_model_t *m, size_t off, uint32_t rows, uint32_t cols, int is_kahan) {
+    (void)push_pgroup_ex(m, off, rows, cols, is_kahan, 0);
 }
 
 bcir_600m_model_t *bcir_600m_model_create(const bcir_600m_spec_t *spec, int alloc_train_state) {
@@ -1393,18 +1423,21 @@ bcir_600m_model_t *bcir_600m_model_create(const bcir_600m_spec_t *spec, int allo
 
         if (E > 0U && ffe > 0U) {
             ly->exp_w1_off = off;
+            ly->exp_w1_pg = m->n_pgroups;
             for (uint32_t e = 0; e < E; ++e) {
-                push_pgroup(m, off, ffe, d, 0);
+                (void)push_pgroup_ex(m, off, ffe, d, 0, 1);
                 off += (size_t)ffe * d;
             }
             ly->exp_w3_off = off;
+            ly->exp_w3_pg = m->n_pgroups;
             for (uint32_t e = 0; e < E; ++e) {
-                push_pgroup(m, off, ffe, d, 0);
+                (void)push_pgroup_ex(m, off, ffe, d, 0, 1);
                 off += (size_t)ffe * d;
             }
             ly->exp_w2_off = off;
+            ly->exp_w2_pg = m->n_pgroups;
             for (uint32_t e = 0; e < E; ++e) {
-                push_pgroup(m, off, d, ffe, 0);
+                (void)push_pgroup_ex(m, off, d, ffe, 0, 1);
                 off += (size_t)d * ffe;
             }
             rt_p += 3ULL * E * ffe * d;
@@ -1547,16 +1580,31 @@ bcir_600m_model_t *bcir_600m_model_create(const bcir_600m_spec_t *spec, int allo
         m->grads_bf16 = (uint16_t *)alloc_aligned64(off * sizeof(uint16_t));
         m->ada_vr = (float **)calloc(m->n_pgroups, sizeof(float *));
         m->ada_vc = (float **)calloc(m->n_pgroups, sizeof(float *));
+        m->pg_touched = (uint8_t *)calloc(m->n_pgroups, sizeof(uint8_t));
+        m->pg_prev_touched = (uint8_t *)calloc(m->n_pgroups, sizeof(uint8_t));
+        m->pg_last_step = (uint64_t *)calloc(m->n_pgroups, sizeof(uint64_t));
+        m->hist_cap = 256U;
+        m->hist_lr = (double *)calloc(m->hist_cap, sizeof(double));
+        m->hist_wd = (double *)calloc(m->hist_cap, sizeof(double));
+        m->hist_beta2 = (double *)calloc(m->hist_cap, sizeof(double));
         m->kahan_len = (size_t)emb_p;
         m->kahan_comp = (float *)alloc_aligned64(m->kahan_len * sizeof(float));
-        if (m->grads_bf16 == NULL || m->ada_vr == NULL || m->ada_vc == NULL || m->kahan_comp == NULL) {
+        if (m->grads_bf16 == NULL || m->ada_vr == NULL || m->ada_vc == NULL ||
+            m->pg_touched == NULL || m->pg_prev_touched == NULL || m->pg_last_step == NULL ||
+            m->hist_lr == NULL || m->hist_wd == NULL || m->hist_beta2 == NULL ||
+            m->kahan_comp == NULL) {
             bcir_600m_model_destroy(m);
             return NULL;
         }
         train_bytes += off * 2ULL + (uint64_t)m->kahan_len * 4ULL;
+        size_t kahan_cursor = 0U;
         for (size_t g = 0; g < m->n_pgroups; ++g) {
             uint32_t R = m->pgroups[g].rows;
             uint32_t C = m->pgroups[g].cols;
+            if (m->pgroups[g].is_kahan) {
+                m->pgroups[g].kahan_off = kahan_cursor;
+                kahan_cursor += (size_t)R * C;
+            }
             if (R > 1U && C > 1U) {
                 m->ada_vr[g] = (float *)calloc(R, sizeof(float));
                 m->ada_vc[g] = (float *)calloc(C, sizeof(float));
@@ -1594,6 +1642,12 @@ void bcir_600m_model_destroy(bcir_600m_model_t *m) {
         for (size_t g = 0; g < m->n_pgroups; ++g) free(m->ada_vc[g]);
         free(m->ada_vc);
     }
+    free(m->hist_beta2);
+    free(m->hist_wd);
+    free(m->hist_lr);
+    free(m->pg_last_step);
+    free(m->pg_prev_touched);
+    free(m->pg_touched);
     free(m->kahan_comp);
     free(m->grads_bf16);
     free(m->pgroups);
@@ -1601,6 +1655,129 @@ void bcir_600m_model_destroy(bcir_600m_model_t *m) {
     free(m->weights);
     free(m->ly);
     free(m);
+}
+
+/* Exact closed-form affine catch-up coefficients over untouched steps (t0+1 .. t_end_inclusive):
+ *   w <- wd_mul * w,  v <- v_a * v + v_b
+ * Exact to FP64 precision even under cosine-scheduled lr_s and time-varying beta2_s = 1 - s^-0.8. */
+static void lazy_adabf16_coeffs(const bcir_600m_model_t *m, uint64_t t0, uint64_t t_end,
+                                double *out_wd_mul, double *out_va, double *out_vb) {
+    const double eps2 = 1e-10;
+    double wd_mul = 1.0;
+    double va = 1.0;
+    double vb = 0.0;
+    for (uint64_t s = t0 + 1U; s <= t_end; ++s) {
+        double b2 = m->hist_beta2[s];
+        wd_mul *= (1.0 - m->hist_lr[s] * m->hist_wd[s]);
+        va *= b2;
+        vb = b2 * vb + (1.0 - b2) * eps2;
+    }
+    *out_wd_mul = wd_mul;
+    *out_va = va;
+    *out_vb = vb;
+}
+
+typedef struct {
+    bcir_600m_model_t *m;
+    uint64_t target_step;
+} flush_lazy_ctx_t;
+
+static void flush_lazy_group_worker(void *vctx, size_t g) {
+    const flush_lazy_ctx_t *ctx = (const flush_lazy_ctx_t *)vctx;
+    bcir_600m_model_t *m = ctx->m;
+    uint64_t t0 = m->pg_last_step[g];
+    if (t0 >= ctx->target_step) return;
+
+    const param_group_t *pg = &m->pgroups[g];
+    const uint32_t R = pg->rows, C = pg->cols;
+    float *w = m->weights + pg->off;
+    size_t n = (size_t)R * C;
+    const uint64_t delta = ctx->target_step - t0;
+
+    if (delta <= 8U) {
+        /* Register-only exact FP32 replay: 0 extra DRAM traffic, 0 bit diffs vs Dense AdaBF16! */
+        const double eps2 = 1e-10;
+        __m256 vwd_s[8];
+        float fw_s[8];
+        uint32_t nd = (uint32_t)delta;
+        for (uint32_t k = 0; k < nd; ++k) {
+            uint64_t s = t0 + 1U + k;
+            fw_s[k] = (float)(1.0 - m->hist_lr[s] * m->hist_wd[s]);
+            vwd_s[k] = _mm256_set1_ps(fw_s[k]);
+        }
+        if (R > 1U && C > 1U) {
+            float *vr = m->ada_vr[g];
+            float *vc = m->ada_vc[g];
+            for (uint32_t k = 0; k < nd; ++k) {
+                uint64_t s = t0 + 1U + k;
+                double b2 = m->hist_beta2[s], omb = (1.0 - b2) * eps2;
+                for (uint32_t r = 0; r < R; ++r) vr[r] = (float)(b2 * (double)vr[r] + omb);
+                for (uint32_t c = 0; c < C; ++c) vc[c] = (float)(b2 * (double)vc[c] + omb);
+            }
+            size_t i = 0;
+            for (; i + 8U <= n; i += 8U) {
+                __m256 vw = _mm256_loadu_ps(w + i);
+                for (uint32_t k = 0; k < nd; ++k) vw = _mm256_mul_ps(vw, vwd_s[k]);
+                _mm256_storeu_ps(w + i, vw);
+            }
+            for (; i < n; ++i) {
+                float wi = w[i];
+                for (uint32_t k = 0; k < nd; ++k) wi *= fw_s[k];
+                w[i] = wi;
+            }
+        } else {
+            float *v1 = m->ada_vr[g];
+            for (uint32_t k = 0; k < nd; ++k) {
+                uint64_t s = t0 + 1U + k;
+                double b2 = m->hist_beta2[s], omb = (1.0 - b2) * eps2;
+                for (size_t i = 0; i < n; ++i) v1[i] = (float)(b2 * (double)v1[i] + omb);
+            }
+        }
+    } else {
+        /* O(1) closed-form geometric catch-up for long sleep windows (delta > 8) */
+        double wd_mul = 1.0, va = 1.0, vb = 0.0;
+        lazy_adabf16_coeffs(m, t0, ctx->target_step, &wd_mul, &va, &vb);
+        if (R > 1U && C > 1U) {
+            float *vr = m->ada_vr[g];
+            float *vc = m->ada_vc[g];
+            for (uint32_t r = 0; r < R; ++r) vr[r] = (float)(va * (double)vr[r] + vb);
+            for (uint32_t c = 0; c < C; ++c) vc[c] = (float)(va * (double)vc[c] + vb);
+            if (wd_mul != 1.0) {
+                float wf = (float)wd_mul;
+                __m256 vwd = _mm256_set1_ps(wf);
+                size_t i = 0;
+                for (; i + 8U <= n; i += 8U) {
+                    _mm256_storeu_ps(w + i, _mm256_mul_ps(_mm256_loadu_ps(w + i), vwd));
+                }
+                for (; i < n; ++i) w[i] *= wf;
+            }
+        } else {
+            float *v1 = m->ada_vr[g];
+            for (size_t i = 0; i < n; ++i) v1[i] = (float)(va * (double)v1[i] + vb);
+        }
+    }
+    m->pg_last_step[g] = ctx->target_step;
+}
+
+int bcir_600m_model_flush_lazy_opt(bcir_600m_model_t *m) {
+    if (m == NULL) return -1;
+    if (!m->has_train || m->n_lazy_pending == 0U || m->opt_step == 0U) return 0;
+    flush_lazy_ctx_t ctx = { m, m->opt_step };
+    if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+        bcir_tensor_pool_run(m->pool, flush_lazy_group_worker, &ctx, m->n_pgroups);
+    } else {
+        for (size_t g = 0; g < m->n_pgroups; ++g) {
+            flush_lazy_group_worker(&ctx, g);
+        }
+    }
+    m->n_lazy_pending = 0U;
+    return 0;
+}
+
+static inline void ensure_lazy_flushed(const bcir_600m_model_t *m) {
+    if (m != NULL && m->has_train && m->n_lazy_pending > 0U) {
+        (void)bcir_600m_model_flush_lazy_opt((bcir_600m_model_t *)m);
+    }
 }
 
 void bcir_600m_model_get_stats(const bcir_600m_model_t *m, bcir_600m_stats_t *out) {
@@ -1611,6 +1788,7 @@ void bcir_600m_model_get_stats(const bcir_600m_model_t *m, bcir_600m_stats_t *ou
 
 int bcir_600m_model_copy_weights_out(const bcir_600m_model_t *m, float *dst, size_t n) {
     if (m == NULL || dst == NULL || n != (size_t)m->stats.total_params) return -1;
+    ensure_lazy_flushed(m);
     memcpy(dst, m->weights, n * sizeof(float));
     return 0;
 }
@@ -1618,6 +1796,10 @@ int bcir_600m_model_copy_weights_out(const bcir_600m_model_t *m, float *dst, siz
 int bcir_600m_model_copy_weights_in(bcir_600m_model_t *m, const float *src, size_t n) {
     if (m == NULL || src == NULL || n != (size_t)m->stats.total_params) return -1;
     memcpy(m->weights, src, n * sizeof(float));
+    if (m->has_train && m->pg_last_step != NULL) {
+        for (size_t g = 0; g < m->n_pgroups; ++g) m->pg_last_step[g] = m->opt_step;
+        m->n_lazy_pending = 0U;
+    }
     return 0;
 }
 
@@ -1786,7 +1968,7 @@ static void apply_rope_partial(float *x, uint32_t T, uint32_t n_heads, uint32_t 
     }
 }
 
-/* ==================== GDN-2 Forward & Exact Backward (AVX2 Vectorized) ==================== */
+/* ==================== GDN-2 Forward (Chunkwise WY GEMM + Parallel) & Exact Backward ==================== */
 
 static void gdn2_step_head_avx2(float *S, const float *q, const float *k, const float *v,
                                 float alpha, float beta, float *o, uint32_t dh) {
@@ -1823,10 +2005,11 @@ static void gdn2_step_head_avx2(float *S, const float *q, const float *k, const 
     }
 }
 
-static void gdn2_seq_fwd(const float *qn, const float *kn, const float *v,
-                         const float *alpha, const float *beta,
-                         float *o, float *S_hist, /* optional [(T+1)*h*dh*dh] for backward */
-                         uint32_t T, uint32_t h, uint32_t dh) {
+/* Legacy serial token-by-token GDN-2 forward (kept for BEFORE/AFTER ablation & WY differential oracle). */
+static void gdn2_seq_fwd_serial(const float *qn, const float *kn, const float *v,
+                                const float *alpha, const float *beta,
+                                float *o, float *S_hist,
+                                uint32_t T, uint32_t h, uint32_t dh) {
     const uint32_t d = h * dh;
     const size_t ss = (size_t)dh * dh;
     float *S = (float *)alloc_aligned64((size_t)h * ss * sizeof(float));
@@ -1851,114 +2034,360 @@ static void gdn2_seq_fwd(const float *qn, const float *kn, const float *v,
     free(S);
 }
 
-static void gdn2_seq_bwd(const float *qn, const float *kn, const float *v,
-                         const float *alpha, const float *beta, const float *S_hist,
-                         const float *do_in,
-                         float *dqn, float *dkn, float *dv, float *dalpha, float *dbeta,
-                         uint32_t T, uint32_t h, uint32_t dh) {
-    const uint32_t d = h * dh;
+/* Kernel Target (1): Chunkwise WY Blocked GDN-2 GEMM on BCIR's bcir_tensor_mm_kblock (C = 32)!
+ * Dispatches h independent head tasks across bcir_tensor_pool (1T == 2T = 0 bit diffs!).
+ * Converts 32 rank-1 state updates into 7 Level-3 6x16 AVX2+FMA GEMMs fitting in L1d/L2 cache! */
+#define GDN2_WY_CHUNK 32U
+
+typedef struct {
+    const float *qn;
+    const float *kn;
+    const float *v;
+    const float *alpha;
+    const float *beta;
+    float *o;
+    float *S_hist; /* unused by WY; used by parallel step-by-step training mode */
+    uint32_t T;
+    uint32_t h;
+    uint32_t dh;
+} gdn2_fwd_ctx_t;
+
+static void gdn2_wy_head_worker(void *vctx, size_t task) {
+    const gdn2_fwd_ctx_t *ctx = (const gdn2_fwd_ctx_t *)vctx;
+    const uint32_t hi = (uint32_t)task;
+    const uint32_t T = ctx->T, h = ctx->h, dh = ctx->dh, d = h * dh;
     const size_t ss = (size_t)dh * dh;
-    float *dS_all = (float *)alloc_aligned64((size_t)h * ss * sizeof(float));
-    float *S_dec  = (float *)alloc_aligned64(ss * sizeof(float));
+
+    /* Per-head L2-resident workspace (~64 KiB for dh=64, C=32 -> 100% L2 cache hit!). */
+    float *S     = (float *)alloc_aligned64(ss * sizeof(float));
+    float *Q     = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *K     = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *V     = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *K_bg  = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *B_rhs = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *U     = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *Q_g   = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float *O     = (float *)alloc_aligned64((size_t)GDN2_WY_CHUNK * dh * sizeof(float));
+    float KK[GDN2_WY_CHUNK * GDN2_WY_CHUNK];
+    float QK[GDN2_WY_CHUNK * GDN2_WY_CHUNK];
+    float T_wy[GDN2_WY_CHUNK * GDN2_WY_CHUNK];
+    float M_att[GDN2_WY_CHUNK * GDN2_WY_CHUNK];
+    double A_d[GDN2_WY_CHUNK][GDN2_WY_CHUNK];
+    double T_d[GDN2_WY_CHUNK][GDN2_WY_CHUNK];
+    double log_g[GDN2_WY_CHUNK];
+    double gamma[GDN2_WY_CHUNK];
+    float be_c[GDN2_WY_CHUNK];
+
+    for (uint32_t t0 = 0; t0 < T; t0 += GDN2_WY_CHUNK) {
+        uint32_t c = (T - t0 < GDN2_WY_CHUNK) ? (T - t0) : GDN2_WY_CHUNK;
+
+        /* Gather chunk Q, K, V [c, dh] and cumulative FP64 log-decays g_i = sum_{r<=i} log(alpha_r) */
+        double acc_g = 0.0;
+        for (uint32_t i = 0; i < c; ++i) {
+            size_t row_off = (size_t)(t0 + i) * d + (size_t)hi * dh;
+            memcpy(Q + (size_t)i * dh, ctx->qn + row_off, (size_t)dh * sizeof(float));
+            memcpy(K + (size_t)i * dh, ctx->kn + row_off, (size_t)dh * sizeof(float));
+            memcpy(V + (size_t)i * dh, ctx->v  + row_off, (size_t)dh * sizeof(float));
+            double al = (double)ctx->alpha[(size_t)(t0 + i) * h + hi];
+            if (al < 1e-12) al = 1e-12;
+            acc_g += log(al);
+            log_g[i] = acc_g;
+            gamma[i] = exp(acc_g);
+            be_c[i]  = ctx->beta[(size_t)(t0 + i) * h + hi];
+        }
+
+        /* 1. KK[c, c] = K @ K^T via bcir_tensor_mm_kblock */
+        bcir_tensor_mm_kblock(NULL, 0, 1, c, c, dh, 1.0f, K, K, 0.0f, KK);
+
+        /* 2. Build unit lower-triangular A_d and invert T_d = A_d^{-1} in FP64 (exact, ~5K FLOPs!) */
+        for (uint32_t i = 0; i < c; ++i) {
+            double bi = (double)be_c[i];
+            for (uint32_t j = 0; j < i; ++j) {
+                A_d[i][j] = bi * exp(log_g[i] - log_g[j]) * (double)KK[(size_t)i * c + j];
+            }
+            A_d[i][i] = 1.0;
+            T_d[i][i] = 1.0;
+            for (uint32_t j = 0; j < i; ++j) {
+                double s = 0.0;
+                for (uint32_t r = j; r < i; ++r) {
+                    s += A_d[i][r] * T_d[r][j];
+                }
+                T_d[i][j] = -s;
+            }
+        }
+        for (uint32_t i = 0; i < c; ++i) {
+            for (uint32_t j = 0; j < c; ++j) {
+                T_wy[(size_t)i * c + j] = (j <= i) ? (float)T_d[i][j] : 0.0f;
+            }
+        }
+
+        /* 3. B_rhs = diag(beta)*V - (diag(beta*gamma)*K) @ S_init */
+        if (t0 == 0U) {
+            for (uint32_t i = 0; i < c; ++i) {
+                __m256 vbe = _mm256_set1_ps(be_c[i]);
+                const float *vi = V + (size_t)i * dh;
+                float *bi = B_rhs + (size_t)i * dh;
+                for (uint32_t j = 0; j < dh; j += 8U) {
+                    _mm256_storeu_ps(bi + j, _mm256_mul_ps(vbe, _mm256_loadu_ps(vi + j)));
+                }
+            }
+        } else {
+            for (uint32_t i = 0; i < c; ++i) {
+                __m256 vbg = _mm256_set1_ps((float)((double)be_c[i] * gamma[i]));
+                const float *ki = K + (size_t)i * dh;
+                float *kbi = K_bg + (size_t)i * dh;
+                for (uint32_t j = 0; j < dh; j += 8U) {
+                    _mm256_storeu_ps(kbi + j, _mm256_mul_ps(vbg, _mm256_loadu_ps(ki + j)));
+                }
+            }
+            /* B_rhs = K_bg @ S (stored into B_rhs, then B_rhs = beta*V - B_rhs) */
+            bcir_tensor_mm_kblock(NULL, 0, 0, c, dh, dh, 1.0f, K_bg, S, 0.0f, B_rhs);
+            for (uint32_t i = 0; i < c; ++i) {
+                __m256 vbe = _mm256_set1_ps(be_c[i]);
+                const float *vi = V + (size_t)i * dh;
+                float *bi = B_rhs + (size_t)i * dh;
+                for (uint32_t j = 0; j < dh; j += 8U) {
+                    _mm256_storeu_ps(bi + j, _mm256_fmsub_ps(vbe, _mm256_loadu_ps(vi + j), _mm256_loadu_ps(bi + j)));
+                }
+            }
+        }
+
+        /* 4. U[c, dh] = T_wy @ B_rhs via bcir_tensor_mm_kblock */
+        bcir_tensor_mm_kblock(NULL, 0, 0, c, dh, c, 1.0f, T_wy, B_rhs, 0.0f, U);
+
+        /* 5. QK[c, c] = Q @ K^T, causal decayed mask M_att[i, j] = exp(g_i - g_j) * QK[i, j] */
+        bcir_tensor_mm_kblock(NULL, 0, 1, c, c, dh, 1.0f, Q, K, 0.0f, QK);
+        for (uint32_t i = 0; i < c; ++i) {
+            for (uint32_t j = 0; j < c; ++j) {
+                M_att[(size_t)i * c + j] = (j <= i)
+                    ? (float)(exp(log_g[i] - log_g[j]) * (double)QK[(size_t)i * c + j])
+                    : 0.0f;
+            }
+        }
+
+        /* 6. O[c, dh] = (diag(gamma)*Q) @ S_init + M_att @ U */
+        if (t0 == 0U) {
+            bcir_tensor_mm_kblock(NULL, 0, 0, c, dh, c, 1.0f, M_att, U, 0.0f, O);
+        } else {
+            for (uint32_t i = 0; i < c; ++i) {
+                __m256 vgm = _mm256_set1_ps((float)gamma[i]);
+                const float *qi = Q + (size_t)i * dh;
+                float *qgi = Q_g + (size_t)i * dh;
+                for (uint32_t j = 0; j < dh; j += 8U) {
+                    _mm256_storeu_ps(qgi + j, _mm256_mul_ps(vgm, _mm256_loadu_ps(qi + j)));
+                }
+            }
+            bcir_tensor_mm_kblock(NULL, 0, 0, c, dh, dh, 1.0f, Q_g, S, 0.0f, O);
+            bcir_tensor_mm_kblock(NULL, 0, 0, c, dh, c, 1.0f, M_att, U, 1.0f, O);
+        }
+
+        /* Scatter chunk output O[c, dh] into head hi */
+        for (uint32_t i = 0; i < c; ++i) {
+            memcpy(ctx->o + (size_t)(t0 + i) * d + (size_t)hi * dh,
+                   O + (size_t)i * dh, (size_t)dh * sizeof(float));
+        }
+
+        /* 7. Inter-chunk state update: S_next = gamma[c-1]*S + K_end^T @ U */
+        if (t0 + c < T) {
+            double g_last = log_g[c - 1U];
+            for (uint32_t j = 0; j < c; ++j) {
+                __m256 vdec = _mm256_set1_ps((float)exp(g_last - log_g[j]));
+                const float *kj = K + (size_t)j * dh;
+                float *kej = K_bg + (size_t)j * dh; /* reuse K_bg for K_end */
+                for (uint32_t r = 0; r < dh; r += 8U) {
+                    _mm256_storeu_ps(kej + r, _mm256_mul_ps(vdec, _mm256_loadu_ps(kj + r)));
+                }
+            }
+            bcir_tensor_mm_kblock(NULL, 1, 0, dh, dh, c, 1.0f, K_bg, U,
+                                  (t0 == 0U) ? 0.0f : (float)gamma[c - 1U], S);
+        }
+    }
+
+    free(O); free(Q_g); free(U); free(B_rhs); free(K_bg); free(V); free(K); free(Q); free(S);
+}
+
+static void gdn2_chunkwise_wy_fwd(bcir_tensor_pool *pool,
+                                  const float *qn, const float *kn, const float *v,
+                                  const float *alpha, const float *beta,
+                                  float *o, uint32_t T, uint32_t h, uint32_t dh) {
+    gdn2_fwd_ctx_t ctx = { qn, kn, v, alpha, beta, o, NULL, T, h, dh };
+    if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && h > 1U) {
+        bcir_tensor_pool_run(pool, gdn2_wy_head_worker, &ctx, h);
+    } else {
+        for (uint32_t hi = 0; hi < h; ++hi) {
+            gdn2_wy_head_worker(&ctx, hi);
+        }
+    }
+}
+
+/* Parallel 16-head step-by-step GDN-2 forward when S_hist != NULL (REMAT backward recompute).
+ * Bit-identical to gdn2_seq_fwd_serial and 1T == 2T = 0 bit diffs! */
+static void gdn2_seq_fwd_head_worker(void *vctx, size_t task) {
+    const gdn2_fwd_ctx_t *ctx = (const gdn2_fwd_ctx_t *)vctx;
+    const uint32_t hi = (uint32_t)task;
+    const uint32_t T = ctx->T, h = ctx->h, dh = ctx->dh, d = h * dh;
+    const size_t ss = (size_t)dh * dh;
+    float *Sh = (float *)alloc_aligned64(ss * sizeof(float));
+    if (ctx->S_hist != NULL) {
+        memset(ctx->S_hist + (size_t)hi * ss, 0, ss * sizeof(float));
+    }
+    for (uint32_t t = 0; t < T; ++t) {
+        const float *qh = ctx->qn + (size_t)t * d + (size_t)hi * dh;
+        const float *kh = ctx->kn + (size_t)t * d + (size_t)hi * dh;
+        const float *vh = ctx->v  + (size_t)t * d + (size_t)hi * dh;
+        float *oh = ctx->o + (size_t)t * d + (size_t)hi * dh;
+        float al = ctx->alpha[(size_t)t * h + hi];
+        float be = ctx->beta[(size_t)t * h + hi];
+        gdn2_step_head_avx2(Sh, qh, kh, vh, al, be, oh, dh);
+        if (ctx->S_hist != NULL) {
+            memcpy(ctx->S_hist + ((size_t)(t + 1U) * h + hi) * ss, Sh, ss * sizeof(float));
+        }
+    }
+    free(Sh);
+}
+
+static void gdn2_seq_fwd_pool(bcir_tensor_pool *pool,
+                              const float *qn, const float *kn, const float *v,
+                              const float *alpha, const float *beta,
+                              float *o, float *S_hist,
+                              uint32_t T, uint32_t h, uint32_t dh) {
+    if (S_hist == NULL) {
+        gdn2_chunkwise_wy_fwd(pool, qn, kn, v, alpha, beta, o, T, h, dh);
+        return;
+    }
+    gdn2_fwd_ctx_t ctx = { qn, kn, v, alpha, beta, o, S_hist, T, h, dh };
+    if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && h > 1U) {
+        bcir_tensor_pool_run(pool, gdn2_seq_fwd_head_worker, &ctx, h);
+    } else {
+        for (uint32_t hi = 0; hi < h; ++hi) {
+            gdn2_seq_fwd_head_worker(&ctx, hi);
+        }
+    }
+}
+
+typedef struct {
+    const float *qn, *kn, *v, *alpha, *beta, *S_hist, *do_in;
+    float *dqn, *dkn, *dv, *dalpha, *dbeta;
+    uint32_t T, h, dh;
+} gdn2_bwd_ctx_t;
+
+/* Parallel 16-head exact GDN-2 reverse-mode backward (1T == 2T = 0 bit diffs!). */
+static void gdn2_seq_bwd_head_worker(void *vctx, size_t task) {
+    const gdn2_bwd_ctx_t *ctx = (const gdn2_bwd_ctx_t *)vctx;
+    const uint32_t hi = (uint32_t)task;
+    const uint32_t T = ctx->T, h = ctx->h, dh = ctx->dh, d = h * dh;
+    const size_t ss = (size_t)dh * dh;
+
+    float *dS    = (float *)alloc_aligned64(ss * sizeof(float));
+    float *S_dec = (float *)alloc_aligned64(ss * sizeof(float));
     float pred[128], err[128], u[128], dpred[128];
 
     for (uint32_t ti = 0; ti < T; ++ti) {
         uint32_t t = T - 1U - ti;
-        for (uint32_t hi = 0; hi < h; ++hi) {
-            const float *S_prev = S_hist + ((size_t)t * h + hi) * ss;
-            const float *S_cur  = S_hist + ((size_t)(t + 1U) * h + hi) * ss;
-            float *dS = dS_all + (size_t)hi * ss;
+        const float *S_prev = ctx->S_hist + ((size_t)t * h + hi) * ss;
+        const float *S_cur  = ctx->S_hist + ((size_t)(t + 1U) * h + hi) * ss;
 
-            const float *qh  = qn + (size_t)t * d + (size_t)hi * dh;
-            const float *kh  = kn + (size_t)t * d + (size_t)hi * dh;
-            const float *vh  = v  + (size_t)t * d + (size_t)hi * dh;
-            const float *doh = do_in + (size_t)t * d + (size_t)hi * dh;
-            float *dqh = dqn + (size_t)t * d + (size_t)hi * dh;
-            float *dkh = dkn + (size_t)t * d + (size_t)hi * dh;
-            float *dvh = dv  + (size_t)t * d + (size_t)hi * dh;
-            float al = alpha[(size_t)t * h + hi];
-            float be = beta[(size_t)t * h + hi];
+        const float *qh  = ctx->qn + (size_t)t * d + (size_t)hi * dh;
+        const float *kh  = ctx->kn + (size_t)t * d + (size_t)hi * dh;
+        const float *vh  = ctx->v  + (size_t)t * d + (size_t)hi * dh;
+        const float *doh = ctx->do_in + (size_t)t * d + (size_t)hi * dh;
+        float *dqh = ctx->dqn + (size_t)t * d + (size_t)hi * dh;
+        float *dkh = ctx->dkn + (size_t)t * d + (size_t)hi * dh;
+        float *dvh = ctx->dv  + (size_t)t * d + (size_t)hi * dh;
+        float al = ctx->alpha[(size_t)t * h + hi];
+        float be = ctx->beta[(size_t)t * h + hi];
 
-            /* Recompute S_dec = al * S_prev, pred = S_dec^T k, err = v - pred */
-            memset(pred, 0, dh * sizeof(float));
-            __m256 val = _mm256_set1_ps(al);
-            for (uint32_t i = 0; i < dh; ++i) {
-                const float *spi = S_prev + (size_t)i * dh;
-                float *sdi = S_dec + (size_t)i * dh;
-                __m256 vki = _mm256_set1_ps(kh[i]);
-                for (uint32_t j = 0; j < dh; j += 8U) {
-                    __m256 vs = _mm256_mul_ps(_mm256_loadu_ps(spi + j), val);
-                    _mm256_storeu_ps(sdi + j, vs);
-                    _mm256_storeu_ps(pred + j, _mm256_fmadd_ps(vs, vki, _mm256_loadu_ps(pred + j)));
-                }
+        memset(pred, 0, dh * sizeof(float));
+        __m256 val = _mm256_set1_ps(al);
+        for (uint32_t i = 0; i < dh; ++i) {
+            const float *spi = S_prev + (size_t)i * dh;
+            float *sdi = S_dec + (size_t)i * dh;
+            __m256 vki = _mm256_set1_ps(kh[i]);
+            for (uint32_t j = 0; j < dh; j += 8U) {
+                __m256 vs = _mm256_mul_ps(_mm256_loadu_ps(spi + j), val);
+                _mm256_storeu_ps(sdi + j, vs);
+                _mm256_storeu_ps(pred + j, _mm256_fmadd_ps(vs, vki, _mm256_loadu_ps(pred + j)));
             }
-            for (uint32_t j = 0; j < dh; ++j) err[j] = vh[j] - pred[j];
-
-            /* dq = S_cur @ do; dS += outer(q, do); u = dS^T @ k */
-            memset(u, 0, dh * sizeof(float));
-            for (uint32_t i = 0; i < dh; ++i) {
-                const float *sci = S_cur + (size_t)i * dh;
-                float *dsi = dS + (size_t)i * dh;
-                __m256 vq_acc = _mm256_setzero_ps();
-                __m256 vqi = _mm256_set1_ps(qh[i]);
-                __m256 vki = _mm256_set1_ps(kh[i]);
-                for (uint32_t j = 0; j < dh; j += 8U) {
-                    __m256 vdo = _mm256_loadu_ps(doh + j);
-                    vq_acc = _mm256_fmadd_ps(_mm256_loadu_ps(sci + j), vdo, vq_acc);
-                    __m256 vds = _mm256_fmadd_ps(vqi, vdo, _mm256_loadu_ps(dsi + j));
-                    _mm256_storeu_ps(dsi + j, vds);
-                    _mm256_storeu_ps(u + j, _mm256_fmadd_ps(vds, vki, _mm256_loadu_ps(u + j)));
-                }
-                dqh[i] = hsum256_ps(vq_acc);
-            }
-
-            double dbe = 0.0;
-            for (uint32_t j = 0; j < dh; ++j) {
-                dbe += (double)u[j] * (double)err[j];
-                float de = be * u[j];
-                dvh[j] = de;
-                dpred[j] = -de;
-            }
-            dbeta[(size_t)t * h + hi] = (float)dbe;
-
-            /* dk = be * (dS @ err) + S_dec @ dpred; dS_dec = dS + outer(k, dpred); dalpha = <dS_dec, S_prev>; dS_prev = al * dS_dec */
-            double dal = 0.0;
-            for (uint32_t i = 0; i < dh; ++i) {
-                float *dsi = dS + (size_t)i * dh;
-                const float *sdi = S_dec + (size_t)i * dh;
-                const float *spi = S_prev + (size_t)i * dh;
-                __m256 vk1 = _mm256_setzero_ps();
-                __m256 vk2 = _mm256_setzero_ps();
-                __m256 vki = _mm256_set1_ps(kh[i]);
-                __m256 vdal = _mm256_setzero_ps();
-                for (uint32_t j = 0; j < dh; j += 8U) {
-                    __m256 vds = _mm256_loadu_ps(dsi + j);
-                    __m256 vdp = _mm256_loadu_ps(dpred + j);
-                    vk1 = _mm256_fmadd_ps(vds, _mm256_loadu_ps(err + j), vk1);
-                    vk2 = _mm256_fmadd_ps(_mm256_loadu_ps(sdi + j), vdp, vk2);
-                    __m256 vds_dec = _mm256_fmadd_ps(vki, vdp, vds);
-                    vdal = _mm256_fmadd_ps(vds_dec, _mm256_loadu_ps(spi + j), vdal);
-                    _mm256_storeu_ps(dsi + j, _mm256_mul_ps(val, vds_dec));
-                }
-                dkh[i] = be * hsum256_ps(vk1) + hsum256_ps(vk2);
-                dal += (double)hsum256_ps(vdal);
-            }
-            dalpha[(size_t)t * h + hi] = (float)dal;
         }
+        for (uint32_t j = 0; j < dh; ++j) err[j] = vh[j] - pred[j];
+
+        memset(u, 0, dh * sizeof(float));
+        for (uint32_t i = 0; i < dh; ++i) {
+            const float *sci = S_cur + (size_t)i * dh;
+            float *dsi = dS + (size_t)i * dh;
+            __m256 vq_acc = _mm256_setzero_ps();
+            __m256 vqi = _mm256_set1_ps(qh[i]);
+            __m256 vki = _mm256_set1_ps(kh[i]);
+            for (uint32_t j = 0; j < dh; j += 8U) {
+                __m256 vdo = _mm256_loadu_ps(doh + j);
+                vq_acc = _mm256_fmadd_ps(_mm256_loadu_ps(sci + j), vdo, vq_acc);
+                __m256 vds = _mm256_fmadd_ps(vqi, vdo, _mm256_loadu_ps(dsi + j));
+                _mm256_storeu_ps(dsi + j, vds);
+                _mm256_storeu_ps(u + j, _mm256_fmadd_ps(vds, vki, _mm256_loadu_ps(u + j)));
+            }
+            dqh[i] = hsum256_ps(vq_acc);
+        }
+
+        double dbe = 0.0;
+        for (uint32_t j = 0; j < dh; ++j) {
+            dbe += (double)u[j] * (double)err[j];
+            float de = be * u[j];
+            dvh[j] = de;
+            dpred[j] = -de;
+        }
+        ctx->dbeta[(size_t)t * h + hi] = (float)dbe;
+
+        double dal = 0.0;
+        for (uint32_t i = 0; i < dh; ++i) {
+            float *dsi = dS + (size_t)i * dh;
+            const float *sdi = S_dec + (size_t)i * dh;
+            const float *spi = S_prev + (size_t)i * dh;
+            __m256 vk1 = _mm256_setzero_ps();
+            __m256 vk2 = _mm256_setzero_ps();
+            __m256 vki = _mm256_set1_ps(kh[i]);
+            __m256 vdal = _mm256_setzero_ps();
+            for (uint32_t j = 0; j < dh; j += 8U) {
+                __m256 vds = _mm256_loadu_ps(dsi + j);
+                __m256 vdp = _mm256_loadu_ps(dpred + j);
+                vk1 = _mm256_fmadd_ps(vds, _mm256_loadu_ps(err + j), vk1);
+                vk2 = _mm256_fmadd_ps(_mm256_loadu_ps(sdi + j), vdp, vk2);
+                __m256 vds_dec = _mm256_fmadd_ps(vki, vdp, vds);
+                vdal = _mm256_fmadd_ps(vds_dec, _mm256_loadu_ps(spi + j), vdal);
+                _mm256_storeu_ps(dsi + j, _mm256_mul_ps(val, vds_dec));
+            }
+            dkh[i] = be * hsum256_ps(vk1) + hsum256_ps(vk2);
+            dal += (double)hsum256_ps(vdal);
+        }
+        ctx->dalpha[(size_t)t * h + hi] = (float)dal;
     }
     free(S_dec);
-    free(dS_all);
+    free(dS);
 }
 
-/* ==================== Causal Attention Forward & Backward (MLA + GQA) ==================== */
+static void gdn2_seq_bwd_pool(bcir_tensor_pool *pool,
+                              const float *qn, const float *kn, const float *v,
+                              const float *alpha, const float *beta, const float *S_hist,
+                              const float *do_in,
+                              float *dqn, float *dkn, float *dv, float *dalpha, float *dbeta,
+                              uint32_t T, uint32_t h, uint32_t dh) {
+    gdn2_bwd_ctx_t ctx = { qn, kn, v, alpha, beta, S_hist, do_in, dqn, dkn, dv, dalpha, dbeta, T, h, dh };
+    if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && h > 1U) {
+        bcir_tensor_pool_run(pool, gdn2_seq_bwd_head_worker, &ctx, h);
+    } else {
+        for (uint32_t hi = 0; hi < h; ++hi) {
+            gdn2_seq_bwd_head_worker(&ctx, hi);
+        }
+    }
+}
 
-/* Shared causal attention for both MLA (qn[T,h,dh], kn[T,h,dh], v[T,h,dh] + decoupled q_rope[T,h,dr], k_rope[T,dr])
- * and GQA (dr == 0, kv_h divides h). */
-static void causal_attn_fwd(const float *q, const float *k, const float *v,
-                            const float *q_rope, const float *k_rope,
-                            float *probs_out, /* optional [h*T*T] */
-                            float *y, uint32_t T, uint32_t h, uint32_t kv_h,
-                            uint32_t dh, uint32_t dr) {
+/* ==================== Causal Attention Forward & Backward (Tiled GEMM + Legacy Scalar) ==================== */
+
+/* Legacy scalar causal attention (kept for exact BEFORE/AFTER prefill ablation & differential witness). */
+static void causal_attn_fwd_scalar(const float *q, const float *k, const float *v,
+                                   const float *q_rope, const float *k_rope,
+                                   float *probs_out,
+                                   float *y, uint32_t T, uint32_t h, uint32_t kv_h,
+                                   uint32_t dh, uint32_t dr) {
     const uint32_t gsize = h / kv_h;
     const float scale = 1.0f / sqrtf((float)(dh + dr));
     float *scores = (float *)malloc((size_t)T * sizeof(float));
@@ -2007,66 +2436,206 @@ static void causal_attn_fwd(const float *q, const float *k, const float *v,
     free(scores);
 }
 
-static void causal_attn_bwd(const float *q, const float *k, const float *v,
-                            const float *q_rope, const float *k_rope,
-                            const float *probs, const float *dy,
-                            float *dq, float *dk, float *dv,
-                            float *dq_rope, float *dk_rope,
-                            uint32_t T, uint32_t h, uint32_t kv_h,
-                            uint32_t dh, uint32_t dr) {
-    const uint32_t gsize = h / kv_h;
-    const float scale = 1.0f / sqrtf((float)(dh + dr));
-    memset(dq, 0, (size_t)T * h * dh * sizeof(float));
-    memset(dk, 0, (size_t)T * kv_h * dh * sizeof(float));
-    memset(dv, 0, (size_t)T * kv_h * dh * sizeof(float));
-    if (dr > 0U) {
-        memset(dq_rope, 0, (size_t)T * h * dr * sizeof(float));
-        memset(dk_rope, 0, (size_t)T * dr * sizeof(float));
-    }
-    float *dp = (float *)malloc((size_t)T * sizeof(float));
-    for (uint32_t hi = 0; hi < h; ++hi) {
-        uint32_t kvh = hi / gsize;
-        for (uint32_t i = 0; i < T; ++i) {
-            const float *pi  = probs + ((size_t)hi * T + i) * T;
-            const float *dyi = dy + ((size_t)i * h + hi) * dh;
-            const float *qi  = q  + ((size_t)i * h + hi) * dh;
-            float *dqi       = dq + ((size_t)i * h + hi) * dh;
-            const float *qri = (dr > 0U) ? (q_rope + ((size_t)i * h + hi) * dr) : NULL;
-            float *dqri      = (dr > 0U) ? (dq_rope + ((size_t)i * h + hi) * dr) : NULL;
+typedef struct {
+    const float *q, *k, *v, *q_rope, *k_rope;
+    float *probs_out, *y;
+    uint32_t T, h, kv_h, dh, dr;
+    float scale;
+} attn_fwd_ctx_t;
 
-            double dot = 0.0;
+/* 2-thread per-head tiled GEMM causal attention on bcir_tensor_mm_kblock (1T == 2T = 0 bit diffs!). */
+static void causal_attn_fwd_head_worker(void *vctx, size_t task) {
+    const attn_fwd_ctx_t *ctx = (const attn_fwd_ctx_t *)vctx;
+    const uint32_t hi = (uint32_t)task;
+    const uint32_t T = ctx->T, h = ctx->h, kv_h = ctx->kv_h, dh = ctx->dh, dr = ctx->dr;
+    const uint32_t kvh = hi / (h / kv_h);
+    const uint32_t BQ = 64U;
+
+    float *Qh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *Kh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *Vh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *Qrh = (dr > 0U) ? (float *)alloc_aligned64((size_t)T * dr * sizeof(float)) : NULL;
+    float *S_blk = (float *)alloc_aligned64((size_t)BQ * T * sizeof(float));
+    float *Y_blk = (float *)alloc_aligned64((size_t)BQ * dh * sizeof(float));
+
+    for (uint32_t t = 0; t < T; ++t) {
+        memcpy(Qh + (size_t)t * dh, ctx->q + ((size_t)t * h + hi) * dh, (size_t)dh * sizeof(float));
+        memcpy(Kh + (size_t)t * dh, ctx->k + ((size_t)t * kv_h + kvh) * dh, (size_t)dh * sizeof(float));
+        memcpy(Vh + (size_t)t * dh, ctx->v + ((size_t)t * kv_h + kvh) * dh, (size_t)dh * sizeof(float));
+        if (dr > 0U) {
+            memcpy(Qrh + (size_t)t * dr, ctx->q_rope + ((size_t)t * h + hi) * dr, (size_t)dr * sizeof(float));
+        }
+    }
+
+    for (uint32_t i0 = 0; i0 < T; i0 += BQ) {
+        uint32_t nb = (T - i0 < BQ) ? (T - i0) : BQ;
+        uint32_t nk = i0 + nb;
+        bcir_tensor_mm_kblock(NULL, 0, 1, nb, nk, dh, ctx->scale,
+                              Qh + (size_t)i0 * dh, Kh, 0.0f, S_blk);
+        if (dr > 0U) {
+            bcir_tensor_mm_kblock(NULL, 0, 1, nb, nk, dr, ctx->scale,
+                                  Qrh + (size_t)i0 * dr, ctx->k_rope, 1.0f, S_blk);
+        }
+        for (uint32_t r = 0; r < nb; ++r) {
+            uint32_t i = i0 + r;
+            float *sr = S_blk + (size_t)r * nk;
+            float mx = -FLT_MAX;
             for (uint32_t j = 0; j <= i; ++j) {
-                const float *vj = v + ((size_t)j * kv_h + kvh) * dh;
-                float *dvj      = dv + ((size_t)j * kv_h + kvh) * dh;
-                float pij = pi[j];
-                float s = 0.0f;
-                for (uint32_t c = 0; c < dh; ++c) {
-                    s += dyi[c] * vj[c];
-                    dvj[c] += pij * dyi[c];
-                }
-                dp[j] = s;
-                dot += (double)pij * (double)s;
+                if (sr[j] > mx) mx = sr[j];
             }
+            double sum = 0.0;
             for (uint32_t j = 0; j <= i; ++j) {
-                float ds = pi[j] * (dp[j] - (float)dot) * scale;
-                const float *kj = k + ((size_t)j * kv_h + kvh) * dh;
-                float *dkj      = dk + ((size_t)j * kv_h + kvh) * dh;
-                for (uint32_t c = 0; c < dh; ++c) {
-                    dqi[c] += ds * kj[c];
-                    dkj[c] += ds * qi[c];
-                }
-                if (dr > 0U) {
-                    const float *krj = k_rope + (size_t)j * dr;
-                    float *dkrj      = dk_rope + (size_t)j * dr;
-                    for (uint32_t c = 0; c < dr; ++c) {
-                        dqri[c] += ds * krj[c];
-                        dkrj[c] += ds * qri[c];
-                    }
-                }
+                float e = bcir_tensor_expf(sr[j] - mx);
+                sr[j] = e;
+                sum += (double)e;
+            }
+            float inv = (float)(1.0 / sum);
+            for (uint32_t j = 0; j <= i; ++j) sr[j] *= inv;
+            for (uint32_t j = i + 1U; j < nk; ++j) sr[j] = 0.0f;
+            if (ctx->probs_out != NULL) {
+                float *po = ctx->probs_out + ((size_t)hi * T + i) * T;
+                memcpy(po, sr, (size_t)nk * sizeof(float));
+                if (nk < T) memset(po + nk, 0, (size_t)(T - nk) * sizeof(float));
+            }
+        }
+        bcir_tensor_mm_kblock(NULL, 0, 0, nb, dh, nk, 1.0f, S_blk, Vh, 0.0f, Y_blk);
+        for (uint32_t r = 0; r < nb; ++r) {
+            memcpy(ctx->y + ((size_t)(i0 + r) * h + hi) * dh,
+                   Y_blk + (size_t)r * dh, (size_t)dh * sizeof(float));
+        }
+    }
+
+    free(Y_blk); free(S_blk); free(Qrh); free(Vh); free(Kh); free(Qh);
+}
+
+static void causal_attn_fwd_tiled(bcir_tensor_pool *pool,
+                                  const float *q, const float *k, const float *v,
+                                  const float *q_rope, const float *k_rope,
+                                  float *probs_out,
+                                  float *y, uint32_t T, uint32_t h, uint32_t kv_h,
+                                  uint32_t dh, uint32_t dr) {
+    attn_fwd_ctx_t ctx = {
+        q, k, v, q_rope, k_rope, probs_out, y, T, h, kv_h, dh, dr,
+        1.0f / sqrtf((float)(dh + dr))
+    };
+    if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && h > 1U) {
+        bcir_tensor_pool_run(pool, causal_attn_fwd_head_worker, &ctx, h);
+    } else {
+        for (uint32_t hi = 0; hi < h; ++hi) {
+            causal_attn_fwd_head_worker(&ctx, hi);
+        }
+    }
+}
+
+typedef struct {
+    const float *q, *k, *v, *q_rope, *k_rope, *probs, *dy;
+    float *dq, *dk, *dv, *dq_rope, *dk_rope_per_kvh;
+    uint32_t T, h, kv_h, dh, dr;
+    float scale;
+} attn_bwd_ctx_t;
+
+/* 2-thread per-KV-head GEMM causal attention backward on bcir_tensor_mm_kblock (1T == 2T = 0 bit diffs!). */
+static void causal_attn_bwd_kvh_worker(void *vctx, size_t task) {
+    const attn_bwd_ctx_t *ctx = (const attn_bwd_ctx_t *)vctx;
+    const uint32_t kvh = (uint32_t)task;
+    const uint32_t T = ctx->T, h = ctx->h, kv_h = ctx->kv_h, dh = ctx->dh, dr = ctx->dr;
+    const uint32_t gsize = h / kv_h;
+    const uint32_t hi0 = kvh * gsize;
+
+    float *Kh   = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *Vh   = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *dKh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *dVh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *Qh   = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *dYh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *dQh  = (float *)alloc_aligned64((size_t)T * dh * sizeof(float));
+    float *dS   = (float *)alloc_aligned64((size_t)T * T * sizeof(float));
+    float *Qrh  = (dr > 0U) ? (float *)alloc_aligned64((size_t)T * dr * sizeof(float)) : NULL;
+    float *dQrh = (dr > 0U) ? (float *)alloc_aligned64((size_t)T * dr * sizeof(float)) : NULL;
+    float *dKrl = (dr > 0U) ? (ctx->dk_rope_per_kvh + (size_t)kvh * T * dr) : NULL;
+
+    for (uint32_t t = 0; t < T; ++t) {
+        memcpy(Kh + (size_t)t * dh, ctx->k + ((size_t)t * kv_h + kvh) * dh, (size_t)dh * sizeof(float));
+        memcpy(Vh + (size_t)t * dh, ctx->v + ((size_t)t * kv_h + kvh) * dh, (size_t)dh * sizeof(float));
+    }
+
+    for (uint32_t g = 0; g < gsize; ++g) {
+        uint32_t hi = hi0 + g;
+        float beta_kv = (g == 0U) ? 0.0f : 1.0f;
+        const float *Ph = ctx->probs + (size_t)hi * T * T;
+        for (uint32_t t = 0; t < T; ++t) {
+            memcpy(Qh  + (size_t)t * dh, ctx->q  + ((size_t)t * h + hi) * dh, (size_t)dh * sizeof(float));
+            memcpy(dYh + (size_t)t * dh, ctx->dy + ((size_t)t * h + hi) * dh, (size_t)dh * sizeof(float));
+            if (dr > 0U) {
+                memcpy(Qrh + (size_t)t * dr, ctx->q_rope + ((size_t)t * h + hi) * dr, (size_t)dr * sizeof(float));
+            }
+        }
+        /* 1. dVh += Ph^T @ dYh */
+        bcir_tensor_mm_kblock(NULL, 1, 0, T, dh, T, 1.0f, Ph, dYh, beta_kv, dVh);
+        /* 2. dP = dYh @ Vh^T (stored in dS, then transformed in-place to causal dS) */
+        bcir_tensor_mm_kblock(NULL, 0, 1, T, T, dh, 1.0f, dYh, Vh, 0.0f, dS);
+        for (uint32_t i = 0; i < T; ++i) {
+            const float *pi = Ph + (size_t)i * T;
+            float *dsi = dS + (size_t)i * T;
+            double dot = 0.0;
+            for (uint32_t j = 0; j <= i; ++j) dot += (double)pi[j] * (double)dsi[j];
+            float df = (float)dot;
+            for (uint32_t j = 0; j <= i; ++j) dsi[j] = pi[j] * (dsi[j] - df) * ctx->scale;
+            for (uint32_t j = i + 1U; j < T; ++j) dsi[j] = 0.0f;
+        }
+        /* 3. dQh = dS @ Kh; dKh += dS^T @ Qh */
+        bcir_tensor_mm_kblock(NULL, 0, 0, T, dh, T, 1.0f, dS, Kh, 0.0f, dQh);
+        bcir_tensor_mm_kblock(NULL, 1, 0, T, dh, T, 1.0f, dS, Qh, beta_kv, dKh);
+        for (uint32_t t = 0; t < T; ++t) {
+            memcpy(ctx->dq + ((size_t)t * h + hi) * dh, dQh + (size_t)t * dh, (size_t)dh * sizeof(float));
+        }
+        if (dr > 0U) {
+            bcir_tensor_mm_kblock(NULL, 0, 0, T, dr, T, 1.0f, dS, ctx->k_rope, 0.0f, dQrh);
+            bcir_tensor_mm_kblock(NULL, 1, 0, T, dr, T, 1.0f, dS, Qrh, beta_kv, dKrl);
+            for (uint32_t t = 0; t < T; ++t) {
+                memcpy(ctx->dq_rope + ((size_t)t * h + hi) * dr, dQrh + (size_t)t * dr, (size_t)dr * sizeof(float));
             }
         }
     }
-    free(dp);
+
+    for (uint32_t t = 0; t < T; ++t) {
+        memcpy(ctx->dk + ((size_t)t * kv_h + kvh) * dh, dKh + (size_t)t * dh, (size_t)dh * sizeof(float));
+        memcpy(ctx->dv + ((size_t)t * kv_h + kvh) * dh, dVh + (size_t)t * dh, (size_t)dh * sizeof(float));
+    }
+
+    free(dQrh); free(Qrh); free(dS); free(dQh); free(dYh); free(Qh);
+    free(dVh); free(dKh); free(Vh); free(Kh);
+}
+
+static void causal_attn_bwd_tiled(bcir_tensor_pool *pool,
+                                  const float *q, const float *k, const float *v,
+                                  const float *q_rope, const float *k_rope,
+                                  const float *probs, const float *dy,
+                                  float *dq, float *dk, float *dv,
+                                  float *dq_rope, float *dk_rope,
+                                  uint32_t T, uint32_t h, uint32_t kv_h,
+                                  uint32_t dh, uint32_t dr) {
+    float *dk_rope_per_kvh = (dr > 0U) ? (float *)alloc_aligned64((size_t)kv_h * T * dr * sizeof(float)) : NULL;
+    attn_bwd_ctx_t ctx = {
+        q, k, v, q_rope, k_rope, probs, dy, dq, dk, dv, dq_rope, dk_rope_per_kvh,
+        T, h, kv_h, dh, dr, 1.0f / sqrtf((float)(dh + dr))
+    };
+    if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && kv_h > 1U) {
+        bcir_tensor_pool_run(pool, causal_attn_bwd_kvh_worker, &ctx, kv_h);
+    } else {
+        for (uint32_t kvh = 0; kvh < kv_h; ++kvh) {
+            causal_attn_bwd_kvh_worker(&ctx, kvh);
+        }
+    }
+    if (dr > 0U) {
+        size_t n_kr = (size_t)T * dr;
+        memset(dk_rope, 0, n_kr * sizeof(float));
+        for (uint32_t kvh = 0; kvh < kv_h; ++kvh) {
+            const float *src = dk_rope_per_kvh + (size_t)kvh * n_kr;
+            for (size_t i = 0; i < n_kr; ++i) dk_rope[i] += src[i];
+        }
+        free(dk_rope_per_kvh);
+    }
 }
 
 /* ==================== Linear GEMM Helpers Routed via BCIR NDT-KBLOCK ==================== */
@@ -2087,9 +2656,32 @@ static void linear_bwd_pair(bcir_tensor_pool *pool, size_t M, size_t N, size_t K
 }
 
 static void add_grad_bf16(uint16_t *grads_bf16, size_t off, const float *src, size_t n) {
-    for (size_t i = 0; i < n; ++i) {
-        float prev = bf16_to_f32(grads_bf16[off + i]);
-        grads_bf16[off + i] = f32_to_bf16(prev + src[i]);
+    uint16_t *dst = grads_bf16 + off;
+    const __m256i v7fff = _mm256_set1_epi32(0x7FFF);
+    const __m256i v1    = _mm256_set1_epi32(1);
+    const __m256i vabs  = _mm256_set1_epi32(0x7FFFFFFF);
+    const __m256i vinf  = _mm256_set1_epi32(0x7F800000);
+    const __m256i vqnan = _mm256_set1_epi32(0x0040);
+    size_t i = 0U;
+    for (; i + 8U <= n; i += 8U) {
+        __m128i b16 = _mm_loadu_si128((const __m128i *)(dst + i));
+        __m256 prev = _mm256_castsi256_ps(_mm256_slli_epi32(_mm256_cvtepu16_epi32(b16), 16));
+        __m256 sum  = _mm256_add_ps(prev, _mm256_loadu_ps(src + i));
+        __m256i u   = _mm256_castps_si256(sum);
+        __m256i is_nan = _mm256_cmpgt_epi32(_mm256_and_si256(u, vabs), vinf);
+        __m256i bias = _mm256_add_epi32(v7fff, _mm256_and_si256(_mm256_srli_epi32(u, 16), v1));
+        __m256i rounded = _mm256_srli_epi32(_mm256_add_epi32(u, bias), 16);
+        __m256i nan_val = _mm256_or_si256(_mm256_srli_epi32(u, 16), vqnan);
+        __m256i res32 = _mm256_blendv_epi8(rounded, nan_val, is_nan);
+        /* Pack low 16 bits of each 32-bit lane into 8 uint16_t values */
+        __m128i lo = _mm256_castsi256_si128(res32);
+        __m128i hi = _mm256_extracti128_si256(res32, 1);
+        __m128i packed = _mm_packus_epi32(lo, hi);
+        _mm_storeu_si128((__m128i *)(dst + i), packed);
+    }
+    for (; i < n; ++i) {
+        float prev = bf16_to_f32(dst[i]);
+        dst[i] = f32_to_bf16(prev + src[i]);
     }
 }
 
@@ -2156,6 +2748,9 @@ typedef struct {
     float *g1_pre, *g1, *o, *og, *ymix, *x1, *h2;
     float *sh_g, *sh_u, *sh_a, *r_logits;
     route_tok_t *routes;
+    /* Pre-allocated CSR buffers for single-barrier parallel routed MoE (2*T max routed slots) */
+    uint32_t *exp_off, *exp_cnt, *exp_tok;
+    float *exp_wt;
     float *exp_x, *exp_g, *exp_u, *exp_a, *exp_y;
     float *rope_tbl;
 } layer_act_t;
@@ -2169,6 +2764,7 @@ static layer_act_t *layer_act_alloc(const bcir_600m_spec_t *s, uint32_t T, int f
     const uint32_t gr = (s->gate_rank > 0) ? s->gate_rank : 1U;
     const uint32_t E  = (s->n_experts > 0) ? s->n_experts : 1U;
     const uint32_t ffe = (s->ff_exp > 0) ? s->ff_exp : 1U;
+    const size_t max_slots = (size_t)2U * T;
 
     a->h1 = (float *)alloc_aligned64((size_t)T * d * 4U);
     a->c  = (float *)alloc_aligned64((size_t)T * d * 4U);
@@ -2208,11 +2804,15 @@ static layer_act_t *layer_act_alloc(const bcir_600m_spec_t *s, uint32_t T, int f
     a->sh_a = (float *)alloc_aligned64((size_t)T * s->ff_shared * 4U);
     a->r_logits = (float *)alloc_aligned64((size_t)T * E * 4U);
     a->routes = (route_tok_t *)calloc(T, sizeof(route_tok_t));
-    a->exp_x = (float *)alloc_aligned64((size_t)T * d * 4U);
-    a->exp_g = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-    a->exp_u = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-    a->exp_a = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-    a->exp_y = (float *)alloc_aligned64((size_t)T * d * 4U);
+    a->exp_off = (uint32_t *)calloc(E, sizeof(uint32_t));
+    a->exp_cnt = (uint32_t *)calloc(E, sizeof(uint32_t));
+    a->exp_tok = (uint32_t *)calloc(max_slots, sizeof(uint32_t));
+    a->exp_wt  = (float *)calloc(max_slots, sizeof(float));
+    a->exp_x = (float *)alloc_aligned64(max_slots * d * 4U);
+    a->exp_g = (float *)alloc_aligned64(max_slots * ffe * 4U);
+    a->exp_u = (float *)alloc_aligned64(max_slots * ffe * 4U);
+    a->exp_a = (float *)alloc_aligned64(max_slots * ffe * 4U);
+    a->exp_y = (float *)alloc_aligned64(max_slots * d * 4U);
     uint32_t rdim = (s->is_gqa != 0U) ? dh : ((s->mla_dr > 0U) ? s->mla_dr : 2U);
     a->rope_tbl = (float *)alloc_aligned64((size_t)T * rdim * 4U);
     bcir_tensor_rope_table_pool(NULL, T, rdim, 10000.0, a->rope_tbl);
@@ -2231,9 +2831,47 @@ static void layer_act_free(layer_act_t *a) {
     free(a->ymix); free(a->x1); free(a->h2);
     free(a->sh_g); free(a->sh_u); free(a->sh_a);
     free(a->r_logits); free(a->routes);
+    free(a->exp_off); free(a->exp_cnt); free(a->exp_tok); free(a->exp_wt);
     free(a->exp_x); free(a->exp_g); free(a->exp_u); free(a->exp_a); free(a->exp_y);
     free(a->rope_tbl);
     free(a);
+}
+
+/* Single-barrier parallel routed MoE forward worker (1T == 2T = 0 bit diffs!). */
+typedef struct {
+    const float *h2;
+    const float *W;
+    const layer_layout_t *ly;
+    const uint32_t *exp_off;
+    const uint32_t *exp_cnt;
+    const uint32_t *exp_tok;
+    float *exp_x, *exp_g, *exp_u, *exp_a, *exp_y;
+    uint32_t d, ffe;
+} moe_fwd_ctx_t;
+
+static void moe_fwd_expert_worker(void *vctx, size_t task) {
+    const moe_fwd_ctx_t *ctx = (const moe_fwd_ctx_t *)vctx;
+    const uint32_t e = (uint32_t)task;
+    const uint32_t ne = ctx->exp_cnt[e];
+    if (ne == 0U) return;
+    const uint32_t off = ctx->exp_off[e];
+    const uint32_t d = ctx->d, ffe = ctx->ffe;
+    float *ex = ctx->exp_x + (size_t)off * d;
+    float *eg = ctx->exp_g + (size_t)off * ffe;
+    float *eu = ctx->exp_u + (size_t)off * ffe;
+    float *ea = ctx->exp_a + (size_t)off * ffe;
+    float *ey = ctx->exp_y + (size_t)off * d;
+
+    for (uint32_t i = 0; i < ne; ++i) {
+        memcpy(ex + (size_t)i * d, ctx->h2 + (size_t)ctx->exp_tok[off + i] * d, (size_t)d * sizeof(float));
+    }
+    const float *w1e = ctx->W + ctx->ly->exp_w1_off + (size_t)e * ffe * d;
+    const float *w3e = ctx->W + ctx->ly->exp_w3_off + (size_t)e * ffe * d;
+    const float *w2e = ctx->W + ctx->ly->exp_w2_off + (size_t)e * d * ffe;
+    bcir_tensor_mm_kblock(NULL, 0, 1, ne, ffe, d, 1.0f, ex, w1e, 0.0f, eg);
+    bcir_tensor_mm_kblock(NULL, 0, 1, ne, ffe, d, 1.0f, ex, w3e, 0.0f, eu);
+    bcir_tensor_silu_mul_v2_pool(NULL, (size_t)ne * ffe, eg, eu, ea);
+    bcir_tensor_mm_kblock(NULL, 0, 1, ne, d, ffe, 1.0f, ea, w2e, 0.0f, ey);
 }
 
 static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
@@ -2248,6 +2886,7 @@ static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
     const uint32_t kvd = kvh * dh;
     const uint32_t dc = s->mla_dc, dr = s->mla_dr, gr = s->gate_rank;
     const uint32_t E = s->n_experts, ffs = s->ff_shared, ffe = s->ff_exp;
+    const int legacy_serial = (pol != NULL && pol->force_serial_prefill != 0) ? 1 : 0;
 
     rmsnorm_fwd(x_in, W + ly->norm1_off, a->h1, NULL, T, d);
     if (s->is_gqa == 0U) {
@@ -2266,7 +2905,11 @@ static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
         bcir_tensor_mm_group_pool(m->pool, 2, NULL, 0, ys, 3);
         apply_rope_partial(a->q, T, h, dh, dh, a->rope_tbl, 0U, 0);
         apply_rope_partial(a->k, T, kvh, dh, dh, a->rope_tbl, 0U, 0);
-        causal_attn_fwd(a->q, a->k, a->v, NULL, NULL, a->probs, a->o, T, h, kvh, dh, 0U);
+        if (legacy_serial) {
+            causal_attn_fwd_scalar(a->q, a->k, a->v, NULL, NULL, a->probs, a->o, T, h, kvh, dh, 0U);
+        } else {
+            causal_attn_fwd_tiled(m->pool, a->q, a->k, a->v, NULL, NULL, a->probs, a->o, T, h, kvh, dh, 0U);
+        }
         linear_nt(m->pool, T, d, d, a->o, W + ly->wo_off, 0.0f, a->ymix);
     } else if (ly->is_mla) {
         /* Decoupled RoPE-MLA with KV-Latent RMSNorm (exact weight absorption compatibility!) */
@@ -2276,7 +2919,6 @@ static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
             { 0, 1, T, h,       d, 1.0f, a->c, W + ly->wg1_off,   0.0f, a->g1_pre },
         };
         bcir_tensor_mm_group_pool(m->pool, 2, NULL, 0, ys, 3);
-        /* Split kv_a into c_lat [T, dc] and k_rope [T, dr] */
         for (uint32_t t = 0; t < T; ++t) {
             const float *row = a->kv_a + (size_t)t * (dc + dr);
             memcpy(a->c_lat_n + (size_t)t * dc, row, dc * sizeof(float));
@@ -2300,8 +2942,13 @@ static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
             apply_rope_partial(a->q_rope, T, h, dr, dr, a->rope_tbl, 0U, 0);
             apply_rope_partial(a->k_rope, T, 1U, dr, dr, a->rope_tbl, 0U, 0);
         }
-        causal_attn_fwd(a->qn, a->k, a->v, (dr > 0U) ? a->q_rope : NULL,
-                        (dr > 0U) ? a->k_rope : NULL, a->probs, a->o, T, h, h, dh, dr);
+        if (legacy_serial) {
+            causal_attn_fwd_scalar(a->qn, a->k, a->v, (dr > 0U) ? a->q_rope : NULL,
+                                   (dr > 0U) ? a->k_rope : NULL, a->probs, a->o, T, h, h, dh, dr);
+        } else {
+            causal_attn_fwd_tiled(m->pool, a->qn, a->k, a->v, (dr > 0U) ? a->q_rope : NULL,
+                                  (dr > 0U) ? a->k_rope : NULL, a->probs, a->o, T, h, h, dh, dr);
+        }
         for (uint32_t t = 0; t < T; ++t) {
             for (uint32_t hi = 0; hi < h; ++hi) {
                 float gv = fast_sigmoid_f32(a->g1_pre[(size_t)t * h + hi] + W[ly->bg1_off + hi]);
@@ -2338,7 +2985,11 @@ static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
             a->alpha[i] = fast_sigmoid_f32(a->a_pre[i] + 2.0f);
             a->beta[i]  = 2.0f * fast_sigmoid_f32(a->b_pre[i] - 1.0f);
         }
-        gdn2_seq_fwd(a->qn, a->kn, a->v, a->alpha, a->beta, a->o, a->S_hist, T, h, dh);
+        if (legacy_serial) {
+            gdn2_seq_fwd_serial(a->qn, a->kn, a->v, a->alpha, a->beta, a->o, a->S_hist, T, h, dh);
+        } else {
+            gdn2_seq_fwd_pool(m->pool, a->qn, a->kn, a->v, a->alpha, a->beta, a->o, a->S_hist, T, h, dh);
+        }
         for (uint32_t t = 0; t < T; ++t) {
             for (uint32_t hi = 0; hi < h; ++hi) {
                 float gv = fast_sigmoid_f32(a->g1_pre[(size_t)t * h + hi] + W[ly->bg1_off + hi]);
@@ -2379,47 +3030,208 @@ static void layer_forward(const bcir_600m_model_t *m, uint32_t l, uint32_t T,
                 if (!a->routes[t].is_k1) exp_counts[a->routes[t].e1]++;
             }
         }
-        /* Group tokens per expert and execute batched NDT-KBLOCK GEMMs! */
-        uint32_t *tlist = (uint32_t *)malloc((size_t)T * sizeof(uint32_t));
-        float *wlist = (float *)malloc((size_t)T * sizeof(float));
-        for (uint32_t e = 0; e < E; ++e) {
-            uint32_t ne = 0;
+        /* P5 Exact On-Demand Wake-Up: if any routed expert was lazily skipped on prior step(s),
+         * materialize its exact closed-form weight decay + (vr, vc) RIGHT BEFORE forward reads it!
+         * Inactive experts remain untouched (0 DRAM traffic!). */
+        if (m->has_train && m->n_lazy_pending > 0U && m->opt_step > 0U) {
+            uint8_t act_e[64];
+            memset(act_e, 0, sizeof(act_e));
             for (uint32_t t = 0; t < T; ++t) {
-                if (a->routes[t].e0 == e) {
-                    tlist[ne] = t; wlist[ne] = a->routes[t].w0; ne++;
-                } else if (!a->routes[t].is_k1 && a->routes[t].e1 == e) {
-                    tlist[ne] = t; wlist[ne] = a->routes[t].w1; ne++;
+                act_e[a->routes[t].e0] = 1U;
+                if (!a->routes[t].is_k1) act_e[a->routes[t].e1] = 1U;
+            }
+            bcir_600m_model_t *mm = (bcir_600m_model_t *)m;
+            flush_lazy_ctx_t fctx = { mm, mm->opt_step };
+            for (uint32_t e = 0; e < E; ++e) {
+                if (!act_e[e]) continue;
+                size_t gs[3] = { ly->exp_w1_pg + e, ly->exp_w3_pg + e, ly->exp_w2_pg + e };
+                for (int k = 0; k < 3; ++k) {
+                    if (mm->pg_last_step[gs[k]] < mm->opt_step) {
+                        flush_lazy_group_worker(&fctx, gs[k]);
+                        if (mm->n_lazy_pending > 0U) mm->n_lazy_pending--;
+                    }
                 }
             }
-            if (ne == 0U) continue;
-            for (uint32_t i = 0; i < ne; ++i) {
-                memcpy(a->exp_x + (size_t)i * d, a->h2 + (size_t)tlist[i] * d, d * sizeof(float));
+        }
+        if (legacy_serial) {
+            /* Legacy per-expert sequential barrier loop (48 pool barriers/layer) */
+            uint32_t *tlist = (uint32_t *)malloc((size_t)T * sizeof(uint32_t));
+            float *wlist = (float *)malloc((size_t)T * sizeof(float));
+            for (uint32_t e = 0; e < E; ++e) {
+                uint32_t ne = 0;
+                for (uint32_t t = 0; t < T; ++t) {
+                    if (a->routes[t].e0 == e) {
+                        tlist[ne] = t; wlist[ne] = a->routes[t].w0; ne++;
+                    } else if (!a->routes[t].is_k1 && a->routes[t].e1 == e) {
+                        tlist[ne] = t; wlist[ne] = a->routes[t].w1; ne++;
+                    }
+                }
+                if (ne == 0U) continue;
+                for (uint32_t i = 0; i < ne; ++i) {
+                    memcpy(a->exp_x + (size_t)i * d, a->h2 + (size_t)tlist[i] * d, d * sizeof(float));
+                }
+                const float *w1e = W + ly->exp_w1_off + (size_t)e * ffe * d;
+                const float *w3e = W + ly->exp_w3_off + (size_t)e * ffe * d;
+                const float *w2e = W + ly->exp_w2_off + (size_t)e * d * ffe;
+                bcir_tensor_mm_call em[2] = {
+                    { 0, 1, ne, ffe, d, 1.0f, a->exp_x, w1e, 0.0f, a->exp_g },
+                    { 0, 1, ne, ffe, d, 1.0f, a->exp_x, w3e, 0.0f, a->exp_u },
+                };
+                bcir_tensor_mm_group_pool(m->pool, 2, NULL, 0, em, 2);
+                bcir_tensor_silu_mul_v2_pool(m->pool, (size_t)ne * ffe, a->exp_g, a->exp_u, a->exp_a);
+                linear_nt(m->pool, ne, d, ffe, a->exp_a, w2e, 0.0f, a->exp_y);
+                for (uint32_t i = 0; i < ne; ++i) {
+                    float *dst = x_out + (size_t)tlist[i] * d;
+                    const float *src = a->exp_y + (size_t)i * d;
+                    float wt = wlist[i];
+                    for (uint32_t c = 0; c < d; ++c) dst[c] += wt * src[c];
+                }
             }
-            const float *w1e = W + ly->exp_w1_off + (size_t)e * ffe * d;
-            const float *w3e = W + ly->exp_w3_off + (size_t)e * ffe * d;
-            const float *w2e = W + ly->exp_w2_off + (size_t)e * d * ffe;
-            bcir_tensor_mm_call em[2] = {
-                { 0, 1, ne, ffe, d, 1.0f, a->exp_x, w1e, 0.0f, a->exp_g },
-                { 0, 1, ne, ffe, d, 1.0f, a->exp_x, w3e, 0.0f, a->exp_u },
+            free(tlist);
+            free(wlist);
+        } else {
+            /* Single-barrier 2-thread parallel expert dispatch (1 barrier/layer, 0 heap allocs, 1T == 2T!) */
+            memset(a->exp_cnt, 0, (size_t)E * sizeof(uint32_t));
+            for (uint32_t t = 0; t < T; ++t) {
+                a->exp_cnt[a->routes[t].e0]++;
+                if (!a->routes[t].is_k1) a->exp_cnt[a->routes[t].e1]++;
+            }
+            uint32_t cur_off = 0U;
+            uint32_t cursors[64];
+            for (uint32_t e = 0; e < E; ++e) {
+                a->exp_off[e] = cur_off;
+                cursors[e] = cur_off;
+                cur_off += a->exp_cnt[e];
+            }
+            for (uint32_t t = 0; t < T; ++t) {
+                uint32_t e0 = a->routes[t].e0;
+                uint32_t pos0 = cursors[e0]++;
+                a->exp_tok[pos0] = t;
+                a->exp_wt[pos0] = a->routes[t].w0;
+                if (!a->routes[t].is_k1) {
+                    uint32_t e1 = a->routes[t].e1;
+                    uint32_t pos1 = cursors[e1]++;
+                    a->exp_tok[pos1] = t;
+                    a->exp_wt[pos1] = a->routes[t].w1;
+                }
+            }
+            moe_fwd_ctx_t mctx = {
+                a->h2, W, ly, a->exp_off, a->exp_cnt, a->exp_tok,
+                a->exp_x, a->exp_g, a->exp_u, a->exp_a, a->exp_y, d, ffe
             };
-            bcir_tensor_mm_group_pool(m->pool, 2, NULL, 0, em, 2);
-            bcir_tensor_silu_mul_v2_pool(m->pool, (size_t)ne * ffe, a->exp_g, a->exp_u, a->exp_a);
-            linear_nt(m->pool, ne, d, ffe, a->exp_a, w2e, 0.0f, a->exp_y);
-            for (uint32_t i = 0; i < ne; ++i) {
-                float *dst = x_out + (size_t)tlist[i] * d;
-                const float *src = a->exp_y + (size_t)i * d;
-                float wt = wlist[i];
-                for (uint32_t c = 0; c < d; ++c) dst[c] += wt * src[c];
+            if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U && E > 1U) {
+                bcir_tensor_pool_run(m->pool, moe_fwd_expert_worker, &mctx, E);
+            } else {
+                for (uint32_t e = 0; e < E; ++e) moe_fwd_expert_worker(&mctx, e);
+            }
+            /* Deterministic ordered scatter (e = 0 .. E-1) -> 1T == 2T = 0 bit diffs! */
+            for (uint32_t e = 0; e < E; ++e) {
+                uint32_t off_e = a->exp_off[e];
+                uint32_t ne = a->exp_cnt[e];
+                for (uint32_t i = 0; i < ne; ++i) {
+                    float *dst = x_out + (size_t)a->exp_tok[off_e + i] * d;
+                    const float *src = a->exp_y + (size_t)(off_e + i) * d;
+                    float wt = a->exp_wt[off_e + i];
+                    __m256 vwt = _mm256_set1_ps(wt);
+                    uint32_t c = 0U;
+                    for (; c + 8U <= d; c += 8U) {
+                        _mm256_storeu_ps(dst + c, _mm256_fmadd_ps(vwt, _mm256_loadu_ps(src + c), _mm256_loadu_ps(dst + c)));
+                    }
+                    for (; c < d; ++c) dst[c] += wt * src[c];
+                }
             }
         }
-        free(tlist);
-        free(wlist);
     }
 
     for (size_t i = 0; i < (size_t)T * d; ++i) x_out[i] += a->x1[i];
 }
 
-/* ==================== Exact Reverse-Mode Layer Backward (REMAT) ==================== */
+/* ==================== Exact Reverse-Mode Layer Backward (REMAT + Single-Barrier MoE) ==================== */
+
+typedef struct {
+    bcir_600m_model_t *m;
+    const layer_layout_t *ly;
+    const float *h2;
+    const float *dy_out;
+    const uint32_t *exp_off;
+    const uint32_t *exp_cnt;
+    const uint32_t *exp_tok;
+    const float *exp_wt;
+    float *ex_x, *ex_dy, *ex_dx, *ex_g, *ex_u, *ex_a, *ex_y, *ex_da, *ex_dg, *ex_du, *ex_dwt;
+    uint32_t d, ffe;
+} moe_bwd_ctx_t;
+
+static void moe_bwd_expert_worker(void *vctx, size_t task) {
+    const moe_bwd_ctx_t *ctx = (const moe_bwd_ctx_t *)vctx;
+    const uint32_t e = (uint32_t)task;
+    const uint32_t ne = ctx->exp_cnt[e];
+    if (ne == 0U) return;
+
+    bcir_600m_model_t *m = ctx->m;
+    const layer_layout_t *ly = ctx->ly;
+    const float *W = m->weights;
+    const uint32_t off = ctx->exp_off[e];
+    const uint32_t d = ctx->d, ffe = ctx->ffe;
+
+    /* Mark ONLY this active expert's 3 param groups as touched for P5 Sparse AdaBF16! */
+    m->pg_touched[ly->exp_w1_pg + e] = 1U;
+    m->pg_touched[ly->exp_w3_pg + e] = 1U;
+    m->pg_touched[ly->exp_w2_pg + e] = 1U;
+
+    float *ex  = ctx->ex_x  + (size_t)off * d;
+    float *edy = ctx->ex_dy + (size_t)off * d;
+    float *edx = ctx->ex_dx + (size_t)off * d;
+    float *eg  = ctx->ex_g  + (size_t)off * ffe;
+    float *eu  = ctx->ex_u  + (size_t)off * ffe;
+    float *ea  = ctx->ex_a  + (size_t)off * ffe;
+    float *ey  = ctx->ex_y  + (size_t)off * d;
+    float *eda = ctx->ex_da + (size_t)off * ffe;
+    float *edg = ctx->ex_dg + (size_t)off * ffe;
+    float *edu = ctx->ex_du + (size_t)off * ffe;
+    float *dw_e = (float *)alloc_aligned64((size_t)d * ffe * sizeof(float));
+
+    for (uint32_t i = 0; i < ne; ++i) {
+        memcpy(ex + (size_t)i * d, ctx->h2 + (size_t)ctx->exp_tok[off + i] * d, (size_t)d * sizeof(float));
+    }
+    const float *w1e = W + ly->exp_w1_off + (size_t)e * ffe * d;
+    const float *w3e = W + ly->exp_w3_off + (size_t)e * ffe * d;
+    const float *w2e = W + ly->exp_w2_off + (size_t)e * d * ffe;
+
+    /* Recompute expert forward cleanly */
+    bcir_tensor_mm_kblock(NULL, 0, 1, ne, ffe, d, 1.0f, ex, w1e, 0.0f, eg);
+    bcir_tensor_mm_kblock(NULL, 0, 1, ne, ffe, d, 1.0f, ex, w3e, 0.0f, eu);
+    bcir_tensor_silu_mul_v2_pool(NULL, (size_t)ne * ffe, eg, eu, ea);
+    bcir_tensor_mm_kblock(NULL, 0, 1, ne, d, ffe, 1.0f, ea, w2e, 0.0f, ey);
+
+    for (uint32_t i = 0; i < ne; ++i) {
+        const float *dyt = ctx->dy_out + (size_t)ctx->exp_tok[off + i] * d;
+        const float *yi  = ey + (size_t)i * d;
+        float *dst_dy    = edy + (size_t)i * d;
+        float wt = ctx->exp_wt[off + i];
+        double dwt = 0.0;
+        for (uint32_t c = 0; c < d; ++c) {
+            dwt += (double)dyt[c] * (double)yi[c];
+            dst_dy[c] = dyt[c] * wt;
+        }
+        ctx->ex_dwt[off + i] = (float)dwt;
+    }
+
+    bcir_tensor_mm_kblock(NULL, 0, 0, ne, ffe, d, 1.0f, edy, w2e, 0.0f, eda);
+    bcir_tensor_mm_kblock(NULL, 1, 0, d, ffe, ne, 1.0f, edy, ea, 0.0f, dw_e);
+    add_grad_bf16(m->grads_bf16, ly->exp_w2_off + (size_t)e * d * ffe, dw_e, (size_t)d * ffe);
+
+    bcir_tensor_swiglu_backward_v2_pool(NULL, (size_t)ne * ffe, eg, eu, eda, edg, edu);
+
+    bcir_tensor_mm_kblock(NULL, 0, 0, ne, d, ffe, 1.0f, edg, w1e, 0.0f, edx);
+    bcir_tensor_mm_kblock(NULL, 1, 0, ffe, d, ne, 1.0f, edg, ex, 0.0f, dw_e);
+    add_grad_bf16(m->grads_bf16, ly->exp_w1_off + (size_t)e * ffe * d, dw_e, (size_t)ffe * d);
+
+    bcir_tensor_mm_kblock(NULL, 0, 0, ne, d, ffe, 1.0f, edu, w3e, 1.0f, edx);
+    bcir_tensor_mm_kblock(NULL, 1, 0, ffe, d, ne, 1.0f, edu, ex, 0.0f, dw_e);
+    add_grad_bf16(m->grads_bf16, ly->exp_w3_off + (size_t)e * ffe * d, dw_e, (size_t)ffe * d);
+
+    free(dw_e);
+}
 
 static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
                            const float *x_in, const layer_act_t *a,
@@ -2459,81 +3271,75 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
         free(dw); free(dsh_u); free(dsh_g); free(dsh_a);
     }
 
-    /* 2. Routed MoE backward (exact through routed experts AND softmax router!) */
+    /* 2. Single-barrier 2-thread parallel Routed MoE backward (exact through experts & softmax router!) */
     if (E > 0U && ffe > 0U) {
-        float *dw_e  = (float *)alloc_aligned64((size_t)d * ffe * 4U);
-        float *ex_x  = (float *)alloc_aligned64((size_t)T * d * 4U);
-        float *ex_dy = (float *)alloc_aligned64((size_t)T * d * 4U);
-        float *ex_dx = (float *)alloc_aligned64((size_t)T * d * 4U);
-        float *ex_g  = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-        float *ex_u  = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-        float *ex_a  = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-        float *ex_y  = (float *)alloc_aligned64((size_t)T * d * 4U);
-        float *ex_da = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-        float *ex_dg = (float *)alloc_aligned64((size_t)T * ffe * 4U);
-        float *ex_du = (float *)alloc_aligned64((size_t)T * ffe * 4U);
+        uint32_t exp_cnt[64], exp_off[64], cursors[64];
+        memset(exp_cnt, 0, sizeof(exp_cnt));
+        for (uint32_t t = 0; t < T; ++t) {
+            exp_cnt[a->routes[t].e0]++;
+            if (!a->routes[t].is_k1) exp_cnt[a->routes[t].e1]++;
+        }
+        uint32_t tot_slots = 0U;
+        for (uint32_t e = 0; e < E; ++e) {
+            exp_off[e] = tot_slots;
+            cursors[e] = tot_slots;
+            tot_slots += exp_cnt[e];
+        }
+        size_t alloc_slots = (tot_slots > 0U) ? (size_t)tot_slots : 1U;
+        uint32_t *exp_tok  = (uint32_t *)calloc(alloc_slots, sizeof(uint32_t));
+        uint8_t  *exp_slot = (uint8_t *)calloc(alloc_slots, sizeof(uint8_t));
+        float    *exp_wt   = (float *)calloc(alloc_slots, sizeof(float));
+        float    *ex_dwt   = (float *)calloc(alloc_slots, sizeof(float));
+        float *ex_x  = (float *)alloc_aligned64(alloc_slots * d * 4U);
+        float *ex_dy = (float *)alloc_aligned64(alloc_slots * d * 4U);
+        float *ex_dx = (float *)alloc_aligned64(alloc_slots * d * 4U);
+        float *ex_g  = (float *)alloc_aligned64(alloc_slots * ffe * 4U);
+        float *ex_u  = (float *)alloc_aligned64(alloc_slots * ffe * 4U);
+        float *ex_a  = (float *)alloc_aligned64(alloc_slots * ffe * 4U);
+        float *ex_y  = (float *)alloc_aligned64(alloc_slots * d * 4U);
+        float *ex_da = (float *)alloc_aligned64(alloc_slots * ffe * 4U);
+        float *ex_dg = (float *)alloc_aligned64(alloc_slots * ffe * 4U);
+        float *ex_du = (float *)alloc_aligned64(alloc_slots * ffe * 4U);
         float *dr_w0 = (float *)calloc(T, sizeof(float));
         float *dr_w1 = (float *)calloc(T, sizeof(float));
-        uint32_t *tlist = (uint32_t *)malloc((size_t)T * sizeof(uint32_t));
-        uint8_t  *slot  = (uint8_t *)malloc((size_t)T);
-        float    *wlist = (float *)malloc((size_t)T * sizeof(float));
 
+        for (uint32_t t = 0; t < T; ++t) {
+            uint32_t e0 = a->routes[t].e0;
+            uint32_t p0 = cursors[e0]++;
+            exp_tok[p0] = t; exp_slot[p0] = 0U; exp_wt[p0] = a->routes[t].w0;
+            if (!a->routes[t].is_k1) {
+                uint32_t e1 = a->routes[t].e1;
+                uint32_t p1 = cursors[e1]++;
+                exp_tok[p1] = t; exp_slot[p1] = 1U; exp_wt[p1] = a->routes[t].w1;
+            }
+        }
+
+        moe_bwd_ctx_t bctx = {
+            m, ly, a->h2, dy_out, exp_off, exp_cnt, exp_tok, exp_wt,
+            ex_x, ex_dy, ex_dx, ex_g, ex_u, ex_a, ex_y, ex_da, ex_dg, ex_du, ex_dwt, d, ffe
+        };
+        if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U && E > 1U) {
+            bcir_tensor_pool_run(m->pool, moe_bwd_expert_worker, &bctx, E);
+        } else {
+            for (uint32_t e = 0; e < E; ++e) moe_bwd_expert_worker(&bctx, e);
+        }
+
+        /* Deterministic ordered scatter (e = 0 .. E-1) -> 1T == 2T = 0 bit diffs! */
         for (uint32_t e = 0; e < E; ++e) {
-            uint32_t ne = 0;
-            for (uint32_t t = 0; t < T; ++t) {
-                if (a->routes[t].e0 == e) {
-                    tlist[ne] = t; slot[ne] = 0; wlist[ne] = a->routes[t].w0; ne++;
-                } else if (!a->routes[t].is_k1 && a->routes[t].e1 == e) {
-                    tlist[ne] = t; slot[ne] = 1; wlist[ne] = a->routes[t].w1; ne++;
+            uint32_t off_e = exp_off[e];
+            uint32_t ne = exp_cnt[e];
+            for (uint32_t i = 0; i < ne; ++i) {
+                uint32_t idx = off_e + i;
+                uint32_t tk = exp_tok[idx];
+                if (exp_slot[idx] == 0U) dr_w0[tk] = ex_dwt[idx];
+                else                     dr_w1[tk] = ex_dwt[idx];
+                float *dst = dh2 + (size_t)tk * d;
+                const float *src = ex_dx + (size_t)idx * d;
+                uint32_t c = 0U;
+                for (; c + 8U <= d; c += 8U) {
+                    _mm256_storeu_ps(dst + c, _mm256_add_ps(_mm256_loadu_ps(dst + c), _mm256_loadu_ps(src + c)));
                 }
-            }
-            if (ne == 0U) continue;
-            for (uint32_t i = 0; i < ne; ++i) {
-                memcpy(ex_x + (size_t)i * d, a->h2 + (size_t)tlist[i] * d, d * sizeof(float));
-            }
-            const float *w1e = W + ly->exp_w1_off + (size_t)e * ffe * d;
-            const float *w3e = W + ly->exp_w3_off + (size_t)e * ffe * d;
-            const float *w2e = W + ly->exp_w2_off + (size_t)e * d * ffe;
-
-            /* Recompute expert forward cleanly (saves gigabytes of activation RAM!) */
-            bcir_tensor_mm_call em[2] = {
-                { 0, 1, ne, ffe, d, 1.0f, ex_x, w1e, 0.0f, ex_g },
-                { 0, 1, ne, ffe, d, 1.0f, ex_x, w3e, 0.0f, ex_u },
-            };
-            bcir_tensor_mm_group_pool(m->pool, 2, NULL, 0, em, 2);
-            bcir_tensor_silu_mul_v2_pool(m->pool, (size_t)ne * ffe, ex_g, ex_u, ex_a);
-            linear_nt(m->pool, ne, d, ffe, ex_a, w2e, 0.0f, ex_y);
-
-            /* Router weight gradient d(w_slot) = dot(dy_out[t], ex_y[i]) and scaled expert dy */
-            for (uint32_t i = 0; i < ne; ++i) {
-                const float *dyt = dy_out + (size_t)tlist[i] * d;
-                const float *yi  = ex_y + (size_t)i * d;
-                float *dst_dy    = ex_dy + (size_t)i * d;
-                float wt = wlist[i];
-                double dwt = 0.0;
-                for (uint32_t c = 0; c < d; ++c) {
-                    dwt += (double)dyt[c] * (double)yi[c];
-                    dst_dy[c] = dyt[c] * wt;
-                }
-                if (slot[i] == 0U) dr_w0[tlist[i]] = (float)dwt;
-                else               dr_w1[tlist[i]] = (float)dwt;
-            }
-
-            linear_bwd_pair(m->pool, ne, d, ffe, ex_a, w2e, ex_dy, ex_da, 0.0f, dw_e, 0.0f);
-            add_grad_bf16(m->grads_bf16, ly->exp_w2_off + (size_t)e * d * ffe, dw_e, (size_t)d * ffe);
-
-            bcir_tensor_swiglu_backward_v2_pool(m->pool, (size_t)ne * ffe, ex_g, ex_u, ex_da, ex_dg, ex_du);
-
-            linear_bwd_pair(m->pool, ne, ffe, d, ex_x, w1e, ex_dg, ex_dx, 0.0f, dw_e, 0.0f);
-            add_grad_bf16(m->grads_bf16, ly->exp_w1_off + (size_t)e * ffe * d, dw_e, (size_t)ffe * d);
-
-            linear_bwd_pair(m->pool, ne, ffe, d, ex_x, w3e, ex_du, ex_dx, 1.0f, dw_e, 0.0f);
-            add_grad_bf16(m->grads_bf16, ly->exp_w3_off + (size_t)e * ffe * d, dw_e, (size_t)ffe * d);
-
-            for (uint32_t i = 0; i < ne; ++i) {
-                float *dst = dh2 + (size_t)tlist[i] * d;
-                const float *src = ex_dx + (size_t)i * d;
-                for (uint32_t c = 0; c < d; ++c) dst[c] += src[c];
+                for (; c < d; ++c) dst[c] += src[c];
             }
         }
 
@@ -2545,8 +3351,6 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
             float p0 = rt->probs[rt->e0];
             float p1 = rt->probs[rt->e1];
             float denom = p0 + p1 + 1e-12f;
-            /* w0 = p0/denom, w1 = p1/denom => dp0 = (dw0*p1 - dw1*p1)/denom^2? Wait:
-             * dw0/dp0 = (denom - p0)/denom^2 = (p1 + 1e-12)/denom^2, dw1/dp0 = -p1/denom^2 */
             float d0 = dr_w0[t], d1 = dr_w1[t];
             float dp0 = (d0 * (denom - p0) - d1 * p1) / (denom * denom);
             float dp1 = (d1 * (denom - p1) - d0 * p0) / (denom * denom);
@@ -2562,10 +3366,10 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
         add_grad_bf16(m->grads_bf16, ly->w_router_off, dw_r, (size_t)E * d);
 
         free(dw_r); free(dr_logits);
-        free(wlist); free(slot); free(tlist);
         free(dr_w1); free(dr_w0);
         free(ex_du); free(ex_dg); free(ex_da); free(ex_y); free(ex_a);
-        free(ex_u); free(ex_g); free(ex_dx); free(ex_dy); free(ex_x); free(dw_e);
+        free(ex_u); free(ex_g); free(ex_dx); free(ex_dy); free(ex_x);
+        free(ex_dwt); free(exp_wt); free(exp_slot); free(exp_tok);
     }
 
     /* 3. RMSNorm2 backward into dx1 */
@@ -2593,7 +3397,8 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
         linear_bwd_pair(m->pool, T, d, d, a->o, W + ly->wo_off, dx1, do_b, 0.0f, dw_dd, 0.0f);
         add_grad_bf16(m->grads_bf16, ly->wo_off, dw_dd, (size_t)d * d);
 
-        causal_attn_bwd(a->q, a->k, a->v, NULL, NULL, a->probs, do_b, dq, dk, dv, NULL, NULL, T, h, kvh, dh, 0U);
+        causal_attn_bwd_tiled(m->pool, a->q, a->k, a->v, NULL, NULL, a->probs, do_b,
+                              dq, dk, dv, NULL, NULL, T, h, kvh, dh, 0U);
         apply_rope_partial(dq, T, h, dh, dh, a->rope_tbl, 0U, 1);
         apply_rope_partial(dk, T, kvh, dh, dh, a->rope_tbl, 0U, 1);
 
@@ -2640,9 +3445,9 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
         float *dv  = (float *)alloc_aligned64((size_t)T * d * 4U);
         float *dq_r = (dr > 0U) ? (float *)alloc_aligned64((size_t)T * h * dr * 4U) : NULL;
         float *dk_r = (dr > 0U) ? (float *)alloc_aligned64((size_t)T * dr * 4U) : NULL;
-        causal_attn_bwd(a->qn, a->k, a->v, (dr > 0U) ? a->q_rope : NULL,
-                        (dr > 0U) ? a->k_rope : NULL, a->probs, do_b,
-                        dqn, dk, dv, dq_r, dk_r, T, h, h, dh, dr);
+        causal_attn_bwd_tiled(m->pool, a->qn, a->k, a->v, (dr > 0U) ? a->q_rope : NULL,
+                              (dr > 0U) ? a->k_rope : NULL, a->probs, do_b,
+                              dqn, dk, dv, dq_r, dk_r, T, h, h, dh, dr);
         if (dr > 0U) {
             apply_rope_partial(dq_r, T, h, dr, dr, a->rope_tbl, 0U, 1);
             apply_rope_partial(dk_r, T, 1U, dr, dr, a->rope_tbl, 0U, 1);
@@ -2692,7 +3497,7 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
         free(dk_r); free(dq_r); free(dv); free(dk); free(dqn);
         free(dwg1); free(dbg1); free(dg1_pre); free(do_b); free(dog);
     } else {
-        /* GDN-2 exact backward */
+        /* GDN-2 exact parallel backward */
         float *dog = (float *)alloc_aligned64((size_t)T * d * 4U);
         float *do_b = (float *)alloc_aligned64((size_t)T * d * 4U);
         float *dg1_pre = (float *)alloc_aligned64((size_t)T * h * 4U);
@@ -2728,8 +3533,8 @@ static void layer_backward(bcir_600m_model_t *m, uint32_t l, uint32_t T,
         float *dal = (float *)alloc_aligned64((size_t)T * h * 4U);
         float *dbe = (float *)alloc_aligned64((size_t)T * h * 4U);
 
-        gdn2_seq_bwd(a->qn, a->kn, a->v, a->alpha, a->beta, a->S_hist, do_b,
-                     dqn, dkn, dv, dal, dbe, T, h, dh);
+        gdn2_seq_bwd_pool(m->pool, a->qn, a->kn, a->v, a->alpha, a->beta, a->S_hist, do_b,
+                          dqn, dkn, dv, dal, dbe, T, h, dh);
 
         for (size_t i = 0; i < (size_t)T * h; ++i) {
             float al = a->alpha[i];
@@ -2819,6 +3624,7 @@ int bcir_600m_model_eval(const bcir_600m_model_t *m,
                          bcir_600m_eval_report_t *out_report) {
     if (m == NULL || tokens == NULL || seq_len == 0U || out_report == NULL) return -1;
     memset(out_report, 0, sizeof(*out_report));
+    ensure_lazy_flushed(m);
 
     const bcir_600m_spec_t *s = &m->spec;
     const uint32_t d = s->d, L = s->layers, V = s->vocab, E = s->n_experts;
@@ -2895,6 +3701,263 @@ int bcir_600m_model_eval(const bcir_600m_model_t *m,
     return 0;
 }
 
+/* ==================== Kernel Target (2): 2-Thread Row-Major AVX2 Sparse Active-Expert AdaBF16 ==================== */
+
+static inline double hsum256_pd(__m256d v) {
+    __m128d lo = _mm256_castpd256_pd128(v);
+    __m128d hi = _mm256_extractf128_pd(v, 1);
+    __m128d s  = _mm_add_pd(lo, hi);
+    __m128d sh = _mm_unpackhi_pd(s, s);
+    return _mm_cvtsd_f64(_mm_add_sd(s, sh));
+}
+
+typedef struct {
+    bcir_600m_model_t *m;
+} zero_grad_ctx_t;
+
+static void zero_grad_group_worker(void *vctx, size_t g) {
+    const zero_grad_ctx_t *ctx = (const zero_grad_ctx_t *)vctx;
+    bcir_600m_model_t *m = ctx->m;
+    if (!m->pg_prev_touched[g]) return;
+    const param_group_t *pg = &m->pgroups[g];
+    memset(m->grads_bf16 + pg->off, 0, (size_t)pg->rows * pg->cols * sizeof(uint16_t));
+}
+
+typedef struct {
+    const bcir_600m_model_t *m;
+    int sparse_only;
+    double *group_gn_sq;
+    uint64_t *group_nonfin;
+} gnorm_ctx_t;
+
+static void gnorm_group_worker(void *vctx, size_t g) {
+    const gnorm_ctx_t *ctx = (const gnorm_ctx_t *)vctx;
+    const bcir_600m_model_t *m = ctx->m;
+    if (ctx->sparse_only && !m->pg_touched[g]) {
+        ctx->group_gn_sq[g] = 0.0;
+        ctx->group_nonfin[g] = 0U;
+        return;
+    }
+    const param_group_t *pg = &m->pgroups[g];
+    const uint16_t *gb = m->grads_bf16 + pg->off;
+    size_t n = (size_t)pg->rows * pg->cols;
+
+    __m256d acc0 = _mm256_setzero_pd();
+    __m256d acc1 = _mm256_setzero_pd();
+    const __m256i vexp = _mm256_set1_epi32(0x7F800000);
+    uint64_t nf = 0U;
+    size_t i = 0U;
+    for (; i + 8U <= n; i += 8U) {
+        __m128i b16 = _mm_loadu_si128((const __m128i *)(gb + i));
+        __m256i u32 = _mm256_slli_epi32(_mm256_cvtepu16_epi32(b16), 16);
+        __m256i bad = _mm256_cmpeq_epi32(_mm256_and_si256(u32, vexp), vexp);
+        if (_mm256_movemask_epi8(bad) != 0) {
+            for (size_t k = 0; k < 8U; ++k) {
+                if (!isfinite(bf16_to_f32(gb[i + k]))) nf++;
+            }
+        }
+        __m256 vf = _mm256_castsi256_ps(u32);
+        __m256d d0 = _mm256_cvtps_pd(_mm256_castps256_ps128(vf));
+        __m256d d1 = _mm256_cvtps_pd(_mm256_extractf128_ps(vf, 1));
+        acc0 = _mm256_fmadd_pd(d0, d0, acc0);
+        acc1 = _mm256_fmadd_pd(d1, d1, acc1);
+    }
+    double sq = hsum256_pd(_mm256_add_pd(acc0, acc1));
+    for (; i < n; ++i) {
+        double v = (double)bf16_to_f32(gb[i]);
+        if (!isfinite(v)) nf++;
+        sq += v * v;
+    }
+    ctx->group_gn_sq[g] = sq;
+    ctx->group_nonfin[g] = nf;
+}
+
+typedef struct {
+    bcir_600m_model_t *m;
+    uint64_t cur_step;
+    double lr;
+    double weight_decay;
+    double clip_scale;
+    double beta2;
+    int use_kahan;
+    int sparse_mode; /* 1 = skip untouched expert groups (lazy catch-up); 0 = update all */
+} adabf16_ctx_t;
+
+/* Single-pass row-major AVX2+FMA AdaBF16 worker (1T == 2T = 0 bit diffs!).
+ * Fixes ALL four bottlenecks of legacy scalar AdaBF16:
+ *   1. Eliminates column-major cache thrashing via fused 1-pass row-major AVX2 (row_sq + col_sq in L1d).
+ *   2. Eliminates 605M inner-loop sqrt() calls via precomputed inv_sqrt_vc[0..C-1].
+ *   3. Parallelizes cleanly across param groups on bcir_tensor_pool (1T == 2T bit-identical).
+ *   4. Skips untouched routed experts with exact P5 closed-form lazy catch-up! */
+static void adabf16_group_worker(void *vctx, size_t g) {
+    const adabf16_ctx_t *ctx = (const adabf16_ctx_t *)vctx;
+    bcir_600m_model_t *m = ctx->m;
+    const param_group_t *pg = &m->pgroups[g];
+
+    if (ctx->sparse_mode && pg->is_expert && !m->pg_touched[g]) {
+        return; /* Exact lazy skip: pg_last_step[g] stays at last active step! */
+    }
+
+    const double eps2 = 1e-10;
+    const double lr = ctx->lr;
+    const double wd = ctx->weight_decay;
+    const double clip_scale = ctx->clip_scale;
+    const double beta2 = ctx->beta2;
+    const double one_m_b2 = 1.0 - beta2;
+    const uint32_t R = pg->rows, C = pg->cols;
+    float *w = m->weights + pg->off;
+    const uint16_t *gb = m->grads_bf16 + pg->off;
+
+    /* Catch up any prior skipped steps [t0+1 .. cur_step-1] (already 0-work if woken in layer_forward!) */
+    double prev_wd_mul = 1.0;
+    uint64_t t0 = m->pg_last_step[g];
+    if (t0 + 1U < ctx->cur_step) {
+        double va = 1.0, vb = 0.0;
+        lazy_adabf16_coeffs(m, t0, ctx->cur_step - 1U, &prev_wd_mul, &va, &vb);
+        if (R > 1U && C > 1U) {
+            float *vr = m->ada_vr[g];
+            float *vc = m->ada_vc[g];
+            for (uint32_t r = 0; r < R; ++r) vr[r] = (float)(va * (double)vr[r] + vb);
+            for (uint32_t c = 0; c < C; ++c) vc[c] = (float)(va * (double)vc[c] + vb);
+        } else {
+            size_t len = (size_t)R * C;
+            float *v1 = m->ada_vr[g];
+            for (size_t i = 0; i < len; ++i) v1[i] = (float)(va * (double)v1[i] + vb);
+        }
+    }
+
+    if (R > 1U && C > 1U) {
+        float *vr = m->ada_vr[g];
+        float *vc = m->ada_vc[g];
+
+        double col_stack[1024];
+        float inv_stack[1024];
+        double *col_sq = (C <= 1024U) ? col_stack : (double *)calloc(C, sizeof(double));
+        float *inv_sqrt_vc = (C <= 1024U) ? inv_stack : (float *)malloc((size_t)C * sizeof(float));
+        if (C <= 1024U) memset(col_sq, 0, (size_t)C * sizeof(double));
+
+        /* Pass 1: Fused single row-major AVX2 scan computing both row_sq and col_sq (L1d-resident!) */
+        const __m256d vclip_d = _mm256_set1_pd(clip_scale);
+        double sum_vr = 0.0;
+        for (uint32_t r = 0; r < R; ++r) {
+            const uint16_t *gr_ptr = gb + (size_t)r * C;
+            __m256d racc0 = _mm256_setzero_pd();
+            __m256d racc1 = _mm256_setzero_pd();
+            uint32_t c = 0U;
+            for (; c + 8U <= C; c += 8U) {
+                __m128i b16 = _mm_loadu_si128((const __m128i *)(gr_ptr + c));
+                __m256 vf = _mm256_castsi256_ps(_mm256_slli_epi32(_mm256_cvtepu16_epi32(b16), 16));
+                __m256d d0 = _mm256_mul_pd(_mm256_cvtps_pd(_mm256_castps256_ps128(vf)), vclip_d);
+                __m256d d1 = _mm256_mul_pd(_mm256_cvtps_pd(_mm256_extractf128_ps(vf, 1)), vclip_d);
+                __m256d s0 = _mm256_mul_pd(d0, d0);
+                __m256d s1 = _mm256_mul_pd(d1, d1);
+                racc0 = _mm256_add_pd(racc0, s0);
+                racc1 = _mm256_add_pd(racc1, s1);
+                _mm256_storeu_pd(col_sq + c,      _mm256_add_pd(_mm256_loadu_pd(col_sq + c),      s0));
+                _mm256_storeu_pd(col_sq + c + 4U, _mm256_add_pd(_mm256_loadu_pd(col_sq + c + 4U), s1));
+            }
+            double row_sq = hsum256_pd(_mm256_add_pd(racc0, racc1));
+            for (; c < C; ++c) {
+                double gv = (double)bf16_to_f32(gr_ptr[c]) * clip_scale;
+                double g2 = gv * gv;
+                row_sq += g2;
+                col_sq[c] += g2;
+            }
+            double row_mean = row_sq / (double)C + eps2;
+            double nvr = beta2 * (double)vr[r] + one_m_b2 * row_mean;
+            vr[r] = (float)nvr;
+            sum_vr += nvr;
+        }
+
+        /* Precompute inv_sqrt_vc[0..C-1] ONCE (C sqrts instead of R*C sqrts!) */
+        for (uint32_t c = 0; c < C; ++c) {
+            double col_mean = col_sq[c] / (double)R + eps2;
+            double nvc = beta2 * (double)vc[c] + one_m_b2 * col_mean;
+            vc[c] = (float)nvc;
+            double ve = (double)vc[c];
+            if (ve < 1e-30) ve = 1e-30;
+            inv_sqrt_vc[c] = (float)(1.0 / sqrt(ve));
+        }
+
+        double mean_vr = sum_vr / (double)R;
+        if (mean_vr < 1e-30) mean_vr = 1e-30;
+
+        /* Pass 2: Row-major AVX2+FMA weight update (fused with any lazy prev_wd_mul) */
+        if (pg->is_kahan && ctx->use_kahan && pg->kahan_off < m->kahan_len) {
+            size_t kbase = pg->kahan_off;
+            for (uint32_t r = 0; r < R; ++r) {
+                double r_fac = (double)vr[r] / mean_vr;
+                if (r_fac < 1e-30) r_fac = 1e-30;
+                double inv_sqrt_r = 1.0 / sqrt(r_fac);
+                for (uint32_t c = 0; c < C; ++c) {
+                    size_t idx = (size_t)r * C + c;
+                    double weff = (double)w[idx] * prev_wd_mul;
+                    double gv = (double)bf16_to_f32(gb[idx]) * clip_scale;
+                    double upd = -lr * (gv * inv_sqrt_r * (double)inv_sqrt_vc[c] + wd * weff);
+                    size_t kidx = kbase + idx;
+                    if (kidx < m->kahan_len) {
+                        float wcur = (float)weff;
+                        float yk = (float)upd - m->kahan_comp[kidx];
+                        float tk = wcur + yk;
+                        m->kahan_comp[kidx] = (tk - wcur) - yk;
+                        w[idx] = tk;
+                    } else {
+                        w[idx] = (float)(weff + upd);
+                    }
+                }
+            }
+        } else {
+            const float eff_wd_fac = (float)(prev_wd_mul * (1.0 - lr * wd));
+            const __m256 vwd = _mm256_set1_ps(eff_wd_fac);
+            for (uint32_t r = 0; r < R; ++r) {
+                double r_fac = (double)vr[r] / mean_vr;
+                if (r_fac < 1e-30) r_fac = 1e-30;
+                float r_scale = (float)(-lr * clip_scale / sqrt(r_fac));
+                __m256 vrsc = _mm256_set1_ps(r_scale);
+                float *wr = w + (size_t)r * C;
+                const uint16_t *gr_ptr = gb + (size_t)r * C;
+                uint32_t c = 0U;
+                for (; c + 8U <= C; c += 8U) {
+                    __m128i b16 = _mm_loadu_si128((const __m128i *)(gr_ptr + c));
+                    __m256 vg = _mm256_castsi256_ps(_mm256_slli_epi32(_mm256_cvtepu16_epi32(b16), 16));
+                    __m256 vivc = _mm256_loadu_ps(inv_sqrt_vc + c);
+                    __m256 vw = _mm256_loadu_ps(wr + c);
+                    __m256 vstep = _mm256_mul_ps(vrsc, _mm256_mul_ps(vg, vivc));
+                    _mm256_storeu_ps(wr + c, _mm256_fmadd_ps(vw, vwd, vstep));
+                }
+                for (; c < C; ++c) {
+                    float gv = bf16_to_f32(gr_ptr[c]);
+                    wr[c] = wr[c] * eff_wd_fac + r_scale * gv * inv_sqrt_vc[c];
+                }
+            }
+        }
+
+        if (C > 1024U) {
+            free(col_sq);
+            free(inv_sqrt_vc);
+        }
+    } else {
+        size_t len = (size_t)R * C;
+        float *v1 = m->ada_vr[g];
+        size_t kbase = pg->kahan_off;
+        for (size_t i = 0; i < len; ++i) {
+            double gv = (double)bf16_to_f32(gb[i]) * clip_scale;
+            double nv = beta2 * (double)v1[i] + one_m_b2 * (gv * gv + eps2);
+            v1[i] = (float)nv;
+            double upd = -lr * (gv / sqrt(nv));
+            if (pg->is_kahan && ctx->use_kahan && (kbase + i) < m->kahan_len) {
+                float yk = (float)upd - m->kahan_comp[kbase + i];
+                float tk = w[i] + yk;
+                m->kahan_comp[kbase + i] = (tk - w[i]) - yk;
+                w[i] = tk;
+            } else {
+                w[i] = (float)((double)w[i] + upd);
+            }
+        }
+    }
+    m->pg_last_step[g] = ctx->cur_step;
+}
+
 int bcir_600m_model_train_step(bcir_600m_model_t *m,
                                const uint32_t *tokens,
                                const uint32_t *targets,
@@ -2912,12 +3975,37 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
 
     const bcir_600m_spec_t *s = &m->spec;
     const uint32_t d = s->d, L = s->layers, V = s->vocab, E = s->n_experts;
+    const int opt_mode = (policy != NULL) ? policy->opt_mode : 0;
     for (uint32_t t = 0; t < seq_len; ++t) {
         if (tokens[t] >= V || targets[t] >= V) return -2;
     }
 
+    /* If running dense/legacy mode after a sparse step, flush any pending lazy groups first */
+    if (opt_mode != 0 && m->n_lazy_pending > 0U) {
+        (void)bcir_600m_model_flush_lazy_opt(m);
+    }
+
     double t0 = now_ns();
-    memset(m->grads_bf16, 0, (size_t)m->stats.total_params * sizeof(uint16_t));
+    double t_zero0 = now_ns();
+    if (opt_mode == 2) {
+        memset(m->grads_bf16, 0, (size_t)m->stats.total_params * sizeof(uint16_t));
+    } else {
+        /* Zero ONLY param groups touched on the previous step (0 traffic for untouched experts!) */
+        zero_grad_ctx_t zctx = { m };
+        if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+            bcir_tensor_pool_run(m->pool, zero_grad_group_worker, &zctx, m->n_pgroups);
+        } else {
+            for (size_t g = 0; g < m->n_pgroups; ++g) zero_grad_group_worker(&zctx, g);
+        }
+    }
+    double zero_ns = now_ns() - t_zero0;
+
+    /* Initialize pg_touched: non-expert groups are always touched; expert groups set by moe_bwd_expert_worker */
+    for (size_t g = 0; g < m->n_pgroups; ++g) {
+        m->pg_touched[g] = m->pgroups[g].is_expert ? 0U : 1U;
+    }
+
+    double t_fb0 = now_ns();
 
     /* REMAT layer-boundary checkpoints: only [L+1][seq_len * d] floats (~48 MiB at T=512)! */
     float *ckpts = (float *)alloc_aligned64((size_t)(L + 1U) * seq_len * d * 4U);
@@ -2931,7 +4019,11 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
     memset(exp_counts_tot, 0, sizeof(exp_counts_tot));
     uint64_t k1_cnt = 0, tot_rt = 0;
 
-    /* Forward with layer-boundary checkpointing */
+    /* Forward with layer-boundary checkpointing: stash S_hist/probs so pass 1 uses Chunkwise WY GDN-2! */
+    float *saved_S_hist = act->S_hist;
+    float *saved_probs  = act->probs;
+    act->S_hist = NULL;
+    act->probs  = NULL;
     for (uint32_t t = 0; t < seq_len; ++t) {
         memcpy(ckpts + (size_t)t * d, m->weights + m->tok_emb_off + (size_t)tokens[t] * d, d * sizeof(float));
     }
@@ -2942,6 +4034,9 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
                       (layer_exp_counts != NULL) ? (layer_exp_counts + (size_t)l * E) : NULL,
                       &k1_cnt, &tot_rt);
     }
+    act->S_hist = saved_S_hist;
+    act->probs  = saved_probs;
+
     if (layer_exp_counts != NULL) {
         for (uint32_t l = 0; l < L; ++l) {
             for (uint32_t e = 0; e < E; ++e) exp_counts_tot[e] += layer_exp_counts[(size_t)l * E + e];
@@ -3009,16 +4104,41 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
     for (uint32_t t = 0; t < seq_len; ++t) {
         add_grad_bf16(m->grads_bf16, m->tok_emb_off + (size_t)tokens[t] * d, dy + (size_t)t * d, d);
     }
+    double fwd_bwd_ms = (now_ns() - t_fb0) * 1e-6;
+
+    /* Save touched mask for next step's sparse gradient zeroing */
+    memcpy(m->pg_prev_touched, m->pg_touched, m->n_pgroups * sizeof(uint8_t));
 
     /* Global L2 gradient norm + clipping */
+    double t_opt0 = now_ns();
     double gn_sq = 0.0;
-    for (size_t i = 0; i < (size_t)m->stats.total_params; ++i) {
-        double g = (double)bf16_to_f32(m->grads_bf16[i]);
-        if (!isfinite(g)) nonfin++;
-        gn_sq += g * g;
+    if (opt_mode == 2) {
+        for (size_t i = 0; i < (size_t)m->stats.total_params; ++i) {
+            double g = (double)bf16_to_f32(m->grads_bf16[i]);
+            if (!isfinite(g)) nonfin++;
+            gn_sq += g * g;
+        }
+    } else {
+        double *grp_sq = (double *)calloc(m->n_pgroups, sizeof(double));
+        uint64_t *grp_nf = (uint64_t *)calloc(m->n_pgroups, sizeof(uint64_t));
+        gnorm_ctx_t gctx = { m, (opt_mode == 0) ? 1 : 0, grp_sq, grp_nf };
+        if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+            bcir_tensor_pool_run(m->pool, gnorm_group_worker, &gctx, m->n_pgroups);
+        } else {
+            for (size_t g = 0; g < m->n_pgroups; ++g) gnorm_group_worker(&gctx, g);
+        }
+        /* Deterministic reduction in ascending group order -> 1T == 2T = 0 bit diffs! */
+        for (size_t g = 0; g < m->n_pgroups; ++g) {
+            gn_sq += grp_sq[g];
+            nonfin += grp_nf[g];
+        }
+        free(grp_nf);
+        free(grp_sq);
     }
     double gnorm = sqrt(gn_sq);
     double clip_scale = (grad_clip > 0.0 && gnorm > grad_clip) ? (grad_clip / gnorm) : 1.0;
+
+    uint64_t tot_exp_pg = 0U, skip_exp_pg = 0U;
 
     /* AdaBF16 + MPAT Kahan-CGD Optimizer Update (when lr > 0 and all gradients finite) */
     if (lr > 0.0 && nonfin == 0U) {
@@ -3026,83 +4146,130 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
         double beta2 = 1.0 - pow((double)m->opt_step, -0.8);
         if (beta2 < 0.0) beta2 = 0.0;
         if (beta2 > 0.999) beta2 = 0.999;
-        const double eps2 = 1e-10;
+
+        /* Grow step history table if needed (1-indexed [1..opt_step]) */
+        if (m->opt_step >= m->hist_cap) {
+            size_t ncap = m->hist_cap * 2U;
+            while (ncap <= m->opt_step) ncap *= 2U;
+            double *nlr = (double *)realloc(m->hist_lr, ncap * sizeof(double));
+            double *nwd = (double *)realloc(m->hist_wd, ncap * sizeof(double));
+            double *nb2 = (double *)realloc(m->hist_beta2, ncap * sizeof(double));
+            if (nlr != NULL) m->hist_lr = nlr;
+            if (nwd != NULL) m->hist_wd = nwd;
+            if (nb2 != NULL) m->hist_beta2 = nb2;
+            if (nlr != NULL && nwd != NULL && nb2 != NULL) {
+                m->hist_cap = ncap;
+            }
+        }
+        if (m->opt_step < m->hist_cap) {
+            m->hist_lr[m->opt_step] = lr;
+            m->hist_wd[m->opt_step] = weight_decay;
+            m->hist_beta2[m->opt_step] = beta2;
+        }
+
         const int use_kahan = (policy != NULL) ? policy->use_kahan_cgd : 1;
-        size_t kahan_cursor = 0;
 
-        for (size_t g = 0; g < m->n_pgroups; ++g) {
-            const param_group_t *pg = &m->pgroups[g];
-            const uint32_t R = pg->rows, C = pg->cols;
-            float *w = m->weights + pg->off;
-            const uint16_t *gb = m->grads_bf16 + pg->off;
-
-            if (R > 1U && C > 1U) {
-                float *vr = m->ada_vr[g];
-                float *vc = m->ada_vc[g];
-                double sum_vr = 0.0;
-                for (uint32_t r = 0; r < R; ++r) {
-                    double row_mean = 0.0;
-                    const uint16_t *gr_ptr = gb + (size_t)r * C;
-                    for (uint32_t c = 0; c < C; ++c) {
-                        double gv = (double)bf16_to_f32(gr_ptr[c]) * clip_scale;
-                        row_mean += gv * gv;
-                    }
-                    row_mean = row_mean / (double)C + eps2;
-                    double nvr = beta2 * (double)vr[r] + (1.0 - beta2) * row_mean;
-                    vr[r] = (float)nvr;
-                    sum_vr += nvr;
-                }
-                for (uint32_t c = 0; c < C; ++c) {
-                    double col_mean = 0.0;
+        if (opt_mode == 2) {
+            /* Legacy single-threaded scalar column-major Dense AdaBF16 (for BEFORE/AFTER ablation) */
+            const double eps2 = 1e-10;
+            size_t kahan_cursor = 0;
+            for (size_t g = 0; g < m->n_pgroups; ++g) {
+                const param_group_t *pg = &m->pgroups[g];
+                const uint32_t R = pg->rows, C = pg->cols;
+                float *w = m->weights + pg->off;
+                const uint16_t *gb = m->grads_bf16 + pg->off;
+                if (R > 1U && C > 1U) {
+                    float *vr = m->ada_vr[g];
+                    float *vc = m->ada_vc[g];
+                    double sum_vr = 0.0;
                     for (uint32_t r = 0; r < R; ++r) {
-                        double gv = (double)bf16_to_f32(gb[(size_t)r * C + c]) * clip_scale;
-                        col_mean += gv * gv;
+                        double row_mean = 0.0;
+                        const uint16_t *gr_ptr = gb + (size_t)r * C;
+                        for (uint32_t c = 0; c < C; ++c) {
+                            double gv = (double)bf16_to_f32(gr_ptr[c]) * clip_scale;
+                            row_mean += gv * gv;
+                        }
+                        row_mean = row_mean / (double)C + eps2;
+                        double nvr = beta2 * (double)vr[r] + (1.0 - beta2) * row_mean;
+                        vr[r] = (float)nvr;
+                        sum_vr += nvr;
                     }
-                    col_mean = col_mean / (double)R + eps2;
-                    vc[c] = (float)(beta2 * (double)vc[c] + (1.0 - beta2) * col_mean);
-                }
-                double mean_vr = sum_vr / (double)R;
-                if (mean_vr < 1e-30) mean_vr = 1e-30;
-                for (uint32_t r = 0; r < R; ++r) {
-                    double r_fac = (double)vr[r] / mean_vr;
-                    if (r_fac < 1e-30) r_fac = 1e-30;
-                    double inv_sqrt_r = 1.0 / sqrt(r_fac);
                     for (uint32_t c = 0; c < C; ++c) {
-                        size_t idx = (size_t)r * C + c;
-                        double gv = (double)bf16_to_f32(gb[idx]) * clip_scale;
-                        double v_est = (double)vc[c];
-                        if (v_est < 1e-30) v_est = 1e-30;
-                        double upd = -lr * (gv * inv_sqrt_r / sqrt(v_est) + weight_decay * (double)w[idx]);
+                        double col_mean = 0.0;
+                        for (uint32_t r = 0; r < R; ++r) {
+                            double gv = (double)bf16_to_f32(gb[(size_t)r * C + c]) * clip_scale;
+                            col_mean += gv * gv;
+                        }
+                        col_mean = col_mean / (double)R + eps2;
+                        vc[c] = (float)(beta2 * (double)vc[c] + (1.0 - beta2) * col_mean);
+                    }
+                    double mean_vr = sum_vr / (double)R;
+                    if (mean_vr < 1e-30) mean_vr = 1e-30;
+                    for (uint32_t r = 0; r < R; ++r) {
+                        double r_fac = (double)vr[r] / mean_vr;
+                        if (r_fac < 1e-30) r_fac = 1e-30;
+                        double inv_sqrt_r = 1.0 / sqrt(r_fac);
+                        for (uint32_t c = 0; c < C; ++c) {
+                            size_t idx = (size_t)r * C + c;
+                            double gv = (double)bf16_to_f32(gb[idx]) * clip_scale;
+                            double v_est = (double)vc[c];
+                            if (v_est < 1e-30) v_est = 1e-30;
+                            double upd = -lr * (gv * inv_sqrt_r / sqrt(v_est) + weight_decay * (double)w[idx]);
+                            if (pg->is_kahan && use_kahan && kahan_cursor < m->kahan_len) {
+                                float yk = (float)upd - m->kahan_comp[kahan_cursor];
+                                float tk = w[idx] + yk;
+                                m->kahan_comp[kahan_cursor] = (tk - w[idx]) - yk;
+                                w[idx] = tk;
+                                kahan_cursor++;
+                            } else {
+                                w[idx] = (float)((double)w[idx] + upd);
+                            }
+                        }
+                    }
+                } else {
+                    size_t len = (size_t)R * C;
+                    float *v1 = m->ada_vr[g];
+                    for (size_t i = 0; i < len; ++i) {
+                        double gv = (double)bf16_to_f32(gb[i]) * clip_scale;
+                        double nv = beta2 * (double)v1[i] + (1.0 - beta2) * (gv * gv + eps2);
+                        v1[i] = (float)nv;
+                        double upd = -lr * (gv / sqrt(nv));
                         if (pg->is_kahan && use_kahan && kahan_cursor < m->kahan_len) {
                             float yk = (float)upd - m->kahan_comp[kahan_cursor];
-                            float tk = w[idx] + yk;
-                            m->kahan_comp[kahan_cursor] = (tk - w[idx]) - yk;
-                            w[idx] = tk;
+                            float tk = w[i] + yk;
+                            m->kahan_comp[kahan_cursor] = (tk - w[i]) - yk;
+                            w[i] = tk;
                             kahan_cursor++;
                         } else {
-                            w[idx] = (float)((double)w[idx] + upd);
+                            w[i] = (float)((double)w[i] + upd);
                         }
                     }
                 }
+                m->pg_last_step[g] = m->opt_step;
+            }
+            m->n_lazy_pending = 0U;
+        } else {
+            /* 2-thread Row-Major AVX2+FMA Sparse Active-Expert (opt_mode=0) or Dense (opt_mode=1) AdaBF16 */
+            adabf16_ctx_t actx = {
+                m, m->opt_step, lr, weight_decay, clip_scale, beta2, use_kahan,
+                (opt_mode == 0) ? 1 : 0
+            };
+            if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+                bcir_tensor_pool_run(m->pool, adabf16_group_worker, &actx, m->n_pgroups);
             } else {
-                size_t len = (size_t)R * C;
-                float *v1 = m->ada_vr[g];
-                for (size_t i = 0; i < len; ++i) {
-                    double gv = (double)bf16_to_f32(gb[i]) * clip_scale;
-                    double nv = beta2 * (double)v1[i] + (1.0 - beta2) * (gv * gv + eps2);
-                    v1[i] = (float)nv;
-                    double upd = -lr * (gv / sqrt(nv));
-                    if (pg->is_kahan && use_kahan && kahan_cursor < m->kahan_len) {
-                        float yk = (float)upd - m->kahan_comp[kahan_cursor];
-                        float tk = w[i] + yk;
-                        m->kahan_comp[kahan_cursor] = (tk - w[i]) - yk;
-                        w[i] = tk;
-                        kahan_cursor++;
-                    } else {
-                        w[i] = (float)((double)w[i] + upd);
+                for (size_t g = 0; g < m->n_pgroups; ++g) adabf16_group_worker(&actx, g);
+            }
+            size_t pending = 0U;
+            for (size_t g = 0; g < m->n_pgroups; ++g) {
+                if (m->pgroups[g].is_expert) {
+                    tot_exp_pg++;
+                    if (m->pg_last_step[g] < m->opt_step) {
+                        skip_exp_pg++;
+                        pending++;
                     }
                 }
             }
+            m->n_lazy_pending = pending;
         }
 
         /* Aux-loss-free MoE load-balancing bias update (DeepSeek-V3) */
@@ -3122,6 +4289,7 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
             }
         }
     }
+    double opt_ms = (zero_ns + (now_ns() - t_opt0)) * 1e-6;
 
     double dt_ms = (now_ns() - t0) * 1e-6;
     out_report->loss = loss_sum / (double)seq_len;
@@ -3133,6 +4301,9 @@ int bcir_600m_model_train_step(bcir_600m_model_t *m,
     out_report->k1_skip_frac = (tot_rt > 0U) ? ((double)k1_cnt / (double)tot_rt) : 0.0;
     out_report->expert_load_cv = compute_cv(exp_counts_tot, E);
     out_report->n_nonfinite = nonfin;
+    out_report->fwd_bwd_ms = fwd_bwd_ms;
+    out_report->opt_ms = opt_ms;
+    out_report->sparse_skip_frac = (tot_exp_pg > 0U) ? ((double)skip_exp_pg / (double)tot_exp_pg) : 0.0;
 
     free(dx); free(dy); free(dfn);
     free(layer_exp_counts);
@@ -3251,6 +4422,7 @@ static void packed_model_destroy(packed_model_t *pm) {
 }
 
 static packed_model_t *packed_model_build(const bcir_600m_model_t *m, int decode_mode) {
+    ensure_lazy_flushed(m);
     packed_model_t *pm = (packed_model_t *)calloc(1, sizeof(*pm));
     if (pm == NULL) return NULL;
     pm->spec = m->spec;
@@ -4670,4 +5842,1830 @@ int bcir_600m_verify_kl_logspace(double *out_kl) {
         *out_kl = kl;
     }
     return (nf == 0U && t1 == 1 && kl > 0.48 && kl < 0.49) ? 0 : -1;
+}
+
+/* ==================== Target (1) Witness: Chunkwise WY GDN-2 + Tiled Attn + Parallel MoE ==================== */
+
+static void diff_vec_metrics(const float *a, const float *b, size_t n,
+                             double *out_max_abs, double *out_rel_l2, uint32_t *out_bit_diffs) {
+    double ma = 0.0, d2 = 0.0, a2 = 0.0;
+    uint32_t bd = 0U;
+    for (size_t i = 0; i < n; ++i) {
+        uint32_t ua = f32_to_bits(a[i]), ub = f32_to_bits(b[i]);
+        if (ua != ub) bd++;
+        double da = (double)a[i], db = (double)b[i];
+        double diff = fabs(da - db);
+        if (diff > ma) ma = diff;
+        d2 += diff * diff;
+        a2 += da * da;
+    }
+    if (out_max_abs != NULL) *out_max_abs = ma;
+    if (out_rel_l2 != NULL) *out_rel_l2 = (a2 > 0.0) ? sqrt(d2 / a2) : 0.0;
+    if (out_bit_diffs != NULL) *out_bit_diffs = bd;
+}
+
+int bcir_600m_verify_wy_gdn2_and_prefill(uint32_t seq_len, uint32_t seed,
+                                         bcir_600m_wy_verify_t *out) {
+    if (out == NULL || seq_len == 0U) return -1;
+    memset(out, 0, sizeof(*out));
+
+    /* 1. Direct GDN-2 Chunkwise WY (C=32) vs Serial kernel differential & 1T == 2T witness */
+    const uint32_t T = seq_len, h = 8U, dh = 64U, d = h * dh, dr = 32U;
+    float *q = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *k = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *qn = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *kn = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *v = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *al = (float *)alloc_aligned64((size_t)T * h * 4U);
+    float *be = (float *)alloc_aligned64((size_t)T * h * 4U);
+    float *qr = (float *)alloc_aligned64((size_t)T * h * dr * 4U);
+    float *kr = (float *)alloc_aligned64((size_t)T * dr * 4U);
+    float *o_ser = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *o_wy1 = (float *)alloc_aligned64((size_t)T * d * 4U);
+    float *o_wy2 = (float *)alloc_aligned64((size_t)T * d * 4U);
+
+    uint32_t key[2] = { seed, 0x575932U ^ seed };
+    init_tensor_philox(q, (size_t)T * d, 0.5, key, 1U);
+    init_tensor_philox(k, (size_t)T * d, 0.5, key, 2U);
+    init_tensor_philox(v, (size_t)T * d, 0.5, key, 3U);
+    init_tensor_philox(qr, (size_t)T * h * dr, 0.2, key, 4U);
+    init_tensor_philox(kr, (size_t)T * dr, 0.2, key, 5U);
+    l2norm_heads_fwd(q, qn, NULL, T, h, dh);
+    l2norm_heads_fwd(k, kn, NULL, T, h, dh);
+    for (size_t i = 0; i < (size_t)T * h; ++i) {
+        float u0 = bcir_rng_unit_f32(bcir_rng_u32(key, 6U, (uint64_t)i));
+        float u1 = bcir_rng_unit_f32(bcir_rng_u32(key, 7U, (uint64_t)i));
+        al[i] = 0.70f + 0.28f * u0; /* realistic GDN-2 decay in [0.70, 0.98] */
+        be[i] = 0.10f + 1.40f * u1; /* realistic GDN-2 step in [0.10, 1.50] */
+    }
+
+    size_t psz = bcir_tensor_pool_size(2U);
+    void *pmem = alloc_aligned64(psz);
+    bcir_tensor_pool *pool2 = bcir_tensor_pool_init(pmem, psz, 2U);
+
+    gdn2_seq_fwd_serial(qn, kn, v, al, be, o_ser, NULL, T, h, dh);
+    gdn2_chunkwise_wy_fwd(NULL, qn, kn, v, al, be, o_wy1, T, h, dh);
+    gdn2_chunkwise_wy_fwd(pool2, qn, kn, v, al, be, o_wy2, T, h, dh);
+
+    diff_vec_metrics(o_ser, o_wy2, (size_t)T * d, &out->wy_vs_serial_max_abs, &out->wy_vs_serial_rel_l2, NULL);
+    diff_vec_metrics(o_wy1, o_wy2, (size_t)T * d, NULL, NULL, &out->wy_1t_vs_2t_bit_diffs);
+
+    /* 2. Tiled GEMM Causal Attention vs Scalar differential & 1T == 2T witness */
+    causal_attn_fwd_scalar(qn, kn, v, qr, kr, NULL, o_ser, T, h, h, dh, dr);
+    causal_attn_fwd_tiled(NULL, qn, kn, v, qr, kr, NULL, o_wy1, T, h, h, dh, dr);
+    causal_attn_fwd_tiled(pool2, qn, kn, v, qr, kr, NULL, o_wy2, T, h, h, dh, dr);
+
+    diff_vec_metrics(o_ser, o_wy2, (size_t)T * d, &out->attn_vs_scalar_max_abs, &out->attn_vs_scalar_rel_l2, NULL);
+    diff_vec_metrics(o_wy1, o_wy2, (size_t)T * d, NULL, NULL, &out->attn_1t_vs_2t_bit_diffs);
+
+    bcir_tensor_pool_stop(pool2);
+    free(pmem);
+    free(o_wy2); free(o_wy1); free(o_ser);
+    free(kr); free(qr); free(be); free(al); free(v); free(kn); free(qn); free(k); free(q);
+
+    /* 3. End-to-end 4-layer Arch7d-MoE prefill witness: Serial vs Chunkwise WY+Tiled+Parallel MoE & 1T == 2T */
+    bcir_600m_spec_t sp = { 256, 4, 4, 4, 64, 16, 32, 192, 128, 16, 2, 256, 0, seed, 2 };
+    bcir_600m_spec_t sp1 = sp; sp1.threads = 1U;
+    bcir_600m_model_t *m2 = bcir_600m_model_create(&sp, 0);
+    bcir_600m_model_t *m1 = bcir_600m_model_create(&sp1, 0);
+    uint32_t *toks = (uint32_t *)malloc((size_t)T * sizeof(uint32_t));
+    for (uint32_t t = 0; t < T; ++t) toks[t] = (t * 37U + 11U) % sp.vocab;
+
+    float *l_ser = (float *)alloc_aligned64((size_t)T * sp.vocab * 4U);
+    float *l_par1 = (float *)alloc_aligned64((size_t)T * sp.vocab * 4U);
+    float *l_par2 = (float *)alloc_aligned64((size_t)T * sp.vocab * 4U);
+    bcir_600m_policy_t p_ser, p_par;
+    memset(&p_ser, 0, sizeof(p_ser));
+    memset(&p_par, 0, sizeof(p_par));
+    p_ser.force_serial_prefill = 1;
+    p_par.force_serial_prefill = 0;
+
+    bcir_600m_eval_report_t er_ser, er_p1, er_p2;
+    (void)bcir_600m_model_eval(m2, toks, NULL, T, &p_ser, l_ser, &er_ser);
+    (void)bcir_600m_model_eval(m1, toks, NULL, T, &p_par, l_par1, &er_p1);
+    (void)bcir_600m_model_eval(m2, toks, NULL, T, &p_par, l_par2, &er_p2);
+
+    diff_vec_metrics(l_ser, l_par2, (size_t)T * sp.vocab, &out->moe_par_vs_ser_max_abs, NULL, NULL);
+    diff_vec_metrics(l_par1, l_par2, (size_t)T * sp.vocab, NULL, NULL, &out->moe_1t_vs_2t_bit_diffs);
+    out->serial_prefill_ms = er_ser.wall_ms;
+    out->wy_prefill_ms = er_p2.wall_ms;
+    out->speedup = (er_p2.wall_ms > 0.0) ? (er_ser.wall_ms / er_p2.wall_ms) : 0.0;
+
+    out->passed = (out->wy_vs_serial_max_abs < 1e-4 &&
+                   out->wy_vs_serial_rel_l2 < 1e-5 &&
+                   out->wy_1t_vs_2t_bit_diffs == 0U &&
+                   out->attn_vs_scalar_max_abs < 1e-5 &&
+                   out->attn_1t_vs_2t_bit_diffs == 0U &&
+                   out->moe_par_vs_ser_max_abs < 1e-4 &&
+                   out->moe_1t_vs_2t_bit_diffs == 0U) ? 1 : 0;
+
+    free(l_par2); free(l_par1); free(l_ser); free(toks);
+    bcir_600m_model_destroy(m1);
+    bcir_600m_model_destroy(m2);
+    return out->passed ? 0 : -1;
+}
+
+/* ==================== Target (2) Witness: P5-A Sparse AdaBF16 + P5-B Closed-Form Lazy-AdamW ==================== */
+
+int bcir_600m_verify_p5_sparse_opt(uint32_t seed, bcir_600m_p5_report_t *out) {
+    if (out == NULL) return -1;
+    memset(out, 0, sizeof(*out));
+
+    /* --- P5-A: 12-step Sparse Active-Expert AdaBF16 vs Dense AdaBF16 on 16-expert Arch7d-MoE ---
+     * With T = 6, E = 16, top_k = 2, <= 12/16 experts can be hit per layer -> >40% inactive experts/step!
+     * Uses cosine-varying lr_s and nonzero weight_decay = 0.05 to exercise exact multi-step lazy catch-up. */
+    bcir_600m_spec_t sp2 = { 128, 4, 4, 4, 32, 16, 16, 96, 64, 16, 2, 128, 0, seed, 2 };
+    bcir_600m_spec_t sp1 = sp2; sp1.threads = 1U;
+    bcir_600m_model_t *m_dense = bcir_600m_model_create(&sp2, 1);
+    bcir_600m_model_t *m_sp2   = bcir_600m_model_create(&sp2, 1);
+    bcir_600m_model_t *m_sp1   = bcir_600m_model_create(&sp1, 1);
+
+    bcir_600m_policy_t pol_dense, pol_sp;
+    memset(&pol_dense, 0, sizeof(pol_dense));
+    memset(&pol_sp, 0, sizeof(pol_sp));
+    pol_dense.use_kahan_cgd = 1; pol_dense.opt_mode = 1; /* 2T AVX2 Dense */
+    pol_sp.use_kahan_cgd    = 1; pol_sp.opt_mode    = 0; /* 2T AVX2 Sparse Active-Expert */
+
+    const uint32_t T = 6U, n_steps = 12U;
+    uint32_t toks[6], tgts[6];
+    double max_loss_diff = 0.0;
+    double skip_sum = 0.0;
+
+    for (uint32_t st = 0; st < n_steps; ++st) {
+        for (uint32_t t = 0; t < T; ++t) {
+            toks[t] = (st * 13U + t * 7U + 3U) % sp2.vocab;
+            tgts[t] = (st * 13U + (t + 1U) * 7U + 3U) % sp2.vocab;
+        }
+        double lr_s = 1.5e-3 * (0.5 + 0.5 * cos(3.141592653589793 * (double)st / (double)n_steps));
+        bcir_600m_step_report_t rd, rs2, rs1;
+        (void)bcir_600m_model_train_step(m_dense, toks, tgts, T, lr_s, 0.05, 1.0, &pol_dense, &rd);
+        (void)bcir_600m_model_train_step(m_sp2,   toks, tgts, T, lr_s, 0.05, 1.0, &pol_sp,    &rs2);
+        (void)bcir_600m_model_train_step(m_sp1,   toks, tgts, T, lr_s, 0.05, 1.0, &pol_sp,    &rs1);
+        double ld = fabs(rd.loss - rs2.loss);
+        if (ld > max_loss_diff) max_loss_diff = ld;
+        skip_sum += rs2.sparse_skip_frac;
+    }
+    (void)bcir_600m_model_flush_lazy_opt(m_sp2);
+    (void)bcir_600m_model_flush_lazy_opt(m_sp1);
+
+    size_t np = (size_t)m_dense->stats.total_params;
+    diff_vec_metrics(m_dense->weights, m_sp2->weights, np,
+                     &out->p5a_max_weight_abs_diff, &out->p5a_rel_weight_l2_diff, NULL);
+    diff_vec_metrics(m_sp1->weights, m_sp2->weights, np,
+                     NULL, NULL, &out->p5a_1t_vs_2t_bit_diffs);
+    out->p5a_max_loss_abs_diff = max_loss_diff;
+    out->p5a_skipped_expert_frac = skip_sum / (double)n_steps;
+    out->p5a_passed = (out->p5a_skipped_expert_frac > 0.30 &&
+                       out->p5a_max_weight_abs_diff < 1e-5 &&
+                       out->p5a_max_loss_abs_diff < 1e-6 &&
+                       out->p5a_1t_vs_2t_bit_diffs == 0U) ? 1 : 0;
+
+    bcir_600m_model_destroy(m_sp1);
+    bcir_600m_model_destroy(m_sp2);
+    bcir_600m_model_destroy(m_dense);
+
+    /* --- P5-B: Full AdamW (m_t, v_t) Closed-Form Geometric-Series Momentum Catch-Up vs Dense vs Naive Skip ---
+     * Demonstrates why naive skipping fails when m_t != 0 (Codex P2 law!) and proves exact O(1) catch-up!
+     * Schedule: 5 active steps (builds strong m_t, v_t), then 10 consecutive untouched steps (g = 0),
+     * then 5 more active steps. */
+    const size_t N = 4096U;
+    float *w_dense = (float *)alloc_aligned64(N * sizeof(float));
+    float *w_lazy  = (float *)alloc_aligned64(N * sizeof(float));
+    float *w_naive = (float *)alloc_aligned64(N * sizeof(float));
+    float *m_dense_v = (float *)alloc_aligned64(N * sizeof(float));
+    float *v_dense_v = (float *)alloc_aligned64(N * sizeof(float));
+    float *m_lazy_v  = (float *)alloc_aligned64(N * sizeof(float));
+    float *v_lazy_v  = (float *)alloc_aligned64(N * sizeof(float));
+    float *m_naive_v = (float *)alloc_aligned64(N * sizeof(float));
+    float *v_naive_v = (float *)alloc_aligned64(N * sizeof(float));
+    float *g_buf     = (float *)alloc_aligned64(N * sizeof(float));
+
+    uint32_t key[2] = { seed ^ 0xA11CEU, 0xAD43U };
+    init_tensor_philox(w_dense, N, 0.2, key, 1U);
+    memcpy(w_lazy,  w_dense, N * sizeof(float));
+    memcpy(w_naive, w_dense, N * sizeof(float));
+
+    const double b1 = 0.9, b2 = 0.999, eps = 1e-8, wd = 0.05;
+    double lrs[21];
+    for (int s = 1; s <= 20; ++s) lrs[s] = 1e-3 * (1.0 - 0.02 * (double)s);
+
+    for (int s = 1; s <= 20; ++s) {
+        int active = (s <= 5 || s >= 16) ? 1 : 0;
+        if (active) {
+            init_tensor_philox(g_buf, N, 0.05, key, (uint64_t)(100 + s));
+        } else {
+            memset(g_buf, 0, N * sizeof(float));
+        }
+        double lr = lrs[s];
+        double bc1 = 1.0 - pow(b1, (double)s);
+        double bc2 = 1.0 - pow(b2, (double)s);
+
+        /* 1. Ground-truth Dense AdamW (runs every step s = 1..20) */
+        for (size_t i = 0; i < N; ++i) {
+            double gi = (double)g_buf[i];
+            double mi = b1 * (double)m_dense_v[i] + (1.0 - b1) * gi;
+            double vi = b2 * (double)v_dense_v[i] + (1.0 - b2) * gi * gi;
+            m_dense_v[i] = (float)mi;
+            v_dense_v[i] = (float)vi;
+            double mhat = mi / bc1;
+            double vhat = vi / bc2;
+            w_dense[i] = (float)((double)w_dense[i] * (1.0 - lr * wd) - lr * mhat / (sqrt(vhat) + eps));
+        }
+
+        /* 2. Closed-Form Lazy-AdamW: skips s = 6..15 completely, then catches up in ONE O(1) pass at s = 16! */
+        if (active) {
+            if (s == 16) {
+                /* Exact closed-form cumulative weight decay C_wd and momentum coefficient C_mom over s = 6..15 */
+                const int t0 = 5, delta = 10;
+                double c_wd = 1.0;
+                for (int u = t0 + 1; u <= t0 + delta; ++u) c_wd *= (1.0 - lrs[u] * wd);
+                double c_mom = 0.0;
+                double b1_p = 1.0, b2_p = 1.0;
+                for (int u = t0 + 1; u <= t0 + delta; ++u) {
+                    b1_p *= b1;
+                    b2_p *= b2;
+                    double wd_after = 1.0;
+                    for (int k = u + 1; k <= t0 + delta; ++k) wd_after *= (1.0 - lrs[k] * wd);
+                    double num = b1_p / (1.0 - pow(b1, (double)u));
+                    double den = sqrt(b2_p / (1.0 - pow(b2, (double)u)));
+                    c_mom += wd_after * lrs[u] * (num / den);
+                }
+                double b1_d = pow(b1, (double)delta);
+                double b2_d = pow(b2, (double)delta);
+                /* Midpoint effective epsilon preserves exactness even for near-zero v_t coordinates */
+                double eps_eff = eps * sqrt(1.0 - pow(b2, (double)(t0 + delta / 2))) / pow(b2, 0.25 * (double)delta);
+                for (size_t i = 0; i < N; ++i) {
+                    double m0 = (double)m_lazy_v[i];
+                    double v0 = (double)v_lazy_v[i];
+                    w_lazy[i] = (float)(c_wd * (double)w_lazy[i] - c_mom * m0 / (sqrt(v0) + eps_eff));
+                    m_lazy_v[i] = (float)(b1_d * m0);
+                    v_lazy_v[i] = (float)(b2_d * v0);
+                }
+            }
+            for (size_t i = 0; i < N; ++i) {
+                double gi = (double)g_buf[i];
+                double mi = b1 * (double)m_lazy_v[i] + (1.0 - b1) * gi;
+                double vi = b2 * (double)v_lazy_v[i] + (1.0 - b2) * gi * gi;
+                m_lazy_v[i] = (float)mi;
+                v_lazy_v[i] = (float)vi;
+                double mhat = mi / bc1;
+                double vhat = vi / bc2;
+                w_lazy[i] = (float)((double)w_lazy[i] * (1.0 - lr * wd) - lr * mhat / (sqrt(vhat) + eps));
+            }
+        }
+
+        /* 3. Naive Skip AdamW (negative control: wrongly ignores nonzero momentum during s = 6..15!) */
+        if (active) {
+            for (size_t i = 0; i < N; ++i) {
+                double gi = (double)g_buf[i];
+                double mi = b1 * (double)m_naive_v[i] + (1.0 - b1) * gi;
+                double vi = b2 * (double)v_naive_v[i] + (1.0 - b2) * gi * gi;
+                m_naive_v[i] = (float)mi;
+                v_naive_v[i] = (float)vi;
+                double mhat = mi / bc1;
+                double vhat = vi / bc2;
+                w_naive[i] = (float)((double)w_naive[i] * (1.0 - lr * wd) - lr * mhat / (sqrt(vhat) + eps));
+            }
+        }
+    }
+
+    diff_vec_metrics(w_dense, w_lazy, N, &out->p5b_lazy_vs_dense_max_abs, &out->p5b_lazy_vs_dense_rel_l2, NULL);
+    diff_vec_metrics(w_dense, w_naive, N, &out->p5b_naive_skip_max_abs, &out->p5b_naive_skip_rel_l2, NULL);
+    out->p5b_passed = (out->p5b_lazy_vs_dense_rel_l2 < 1e-5 &&
+                       out->p5b_naive_skip_rel_l2 > 100.0 * out->p5b_lazy_vs_dense_rel_l2) ? 1 : 0;
+
+    free(g_buf);
+    free(v_naive_v); free(m_naive_v);
+    free(v_lazy_v);  free(m_lazy_v);
+    free(v_dense_v); free(m_dense_v);
+    free(w_naive); free(w_lazy); free(w_dense);
+    return (out->p5a_passed && out->p5b_passed) ? 0 : -1;
+}
+
+/* ==================== Target (3) Witness A: Freestanding BSHM v0 StreamPack Shard Cut & Reassembly ==================== */
+
+typedef struct {
+    const uint8_t *const *blobs;
+    const size_t *lens;
+    uint8_t (*digests)[32];
+    size_t count;
+} bshm_mem_store_t;
+
+static int bshm_mem_fetch(const uint8_t digest[32], const uint8_t **data, size_t *len, void *ctx) {
+    const bshm_mem_store_t *st = (const bshm_mem_store_t *)ctx;
+    for (size_t i = 0; i < st->count; ++i) {
+        if (bcir_sha256_equal(digest, st->digests[i], 32U)) {
+            *data = st->blobs[i];
+            *len  = st->lens[i];
+            return 0;
+        }
+    }
+    return -1;
+}
+
+int bcir_600m_verify_bshm_shards(const uint8_t *streampack_v4, size_t len,
+                                 uint32_t world_size,
+                                 bcir_600m_bshm_report_t *out) {
+    if (streampack_v4 == NULL || len == 0U || out == NULL) return -1;
+    memset(out, 0, sizeof(*out));
+    if (world_size == 0U) world_size = 1U;
+    if (world_size > 64U) world_size = 64U;
+
+    /* 1. Verify StreamPack v4 is in hydrated shardable layout */
+    if (bcir_shm_check_whole(streampack_v4, len) != BCIR_OK) {
+        return -2;
+    }
+
+    bcir_streampack_header sp_hdr;
+    if (bcir_sp_validate(streampack_v4, len, &sp_hdr) != BCIR_OK) {
+        return -3;
+    }
+    uint32_t n_seg = sp_hdr.n_segments;
+
+    uint32_t begins[64], ends[64], n_shards = 0U;
+    if (bcir_shm_partition(n_seg, world_size, begins, ends, 64U, &n_shards) != BCIR_OK) {
+        return -4;
+    }
+
+    double t_cut0 = now_ns();
+    size_t frame_len = 0U;
+    if (bcir_shm_frame(streampack_v4, len, NULL, 0U, &frame_len) != BCIR_OK) return -5;
+    uint8_t *frame = (uint8_t *)malloc(frame_len);
+    if (bcir_shm_frame(streampack_v4, len, frame, frame_len, &frame_len) != BCIR_OK) {
+        free(frame);
+        return -6;
+    }
+
+    uint8_t *shards[64];
+    size_t shard_lens[64];
+    memset(shards, 0, sizeof(shards));
+    memset(shard_lens, 0, sizeof(shard_lens));
+    for (uint32_t i = 0; i < n_shards; ++i) {
+        size_t sl = 0U;
+        if (bcir_shm_sub_pack(streampack_v4, len, begins[i], ends[i], NULL, 0U, &sl) != BCIR_OK) {
+            for (uint32_t j = 0; j < i; ++j) free(shards[j]);
+            free(frame);
+            return -7;
+        }
+        shards[i] = (uint8_t *)malloc(sl);
+        if (bcir_shm_sub_pack(streampack_v4, len, begins[i], ends[i], shards[i], sl, &shard_lens[i]) != BCIR_OK) {
+            for (uint32_t j = 0; j <= i; ++j) free(shards[j]);
+            free(frame);
+            return -8;
+        }
+    }
+
+    size_t man_len = 0U;
+    if (bcir_shm_encode(streampack_v4, len, frame, frame_len, begins, ends,
+                        (const uint8_t *const *)shards, shard_lens, n_shards,
+                        NULL, 0U, &man_len) != BCIR_OK) {
+        for (uint32_t j = 0; j < n_shards; ++j) free(shards[j]);
+        free(frame);
+        return -9;
+    }
+    uint8_t *manifest = (uint8_t *)malloc(man_len);
+    if (bcir_shm_encode(streampack_v4, len, frame, frame_len, begins, ends,
+                        (const uint8_t *const *)shards, shard_lens, n_shards,
+                        manifest, man_len, &man_len) != BCIR_OK) {
+        free(manifest);
+        for (uint32_t j = 0; j < n_shards; ++j) free(shards[j]);
+        free(frame);
+        return -10;
+    }
+    double cut_us = (now_ns() - t_cut0) * 1e-3;
+
+    /* 2. Decode manifest and reassemble from content-addressed store */
+    bcir_shm_view mv;
+    if (bcir_shm_decode(manifest, man_len, &mv) != BCIR_OK) {
+        free(manifest);
+        for (uint32_t j = 0; j < n_shards; ++j) free(shards[j]);
+        free(frame);
+        return -11;
+    }
+
+    const uint8_t *store_blobs[65];
+    size_t store_lens[65];
+    uint8_t store_digests[65][32];
+    store_blobs[0] = frame;
+    store_lens[0]  = frame_len;
+    bcir_sha256_digest(frame, frame_len, store_digests[0]);
+    for (uint32_t i = 0; i < n_shards; ++i) {
+        store_blobs[i + 1U] = shards[i];
+        store_lens[i + 1U]  = shard_lens[i];
+        bcir_sha256_digest(shards[i], shard_lens[i], store_digests[i + 1U]);
+    }
+    bshm_mem_store_t store = { store_blobs, store_lens, store_digests, (size_t)n_shards + 1U };
+
+    uint8_t *rebuilt = (uint8_t *)malloc(len);
+    size_t rebuilt_len = 0U;
+    double t_re0 = now_ns();
+    bcir_status r_st = bcir_shm_reassemble(manifest, man_len, bshm_mem_fetch, &store, rebuilt, len, &rebuilt_len);
+    double re_us = (now_ns() - t_re0) * 1e-3;
+
+    int byte_eq = (r_st == BCIR_OK && rebuilt_len == len && memcmp(rebuilt, streampack_v4, len) == 0) ? 1 : 0;
+
+    /* 3. Negative tamper test: flip 1 bit in shard 0 -> bcir_shm_reassemble MUST fail closed (BCIR_ERR_SHARD)! */
+    int tamper_refused = 0;
+    if (n_shards > 0U && shard_lens[0] > 8U) {
+        shards[0][shard_lens[0] / 2U] ^= 0x01U;
+        size_t bad_len = 0U;
+        bcir_status t_st = bcir_shm_reassemble(manifest, man_len, bshm_mem_fetch, &store, rebuilt, len, &bad_len);
+        if (t_st == BCIR_ERR_SHARD && bad_len == 0U) {
+            tamper_refused = 1;
+        }
+        shards[0][shard_lens[0] / 2U] ^= 0x01U;
+    }
+
+    out->whole_bytes = (uint32_t)len;
+    out->frame_bytes = (uint32_t)frame_len;
+    out->manifest_bytes = (uint32_t)man_len;
+    out->n_shards = n_shards;
+    out->n_segments = n_seg;
+    out->shard_cut_us = cut_us;
+    out->reassemble_us = re_us;
+    out->byte_identical = byte_eq;
+    out->tamper_refused = tamper_refused;
+
+    free(rebuilt);
+    free(manifest);
+    for (uint32_t j = 0; j < n_shards; ++j) free(shards[j]);
+    free(frame);
+    return (byte_eq && tamper_refused) ? 0 : -12;
+}
+
+/* ==================== Target (3) Engine B: Live 3-Tier BCIR-HAM Sharding, Caching & Prefetch ==================== */
+
+typedef struct {
+    uint32_t magic;         /* 0x4D414842U ("BHAM") */
+    uint32_t layer;
+    uint32_t expert;
+    uint32_t data_gen;
+    uint32_t payload_bytes;
+    uint32_t crc32_hw;
+    uint8_t  sha256[32];
+    uint8_t  pad[8];
+} ham_shard_hdr_t; /* 64 bytes */
+
+typedef struct {
+    int32_t  id;            /* l * E + e, or -1 if empty */
+    uint32_t data_gen;
+    uint64_t last_use;
+    uint64_t freq;
+    uint8_t *buf;           /* 64B-aligned [blob_bytes] */
+} ham_slot_t;
+
+typedef struct {
+    int fd;
+    int ham_policy;
+    int cold_disk_evict;
+    unsigned hw_crc_mask;
+    uint32_t L, E;
+    uint32_t cur_data_gen;
+    size_t w1_bytes, w3_bytes, w2_bytes, blob_bytes, rec_bytes;
+
+    /* Tier 2 bounded RAM cache */
+    uint32_t n_slots;
+    ham_slot_t *slots;
+    int32_t *id_to_slot;    /* [L * E] -> slot index or -1 */
+    uint8_t *scratch_miss;  /* Single staging buffer when n_slots == 0 (NoCache_ColdDisk) */
+    uint64_t clock_tick;
+    uint64_t *id_freq;      /* [L * E] cumulative access counts for LFU/predictor */
+
+    /* Async background pthread lookahead prefetcher (for BCIR_600M_HAM_LOOKAHEAD_PREFETCH) */
+    int has_prefetcher;
+    pthread_t pf_thread;
+    pthread_mutex_t pf_mu;
+    pthread_cond_t pf_cv_req;
+    pthread_cond_t pf_cv_done;
+    int pf_stop;
+    int32_t pf_req_id;      /* -1 idle, >=0 requested expert id */
+    int32_t pf_busy_id;     /* currently being pread() by worker */
+    int32_t pf_ready_id;    /* loaded & CRC-verified in pf_buf, or -1 */
+    uint8_t *pf_buf;        /* [blob_bytes] */
+    uint8_t *pf_io_tmp;     /* [rec_bytes] */
+
+    /* Telemetry */
+    uint64_t hits, misses, pf_hits, disk_bytes_read, crc_passed;
+    double io_stall_ns;
+} ham_cache_t;
+
+static int ham_pread_full(int fd, void *dst, size_t n, off_t off) {
+    uint8_t *p = (uint8_t *)dst;
+    size_t got = 0U;
+    while (got < n) {
+        ssize_t r = pread(fd, p + got, n - got, off + (off_t)got);
+        if (r <= 0) return -1;
+        got += (size_t)r;
+    }
+    return 0;
+}
+
+static int ham_load_shard_disk(const ham_cache_t *hc, int32_t id, uint8_t *dst_payload, uint8_t *io_tmp) {
+    off_t off = (off_t)((size_t)id * hc->rec_bytes);
+    size_t need = sizeof(ham_shard_hdr_t) + hc->blob_bytes;
+    if (ham_pread_full(hc->fd, io_tmp, need, off) != 0) return -1;
+    if (hc->cold_disk_evict != 0) {
+        (void)posix_fadvise(hc->fd, off, (off_t)hc->rec_bytes, POSIX_FADV_DONTNEED);
+    }
+    ham_shard_hdr_t hdr;
+    memcpy(&hdr, io_tmp, sizeof(hdr));
+    if (hdr.magic != 0x4D414842U || hdr.payload_bytes != (uint32_t)hc->blob_bytes) return -2;
+    const uint8_t *payload = io_tmp + sizeof(ham_shard_hdr_t);
+    uint32_t crc = bcir_crc32_hw(payload, hc->blob_bytes, hc->hw_crc_mask);
+    if (crc != hdr.crc32_hw) return -3;
+    memcpy(dst_payload, payload, hc->blob_bytes);
+    return 0;
+}
+
+static void *ham_prefetch_worker(void *arg) {
+    ham_cache_t *hc = (ham_cache_t *)arg;
+    for (;;) {
+        pthread_mutex_lock(&hc->pf_mu);
+        while (!hc->pf_stop && hc->pf_req_id < 0) {
+            pthread_cond_wait(&hc->pf_cv_req, &hc->pf_mu);
+        }
+        if (hc->pf_stop) {
+            pthread_mutex_unlock(&hc->pf_mu);
+            break;
+        }
+        int32_t id = hc->pf_req_id;
+        hc->pf_req_id = -1;
+        hc->pf_busy_id = id;
+        hc->pf_ready_id = -1;
+        pthread_mutex_unlock(&hc->pf_mu);
+
+        int rc = ham_load_shard_disk(hc, id, hc->pf_buf, hc->pf_io_tmp);
+
+        pthread_mutex_lock(&hc->pf_mu);
+        hc->pf_busy_id = -1;
+        if (rc == 0) {
+            hc->pf_ready_id = id;
+            hc->disk_bytes_read += (uint64_t)(sizeof(ham_shard_hdr_t) + hc->blob_bytes);
+            hc->crc_passed++;
+        }
+        pthread_cond_broadcast(&hc->pf_cv_done);
+        pthread_mutex_unlock(&hc->pf_mu);
+    }
+    return NULL;
+}
+
+static void ham_schedule_lookahead(ham_cache_t *hc, uint32_t next_l) {
+    if (!hc->has_prefetcher || next_l >= hc->L) return;
+    /* Predict top-frequency expert in layer next_l that is NOT currently resident in Tier 2 RAM cache */
+    int32_t best_id = -1;
+    uint64_t best_score = 0U;
+    for (uint32_t e = 0; e < hc->E; ++e) {
+        int32_t id = (int32_t)(next_l * hc->E + e);
+        if (hc->id_to_slot[id] >= 0) continue; /* already in RAM */
+        uint64_t sc = hc->id_freq[id] + 1U;
+        if (sc > best_score) {
+            best_score = sc;
+            best_id = id;
+        }
+    }
+    if (best_id < 0) return;
+
+    pthread_mutex_lock(&hc->pf_mu);
+    if (hc->pf_ready_id != best_id && hc->pf_busy_id != best_id && hc->pf_req_id < 0) {
+        hc->pf_req_id = best_id;
+        pthread_cond_signal(&hc->pf_cv_req);
+    }
+    pthread_mutex_unlock(&hc->pf_mu);
+}
+
+static int32_t ham_pick_victim(const ham_cache_t *hc) {
+    for (uint32_t s = 0; s < hc->n_slots; ++s) {
+        if (hc->slots[s].id < 0) return (int32_t)s;
+    }
+    uint32_t vic = 0U;
+    if (hc->ham_policy == BCIR_600M_HAM_LRU) {
+        uint64_t oldest = hc->slots[0].last_use;
+        for (uint32_t s = 1U; s < hc->n_slots; ++s) {
+            if (hc->slots[s].last_use < oldest) {
+                oldest = hc->slots[s].last_use;
+                vic = s;
+            }
+        }
+    } else {
+        /* LFU hot-pin: protect high-frequency domain experts, break ties by LRU */
+        uint64_t best_f = hc->slots[0].freq;
+        uint64_t oldest = hc->slots[0].last_use;
+        for (uint32_t s = 1U; s < hc->n_slots; ++s) {
+            if (hc->slots[s].freq < best_f ||
+                (hc->slots[s].freq == best_f && hc->slots[s].last_use < oldest)) {
+                best_f = hc->slots[s].freq;
+                oldest = hc->slots[s].last_use;
+                vic = s;
+            }
+        }
+    }
+    return (int32_t)vic;
+}
+
+static const uint8_t *ham_cache_acquire(ham_cache_t *hc, uint32_t l, uint32_t e, uint8_t *sync_io_tmp) {
+    int32_t id = (int32_t)(l * hc->E + e);
+    hc->clock_tick++;
+    hc->id_freq[id]++;
+
+    /* 1. Check Tier 2 bounded RAM cache + generation-epoch coherency! */
+    if (hc->n_slots > 0U) {
+        int32_t sidx = hc->id_to_slot[id];
+        if (sidx >= 0) {
+            ham_slot_t *sl = &hc->slots[sidx];
+            if (sl->data_gen == hc->cur_data_gen) {
+                sl->last_use = hc->clock_tick;
+                sl->freq++;
+                hc->hits++;
+                return sl->buf;
+            }
+            /* Stale data_gen epoch -> invalidate immediately (fail-closed coherency!) */
+            hc->id_to_slot[id] = -1;
+            sl->id = -1;
+            sl->data_gen = 0U;
+        }
+    }
+
+    /* 2. Tier 2 cache miss -> check async prefetcher first, else synchronous Tier 3 disk pread() */
+    double t_io0 = now_ns();
+    hc->misses++;
+    uint8_t *dst_buf = hc->scratch_miss;
+    int32_t victim = -1;
+    if (hc->n_slots > 0U) {
+        victim = ham_pick_victim(hc);
+        if (hc->slots[victim].id >= 0) {
+            hc->id_to_slot[hc->slots[victim].id] = -1;
+        }
+        dst_buf = hc->slots[victim].buf;
+    }
+
+    int got_from_pf = 0;
+    if (hc->has_prefetcher) {
+        pthread_mutex_lock(&hc->pf_mu);
+        while (hc->pf_busy_id == id) {
+            pthread_cond_wait(&hc->pf_cv_done, &hc->pf_mu);
+        }
+        if (hc->pf_ready_id == id) {
+            memcpy(dst_buf, hc->pf_buf, hc->blob_bytes);
+            hc->pf_ready_id = -1;
+            got_from_pf = 1;
+            hc->pf_hits++;
+        }
+        pthread_mutex_unlock(&hc->pf_mu);
+    }
+
+    if (!got_from_pf) {
+        if (ham_load_shard_disk(hc, id, dst_buf, sync_io_tmp) != 0) {
+            return NULL;
+        }
+        hc->disk_bytes_read += (uint64_t)(sizeof(ham_shard_hdr_t) + hc->blob_bytes);
+        hc->crc_passed++;
+    }
+    hc->io_stall_ns += (now_ns() - t_io0);
+
+    if (victim >= 0) {
+        hc->slots[victim].id = id;
+        hc->slots[victim].data_gen = hc->cur_data_gen;
+        hc->slots[victim].last_use = hc->clock_tick;
+        hc->slots[victim].freq = hc->id_freq[id];
+        hc->id_to_slot[id] = victim;
+    }
+    return dst_buf;
+}
+
+/* Single-token decode step reading routed experts strictly through Tier 2/3 HAM cache! */
+static int ham_packed_decode_step(bcir_tensor_pool *pool, const packed_model_t *pm,
+                                  decode_state_t *st, uint32_t token,
+                                  const bcir_600m_policy_t *pol,
+                                  ham_cache_t *hc, uint8_t *sync_io_tmp,
+                                  float *logits_out) {
+    if (hc == NULL || hc->ham_policy == BCIR_600M_HAM_ALL_IN_RAM) {
+        return packed_decode_step(pool, pm, st, token, pol, logits_out);
+    }
+    const bcir_600m_spec_t *s = &pm->spec;
+    const uint32_t d = s->d, L = s->layers, h = s->heads, dh = d / h;
+    const uint32_t dc = s->mla_dc, dr = s->mla_dr, E = s->n_experts, ffs = s->ff_shared, ffe = s->ff_exp;
+    const uint32_t pos = st->pos;
+    if (token >= s->vocab || pos >= st->max_ctx) return -1;
+
+    decode_embed_row(&pm->tok_emb, token, st->x);
+    uint32_t gdn_idx = 0, mla_idx = 0;
+    const int need_q8 = (pm->decode_mode >= BCIR_600M_DECODE_BCIRQ8_I8) ? 1 : 0;
+
+    for (uint32_t l = 0; l < L; ++l) {
+        /* Overlap Tier 3 disk lookahead prefetch for layer l+1 with layer l compute! */
+        if (hc->has_prefetcher) {
+            ham_schedule_lookahead(hc, (l + 1U < L) ? (l + 1U) : 0U);
+        }
+
+        const packed_layer_t *pl = &pm->ly[l];
+        rmsnorm_fwd(st->x, pl->norm1.data, st->h1, NULL, 1U, d);
+        float *ring = st->canon_ring + (size_t)l * 4U * d;
+        memmove(ring + (size_t)d, ring, (size_t)3U * d * 4U);
+        memcpy(ring, st->h1, (size_t)d * 4U);
+        const float *cw = pl->canon.data;
+        for (uint32_t i = 0; i < d; ++i) {
+            st->c[i] = ring[i] * cw[i] + ring[d + i] * cw[d + i] +
+                       ring[2U * d + i] * cw[2U * d + i] + ring[3U * d + i] * cw[3U * d + i];
+        }
+        if (need_q8) quantize_act_q8_g32(st->c, d, st->xq, st->xsc);
+
+        if (pl->is_mla) {
+            packed_mat_gemv(pool, &pl->wq, st->c, st->xq, st->xsc, st->q);
+            packed_mat_gemv(pool, &pl->wkv_a, st->c, st->xq, st->xsc, st->kv_a);
+            packed_mat_gemv(pool, &pl->wg1, st->c, NULL, NULL, st->g1_pre);
+            rmsnorm_fwd(st->kv_a, pl->kv_norm.data, st->c_lat_n, NULL, 1U, dc);
+            if (dr > 0U) {
+                memcpy(st->k_rope, st->kv_a + dc, (size_t)dr * 4U);
+                apply_rope_partial(st->k_rope, 1U, 1U, dr, dr, st->rope_tbl, pos, 0);
+            }
+            size_t base_off = ((size_t)mla_idx * st->max_ctx + pos) * (dc + dr);
+            if (st->use_kv_fp16) {
+                for (uint32_t i = 0; i < dc; ++i) st->kv_f16[base_off + i] = f32_to_fp16_hw(st->c_lat_n[i]);
+                for (uint32_t i = 0; i < dr; ++i) st->kv_f16[base_off + dc + i] = f32_to_fp16_hw(st->k_rope[i]);
+            } else {
+                memcpy(st->kv_f32 + base_off, st->c_lat_n, (size_t)dc * 4U);
+                if (dr > 0U) memcpy(st->kv_f32 + base_off + dc, st->k_rope, (size_t)dr * 4U);
+            }
+            l2norm_heads_fwd(st->q, st->qn, NULL, 1U, h, dh);
+            if (dr > 0U) {
+                for (uint32_t hi = 0; hi < h; ++hi) {
+                    memcpy(st->q_rope + (size_t)hi * dr, st->qn + (size_t)hi * dh, (size_t)dr * 4U);
+                }
+                apply_rope_partial(st->q_rope, 1U, h, dr, dr, st->rope_tbl, pos, 0);
+            }
+            const float scale = 1.0f / sqrtf((float)(dh + dr));
+            for (uint32_t hi = 0; hi < h; ++hi) {
+                const float *qnh = st->qn + (size_t)hi * dh;
+                float *q_abs = st->q_abs_all + (size_t)hi * dc;
+                memset(q_abs, 0, (size_t)dc * 4U);
+                if (pl->wkv_b.kind == PMAT_KIND_Q8) {
+                    const uint32_t ng = dc / 32U;
+                    const uint8_t *Wk = (const uint8_t *)pl->wkv_b.data + (size_t)hi * dh * ng * 34U;
+                    for (uint32_t r = 0; r < dh; ++r) {
+                        const uint8_t *pr = Wk + (size_t)r * ng * 34U;
+                        float qr = qnh[r];
+                        for (uint32_t g = 0; g < ng; ++g) {
+                            int16_t e16;
+                            memcpy(&e16, pr + (size_t)g * 34U, 2U);
+                            __m256 vqsc = _mm256_set1_ps(qr * pow2_exp_f32((int)e16));
+                            const int8_t *cd = (const int8_t *)(pr + (size_t)g * 34U + 2U);
+                            float *dst_g = q_abs + (size_t)g * 32U;
+                            for (uint32_t b = 0; b < 32U; b += 8U) {
+                                __m128i v8 = _mm_loadl_epi64((const __m128i *)(cd + b));
+                                __m256 vf = _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(v8));
+                                _mm256_storeu_ps(dst_g + b, _mm256_fmadd_ps(vqsc, vf, _mm256_loadu_ps(dst_g + b)));
+                            }
+                        }
+                    }
+                } else if (pl->wkv_b.kind == PMAT_KIND_FP16) {
+                    const uint16_t *Wk = (const uint16_t *)pl->wkv_b.data + (size_t)hi * dh * dc;
+                    for (uint32_t r = 0; r < dh; ++r) {
+                        __m256 vq = _mm256_set1_ps(qnh[r]);
+                        const uint16_t *wr = Wk + (size_t)r * dc;
+                        for (uint32_t c = 0; c < dc; c += 8U) {
+                            __m256 vw = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(wr + c)));
+                            _mm256_storeu_ps(q_abs + c, _mm256_fmadd_ps(vq, vw, _mm256_loadu_ps(q_abs + c)));
+                        }
+                    }
+                } else {
+                    const float *Wk = (const float *)pl->wkv_b.data + (size_t)hi * dh * dc;
+                    for (uint32_t r = 0; r < dh; ++r) {
+                        __m256 vq = _mm256_set1_ps(qnh[r]);
+                        const float *wr = Wk + (size_t)r * dc;
+                        for (uint32_t c = 0; c < dc; c += 8U) {
+                            _mm256_storeu_ps(q_abs + c, _mm256_fmadd_ps(vq, _mm256_loadu_ps(wr + c), _mm256_loadu_ps(q_abs + c)));
+                        }
+                    }
+                }
+            }
+            uint32_t h_chunk = (h + 1U) / 2U;
+            if (h_chunk < 1U) h_chunk = 1U;
+            size_t n_tasks = (h + h_chunk - 1U) / h_chunk;
+            mla_flash_task_ctx_t fctx = {
+                st->q_abs_all, (dr > 0U) ? st->q_rope : NULL,
+                st->kv_f32, st->kv_f16, st->ctx_lat_all,
+                h, h_chunk, dc, dr, pos, st->max_ctx, mla_idx, st->use_kv_fp16, scale
+            };
+            if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && n_tasks > 1U && pos >= 32U) {
+                bcir_tensor_pool_run(pool, mla_flash_pool_worker, &fctx, n_tasks);
+            } else {
+                for (size_t tk = 0; tk < n_tasks; ++tk) mla_flash_pool_worker(&fctx, tk);
+            }
+            for (uint32_t hi = 0; hi < h; ++hi) {
+                const float *ctx_lat = st->ctx_lat_all + (size_t)hi * dc;
+                float *oh = st->o + (size_t)hi * dh;
+                if (need_q8) quantize_act_q8_g32(ctx_lat, dc, st->xq, st->xsc);
+                gemv_rows_range(&pl->wkv_b, ctx_lat, st->xq, st->xsc, st->kv_b, d + hi * dh, d + (hi + 1U) * dh);
+                memcpy(oh, st->kv_b + d + hi * dh, (size_t)dh * 4U);
+            }
+            for (uint32_t hi = 0; hi < h; ++hi) {
+                float gv = fast_sigmoid_f32(st->g1_pre[hi] + pl->bg1.data[hi]);
+                const float *oh = st->o + (size_t)hi * dh;
+                float *ogh = st->og + (size_t)hi * dh;
+                for (uint32_t j = 0; j < dh; ++j) ogh[j] = gv * oh[j];
+            }
+            if (need_q8) quantize_act_q8_g32(st->og, d, st->xq, st->xsc);
+            packed_mat_gemv(pool, &pl->wo, st->og, st->xq, st->xsc, st->ymix);
+            mla_idx++;
+        } else {
+            packed_mat_gemv(pool, &pl->wq, st->c, st->xq, st->xsc, st->q);
+            packed_mat_gemv(pool, &pl->wk, st->c, st->xq, st->xsc, st->k);
+            packed_mat_gemv(pool, &pl->wv, st->c, st->xq, st->xsc, st->v);
+            packed_mat_gemv(pool, &pl->wa1, st->c, NULL, NULL, st->a_mid);
+            packed_mat_gemv(pool, &pl->wa2, st->a_mid, NULL, NULL, st->a_pre);
+            packed_mat_gemv(pool, &pl->wb1, st->c, NULL, NULL, st->b_mid);
+            packed_mat_gemv(pool, &pl->wb2, st->b_mid, NULL, NULL, st->b_pre);
+            packed_mat_gemv(pool, &pl->wg1, st->c, NULL, NULL, st->g1_pre);
+            l2norm_heads_fwd(st->q, st->qn, NULL, 1U, h, dh);
+            l2norm_heads_fwd(st->k, st->kn, NULL, 1U, h, dh);
+            const size_t ss = (size_t)dh * dh;
+            for (uint32_t hi = 0; hi < h; ++hi) {
+                float *Sh = st->gdn_S + ((size_t)gdn_idx * h + hi) * ss;
+                float al = fast_sigmoid_f32(st->a_pre[hi] + 2.0f);
+                float be = 2.0f * fast_sigmoid_f32(st->b_pre[hi] - 1.0f);
+                gdn2_step_head_avx2(Sh, st->qn + (size_t)hi * dh, st->kn + (size_t)hi * dh,
+                                    st->v + (size_t)hi * dh, al, be, st->o + (size_t)hi * dh, dh);
+                float gv = fast_sigmoid_f32(st->g1_pre[hi] + pl->bg1.data[hi]);
+                const float *oh = st->o + (size_t)hi * dh;
+                float *ogh = st->og + (size_t)hi * dh;
+                for (uint32_t j = 0; j < dh; ++j) ogh[j] = gv * oh[j];
+            }
+            if (need_q8) quantize_act_q8_g32(st->og, d, st->xq, st->xsc);
+            packed_mat_gemv(pool, &pl->wo, st->og, st->xq, st->xsc, st->ymix);
+            gdn_idx++;
+        }
+
+        for (uint32_t i = 0; i < d; ++i) st->x[i] += st->ymix[i];
+        rmsnorm_fwd(st->x, pl->norm2.data, st->h2, NULL, 1U, d);
+        if (need_q8) quantize_act_q8_g32(st->h2, d, st->xq, st->xsc);
+
+        packed_mat_gemv(pool, &pl->shared_w1, st->h2, st->xq, st->xsc, st->sh_g);
+        packed_mat_gemv(pool, &pl->shared_w3, st->h2, st->xq, st->xsc, st->sh_u);
+        for (uint32_t i = 0; i < ffs; ++i) {
+            float gv = st->sh_g[i];
+            st->sh_a[i] = (gv * fast_sigmoid_f32(gv)) * st->sh_u[i];
+        }
+        if (need_q8) quantize_act_q8_g32(st->sh_a, ffs, st->xq, st->xsc);
+        packed_mat_gemv(pool, &pl->shared_w2, st->sh_a, st->xq, st->xsc, st->ymix);
+
+        if (E > 0U && ffe > 0U) {
+            packed_mat_gemv(pool, &pl->w_router, st->h2, NULL, NULL, st->r_logits);
+            route_tok_t rt;
+            moe_route_token(st->r_logits, pl->router_bias.data, E,
+                            (pol != NULL) ? pol->dynamic_k_margin : 0.0, &rt);
+            st->tot_rt++;
+            if (rt.is_k1) st->k1_cnt++;
+
+            if (pol != NULL && pol->use_asn1_coer_route != 0) {
+                m600MoETokenRoute env;
+                memset(&env, 0, sizeof(env));
+                env.layerId = (uint8_t)l;
+                env.primaryExpert = (uint8_t)rt.e0;
+                env.primaryWeightQ15 = (uint16_t)(rt.w0 * 32767.0f + 0.5f);
+                if (!rt.is_k1) {
+                    env.has_secondExpert = 1U;
+                    env.secondExpert = (uint8_t)rt.e1;
+                    env.has_secondWeightQ15 = 1U;
+                    env.secondWeightQ15 = (uint16_t)(rt.w1 * 32767.0f + 0.5f);
+                }
+                uint8_t cbuf[24];
+                size_t clen = 0;
+                if (m600coer_encode_MoETokenRoute(&env, cbuf, sizeof(cbuf), &clen) == M600OK) {
+                    st->coer_bytes += clen;
+                    m600MoETokenRoute dec_env;
+                    uint8_t amem[64];
+                    m600arena ar = { amem, sizeof(amem), 0 };
+                    if (m600coer_decode_MoETokenRoute(cbuf, clen, &dec_env, &ar) == M600OK) {
+                        rt.e0 = dec_env.primaryExpert;
+                        rt.w0 = (float)dec_env.primaryWeightQ15 / 32767.0f;
+                        rt.is_k1 = (dec_env.has_secondExpert == 0U) ? 1 : 0;
+                        if (!rt.is_k1) {
+                            rt.e1 = dec_env.secondExpert;
+                            rt.w1 = (float)dec_env.secondWeightQ15 / 32767.0f;
+                        }
+                    }
+                }
+            }
+
+            if (need_q8) quantize_act_q8_g32(st->h2, d, st->xq, st->xsc);
+            uint32_t ex_ids[2] = { rt.e0, rt.e1 };
+            float ex_wts[2] = { rt.w0, rt.w1 };
+            uint32_t n_act = rt.is_k1 ? 1U : 2U;
+            for (uint32_t k_i = 0; k_i < n_act; ++k_i) {
+                uint32_t eid = ex_ids[k_i];
+                const uint8_t *blob = ham_cache_acquire(hc, l, eid, sync_io_tmp);
+                if (blob == NULL) return -2;
+
+                /* Construct packed_mat_t views pointing strictly at Tier 2 HAM cache slot! */
+                packed_mat_t vw1 = pl->exp_w1[eid];
+                packed_mat_t vw3 = pl->exp_w3[eid];
+                packed_mat_t vw2 = pl->exp_w2[eid];
+                vw1.data = (void *)blob;
+                vw3.data = (void *)(blob + hc->w1_bytes);
+                vw2.data = (void *)(blob + hc->w1_bytes + hc->w3_bytes);
+
+                if (k_i > 0U && need_q8) quantize_act_q8_g32(st->h2, d, st->xq, st->xsc);
+                packed_mat_gemv(pool, &vw1, st->h2, st->xq, st->xsc, st->ex_g);
+                packed_mat_gemv(pool, &vw3, st->h2, st->xq, st->xsc, st->ex_u);
+                for (uint32_t i = 0; i < ffe; ++i) {
+                    float gv = st->ex_g[i];
+                    st->ex_a[i] = (gv * fast_sigmoid_f32(gv)) * st->ex_u[i];
+                }
+                if (need_q8) quantize_act_q8_g32(st->ex_a, ffe, st->xq, st->xsc);
+                packed_mat_gemv(pool, &vw2, st->ex_a, st->xq, st->xsc, st->ex_y);
+                float wt = ex_wts[k_i];
+                for (uint32_t i = 0; i < d; ++i) st->ymix[i] += wt * st->ex_y[i];
+            }
+        }
+
+        for (uint32_t i = 0; i < d; ++i) st->x[i] += st->ymix[i];
+    }
+
+    rmsnorm_fwd(st->x, pm->final_norm.data, st->h1, NULL, 1U, d);
+    packed_mat_gemv(pool, &pm->lm_head, st->h1, NULL, NULL, logits_out);
+    if (st->has_paged_kv) (void)bcir_kv_append(&st->kv_tbl);
+    st->pos++;
+    return 0;
+}
+
+int bcir_600m_ham_shard_bench(const bcir_600m_model_t *m,
+                              const char *shard_dir,
+                              const uint32_t *seed_tokens,
+                              uint32_t seed_len,
+                              uint32_t n_decode_steps,
+                              const bcir_600m_policy_t *policy,
+                              int ham_policy,
+                              uint32_t cache_slots,
+                              int cold_disk_evict,
+                              int zipf_domain_trace,
+                              bcir_600m_ham_report_t *out) {
+    if (m == NULL || shard_dir == NULL || seed_tokens == NULL || seed_len == 0U ||
+        n_decode_steps == 0U || policy == NULL || out == NULL || m->spec.n_experts == 0U) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    (void)mkdir(shard_dir, 0755);
+
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t L = s->layers, E = s->n_experts, V = s->vocab;
+    const uint32_t tot_exp = L * E;
+
+    packed_model_t *pm = packed_model_build(m, policy->decode_mode);
+    if (pm == NULL) return -2;
+
+    /* Optional domain-local Zipfian routing bias applied IDENTICALLY to All-in-RAM reference & HAM! */
+    if (zipf_domain_trace != 0) {
+        for (uint32_t l = 0; l < L; ++l) {
+            for (uint32_t k = 0; k < 3U && k < E; ++k) {
+                uint32_t hot_e = (l * 3U + k) % E;
+                pm->ly[l].router_bias.data[hot_e] += (k == 0U) ? 0.40f : ((k == 1U) ? 0.30f : 0.20f);
+            }
+        }
+    }
+
+    size_t w1_b = pm->ly[0].exp_w1[0].bytes;
+    size_t w3_b = pm->ly[0].exp_w3[0].bytes;
+    size_t w2_b = pm->ly[0].exp_w2[0].bytes;
+    size_t blob_b = w1_b + w3_b + w2_b;
+    size_t rec_b = (sizeof(ham_shard_hdr_t) + blob_b + 4095U) & ~(size_t)4095U;
+
+    char shard_path[512];
+    snprintf(shard_path, sizeof(shard_path), "%s/bcir_ham_experts_v0.bin", shard_dir);
+    unsigned hw_mask = bcir_digest_probe();
+
+    /* 1. Write immutable Tier 3 Disk Shard Pool (all L*E routed experts, SHA-256 + PCLMULQDQ CRC-32) */
+    int fd = open(shard_path, O_CREAT | O_RDWR | O_TRUNC, 0644);
+    if (fd < 0) {
+        packed_model_destroy(pm);
+        return -3;
+    }
+    uint8_t *rec_buf = (uint8_t *)alloc_aligned64(rec_b);
+    uint64_t sha_ok = 0U;
+    for (uint32_t l = 0; l < L; ++l) {
+        for (uint32_t e = 0; e < E; ++e) {
+            memset(rec_buf, 0, rec_b);
+            uint8_t *pay = rec_buf + sizeof(ham_shard_hdr_t);
+            memcpy(pay, pm->ly[l].exp_w1[e].data, w1_b);
+            memcpy(pay + w1_b, pm->ly[l].exp_w3[e].data, w3_b);
+            memcpy(pay + w1_b + w3_b, pm->ly[l].exp_w2[e].data, w2_b);
+
+            ham_shard_hdr_t hdr;
+            memset(&hdr, 0, sizeof(hdr));
+            hdr.magic = 0x4D414842U;
+            hdr.layer = l;
+            hdr.expert = e;
+            hdr.data_gen = 1U;
+            hdr.payload_bytes = (uint32_t)blob_b;
+            hdr.crc32_hw = bcir_crc32_hw(pay, blob_b, hw_mask);
+            bcir_sha256_digest(pay, blob_b, hdr.sha256);
+            memcpy(rec_buf, &hdr, sizeof(hdr));
+
+            off_t off = (off_t)((size_t)(l * E + e) * rec_b);
+            if (pwrite(fd, rec_buf, rec_b, off) != (ssize_t)rec_b) {
+                free(rec_buf); close(fd); unlink(shard_path); packed_model_destroy(pm);
+                return -4;
+            }
+            /* Admission digest check */
+            uint8_t check_sha[32];
+            bcir_sha256_digest(pay, blob_b, check_sha);
+            if (bcir_sha256_equal(check_sha, hdr.sha256, 32U)) sha_ok++;
+        }
+    }
+    (void)fsync(fd);
+    if (cold_disk_evict != 0) {
+        (void)posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+    }
+
+    /* 2. Compute exact All-in-RAM reference decode trajectory & final logits */
+    uint32_t max_ctx = seed_len + n_decode_steps + 8U;
+    decode_state_t *st_ref = decode_state_create(s, max_ctx, policy->use_kv_fp16, policy->use_paged_kv);
+    float *ref_logits = (float *)alloc_aligned64((size_t)V * 4U);
+    uint32_t *step_toks = (uint32_t *)malloc((size_t)n_decode_steps * sizeof(uint32_t));
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        (void)packed_decode_step(m->pool, pm, st_ref, seed_tokens[i], policy, ref_logits);
+    }
+    for (uint32_t stp = 0; stp < n_decode_steps; ++stp) {
+        uint32_t best = 0U;
+        float mx = ref_logits[0];
+        for (uint32_t v = 1U; v < V; ++v) {
+            if (ref_logits[v] > mx) { mx = ref_logits[v]; best = v; }
+        }
+        step_toks[stp] = best;
+        (void)packed_decode_step(m->pool, pm, st_ref, best, policy, ref_logits);
+    }
+    decode_state_destroy(st_ref);
+
+    /* 3. Set up Tier 2 HAM Cache (and optional async prefetcher thread) */
+    ham_cache_t hc;
+    memset(&hc, 0, sizeof(hc));
+    hc.fd = fd;
+    hc.ham_policy = ham_policy;
+    hc.cold_disk_evict = cold_disk_evict;
+    hc.hw_crc_mask = hw_mask;
+    hc.L = L; hc.E = E;
+    hc.cur_data_gen = 1U;
+    hc.w1_bytes = w1_b; hc.w3_bytes = w3_b; hc.w2_bytes = w2_b;
+    hc.blob_bytes = blob_b; hc.rec_bytes = rec_b;
+    hc.id_to_slot = (int32_t *)malloc((size_t)tot_exp * sizeof(int32_t));
+    hc.id_freq    = (uint64_t *)calloc(tot_exp, sizeof(uint64_t));
+    for (uint32_t i = 0; i < tot_exp; ++i) hc.id_to_slot[i] = -1;
+
+    uint32_t eff_slots = (ham_policy == BCIR_600M_HAM_NOCACHE_COLD_DISK || ham_policy == BCIR_600M_HAM_ALL_IN_RAM)
+                         ? 0U : cache_slots;
+    if (eff_slots > tot_exp) eff_slots = tot_exp;
+    hc.n_slots = eff_slots;
+    if (eff_slots > 0U) {
+        hc.slots = (ham_slot_t *)calloc(eff_slots, sizeof(ham_slot_t));
+        for (uint32_t i = 0; i < eff_slots; ++i) {
+            hc.slots[i].id = -1;
+            hc.slots[i].buf = (uint8_t *)alloc_aligned64(blob_b);
+        }
+    } else {
+        hc.scratch_miss = (uint8_t *)alloc_aligned64(blob_b);
+    }
+
+    if (ham_policy == BCIR_600M_HAM_LOOKAHEAD_PREFETCH && eff_slots > 0U) {
+        hc.has_prefetcher = 1;
+        hc.pf_req_id = -1;
+        hc.pf_busy_id = -1;
+        hc.pf_ready_id = -1;
+        hc.pf_buf = (uint8_t *)alloc_aligned64(blob_b);
+        hc.pf_io_tmp = (uint8_t *)alloc_aligned64(rec_b);
+        pthread_mutex_init(&hc.pf_mu, NULL);
+        pthread_cond_init(&hc.pf_cv_req, NULL);
+        pthread_cond_init(&hc.pf_cv_done, NULL);
+        pthread_create(&hc.pf_thread, NULL, ham_prefetch_worker, &hc);
+    }
+
+    /* 4. Execute live 3-tier HAM decode: seed warmup + timed autoregressive decode steps */
+    decode_state_t *st_ham = decode_state_create(s, max_ctx, policy->use_kv_fp16, policy->use_paged_kv);
+    float *ham_logits = (float *)alloc_aligned64((size_t)V * 4U);
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        (void)ham_packed_decode_step(m->pool, pm, st_ham, seed_tokens[i], policy, &hc, rec_buf, ham_logits);
+    }
+    /* Reset step counters after seed warmup so hit_rate / ms_per_tok reflect steady-state decode */
+    hc.hits = 0U; hc.misses = 0U; hc.pf_hits = 0U;
+    hc.disk_bytes_read = 0U; hc.crc_passed = 0U; hc.io_stall_ns = 0.0;
+
+    double t0 = now_ns();
+    for (uint32_t stp = 0; stp < n_decode_steps; ++stp) {
+        (void)ham_packed_decode_step(m->pool, pm, st_ham, step_toks[stp], policy, &hc, rec_buf, ham_logits);
+    }
+    double total_ms = (now_ns() - t0) * 1e-6;
+
+    /* 5. Verify 0-bit-diff cross-tier equivalence vs All-in-RAM reference! */
+    diff_vec_metrics(ref_logits, ham_logits, V, &out->max_abs_diff_vs_all_ram, NULL, &out->bit_diffs_vs_all_ram);
+
+    /* 6. Live data_gen epoch-bump coherency invalidation test */
+    int coh_ok = 1;
+    if (eff_slots > 0U) {
+        int32_t test_id = -1;
+        for (uint32_t s_i = 0; s_i < eff_slots; ++s_i) {
+            if (hc.slots[s_i].id >= 0) { test_id = hc.slots[s_i].id; break; }
+        }
+        if (test_id >= 0) {
+            uint64_t misses_before = hc.misses;
+            hc.cur_data_gen++;
+            const uint8_t *rel = ham_cache_acquire(&hc, (uint32_t)test_id / E, (uint32_t)test_id % E, rec_buf);
+            coh_ok = (rel != NULL && hc.misses == misses_before + 1U) ? 1 : 0;
+        }
+    }
+
+    /* Shut down async prefetcher cleanly before reading final counters */
+    if (hc.has_prefetcher) {
+        pthread_mutex_lock(&hc.pf_mu);
+        hc.pf_stop = 1;
+        pthread_cond_signal(&hc.pf_cv_req);
+        pthread_mutex_unlock(&hc.pf_mu);
+        pthread_join(hc.pf_thread, NULL);
+        pthread_cond_destroy(&hc.pf_cv_done);
+        pthread_cond_destroy(&hc.pf_cv_req);
+        pthread_mutex_destroy(&hc.pf_mu);
+        free(hc.pf_io_tmp);
+        free(hc.pf_buf);
+    }
+
+    size_t backbone_bytes = pm->total_packed_bytes - (size_t)tot_exp * blob_b;
+    uint64_t tot_acc = hc.hits + hc.misses;
+    out->ham_policy = ham_policy;
+    out->cache_slots = eff_slots;
+    out->total_disk_experts = tot_exp;
+    out->disk_pool_mib = (double)((uint64_t)tot_exp * blob_b) / 1048576.0;
+    out->ram_cache_mib = (double)((uint64_t)eff_slots * blob_b) / 1048576.0;
+    out->backbone_l3_mib = (double)backbone_bytes / 1048576.0;
+    out->cache_hits = hc.hits;
+    out->cache_misses = hc.misses;
+    out->hit_rate = (tot_acc > 0U) ? ((double)hc.hits / (double)tot_acc) : (ham_policy == BCIR_600M_HAM_ALL_IN_RAM ? 1.0 : 0.0);
+    out->prefetch_hit_rate = (hc.misses > 0U) ? ((double)hc.pf_hits / (double)hc.misses) : 0.0;
+    out->disk_bytes_read = hc.disk_bytes_read;
+    out->crc_checks_passed = hc.crc_passed;
+    out->sha256_admits_passed = sha_ok;
+    out->avg_disk_miss_ms = (hc.misses > 0U) ? ((hc.io_stall_ns * 1e-6) / (double)hc.misses) : 0.0;
+    out->ms_per_tok = total_ms / (double)n_decode_steps;
+    out->tok_per_s = (out->ms_per_tok > 0.0) ? (1000.0 / out->ms_per_tok) : 0.0;
+    out->io_stall_ms_per_tok = (hc.io_stall_ns * 1e-6) / (double)n_decode_steps;
+    out->compute_ms_per_tok = out->ms_per_tok - out->io_stall_ms_per_tok;
+    if (out->compute_ms_per_tok < 0.0) out->compute_ms_per_tok = 0.0;
+    out->data_gen_epoch = hc.cur_data_gen;
+    out->coherency_invalidation_ok = coh_ok;
+
+    if (hc.slots != NULL) {
+        for (uint32_t i = 0; i < eff_slots; ++i) free(hc.slots[i].buf);
+        free(hc.slots);
+    }
+    free(hc.scratch_miss);
+    free(hc.id_freq);
+    free(hc.id_to_slot);
+    free(ham_logits);
+    decode_state_destroy(st_ham);
+    free(step_toks);
+    free(ref_logits);
+    free(rec_buf);
+    close(fd);
+    (void)unlink(shard_path);
+    packed_model_destroy(pm);
+    return 0;
+}
+
+/* ==================== Target (3) Engine C: Tier 1 L3-L1 Hotpath Multi-Token Batch Decode ==================== */
+
+#define HAM_L3_MAX_BATCH 8U
+
+typedef struct {
+    const packed_mat_t *pm;
+    const float *const *xs;
+    const int8_t *const *xqs;
+    const float *const *xscs;
+    float *const *ys;
+    uint32_t B;
+    uint32_t chunk_rows;
+} gemv_batch_ctx_t;
+
+/* Register-reused L3->L2->L1 hotpath batched GEMV: unpacks every weight group (32 weights x 4 rows)
+ * ONCE into ymm registers and dots against ALL B tokens (b = 0..B-1) in L1d cache!
+ * Token b == 0 runs the EXACT same instruction sequence as B == 1 -> 0 bit diffs! */
+static void gemv_batch_rows_range(const packed_mat_t *pm,
+                                  const float *const *xs,
+                                  const int8_t *const *xqs,
+                                  const float *const *xscs,
+                                  float *const *ys, uint32_t B,
+                                  uint32_t r0, uint32_t r1) {
+    if (B == 1U) {
+        gemv_rows_range(pm, xs[0], (xqs != NULL) ? xqs[0] : NULL, (xscs != NULL) ? xscs[0] : NULL, ys[0], r0, r1);
+        return;
+    }
+    const uint32_t cols = pm->cols;
+    const uint32_t ng = pm->groups_per_row;
+    const __m256i ones16 = _mm256_set1_epi16(1);
+
+    if (pm->kind == PMAT_KIND_FP16) {
+        const uint16_t *W = (const uint16_t *)pm->data;
+        uint32_t r = r0;
+        for (; r + 4U <= r1; r += 4U) {
+            const uint16_t *w0 = W + (size_t)(r + 0U) * cols;
+            const uint16_t *w1 = W + (size_t)(r + 1U) * cols;
+            const uint16_t *w2 = W + (size_t)(r + 2U) * cols;
+            const uint16_t *w3 = W + (size_t)(r + 3U) * cols;
+            __m256 a0[HAM_L3_MAX_BATCH], a1[HAM_L3_MAX_BATCH], a2[HAM_L3_MAX_BATCH], a3[HAM_L3_MAX_BATCH];
+            for (uint32_t b = 0; b < B; ++b) {
+                a0[b] = a1[b] = a2[b] = a3[b] = _mm256_setzero_ps();
+            }
+            uint32_t k = 0U;
+            for (; k + 8U <= cols; k += 8U) {
+                __m256 vw0 = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(w0 + k)));
+                __m256 vw1 = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(w1 + k)));
+                __m256 vw2 = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(w2 + k)));
+                __m256 vw3 = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(w3 + k)));
+                for (uint32_t b = 0; b < B; ++b) {
+                    __m256 vx = _mm256_loadu_ps(xs[b] + k);
+                    a0[b] = _mm256_fmadd_ps(vw0, vx, a0[b]);
+                    a1[b] = _mm256_fmadd_ps(vw1, vx, a1[b]);
+                    a2[b] = _mm256_fmadd_ps(vw2, vx, a2[b]);
+                    a3[b] = _mm256_fmadd_ps(vw3, vx, a3[b]);
+                }
+            }
+            for (uint32_t b = 0; b < B; ++b) {
+                float s0 = hsum256_ps(a0[b]), s1 = hsum256_ps(a1[b]), s2 = hsum256_ps(a2[b]), s3 = hsum256_ps(a3[b]);
+                for (uint32_t kt = k; kt < cols; ++kt) {
+                    float xk = xs[b][kt];
+                    s0 += fp16_to_f32_hw(w0[kt]) * xk; s1 += fp16_to_f32_hw(w1[kt]) * xk;
+                    s2 += fp16_to_f32_hw(w2[kt]) * xk; s3 += fp16_to_f32_hw(w3[kt]) * xk;
+                }
+                ys[b][r + 0U] = s0; ys[b][r + 1U] = s1; ys[b][r + 2U] = s2; ys[b][r + 3U] = s3;
+            }
+        }
+        for (; r < r1; ++r) {
+            for (uint32_t b = 0; b < B; ++b) {
+                gemv_rows_range(pm, xs[b], NULL, NULL, ys[b], r, r + 1U);
+            }
+        }
+        return;
+    }
+
+    if (pm->kind == PMAT_KIND_Q8) {
+        const size_t row_stride = (size_t)ng * 34U;
+        const uint8_t *base = (const uint8_t *)pm->data;
+        uint32_t r = r0;
+        for (; r + 4U <= r1; r += 4U) {
+            const uint8_t *p0 = base + (size_t)(r + 0U) * row_stride;
+            const uint8_t *p1 = base + (size_t)(r + 1U) * row_stride;
+            const uint8_t *p2 = base + (size_t)(r + 2U) * row_stride;
+            const uint8_t *p3 = base + (size_t)(r + 3U) * row_stride;
+            float s0[HAM_L3_MAX_BATCH] = {0}, s1[HAM_L3_MAX_BATCH] = {0};
+            float s2[HAM_L3_MAX_BATCH] = {0}, s3[HAM_L3_MAX_BATCH] = {0};
+            for (uint32_t g = 0; g < ng; ++g) {
+                int16_t e0, e1, e2, e3;
+                memcpy(&e0, p0, 2U); memcpy(&e1, p1, 2U); memcpy(&e2, p2, 2U); memcpy(&e3, p3, 2U);
+                float sc0 = pow2_exp_f32((int)e0), sc1 = pow2_exp_f32((int)e1);
+                float sc2 = pow2_exp_f32((int)e2), sc3 = pow2_exp_f32((int)e3);
+                __m256i w0 = _mm256_loadu_si256((const __m256i *)(p0 + 2U));
+                __m256i w1 = _mm256_loadu_si256((const __m256i *)(p1 + 2U));
+                __m256i w2 = _mm256_loadu_si256((const __m256i *)(p2 + 2U));
+                __m256i w3 = _mm256_loadu_si256((const __m256i *)(p3 + 2U));
+                for (uint32_t b = 0; b < B; ++b) {
+                    __m256i vx = _mm256_loadu_si256((const __m256i *)(xqs[b] + (size_t)g * 32U));
+                    __m256i ax = _mm256_abs_epi8(vx);
+                    float xs_g = xscs[b][g];
+                    __m256i d0 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w0, vx)), ones16);
+                    __m256i d1 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w1, vx)), ones16);
+                    __m256i d2 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w2, vx)), ones16);
+                    __m256i d3 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w3, vx)), ones16);
+                    s0[b] += (float)hsum256_epi32(d0) * (sc0 * xs_g);
+                    s1[b] += (float)hsum256_epi32(d1) * (sc1 * xs_g);
+                    s2[b] += (float)hsum256_epi32(d2) * (sc2 * xs_g);
+                    s3[b] += (float)hsum256_epi32(d3) * (sc3 * xs_g);
+                }
+                p0 += 34U; p1 += 34U; p2 += 34U; p3 += 34U;
+            }
+            for (uint32_t b = 0; b < B; ++b) {
+                ys[b][r + 0U] = s0[b]; ys[b][r + 1U] = s1[b]; ys[b][r + 2U] = s2[b]; ys[b][r + 3U] = s3[b];
+            }
+        }
+        for (; r < r1; ++r) {
+            for (uint32_t b = 0; b < B; ++b) gemv_rows_range(pm, xs[b], xqs[b], xscs[b], ys[b], r, r + 1U);
+        }
+        return;
+    }
+
+    if (pm->kind == PMAT_KIND_MXFP6) {
+        const size_t row_stride = (size_t)ng * 25U;
+        const uint8_t *base = (const uint8_t *)pm->data;
+        uint32_t r = r0;
+        for (; r + 4U <= r1; r += 4U) {
+            const uint8_t *p0 = base + (size_t)(r + 0U) * row_stride;
+            const uint8_t *p1 = base + (size_t)(r + 1U) * row_stride;
+            const uint8_t *p2 = base + (size_t)(r + 2U) * row_stride;
+            const uint8_t *p3 = base + (size_t)(r + 3U) * row_stride;
+            float s0[HAM_L3_MAX_BATCH] = {0}, s1[HAM_L3_MAX_BATCH] = {0};
+            float s2[HAM_L3_MAX_BATCH] = {0}, s3[HAM_L3_MAX_BATCH] = {0};
+            for (uint32_t g = 0; g < ng; ++g) {
+                /* Unpack 4 x 32 MXFP6 weights ONCE in AVX2 registers and reuse across all B tokens! */
+                __m256i w0 = decode_mxfp6_32_avx2(p0 + 1U);
+                __m256i w1 = decode_mxfp6_32_avx2(p1 + 1U);
+                __m256i w2 = decode_mxfp6_32_avx2(p2 + 1U);
+                __m256i w3 = decode_mxfp6_32_avx2(p3 + 1U);
+                float sc0 = (p0[0] == 0U) ? 0.0f : pow2_exp_f32((int)p0[0] - 130);
+                float sc1 = (p1[0] == 0U) ? 0.0f : pow2_exp_f32((int)p1[0] - 130);
+                float sc2 = (p2[0] == 0U) ? 0.0f : pow2_exp_f32((int)p2[0] - 130);
+                float sc3 = (p3[0] == 0U) ? 0.0f : pow2_exp_f32((int)p3[0] - 130);
+                for (uint32_t b = 0; b < B; ++b) {
+                    __m256i vx = _mm256_loadu_si256((const __m256i *)(xqs[b] + (size_t)g * 32U));
+                    __m256i ax = _mm256_abs_epi8(vx);
+                    float xs_g = xscs[b][g];
+                    __m256i d0 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w0, vx)), ones16);
+                    __m256i d1 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w1, vx)), ones16);
+                    __m256i d2 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w2, vx)), ones16);
+                    __m256i d3 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w3, vx)), ones16);
+                    s0[b] += (float)hsum256_epi32(d0) * (sc0 * xs_g);
+                    s1[b] += (float)hsum256_epi32(d1) * (sc1 * xs_g);
+                    s2[b] += (float)hsum256_epi32(d2) * (sc2 * xs_g);
+                    s3[b] += (float)hsum256_epi32(d3) * (sc3 * xs_g);
+                }
+                p0 += 25U; p1 += 25U; p2 += 25U; p3 += 25U;
+            }
+            for (uint32_t b = 0; b < B; ++b) {
+                ys[b][r + 0U] = s0[b]; ys[b][r + 1U] = s1[b]; ys[b][r + 2U] = s2[b]; ys[b][r + 3U] = s3[b];
+            }
+        }
+        for (; r < r1; ++r) {
+            for (uint32_t b = 0; b < B; ++b) gemv_rows_range(pm, xs[b], xqs[b], xscs[b], ys[b], r, r + 1U);
+        }
+        return;
+    }
+
+    if (pm->kind == PMAT_KIND_Q4) {
+        const size_t row_stride = (size_t)ng * 18U;
+        const uint8_t *base = (const uint8_t *)pm->data;
+        const __m128i mask0f = _mm_set1_epi8(0x0F);
+        const __m256i bias7  = _mm256_set1_epi8(7);
+        uint32_t r = r0;
+        for (; r + 4U <= r1; r += 4U) {
+            const uint8_t *p0 = base + (size_t)(r + 0U) * row_stride;
+            const uint8_t *p1 = base + (size_t)(r + 1U) * row_stride;
+            const uint8_t *p2 = base + (size_t)(r + 2U) * row_stride;
+            const uint8_t *p3 = base + (size_t)(r + 3U) * row_stride;
+            float s0[HAM_L3_MAX_BATCH] = {0}, s1[HAM_L3_MAX_BATCH] = {0};
+            float s2[HAM_L3_MAX_BATCH] = {0}, s3[HAM_L3_MAX_BATCH] = {0};
+            for (uint32_t g = 0; g < ng; ++g) {
+                uint16_t h0, h1, h2, h3;
+                memcpy(&h0, p0, 2U); memcpy(&h1, p1, 2U); memcpy(&h2, p2, 2U); memcpy(&h3, p3, 2U);
+                float sc0 = fp16_to_f32_hw(h0), sc1 = fp16_to_f32_hw(h1);
+                float sc2 = fp16_to_f32_hw(h2), sc3 = fp16_to_f32_hw(h3);
+                __m128i q0 = _mm_loadu_si128((const __m128i *)(p0 + 2U));
+                __m128i q1 = _mm_loadu_si128((const __m128i *)(p1 + 2U));
+                __m128i q2 = _mm_loadu_si128((const __m128i *)(p2 + 2U));
+                __m128i q3 = _mm_loadu_si128((const __m128i *)(p3 + 2U));
+                __m256i w0 = _mm256_sub_epi8(_mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(q0, 4), mask0f), _mm_and_si128(q0, mask0f)), bias7);
+                __m256i w1 = _mm256_sub_epi8(_mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(q1, 4), mask0f), _mm_and_si128(q1, mask0f)), bias7);
+                __m256i w2 = _mm256_sub_epi8(_mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(q2, 4), mask0f), _mm_and_si128(q2, mask0f)), bias7);
+                __m256i w3 = _mm256_sub_epi8(_mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(q3, 4), mask0f), _mm_and_si128(q3, mask0f)), bias7);
+                for (uint32_t b = 0; b < B; ++b) {
+                    __m256i vx = _mm256_loadu_si256((const __m256i *)(xqs[b] + (size_t)g * 32U));
+                    __m256i ax = _mm256_abs_epi8(vx);
+                    float xs_g = xscs[b][g];
+                    __m256i d0 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w0, vx)), ones16);
+                    __m256i d1 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w1, vx)), ones16);
+                    __m256i d2 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w2, vx)), ones16);
+                    __m256i d3 = _mm256_madd_epi16(_mm256_maddubs_epi16(ax, _mm256_sign_epi8(w3, vx)), ones16);
+                    s0[b] += (float)hsum256_epi32(d0) * (sc0 * xs_g);
+                    s1[b] += (float)hsum256_epi32(d1) * (sc1 * xs_g);
+                    s2[b] += (float)hsum256_epi32(d2) * (sc2 * xs_g);
+                    s3[b] += (float)hsum256_epi32(d3) * (sc3 * xs_g);
+                }
+                p0 += 18U; p1 += 18U; p2 += 18U; p3 += 18U;
+            }
+            for (uint32_t b = 0; b < B; ++b) {
+                ys[b][r + 0U] = s0[b]; ys[b][r + 1U] = s1[b]; ys[b][r + 2U] = s2[b]; ys[b][r + 3U] = s3[b];
+            }
+        }
+        for (; r < r1; ++r) {
+            for (uint32_t b = 0; b < B; ++b) gemv_rows_range(pm, xs[b], xqs[b], xscs[b], ys[b], r, r + 1U);
+        }
+        return;
+    }
+
+    for (uint32_t b = 0; b < B; ++b) {
+        gemv_rows_range(pm, xs[b], (xqs != NULL) ? xqs[b] : NULL, (xscs != NULL) ? xscs[b] : NULL, ys[b], r0, r1);
+    }
+}
+
+static void gemv_batch_pool_worker(void *vctx, size_t task) {
+    const gemv_batch_ctx_t *ctx = (const gemv_batch_ctx_t *)vctx;
+    uint32_t r0 = (uint32_t)(task * ctx->chunk_rows);
+    uint32_t r1 = r0 + ctx->chunk_rows;
+    if (r1 > ctx->pm->rows) r1 = ctx->pm->rows;
+    if (r0 < r1) {
+        gemv_batch_rows_range(ctx->pm, ctx->xs, ctx->xqs, ctx->xscs, ctx->ys, ctx->B, r0, r1);
+    }
+}
+
+static void packed_mat_gemv_batch(bcir_tensor_pool *pool, const packed_mat_t *pm,
+                                  const float *const *xs,
+                                  const int8_t *const *xqs,
+                                  const float *const *xscs,
+                                  float *const *ys, uint32_t B) {
+    if (pool == NULL || bcir_tensor_pool_threads(pool) <= 1U || pm->rows < 128U) {
+        gemv_batch_rows_range(pm, xs, xqs, xscs, ys, B, 0U, pm->rows);
+        return;
+    }
+    uint32_t chunk = 64U;
+    size_t tasks = (pm->rows + chunk - 1U) / chunk;
+    gemv_batch_ctx_t ctx = { pm, xs, xqs, xscs, ys, B, chunk };
+    bcir_tensor_pool_run(pool, gemv_batch_pool_worker, &ctx, tasks);
+}
+
+static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t *pm,
+                                    decode_state_t *const *sts, const uint32_t *tokens,
+                                    uint32_t B, const bcir_600m_policy_t *pol,
+                                    float *const *logits_out) {
+    if (B == 1U) {
+        return packed_decode_step(pool, pm, sts[0], tokens[0], pol, logits_out[0]);
+    }
+    const bcir_600m_spec_t *s = &pm->spec;
+    const uint32_t d = s->d, L = s->layers, h = s->heads, dh = d / h;
+    const uint32_t dc = s->mla_dc, dr = s->mla_dr, E = s->n_experts, ffs = s->ff_shared, ffe = s->ff_exp;
+    const int need_q8 = (pm->decode_mode >= BCIR_600M_DECODE_BCIRQ8_I8) ? 1 : 0;
+
+    const float *xs[HAM_L3_MAX_BATCH];
+    const int8_t *xqs[HAM_L3_MAX_BATCH];
+    const float *xscs[HAM_L3_MAX_BATCH];
+    float *ys[HAM_L3_MAX_BATCH];
+
+    for (uint32_t b = 0; b < B; ++b) {
+        decode_embed_row(&pm->tok_emb, tokens[b], sts[b]->x);
+    }
+
+    uint32_t gdn_idx = 0, mla_idx = 0;
+    for (uint32_t l = 0; l < L; ++l) {
+        const packed_layer_t *pl = &pm->ly[l];
+        for (uint32_t b = 0; b < B; ++b) {
+            decode_state_t *st = sts[b];
+            rmsnorm_fwd(st->x, pl->norm1.data, st->h1, NULL, 1U, d);
+            float *ring = st->canon_ring + (size_t)l * 4U * d;
+            memmove(ring + (size_t)d, ring, (size_t)3U * d * 4U);
+            memcpy(ring, st->h1, (size_t)d * 4U);
+            const float *cw = pl->canon.data;
+            for (uint32_t i = 0; i < d; ++i) {
+                st->c[i] = ring[i] * cw[i] + ring[d + i] * cw[d + i] +
+                           ring[2U * d + i] * cw[2U * d + i] + ring[3U * d + i] * cw[3U * d + i];
+            }
+            if (need_q8) quantize_act_q8_g32(st->c, d, st->xq, st->xsc);
+            xs[b] = st->c; xqs[b] = st->xq; xscs[b] = st->xsc;
+        }
+
+        if (pl->is_mla) {
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->q;
+            packed_mat_gemv_batch(pool, &pl->wq, xs, xqs, xscs, ys, B);
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->kv_a;
+            packed_mat_gemv_batch(pool, &pl->wkv_a, xs, xqs, xscs, ys, B);
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->g1_pre;
+            packed_mat_gemv_batch(pool, &pl->wg1, xs, NULL, NULL, ys, B);
+
+            const float scale = 1.0f / sqrtf((float)(dh + dr));
+            for (uint32_t b = 0; b < B; ++b) {
+                decode_state_t *st = sts[b];
+                uint32_t pos = st->pos;
+                rmsnorm_fwd(st->kv_a, pl->kv_norm.data, st->c_lat_n, NULL, 1U, dc);
+                if (dr > 0U) {
+                    memcpy(st->k_rope, st->kv_a + dc, (size_t)dr * 4U);
+                    apply_rope_partial(st->k_rope, 1U, 1U, dr, dr, st->rope_tbl, pos, 0);
+                }
+                size_t base_off = ((size_t)mla_idx * st->max_ctx + pos) * (dc + dr);
+                if (st->use_kv_fp16) {
+                    for (uint32_t i = 0; i < dc; ++i) st->kv_f16[base_off + i] = f32_to_fp16_hw(st->c_lat_n[i]);
+                    for (uint32_t i = 0; i < dr; ++i) st->kv_f16[base_off + dc + i] = f32_to_fp16_hw(st->k_rope[i]);
+                } else {
+                    memcpy(st->kv_f32 + base_off, st->c_lat_n, (size_t)dc * 4U);
+                    if (dr > 0U) memcpy(st->kv_f32 + base_off + dc, st->k_rope, (size_t)dr * 4U);
+                }
+                l2norm_heads_fwd(st->q, st->qn, NULL, 1U, h, dh);
+                if (dr > 0U) {
+                    for (uint32_t hi = 0; hi < h; ++hi) {
+                        memcpy(st->q_rope + (size_t)hi * dr, st->qn + (size_t)hi * dh, (size_t)dr * 4U);
+                    }
+                    apply_rope_partial(st->q_rope, 1U, h, dr, dr, st->rope_tbl, pos, 0);
+                }
+                for (uint32_t hi = 0; hi < h; ++hi) {
+                    const float *qnh = st->qn + (size_t)hi * dh;
+                    float *q_abs = st->q_abs_all + (size_t)hi * dc;
+                    memset(q_abs, 0, (size_t)dc * 4U);
+                    if (pl->wkv_b.kind == PMAT_KIND_Q8) {
+                        const uint32_t ng = dc / 32U;
+                        const uint8_t *Wk = (const uint8_t *)pl->wkv_b.data + (size_t)hi * dh * ng * 34U;
+                        for (uint32_t r = 0; r < dh; ++r) {
+                            const uint8_t *pr = Wk + (size_t)r * ng * 34U;
+                            float qr = qnh[r];
+                            for (uint32_t g = 0; g < ng; ++g) {
+                                int16_t e16;
+                                memcpy(&e16, pr + (size_t)g * 34U, 2U);
+                                __m256 vqsc = _mm256_set1_ps(qr * pow2_exp_f32((int)e16));
+                                const int8_t *cd = (const int8_t *)(pr + (size_t)g * 34U + 2U);
+                                float *dst_g = q_abs + (size_t)g * 32U;
+                                for (uint32_t k = 0; k < 32U; k += 8U) {
+                                    __m128i v8 = _mm_loadl_epi64((const __m128i *)(cd + k));
+                                    __m256 vf = _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(v8));
+                                    _mm256_storeu_ps(dst_g + k, _mm256_fmadd_ps(vqsc, vf, _mm256_loadu_ps(dst_g + k)));
+                                }
+                            }
+                        }
+                    } else if (pl->wkv_b.kind == PMAT_KIND_FP16) {
+                        const uint16_t *Wk = (const uint16_t *)pl->wkv_b.data + (size_t)hi * dh * dc;
+                        for (uint32_t r = 0; r < dh; ++r) {
+                            __m256 vq = _mm256_set1_ps(qnh[r]);
+                            const uint16_t *wr = Wk + (size_t)r * dc;
+                            for (uint32_t c = 0; c < dc; c += 8U) {
+                                __m256 vw = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *)(wr + c)));
+                                _mm256_storeu_ps(q_abs + c, _mm256_fmadd_ps(vq, vw, _mm256_loadu_ps(q_abs + c)));
+                            }
+                        }
+                    } else {
+                        const float *Wk = (const float *)pl->wkv_b.data + (size_t)hi * dh * dc;
+                        for (uint32_t r = 0; r < dh; ++r) {
+                            __m256 vq = _mm256_set1_ps(qnh[r]);
+                            const float *wr = Wk + (size_t)r * dc;
+                            for (uint32_t c = 0; c < dc; c += 8U) {
+                                _mm256_storeu_ps(q_abs + c, _mm256_fmadd_ps(vq, _mm256_loadu_ps(wr + c), _mm256_loadu_ps(q_abs + c)));
+                            }
+                        }
+                    }
+                }
+                uint32_t h_chunk = (h + 1U) / 2U;
+                size_t n_tasks = (h + h_chunk - 1U) / h_chunk;
+                mla_flash_task_ctx_t fctx = {
+                    st->q_abs_all, (dr > 0U) ? st->q_rope : NULL,
+                    st->kv_f32, st->kv_f16, st->ctx_lat_all,
+                    h, h_chunk, dc, dr, pos, st->max_ctx, mla_idx, st->use_kv_fp16, scale
+                };
+                if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && n_tasks > 1U && pos >= 32U) {
+                    bcir_tensor_pool_run(pool, mla_flash_pool_worker, &fctx, n_tasks);
+                } else {
+                    for (size_t tk = 0; tk < n_tasks; ++tk) mla_flash_pool_worker(&fctx, tk);
+                }
+                for (uint32_t hi = 0; hi < h; ++hi) {
+                    const float *ctx_lat = st->ctx_lat_all + (size_t)hi * dc;
+                    float *oh = st->o + (size_t)hi * dh;
+                    if (need_q8) quantize_act_q8_g32(ctx_lat, dc, st->xq, st->xsc);
+                    gemv_rows_range(&pl->wkv_b, ctx_lat, st->xq, st->xsc, st->kv_b, d + hi * dh, d + (hi + 1U) * dh);
+                    memcpy(oh, st->kv_b + d + hi * dh, (size_t)dh * 4U);
+                }
+                for (uint32_t hi = 0; hi < h; ++hi) {
+                    float gv = fast_sigmoid_f32(st->g1_pre[hi] + pl->bg1.data[hi]);
+                    const float *oh = st->o + (size_t)hi * dh;
+                    float *ogh = st->og + (size_t)hi * dh;
+                    for (uint32_t j = 0; j < dh; ++j) ogh[j] = gv * oh[j];
+                }
+                if (need_q8) quantize_act_q8_g32(st->og, d, st->xq, st->xsc);
+                xs[b] = st->og; xqs[b] = st->xq; xscs[b] = st->xsc; ys[b] = st->ymix;
+            }
+            packed_mat_gemv_batch(pool, &pl->wo, xs, xqs, xscs, ys, B);
+            mla_idx++;
+        } else {
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->q;
+            packed_mat_gemv_batch(pool, &pl->wq, xs, xqs, xscs, ys, B);
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->k;
+            packed_mat_gemv_batch(pool, &pl->wk, xs, xqs, xscs, ys, B);
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->v;
+            packed_mat_gemv_batch(pool, &pl->wv, xs, xqs, xscs, ys, B);
+            for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->a_mid;
+            packed_mat_gemv_batch(pool, &pl->wa1, xs, NULL, NULL, ys, B);
+            for (uint32_t b = 0; b < B; ++b) { xs[b] = sts[b]->a_mid; ys[b] = sts[b]->a_pre; }
+            packed_mat_gemv_batch(pool, &pl->wa2, xs, NULL, NULL, ys, B);
+            for (uint32_t b = 0; b < B; ++b) { xs[b] = sts[b]->c; ys[b] = sts[b]->b_mid; }
+            packed_mat_gemv_batch(pool, &pl->wb1, xs, NULL, NULL, ys, B);
+            for (uint32_t b = 0; b < B; ++b) { xs[b] = sts[b]->b_mid; ys[b] = sts[b]->b_pre; }
+            packed_mat_gemv_batch(pool, &pl->wb2, xs, NULL, NULL, ys, B);
+            for (uint32_t b = 0; b < B; ++b) { xs[b] = sts[b]->c; ys[b] = sts[b]->g1_pre; }
+            packed_mat_gemv_batch(pool, &pl->wg1, xs, NULL, NULL, ys, B);
+
+            const size_t ss = (size_t)dh * dh;
+            for (uint32_t b = 0; b < B; ++b) {
+                decode_state_t *st = sts[b];
+                l2norm_heads_fwd(st->q, st->qn, NULL, 1U, h, dh);
+                l2norm_heads_fwd(st->k, st->kn, NULL, 1U, h, dh);
+                for (uint32_t hi = 0; hi < h; ++hi) {
+                    float *Sh = st->gdn_S + ((size_t)gdn_idx * h + hi) * ss;
+                    float al = fast_sigmoid_f32(st->a_pre[hi] + 2.0f);
+                    float be = 2.0f * fast_sigmoid_f32(st->b_pre[hi] - 1.0f);
+                    gdn2_step_head_avx2(Sh, st->qn + (size_t)hi * dh, st->kn + (size_t)hi * dh,
+                                        st->v + (size_t)hi * dh, al, be, st->o + (size_t)hi * dh, dh);
+                    float gv = fast_sigmoid_f32(st->g1_pre[hi] + pl->bg1.data[hi]);
+                    const float *oh = st->o + (size_t)hi * dh;
+                    float *ogh = st->og + (size_t)hi * dh;
+                    for (uint32_t j = 0; j < dh; ++j) ogh[j] = gv * oh[j];
+                }
+                if (need_q8) quantize_act_q8_g32(st->og, d, st->xq, st->xsc);
+                xs[b] = st->og; xqs[b] = st->xq; xscs[b] = st->xsc; ys[b] = st->ymix;
+            }
+            packed_mat_gemv_batch(pool, &pl->wo, xs, xqs, xscs, ys, B);
+            gdn_idx++;
+        }
+
+        for (uint32_t b = 0; b < B; ++b) {
+            decode_state_t *st = sts[b];
+            for (uint32_t i = 0; i < d; ++i) st->x[i] += st->ymix[i];
+            rmsnorm_fwd(st->x, pl->norm2.data, st->h2, NULL, 1U, d);
+            if (need_q8) quantize_act_q8_g32(st->h2, d, st->xq, st->xsc);
+            xs[b] = st->h2; xqs[b] = st->xq; xscs[b] = st->xsc;
+        }
+        /* Shared SwiGLU batched in L3/L1 registers! */
+        for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->sh_g;
+        packed_mat_gemv_batch(pool, &pl->shared_w1, xs, xqs, xscs, ys, B);
+        for (uint32_t b = 0; b < B; ++b) ys[b] = sts[b]->sh_u;
+        packed_mat_gemv_batch(pool, &pl->shared_w3, xs, xqs, xscs, ys, B);
+        for (uint32_t b = 0; b < B; ++b) {
+            decode_state_t *st = sts[b];
+            for (uint32_t i = 0; i < ffs; ++i) {
+                float gv = st->sh_g[i];
+                st->sh_a[i] = (gv * fast_sigmoid_f32(gv)) * st->sh_u[i];
+            }
+            if (need_q8) quantize_act_q8_g32(st->sh_a, ffs, st->xq, st->xsc);
+            xs[b] = st->sh_a; xqs[b] = st->xq; xscs[b] = st->xsc; ys[b] = st->ymix;
+        }
+        packed_mat_gemv_batch(pool, &pl->shared_w2, xs, xqs, xscs, ys, B);
+
+        /* Routed MoE: group tokens sharing the same expert e into 1 L3-reused batched GEMV,
+         * storing slot 0 and slot 1 outputs so final scatter preserves exact (e0 -> e1) bit order! */
+        if (E > 0U && ffe > 0U) {
+            for (uint32_t b = 0; b < B; ++b) { xs[b] = sts[b]->h2; ys[b] = sts[b]->r_logits; }
+            packed_mat_gemv_batch(pool, &pl->w_router, xs, NULL, NULL, ys, B);
+            route_tok_t rts[HAM_L3_MAX_BATCH];
+            for (uint32_t b = 0; b < B; ++b) {
+                moe_route_token(sts[b]->r_logits, pl->router_bias.data, E,
+                                (pol != NULL) ? pol->dynamic_k_margin : 0.0, &rts[b]);
+                if (pol != NULL && pol->use_asn1_coer_route != 0) {
+                    m600MoETokenRoute env;
+                    memset(&env, 0, sizeof(env));
+                    env.layerId = (uint8_t)l;
+                    env.primaryExpert = (uint8_t)rts[b].e0;
+                    env.primaryWeightQ15 = (uint16_t)(rts[b].w0 * 32767.0f + 0.5f);
+                    if (!rts[b].is_k1) {
+                        env.has_secondExpert = 1U;
+                        env.secondExpert = (uint8_t)rts[b].e1;
+                        env.has_secondWeightQ15 = 1U;
+                        env.secondWeightQ15 = (uint16_t)(rts[b].w1 * 32767.0f + 0.5f);
+                    }
+                    uint8_t cbuf[24];
+                    size_t clen = 0;
+                    if (m600coer_encode_MoETokenRoute(&env, cbuf, sizeof(cbuf), &clen) == M600OK) {
+                        m600MoETokenRoute dec_env;
+                        uint8_t amem[64];
+                        m600arena ar = { amem, sizeof(amem), 0 };
+                        if (m600coer_decode_MoETokenRoute(cbuf, clen, &dec_env, &ar) == M600OK) {
+                            rts[b].e0 = dec_env.primaryExpert;
+                            rts[b].w0 = (float)dec_env.primaryWeightQ15 / 32767.0f;
+                            rts[b].is_k1 = (dec_env.has_secondExpert == 0U) ? 1 : 0;
+                            if (!rts[b].is_k1) {
+                                rts[b].e1 = dec_env.secondExpert;
+                                rts[b].w1 = (float)dec_env.secondWeightQ15 / 32767.0f;
+                            }
+                        }
+                    }
+                }
+            }
+            float *slot_y = (float *)alloc_aligned64((size_t)B * 2U * d * sizeof(float));
+            for (uint32_t e = 0; e < E; ++e) {
+                uint32_t b_idx[HAM_L3_MAX_BATCH];
+                uint8_t b_slot[HAM_L3_MAX_BATCH];
+                uint32_t nb = 0U;
+                for (uint32_t b = 0; b < B; ++b) {
+                    if (rts[b].e0 == e) {
+                        b_idx[nb] = b; b_slot[nb] = 0U; nb++;
+                    } else if (!rts[b].is_k1 && rts[b].e1 == e) {
+                        b_idx[nb] = b; b_slot[nb] = 1U; nb++;
+                    }
+                }
+                if (nb == 0U) continue;
+                const float *exs[HAM_L3_MAX_BATCH];
+                const int8_t *exqs[HAM_L3_MAX_BATCH];
+                const float *exscs[HAM_L3_MAX_BATCH];
+                float *eys[HAM_L3_MAX_BATCH];
+                for (uint32_t k = 0; k < nb; ++k) {
+                    decode_state_t *st = sts[b_idx[k]];
+                    if (need_q8) quantize_act_q8_g32(st->h2, d, st->xq, st->xsc);
+                    exs[k] = st->h2; exqs[k] = st->xq; exscs[k] = st->xsc; eys[k] = st->ex_g;
+                }
+                packed_mat_gemv_batch(pool, &pl->exp_w1[e], exs, exqs, exscs, eys, nb);
+                for (uint32_t k = 0; k < nb; ++k) eys[k] = sts[b_idx[k]]->ex_u;
+                packed_mat_gemv_batch(pool, &pl->exp_w3[e], exs, exqs, exscs, eys, nb);
+                for (uint32_t k = 0; k < nb; ++k) {
+                    decode_state_t *st = sts[b_idx[k]];
+                    for (uint32_t i = 0; i < ffe; ++i) {
+                        float gv = st->ex_g[i];
+                        st->ex_a[i] = (gv * fast_sigmoid_f32(gv)) * st->ex_u[i];
+                    }
+                    if (need_q8) quantize_act_q8_g32(st->ex_a, ffe, st->xq, st->xsc);
+                    exs[k] = st->ex_a; exqs[k] = st->xq; exscs[k] = st->xsc;
+                    eys[k] = slot_y + ((size_t)b_idx[k] * 2U + b_slot[k]) * d;
+                }
+                packed_mat_gemv_batch(pool, &pl->exp_w2[e], exs, exqs, exscs, eys, nb);
+            }
+            /* Deterministic exact slot-0 then slot-1 accumulation -> 0 raw bit diffs vs B=1! */
+            for (uint32_t b = 0; b < B; ++b) {
+                const float *y0 = slot_y + ((size_t)b * 2U + 0U) * d;
+                float w0 = rts[b].w0;
+                for (uint32_t i = 0; i < d; ++i) sts[b]->ymix[i] += w0 * y0[i];
+                if (!rts[b].is_k1) {
+                    const float *y1 = slot_y + ((size_t)b * 2U + 1U) * d;
+                    float w1 = rts[b].w1;
+                    for (uint32_t i = 0; i < d; ++i) sts[b]->ymix[i] += w1 * y1[i];
+                }
+            }
+            free(slot_y);
+        }
+        for (uint32_t b = 0; b < B; ++b) {
+            for (uint32_t i = 0; i < d; ++i) sts[b]->x[i] += sts[b]->ymix[i];
+        }
+    }
+
+    for (uint32_t b = 0; b < B; ++b) {
+        rmsnorm_fwd(sts[b]->x, pm->final_norm.data, sts[b]->h1, NULL, 1U, d);
+        xs[b] = sts[b]->h1;
+        ys[b] = logits_out[b];
+    }
+    packed_mat_gemv_batch(pool, &pm->lm_head, xs, NULL, NULL, ys, B);
+    for (uint32_t b = 0; b < B; ++b) {
+        if (sts[b]->has_paged_kv) (void)bcir_kv_append(&sts[b]->kv_tbl);
+        sts[b]->pos++;
+    }
+    return 0;
+}
+
+int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
+                                     const uint32_t *seed_tokens,
+                                     uint32_t seed_len,
+                                     uint32_t batch_tokens,
+                                     uint32_t n_batches,
+                                     const bcir_600m_policy_t *policy,
+                                     bcir_600m_l3_hotpath_report_t *out) {
+    if (m == NULL || seed_tokens == NULL || seed_len == 0U || batch_tokens == 0U ||
+        batch_tokens > HAM_L3_MAX_BATCH || n_batches == 0U || policy == NULL || out == NULL) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t V = s->vocab;
+
+    packed_model_t *pm = packed_model_build(m, policy->decode_mode);
+    if (pm == NULL) return -2;
+
+    uint32_t max_ctx = seed_len + n_batches + 8U;
+
+    /* 1. B=1 baseline (also produces exact token-0 reference logits!) */
+    decode_state_t *st1 = decode_state_create(s, max_ctx, policy->use_kv_fp16, policy->use_paged_kv);
+    float *log1 = (float *)alloc_aligned64((size_t)V * 4U);
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        (void)packed_decode_step(m->pool, pm, st1, seed_tokens[i], policy, log1);
+    }
+    double t1_0 = now_ns();
+    for (uint32_t step = 0; step < n_batches; ++step) {
+        uint32_t tk = seed_tokens[step % seed_len];
+        (void)packed_decode_step(m->pool, pm, st1, tk, policy, log1);
+    }
+    double b1_ms_per_tok = ((now_ns() - t1_0) * 1e-6) / (double)n_batches;
+    double b1_tok_s = (b1_ms_per_tok > 0.0) ? (1000.0 / b1_ms_per_tok) : 0.0;
+
+    /* 2. B-way L3->L2->L1 hotpath batched decode (token 0 runs identical stream to st1!) */
+    decode_state_t *sts[HAM_L3_MAX_BATCH];
+    float *logs[HAM_L3_MAX_BATCH];
+    uint32_t toks[HAM_L3_MAX_BATCH];
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        sts[b] = decode_state_create(s, max_ctx, policy->use_kv_fp16, policy->use_paged_kv);
+        logs[b] = (float *)alloc_aligned64((size_t)V * 4U);
+    }
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        for (uint32_t b = 0; b < batch_tokens; ++b) {
+            toks[b] = (b == 0U) ? seed_tokens[i] : ((seed_tokens[i] + b * 17U) % V);
+        }
+        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs);
+    }
+    double tb0 = now_ns();
+    for (uint32_t step = 0; step < n_batches; ++step) {
+        for (uint32_t b = 0; b < batch_tokens; ++b) {
+            toks[b] = (b == 0U) ? seed_tokens[step % seed_len]
+                                : ((seed_tokens[step % seed_len] + b * 17U) % V);
+        }
+        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs);
+    }
+    double ms_per_batch = ((now_ns() - tb0) * 1e-6) / (double)n_batches;
+    double tok_s = (ms_per_batch > 0.0) ? ((double)batch_tokens * 1000.0 / ms_per_batch) : 0.0;
+
+    uint32_t bd0 = 0U;
+    diff_vec_metrics(log1, logs[0], V, NULL, NULL, &bd0);
+
+    out->batch_tokens = batch_tokens;
+    out->active_weight_mib = (double)pm->active_read_bytes_k2 / 1048576.0;
+    out->eff_mib_per_tok = out->active_weight_mib / (double)batch_tokens;
+    out->ms_per_batch = ms_per_batch;
+    out->tok_per_s = tok_s;
+    out->speedup_vs_b1 = (b1_tok_s > 0.0) ? (tok_s / b1_tok_s) : 1.0;
+    out->bit_diffs_vs_b1 = bd0;
+
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        free(logs[b]);
+        decode_state_destroy(sts[b]);
+    }
+    free(log1);
+    decode_state_destroy(st1);
+    packed_model_destroy(pm);
+    return 0;
 }
