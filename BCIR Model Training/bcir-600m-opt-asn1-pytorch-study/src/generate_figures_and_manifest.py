@@ -690,35 +690,42 @@ def fig7_wy_sparse_ham_tmsao(s3: dict) -> Path:
     ax3.grid(True, ls="--", alpha=0.65)
     ax3.legend(loc="lower right", fontsize=7.0)
 
-    # --- Panel D: Target (3b) — Tier 1 L3-L1 Hotpath Multi-Token Batch Decode vs 5-Level Roofline ---
+    # --- Panel D: Target (3b) — Multi-Token Batch Decode vs 5-Level Roofline (Distinct WS vs Amortized DRAM) ---
     l3_rows = s3["l3_hotpath_batch_sweep"]
-    roof_map = {r["scenario"]: float(r["theoretical_max_tok_s"]) for r in s3["roofline_5level"]}
+    roof_by_scen = {r["scenario"]: r for r in s3["roofline_5level"]}
     bs = [1, 2, 4, 8]
     asn_pts = [next(r for r in l3_rows if r["model"] == "BCIR-ASN1-600M" and int(r["batch_tokens"]) == b) for b in bs]
     opt_pts = [next(r for r in l3_rows if r["model"] == "BCIR-Opt-600M" and int(r["batch_tokens"]) == b) for b in bs]
-    roof_asn = [
-        roof_map.get("BCIR-ASN1-600M_AllRAM_B1", 0),
-        roof_map.get("BCIR-ASN1-600M_L3Hotpath_B2", 0),
-        roof_map.get("BCIR-ASN1-600M_L3Hotpath_B4", 0),
-        roof_map.get("BCIR-ASN1-600M_L3Hotpath_B8", 0),
+    scen_keys = [
+        "BCIR-ASN1-600M_AllRAM_B1",
+        "BCIR-ASN1-600M_L3Hotpath_B2",
+        "BCIR-ASN1-600M_L3Hotpath_B4",
+        "BCIR-ASN1-600M_L3Hotpath_B8",
     ]
+    roof_asn = [float(roof_by_scen[k]["theoretical_max_tok_s"]) if k in roof_by_scen else 0.0 for k in scen_keys]
+    roof_ws = [float(roof_by_scen[k].get("batch_working_set_mib", asn_pts[i]["active_weight_mib"])) if k in roof_by_scen else float(asn_pts[i]["active_weight_mib"]) for i, k in enumerate(scen_keys)]
+    roof_dram_ms = [float(roof_by_scen[k]["dram_ms"]) if k in roof_by_scen else 0.0 for k in scen_keys]
+
     xd = np.arange(len(bs))
     wd = 0.26
     ax4.bar(xd - wd, [float(r["tok_per_s"]) for r in opt_pts], width=wd, color=C_OPT, edgecolor="#222", lw=0.5, label="Measured BCIR-Opt-600M (0 bit diffs vs B=1)")
     ax4.bar(xd, [float(r["tok_per_s"]) for r in asn_pts], width=wd, color=C_ASN1, edgecolor="#222", lw=0.5, label="Measured BCIR-ASN1-600M (0 bit diffs vs B=1)")
-    ax4.bar(xd + wd, roof_asn, width=wd, color="#b0c4de", edgecolor="#222", lw=0.5, hatch="//", label="5-Level bcir_io_roofline Ceiling (L3/DRAM/Comp)")
+    ax4.bar(xd + wd, roof_asn, width=wd, color="#b0c4de", edgecolor="#222", lw=0.5, hatch="//", label="5-Level Roofline (Distinct WS > 45 MiB L3; Amortized DRAM)")
     for i, b in enumerate(bs):
         v_a = float(asn_pts[i]["tok_per_s"])
         sp_a = float(asn_pts[i]["speedup_vs_b1_direct"])
-        ax4.text(xd[i], v_a + 3.0, f"{v_a:.1f}\n({sp_a:.2f}×)", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#0c7a44")
-        ax4.text(xd[i] + wd, roof_asn[i] + 3.0, f"{roof_asn[i]:.0f}", ha="center", va="bottom", fontsize=7.2, color="#335577")
+        ax4.text(xd[i], v_a + 3.0, f"{v_a:.1f}\n({sp_a:.2f}×)", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#0c7a44")
+        ax4.text(xd[i] + wd, roof_asn[i] + 3.0, f"{roof_asn[i]:.0f}\n({roof_dram_ms[i]:.1f}ms)", ha="center", va="bottom", fontsize=6.6, color="#335577")
     ax4.set_xticks(xd)
-    ax4.set_xticklabels([f"B = {b}\n({asn_pts[i]['eff_mib_per_tok']:.0f} MiB/tok)" for i, b in enumerate(bs)], fontsize=8.2)
+    ax4.set_xticklabels(
+        [f"B={b}\nWS {roof_ws[i]:.0f}M\n({asn_pts[i]['eff_mib_per_tok']:.0f}M/tok)" for i, b in enumerate(bs)],
+        fontsize=7.3,
+    )
     ax4.set_ylabel("Aggregate Decode Throughput (tokens / second)")
-    ax4.set_ylim(0, max(roof_asn + [float(r["tok_per_s"]) for r in asn_pts]) * 1.24)
-    ax4.set_title("D. Target (3b): Tier 1 L3–L1 Batch Decode vs 5-Level Roofline (TMSAO-2)")
+    ax4.set_ylim(0, max(roof_asn + [float(r["tok_per_s"]) for r in asn_pts]) * 1.28)
+    ax4.set_title("D. Target (3b): Batch Decode Amortization vs 5-Level Roofline (TMSAO-2)")
     ax4.grid(axis="y", ls="--", alpha=0.65)
-    ax4.legend(loc="upper left", fontsize=7.2)
+    ax4.legend(loc="upper left", fontsize=6.9)
 
     hw = s3["hardware_probe"]
     fig.suptitle(
@@ -728,6 +735,239 @@ def fig7_wy_sparse_ham_tmsao(s3: dict) -> Path:
     )
     fig.tight_layout(rect=[0, 0, 1, 0.955])
     out = FIGURES_DIR / "fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
+def fig8_ham_systems_deep_dive(s4: dict) -> Path:
+    """Fig 8: Stage 4 HAM Systems & Hardware Microarchitecture Deep-Dive (6 panels)."""
+    fig, axes = plt.subplots(2, 3, figsize=(16.0, 9.6))
+    ax1, ax2, ax3 = axes[0]
+    ax4, ax5, ax6 = axes[1]
+
+    # --- Panel A: 2-Core Cache Coherency & False Sharing ---
+    coh_rows = s4["cache_coherency"]
+    modes = [
+        ("Interleaved_FalseSharing", "Interleaved\n(False Share)", "#c62828"),
+        ("Unaligned_HalfSplit", "Unaligned\nHalf-Split", "#ef6c00"),
+        ("Dynamic_Chunk64_Prior", "Dynamic\nChunk64", "#1565c0"),
+        ("Static_2Core_64B_Aligned", "Static 2-Core\n64B-Aligned", "#0c8a4b"),
+    ]
+    w_micro = "Micro_4096x1024_FP16"
+    w_odd = "Micro_390x1024_FP16_OddRows"
+    w_full = "Full_600M_BCIR_ASN1_Decode_B1"
+    sp_micro = [next(r["speedup_vs_interleaved"] for r in coh_rows if r["workload"] == w_micro and r["coherency_mode"] == m[0]) for m in modes]
+    sp_odd = [next(r["speedup_vs_interleaved"] for r in coh_rows if r["workload"] == w_odd and r["coherency_mode"] == m[0]) for m in modes]
+    sp_full = [next(r["speedup_vs_interleaved"] for r in coh_rows if r["workload"] == w_full and r["coherency_mode"] == m[0]) for m in modes]
+    tok_full = [next(r["tok_per_s"] for r in coh_rows if r["workload"] == w_full and r["coherency_mode"] == m[0]) for m in modes]
+    xa = np.arange(len(modes))
+    wa = 0.26
+    ax1.bar(xa - wa, sp_micro, width=wa, color="#4e79a7", edgecolor="#222", lw=0.5, label="4096×1024 FP16 GEMV")
+    ax1.bar(xa, sp_odd, width=wa, color="#f28e2b", edgecolor="#222", lw=0.5, label="390×1024 Odd-Row GEMV")
+    ax1.bar(xa + wa, sp_full, width=wa, color="#0c8a4b", edgecolor="#222", lw=0.5, label="Full 600M ASN1 Decode")
+    for i in range(len(modes)):
+        ax1.text(xa[i] - wa, sp_micro[i] + 0.03, f"{sp_micro[i]:.2f}×", ha="center", va="bottom", fontsize=6.4, color="#2b4c70")
+        ax1.text(xa[i] + wa, sp_full[i] + 0.03, f"{sp_full[i]:.2f}×\n({tok_full[i]:.1f})", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color="#0c6e3b")
+    ax1.axhline(1.0, color="#666", ls=":", lw=0.8)
+    ax1.set_xticks(xa)
+    ax1.set_xticklabels([m[1] for m in modes], fontsize=7.4)
+    ax1.set_ylabel("Speedup vs Interleaved False Sharing (×)")
+    ax1.set_ylim(0, max(sp_micro + sp_odd + sp_full) * 1.30)
+    ax1.set_title("A. 2-Core Cache Coherency & False Sharing (0 Bit Diffs)")
+    ax1.grid(axis="y", ls="--", alpha=0.6)
+    ax1.legend(loc="upper left", fontsize=6.8)
+
+    # --- Panel B: Haswell AVX2 In-Register Dequant vs Pre-Unpacked Hot Weights ---
+    dq_rows = s4["dequant_vs_preunpack"]
+    full_dq = [r for r in dq_rows if r["scope"] == "Full_600M_DRAM_Streaming"]
+    l3_dq = [r for r in dq_rows if r["scope"] == "L3_Resident_Matrix_2048x1024" and int(r["batch_tokens"]) == 1]
+    bs_dq = [1, 4, 8]
+    fmts_full = [
+        ("ASN1_InReg_Q4_MXFP6_365MiB", "ASN1 In-Reg Q4/MXFP6 (365M)", "#0c8a4b"),
+        ("PreUnpack_AllQ8_613MiB", "Pre-Unpack All-Q8 (613M)", "#1f77b4"),
+        ("PreUnpack_AllFP16_F16C_1154MiB", "Pre-Unpack All-FP16 F16C (1.15G)", "#d95f02"),
+    ]
+    xb = np.arange(len(bs_dq))
+    wb = 0.25
+    ymax_b = 0.0
+    for fi, (fkey, flbl, fcol) in enumerate(fmts_full):
+        vals = [next(float(r["tok_per_s"]) for r in full_dq if r["format"] == fkey and int(r["batch_tokens"]) == b) for b in bs_dq]
+        ymax_b = max(ymax_b, max(vals))
+        offs = (fi - 1) * wb
+        ax2.bar(xb + offs, vals, width=wb, color=fcol, edgecolor="#222", lw=0.5, label=flbl)
+        for bi, v in enumerate(vals):
+            ax2.text(xb[bi] + offs, v + 1.0, f"{v:.1f}", ha="center", va="bottom", fontsize=6.6, fontweight="bold" if fi == 0 else "normal")
+    # Annotate L3-resident matrix B=1 crossover concisely
+    l3_q4 = next((r for r in l3_dq if r["format"] == "UPER_Q4_4.5bpw"), None)
+    l3_f16 = next((r for r in l3_dq if r["format"] == "PreUnpack_FP16_F16C_16bpw"), None)
+    l3_f32 = next((r for r in l3_dq if r["format"] == "PreUnpack_FP32_32bpw"), None)
+    if l3_q4 and l3_f16 and l3_f32:
+        box_txt = (
+            f"L3-Hot 2048×1024 (B=1):\n"
+            f"  Q4 in-reg: {l3_q4['tok_per_s']:.0f} op/s ({l3_q4['weight_mib']:.2f}M)\n"
+            f"  FP16 F16C: {l3_f16['tok_per_s']:.0f} op/s ({l3_f16['weight_mib']:.2f}M)\n"
+            f"  FP32 raw:  {l3_f32['tok_per_s']:.0f} op/s ({l3_f32['weight_mib']:.2f}M)"
+        )
+        ax2.text(
+            0.47, 0.74, box_txt, transform=ax2.transAxes, fontsize=6.3, family="monospace",
+            bbox=dict(boxstyle="round,pad=0.30", facecolor="#f7f9fc", edgecolor="#88a"),
+        )
+    ax2.set_xticks(xb)
+    ax2.set_xticklabels([f"B = {b}" for b in bs_dq], fontsize=8.0)
+    ax2.set_ylabel("Full 600M Decode Throughput (tok/s)")
+    ax2.set_ylim(0, ymax_b * 1.56)
+    ax2.set_title("B. Haswell AVX2: In-Reg Dequant vs Pre-Unpack Crossover")
+    ax2.grid(axis="y", ls="--", alpha=0.6)
+    ax2.legend(loc="upper left", fontsize=6.3)
+
+    # --- Panel C: Tiered L3 Sink+Window + Cold Q8/Q4 MLA KV-Cache (4K..128K) ---
+    kv_rows = s4["kv_tiered_scaling"]
+    ctxs = [4096, 16384, 65536, 131072]
+    kv_series = [
+        ("KV_FP32_Baseline", "KV FP32 Baseline", "#d62728", "o--"),
+        ("KV_FP16_Baseline", "KV FP16 Baseline", "#ff7f0e", "s--"),
+        ("KV_L3SinkWin_ColdQ8", "L3 Sink+Win + Cold Q8", "#1f77b4", "^-"),
+        ("KV_L3SinkWin_ColdQ4", "L3 Sink+Win + Cold Q4", "#0c8a4b", "D-"),
+    ]
+    xc = np.arange(len(ctxs))
+    max_kv = 0.0
+    for kkey, klbl, kcol, kfmt in kv_series:
+        ys = [next(float(r["kv_total_mib"]) for r in kv_rows if r["kv_mode"] == kkey and int(r["ctx_len"]) == c) for c in ctxs]
+        max_kv = max(max_kv, max(ys))
+        ax3.plot(xc, ys, kfmt, color=kcol, lw=1.9, ms=5.5, label=klbl)
+        r128 = next(r for r in kv_rows if r["kv_mode"] == kkey and int(r["ctx_len"]) == 131072)
+        if kkey == "KV_FP32_Baseline":
+            xy_off = (xc[-1] - 0.85, ys[-1] + 22.0)
+        elif kkey == "KV_FP16_Baseline":
+            xy_off = (xc[-1] - 0.85, ys[-1] + 26.0)
+        elif kkey == "KV_L3SinkWin_ColdQ8":
+            xy_off = (xc[-1] - 0.85, ys[-1] + 22.0)
+        else:
+            xy_off = (xc[-1] - 0.85, ys[-1] - 66.0)
+        ax3.annotate(
+            f"{ys[-1]:.0f}M ({r128['tok_per_s']:.2f} t/s)",
+            xy=(xc[-1], ys[-1]), xytext=xy_off,
+            fontsize=6.5, fontweight="bold" if "ColdQ4" in kkey else "normal", color=kcol,
+        )
+    ax3.axhline(45.0, color="#666", ls=":", lw=1.0, label="Shared L3 Capacity (45 MiB)")
+    r_q4_128 = next(r for r in kv_rows if r["kv_mode"] == "KV_L3SinkWin_ColdQ4" and int(r["ctx_len"]) == 131072)
+    r_q8_128 = next(r for r in kv_rows if r["kv_mode"] == "KV_L3SinkWin_ColdQ8" and int(r["ctx_len"]) == 131072)
+    ax3.text(
+        0.03, 0.52,
+        f"L3 Pinned: S=4 + W=512 = {r_q4_128['kv_l3_hot_mib']:.1f} MiB\n"
+        f"128K ColdQ8 KL={r_q8_128['kl_f64_vs_fp32']:.1e} (top1={r_q8_128['top1_match']})\n"
+        f"128K ColdQ4 KL={r_q4_128['kl_f64_vs_fp32']:.1e} (top1={r_q4_128['top1_match']})",
+        transform=ax3.transAxes, fontsize=6.4, family="monospace",
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="#f4fbf7", edgecolor="#2a7"),
+    )
+    ax3.set_xticks(xc)
+    ax3.set_xticklabels(["4K", "16K", "64K", "128K"], fontsize=8.0)
+    ax3.set_xlabel("Context Length (tokens)")
+    ax3.set_ylabel("Total 6-Layer MLA KV-Cache RAM (MiB)")
+    ax3.set_ylim(0, max_kv * 1.16)
+    ax3.set_title("C. Tiered L3 Sink+Window + Cold Q8/Q4 KV (4K–128K)")
+    ax3.grid(True, ls="--", alpha=0.6)
+    ax3.legend(loc="upper left", fontsize=6.5)
+
+    # --- Panel D: NVMe-to-RAM Bandwidth Wall Roofline (Measured Virtio vs Modelled Gen4 NVMe) ---
+    nvme_rows = s4["nvme_bandwidth_wall_roofline"]
+    pick_nvme = [
+        ("Dense_600M_ColdVirtio_661MBs_B1", "Dense 600M\nVirtio 661MB/s B1"),
+        ("Dense_3B_Q4_ColdGen4NVMe_7GBs_B1", "Dense 3B Q4\nGen4 7GB/s B1"),
+        ("Dense_3B_Q4_ColdGen4NVMe_7GBs_B16", "Dense 3B Q4\nGen4 7GB/s B16"),
+        ("MoE_600M_ColdVirtio_661MBs_B1", "MoE 600M\nVirtio Cold B1"),
+        ("MoE_600M_HAM95_Virtio_661MBs_B1", "MoE 600M\nVirtio HAM95 B1"),
+        ("MoE_3B_ColdGen4NVMe_7GBs_B1", "MoE 3B\nGen4 Cold B1"),
+        ("MoE_3B_HAM95_Gen4NVMe_7GBs_B1", "MoE 3B\nGen4 HAM95 B1"),
+    ]
+    sel_n = [next(r for r in nvme_rows if r["scenario"] == k) for k, _ in pick_nvme]
+    yd = np.arange(len(sel_n))
+    vals_n = [float(r["theoretical_max_tok_s"]) for r in sel_n]
+    cols_n = ["#c62828" if r["scenario"].startswith("Dense") else "#0c8a4b" for r in sel_n]
+    hatches_n = ["" if r["evidence_scope"] == "measured_host_bw" else "//" for r in sel_n]
+    bars_d = ax4.barh(yd, vals_n, color=cols_n, edgecolor="#222", lw=0.5, alpha=0.88)
+    for bar, hch, v in zip(bars_d, hatches_n, vals_n):
+        if hch:
+            bar.set_hatch(hch)
+        ax4.text(v * 1.10, bar.get_y() + bar.get_height() / 2.0, f"{v:.1f} tok/s", va="center", ha="left", fontsize=6.8, fontweight="bold")
+    ax4.set_xscale("log")
+    ax4.set_xlim(0.8, max(vals_n) * 4.2)
+    ax4.set_yticks(yd)
+    ax4.set_yticklabels([lbl for _, lbl in pick_nvme], fontsize=6.9)
+    ax4.invert_yaxis()
+    ax4.set_xlabel("5-Level Roofline Ceiling (tok/s, log; solid=Host BW, hatch=Gen4 7GB/s)")
+    ax4.set_title("D. NVMe-to-RAM Wall: Dense Stall vs MoE + HAM95")
+    ax4.grid(axis="x", ls="--", alpha=0.6)
+
+    # --- Panel E: Live Out-of-Core 1.5B & 3.0B MoE Serving Inside 7.8 GiB RAM ---
+    ooc_rows = s4["ooc_moe_scale"]
+    oe_labels = [
+        f"{r['virtual_params_b']:.2f}B\n{'NoCache' if r['cache_slots'] == 0 else 'HAM-64'}\n({r['disk_pool_mib']/1024:.2f}G→{r['projected_serving_mib']:.0f}M)"
+        for r in ooc_rows
+    ]
+    xe = np.arange(len(ooc_rows))
+    we = 0.34
+    moe_tps = [float(r["moe_stage_tok_per_s"]) for r in ooc_rows]
+    full_tps = [float(r["est_full_model_tok_per_s"]) for r in ooc_rows]
+    ax5.bar(xe - we / 2, moe_tps, width=we, color="#1f77b4", edgecolor="#222", lw=0.5, label="Measured MoE Stage tok/s")
+    ax5.bar(xe + we / 2, full_tps, width=we, color="#0c8a4b", edgecolor="#222", lw=0.5, label="Est. Full Model (+12ms pinned BB)")
+    for i, r in enumerate(ooc_rows):
+        ax5.text(xe[i] - we / 2, moe_tps[i] + 1.8, f"{moe_tps[i]:.1f}", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#124e78")
+        ax5.text(
+            xe[i] + we / 2, full_tps[i] + 1.8,
+            f"{full_tps[i]:.1f}\n({100*r['hit_rate']:.0f}%h)",
+            ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#0c6e3b",
+        )
+    ax5.set_xticks(xe)
+    ax5.set_xticklabels(oe_labels, fontsize=6.9)
+    ax5.set_ylabel("Out-of-Core Streaming Throughput (tok/s)")
+    ax5.set_ylim(0, max(moe_tps + full_tps) * 1.28)
+    ax5.set_title("E. Live Out-of-Core 1.67B & 3.18B MoE in 7.8 GiB VM (0 Diffs)")
+    ax5.grid(axis="y", ls="--", alpha=0.6)
+    ax5.legend(loc="upper left", fontsize=6.7)
+
+    # --- Panel F: Small-Batch Training Disadvantage Audit & Live OOC AdaBF16 ---
+    ga_rows = s4["train_batch_ga_sweep"]
+    xf = np.arange(len(ga_rows))
+    tps_f = [float(r["tok_per_s"]) for r in ga_rows]
+    opt_f = [float(r["opt_frac_pct"]) for r in ga_rows]
+    cols_f = ["#0c8a4b" if int(r["ga_steps"]) > 1 else "#1f77b4" for r in ga_rows]
+    ax6.bar(xf, tps_f, width=0.58, color=cols_f, edgecolor="#222", lw=0.5)
+    for i, r in enumerate(ga_rows):
+        ax6.text(xf[i], tps_f[i] + 0.7, f"{tps_f[i]:.1f}", ha="center", va="bottom", fontsize=6.5, fontweight="bold")
+    ax6_r = ax6.twinx()
+    ax6_r.plot(xf, opt_f, "o-", color="#c62828", lw=1.7, ms=4.5, label="Opt-Sweep Share (%)")
+    ax6_r.set_ylabel("Optimizer Sweep Share (%)", color="#c62828", fontsize=8.0)
+    ax6_r.tick_params(axis="y", labelcolor="#c62828", labelsize=7.5)
+    ax6_r.set_ylim(0, max(opt_f) * 1.65 + 4.0)
+    # Add OOC AdaBF16 + Grad CV summary callout
+    ooc_opt = s4["ooc_adabf16_offload"]
+    gv = s4["grad_variance_comparison"]
+    gv_s = next((r["grad_norm_cv_pct"] for r in gv if r["seq_len"] == 64 and r["ga_steps"] == 1), 0.0)
+    gv_a = next((r["grad_norm_cv_pct"] for r in gv if r["seq_len"] == 64 and r["ga_steps"] == 4), 0.0)
+    ax6.text(
+        0.02, 0.74,
+        f"Blue=GA1, Green=GA4 | Red=Opt%\n"
+        f"Grad CV%: T64·GA1 {gv_s:.1f}% → T64·GA4 {gv_a:.1f}%\n"
+        f"OOC AdaBF16: -{ooc_opt['ram_saved_mib']:.0f} MiB RAM (bd=0)\n"
+        f"I/O amort @2048t: {ooc_opt['amortized_io_ms_per_tok_T256_GA8']:.2f} ms/tok",
+        transform=ax6.transAxes, fontsize=6.1, family="monospace",
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#fff8ee", edgecolor="#c67c00"),
+    )
+    ax6.set_xticks(xf)
+    ax6.set_xticklabels([f"T{r['seq_len']}\nGA{r['ga_steps']}" for r in ga_rows], fontsize=6.9)
+    ax6.set_ylabel("Live 600M Training Throughput (tok/s)")
+    ax6.set_ylim(0, max(tps_f) * 1.54)
+    ax6.set_title("F. Small-Batch Collapse, GA Amortization & OOC AdaBF16")
+    ax6.grid(axis="y", ls="--", alpha=0.55)
+
+    fig.suptitle(
+        "Stage 4 HAM Systems & Haswell-EP Microarchitecture Deep-Dive (2× Xeon AVX2/FMA/F16C/PCLMULQDQ, L3=45 MiB, 7.77 GiB RAM)",
+        fontsize=10.6, fontweight="bold", y=0.985,
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.958])
+    out = FIGURES_DIR / "fig8_ham_systems_deep_dive.png"
     fig.savefig(out, dpi=300)
     plt.close(fig)
     return out
@@ -766,6 +1006,7 @@ def main() -> None:
     s1 = load_json("stage1_600m_atlas_solvers_throughput.json")
     s2 = load_json("stage2_600m_training_and_coherence.json")
     s3_path = RESULTS_DIR / "stage3_600m_wy_sparse_ham_tmsao.json"
+    s4_path = RESULTS_DIR / "stage4_600m_ham_systems_deep_dive.json"
 
     figs = [
         fig1_tokens_per_sec_frontier(s1, s2),
@@ -778,6 +1019,9 @@ def main() -> None:
     if s3_path.exists():
         s3 = json.loads(s3_path.read_text())
         figs.append(fig7_wy_sparse_ham_tmsao(s3))
+    if s4_path.exists():
+        s4 = json.loads(s4_path.read_text())
+        figs.append(fig8_ham_systems_deep_dive(s4))
     for f in figs:
         print(f"  Generated {f.name} ({f.stat().st_size:,} B)")
     mpath = build_manifest()

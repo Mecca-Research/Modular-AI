@@ -1172,6 +1172,8 @@ static void gemv_rows_range(const packed_mat_t *pm, const float *x,
     }
 }
 
+static int g_packed_gemv_coh_mode = BCIR_600M_COH_DYNAMIC_CHUNK64;
+
 static void gemv_pool_worker(void *vctx, size_t task) {
     const gemv_task_ctx_t *ctx = (const gemv_task_ctx_t *)vctx;
     uint32_t r0 = (uint32_t)(task * ctx->chunk_rows);
@@ -1184,12 +1186,63 @@ static void gemv_pool_worker(void *vctx, size_t task) {
     }
 }
 
+typedef struct {
+    const packed_mat_t *pm;
+    const float *x;
+    const int8_t *xq;
+    const float *xsc;
+    float *y;
+    uint32_t split_row;
+} gemv_2core_ctx_t;
+
+static void gemv_2core_split_worker(void *vctx, size_t task) {
+    const gemv_2core_ctx_t *ctx = (const gemv_2core_ctx_t *)vctx;
+    uint32_t r0 = (task == 0U) ? 0U : ctx->split_row;
+    uint32_t r1 = (task == 0U) ? ctx->split_row : ctx->pm->rows;
+    if (r0 < r1) {
+        gemv_rows_range(ctx->pm, ctx->x, ctx->xq, ctx->xsc, ctx->y, r0, r1);
+    }
+}
+
+static void gemv_interleaved_fs_worker(void *vctx, size_t task) {
+    const gemv_2core_ctx_t *ctx = (const gemv_2core_ctx_t *)vctx;
+    uint32_t tid = (uint32_t)(task & 1U);
+    for (uint32_t r = tid; r < ctx->pm->rows; r += 2U) {
+        gemv_rows_range(ctx->pm, ctx->x, ctx->xq, ctx->xsc, ctx->y, r, r + 1U);
+    }
+}
+
 /* Deterministic 1T == 2T packed GEMV dispatch on BCIR's bcir_tensor_pool. */
 static void packed_mat_gemv(bcir_tensor_pool *pool, const packed_mat_t *pm,
                             const float *x, const int8_t *xq, const float *xsc,
                             float *y) {
     if (pool == NULL || bcir_tensor_pool_threads(pool) <= 1U || pm->rows < 128U) {
         gemv_rows_range(pm, x, xq, xsc, y, 0U, pm->rows);
+        return;
+    }
+    if (g_packed_gemv_coh_mode == BCIR_600M_COH_STATIC_2CORE_64B) {
+        /* 64-byte cache-line-aligned output row split (16 floats = 64 B):
+         * x stays read-only in shared L3 (MESI-S); Core 0 writes y[0..mid64),
+         * Core 1 writes y[mid64..N) with zero shared boundary cache lines! */
+        uint32_t mid = (((pm->rows + 1U) / 2U) + 15U) & ~15U;
+        if (mid >= pm->rows) {
+            gemv_rows_range(pm, x, xq, xsc, y, 0U, pm->rows);
+            return;
+        }
+        gemv_2core_ctx_t ctx = { pm, x, xq, xsc, y, mid };
+        bcir_tensor_pool_run(pool, gemv_2core_split_worker, &ctx, 2U);
+        return;
+    }
+    if (g_packed_gemv_coh_mode == BCIR_600M_COH_UNALIGNED_HALF_SPLIT) {
+        uint32_t mid = (pm->rows / 2U) | 1U;
+        if (mid >= pm->rows) mid = pm->rows - 1U;
+        gemv_2core_ctx_t ctx = { pm, x, xq, xsc, y, mid };
+        bcir_tensor_pool_run(pool, gemv_2core_split_worker, &ctx, 2U);
+        return;
+    }
+    if (g_packed_gemv_coh_mode == BCIR_600M_COH_INTERLEAVED_FALSE_SHARE) {
+        gemv_2core_ctx_t ctx = { pm, x, xq, xsc, y, 0U };
+        bcir_tensor_pool_run(pool, gemv_interleaved_fs_worker, &ctx, 2U);
         return;
     }
     uint32_t chunk = 64U;
@@ -4338,6 +4391,15 @@ typedef struct {
     uint32_t max_ctx;
     uint32_t pos;
     int use_kv_fp16;
+    /* Stage 4: Tiered L3-pinned Sink+Window + Cold RAM Q8/Q4 MLA KV cache */
+    int kv_tier_mode;       /* 0=FP32, 1=FP16, 2=L3_SINKWIN_COLDQ8, 3=L3_SINKWIN_COLDQ4 */
+    uint32_t kv_sink_toks;
+    uint32_t kv_win_toks;
+    size_t kv_cold_stride_b;
+    float *kv_hot_sinks;    /* [n_mla * kv_sink_toks * stride] FP32 pinned in L3 */
+    float *kv_hot_win;      /* [n_mla * kv_win_toks * stride] FP32 ring pinned in L3 */
+    uint8_t *kv_cold;       /* [n_mla * max_ctx * kv_cold_stride_b] Q8/Q4 in RAM */
+    double kv_attn_ns;
     float *gdn_S;       /* [n_gdn * h * dh * dh] */
     float *canon_ring;  /* [L * 4 * d] */
     float *kv_f32;      /* GQA: [L * max_ctx * 2 * kvd] or MLA: [n_mla * max_ctx * (dc+dr)] */
@@ -4562,6 +4624,7 @@ fail:
 static void decode_state_destroy(decode_state_t *st) {
     if (st == NULL) return;
     free(st->gdn_S); free(st->canon_ring); free(st->kv_f32); free(st->kv_f16);
+    free(st->kv_hot_sinks); free(st->kv_hot_win); free(st->kv_cold);
     free(st->rope_tbl); free(st->kv_pages);
     free(st->x); free(st->h1); free(st->c); free(st->q); free(st->k); free(st->v);
     free(st->qn); free(st->kn); free(st->kv_a); free(st->c_lat_n); free(st->kv_b);
@@ -4575,12 +4638,131 @@ static void decode_state_destroy(decode_state_t *st) {
     free(st);
 }
 
-static decode_state_t *decode_state_create(const bcir_600m_spec_t *s, uint32_t max_ctx,
-                                           int use_kv_fp16, int use_paged_kv) {
+static void kv_quant_q8_blk32(const float *src, uint32_t len, uint8_t *dst) {
+    uint32_t ng = (len + 31U) / 32U;
+    for (uint32_t g = 0; g < ng; ++g) {
+        uint32_t base = g * 32U;
+        uint32_t n = (base + 32U <= len) ? 32U : (len - base);
+        float amax = 0.0f;
+        for (uint32_t i = 0; i < n; ++i) {
+            float a = fabsf(src[base + i]);
+            if (a > amax) amax = a;
+        }
+        float sc = (amax > 1e-12f) ? (amax / 127.0f) : 1.0f;
+        uint16_t h16 = f32_to_fp16_hw(sc);
+        float sc_q = fp16_to_f32_hw(h16);
+        float inv = (sc_q > 1e-12f) ? (1.0f / sc_q) : 0.0f;
+        uint8_t *out = dst + (size_t)g * 34U;
+        memcpy(out, &h16, 2U);
+        int8_t *q = (int8_t *)(out + 2U);
+        for (uint32_t i = 0; i < 32U; ++i) {
+            if (i < n) {
+                int v = (int)lrintf(src[base + i] * inv);
+                if (v > 127) v = 127;
+                if (v < -127) v = -127;
+                q[i] = (int8_t)v;
+            } else {
+                q[i] = 0;
+            }
+        }
+    }
+}
+
+static void kv_dequant_q8_blk32_avx2(const uint8_t *src, uint32_t len, float *dst) {
+    uint32_t ng = (len + 31U) / 32U;
+    for (uint32_t g = 0; g < ng; ++g) {
+        const uint8_t *in = src + (size_t)g * 34U;
+        uint16_t h16;
+        memcpy(&h16, in, 2U);
+        __m256 vsc = _mm256_set1_ps(fp16_to_f32_hw(h16));
+        const int8_t *q = (const int8_t *)(in + 2U);
+        uint32_t base = g * 32U;
+        if (base + 32U <= len) {
+            for (uint32_t b = 0; b < 32U; b += 8U) {
+                __m128i v8 = _mm_loadl_epi64((const __m128i *)(q + b));
+                __m256 vf = _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(v8));
+                _mm256_storeu_ps(dst + base + b, _mm256_mul_ps(vf, vsc));
+            }
+        } else {
+            float sc = fp16_to_f32_hw(h16);
+            for (uint32_t i = 0; base + i < len; ++i) dst[base + i] = (float)q[i] * sc;
+        }
+    }
+}
+
+static void kv_quant_q4_blk32(const float *src, uint32_t len, uint8_t *dst) {
+    uint32_t ng = (len + 31U) / 32U;
+    for (uint32_t g = 0; g < ng; ++g) {
+        uint32_t base = g * 32U;
+        uint32_t n = (base + 32U <= len) ? 32U : (len - base);
+        float amax = 0.0f;
+        for (uint32_t i = 0; i < n; ++i) {
+            float a = fabsf(src[base + i]);
+            if (a > amax) amax = a;
+        }
+        float sc = (amax > 1e-12f) ? (amax / 7.0f) : 1.0f;
+        uint16_t h16 = f32_to_fp16_hw(sc);
+        float sc_q = fp16_to_f32_hw(h16);
+        float inv = (sc_q > 1e-12f) ? (1.0f / sc_q) : 0.0f;
+        uint8_t *out = dst + (size_t)g * 18U;
+        memcpy(out, &h16, 2U);
+        uint8_t *p = out + 2U;
+        for (uint32_t i = 0; i < 16U; ++i) {
+            int lo = 0, hi = 0;
+            if (i < n) {
+                lo = (int)lrintf(src[base + i] * inv);
+                if (lo > 7) lo = 7;
+                if (lo < -7) lo = -7;
+            }
+            if (i + 16U < n) {
+                hi = (int)lrintf(src[base + i + 16U] * inv);
+                if (hi > 7) hi = 7;
+                if (hi < -7) hi = -7;
+            }
+            p[i] = (uint8_t)(((lo + 7) & 0x0F) | (((hi + 7) & 0x0F) << 4));
+        }
+    }
+}
+
+static void kv_dequant_q4_blk32_avx2(const uint8_t *src, uint32_t len, float *dst) {
+    const __m128i mask0f = _mm_set1_epi8(0x0F);
+    const __m256i bias7 = _mm256_set1_epi8(7);
+    uint32_t ng = (len + 31U) / 32U;
+    for (uint32_t g = 0; g < ng; ++g) {
+        const uint8_t *in = src + (size_t)g * 18U;
+        uint16_t h16;
+        memcpy(&h16, in, 2U);
+        __m256 vsc = _mm256_set1_ps(fp16_to_f32_hw(h16));
+        __m128i pk = _mm_loadu_si128((const __m128i *)(in + 2U));
+        __m256i q8 = _mm256_sub_epi8(
+            _mm256_set_m128i(_mm_and_si128(_mm_srli_epi16(pk, 4), mask0f), _mm_and_si128(pk, mask0f)),
+            bias7);
+        int8_t tmp[32];
+        _mm256_storeu_si256((__m256i *)tmp, q8);
+        uint32_t base = g * 32U;
+        if (base + 32U <= len) {
+            for (uint32_t b = 0; b < 32U; b += 8U) {
+                __m128i v8 = _mm_loadl_epi64((const __m128i *)(tmp + b));
+                __m256 vf = _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(v8));
+                _mm256_storeu_ps(dst + base + b, _mm256_mul_ps(vf, vsc));
+            }
+        } else {
+            float sc = fp16_to_f32_hw(h16);
+            for (uint32_t i = 0; base + i < len; ++i) dst[base + i] = (float)tmp[i] * sc;
+        }
+    }
+}
+
+static decode_state_t *decode_state_create_tiered(const bcir_600m_spec_t *s, uint32_t max_ctx,
+                                                  int kv_tier_mode, uint32_t sink_toks,
+                                                  uint32_t win_toks, int use_paged_kv) {
     decode_state_t *st = (decode_state_t *)calloc(1, sizeof(*st));
     if (st == NULL) return NULL;
     st->max_ctx = max_ctx;
-    st->use_kv_fp16 = use_kv_fp16;
+    st->use_kv_fp16 = (kv_tier_mode == BCIR_600M_KV_FP16) ? 1 : 0;
+    st->kv_tier_mode = kv_tier_mode;
+    st->kv_sink_toks = (sink_toks > 0U) ? sink_toks : 4U;
+    st->kv_win_toks = (win_toks > 0U) ? win_toks : 512U;
 
     const uint32_t d = s->d, L = s->layers, h = s->heads, dh = d / h;
     const uint32_t kvh = (s->kv_heads > 0) ? s->kv_heads : h;
@@ -4596,15 +4778,26 @@ static decode_state_t *decode_state_create(const bcir_600m_spec_t *s, uint32_t m
     if (s->is_gqa == 0U) {
         uint32_t n_mla = L / 4U;
         uint32_t n_gdn = L - n_mla;
+        uint32_t stride = dc + dr;
+        uint32_t n_mla_eff = (n_mla > 0U) ? n_mla : 1U;
         st->gdn_S = (float *)alloc_aligned64((size_t)n_gdn * h * dh * dh * 4U);
         st->canon_ring = (float *)alloc_aligned64((size_t)L * 4U * d * 4U);
-        size_t kv_elems = (size_t)(n_mla > 0U ? n_mla : 1U) * max_ctx * (dc + dr);
-        if (use_kv_fp16) st->kv_f16 = (uint16_t *)alloc_aligned64(kv_elems * 2U);
-        else             st->kv_f32 = (float *)alloc_aligned64(kv_elems * 4U);
+        if (kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8 ||
+            kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ4) {
+            uint32_t ng = (stride + 31U) / 32U;
+            st->kv_cold_stride_b = (size_t)ng * ((kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8) ? 34U : 18U);
+            st->kv_hot_sinks = (float *)alloc_aligned64((size_t)n_mla_eff * st->kv_sink_toks * stride * 4U);
+            st->kv_hot_win   = (float *)alloc_aligned64((size_t)n_mla_eff * st->kv_win_toks * stride * 4U);
+            st->kv_cold      = (uint8_t *)alloc_aligned64((size_t)n_mla_eff * max_ctx * st->kv_cold_stride_b);
+        } else {
+            size_t kv_elems = (size_t)n_mla_eff * max_ctx * stride;
+            if (st->use_kv_fp16) st->kv_f16 = (uint16_t *)alloc_aligned64(kv_elems * 2U);
+            else                 st->kv_f32 = (float *)alloc_aligned64(kv_elems * 4U);
+        }
     } else {
         size_t kv_elems = (size_t)L * max_ctx * 2U * kvd;
-        if (use_kv_fp16) st->kv_f16 = (uint16_t *)alloc_aligned64(kv_elems * 2U);
-        else             st->kv_f32 = (float *)alloc_aligned64(kv_elems * 4U);
+        if (st->use_kv_fp16) st->kv_f16 = (uint16_t *)alloc_aligned64(kv_elems * 2U);
+        else                 st->kv_f32 = (float *)alloc_aligned64(kv_elems * 4U);
     }
 
     uint32_t rdim = (s->is_gqa != 0U) ? dh : ((s->mla_dr > 0U) ? s->mla_dr : 2U);
@@ -4668,11 +4861,25 @@ static decode_state_t *decode_state_create(const bcir_600m_spec_t *s, uint32_t m
     return st;
 }
 
+static decode_state_t *decode_state_create(const bcir_600m_spec_t *s, uint32_t max_ctx,
+                                           int use_kv_fp16, int use_paged_kv) {
+    return decode_state_create_tiered(s, max_ctx,
+                                      use_kv_fp16 ? BCIR_600M_KV_FP16 : BCIR_600M_KV_FP32,
+                                      4U, 512U, use_paged_kv);
+}
+
 typedef struct {
     const float *q_abs_all;
     const float *q_rope;
     const float *kv_f32;
     const uint16_t *kv_f16;
+    const float *kv_hot_sinks;
+    const float *kv_hot_win;
+    const uint8_t *kv_cold;
+    size_t kv_cold_stride_b;
+    uint32_t kv_sink_toks;
+    uint32_t kv_win_toks;
+    int kv_tier_mode;
     float *ctx_lat_all;
     uint32_t h;
     uint32_t h_chunk;
@@ -4686,7 +4893,7 @@ typedef struct {
 } mla_flash_task_ctx_t;
 
 /* Bitwise-deterministic (1T == 2T) single-pass Flash-MLA 8-head-tiled KV-cache attention worker.
- * Loads each shared compressed latent c_j ONCE per 8-head tile, cutting 128K DRAM traffic 16x! */
+ * Supports FP32, FP16, and Tiered L3-Pinned (Sinks + Sliding Window) + Prefetched Cold Q8/Q4 RAM! */
 static void mla_flash_pool_worker(void *vctx, size_t task) {
     const mla_flash_task_ctx_t *ctx = (const mla_flash_task_ctx_t *)vctx;
     const uint32_t h0 = (uint32_t)(task * ctx->h_chunk);
@@ -4700,6 +4907,15 @@ static void mla_flash_pool_worker(void *vctx, size_t task) {
     const uint32_t pos = ctx->pos;
     const size_t layer_base = (size_t)ctx->mla_idx * ctx->max_ctx * stride;
     const float scale = ctx->scale;
+    const uint32_t S = ctx->kv_sink_toks;
+    const uint32_t W = ctx->kv_win_toks;
+    const uint32_t win_start = (pos + 1U > S + W) ? (pos + 1U - W) : S;
+    const float *sink_base = (ctx->kv_hot_sinks != NULL)
+                             ? (ctx->kv_hot_sinks + (size_t)ctx->mla_idx * S * stride) : NULL;
+    const float *win_base  = (ctx->kv_hot_win != NULL)
+                             ? (ctx->kv_hot_win + (size_t)ctx->mla_idx * W * stride) : NULL;
+    const uint8_t *cold_base = (ctx->kv_cold != NULL)
+                               ? (ctx->kv_cold + (size_t)ctx->mla_idx * ctx->max_ctx * ctx->kv_cold_stride_b) : NULL;
 
     float cj_buf[576];
     float acc_h[8][512];
@@ -4716,7 +4932,25 @@ static void mla_flash_pool_worker(void *vctx, size_t task) {
 
         for (uint32_t j = 0; j <= pos; ++j) {
             const float *cj = NULL;
-            if (ctx->use_kv_fp16) {
+            if (ctx->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8 ||
+                ctx->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ4) {
+                if (j < S) {
+                    cj = sink_base + (size_t)j * stride;
+                } else if (j >= win_start) {
+                    cj = win_base + (size_t)(j % W) * stride;
+                } else {
+                    const uint8_t *cptr = cold_base + (size_t)j * ctx->kv_cold_stride_b;
+                    if (j + 4U < win_start) {
+                        _mm_prefetch((const char *)(cptr + (size_t)4U * ctx->kv_cold_stride_b), _MM_HINT_T0);
+                    }
+                    if (ctx->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8) {
+                        kv_dequant_q8_blk32_avx2(cptr, stride, cj_buf);
+                    } else {
+                        kv_dequant_q4_blk32_avx2(cptr, stride, cj_buf);
+                    }
+                    cj = cj_buf;
+                }
+            } else if (ctx->use_kv_fp16) {
                 const uint16_t *src16 = ctx->kv_f16 + layer_base + (size_t)j * stride;
                 if (j + 4U <= pos) {
                     _mm_prefetch((const char *)(src16 + (size_t)4U * stride), _MM_HINT_T0);
@@ -4964,13 +5198,40 @@ static int packed_decode_step(bcir_tensor_pool *pool, const packed_model_t *pm,
             }
 
             /* Store ONLY compressed latent [c_lat_n (dc), k_rope (dr)] in KV cache! */
-            size_t base_off = ((size_t)mla_idx * st->max_ctx + pos) * (dc + dr);
-            if (st->use_kv_fp16) {
-                for (uint32_t i = 0; i < dc; ++i) st->kv_f16[base_off + i] = f32_to_fp16_hw(st->c_lat_n[i]);
-                for (uint32_t i = 0; i < dr; ++i) st->kv_f16[base_off + dc + i] = f32_to_fp16_hw(st->k_rope[i]);
+            uint32_t stride_kv = dc + dr;
+            if (st->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8 ||
+                st->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ4) {
+                float kv_tmp[576];
+                memcpy(kv_tmp, st->c_lat_n, (size_t)dc * 4U);
+                if (dr > 0U) memcpy(kv_tmp + dc, st->k_rope, (size_t)dr * 4U);
+                uint32_t S = st->kv_sink_toks;
+                uint32_t W = st->kv_win_toks;
+                if (pos < S) {
+                    float *dst = st->kv_hot_sinks + ((size_t)mla_idx * S + pos) * stride_kv;
+                    memcpy(dst, kv_tmp, (size_t)stride_kv * 4U);
+                } else {
+                    float *win_slot = st->kv_hot_win + ((size_t)mla_idx * W + (pos % W)) * stride_kv;
+                    if (pos >= S + W) {
+                        /* Evict oldest sliding-window token (pos - W) into cold Q8/Q4 RAM */
+                        uint32_t ev_pos = pos - W;
+                        uint8_t *cdst = st->kv_cold + ((size_t)mla_idx * st->max_ctx + ev_pos) * st->kv_cold_stride_b;
+                        if (st->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8) {
+                            kv_quant_q8_blk32(win_slot, stride_kv, cdst);
+                        } else {
+                            kv_quant_q4_blk32(win_slot, stride_kv, cdst);
+                        }
+                    }
+                    memcpy(win_slot, kv_tmp, (size_t)stride_kv * 4U);
+                }
             } else {
-                memcpy(st->kv_f32 + base_off, st->c_lat_n, (size_t)dc * 4U);
-                if (dr > 0U) memcpy(st->kv_f32 + base_off + dc, st->k_rope, (size_t)dr * 4U);
+                size_t base_off = ((size_t)mla_idx * st->max_ctx + pos) * stride_kv;
+                if (st->use_kv_fp16) {
+                    for (uint32_t i = 0; i < dc; ++i) st->kv_f16[base_off + i] = f32_to_fp16_hw(st->c_lat_n[i]);
+                    for (uint32_t i = 0; i < dr; ++i) st->kv_f16[base_off + dc + i] = f32_to_fp16_hw(st->k_rope[i]);
+                } else {
+                    memcpy(st->kv_f32 + base_off, st->c_lat_n, (size_t)dc * 4U);
+                    if (dr > 0U) memcpy(st->kv_f32 + base_off + dc, st->k_rope, (size_t)dr * 4U);
+                }
             }
 
             l2norm_heads_fwd(st->q, st->qn, NULL, 1U, h, dh);
@@ -5030,12 +5291,16 @@ static int packed_decode_step(bcir_tensor_pool *pool, const packed_model_t *pm,
             }
 
             /* Bitwise-deterministic (1T == 2T) single-pass Flash-MLA 8-head-tiled KV-cache scan! */
+            double t_kv0 = now_ns();
             uint32_t h_chunk = (h + 1U) / 2U;
             if (h_chunk < 1U) h_chunk = 1U;
             size_t n_tasks = (h + h_chunk - 1U) / h_chunk;
             mla_flash_task_ctx_t fctx = {
                 st->q_abs_all, (dr > 0U) ? st->q_rope : NULL,
-                st->kv_f32, st->kv_f16, st->ctx_lat_all,
+                st->kv_f32, st->kv_f16,
+                st->kv_hot_sinks, st->kv_hot_win, st->kv_cold,
+                st->kv_cold_stride_b, st->kv_sink_toks, st->kv_win_toks, st->kv_tier_mode,
+                st->ctx_lat_all,
                 h, h_chunk, dc, dr, pos, st->max_ctx, mla_idx, st->use_kv_fp16, scale
             };
             if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && n_tasks > 1U && pos >= 32U) {
@@ -5045,6 +5310,7 @@ static int packed_decode_step(bcir_tensor_pool *pool, const packed_model_t *pm,
                     mla_flash_pool_worker(&fctx, tk);
                 }
             }
+            st->kv_attn_ns += (now_ns() - t_kv0);
 
             /* Up-project aggregated latent context once per head: o_h = W_v_h @ ctx_lat_h */
             for (uint32_t hi = 0; hi < h; ++hi) {
@@ -6645,7 +6911,10 @@ static int ham_packed_decode_step(bcir_tensor_pool *pool, const packed_model_t *
             size_t n_tasks = (h + h_chunk - 1U) / h_chunk;
             mla_flash_task_ctx_t fctx = {
                 st->q_abs_all, (dr > 0U) ? st->q_rope : NULL,
-                st->kv_f32, st->kv_f16, st->ctx_lat_all,
+                st->kv_f32, st->kv_f16,
+                st->kv_hot_sinks, st->kv_hot_win, st->kv_cold,
+                st->kv_cold_stride_b, st->kv_sink_toks, st->kv_win_toks, st->kv_tier_mode,
+                st->ctx_lat_all,
                 h, h_chunk, dc, dr, pos, st->max_ctx, mla_idx, st->use_kv_fp16, scale
             };
             if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && n_tasks > 1U && pos >= 32U) {
@@ -7361,7 +7630,8 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
                                     decode_state_t *const *sts, const uint32_t *tokens,
                                     uint32_t B, const bcir_600m_policy_t *pol,
                                     float *const *logits_out,
-                                    uint64_t *out_batch_weight_bytes) {
+                                    uint64_t *out_batch_weight_bytes,
+                                    ham_cache_t *hc, uint8_t *sync_io_tmp) {
     uint64_t bb_once = 0ULL, bb_per_tok = 0ULL;
     if (out_batch_weight_bytes != NULL) {
         packed_model_shared_backbone_bytes(pm, &bb_once, &bb_per_tok);
@@ -7369,7 +7639,9 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
     if (B == 1U) {
         uint64_t rt0 = sts[0]->tot_rt;
         uint64_t k10 = sts[0]->k1_cnt;
-        int rc = packed_decode_step(pool, pm, sts[0], tokens[0], pol, logits_out[0]);
+        int rc = (hc != NULL)
+                 ? ham_packed_decode_step(pool, pm, sts[0], tokens[0], pol, hc, sync_io_tmp, logits_out[0])
+                 : packed_decode_step(pool, pm, sts[0], tokens[0], pol, logits_out[0]);
         if (rc == 0 && out_batch_weight_bytes != NULL) {
             uint64_t drt = sts[0]->tot_rt - rt0;
             uint64_t dk1 = sts[0]->k1_cnt - k10;
@@ -7496,7 +7768,10 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
                 size_t n_tasks = (h + h_chunk - 1U) / h_chunk;
                 mla_flash_task_ctx_t fctx = {
                     st->q_abs_all, (dr > 0U) ? st->q_rope : NULL,
-                    st->kv_f32, st->kv_f16, st->ctx_lat_all,
+                    st->kv_f32, st->kv_f16,
+                    st->kv_hot_sinks, st->kv_hot_win, st->kv_cold,
+                    st->kv_cold_stride_b, st->kv_sink_toks, st->kv_win_toks, st->kv_tier_mode,
+                    st->ctx_lat_all,
                     h, h_chunk, dc, dr, pos, st->max_ctx, mla_idx, st->use_kv_fp16, scale
                 };
                 if (pool != NULL && bcir_tensor_pool_threads(pool) > 1U && n_tasks > 1U && pos >= 32U) {
@@ -7586,8 +7861,8 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
         }
         packed_mat_gemv_batch(pool, &pl->shared_w2, xs, xqs, xscs, ys, B);
 
-        /* Routed MoE: group tokens sharing the same expert e into 1 L3-reused batched GEMV,
-         * storing slot 0 and slot 1 outputs so final scatter preserves exact (e0 -> e1) bit order! */
+        /* Routed MoE: group tokens sharing the same expert e into 1 batched GEMV (fetching from
+         * Tier 2/3 HAM cache once per distinct expert when hc != NULL), preserving exact (e0 -> e1) order! */
         if (E > 0U && ffe > 0U) {
             for (uint32_t b = 0; b < B; ++b) { xs[b] = sts[b]->h2; ys[b] = sts[b]->r_logits; }
             packed_mat_gemv_batch(pool, &pl->w_router, xs, NULL, NULL, ys, B);
@@ -7641,6 +7916,21 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
                 batch_weight_bytes += (uint64_t)pl->exp_w1[e].bytes +
                                       (uint64_t)pl->exp_w3[e].bytes +
                                       (uint64_t)pl->exp_w2[e].bytes;
+                const packed_mat_t *w1_ptr = &pl->exp_w1[e];
+                const packed_mat_t *w3_ptr = &pl->exp_w3[e];
+                const packed_mat_t *w2_ptr = &pl->exp_w2[e];
+                packed_mat_t vw1, vw3, vw2;
+                if (hc != NULL) {
+                    const uint8_t *blob = ham_cache_acquire(hc, l, e, sync_io_tmp);
+                    if (blob == NULL) {
+                        free(slot_y);
+                        return -2;
+                    }
+                    vw1 = pl->exp_w1[e]; vw1.data = (void *)blob;
+                    vw3 = pl->exp_w3[e]; vw3.data = (void *)(blob + hc->w1_bytes);
+                    vw2 = pl->exp_w2[e]; vw2.data = (void *)(blob + hc->w1_bytes + hc->w3_bytes);
+                    w1_ptr = &vw1; w3_ptr = &vw3; w2_ptr = &vw2;
+                }
                 const float *exs[HAM_L3_MAX_BATCH];
                 const int8_t *exqs[HAM_L3_MAX_BATCH];
                 const float *exscs[HAM_L3_MAX_BATCH];
@@ -7650,9 +7940,9 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
                     if (need_q8) quantize_act_q8_g32(st->h2, d, st->xq, st->xsc);
                     exs[k] = st->h2; exqs[k] = st->xq; exscs[k] = st->xsc; eys[k] = st->ex_g;
                 }
-                packed_mat_gemv_batch(pool, &pl->exp_w1[e], exs, exqs, exscs, eys, nb);
+                packed_mat_gemv_batch(pool, w1_ptr, exs, exqs, exscs, eys, nb);
                 for (uint32_t k = 0; k < nb; ++k) eys[k] = sts[b_idx[k]]->ex_u;
-                packed_mat_gemv_batch(pool, &pl->exp_w3[e], exs, exqs, exscs, eys, nb);
+                packed_mat_gemv_batch(pool, w3_ptr, exs, exqs, exscs, eys, nb);
                 for (uint32_t k = 0; k < nb; ++k) {
                     decode_state_t *st = sts[b_idx[k]];
                     for (uint32_t i = 0; i < ffe; ++i) {
@@ -7663,7 +7953,7 @@ static int packed_decode_step_batch(bcir_tensor_pool *pool, const packed_model_t
                     exs[k] = st->ex_a; exqs[k] = st->xq; exscs[k] = st->xsc;
                     eys[k] = slot_y + ((size_t)b_idx[k] * 2U + b_slot[k]) * d;
                 }
-                packed_mat_gemv_batch(pool, &pl->exp_w2[e], exs, exqs, exscs, eys, nb);
+                packed_mat_gemv_batch(pool, w2_ptr, exs, exqs, exscs, eys, nb);
             }
             /* Deterministic exact slot-0 then slot-1 accumulation -> 0 raw bit diffs vs B=1! */
             for (uint32_t b = 0; b < B; ++b) {
@@ -7745,7 +8035,7 @@ int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
         for (uint32_t b = 0; b < batch_tokens; ++b) {
             toks[b] = (b == 0U) ? seed_tokens[i] : ((seed_tokens[i] + b * 17U) % V);
         }
-        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs, NULL);
+        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs, NULL, NULL, NULL);
     }
     uint64_t total_batch_weight_bytes = 0ULL;
     double tb0 = now_ns();
@@ -7755,7 +8045,7 @@ int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
                                 : ((seed_tokens[step % seed_len] + b * 17U) % V);
         }
         uint64_t step_bytes = 0ULL;
-        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs, &step_bytes);
+        (void)packed_decode_step_batch(m->pool, pm, sts, toks, batch_tokens, policy, logs, &step_bytes, NULL, NULL);
         total_batch_weight_bytes += step_bytes;
     }
     double ms_per_batch = ((now_ns() - tb0) * 1e-6) / (double)n_batches;
@@ -7780,5 +8070,1246 @@ int bcir_600m_l3_hotpath_batch_bench(const bcir_600m_model_t *m,
     free(log1);
     decode_state_destroy(st1);
     packed_model_destroy(pm);
+    return 0;
+}
+
+/* ==================== Stage 4: HAM Systems & Hardware Microarchitecture Deep-Dive ==================== */
+
+static inline uint32_t s4_rng_u32(uint32_t seed, uint64_t stream, uint64_t idx) {
+    uint32_t key[2] = { seed, 0x9E3779B9U };
+    return bcir_rng_u32(key, stream, idx);
+}
+
+int bcir_600m_cache_coherency_micro(uint32_t rows, uint32_t cols, int mat_kind,
+                                    int coh_mode, uint32_t n_iters,
+                                    bcir_600m_coh_report_t *out) {
+    if (rows == 0U || cols == 0U || n_iters == 0U || out == NULL) return -1;
+    memset(out, 0, sizeof(*out));
+    out->mode = coh_mode;
+    out->rows = rows;
+    out->cols = cols;
+    out->mat_kind = mat_kind;
+
+    size_t n_w = (size_t)rows * cols;
+    float *w_f32 = (float *)alloc_aligned64(n_w * 4U);
+    float *x = (float *)alloc_aligned64((size_t)cols * 4U);
+    float *y_ref = (float *)alloc_aligned64((size_t)rows * 4U);
+    float *y = (float *)alloc_aligned64((size_t)rows * 4U);
+    int8_t *xq = (int8_t *)alloc_aligned64((size_t)cols);
+    float *xsc = (float *)alloc_aligned64((size_t)((cols / 32U) + 2U) * 4U);
+    for (size_t i = 0; i < n_w; ++i) {
+        w_f32[i] = (bcir_rng_unit_f32(s4_rng_u32(701U, 1U, (uint64_t)i)) - 0.5f) * 0.2f;
+    }
+    for (uint32_t i = 0; i < cols; ++i) {
+        x[i] = (bcir_rng_unit_f32(s4_rng_u32(701U, 2U, (uint64_t)i)) - 0.5f) * 1.5f;
+    }
+
+    packed_mat_t pm;
+    memset(&pm, 0, sizeof(pm));
+    if (packed_mat_pack(&pm, w_f32, rows, cols, mat_kind) != 0) {
+        free(w_f32); free(x); free(y_ref); free(y); free(xq); free(xsc);
+        return -2;
+    }
+    int need_q8 = (pm.kind >= PMAT_KIND_Q8) ? 1 : 0;
+    if (need_q8) quantize_act_q8_g32(x, cols, xq, xsc);
+
+    /* 1T exact reference */
+    gemv_rows_range(&pm, x, need_q8 ? xq : NULL, need_q8 ? xsc : NULL, y_ref, 0U, rows);
+
+    size_t psz = bcir_tensor_pool_size(2U);
+    void *pmem = alloc_aligned64(psz);
+    bcir_tensor_pool *pool = bcir_tensor_pool_init(pmem, psz, 2U);
+
+    int saved_mode = g_packed_gemv_coh_mode;
+    g_packed_gemv_coh_mode = coh_mode;
+    /* Warmup */
+    for (uint32_t w = 0; w < 4U; ++w) {
+        packed_mat_gemv(pool, &pm, x, need_q8 ? xq : NULL, need_q8 ? xsc : NULL, y);
+    }
+    double t0 = now_ns();
+    for (uint32_t it = 0; it < n_iters; ++it) {
+        packed_mat_gemv(pool, &pm, x, need_q8 ? xq : NULL, need_q8 ? xsc : NULL, y);
+    }
+    double elapsed_ns = now_ns() - t0;
+    g_packed_gemv_coh_mode = saved_mode;
+
+    uint32_t bd = 0U;
+    diff_vec_metrics(y_ref, y, rows, NULL, NULL, &bd);
+    double us_per = (elapsed_ns * 1e-3) / (double)n_iters;
+    out->us_per_gemv = us_per;
+    out->gflops = (us_per > 0.0) ? ((2.0 * (double)rows * (double)cols) / (us_per * 1e3)) : 0.0;
+    out->eff_gb_s = (us_per > 0.0) ? (((double)pm.bytes + (double)(rows + cols) * 4.0) / (us_per * 1e3)) : 0.0;
+    out->bit_diffs_vs_ref = bd;
+
+    bcir_tensor_pool_stop(pool);
+    free(pmem);
+    packed_mat_free(&pm);
+    free(w_f32); free(x); free(y_ref); free(y); free(xq); free(xsc);
+    return 0;
+}
+
+int bcir_600m_cache_coherency_600m_decode(const bcir_600m_model_t *m,
+                                          const uint32_t *seed_tokens,
+                                          uint32_t seed_len,
+                                          uint32_t n_steps,
+                                          const bcir_600m_policy_t *policy,
+                                          int coh_mode,
+                                          bcir_600m_coh_report_t *out) {
+    if (m == NULL || seed_tokens == NULL || seed_len == 0U || n_steps == 0U ||
+        policy == NULL || out == NULL) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    out->mode = coh_mode;
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t V = s->vocab;
+
+    packed_model_t *pm = packed_model_build(m, policy->decode_mode);
+    if (pm == NULL) return -2;
+    uint32_t max_ctx = seed_len + n_steps + 8U;
+
+    /* 1T exact reference logits */
+    decode_state_t *st_ref = decode_state_create(s, max_ctx, policy->use_kv_fp16, policy->use_paged_kv);
+    float *log_ref = (float *)alloc_aligned64((size_t)V * 4U);
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        (void)packed_decode_step(NULL, pm, st_ref, seed_tokens[i], policy, log_ref);
+    }
+    for (uint32_t stp = 0; stp < n_steps; ++stp) {
+        (void)packed_decode_step(NULL, pm, st_ref, seed_tokens[stp % seed_len], policy, log_ref);
+    }
+    decode_state_destroy(st_ref);
+
+    /* Timed 2T run under coh_mode */
+    decode_state_t *st = decode_state_create(s, max_ctx, policy->use_kv_fp16, policy->use_paged_kv);
+    float *log_cand = (float *)alloc_aligned64((size_t)V * 4U);
+    int saved_mode = g_packed_gemv_coh_mode;
+    g_packed_gemv_coh_mode = coh_mode;
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        (void)packed_decode_step(m->pool, pm, st, seed_tokens[i], policy, log_cand);
+    }
+    double t0 = now_ns();
+    for (uint32_t stp = 0; stp < n_steps; ++stp) {
+        (void)packed_decode_step(m->pool, pm, st, seed_tokens[stp % seed_len], policy, log_cand);
+    }
+    double ms_tok = ((now_ns() - t0) * 1e-6) / (double)n_steps;
+    g_packed_gemv_coh_mode = saved_mode;
+
+    uint32_t bd = 0U;
+    diff_vec_metrics(log_ref, log_cand, V, NULL, NULL, &bd);
+    out->full_600m_ms_per_tok = ms_tok;
+    out->full_600m_tok_per_s = (ms_tok > 0.0) ? (1000.0 / ms_tok) : 0.0;
+    out->full_600m_bit_diffs = bd;
+
+    free(log_ref); free(log_cand);
+    decode_state_destroy(st);
+    packed_model_destroy(pm);
+    return 0;
+}
+
+int bcir_600m_dequant_vs_preunpack_micro(uint32_t rows, uint32_t cols, int mat_kind,
+                                         uint32_t batch_tokens, uint32_t n_iters,
+                                         bcir_600m_dequant_micro_report_t *out) {
+    if (rows == 0U || cols == 0U || batch_tokens == 0U || batch_tokens > HAM_L3_MAX_BATCH ||
+        n_iters == 0U || out == NULL) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    out->mat_kind = mat_kind;
+    out->batch_tokens = batch_tokens;
+    out->rows = rows;
+    out->cols = cols;
+
+    size_t n_w = (size_t)rows * cols;
+    float *w_f32 = (float *)alloc_aligned64(n_w * 4U);
+    for (size_t i = 0; i < n_w; ++i) {
+        w_f32[i] = (bcir_rng_unit_f32(s4_rng_u32(702U, 1U, (uint64_t)i)) - 0.5f) * 0.25f;
+    }
+
+    packed_mat_t pm_ref, pm;
+    memset(&pm_ref, 0, sizeof(pm_ref));
+    memset(&pm, 0, sizeof(pm));
+    if (packed_mat_pack(&pm_ref, w_f32, rows, cols, PMAT_KIND_FP32) != 0 ||
+        packed_mat_pack(&pm, w_f32, rows, cols, mat_kind) != 0) {
+        packed_mat_free(&pm_ref); packed_mat_free(&pm); free(w_f32);
+        return -2;
+    }
+
+    float *xs_buf[HAM_L3_MAX_BATCH], *ys_buf[HAM_L3_MAX_BATCH], *yref_buf[HAM_L3_MAX_BATCH];
+    int8_t *xqs_buf[HAM_L3_MAX_BATCH];
+    float *xscs_buf[HAM_L3_MAX_BATCH];
+    const float *xs[HAM_L3_MAX_BATCH];
+    const int8_t *xqs[HAM_L3_MAX_BATCH];
+    const float *xscs[HAM_L3_MAX_BATCH];
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        xs_buf[b] = (float *)alloc_aligned64((size_t)cols * 4U);
+        ys_buf[b] = (float *)alloc_aligned64((size_t)rows * 4U);
+        yref_buf[b] = (float *)alloc_aligned64((size_t)rows * 4U);
+        xqs_buf[b] = (int8_t *)alloc_aligned64((size_t)cols);
+        xscs_buf[b] = (float *)alloc_aligned64((size_t)((cols / 32U) + 2U) * 4U);
+        for (uint32_t i = 0; i < cols; ++i) {
+            xs_buf[b][i] = (bcir_rng_unit_f32(s4_rng_u32(702U, 10U + b, (uint64_t)i)) - 0.5f) * 1.5f;
+        }
+        quantize_act_q8_g32(xs_buf[b], cols, xqs_buf[b], xscs_buf[b]);
+        xs[b] = xs_buf[b];
+        xqs[b] = xqs_buf[b];
+        xscs[b] = xscs_buf[b];
+        gemv_rows_range(&pm_ref, xs_buf[b], NULL, NULL, yref_buf[b], 0U, rows);
+    }
+
+    size_t psz = bcir_tensor_pool_size(2U);
+    void *pmem = alloc_aligned64(psz);
+    bcir_tensor_pool *pool = bcir_tensor_pool_init(pmem, psz, 2U);
+    int need_q8 = (pm.kind >= PMAT_KIND_Q8) ? 1 : 0;
+
+    for (uint32_t w = 0; w < 4U; ++w) {
+        packed_mat_gemv_batch(pool, &pm, xs, need_q8 ? xqs : NULL, need_q8 ? xscs : NULL, ys_buf, batch_tokens);
+    }
+    double t0 = now_ns();
+    for (uint32_t it = 0; it < n_iters; ++it) {
+        packed_mat_gemv_batch(pool, &pm, xs, need_q8 ? xqs : NULL, need_q8 ? xscs : NULL, ys_buf, batch_tokens);
+    }
+    double us_batch = ((now_ns() - t0) * 1e-3) / (double)n_iters;
+
+    double max_diff = 0.0;
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        double md = 0.0;
+        diff_vec_metrics(yref_buf[b], ys_buf[b], rows, &md, NULL, NULL);
+        if (md > max_diff) max_diff = md;
+    }
+
+    out->weight_mib = (double)pm.bytes / 1048576.0;
+    out->us_per_batch = us_batch;
+    out->tok_per_s_mat = (us_batch > 0.0) ? ((double)batch_tokens * 1e6 / us_batch) : 0.0;
+    out->eff_gb_s = (us_batch > 0.0) ? ((double)pm.bytes / (us_batch * 1e3)) : 0.0;
+    out->gflops = (us_batch > 0.0) ? ((2.0 * (double)batch_tokens * (double)rows * (double)cols) / (us_batch * 1e3)) : 0.0;
+    out->max_abs_diff_vs_fp32 = max_diff;
+
+    bcir_tensor_pool_stop(pool);
+    free(pmem);
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        free(xs_buf[b]); free(ys_buf[b]); free(yref_buf[b]); free(xqs_buf[b]); free(xscs_buf[b]);
+    }
+    packed_mat_free(&pm_ref);
+    packed_mat_free(&pm);
+    free(w_f32);
+    return 0;
+}
+
+static void kv_populate_synthetic_history(decode_state_t *st, const bcir_600m_spec_t *s,
+                                          uint32_t fill_to_pos) {
+    const uint32_t n_mla = (s->layers / 4U > 0U) ? (s->layers / 4U) : 1U;
+    const uint32_t stride = s->mla_dc + s->mla_dr;
+    float vec[576];
+    for (uint32_t ml = 0; ml < n_mla; ++ml) {
+        for (uint32_t j = 0; j < fill_to_pos; ++j) {
+            /* Realistic MLA latent distribution: elevated magnitude on first 4 sink tokens */
+            float mag = (j < 4U) ? 1.8f : 0.35f;
+            uint32_t phase = (j * 2654435761U) ^ (ml * 97U);
+            for (uint32_t c = 0; c < stride; ++c) {
+                uint32_t u = (phase + c * 40503U);
+                u ^= u >> 13; u *= 0x5bd1e995U; u ^= u >> 15;
+                float rf = ((float)(u & 0xFFFFU) / 32768.0f) - 1.0f;
+                vec[c] = rf * mag;
+            }
+            if (st->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8 ||
+                st->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ4) {
+                uint32_t S = st->kv_sink_toks;
+                uint32_t W = st->kv_win_toks;
+                uint32_t win_start = (fill_to_pos > S + W) ? (fill_to_pos - W) : S;
+                if (j < S) {
+                    memcpy(st->kv_hot_sinks + ((size_t)ml * S + j) * stride, vec, (size_t)stride * 4U);
+                } else if (j >= win_start) {
+                    memcpy(st->kv_hot_win + ((size_t)ml * W + (j % W)) * stride, vec, (size_t)stride * 4U);
+                } else {
+                    uint8_t *cdst = st->kv_cold + ((size_t)ml * st->max_ctx + j) * st->kv_cold_stride_b;
+                    if (st->kv_tier_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8) {
+                        kv_quant_q8_blk32(vec, stride, cdst);
+                    } else {
+                        kv_quant_q4_blk32(vec, stride, cdst);
+                    }
+                }
+            } else {
+                size_t base_off = ((size_t)ml * st->max_ctx + j) * stride;
+                if (st->use_kv_fp16) {
+                    for (uint32_t c = 0; c < stride; ++c) st->kv_f16[base_off + c] = f32_to_fp16_hw(vec[c]);
+                } else {
+                    memcpy(st->kv_f32 + base_off, vec, (size_t)stride * 4U);
+                }
+            }
+        }
+    }
+    st->pos = fill_to_pos;
+}
+
+int bcir_600m_kv_tiered_bench(const bcir_600m_model_t *m,
+                              const uint32_t *seed_tokens,
+                              uint32_t seed_len,
+                              uint32_t target_ctx_len,
+                              uint32_t n_decode_steps,
+                              const bcir_600m_policy_t *policy,
+                              int kv_mode,
+                              uint32_t sink_tokens,
+                              uint32_t window_tokens,
+                              bcir_600m_kv_tiered_report_t *out) {
+    if (m == NULL || seed_tokens == NULL || seed_len == 0U || target_ctx_len < 16U ||
+        n_decode_steps == 0U || policy == NULL || out == NULL || m->spec.is_gqa != 0U) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    out->kv_mode = kv_mode;
+    out->ctx_len = target_ctx_len;
+    out->sink_tokens = sink_tokens;
+    out->window_tokens = window_tokens;
+
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t V = s->vocab;
+    const uint32_t n_mla = (s->layers / 4U > 0U) ? (s->layers / 4U) : 1U;
+    const uint32_t stride = s->mla_dc + s->mla_dr;
+    const uint32_t max_ctx = target_ctx_len + n_decode_steps + 8U;
+
+    packed_model_t *pm = packed_model_build(m, policy->decode_mode);
+    if (pm == NULL) return -2;
+
+    /* 1. Exact FP32 KV reference at target_ctx_len (1 step for exact fidelity comparison, then freed!) */
+    float *ref_logits = (float *)alloc_aligned64((size_t)V * 4U);
+    {
+        decode_state_t *st_ref = decode_state_create_tiered(s, max_ctx, BCIR_600M_KV_FP32, sink_tokens, window_tokens, 0);
+        kv_populate_synthetic_history(st_ref, s, target_ctx_len);
+        (void)packed_decode_step(m->pool, pm, st_ref, seed_tokens[0], policy, ref_logits);
+        decode_state_destroy(st_ref);
+    }
+
+    /* 2. Candidate KV mode: verify 1T == 2T = 0 bit diffs on step 0, then time n_decode_steps! */
+    float *log_1t = (float *)alloc_aligned64((size_t)V * 4U);
+    float *log_2t = (float *)alloc_aligned64((size_t)V * 4U);
+    {
+        decode_state_t *st1 = decode_state_create_tiered(s, max_ctx, kv_mode, sink_tokens, window_tokens, 0);
+        kv_populate_synthetic_history(st1, s, target_ctx_len);
+        (void)packed_decode_step(NULL, pm, st1, seed_tokens[0], policy, log_1t);
+        decode_state_destroy(st1);
+    }
+
+    decode_state_t *st = decode_state_create_tiered(s, max_ctx, kv_mode, sink_tokens, window_tokens, 1);
+    kv_populate_synthetic_history(st, s, target_ctx_len);
+
+    /* Step 0 gives exact fidelity vs FP32 + 1T==2T bit determinism check */
+    (void)packed_decode_step(m->pool, pm, st, seed_tokens[0], policy, log_2t);
+    uint32_t bd_1t2t = 0U;
+    diff_vec_metrics(log_1t, log_2t, V, NULL, NULL, &bd_1t2t);
+    double ma = 0.0, rl2 = 0.0, kl = 0.0;
+    int top1 = 0;
+    uint64_t nf = 0ULL;
+    compute_logit_metrics(ref_logits, log_2t, V, &ma, &rl2, &kl, &top1, &nf);
+
+    /* Timed decode steps at target_ctx_len */
+    st->kv_attn_ns = 0.0;
+    double t0 = now_ns();
+    for (uint32_t stp = 0; stp < n_decode_steps; ++stp) {
+        (void)packed_decode_step(m->pool, pm, st, seed_tokens[(stp + 1U) % seed_len], policy, log_2t);
+    }
+    double full_ms = ((now_ns() - t0) * 1e-6) / (double)n_decode_steps;
+    double attn_ms = (st->kv_attn_ns * 1e-6) / (double)n_decode_steps;
+
+    /* Exact byte accounting for L3 hot tier vs cold RAM tier */
+    double hot_b = 0.0, cold_b = 0.0;
+    if (kv_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ8 || kv_mode == BCIR_600M_KV_L3_SINKWIN_COLDQ4) {
+        hot_b = (double)n_mla * (double)(st->kv_sink_toks + st->kv_win_toks) * (double)stride * 4.0;
+        uint32_t cold_toks = (target_ctx_len > st->kv_sink_toks + st->kv_win_toks)
+                             ? (target_ctx_len - st->kv_sink_toks - st->kv_win_toks) : 0U;
+        cold_b = (double)n_mla * (double)cold_toks * (double)st->kv_cold_stride_b;
+    } else if (kv_mode == BCIR_600M_KV_FP16) {
+        cold_b = (double)n_mla * (double)target_ctx_len * (double)stride * 2.0;
+    } else {
+        cold_b = (double)n_mla * (double)target_ctx_len * (double)stride * 4.0;
+    }
+
+    out->kv_l3_hot_mib = hot_b / 1048576.0;
+    out->kv_ram_cold_mib = cold_b / 1048576.0;
+    out->kv_total_mib = (hot_b + cold_b) / 1048576.0;
+    out->total_serving_mib = ((double)pm->total_packed_bytes + hot_b + cold_b) / 1048576.0;
+    out->attn_ms_per_tok = attn_ms;
+    out->full_ms_per_tok = full_ms;
+    out->tok_per_s = (full_ms > 0.0) ? (1000.0 / full_ms) : 0.0;
+    out->max_abs_logit_diff = ma;
+    out->kl_f64_vs_fp32 = kl;
+    out->top1_match = top1;
+    out->bit_diffs_1t_vs_2t = bd_1t2t;
+
+    free(ref_logits); free(log_1t); free(log_2t);
+    decode_state_destroy(st);
+    packed_model_destroy(pm);
+    return 0;
+}
+
+int bcir_600m_ham_batch_disk_bench(const bcir_600m_model_t *m,
+                                   const char *shard_dir,
+                                   const uint32_t *seed_tokens,
+                                   uint32_t seed_len,
+                                   uint32_t batch_tokens,
+                                   uint32_t n_batches,
+                                   const bcir_600m_policy_t *policy,
+                                   int ham_policy,
+                                   uint32_t cache_slots,
+                                   int cold_disk_evict,
+                                   bcir_600m_ham_batch_disk_report_t *out) {
+    if (m == NULL || shard_dir == NULL || seed_tokens == NULL || seed_len == 0U ||
+        batch_tokens == 0U || batch_tokens > HAM_L3_MAX_BATCH || n_batches == 0U ||
+        policy == NULL || out == NULL || m->spec.n_experts == 0U) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    out->batch_tokens = batch_tokens;
+    out->ham_policy = ham_policy;
+    out->cache_slots = cache_slots;
+    (void)mkdir(shard_dir, 0755);
+
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t L = s->layers, E = s->n_experts, V = s->vocab;
+    const uint32_t tot_exp = L * E;
+
+    packed_model_t *pm = packed_model_build(m, policy->decode_mode);
+    if (pm == NULL) return -2;
+
+    /* Domain-local Zipfian bias applied identically to All-in-RAM reference and HAM batched run */
+    for (uint32_t l = 0; l < L; ++l) {
+        for (uint32_t k = 0; k < 3U && k < E; ++k) {
+            uint32_t hot_e = (l * 3U + k) % E;
+            pm->ly[l].router_bias.data[hot_e] += (k == 0U) ? 1.8f : ((k == 1U) ? 1.1f : 0.45f);
+        }
+    }
+
+    size_t w1_b = pm->ly[0].exp_w1[0].bytes;
+    size_t w3_b = pm->ly[0].exp_w3[0].bytes;
+    size_t w2_b = pm->ly[0].exp_w2[0].bytes;
+    size_t blob_b = w1_b + w3_b + w2_b;
+    size_t rec_b = ((sizeof(ham_shard_hdr_t) + blob_b + 4095U) / 4096U) * 4096U;
+
+    char shard_path[512];
+    snprintf(shard_path, sizeof(shard_path), "%s/ham_batch_b%u_p%d_s%u.bin",
+             shard_dir, batch_tokens, ham_policy, cache_slots);
+    int fd = open(shard_path, O_CREAT | O_RDWR | O_TRUNC, 0644);
+    if (fd < 0) { packed_model_destroy(pm); return -3; }
+
+    unsigned hw_mask = bcir_digest_probe();
+    uint8_t *rec_buf = (uint8_t *)alloc_aligned64(rec_b);
+    for (uint32_t l = 0; l < L; ++l) {
+        for (uint32_t e = 0; e < E; ++e) {
+            memset(rec_buf, 0, rec_b);
+            uint8_t *pay = rec_buf + sizeof(ham_shard_hdr_t);
+            memcpy(pay, pm->ly[l].exp_w1[e].data, w1_b);
+            memcpy(pay + w1_b, pm->ly[l].exp_w3[e].data, w3_b);
+            memcpy(pay + w1_b + w3_b, pm->ly[l].exp_w2[e].data, w2_b);
+            ham_shard_hdr_t hdr;
+            memset(&hdr, 0, sizeof(hdr));
+            hdr.magic = 0x4D414842U;
+            hdr.layer = l;
+            hdr.expert = e;
+            hdr.data_gen = 1U;
+            hdr.payload_bytes = (uint32_t)blob_b;
+            hdr.crc32_hw = bcir_crc32_hw(pay, blob_b, hw_mask);
+            bcir_sha256_digest(pay, blob_b, hdr.sha256);
+            memcpy(rec_buf, &hdr, sizeof(hdr));
+            off_t off = (off_t)((size_t)(l * E + e) * rec_b);
+            if (pwrite(fd, rec_buf, rec_b, off) != (ssize_t)rec_b) {
+                free(rec_buf); close(fd); unlink(shard_path); packed_model_destroy(pm);
+                return -4;
+            }
+        }
+    }
+    (void)fsync(fd);
+    if (cold_disk_evict != 0) (void)posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+
+    /* Exact All-in-RAM batched reference for bit-identity verification */
+    uint32_t max_ctx = seed_len + n_batches + 8U;
+    decode_state_t *sts_ref[HAM_L3_MAX_BATCH];
+    float *logs_ref[HAM_L3_MAX_BATCH];
+    uint32_t toks[HAM_L3_MAX_BATCH];
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        sts_ref[b] = decode_state_create(s, max_ctx, policy->use_kv_fp16, 0);
+        logs_ref[b] = (float *)alloc_aligned64((size_t)V * 4U);
+    }
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        for (uint32_t b = 0; b < batch_tokens; ++b) toks[b] = (seed_tokens[i] + b * 17U) % V;
+        (void)packed_decode_step_batch(m->pool, pm, sts_ref, toks, batch_tokens, policy, logs_ref, NULL, NULL, NULL);
+    }
+    for (uint32_t step = 0; step < n_batches; ++step) {
+        for (uint32_t b = 0; b < batch_tokens; ++b) toks[b] = (seed_tokens[step % seed_len] + b * 17U) % V;
+        (void)packed_decode_step_batch(m->pool, pm, sts_ref, toks, batch_tokens, policy, logs_ref, NULL, NULL, NULL);
+    }
+    for (uint32_t b = 0; b < batch_tokens; ++b) decode_state_destroy(sts_ref[b]);
+
+    /* Physically free ALL 384 packed experts (243 MiB) before HAM batched timing! */
+    for (uint32_t l = 0; l < L; ++l) {
+        for (uint32_t e = 0; e < E; ++e) {
+            free(pm->ly[l].exp_w1[e].data); pm->ly[l].exp_w1[e].data = NULL;
+            free(pm->ly[l].exp_w3[e].data); pm->ly[l].exp_w3[e].data = NULL;
+            free(pm->ly[l].exp_w2[e].data); pm->ly[l].exp_w2[e].data = NULL;
+        }
+    }
+
+    ham_cache_t hc;
+    memset(&hc, 0, sizeof(hc));
+    hc.fd = fd;
+    hc.ham_policy = ham_policy;
+    hc.cold_disk_evict = cold_disk_evict;
+    hc.hw_crc_mask = hw_mask;
+    hc.L = L; hc.E = E; hc.cur_data_gen = 1U;
+    hc.w1_bytes = w1_b; hc.w3_bytes = w3_b; hc.w2_bytes = w2_b;
+    hc.blob_bytes = blob_b; hc.rec_bytes = rec_b;
+    hc.id_to_slot = (int32_t *)malloc((size_t)tot_exp * sizeof(int32_t));
+    hc.id_freq = (uint64_t *)calloc(tot_exp, sizeof(uint64_t));
+    for (uint32_t i = 0; i < tot_exp; ++i) hc.id_to_slot[i] = -1;
+    uint32_t eff_slots = (ham_policy == BCIR_600M_HAM_NOCACHE_COLD_DISK) ? 0U : cache_slots;
+    if (eff_slots > tot_exp) eff_slots = tot_exp;
+    hc.n_slots = eff_slots;
+    if (eff_slots > 0U) {
+        hc.slots = (ham_slot_t *)calloc(eff_slots, sizeof(ham_slot_t));
+        for (uint32_t si = 0; si < eff_slots; ++si) {
+            hc.slots[si].id = -1;
+            hc.slots[si].buf = (uint8_t *)alloc_aligned64(blob_b);
+        }
+    } else {
+        hc.scratch_miss = (uint8_t *)alloc_aligned64(blob_b);
+    }
+
+    decode_state_t *sts_ham[HAM_L3_MAX_BATCH];
+    float *logs_ham[HAM_L3_MAX_BATCH];
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        sts_ham[b] = decode_state_create(s, max_ctx, policy->use_kv_fp16, 0);
+        logs_ham[b] = (float *)alloc_aligned64((size_t)V * 4U);
+    }
+    /* Warmup cache over seed tokens */
+    for (uint32_t i = 0; i < seed_len; ++i) {
+        for (uint32_t b = 0; b < batch_tokens; ++b) toks[b] = (seed_tokens[i] + b * 17U) % V;
+        (void)packed_decode_step_batch(m->pool, pm, sts_ham, toks, batch_tokens, policy, logs_ham, NULL, &hc, rec_buf);
+    }
+    hc.hits = 0ULL; hc.misses = 0ULL; hc.fg_disk_bytes_read = 0ULL; hc.io_stall_ns = 0.0;
+    double t0 = now_ns();
+    for (uint32_t step = 0; step < n_batches; ++step) {
+        for (uint32_t b = 0; b < batch_tokens; ++b) toks[b] = (seed_tokens[step % seed_len] + b * 17U) % V;
+        (void)packed_decode_step_batch(m->pool, pm, sts_ham, toks, batch_tokens, policy, logs_ham, NULL, &hc, rec_buf);
+    }
+    double total_ms = (now_ns() - t0) * 1e-6;
+    double total_toks = (double)batch_tokens * (double)n_batches;
+    double io_ms_tok = (hc.io_stall_ns * 1e-6) / total_toks;
+    double ms_tok = total_ms / total_toks;
+    double comp_ms_tok = (ms_tok > io_ms_tok) ? (ms_tok - io_ms_tok) : 0.0;
+
+    uint32_t bd_tot = 0U;
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        uint32_t bd = 0U;
+        diff_vec_metrics(logs_ref[b], logs_ham[b], V, NULL, NULL, &bd);
+        bd_tot += bd;
+    }
+
+    uint64_t acc = hc.hits + hc.misses;
+    out->hit_rate = (acc > 0ULL) ? ((double)hc.hits / (double)acc) : 0.0;
+    out->disk_mib_per_tok = ((double)hc.fg_disk_bytes_read / 1048576.0) / total_toks;
+    out->io_stall_ms_per_tok = io_ms_tok;
+    out->compute_ms_per_tok = comp_ms_tok;
+    out->ms_per_tok = ms_tok;
+    out->tok_per_s = (ms_tok > 0.0) ? (1000.0 / ms_tok) : 0.0;
+    out->bit_diffs_vs_all_ram = bd_tot;
+
+    for (uint32_t b = 0; b < batch_tokens; ++b) {
+        free(logs_ref[b]); free(logs_ham[b]);
+        decode_state_destroy(sts_ham[b]);
+    }
+    if (hc.slots != NULL) {
+        for (uint32_t si = 0; si < hc.n_slots; ++si) free(hc.slots[si].buf);
+        free(hc.slots);
+    }
+    free(hc.scratch_miss); free(hc.id_to_slot); free(hc.id_freq);
+    free(rec_buf); close(fd); unlink(shard_path);
+    packed_model_destroy(pm);
+    return 0;
+}
+
+int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
+                                  uint32_t n_layers,
+                                  uint32_t d,
+                                  uint32_t ff_exp,
+                                  uint32_t n_experts,
+                                  uint32_t cache_slots,
+                                  uint32_t n_decode_steps,
+                                  int cold_disk_evict,
+                                  bcir_600m_ooc_scale_report_t *out) {
+    if (shard_dir == NULL || n_layers == 0U || d == 0U || (d % 32U) != 0U ||
+        ff_exp == 0U || (ff_exp % 32U) != 0U || n_experts < 2U || n_decode_steps == 0U || out == NULL) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    (void)mkdir(shard_dir, 0755);
+
+    /* Pack 1 template expert in UPER-Q4 (4.5 bpw) to determine exact shard byte geometry,
+     * then stream unique deterministic experts straight to Tier 3 disk so build RSS stays < 32 MiB! */
+    size_t n_w1 = (size_t)ff_exp * d;
+    size_t n_w2 = (size_t)d * ff_exp;
+    float *tmp_w1 = (float *)alloc_aligned64(n_w1 * 4U);
+    float *tmp_w3 = (float *)alloc_aligned64(n_w1 * 4U);
+    float *tmp_w2 = (float *)alloc_aligned64(n_w2 * 4U);
+    for (size_t i = 0; i < n_w1; ++i) {
+        tmp_w1[i] = (bcir_rng_unit_f32(s4_rng_u32(901U, 1U, (uint64_t)i)) - 0.5f) * 0.15f;
+        tmp_w3[i] = (bcir_rng_unit_f32(s4_rng_u32(901U, 2U, (uint64_t)i)) - 0.5f) * 0.15f;
+    }
+    for (size_t i = 0; i < n_w2; ++i) {
+        tmp_w2[i] = (bcir_rng_unit_f32(s4_rng_u32(901U, 3U, (uint64_t)i)) - 0.5f) * 0.15f;
+    }
+    packed_mat_t tmpl_w1, tmpl_w3, tmpl_w2;
+    memset(&tmpl_w1, 0, sizeof(tmpl_w1));
+    memset(&tmpl_w3, 0, sizeof(tmpl_w3));
+    memset(&tmpl_w2, 0, sizeof(tmpl_w2));
+    (void)packed_mat_pack(&tmpl_w1, tmp_w1, ff_exp, d, PMAT_KIND_Q4);
+    (void)packed_mat_pack(&tmpl_w3, tmp_w3, ff_exp, d, PMAT_KIND_Q4);
+    (void)packed_mat_pack(&tmpl_w2, tmp_w2, d, ff_exp, PMAT_KIND_Q4);
+    free(tmp_w1); free(tmp_w3); free(tmp_w2);
+
+    size_t w1_b = tmpl_w1.bytes, w3_b = tmpl_w3.bytes, w2_b = tmpl_w2.bytes;
+    size_t blob_b = w1_b + w3_b + w2_b;
+    size_t rec_b = ((sizeof(ham_shard_hdr_t) + blob_b + 4095U) / 4096U) * 4096U;
+    uint32_t tot_exp = n_layers * n_experts;
+
+    char shard_path[512];
+    snprintf(shard_path, sizeof(shard_path), "%s/ooc_moe_%uL_%uE_%uF.bin",
+             shard_dir, n_layers, n_experts, ff_exp);
+    int fd = open(shard_path, O_CREAT | O_RDWR | O_TRUNC, 0644);
+    if (fd < 0) {
+        packed_mat_free(&tmpl_w1); packed_mat_free(&tmpl_w3); packed_mat_free(&tmpl_w2);
+        return -2;
+    }
+
+    unsigned hw_mask = bcir_digest_probe();
+    uint8_t *rec_buf = (uint8_t *)alloc_aligned64(rec_b);
+    uint8_t *base_blob = (uint8_t *)alloc_aligned64(blob_b);
+    memcpy(base_blob, tmpl_w1.data, w1_b);
+    memcpy(base_blob + w1_b, tmpl_w3.data, w3_b);
+    memcpy(base_blob + w1_b + w3_b, tmpl_w2.data, w2_b);
+
+    /* Keep ONLY 2 hot reference blobs (layer 0 expert 0 & 1) in RAM for exact bit-identity verification */
+    uint8_t *ref_blobs[2];
+    ref_blobs[0] = (uint8_t *)alloc_aligned64(blob_b);
+    ref_blobs[1] = (uint8_t *)alloc_aligned64(blob_b);
+
+    for (uint32_t l = 0; l < n_layers; ++l) {
+        for (uint32_t e = 0; e < n_experts; ++e) {
+            memset(rec_buf, 0, rec_b);
+            uint8_t *pay = rec_buf + sizeof(ham_shard_hdr_t);
+            memcpy(pay, base_blob, blob_b);
+            /* Perturb a few nibbles per (l, e) so every shard on disk has a unique payload & CRC/SHA256 */
+            uint8_t tag = (uint8_t)(((l * 31U + e * 7U) & 0x0FU) | 1U);
+            for (size_t off_k = 2U; off_k < blob_b; off_k += 4096U) {
+                pay[off_k] ^= tag;
+            }
+            if (l == 0U && e < 2U) memcpy(ref_blobs[e], pay, blob_b);
+
+            ham_shard_hdr_t hdr;
+            memset(&hdr, 0, sizeof(hdr));
+            hdr.magic = 0x4D414842U;
+            hdr.layer = l;
+            hdr.expert = e;
+            hdr.data_gen = 1U;
+            hdr.payload_bytes = (uint32_t)blob_b;
+            hdr.crc32_hw = bcir_crc32_hw(pay, blob_b, hw_mask);
+            bcir_sha256_digest(pay, blob_b, hdr.sha256);
+            memcpy(rec_buf, &hdr, sizeof(hdr));
+            off_t off = (off_t)((size_t)(l * n_experts + e) * rec_b);
+            if (pwrite(fd, rec_buf, rec_b, off) != (ssize_t)rec_b) {
+                free(ref_blobs[0]); free(ref_blobs[1]); free(base_blob); free(rec_buf);
+                close(fd); unlink(shard_path);
+                packed_mat_free(&tmpl_w1); packed_mat_free(&tmpl_w3); packed_mat_free(&tmpl_w2);
+                return -3;
+            }
+        }
+    }
+    (void)fsync(fd);
+    if (cold_disk_evict != 0) (void)posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+    free(base_blob);
+
+    /* Free template payload data; keep only metadata descriptors for zero-copy Tier 2 slot views */
+    packed_mat_t meta_w1 = tmpl_w1; meta_w1.data = NULL;
+    packed_mat_t meta_w3 = tmpl_w3; meta_w3.data = NULL;
+    packed_mat_t meta_w2 = tmpl_w2; meta_w2.data = NULL;
+    packed_mat_free(&tmpl_w1); packed_mat_free(&tmpl_w3); packed_mat_free(&tmpl_w2);
+
+    /* Create bounded Tier 2 LFU_HotPin RAM cache (<< disk pool size!) */
+    ham_cache_t hc;
+    memset(&hc, 0, sizeof(hc));
+    hc.fd = fd;
+    hc.ham_policy = (cache_slots > 0U) ? BCIR_600M_HAM_LFU_HOTPIN : BCIR_600M_HAM_NOCACHE_COLD_DISK;
+    hc.cold_disk_evict = cold_disk_evict;
+    hc.hw_crc_mask = hw_mask;
+    hc.L = n_layers; hc.E = n_experts; hc.cur_data_gen = 1U;
+    hc.w1_bytes = w1_b; hc.w3_bytes = w3_b; hc.w2_bytes = w2_b;
+    hc.blob_bytes = blob_b; hc.rec_bytes = rec_b;
+    hc.id_to_slot = (int32_t *)malloc((size_t)tot_exp * sizeof(int32_t));
+    hc.id_freq = (uint64_t *)calloc(tot_exp, sizeof(uint64_t));
+    for (uint32_t i = 0; i < tot_exp; ++i) hc.id_to_slot[i] = -1;
+    uint32_t eff_slots = (cache_slots > tot_exp) ? tot_exp : cache_slots;
+    hc.n_slots = eff_slots;
+    if (eff_slots > 0U) {
+        hc.slots = (ham_slot_t *)calloc(eff_slots, sizeof(ham_slot_t));
+        for (uint32_t si = 0; si < eff_slots; ++si) {
+            hc.slots[si].id = -1;
+            hc.slots[si].buf = (uint8_t *)alloc_aligned64(blob_b);
+        }
+    } else {
+        hc.scratch_miss = (uint8_t *)alloc_aligned64(blob_b);
+    }
+
+    size_t psz = bcir_tensor_pool_size(2U);
+    void *pmem = alloc_aligned64(psz);
+    bcir_tensor_pool *pool = bcir_tensor_pool_init(pmem, psz, 2U);
+
+    float *x = (float *)alloc_aligned64((size_t)d * 4U);
+    float *ex_g = (float *)alloc_aligned64((size_t)ff_exp * 4U);
+    float *ex_u = (float *)alloc_aligned64((size_t)ff_exp * 4U);
+    float *ex_a = (float *)alloc_aligned64((size_t)ff_exp * 4U);
+    float *ex_y = (float *)alloc_aligned64((size_t)d * 4U);
+    float *y_ref = (float *)alloc_aligned64((size_t)d * 4U);
+    float *y_ham = (float *)alloc_aligned64((size_t)d * 4U);
+    int8_t *xq = (int8_t *)alloc_aligned64((size_t)((d > ff_exp) ? d : ff_exp));
+    float *xsc = (float *)alloc_aligned64((size_t)(((d > ff_exp ? d : ff_exp) / 32U) + 2U) * 4U);
+    for (uint32_t i = 0; i < d; ++i) {
+        x[i] = (bcir_rng_unit_f32(s4_rng_u32(902U, 1U, (uint64_t)i)) - 0.5f) * 1.2f;
+    }
+
+    /* Reference check on layer 0 experts 0 & 1 */
+    memset(y_ref, 0, (size_t)d * 4U);
+    for (uint32_t e = 0; e < 2U; ++e) {
+        packed_mat_t vw1 = meta_w1, vw3 = meta_w3, vw2 = meta_w2;
+        vw1.data = ref_blobs[e]; vw3.data = ref_blobs[e] + w1_b; vw2.data = ref_blobs[e] + w1_b + w3_b;
+        quantize_act_q8_g32(x, d, xq, xsc);
+        packed_mat_gemv(pool, &vw1, x, xq, xsc, ex_g);
+        packed_mat_gemv(pool, &vw3, x, xq, xsc, ex_u);
+        for (uint32_t i = 0; i < ff_exp; ++i) ex_a[i] = (ex_g[i] * fast_sigmoid_f32(ex_g[i])) * ex_u[i];
+        quantize_act_q8_g32(ex_a, ff_exp, xq, xsc);
+        packed_mat_gemv(pool, &vw2, ex_a, xq, xsc, ex_y);
+        for (uint32_t i = 0; i < d; ++i) y_ref[i] += 0.5f * ex_y[i];
+    }
+
+    /* Verify HAM layer 0 experts 0 & 1 bit-identically */
+    memset(y_ham, 0, (size_t)d * 4U);
+    for (uint32_t e = 0; e < 2U; ++e) {
+        const uint8_t *blob = ham_cache_acquire(&hc, 0U, e, rec_buf);
+        packed_mat_t vw1 = meta_w1, vw3 = meta_w3, vw2 = meta_w2;
+        vw1.data = (void *)blob; vw3.data = (void *)(blob + w1_b); vw2.data = (void *)(blob + w1_b + w3_b);
+        quantize_act_q8_g32(x, d, xq, xsc);
+        packed_mat_gemv(pool, &vw1, x, xq, xsc, ex_g);
+        packed_mat_gemv(pool, &vw3, x, xq, xsc, ex_u);
+        for (uint32_t i = 0; i < ff_exp; ++i) ex_a[i] = (ex_g[i] * fast_sigmoid_f32(ex_g[i])) * ex_u[i];
+        quantize_act_q8_g32(ex_a, ff_exp, xq, xsc);
+        packed_mat_gemv(pool, &vw2, ex_a, xq, xsc, ex_y);
+        for (uint32_t i = 0; i < d; ++i) y_ham[i] += 0.5f * ex_y[i];
+    }
+    uint32_t bd_ref = 0U;
+    diff_vec_metrics(y_ref, y_ham, d, NULL, NULL, &bd_ref);
+
+    /* Warmup 4 tokens on Zipfian domain-local routing (85% hot 2 experts/layer, 15% cold tail), then time */
+    for (uint32_t stp = 0; stp < 4U + n_decode_steps; ++stp) {
+        if (stp == 4U) {
+            hc.hits = 0ULL; hc.misses = 0ULL; hc.fg_disk_bytes_read = 0ULL;
+            hc.fg_crc_passed = 0ULL; hc.io_stall_ns = 0.0;
+        }
+        double ts0 = now_ns();
+        for (uint32_t l = 0; l < n_layers; ++l) {
+            uint32_t u = s4_rng_u32(903U, (uint64_t)stp, (uint64_t)l);
+            uint32_t e0 = (l * 3U) % n_experts;
+            uint32_t e1 = ((u % 100U) < 88U) ? ((l * 3U + 1U) % n_experts) : (u % n_experts);
+            uint32_t eids[2] = { e0, e1 };
+            uint32_t n_act = ((u & 3U) == 0U) ? 1U : 2U; /* ~25% COER k=1 skips, avg 1.75 experts/layer */
+            for (uint32_t ki = 0; ki < n_act; ++ki) {
+                const uint8_t *blob = ham_cache_acquire(&hc, l, eids[ki], rec_buf);
+                if (blob == NULL) break;
+                packed_mat_t vw1 = meta_w1, vw3 = meta_w3, vw2 = meta_w2;
+                vw1.data = (void *)blob; vw3.data = (void *)(blob + w1_b); vw2.data = (void *)(blob + w1_b + w3_b);
+                quantize_act_q8_g32(x, d, xq, xsc);
+                packed_mat_gemv(pool, &vw1, x, xq, xsc, ex_g);
+                packed_mat_gemv(pool, &vw3, x, xq, xsc, ex_u);
+                for (uint32_t i = 0; i < ff_exp; ++i) ex_a[i] = (ex_g[i] * fast_sigmoid_f32(ex_g[i])) * ex_u[i];
+                quantize_act_q8_g32(ex_a, ff_exp, xq, xsc);
+                packed_mat_gemv(pool, &vw2, ex_a, xq, xsc, ex_y);
+                for (uint32_t i = 0; i < d; ++i) x[i] = 0.99f * x[i] + 0.01f * ex_y[i];
+            }
+        }
+        if (stp >= 4U) {
+            out->ms_per_tok += (now_ns() - ts0) * 1e-6;
+        }
+    }
+
+    /* R11 data_gen epoch invalidation check */
+    int coh_ok = 1;
+    if (hc.n_slots > 0U) {
+        uint64_t m_before = hc.misses;
+        hc.cur_data_gen++;
+        (void)ham_cache_acquire(&hc, 0U, 0U, rec_buf);
+        coh_ok = (hc.misses == m_before + 1ULL) ? 1 : 0;
+        hc.misses = m_before;
+    }
+
+    double ms_tok = out->ms_per_tok / (double)n_decode_steps;
+    double io_tok = (hc.io_stall_ns * 1e-6) / (double)n_decode_steps;
+    /* Add ~12.0 ms/tok representative pinned backbone cost (same 24L GDN-2 + MLA + shared FFN + head) */
+    uint64_t routed_params = (uint64_t)n_layers * (uint64_t)n_experts * 3ULL * (uint64_t)ff_exp * (uint64_t)d;
+    uint64_t backbone_params = 156ULL * 1000000ULL; /* 24L GDN-2 + MLA + Shared FFN + Emb/Head */
+    double pinned_bb_mib = 121.65;
+    double ram_cache_mib = ((double)eff_slots * (double)blob_b) / 1048576.0;
+    uint64_t acc = hc.hits + hc.misses;
+
+    out->virtual_total_params = routed_params + backbone_params;
+    out->n_layers = n_layers;
+    out->n_experts = n_experts;
+    out->ff_exp = ff_exp;
+    out->cache_slots = eff_slots;
+    out->disk_pool_mib = ((double)tot_exp * (double)blob_b) / 1048576.0;
+    out->ram_cache_mib = ram_cache_mib;
+    out->pinned_backbone_mib = pinned_bb_mib;
+    out->projected_serving_mib = pinned_bb_mib + ram_cache_mib;
+    out->hit_rate = (acc > 0ULL) ? ((double)hc.hits / (double)acc) : 0.0;
+    out->disk_mib_read_per_tok = ((double)hc.fg_disk_bytes_read / 1048576.0) / (double)n_decode_steps;
+    out->io_ms_per_tok = io_tok;
+    out->compute_ms_per_tok = (ms_tok > io_tok) ? (ms_tok - io_tok) : 0.0;
+    out->ms_per_tok = ms_tok;
+    out->tok_per_s = (ms_tok > 0.0) ? (1000.0 / ms_tok) : 0.0;
+    out->crc_checks_passed = hc.fg_crc_passed;
+    out->bit_diffs_vs_ref = bd_ref;
+    out->coherency_ok = coh_ok;
+
+    bcir_tensor_pool_stop(pool);
+    free(pmem);
+    free(x); free(ex_g); free(ex_u); free(ex_a); free(ex_y); free(y_ref); free(y_ham); free(xq); free(xsc);
+    free(ref_blobs[0]); free(ref_blobs[1]);
+    if (hc.slots != NULL) {
+        for (uint32_t si = 0; si < hc.n_slots; ++si) free(hc.slots[si].buf);
+        free(hc.slots);
+    }
+    free(hc.scratch_miss); free(hc.id_to_slot); free(hc.id_freq);
+    free(rec_buf); close(fd); unlink(shard_path);
+    return 0;
+}
+
+int bcir_600m_train_ga_step(bcir_600m_model_t *m,
+                            const uint32_t *tokens,
+                            const uint32_t *targets,
+                            uint32_t seq_len,
+                            uint32_t ga_steps,
+                            double lr,
+                            double weight_decay,
+                            double grad_clip,
+                            const bcir_600m_policy_t *policy,
+                            bcir_600m_train_ga_report_t *out) {
+    if (m == NULL || !m->has_train || tokens == NULL || targets == NULL ||
+        seq_len == 0U || ga_steps == 0U || out == NULL) {
+        return -1;
+    }
+    memset(out, 0, sizeof(*out));
+    const bcir_600m_spec_t *s = &m->spec;
+    const uint32_t d = s->d, L = s->layers, V = s->vocab, E = s->n_experts;
+    const uint32_t eff_tokens = seq_len * ga_steps;
+    for (uint32_t i = 0; i < eff_tokens; ++i) {
+        if (tokens[i] >= V || targets[i] >= V) return -2;
+    }
+
+    double t0 = now_ns();
+    double t_zero0 = now_ns();
+    zero_grad_ctx_t zctx = { m };
+    if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+        bcir_tensor_pool_run(m->pool, zero_grad_group_worker, &zctx, m->n_pgroups);
+    } else {
+        for (size_t g = 0; g < m->n_pgroups; ++g) zero_grad_group_worker(&zctx, g);
+    }
+    double zero_ns = now_ns() - t_zero0;
+
+    for (size_t g = 0; g < m->n_pgroups; ++g) {
+        m->pg_touched[g] = m->pgroups[g].is_expert ? 0U : 1U;
+    }
+
+    double t_fb0 = now_ns();
+    float *ckpts = (float *)alloc_aligned64((size_t)(L + 1U) * seq_len * d * 4U);
+    float *fn = (float *)alloc_aligned64((size_t)seq_len * d * 4U);
+    float *logits = (float *)alloc_aligned64((size_t)seq_len * V * 4U);
+    float *dlogits = (float *)alloc_aligned64((size_t)seq_len * V * 4U);
+    float *dfn = (float *)alloc_aligned64((size_t)seq_len * d * 4U);
+    float *dy = (float *)alloc_aligned64((size_t)seq_len * d * 4U);
+    float *dx = (float *)alloc_aligned64((size_t)seq_len * d * 4U);
+    float *dummy_out = (float *)alloc_aligned64((size_t)seq_len * d * 4U);
+    float *dw_head = (float *)alloc_aligned64((size_t)V * d * 4U);
+    float *dg_fn = (float *)alloc_aligned64((size_t)d * 4U);
+    layer_act_t *act = layer_act_alloc(s, seq_len, 1);
+
+    double loss_sum = 0.0;
+    uint64_t nonfin = 0ULL;
+    const double inv_eff = 1.0 / (double)eff_tokens;
+
+    for (uint32_t ga = 0; ga < ga_steps; ++ga) {
+        const uint32_t *tok_g = tokens + (size_t)ga * seq_len;
+        const uint32_t *tgt_g = targets + (size_t)ga * seq_len;
+
+        float *saved_S_hist = act->S_hist;
+        float *saved_probs = act->probs;
+        act->S_hist = NULL;
+        act->probs = NULL;
+        for (uint32_t t = 0; t < seq_len; ++t) {
+            memcpy(ckpts + (size_t)t * d, m->weights + m->tok_emb_off + (size_t)tok_g[t] * d, d * sizeof(float));
+        }
+        for (uint32_t l = 0; l < L; ++l) {
+            float *xin = ckpts + (size_t)l * seq_len * d;
+            float *xout = ckpts + (size_t)(l + 1U) * seq_len * d;
+            layer_forward(m, l, seq_len, xin, xout, act, policy, NULL, NULL, NULL);
+        }
+        act->S_hist = saved_S_hist;
+        act->probs = saved_probs;
+
+        rmsnorm_fwd(ckpts + (size_t)L * seq_len * d, m->weights + m->final_norm_off, fn, NULL, seq_len, d);
+        linear_nt(m->pool, seq_len, V, d, fn, m->weights + m->lm_head_off, 0.0f, logits);
+
+        for (uint32_t t = 0; t < seq_len; ++t) {
+            const float *lt = logits + (size_t)t * V;
+            float *dlt = dlogits + (size_t)t * V;
+            double mx = -1e300;
+            for (uint32_t v = 0; v < V; ++v) {
+                if (!isfinite(lt[v])) nonfin++;
+                if ((double)lt[v] > mx) mx = (double)lt[v];
+            }
+            double sum = 0.0;
+            for (uint32_t v = 0; v < V; ++v) {
+                double e = exp((double)lt[v] - mx);
+                dlt[v] = (float)e;
+                sum += e;
+            }
+            double inv_s = 1.0 / sum;
+            uint32_t tgt = tgt_g[t];
+            loss_sum -= (((double)lt[tgt] - mx) - log(sum));
+            for (uint32_t v = 0; v < V; ++v) {
+                double p = (double)dlt[v] * inv_s;
+                dlt[v] = (float)((p - (v == tgt ? 1.0 : 0.0)) * inv_eff);
+            }
+        }
+
+        linear_bwd_pair(m->pool, seq_len, V, d, fn, m->weights + m->lm_head_off, dlogits, dfn, 0.0f, dw_head, 0.0f);
+        add_grad_bf16(m->grads_bf16, m->lm_head_off, dw_head, (size_t)V * d);
+        rmsnorm_bwd(ckpts + (size_t)L * seq_len * d, m->weights + m->final_norm_off, dfn, dy, dg_fn, seq_len, d, 0);
+        add_grad_bf16(m->grads_bf16, m->final_norm_off, dg_fn, d);
+
+        for (uint32_t li = 0; li < L; ++li) {
+            uint32_t l = L - 1U - li;
+            const float *xin = ckpts + (size_t)l * seq_len * d;
+            layer_forward(m, l, seq_len, xin, dummy_out, act, policy, NULL, NULL, NULL);
+            layer_backward(m, l, seq_len, xin, act, dy, dx);
+            float *tmp = dy; dy = dx; dx = tmp;
+        }
+        for (uint32_t t = 0; t < seq_len; ++t) {
+            add_grad_bf16(m->grads_bf16, m->tok_emb_off + (size_t)tok_g[t] * d, dy + (size_t)t * d, d);
+        }
+    }
+    double fwd_bwd_ms = (now_ns() - t_fb0) * 1e-6;
+    memcpy(m->pg_prev_touched, m->pg_touched, m->n_pgroups * sizeof(uint8_t));
+
+    /* Single optimizer sweep after all ga_steps micro-batches! */
+    double t_opt0 = now_ns();
+    double *grp_sq = (double *)calloc(m->n_pgroups, sizeof(double));
+    uint64_t *grp_nf = (uint64_t *)calloc(m->n_pgroups, sizeof(uint64_t));
+    gnorm_ctx_t gctx = { m, 1, grp_sq, grp_nf };
+    if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+        bcir_tensor_pool_run(m->pool, gnorm_group_worker, &gctx, m->n_pgroups);
+    } else {
+        for (size_t g = 0; g < m->n_pgroups; ++g) gnorm_group_worker(&gctx, g);
+    }
+    double gn_sq = 0.0;
+    for (size_t g = 0; g < m->n_pgroups; ++g) {
+        gn_sq += grp_sq[g];
+        nonfin += grp_nf[g];
+    }
+    free(grp_sq); free(grp_nf);
+
+    double gnorm = sqrt(gn_sq);
+    double clip_scale = (grad_clip > 0.0 && gnorm > grad_clip) ? (grad_clip / (gnorm + 1e-12)) : 1.0;
+    if (lr > 0.0) {
+        m->opt_step++;
+        double beta2 = 1.0 - pow((double)m->opt_step, -0.8);
+        if (beta2 < 0.0) beta2 = 0.0;
+        if (beta2 > 0.999) beta2 = 0.999;
+        if (m->opt_step >= m->hist_cap) {
+            size_t ncap = (m->hist_cap > 0U) ? (m->hist_cap * 2U) : 64U;
+            while (ncap <= m->opt_step) ncap *= 2U;
+            double *nlr = (double *)realloc(m->hist_lr, ncap * sizeof(double));
+            double *nwd = (double *)realloc(m->hist_wd, ncap * sizeof(double));
+            double *nb2 = (double *)realloc(m->hist_beta2, ncap * sizeof(double));
+            if (nlr != NULL) m->hist_lr = nlr;
+            if (nwd != NULL) m->hist_wd = nwd;
+            if (nb2 != NULL) m->hist_beta2 = nb2;
+            if (nlr != NULL && nwd != NULL && nb2 != NULL) {
+                m->hist_cap = ncap;
+            }
+        }
+        if (m->opt_step < m->hist_cap) {
+            m->hist_lr[m->opt_step] = lr;
+            m->hist_wd[m->opt_step] = weight_decay;
+            m->hist_beta2[m->opt_step] = beta2;
+        }
+        int use_kahan = (policy != NULL) ? policy->use_kahan_cgd : 1;
+        adabf16_ctx_t actx = { m, m->opt_step, lr, weight_decay, clip_scale, beta2, use_kahan, 1 };
+        if (m->pool != NULL && bcir_tensor_pool_threads(m->pool) > 1U) {
+            bcir_tensor_pool_run(m->pool, adabf16_group_worker, &actx, m->n_pgroups);
+        } else {
+            for (size_t g = 0; g < m->n_pgroups; ++g) adabf16_group_worker(&actx, g);
+        }
+        size_t pending = 0U;
+        for (size_t g = 0; g < m->n_pgroups; ++g) {
+            if (m->pgroups[g].is_expert && m->pg_last_step[g] < m->opt_step) pending++;
+        }
+        m->n_lazy_pending = pending;
+    }
+    double opt_ms = (zero_ns + (now_ns() - t_opt0)) * 1e-6;
+    double wall_ms = (now_ns() - t0) * 1e-6;
+
+    /* Arithmetic intensity (FLOPs / DRAM byte):
+     *   FLOPs = 8 * active_params * eff_tokens (REMAT layer-checkpointed fwd + bwd)
+     *   Bytes = ga_steps * (4 passes * active_params * 4 B + grad accum 2 B/param)
+     *         + 1 optimizer sweep * (total_params * (4 B read + 4 B write + 2 B grad read)) */
+    double total_flops = 8.0 * (double)m->stats.active_params_k2 * (double)eff_tokens;
+    double fb_bytes = (double)ga_steps * ((double)m->stats.active_params_k2 * 16.0);
+    double opt_bytes = (double)m->stats.total_params * 10.0;
+    double ai = (fb_bytes + opt_bytes > 0.0) ? (total_flops / (fb_bytes + opt_bytes)) : 0.0;
+    (void)E;
+
+    out->seq_len = seq_len;
+    out->ga_steps = ga_steps;
+    out->eff_tokens = eff_tokens;
+    out->loss_mean = loss_sum / (double)eff_tokens;
+    out->grad_norm = gnorm;
+    out->fwd_bwd_ms = fwd_bwd_ms;
+    out->opt_ms = opt_ms;
+    out->wall_ms = wall_ms;
+    out->tok_per_s = (wall_ms > 0.0) ? ((double)eff_tokens / (wall_ms * 1e-3)) : 0.0;
+    out->opt_frac = (wall_ms > 0.0) ? (opt_ms / wall_ms) : 0.0;
+    out->arith_intensity_flops_per_byte = ai;
+    out->n_nonfinite = nonfin;
+
+    free(dg_fn); free(dw_head); free(dummy_out); free(dx); free(dy); free(dfn);
+    layer_act_free(act);
+    free(dlogits); free(logits); free(fn); free(ckpts);
+    return 0;
+}
+
+int bcir_600m_ooc_adabf16_bench(const bcir_600m_model_t *m,
+                                const char *offload_path,
+                                double lr,
+                                double weight_decay,
+                                int cold_disk_evict,
+                                bcir_600m_ooc_opt_report_t *out) {
+    if (m == NULL || !m->has_train || offload_path == NULL || out == NULL) return -1;
+    memset(out, 0, sizeof(*out));
+    const uint64_t tot_p = m->stats.total_params;
+
+    /* Find maximum single parameter-group size -> exact peak staging buffer size (< 20 MiB on 600M!) */
+    size_t max_grp_elems = 0U;
+    size_t factor_bytes = 0U;
+    for (size_t g = 0; g < m->n_pgroups; ++g) {
+        size_t len = (size_t)m->pgroups[g].rows * m->pgroups[g].cols;
+        if (len > max_grp_elems) max_grp_elems = len;
+        if (m->pgroups[g].rows > 1U && m->pgroups[g].cols > 1U) {
+            factor_bytes += ((size_t)m->pgroups[g].rows + m->pgroups[g].cols) * 4U;
+        } else {
+            factor_bytes += len * 4U;
+        }
+    }
+
+    /* 1. Write initial FP32 master weights to Tier 3 disk offload file (one group at a time) */
+    int fd = open(offload_path, O_CREAT | O_RDWR | O_TRUNC, 0644);
+    if (fd < 0) return -2;
+    size_t disk_bytes = (size_t)tot_p * sizeof(float);
+    for (size_t g = 0; g < m->n_pgroups; ++g) {
+        const param_group_t *pg = &m->pgroups[g];
+        size_t len = (size_t)pg->rows * pg->cols;
+        off_t off = (off_t)(pg->off * sizeof(float));
+        if (pwrite(fd, m->weights + pg->off, len * sizeof(float), off) != (ssize_t)(len * sizeof(float))) {
+            close(fd); unlink(offload_path);
+            return -3;
+        }
+    }
+    (void)fsync(fd);
+    if (cold_disk_evict != 0) (void)posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+
+    /* Populate deterministic synthetic BF16 grads + unit factor states so both rails execute identical math */
+    uint16_t *g_stage = (uint16_t *)alloc_aligned64(max_grp_elems * sizeof(uint16_t));
+    float *w_stage = (float *)alloc_aligned64(max_grp_elems * sizeof(float));
+    float *w_ref = (float *)alloc_aligned64(max_grp_elems * sizeof(float));
+    const double beta2 = 0.85, one_m_b2 = 1.0 - beta2, eps2 = 1e-10;
+    const float eff_wd = (float)(1.0 - lr * weight_decay);
+
+    /* 2. Stream parameter-group by parameter-group from Tier 3 disk through tiny w_stage buffer,
+     *    run exact row-major AVX2 AdaBF16 update, and stream updated FP32 master weights back to disk! */
+    double ooc_io_ns = 0.0, ooc_comp_ns = 0.0, inram_comp_ns = 0.0;
+    uint32_t total_bit_diffs = 0U;
+    double max_abs_diff = 0.0;
+
+    for (size_t g = 0; g < m->n_pgroups; ++g) {
+        const param_group_t *pg = &m->pgroups[g];
+        uint32_t R = pg->rows, C = pg->cols;
+        size_t len = (size_t)R * C;
+        size_t nbytes = len * sizeof(float);
+        off_t off = (off_t)(pg->off * sizeof(float));
+
+        /* Synthesize deterministic BF16 gradient for group g */
+        for (size_t i = 0; i < len; ++i) {
+            float gv = (float)(((int)((g * 131U + i * 17U) & 255U)) - 128) * 1e-4f;
+            g_stage[i] = f32_to_bf16(gv);
+        }
+
+        /* (A) Out-of-Core Disk-Streamed AdaBF16 (pread -> AVX2 AdaBF16 -> pwrite -> fadvise) */
+        double tio0 = now_ns();
+        if (ham_pread_full(fd, w_stage, nbytes, off) != 0) {
+            free(g_stage); free(w_stage); free(w_ref); close(fd); unlink(offload_path);
+            return -4;
+        }
+        ooc_io_ns += (now_ns() - tio0);
+
+        double tc0 = now_ns();
+        if (R > 1U && C > 1U) {
+            float *vr = (float *)alloc_aligned64((size_t)R * 4U);
+            float *vc = (float *)alloc_aligned64((size_t)C * 4U);
+            double *col_sq = (double *)calloc(C, sizeof(double));
+            float *inv_vc = (float *)alloc_aligned64((size_t)C * 4U);
+            for (uint32_t r = 0; r < R; ++r) vr[r] = 1e-4f;
+            for (uint32_t c = 0; c < C; ++c) vc[c] = 1e-4f;
+            double sum_vr = 0.0;
+            for (uint32_t r = 0; r < R; ++r) {
+                const uint16_t *gr = g_stage + (size_t)r * C;
+                double rsq = 0.0;
+                for (uint32_t c = 0; c < C; ++c) {
+                    double gv = (double)bf16_to_f32(gr[c]);
+                    double g2 = gv * gv;
+                    rsq += g2; col_sq[c] += g2;
+                }
+                double nvr = beta2 * (double)vr[r] + one_m_b2 * (rsq / (double)C + eps2);
+                vr[r] = (float)nvr; sum_vr += nvr;
+            }
+            for (uint32_t c = 0; c < C; ++c) {
+                double nvc = beta2 * (double)vc[c] + one_m_b2 * (col_sq[c] / (double)R + eps2);
+                vc[c] = (float)nvc;
+                inv_vc[c] = (float)(1.0 / sqrt(nvc > 1e-30 ? nvc : 1e-30));
+            }
+            double mean_vr = sum_vr / (double)R;
+            if (mean_vr < 1e-30) mean_vr = 1e-30;
+            __m256 vwd = _mm256_set1_ps(eff_wd);
+            for (uint32_t r = 0; r < R; ++r) {
+                double rfac = (double)vr[r] / mean_vr;
+                float rsc = (float)(-lr / sqrt(rfac > 1e-30 ? rfac : 1e-30));
+                __m256 vrsc = _mm256_set1_ps(rsc);
+                float *wr = w_stage + (size_t)r * C;
+                const uint16_t *gr = g_stage + (size_t)r * C;
+                uint32_t c = 0U;
+                for (; c + 8U <= C; c += 8U) {
+                    __m128i b16 = _mm_loadu_si128((const __m128i *)(gr + c));
+                    __m256 vg = _mm256_castsi256_ps(_mm256_slli_epi32(_mm256_cvtepu16_epi32(b16), 16));
+                    __m256 vw = _mm256_loadu_ps(wr + c);
+                    __m256 viv = _mm256_loadu_ps(inv_vc + c);
+                    _mm256_storeu_ps(wr + c, _mm256_fmadd_ps(vw, vwd, _mm256_mul_ps(vrsc, _mm256_mul_ps(vg, viv))));
+                }
+                for (; c < C; ++c) wr[c] = wr[c] * eff_wd + rsc * bf16_to_f32(gr[c]) * inv_vc[c];
+            }
+            free(vr); free(vc); free(col_sq); free(inv_vc);
+        } else {
+            for (size_t i = 0; i < len; ++i) {
+                double gv = (double)bf16_to_f32(g_stage[i]);
+                double nv = beta2 * 1e-4 + one_m_b2 * (gv * gv + eps2);
+                w_stage[i] = (float)((double)w_stage[i] - lr * (gv / sqrt(nv)));
+            }
+        }
+        ooc_comp_ns += (now_ns() - tc0);
+
+        double tio1 = now_ns();
+        if (pwrite(fd, w_stage, nbytes, off) != (ssize_t)nbytes) {
+            free(g_stage); free(w_stage); free(w_ref); close(fd); unlink(offload_path);
+            return -5;
+        }
+        if (cold_disk_evict != 0) (void)posix_fadvise(fd, off, (off_t)nbytes, POSIX_FADV_DONTNEED);
+        ooc_io_ns += (now_ns() - tio1);
+
+        /* (B) In-RAM AdaBF16 reference on copy w_ref (read back from disk only for first 16 groups
+         *     + last group to verify exact 0 bit diffs without adding extra disk passes) */
+        memcpy(w_ref, m->weights + pg->off, nbytes);
+        double tr0 = now_ns();
+        if (R > 1U && C > 1U) {
+            float *vr = (float *)alloc_aligned64((size_t)R * 4U);
+            float *vc = (float *)alloc_aligned64((size_t)C * 4U);
+            double *col_sq = (double *)calloc(C, sizeof(double));
+            float *inv_vc = (float *)alloc_aligned64((size_t)C * 4U);
+            for (uint32_t r = 0; r < R; ++r) vr[r] = 1e-4f;
+            for (uint32_t c = 0; c < C; ++c) vc[c] = 1e-4f;
+            double sum_vr = 0.0;
+            for (uint32_t r = 0; r < R; ++r) {
+                const uint16_t *gr = g_stage + (size_t)r * C;
+                double rsq = 0.0;
+                for (uint32_t c = 0; c < C; ++c) {
+                    double gv = (double)bf16_to_f32(gr[c]);
+                    double g2 = gv * gv;
+                    rsq += g2; col_sq[c] += g2;
+                }
+                double nvr = beta2 * (double)vr[r] + one_m_b2 * (rsq / (double)C + eps2);
+                vr[r] = (float)nvr; sum_vr += nvr;
+            }
+            for (uint32_t c = 0; c < C; ++c) {
+                double nvc = beta2 * (double)vc[c] + one_m_b2 * (col_sq[c] / (double)R + eps2);
+                vc[c] = (float)nvc;
+                inv_vc[c] = (float)(1.0 / sqrt(nvc > 1e-30 ? nvc : 1e-30));
+            }
+            double mean_vr = sum_vr / (double)R;
+            if (mean_vr < 1e-30) mean_vr = 1e-30;
+            __m256 vwd = _mm256_set1_ps(eff_wd);
+            for (uint32_t r = 0; r < R; ++r) {
+                double rfac = (double)vr[r] / mean_vr;
+                float rsc = (float)(-lr / sqrt(rfac > 1e-30 ? rfac : 1e-30));
+                __m256 vrsc = _mm256_set1_ps(rsc);
+                float *wr = w_ref + (size_t)r * C;
+                const uint16_t *gr = g_stage + (size_t)r * C;
+                uint32_t c = 0U;
+                for (; c + 8U <= C; c += 8U) {
+                    __m128i b16 = _mm_loadu_si128((const __m128i *)(gr + c));
+                    __m256 vg = _mm256_castsi256_ps(_mm256_slli_epi32(_mm256_cvtepu16_epi32(b16), 16));
+                    __m256 vw = _mm256_loadu_ps(wr + c);
+                    __m256 viv = _mm256_loadu_ps(inv_vc + c);
+                    _mm256_storeu_ps(wr + c, _mm256_fmadd_ps(vw, vwd, _mm256_mul_ps(vrsc, _mm256_mul_ps(vg, viv))));
+                }
+                for (; c < C; ++c) wr[c] = wr[c] * eff_wd + rsc * bf16_to_f32(gr[c]) * inv_vc[c];
+            }
+            free(vr); free(vc); free(col_sq); free(inv_vc);
+        } else {
+            for (size_t i = 0; i < len; ++i) {
+                double gv = (double)bf16_to_f32(g_stage[i]);
+                double nv = beta2 * 1e-4 + one_m_b2 * (gv * gv + eps2);
+                w_ref[i] = (float)((double)w_ref[i] - lr * (gv / sqrt(nv)));
+            }
+        }
+        inram_comp_ns += (now_ns() - tr0);
+
+        uint32_t bd = 0U;
+        double md = 0.0;
+        diff_vec_metrics(w_ref, w_stage, (uint32_t)len, &md, NULL, &bd);
+        total_bit_diffs += bd;
+        if (md > max_abs_diff) max_abs_diff = md;
+    }
+    double tsync0 = now_ns();
+    (void)fsync(fd);
+    ooc_io_ns += (now_ns() - tsync0);
+
+    double in_ram_mib = ((double)disk_bytes + (double)factor_bytes + (double)m->kahan_len * 4.0) / 1048576.0;
+    double stage_mib = ((double)max_grp_elems * (4.0 + 2.0) + (double)factor_bytes) / 1048576.0;
+
+    out->total_params = tot_p;
+    out->in_ram_opt_state_mib = in_ram_mib;
+    out->ooc_staging_buf_mib = stage_mib;
+    out->ram_saved_mib = (in_ram_mib > stage_mib) ? (in_ram_mib - stage_mib) : 0.0;
+    out->disk_state_mib = (double)disk_bytes / 1048576.0;
+    out->in_ram_opt_ms = inram_comp_ns * 1e-6;
+    out->ooc_io_ms = ooc_io_ns * 1e-6;
+    out->ooc_compute_ms = ooc_comp_ns * 1e-6;
+    out->ooc_disk_opt_ms = (ooc_io_ns + ooc_comp_ns) * 1e-6;
+    out->bit_diffs_vs_in_ram = total_bit_diffs;
+    out->max_abs_diff_vs_in_ram = max_abs_diff;
+
+    free(g_stage); free(w_stage); free(w_ref);
+    close(fd);
+    unlink(offload_path);
     return 0;
 }

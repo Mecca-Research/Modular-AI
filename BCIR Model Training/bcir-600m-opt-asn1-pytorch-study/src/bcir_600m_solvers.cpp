@@ -193,7 +193,8 @@ extern "C" int bcir_600m_run_cpp_solvers(uint32_t d, uint32_t layers, uint32_t s
     return 0;
 }
 
-extern "C" int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
+extern "C" int bcir_600m_run_ham_roofline(uint64_t batch_working_set_bytes,
+                                          uint32_t batch_tokens,
                                           uint64_t disk_miss_bytes_per_tok,
                                           uint64_t flops_per_tok,
                                           uint64_t l3_bytes,
@@ -201,20 +202,27 @@ extern "C" int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
                                           double dram_gb_s,
                                           double disk_mb_s,
                                           bcir_600m_ham_roofline_t *out) {
-    if (out == nullptr || active_weight_bytes_per_tok == 0 || dram_gb_s <= 0.0 || disk_mb_s <= 0.0) {
+    if (out == nullptr || batch_working_set_bytes == 0ULL || batch_tokens == 0U ||
+        dram_gb_s <= 0.0 || disk_mb_s <= 0.0) {
         return -1;
     }
     std::memset(out, 0, sizeof(*out));
 
     /* Exact rational 5-level HAM hierarchy (ticks = nanoseconds, Haswell-EP 2-core Xeon):
-     *   Compute: 2 cores x 2.3 GHz x 2 FMA x 8 FP32/vec = 73.6 GFLOP/s (~100 GF/s boost peak; use 73.6 GF/s sustained)
+     *   Compute: 2 cores x 2.3 GHz x 2 FMA x 8 FP32/vec = 73.6 GFLOP/s sustained
      *   L1d (32 KiB)  <-> L2   : 256 GB/s (256 B/ns)
      *   L2  (256 KiB) <-> L3   : 128 GB/s (128 B/ns)
      *   L3  (45 MiB)  <-> DRAM :  55 GB/s internal L3, dram_gb_s external DRAM
      *   DRAM (7.8 GiB)<-> Disk : disk_mb_s / 1000.0 B/ns
-     * We invoke BCIR's exact C++23 bcir_io_roofline() on a 16 KiB L1-fitting tile unit and scale
-     * cleanly for L1/L2/L3/DRAM active weight bytes, plus exact bcir_io_roofline() for the
-     * Tier-3 Disk miss stream and bcir_io_pebble_bound() for L3/DRAM capacity-excess witnesses. */
+     * Capacity residency (L3/DRAM) and Hong-Kung pebble excess are evaluated on the
+     * distinct batch working set (batch_working_set_bytes), NOT on the /batch_tokens
+     * amortized quotient. The resulting batch DRAM traffic is then divided by
+     * batch_tokens to compute per-token DRAM time. */
+    const double eff_weight_bytes_per_tok =
+        (double)batch_working_set_bytes / (double)batch_tokens;
+    const uint64_t eff_weight_u64 =
+        (eff_weight_bytes_per_tok >= 1.0) ? (uint64_t)(eff_weight_bytes_per_tok + 0.5) : 1ULL;
+
     const int64_t tile_bytes = 16384; /* Fits strictly inside 32 KiB L1d alongside 8 KiB act tile */
     const int64_t act_tile   = 8192;
     const bcir_io_size r_sizes[] = { { 1, tile_bytes }, { 2, act_tile } };
@@ -224,7 +232,7 @@ extern "C" int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
     const int64_t r_live[] = { 2 };
     const bcir_io_order r_order = { r_steps, 1, r_sizes, 2, r_live, 1 };
 
-    const int64_t n_tiles = (int64_t)((active_weight_bytes_per_tok + (uint64_t)tile_bytes - 1ULL) /
+    const int64_t n_tiles = (int64_t)((eff_weight_u64 + (uint64_t)tile_bytes - 1ULL) /
                                       (uint64_t)tile_bytes);
     const int64_t work_per_tile = (flops_per_tok > 0ULL)
                                       ? (int64_t)((flops_per_tok + (uint64_t)n_tiles - 1ULL) /
@@ -250,18 +258,21 @@ extern "C" int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
         return -2;
     }
 
-    const double scale = (double)active_weight_bytes_per_tok / (double)(tile_bytes + act_tile);
+    const double scale = eff_weight_bytes_per_tok / (double)(tile_bytes + act_tile);
     const double w_scale = (double)n_tiles;
     out->compute_ns = ((double)rterms[0].num / (double)rterms[0].den) * w_scale;
     out->l1_ns      = ((double)rterms[1].num / (double)rterms[1].den) * scale;
     out->l2_ns      = ((double)rterms[2].num / (double)rterms[2].den) * scale;
     out->l3_ns      = ((double)rterms[3].num / (double)rterms[3].den) * scale;
 
-    /* DRAM boundary traffic: bytes that exceed L3 residency (0 if entire active working set fits in L3). */
-    const uint64_t dram_bytes_read = (active_weight_bytes_per_tok > l3_bytes)
-                                         ? (active_weight_bytes_per_tok - l3_bytes / 4ULL)
-                                         : 0ULL;
-    if (dram_bytes_read > 0ULL) {
+    /* DRAM boundary traffic: compare the FULL distinct batch working set against L3.
+     * Dividing traffic by batch_tokens amortizes per-token bandwidth, but does NOT make
+     * a multi-hundred-MiB batch simultaneously L3-resident across steps. */
+    const uint64_t batch_dram_bytes = (batch_working_set_bytes > l3_bytes)
+                                          ? (batch_working_set_bytes - l3_bytes / 4ULL)
+                                          : 0ULL;
+    const double dram_bytes_per_tok = (double)batch_dram_bytes / (double)batch_tokens;
+    if (dram_bytes_per_tok > 0.0) {
         /* Exact rational evaluation via bcir_io_roofline on DRAM boundary */
         const bcir_io_level dram_only[] = { { (int64_t)dram_bytes, { dram_num, 1000 } } };
         bcir_io_ratio db = { 0, 1 }, dt[2];
@@ -269,7 +280,7 @@ extern "C" int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
             return -3;
         }
         out->dram_ns = ((double)dt[1].num / (double)dt[1].den) *
-                       ((double)dram_bytes_read / (double)(tile_bytes + act_tile));
+                       (dram_bytes_per_tok / (double)(tile_bytes + act_tile));
     } else {
         out->dram_ns = 0.0;
     }
@@ -287,8 +298,8 @@ extern "C" int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
         out->disk_ns = 0.0;
     }
 
-    /* Macro-level pebble excess at L3 and DRAM over a 4-stage decode sequence */
-    const int64_t w_tot = (int64_t)active_weight_bytes_per_tok;
+    /* Macro-level pebble excess at L3 and DRAM over the distinct batch working set */
+    const int64_t w_tot = (int64_t)batch_working_set_bytes;
     const int64_t stage_sz = (w_tot / 24 > 64) ? (w_tot / 24) : 64;
     const bcir_io_size m_sizes[] = {
         { 1, stage_sz * 6 },   /* backbone hot set */

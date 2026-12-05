@@ -1,7 +1,7 @@
 {
   "study": "bcir-600m-opt-asn1-pytorch-study",
-  "file_count": 39,
-  "total_bytes": 4526584,
+  "file_count": 49,
+  "total_bytes": 5773682,
   "files": [
     {
       "path": "schemas/BCIR-Model600M-WeightBlock.ecn",
@@ -15,28 +15,28 @@
     },
     {
       "path": "src/bcir_600m_engine.c",
-      "bytes": 357373,
-      "sha256": "5b97456ce0aef42a29b316f998c0514f325fba6b6257f0b6e2dcacbde80f9221"
+      "bytes": 428674,
+      "sha256": "df4485e2b364929f0dbcc63f12685b84ec8d5b92861e6500400860da7b7f1d86"
     },
     {
       "path": "src/bcir_600m_engine.h",
-      "bytes": 18461,
-      "sha256": "18985be66790908558eeaf64eba86db0301b563d28c5fab6a975396e139df817"
+      "bytes": 25067,
+      "sha256": "0be904a7927beb4e345f59f9601a90128aafb0eaf7634c060e5fce0b03b0e12b"
     },
     {
       "path": "src/bcir_600m_solvers.cpp",
-      "bytes": 16772,
-      "sha256": "e877a9ce4935e0a282ba68fb07900f8c28d134d22e284a45b581e0cb5abf2870"
+      "bytes": 17278,
+      "sha256": "20e2db540dd5535689523b0b396d21bf0359415dc402c60649dd9f302aecafd0"
     },
     {
       "path": "src/common_600m.py",
-      "bytes": 36645,
-      "sha256": "cabd4135a011d90f6aedf3136544e3d7761a1e1660fa212993b1c4472318b2d6"
+      "bytes": 43494,
+      "sha256": "c10456e7523d69c196de3337256f2406f28658d19855f45ecb0f306c89106288"
     },
     {
       "path": "src/generate_figures_and_manifest.py",
-      "bytes": 41975,
-      "sha256": "ac5b0a01f50551f318c0a03601b9ddb1f7b56fff4f7814811809bdf2df1d2349"
+      "bytes": 55848,
+      "sha256": "aa093475013964886ef41caee98d30830e831bfae8de738f7643e54bb96f16bd"
     },
     {
       "path": "src/m600codec.c",
@@ -55,8 +55,8 @@
     },
     {
       "path": "src/stage0_build_corpus_and_verify.py",
-      "bytes": 34319,
-      "sha256": "c7633860eb9a89a43c56be1e29281f888ee4d35ab13ca43896e057136bb3c0f7"
+      "bytes": 37070,
+      "sha256": "b8da057dc79e681efa9c64e0ab3b25a054bb3dab1e52d6eddfa0cd1b04c47a19"
     },
     {
       "path": "src/stage1_600m_atlas_solvers_and_throughput.py",
@@ -70,13 +70,18 @@
     },
     {
       "path": "src/stage3_600m_wy_sparse_ham_tmsao.py",
-      "bytes": 47321,
-      "sha256": "799e8daa23fcc350f429371663a175400b6fbab481f367a440e837dc3285cc39"
+      "bytes": 47824,
+      "sha256": "b92922bd7218386862afbdb1cbb2e9001f7b5bb4105fefdd25f69030b5517e3a"
+    },
+    {
+      "path": "src/stage4_600m_ham_systems_deep_dive.py",
+      "bytes": 35071,
+      "sha256": "52c9eb1d99bea125b1fc39c713643bd77a1bdd89a8c6efd426cffa86f6630515"
     },
     {
       "path": "results/stage0_gate0_verify.json",
       "bytes": 6146,
-      "sha256": "07aa58814272da097ecc116a7c92344ba995695763937cf6093ebd49c7431e39"
+      "sha256": "17270ea8930fa15827ba089223349ec00602bed68881ed51a28402fef34e8e50"
     },
     {
       "path": "results/stage1_600m_atlas.csv",
@@ -135,13 +140,13 @@
     },
     {
       "path": "results/stage3_600m_wy_sparse_ham_tmsao.json",
-      "bytes": 38037,
-      "sha256": "15aa55d88e5c29ed5b646047f7be28d996db63c6626165abf5d204db2432dc5f"
+      "bytes": 38929,
+      "sha256": "5b901d9997cae9b040a253c58853c379b107e386be9a2e64542717811418efd6"
     },
     {
       "path": "results/stage3_ham_5level_roofline.csv",
-      "bytes": 1659,
-      "sha256": "ae0195e39735745bc81dea5ed0d0aa7a3b2650f5e053dc1871efd24a31b45694"
+      "bytes": 1809,
+      "sha256": "8af3fefcc7b7660ad8686b5487c6b58288ac6da487d4f6c737db6725789e94ac"
     },
     {
       "path": "results/stage3_ham_sharding_sweep.csv",
@@ -164,6 +169,46 @@
       "sha256": "70d99700c14f0faa3a8c5a6e5d409c2ec0833054ad8fa77e9f1ce59bf3d88c3d"
     },
     {
+      "path": "results/stage4_600m_ham_systems_deep_dive.json",
+      "bytes": 34650,
+      "sha256": "e10cc15d2f1783efa7a1fce9012d3f6dedf073f7aa32e72b6bdb2cdb9c20787d"
+    },
+    {
+      "path": "results/stage4_cache_coherency.csv",
+      "bytes": 1344,
+      "sha256": "7a4231e628c745ccdcf0306ab7313f4ddeab2366cf6d972a54e91b465bc1a5c5"
+    },
+    {
+      "path": "results/stage4_dequant_vs_preunpack.csv",
+      "bytes": 2207,
+      "sha256": "62f248c137be0117ffc747dc95171047b66787c20c80c8239bb1f6e9c716eb6d"
+    },
+    {
+      "path": "results/stage4_ham_batch_disk.csv",
+      "bytes": 498,
+      "sha256": "54416831f0d40b6c879e678f29f96b6cc905077643abce5da1f8c37d7fb6ea26"
+    },
+    {
+      "path": "results/stage4_kv_tiered_scaling.csv",
+      "bytes": 1665,
+      "sha256": "89a8f68bf415af96f4709edce1d7a4c47aa3e9ba119f8cc57840675de48fff83"
+    },
+    {
+      "path": "results/stage4_nvme_bandwidth_wall.csv",
+      "bytes": 1568,
+      "sha256": "26b1e0aa83a13befbdbc57cf4037555795247c6eccc349012c5cace7e830ce66"
+    },
+    {
+      "path": "results/stage4_ooc_moe_scale.csv",
+      "bytes": 713,
+      "sha256": "5a8bbe237616ef8cbc1da24af7b09eb70bb94fe27778671dbb716a861ebcc202"
+    },
+    {
+      "path": "results/stage4_train_batch_ga.csv",
+      "bytes": 644,
+      "sha256": "a4c45c959c0b2819f0e32cdda51d0a626b3cc69aab2ecdb4ecdbfa25881ff45f"
+    },
+    {
       "path": "figures/fig1_600m_tokens_per_sec_frontier.png",
       "bytes": 475296,
       "sha256": "6a7e70cfc45e92c69bc56f8ffa05c488aea2759ae5d98281e9e8a010681b0636"
@@ -175,13 +220,13 @@
     },
     {
       "path": "figures/fig3_600m_training_curves_eqtime_eqtok.png",
-      "bytes": 536147,
-      "sha256": "f1ad492c8630d237318d8e6b2ed0683d0e177dd6b6060719845da4b2247417c8"
+      "bytes": 535440,
+      "sha256": "813762c21b15b6f67cb275569b1ee1f0d6faf629e942067bde2b8973964ccadc"
     },
     {
       "path": "figures/fig4_asn1_codecs_coer_uper12_hwcrc.png",
-      "bytes": 420249,
-      "sha256": "95288532d1c2a0aa133ffb6d495b89d319df31d113c8c8a32a6d28024e77b718"
+      "bytes": 420115,
+      "sha256": "93332693ff88354f774c7dd0e327418c283115a40abf70720e136404e2e5ba20"
     },
     {
       "path": "figures/fig5_cpp23_solvers_roofline_and_pareto24l.png",
@@ -195,8 +240,13 @@
     },
     {
       "path": "figures/fig7_wy_gdn2_sparse_adabf16_and_ham_tmsao.png",
-      "bytes": 885427,
-      "sha256": "23f1a6f004569f5fa5adeb83dfdd0a7d68f5d65cd93bcd8834aa061f3dface22"
+      "bytes": 912397,
+      "sha256": "2afac8c704e09973780454f1eecf40ae5cb7e4a7a38806653bcf6cd2a1b17fec"
+    },
+    {
+      "path": "figures/fig8_ham_systems_deep_dive.png",
+      "bytes": 1039178,
+      "sha256": "8cb4f9c356ed7a528cc4005a1a34c402b0dbdbac9da323f721b36c5bf7e435d7"
     }
   ]
 }

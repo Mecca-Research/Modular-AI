@@ -351,6 +351,145 @@ class HamRooflineReport(ctypes.Structure):
     ]
 
 
+COH_INTERLEAVED_FALSE_SHARE = 0
+COH_UNALIGNED_HALF_SPLIT = 1
+COH_DYNAMIC_CHUNK64 = 2
+COH_STATIC_2CORE_64B = 3
+
+KV_FP32 = 0
+KV_FP16 = 1
+KV_L3_SINKWIN_COLDQ8 = 2
+KV_L3_SINKWIN_COLDQ4 = 3
+
+PMAT_FP32 = 0
+PMAT_FP16 = 1
+PMAT_Q8 = 2
+PMAT_MXFP6 = 3
+PMAT_Q4 = 4
+
+
+class CohReport(ctypes.Structure):
+    _fields_ = [
+        ("mode", ctypes.c_int),
+        ("rows", ctypes.c_uint32),
+        ("cols", ctypes.c_uint32),
+        ("mat_kind", ctypes.c_int),
+        ("us_per_gemv", ctypes.c_double),
+        ("gflops", ctypes.c_double),
+        ("eff_gb_s", ctypes.c_double),
+        ("bit_diffs_vs_ref", ctypes.c_uint32),
+        ("full_600m_ms_per_tok", ctypes.c_double),
+        ("full_600m_tok_per_s", ctypes.c_double),
+        ("full_600m_bit_diffs", ctypes.c_uint32),
+    ]
+
+
+class DequantMicroReport(ctypes.Structure):
+    _fields_ = [
+        ("mat_kind", ctypes.c_int),
+        ("batch_tokens", ctypes.c_uint32),
+        ("rows", ctypes.c_uint32),
+        ("cols", ctypes.c_uint32),
+        ("weight_mib", ctypes.c_double),
+        ("us_per_batch", ctypes.c_double),
+        ("tok_per_s_mat", ctypes.c_double),
+        ("eff_gb_s", ctypes.c_double),
+        ("gflops", ctypes.c_double),
+        ("max_abs_diff_vs_fp32", ctypes.c_double),
+    ]
+
+
+class KvTieredReport(ctypes.Structure):
+    _fields_ = [
+        ("kv_mode", ctypes.c_int),
+        ("ctx_len", ctypes.c_uint32),
+        ("sink_tokens", ctypes.c_uint32),
+        ("window_tokens", ctypes.c_uint32),
+        ("kv_l3_hot_mib", ctypes.c_double),
+        ("kv_ram_cold_mib", ctypes.c_double),
+        ("kv_total_mib", ctypes.c_double),
+        ("total_serving_mib", ctypes.c_double),
+        ("attn_ms_per_tok", ctypes.c_double),
+        ("full_ms_per_tok", ctypes.c_double),
+        ("tok_per_s", ctypes.c_double),
+        ("max_abs_logit_diff", ctypes.c_double),
+        ("kl_f64_vs_fp32", ctypes.c_double),
+        ("top1_match", ctypes.c_int),
+        ("bit_diffs_1t_vs_2t", ctypes.c_uint32),
+    ]
+
+
+class HamBatchDiskReport(ctypes.Structure):
+    _fields_ = [
+        ("batch_tokens", ctypes.c_uint32),
+        ("ham_policy", ctypes.c_int),
+        ("cache_slots", ctypes.c_uint32),
+        ("hit_rate", ctypes.c_double),
+        ("disk_mib_per_tok", ctypes.c_double),
+        ("io_stall_ms_per_tok", ctypes.c_double),
+        ("compute_ms_per_tok", ctypes.c_double),
+        ("ms_per_tok", ctypes.c_double),
+        ("tok_per_s", ctypes.c_double),
+        ("bit_diffs_vs_all_ram", ctypes.c_uint32),
+    ]
+
+
+class OocScaleReport(ctypes.Structure):
+    _fields_ = [
+        ("virtual_total_params", ctypes.c_uint64),
+        ("n_layers", ctypes.c_uint32),
+        ("n_experts", ctypes.c_uint32),
+        ("ff_exp", ctypes.c_uint32),
+        ("cache_slots", ctypes.c_uint32),
+        ("disk_pool_mib", ctypes.c_double),
+        ("ram_cache_mib", ctypes.c_double),
+        ("pinned_backbone_mib", ctypes.c_double),
+        ("projected_serving_mib", ctypes.c_double),
+        ("hit_rate", ctypes.c_double),
+        ("disk_mib_read_per_tok", ctypes.c_double),
+        ("io_ms_per_tok", ctypes.c_double),
+        ("compute_ms_per_tok", ctypes.c_double),
+        ("ms_per_tok", ctypes.c_double),
+        ("tok_per_s", ctypes.c_double),
+        ("crc_checks_passed", ctypes.c_uint64),
+        ("bit_diffs_vs_ref", ctypes.c_uint32),
+        ("coherency_ok", ctypes.c_int),
+    ]
+
+
+class TrainGaReport(ctypes.Structure):
+    _fields_ = [
+        ("seq_len", ctypes.c_uint32),
+        ("ga_steps", ctypes.c_uint32),
+        ("eff_tokens", ctypes.c_uint32),
+        ("loss_mean", ctypes.c_double),
+        ("grad_norm", ctypes.c_double),
+        ("fwd_bwd_ms", ctypes.c_double),
+        ("opt_ms", ctypes.c_double),
+        ("wall_ms", ctypes.c_double),
+        ("tok_per_s", ctypes.c_double),
+        ("opt_frac", ctypes.c_double),
+        ("arith_intensity_flops_per_byte", ctypes.c_double),
+        ("n_nonfinite", ctypes.c_uint64),
+    ]
+
+
+class OocOptReport(ctypes.Structure):
+    _fields_ = [
+        ("total_params", ctypes.c_uint64),
+        ("in_ram_opt_state_mib", ctypes.c_double),
+        ("ooc_staging_buf_mib", ctypes.c_double),
+        ("ram_saved_mib", ctypes.c_double),
+        ("disk_state_mib", ctypes.c_double),
+        ("in_ram_opt_ms", ctypes.c_double),
+        ("ooc_disk_opt_ms", ctypes.c_double),
+        ("ooc_io_ms", ctypes.c_double),
+        ("ooc_compute_ms", ctypes.c_double),
+        ("bit_diffs_vs_in_ram", ctypes.c_uint32),
+        ("max_abs_diff_vs_in_ram", ctypes.c_double),
+    ]
+
+
 BCIR_C_UNITS = [
     "bcir_tensor.c",
     "bcir_bpe.c",
@@ -360,6 +499,7 @@ BCIR_C_UNITS = [
     "bcir_digest_hw.c",
     "bcir_sha256.c",
     "bcir_serve.c",
+    "bcir_kplan.c",
     "bcir_dma.c",
     "bcir_asn1.c",
     "bcir_asn1_streampack.c",
@@ -653,11 +793,63 @@ def get_lib(force: bool = False) -> ctypes.CDLL:
     lib.bcir_600m_l3_hotpath_batch_bench.restype = ctypes.c_int
 
     lib.bcir_600m_run_ham_roofline.argtypes = [
-        ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64,
-        ctypes.c_uint64, ctypes.c_double, ctypes.c_double,
+        ctypes.c_uint64, ctypes.c_uint32, ctypes.c_uint64, ctypes.c_uint64,
+        ctypes.c_uint64, ctypes.c_uint64, ctypes.c_double, ctypes.c_double,
         ctypes.POINTER(HamRooflineReport),
     ]
     lib.bcir_600m_run_ham_roofline.restype = ctypes.c_int
+
+    lib.bcir_600m_cache_coherency_micro.argtypes = [
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_int, ctypes.c_int,
+        ctypes.c_uint32, ctypes.POINTER(CohReport),
+    ]
+    lib.bcir_600m_cache_coherency_micro.restype = ctypes.c_int
+
+    lib.bcir_600m_cache_coherency_600m_decode.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.POINTER(Policy), ctypes.c_int, ctypes.POINTER(CohReport),
+    ]
+    lib.bcir_600m_cache_coherency_600m_decode.restype = ctypes.c_int
+
+    lib.bcir_600m_dequant_vs_preunpack_micro.argtypes = [
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.POINTER(DequantMicroReport),
+    ]
+    lib.bcir_600m_dequant_vs_preunpack_micro.restype = ctypes.c_int
+
+    lib.bcir_600m_kv_tiered_bench.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.POINTER(Policy), ctypes.c_int, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.POINTER(KvTieredReport),
+    ]
+    lib.bcir_600m_kv_tiered_bench.restype = ctypes.c_int
+
+    lib.bcir_600m_ham_batch_disk_bench.argtypes = [
+        ctypes.c_void_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(Policy), ctypes.c_int,
+        ctypes.c_uint32, ctypes.c_int, ctypes.POINTER(HamBatchDiskReport),
+    ]
+    lib.bcir_600m_ham_batch_disk_bench.restype = ctypes.c_int
+
+    lib.bcir_600m_ooc_moe_scale_bench.argtypes = [
+        ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_int,
+        ctypes.POINTER(OocScaleReport),
+    ]
+    lib.bcir_600m_ooc_moe_scale_bench.restype = ctypes.c_int
+
+    lib.bcir_600m_train_ga_step.argtypes = [
+        ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.c_double, ctypes.c_double, ctypes.c_double,
+        ctypes.POINTER(Policy), ctypes.POINTER(TrainGaReport),
+    ]
+    lib.bcir_600m_train_ga_step.restype = ctypes.c_int
+
+    lib.bcir_600m_ooc_adabf16_bench.argtypes = [
+        ctypes.c_void_p, ctypes.c_char_p, ctypes.c_double, ctypes.c_double,
+        ctypes.c_int, ctypes.POINTER(OocOptReport),
+    ]
+    lib.bcir_600m_ooc_adabf16_bench.restype = ctypes.c_int
 
     _LIB_CACHE[key] = lib
     return lib

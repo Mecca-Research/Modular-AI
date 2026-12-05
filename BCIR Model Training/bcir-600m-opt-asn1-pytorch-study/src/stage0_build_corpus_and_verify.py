@@ -401,8 +401,12 @@ def check_wy_p5_bshm_ham_l3(lib) -> dict:
     assert rc == 0 and l3r.bit_diffs_vs_b1 == 0, f"L3 hotpath verify failed: rc={rc} bits={l3r.bit_diffs_vs_b1}"
 
     rr = HamRooflineReport()
-    rc = lib.bcir_600m_run_ham_roofline(130 * 1048576, 3 * 1048576, 390000000, 45 * 1048576, 7800 * 1048576, 18.0, 187.6, ctypes.byref(rr))
-    assert rc == 0 and rr.theoretical_max_tok_s > 0.0
+    rc = lib.bcir_600m_run_ham_roofline(130 * 1048576, 1, 3 * 1048576, 390000000, 45 * 1048576, 7800 * 1048576, 18.0, 187.6, ctypes.byref(rr))
+    assert rc == 0 and rr.theoretical_max_tok_s > 0.0 and rr.dram_ns > 0.0
+    # Regression check: B=8 with 267 MiB distinct working set (> 45 MiB L3) must NOT report 0 DRAM traffic or 0 L3 excess
+    rr_b8 = HamRooflineReport()
+    rc = lib.bcir_600m_run_ham_roofline(267 * 1048576, 8, 0, 385000000, 45 * 1048576, 7800 * 1048576, 18.0, 661.2, ctypes.byref(rr_b8))
+    assert rc == 0 and rr_b8.dram_ns > 0.0 and rr_b8.pebble_l3_excess_bytes == (267 - 45) * 1048576
     lib.bcir_600m_model_destroy(m)
 
     return {
@@ -584,9 +588,48 @@ int main(void) {
     assert(l3r.bit_diffs_vs_b1 == 0U);
 
     bcir_600m_ham_roofline_t rr;
-    assert(bcir_600m_run_ham_roofline(130ULL * 1048576ULL, 3ULL * 1048576ULL, 390000000ULL,
+    assert(bcir_600m_run_ham_roofline(130ULL * 1048576ULL, 1U, 3ULL * 1048576ULL, 390000000ULL,
                                       45ULL * 1048576ULL, 7800ULL * 1048576ULL, 18.0, 187.6, &rr) == 0);
-    assert(rr.theoretical_max_tok_s > 0.0);
+    assert(rr.theoretical_max_tok_s > 0.0 && rr.dram_ns > 0.0);
+    bcir_600m_ham_roofline_t rr_b8;
+    assert(bcir_600m_run_ham_roofline(267ULL * 1048576ULL, 8U, 0ULL, 385000000ULL,
+                                      45ULL * 1048576ULL, 7800ULL * 1048576ULL, 18.0, 661.2, &rr_b8) == 0);
+    assert(rr_b8.dram_ns > 0.0 && rr_b8.pebble_l3_excess_bytes == (int64_t)((267ULL - 45ULL) * 1048576ULL));
+
+    /* Stage 4 ASan+LSan+UBSan coverage: coherency, dequant, tiered KV Q8/Q4, HAM batch disk, OOC MoE, GA, OOC AdaBF16 */
+    bcir_600m_coh_report_t cohr;
+    assert(bcir_600m_cache_coherency_micro(160U, 128U, 4, BCIR_600M_COH_STATIC_2CORE_64B, 4U, &cohr) == 0);
+    assert(cohr.bit_diffs_vs_ref == 0U);
+    assert(bcir_600m_cache_coherency_600m_decode(m, toks, 8U, 3U, &pol, BCIR_600M_COH_STATIC_2CORE_64B, &cohr) == 0);
+    assert(cohr.full_600m_bit_diffs == 0U);
+
+    bcir_600m_dequant_micro_report_t dqr;
+    assert(bcir_600m_dequant_vs_preunpack_micro(160U, 128U, 3, 4U, 4U, &dqr) == 0);
+
+    bcir_600m_kv_tiered_report_t kvr;
+    assert(bcir_600m_kv_tiered_bench(m, toks, 8U, 64U, 2U, &pol, BCIR_600M_KV_L3_SINKWIN_COLDQ8, 4U, 16U, &kvr) == 0);
+    assert(kvr.bit_diffs_1t_vs_2t == 0U);
+    assert(bcir_600m_kv_tiered_bench(m, toks, 8U, 64U, 2U, &pol, BCIR_600M_KV_L3_SINKWIN_COLDQ4, 4U, 16U, &kvr) == 0);
+    assert(kvr.bit_diffs_1t_vs_2t == 0U);
+
+    bcir_600m_ham_batch_disk_report_t hbdr;
+    assert(bcir_600m_ham_batch_disk_bench(m, "/tmp/ham_shards_asan", toks, 8U, 4U, 2U, &pol,
+                                          BCIR_600M_HAM_LFU_HOTPIN, 6U, 1, &hbdr) == 0);
+    assert(hbdr.bit_diffs_vs_all_ram == 0U);
+
+    bcir_600m_ooc_scale_report_t oocr;
+    assert(bcir_600m_ooc_moe_scale_bench("/tmp/ham_shards_asan", 2U, 128U, 128U, 4U, 4U, 3U, 1, &oocr) == 0);
+    assert(oocr.bit_diffs_vs_ref == 0U && oocr.coherency_ok == 1);
+
+    uint32_t ga_toks[32], ga_tgts[32];
+    for (int i = 0; i < 32; ++i) { ga_toks[i] = (uint32_t)((i * 3) % 64); ga_tgts[i] = (uint32_t)((i * 3 + 1) % 64); }
+    bcir_600m_train_ga_report_t gar;
+    assert(bcir_600m_train_ga_step(m, ga_toks, ga_tgts, 8U, 2U, 1e-4, 0.01, 1.0, &pol, &gar) == 0);
+    assert(gar.n_nonfinite == 0ULL);
+
+    bcir_600m_ooc_opt_report_t oocopt;
+    assert(bcir_600m_ooc_adabf16_bench(m, "/tmp/ham_shards_asan/ooc_opt_asan.bin", 1e-4, 0.01, 1, &oocopt) == 0);
+    assert(oocopt.bit_diffs_vs_in_ram == 0U);
 
     uint32_t gen[8];
     double tps = 0.0;

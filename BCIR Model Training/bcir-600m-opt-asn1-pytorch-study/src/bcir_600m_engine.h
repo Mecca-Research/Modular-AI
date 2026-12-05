@@ -431,7 +431,8 @@ typedef struct {
     int64_t pebble_dram_excess_bytes;
 } bcir_600m_ham_roofline_t;
 
-int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
+int bcir_600m_run_ham_roofline(uint64_t batch_working_set_bytes,
+                               uint32_t batch_tokens,
                                uint64_t disk_miss_bytes_per_tok,
                                uint64_t flops_per_tok,
                                uint64_t l3_bytes,
@@ -439,6 +440,197 @@ int bcir_600m_run_ham_roofline(uint64_t active_weight_bytes_per_tok,
                                double dram_gb_s,
                                double disk_mb_s,
                                bcir_600m_ham_roofline_t *out);
+
+/* ==================== Stage 4: HAM Systems & Microarchitecture Deep-Dive ==================== */
+
+enum {
+    BCIR_600M_COH_INTERLEAVED_FALSE_SHARE = 0,
+    BCIR_600M_COH_UNALIGNED_HALF_SPLIT    = 1,
+    BCIR_600M_COH_DYNAMIC_CHUNK64         = 2,
+    BCIR_600M_COH_STATIC_2CORE_64B        = 3
+};
+
+typedef struct {
+    int mode;
+    uint32_t rows;
+    uint32_t cols;
+    int mat_kind;
+    double us_per_gemv;
+    double gflops;
+    double eff_gb_s;
+    uint32_t bit_diffs_vs_ref;
+    double full_600m_ms_per_tok;
+    double full_600m_tok_per_s;
+    uint32_t full_600m_bit_diffs;
+} bcir_600m_coh_report_t;
+
+int bcir_600m_cache_coherency_micro(uint32_t rows, uint32_t cols, int mat_kind,
+                                    int coh_mode, uint32_t n_iters,
+                                    bcir_600m_coh_report_t *out);
+
+int bcir_600m_cache_coherency_600m_decode(const bcir_600m_model_t *m,
+                                          const uint32_t *seed_tokens,
+                                          uint32_t seed_len,
+                                          uint32_t n_steps,
+                                          const bcir_600m_policy_t *policy,
+                                          int coh_mode,
+                                          bcir_600m_coh_report_t *out);
+
+typedef struct {
+    int mat_kind;
+    uint32_t batch_tokens;
+    uint32_t rows;
+    uint32_t cols;
+    double weight_mib;
+    double us_per_batch;
+    double tok_per_s_mat;
+    double eff_gb_s;
+    double gflops;
+    double max_abs_diff_vs_fp32;
+} bcir_600m_dequant_micro_report_t;
+
+int bcir_600m_dequant_vs_preunpack_micro(uint32_t rows, uint32_t cols, int mat_kind,
+                                         uint32_t batch_tokens, uint32_t n_iters,
+                                         bcir_600m_dequant_micro_report_t *out);
+
+enum {
+    BCIR_600M_KV_FP32              = 0,
+    BCIR_600M_KV_FP16              = 1,
+    BCIR_600M_KV_L3_SINKWIN_COLDQ8 = 2,
+    BCIR_600M_KV_L3_SINKWIN_COLDQ4 = 3
+};
+
+typedef struct {
+    int kv_mode;
+    uint32_t ctx_len;
+    uint32_t sink_tokens;
+    uint32_t window_tokens;
+    double kv_l3_hot_mib;
+    double kv_ram_cold_mib;
+    double kv_total_mib;
+    double total_serving_mib;
+    double attn_ms_per_tok;
+    double full_ms_per_tok;
+    double tok_per_s;
+    double max_abs_logit_diff;
+    double kl_f64_vs_fp32;
+    int top1_match;
+    uint32_t bit_diffs_1t_vs_2t;
+} bcir_600m_kv_tiered_report_t;
+
+int bcir_600m_kv_tiered_bench(const bcir_600m_model_t *m,
+                              const uint32_t *seed_tokens,
+                              uint32_t seed_len,
+                              uint32_t target_ctx_len,
+                              uint32_t n_decode_steps,
+                              const bcir_600m_policy_t *policy,
+                              int kv_mode,
+                              uint32_t sink_tokens,
+                              uint32_t window_tokens,
+                              bcir_600m_kv_tiered_report_t *out);
+
+typedef struct {
+    uint32_t batch_tokens;
+    int ham_policy;
+    uint32_t cache_slots;
+    double hit_rate;
+    double disk_mib_per_tok;
+    double io_stall_ms_per_tok;
+    double compute_ms_per_tok;
+    double ms_per_tok;
+    double tok_per_s;
+    uint32_t bit_diffs_vs_all_ram;
+} bcir_600m_ham_batch_disk_report_t;
+
+int bcir_600m_ham_batch_disk_bench(const bcir_600m_model_t *m,
+                                   const char *shard_dir,
+                                   const uint32_t *seed_tokens,
+                                   uint32_t seed_len,
+                                   uint32_t batch_tokens,
+                                   uint32_t n_batches,
+                                   const bcir_600m_policy_t *policy,
+                                   int ham_policy,
+                                   uint32_t cache_slots,
+                                   int cold_disk_evict,
+                                   bcir_600m_ham_batch_disk_report_t *out);
+
+typedef struct {
+    uint64_t virtual_total_params;
+    uint32_t n_layers;
+    uint32_t n_experts;
+    uint32_t ff_exp;
+    uint32_t cache_slots;
+    double disk_pool_mib;
+    double ram_cache_mib;
+    double pinned_backbone_mib;
+    double projected_serving_mib;
+    double hit_rate;
+    double disk_mib_read_per_tok;
+    double io_ms_per_tok;
+    double compute_ms_per_tok;
+    double ms_per_tok;
+    double tok_per_s;
+    uint64_t crc_checks_passed;
+    uint32_t bit_diffs_vs_ref;
+    int coherency_ok;
+} bcir_600m_ooc_scale_report_t;
+
+int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
+                                  uint32_t n_layers,
+                                  uint32_t d,
+                                  uint32_t ff_exp,
+                                  uint32_t n_experts,
+                                  uint32_t cache_slots,
+                                  uint32_t n_decode_steps,
+                                  int cold_disk_evict,
+                                  bcir_600m_ooc_scale_report_t *out);
+
+typedef struct {
+    uint32_t seq_len;
+    uint32_t ga_steps;
+    uint32_t eff_tokens;
+    double loss_mean;
+    double grad_norm;
+    double fwd_bwd_ms;
+    double opt_ms;
+    double wall_ms;
+    double tok_per_s;
+    double opt_frac;
+    double arith_intensity_flops_per_byte;
+    uint64_t n_nonfinite;
+} bcir_600m_train_ga_report_t;
+
+int bcir_600m_train_ga_step(bcir_600m_model_t *m,
+                            const uint32_t *tokens,
+                            const uint32_t *targets,
+                            uint32_t seq_len,
+                            uint32_t ga_steps,
+                            double lr,
+                            double weight_decay,
+                            double grad_clip,
+                            const bcir_600m_policy_t *policy,
+                            bcir_600m_train_ga_report_t *out);
+
+typedef struct {
+    uint64_t total_params;
+    double in_ram_opt_state_mib;
+    double ooc_staging_buf_mib;
+    double ram_saved_mib;
+    double disk_state_mib;
+    double in_ram_opt_ms;
+    double ooc_disk_opt_ms;
+    double ooc_io_ms;
+    double ooc_compute_ms;
+    uint32_t bit_diffs_vs_in_ram;
+    double max_abs_diff_vs_in_ram;
+} bcir_600m_ooc_opt_report_t;
+
+int bcir_600m_ooc_adabf16_bench(const bcir_600m_model_t *m,
+                                const char *offload_path,
+                                double lr,
+                                double weight_decay,
+                                int cold_disk_evict,
+                                bcir_600m_ooc_opt_report_t *out);
 
 #ifdef __cplusplus
 }
