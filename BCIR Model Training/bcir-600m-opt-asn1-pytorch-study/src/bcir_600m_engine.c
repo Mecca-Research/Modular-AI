@@ -1207,8 +1207,12 @@ static void gemv_2core_split_worker(void *vctx, size_t task) {
 static void gemv_interleaved_fs_worker(void *vctx, size_t task) {
     const gemv_2core_ctx_t *ctx = (const gemv_2core_ctx_t *)vctx;
     uint32_t tid = (uint32_t)(task & 1U);
-    for (uint32_t r = tid; r < ctx->pm->rows; r += 2U) {
-        gemv_rows_range(ctx->pm, ctx->x, ctx->xq, ctx->xsc, ctx->y, r, r + 1U);
+    /* Matched 4-row register-blocked microkernel (4 floats = 16 B = 1/4 of a 64 B cache line):
+     * Core 0 writes y[0..3], y[8..11] and Core 1 writes y[4..7], y[12..15] — colliding on EVERY
+     * 64-byte output cache line while executing the identical 4-row AVX2 kernel as aligned/dynamic modes. */
+    for (uint32_t r = tid * 4U; r < ctx->pm->rows; r += 8U) {
+        uint32_t r1 = (r + 4U <= ctx->pm->rows) ? (r + 4U) : ctx->pm->rows;
+        gemv_rows_range(ctx->pm, ctx->x, ctx->xq, ctx->xsc, ctx->y, r, r1);
     }
 }
 
@@ -8187,11 +8191,28 @@ int bcir_600m_cache_coherency_600m_decode(const bcir_600m_model_t *m,
     for (uint32_t i = 0; i < seed_len; ++i) {
         (void)packed_decode_step(m->pool, pm, st, seed_tokens[i], policy, log_cand);
     }
-    double t0 = now_ns();
+    double *step_ms = (double *)malloc((size_t)n_steps * sizeof(double));
     for (uint32_t stp = 0; stp < n_steps; ++stp) {
+        double ts0 = now_ns();
         (void)packed_decode_step(m->pool, pm, st, seed_tokens[stp % seed_len], policy, log_cand);
+        double dt = (now_ns() - ts0) * 1e-6;
+        if (step_ms != NULL) step_ms[stp] = dt;
     }
-    double ms_tok = ((now_ns() - t0) * 1e-6) / (double)n_steps;
+    double ms_tok = 0.0;
+    if (step_ms != NULL) {
+        for (uint32_t i = 1U; i < n_steps; ++i) {
+            double key = step_ms[i];
+            uint32_t j = i;
+            while (j > 0U && step_ms[j - 1U] > key) {
+                step_ms[j] = step_ms[j - 1U];
+                --j;
+            }
+            step_ms[j] = key;
+        }
+        ms_tok = (n_steps & 1U) ? step_ms[n_steps / 2U]
+                                : 0.5 * (step_ms[n_steps / 2U - 1U] + step_ms[n_steps / 2U]);
+        free(step_ms);
+    }
     g_packed_gemv_coh_mode = saved_mode;
 
     uint32_t bd = 0U;
@@ -8788,9 +8809,11 @@ int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
     }
 
     /* Verify HAM layer 0 experts 0 & 1 bit-identically */
+    int ret = 0;
     memset(y_ham, 0, (size_t)d * 4U);
     for (uint32_t e = 0; e < 2U; ++e) {
         const uint8_t *blob = ham_cache_acquire(&hc, 0U, e, rec_buf);
+        if (blob == NULL) { ret = -5; goto cleanup; }
         packed_mat_t vw1 = meta_w1, vw3 = meta_w3, vw2 = meta_w2;
         vw1.data = (void *)blob; vw3.data = (void *)(blob + w1_b); vw2.data = (void *)(blob + w1_b + w3_b);
         quantize_act_q8_g32(x, d, xq, xsc);
@@ -8819,7 +8842,7 @@ int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
             uint32_t n_act = ((u & 3U) == 0U) ? 1U : 2U; /* ~25% COER k=1 skips, avg 1.75 experts/layer */
             for (uint32_t ki = 0; ki < n_act; ++ki) {
                 const uint8_t *blob = ham_cache_acquire(&hc, l, eids[ki], rec_buf);
-                if (blob == NULL) break;
+                if (blob == NULL) { ret = -5; goto cleanup; }
                 packed_mat_t vw1 = meta_w1, vw3 = meta_w3, vw2 = meta_w2;
                 vw1.data = (void *)blob; vw3.data = (void *)(blob + w1_b); vw2.data = (void *)(blob + w1_b + w3_b);
                 quantize_act_q8_g32(x, d, xq, xsc);
@@ -8841,7 +8864,8 @@ int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
     if (hc.n_slots > 0U) {
         uint64_t m_before = hc.misses;
         hc.cur_data_gen++;
-        (void)ham_cache_acquire(&hc, 0U, 0U, rec_buf);
+        const uint8_t *probe_blob = ham_cache_acquire(&hc, 0U, 0U, rec_buf);
+        if (probe_blob == NULL) { ret = -5; goto cleanup; }
         coh_ok = (hc.misses == m_before + 1ULL) ? 1 : 0;
         hc.misses = m_before;
     }
@@ -8874,6 +8898,7 @@ int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
     out->bit_diffs_vs_ref = bd_ref;
     out->coherency_ok = coh_ok;
 
+cleanup:
     bcir_tensor_pool_stop(pool);
     free(pmem);
     free(x); free(ex_g); free(ex_u); free(ex_a); free(ex_y); free(y_ref); free(y_ham); free(xq); free(xsc);
@@ -8884,7 +8909,7 @@ int bcir_600m_ooc_moe_scale_bench(const char *shard_dir,
     }
     free(hc.scratch_miss); free(hc.id_to_slot); free(hc.id_freq);
     free(rec_buf); close(fd); unlink(shard_path);
-    return 0;
+    return ret;
 }
 
 int bcir_600m_train_ga_step(bcir_600m_model_t *m,

@@ -772,9 +772,9 @@ def fig8_ham_systems_deep_dive(s4: dict) -> Path:
     ax1.axhline(1.0, color="#666", ls=":", lw=0.8)
     ax1.set_xticks(xa)
     ax1.set_xticklabels([m[1] for m in modes], fontsize=7.4)
-    ax1.set_ylabel("Speedup vs Interleaved False Sharing (×)")
-    ax1.set_ylim(0, max(sp_micro + sp_odd + sp_full) * 1.30)
-    ax1.set_title("A. 2-Core Cache Coherency & False Sharing (0 Bit Diffs)")
+    ax1.set_ylabel("Speedup vs Interleaved 4-Row FS (×)")
+    ax1.set_ylim(0, max(sp_micro + sp_odd + sp_full) * 1.52)
+    ax1.set_title("A. 2-Core Coherency (Matched 4-Row GEMV, 0 Bit Diffs)")
     ax1.grid(axis="y", ls="--", alpha=0.6)
     ax1.legend(loc="upper left", fontsize=6.8)
 

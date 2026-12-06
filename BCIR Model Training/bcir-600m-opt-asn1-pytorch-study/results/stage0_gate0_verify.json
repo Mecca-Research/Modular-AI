@@ -1,28 +1,28 @@
 {
   "gate0_passed": true,
-  "wall_s": 133.37353980300009,
+  "wall_s": 126.61794205899969,
   "corpus": {
     "vocab_size": 4096,
     "n_merges": 3840,
     "source_files": 2017,
-    "raw_utf8_bytes": 27936412,
-    "raw_utf8_mib": 26.64223861694336,
-    "corpus_sha256": "e41b6fbad7a817276a0fcf0aa002e02f002b396e447796f286f2c43f5144c504",
-    "tokenizer_sha256": "f18843ff960b04492c1883be16c87858eca9fbc910d28b98e17fa01ad11c3f79",
-    "tokenizer_train_s": 11.624539673000072,
-    "native_bpe_encode_ms": 4290.180101,
-    "native_bpe_encode_mb_s": 6.210051324123505,
-    "native_bpe_encode_mtok_s": 2.564914232256843,
+    "raw_utf8_bytes": 27950602,
+    "raw_utf8_mib": 26.655771255493164,
+    "corpus_sha256": "bbb1273898c2c4491d45c5d397a18974d1e5312758c9c28e7d35a4e86ca3778e",
+    "tokenizer_sha256": "9bd1b68a2b68c9e24fc1383703aeb01581beb1125bf694cf877dbd50396c6f4e",
+    "tokenizer_train_s": 14.539251292999325,
+    "native_bpe_encode_ms": 4252.619372,
+    "native_bpe_encode_mb_s": 6.268083015141089,
+    "native_bpe_encode_mtok_s": 2.5879901390808038,
     "native_bpe_roundtrip_verified": true,
-    "total_bpe_tokens": 11003944,
-    "bytes_per_token": 2.5387635560486315,
-    "btks_bytes": 22007952,
-    "btks_payload_sha256": "54f2865f092b078e14e868513eea1a1f815482b55beb6dd3213bd46f8696170b",
-    "uper12_chunks": 42984,
-    "uper12_bytes": 16505856,
+    "total_bpe_tokens": 11005737,
+    "bytes_per_token": 2.5396392808587014,
+    "btks_bytes": 22011538,
+    "btks_payload_sha256": "f8add264b8a078810290bf4f43137a318f2830a4b4561618bdce8ca9fcfff050",
+    "uper12_chunks": 42991,
+    "uper12_bytes": 16508544,
     "uper12_vs_btks_savings_pct": 25.0
   },
-  "btks_native_windows_t256": 42984,
+  "btks_native_windows_t256": 42991,
   "asn1_ecn_law_a3": {
     "asn1_module": "BCIR-Model600M",
     "asn1_types": 9,
@@ -36,7 +36,7 @@
     "law_a3_24L_streampack_native_bytes": 7435,
     "law_a3_24L_streampack_der_bytes": 4003,
     "law_a3_c_rail_byte_identical": true,
-    "law_a3_der_to_native_us": 185.496716
+    "law_a3_der_to_native_us": 190.591702
   },
   "mxfp6_simd_vs_scalar": {
     "all_64_codepoints_checked": true,
@@ -152,7 +152,7 @@
       "attn_1t_vs_2t_bit_diffs": 0,
       "moe_par_vs_ser_max_abs": 1.7881393432617188e-06,
       "moe_1t_vs_2t_bit_diffs": 0,
-      "mini_speedup": 1.4637743889453465,
+      "mini_speedup": 1.4835459542975913,
       "passed": true
     },
     "p5_sparse_opt": {
@@ -178,15 +178,15 @@
     },
     "ham_mini_decode": {
       "hit_rate": 0.5116279069767442,
-      "prefetch_hit_rate": 0.047619047619047616,
-      "crc_checks_passed": 31,
+      "prefetch_hit_rate": 0.19047619047619047,
+      "crc_checks_passed": 37,
       "sha256_admits_passed": 16,
       "bit_diffs_vs_all_ram": 0,
       "coherency_invalidation_ok": true
     },
     "l3_hotpath_mini": {
       "batch_tokens": 4,
-      "speedup_vs_b1": 1.160589065383363,
+      "speedup_vs_b1": 0.9224617337012803,
       "bit_diffs_vs_b1": 0
     },
     "ham_roofline_5level_passed": true
