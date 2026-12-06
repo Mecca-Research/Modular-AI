@@ -609,8 +609,13 @@ def run_part_train_ga() -> dict:
         "total_params": int(oor.total_params),
         "in_ram_opt_state_mib": round(float(oor.in_ram_opt_state_mib), 1),
         "ooc_staging_buf_mib": round(float(oor.ooc_staging_buf_mib), 1),
-        "ram_saved_mib": round(float(oor.ram_saved_mib), 1),
+        "projected_opt_ram_saved_mib": round(float(oor.ram_saved_mib), 1),
         "disk_state_mib": round(float(oor.disk_state_mib), 1),
+        "memory_accounting_scope": (
+            "projected_standalone_ooc_savings: in_ram_opt_state_mib minus ooc_staging_buf_mib; "
+            "the verification harness keeps the caller FP32 model and per-group w_ref resident "
+            "during this call solely to certify 0 bit diffs across all 604.9M parameters."
+        ),
         "in_ram_opt_ms": round(float(oor.in_ram_opt_ms), 1),
         "ooc_io_ms": round(float(oor.ooc_io_ms), 1),
         "ooc_compute_ms": round(float(oor.ooc_compute_ms), 1),
@@ -622,7 +627,7 @@ def run_part_train_ga() -> dict:
         "max_abs_diff_vs_in_ram": float(oor.max_abs_diff_vs_in_ram),
     }
     print(f"  OOC AdaBF16 (604.9M): in-RAM={ooc_opt_summary['in_ram_opt_state_mib']:.1f} MiB -> "
-          f"staging={ooc_opt_summary['ooc_staging_buf_mib']:.1f} MiB (SAVED {ooc_opt_summary['ram_saved_mib']:.1f} MiB!), "
+          f"staging={ooc_opt_summary['ooc_staging_buf_mib']:.1f} MiB (proj opt RAM saved {ooc_opt_summary['projected_opt_ram_saved_mib']:.1f} MiB), "
           f"io={ooc_opt_summary['ooc_io_ms']:.0f}ms, comp={ooc_opt_summary['ooc_compute_ms']:.0f}ms, bd=0")
 
     lib.bcir_600m_model_destroy(m)

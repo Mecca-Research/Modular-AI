@@ -9012,6 +9012,7 @@ int bcir_600m_train_ga_step(bcir_600m_model_t *m,
 
         linear_bwd_pair(m->pool, seq_len, V, d, fn, m->weights + m->lm_head_off, dlogits, dfn, 0.0f, dw_head, 0.0f);
         add_grad_bf16(m->grads_bf16, m->lm_head_off, dw_head, (size_t)V * d);
+        memset(dg_fn, 0, (size_t)d * sizeof(float));
         rmsnorm_bwd(ckpts + (size_t)L * seq_len * d, m->weights + m->final_norm_off, dfn, dy, dg_fn, seq_len, d, 0);
         add_grad_bf16(m->grads_bf16, m->final_norm_off, dg_fn, d);
 
@@ -9318,6 +9319,11 @@ int bcir_600m_ooc_adabf16_bench(const bcir_600m_model_t *m,
     (void)fsync(fd);
     ooc_io_ns += (now_ns() - tsync0);
 
+    /* Projected standalone persistent optimizer-RAM accounting:
+     *   in_ram_mib = persistent FP32 master weights + AdaBF16 factors + Kahan buffer
+     *   stage_mib  = standalone single-group streaming staging buffers + AdaBF16 factors
+     * Note: this verification harness intentionally keeps m->weights and w_ref resident
+     * solely to prove bit_diffs_vs_in_ram == 0 across all 604.9M parameters. */
     double in_ram_mib = ((double)disk_bytes + (double)factor_bytes + (double)m->kahan_len * 4.0) / 1048576.0;
     double stage_mib = ((double)max_grp_elems * (4.0 + 2.0) + (double)factor_bytes) / 1048576.0;
 

@@ -1,7 +1,7 @@
 {
   "study": "bcir-600m-opt-asn1-pytorch-study",
   "file_count": 49,
-  "total_bytes": 5775049,
+  "total_bytes": 5777965,
   "files": [
     {
       "path": "schemas/BCIR-Model600M-WeightBlock.ecn",
@@ -15,8 +15,8 @@
     },
     {
       "path": "src/bcir_600m_engine.c",
-      "bytes": 429870,
-      "sha256": "740c08b5fddf35ae0c6c0bbedc127e981978e1f9855e7dfa98a32a5d8e39fcd7"
+      "bytes": 430334,
+      "sha256": "9440b878077412cbe9e93e1674942d012857ba93496a3c4ffeac4baf63999640"
     },
     {
       "path": "src/bcir_600m_engine.h",
@@ -35,8 +35,8 @@
     },
     {
       "path": "src/generate_figures_and_manifest.py",
-      "bytes": 55841,
-      "sha256": "8b3fbeaa6e9c93a4a0bb4fb1e5295d2cf816fc14dbc4f838d34bfc392de41ddc"
+      "bytes": 55928,
+      "sha256": "bd80051036158adc4d14964e5958e59c3f7cc26cc0333e83bdcaec1370e444be"
     },
     {
       "path": "src/m600codec.c",
@@ -55,8 +55,8 @@
     },
     {
       "path": "src/stage0_build_corpus_and_verify.py",
-      "bytes": 37070,
-      "sha256": "b8da057dc79e681efa9c64e0ab3b25a054bb3dab1e52d6eddfa0cd1b04c47a19"
+      "bytes": 37490,
+      "sha256": "db2397b3aaf593acb6dcbdfe4394848b06b9ec186245fe5056adb06efb75f1e6"
     },
     {
       "path": "src/stage1_600m_atlas_solvers_and_throughput.py",
@@ -75,13 +75,13 @@
     },
     {
       "path": "src/stage4_600m_ham_systems_deep_dive.py",
-      "bytes": 35071,
-      "sha256": "52c9eb1d99bea125b1fc39c713643bd77a1bdd89a8c6efd426cffa86f6630515"
+      "bytes": 35444,
+      "sha256": "6d3af6b44eabf2ba187a20670598ee2f3ce17b0368ad6e8b97663ba4d487a939"
     },
     {
       "path": "results/stage0_gate0_verify.json",
-      "bytes": 6148,
-      "sha256": "5c61e8038fe91fe759b7e3028db3caeae4bbd2932eb2775dba45efa4103f925b"
+      "bytes": 6155,
+      "sha256": "5bd4765e3b7b3183ef0a1de59825e3a58dd645c06d327d36dd02ebcf4c23d2f8"
     },
     {
       "path": "results/stage1_600m_atlas.csv",
@@ -170,8 +170,8 @@
     },
     {
       "path": "results/stage4_600m_ham_systems_deep_dive.json",
-      "bytes": 34653,
-      "sha256": "f995948a48691be7c87fc7de3ae591b6c2955385ff4f1f0cdc9f9ca21ce1cda4"
+      "bytes": 34943,
+      "sha256": "23bbd6ab26848f232d88ed3fac1c2af02f2aba7856a7f5aa301acfd59615684c"
     },
     {
       "path": "results/stage4_cache_coherency.csv",
@@ -205,8 +205,8 @@
     },
     {
       "path": "results/stage4_train_batch_ga.csv",
-      "bytes": 644,
-      "sha256": "a4c45c959c0b2819f0e32cdda51d0a626b3cc69aab2ecdb4ecdbfa25881ff45f"
+      "bytes": 643,
+      "sha256": "807ea81e24180b79ab9aeea759d778b3ef630203c7add1d415cd4e86a3eaf9fd"
     },
     {
       "path": "figures/fig1_600m_tokens_per_sec_frontier.png",
@@ -225,8 +225,8 @@
     },
     {
       "path": "figures/fig4_asn1_codecs_coer_uper12_hwcrc.png",
-      "bytes": 420278,
-      "sha256": "4f5caf408a6e1d4f70b8a7453e7098c524c1e66335dfe3337cced4d32420a64b"
+      "bytes": 420418,
+      "sha256": "dcd0c72057f9fe3100af1f8dae02d9144cf9e61bea1db90bb86cdce32ca97518"
     },
     {
       "path": "figures/fig5_cpp23_solvers_roofline_and_pareto24l.png",
@@ -245,8 +245,8 @@
     },
     {
       "path": "figures/fig8_ham_systems_deep_dive.png",
-      "bytes": 1038674,
-      "sha256": "dae10cb21c5250abeb73d019c4ab89c70bba8ffcba4b395c9d27ba95f4b29205"
+      "bytes": 1039810,
+      "sha256": "26813a19033698b1cdeac6ae03010106c51644b9d520c7cea7646d65265c5b2a"
     }
   ]
 }

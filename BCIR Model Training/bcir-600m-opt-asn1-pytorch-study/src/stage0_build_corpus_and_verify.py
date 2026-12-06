@@ -524,6 +524,7 @@ def check_clang23_sanitizers() -> dict:
     harness_c.write_text(r'''
 #include "bcir_600m_engine.h"
 #include <assert.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -622,8 +623,12 @@ int main(void) {
     assert(oocr.bit_diffs_vs_ref == 0U && oocr.coherency_ok == 1);
 
     uint32_t ga_toks[32], ga_tgts[32];
-    for (int i = 0; i < 32; ++i) { ga_toks[i] = (uint32_t)((i * 3) % 64); ga_tgts[i] = (uint32_t)((i * 3 + 1) % 64); }
-    bcir_600m_train_ga_report_t gar;
+    for (int i = 0; i < 8; ++i) { ga_toks[i] = (uint32_t)((i * 3) % 64); ga_tgts[i] = (uint32_t)((i * 3 + 1) % 64); }
+    for (int i = 0; i < 8; ++i) { ga_toks[8 + i] = ga_toks[i]; ga_tgts[8 + i] = ga_tgts[i]; }
+    bcir_600m_train_ga_report_t gar1, gar2, gar;
+    assert(bcir_600m_train_ga_step(m, ga_toks, ga_tgts, 8U, 1U, 0.0, 0.0, 1.0, &pol, &gar1) == 0);
+    assert(bcir_600m_train_ga_step(m, ga_toks, ga_tgts, 8U, 2U, 0.0, 0.0, 1.0, &pol, &gar2) == 0);
+    assert(gar1.grad_norm > 0.0 && fabs(gar2.grad_norm - gar1.grad_norm) < 1e-2 * gar1.grad_norm);
     assert(bcir_600m_train_ga_step(m, ga_toks, ga_tgts, 8U, 2U, 1e-4, 0.01, 1.0, &pol, &gar) == 0);
     assert(gar.n_nonfinite == 0ULL);
 

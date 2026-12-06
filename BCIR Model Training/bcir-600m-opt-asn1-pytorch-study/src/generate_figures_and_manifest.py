@@ -946,13 +946,14 @@ def fig8_ham_systems_deep_dive(s4: dict) -> Path:
     gv = s4["grad_variance_comparison"]
     gv_s = next((r["grad_norm_cv_pct"] for r in gv if r["seq_len"] == 64 and r["ga_steps"] == 1), 0.0)
     gv_a = next((r["grad_norm_cv_pct"] for r in gv if r["seq_len"] == 64 and r["ga_steps"] == 4), 0.0)
+    proj_saved = ooc_opt.get("projected_opt_ram_saved_mib", ooc_opt.get("ram_saved_mib", 0.0))
     ax6.text(
         0.02, 0.74,
         f"Blue=GA1, Green=GA4 | Red=Opt%\n"
         f"Grad CV%: T64·GA1 {gv_s:.1f}% → T64·GA4 {gv_a:.1f}%\n"
-        f"OOC AdaBF16: -{ooc_opt['ram_saved_mib']:.0f} MiB RAM (bd=0)\n"
+        f"OOC AdaBF16: -{proj_saved:.0f}M proj opt RAM (bd=0)\n"
         f"I/O amort @2048t: {ooc_opt['amortized_io_ms_per_tok_T256_GA8']:.2f} ms/tok",
-        transform=ax6.transAxes, fontsize=6.1, family="monospace",
+        transform=ax6.transAxes, fontsize=6.0, family="monospace",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#fff8ee", edgecolor="#c67c00"),
     )
     ax6.set_xticks(xf)

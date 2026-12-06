@@ -1,23 +1,23 @@
 {
   "gate0_passed": true,
-  "wall_s": 126.61794205899969,
+  "wall_s": 112.60315379199892,
   "corpus": {
     "vocab_size": 4096,
     "n_merges": 3840,
     "source_files": 2017,
-    "raw_utf8_bytes": 27950602,
-    "raw_utf8_mib": 26.655771255493164,
-    "corpus_sha256": "bbb1273898c2c4491d45c5d397a18974d1e5312758c9c28e7d35a4e86ca3778e",
-    "tokenizer_sha256": "9bd1b68a2b68c9e24fc1383703aeb01581beb1125bf694cf877dbd50396c6f4e",
-    "tokenizer_train_s": 14.539251292999325,
-    "native_bpe_encode_ms": 4252.619372,
-    "native_bpe_encode_mb_s": 6.268083015141089,
-    "native_bpe_encode_mtok_s": 2.5879901390808038,
+    "raw_utf8_bytes": 27950938,
+    "raw_utf8_mib": 26.656091690063477,
+    "corpus_sha256": "51d7467fa7e7577e168b32557675e54ab8aa005f73591e439d8e6143e1ac30cb",
+    "tokenizer_sha256": "69926706e652d50dc4eee95878f4de6c90bc543f46b117b03df01359d21b94d9",
+    "tokenizer_train_s": 14.025471901999481,
+    "native_bpe_encode_ms": 4223.161502,
+    "native_bpe_encode_mb_s": 6.311880726664068,
+    "native_bpe_encode_mtok_s": 2.6060623054050565,
     "native_bpe_roundtrip_verified": true,
-    "total_bpe_tokens": 11005737,
-    "bytes_per_token": 2.5396392808587014,
-    "btks_bytes": 22011538,
-    "btks_payload_sha256": "f8add264b8a078810290bf4f43137a318f2830a4b4561618bdce8ca9fcfff050",
+    "total_bpe_tokens": 11005822,
+    "bytes_per_token": 2.539650196050781,
+    "btks_bytes": 22011708,
+    "btks_payload_sha256": "e3c7dad98328af8dd4564a1fad216274a537d989137a518fe79e48c199c1cbf7",
     "uper12_chunks": 42991,
     "uper12_bytes": 16508544,
     "uper12_vs_btks_savings_pct": 25.0
@@ -36,7 +36,7 @@
     "law_a3_24L_streampack_native_bytes": 7435,
     "law_a3_24L_streampack_der_bytes": 4003,
     "law_a3_c_rail_byte_identical": true,
-    "law_a3_der_to_native_us": 190.591702
+    "law_a3_der_to_native_us": 185.35835200000002
   },
   "mxfp6_simd_vs_scalar": {
     "all_64_codepoints_checked": true,
@@ -152,7 +152,7 @@
       "attn_1t_vs_2t_bit_diffs": 0,
       "moe_par_vs_ser_max_abs": 1.7881393432617188e-06,
       "moe_1t_vs_2t_bit_diffs": 0,
-      "mini_speedup": 1.4835459542975913,
+      "mini_speedup": 1.4061579871940784,
       "passed": true
     },
     "p5_sparse_opt": {
@@ -178,15 +178,15 @@
     },
     "ham_mini_decode": {
       "hit_rate": 0.5116279069767442,
-      "prefetch_hit_rate": 0.19047619047619047,
-      "crc_checks_passed": 37,
+      "prefetch_hit_rate": 0.14285714285714285,
+      "crc_checks_passed": 38,
       "sha256_admits_passed": 16,
       "bit_diffs_vs_all_ram": 0,
       "coherency_invalidation_ok": true
     },
     "l3_hotpath_mini": {
       "batch_tokens": 4,
-      "speedup_vs_b1": 0.9224617337012803,
+      "speedup_vs_b1": 1.2229598489398192,
       "bit_diffs_vs_b1": 0
     },
     "ham_roofline_5level_passed": true
