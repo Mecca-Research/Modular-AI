@@ -1,7 +1,7 @@
 ham_policy,cache_slots,batch_tokens,hit_rate,disk_mib_per_tok,io_stall_ms_per_tok,compute_ms_per_tok,ms_per_tok,tok_per_s,bit_diffs_vs_all_ram
-NoCache_ColdDisk,0,1,0.0,23.57,58.53,27.39,85.92,11.64,0
-NoCache_ColdDisk,0,4,0.0,7.48,18.89,18.31,37.2,26.88,0
-NoCache_ColdDisk,0,8,0.0,3.8,10.37,16.39,26.76,37.36,0
-HAM_LFU_HotPin_32slots,32,1,0.7383,6.17,17.83,31.27,49.1,20.36,0
-HAM_LFU_HotPin_32slots,32,4,0.0,7.48,20.92,22.42,43.34,23.08,0
-HAM_LFU_HotPin_32slots,32,8,0.0,3.8,9.98,16.55,26.53,37.7,0
+NoCache_ColdDisk,0,1,0.0,22.94,136.33,27.87,164.2,6.09,0
+NoCache_ColdDisk,0,4,0.0,7.55,49.87,19.25,69.12,14.47,0
+NoCache_ColdDisk,0,8,0.0,3.8,32.43,20.39,52.82,18.93,0
+HAM_LFU_HotPin_32slots,32,1,0.7724,5.22,21.78,26.1,47.88,20.89,0
+HAM_LFU_HotPin_32slots,32,4,0.0,7.55,33.28,19.49,52.77,18.95,0
+HAM_LFU_HotPin_32slots,32,8,0.0,3.8,25.1,16.83,41.93,23.85,0

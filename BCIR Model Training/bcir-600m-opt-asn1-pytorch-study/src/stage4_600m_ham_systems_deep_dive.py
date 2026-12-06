@@ -69,6 +69,7 @@ from common_600m import (  # noqa: E402
     OocScaleReport,
     TrainGaReport,
     get_lib,
+    load_corpus_tokens,
     make_policy,
     make_spec_bcir_opt_600m,
     peak_rss_mib,
@@ -88,16 +89,11 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def _load_seed_tokens(n: int = 2048) -> np.ndarray:
-    btks_path = WORK_DIR / "corpus_bpe_10m.btks"
-    if btks_path.exists():
-        raw = btks_path.read_bytes()
-        # BTKS v0 header is 80 bytes followed by uint16/uint32 token payload; safe fallback via deterministic slice
-        arr = np.frombuffer(raw[80:80 + n * 2], dtype=np.uint16).astype(np.uint32) % 4096
-        if len(arr) >= n:
-            return np.ascontiguousarray(arr[:n], dtype=np.uint32)
-    rng = np.random.default_rng(20261205)
-    return np.ascontiguousarray(rng.integers(1, 4096, size=n, dtype=np.uint32))
+def _load_corpus_slice(n: int = 2048) -> tuple[np.ndarray, dict]:
+    tokens, meta = load_corpus_tokens()
+    if len(tokens) < n:
+        raise RuntimeError(f"Prepared Stage 0 BPE corpus too short: {len(tokens)} < {n}")
+    return np.ascontiguousarray(tokens[:n], dtype=np.uint32), meta
 
 
 def run_part_coh_dequant() -> dict:
@@ -105,7 +101,7 @@ def run_part_coh_dequant() -> dict:
     t0 = time.perf_counter()
     print("=== Stage 4 [part=coh_dequant]: 2-Core False Sharing & Haswell Dequant vs Pre-Unpack ===")
     lib = get_lib()
-    seed = _load_seed_tokens(64)
+    seed, _ = _load_corpus_slice(64)
 
     # 1A. Cache Coherency & False Sharing Micro-Kernels (4096x1024, 1024x1024, 390x1024 odd-row)
     coh_modes = [
@@ -245,7 +241,7 @@ def run_part_kv_ooc() -> dict:
     t0 = time.perf_counter()
     print("=== Stage 4 [part=kv_ooc]: Tiered L3/RAM KV-Cache, Batched Disk HAM, 1.5B/3.0B OOC MoE & NVMe Wall ===")
     lib = get_lib()
-    seed = _load_seed_tokens(64)
+    seed, _ = _load_corpus_slice(64)
     SHARD_DIR.mkdir(parents=True, exist_ok=True)
 
     # Read measured cold disk bandwidth from Stage 3 if available
@@ -516,7 +512,9 @@ def run_part_train_ga() -> dict:
     print("=== Stage 4 [part=train_ga]: Small-Batch Training Audit, Gradient Accumulation & OOC AdaBF16 ===")
     lib = get_lib()
     SHARD_DIR.mkdir(parents=True, exist_ok=True)
-    toks_pool = _load_seed_tokens(4096)
+    toks_pool, corpus_meta = _load_corpus_slice(4096)
+    print(f"  Loaded Stage 0 BPE corpus slice (n={len(toks_pool)}, total={corpus_meta['total_bpe_tokens']:,}, "
+          f"btks_sha256={corpus_meta['btks_payload_sha256'][:16]}...)")
 
     spec = make_spec_bcir_opt_600m(seed=42, threads=2)
     m = lib.bcir_600m_model_create(ctypes.byref(spec), 1)
@@ -658,8 +656,18 @@ def run_part_train_ga() -> dict:
         ),
     }
 
+    corpus_provenance = {
+        "source": "stage0_bpe_btks",
+        "btks_filename": Path(corpus_meta["btks_path"]).name,
+        "btks_payload_sha256": corpus_meta["btks_payload_sha256"],
+        "total_bpe_tokens": int(corpus_meta["total_bpe_tokens"]),
+        "vocab_size": int(corpus_meta["vocab_size"]),
+        "bytes_per_token": round(float(corpus_meta["bytes_per_token"]), 4),
+    }
+
     out = {
         "wall_s": round(time.perf_counter() - t0, 2),
+        "corpus_provenance": corpus_provenance,
         "train_batch_ga_sweep": ga_rows,
         "grad_variance_comparison": var_rows,
         "ooc_adabf16_offload": ooc_opt_summary,
@@ -680,6 +688,7 @@ def merge_parts() -> dict:
 
     merged = {
         "stage": "stage4_600m_ham_systems_deep_dive",
+        "corpus_provenance": p3["corpus_provenance"],
         "cache_coherency": p1["cache_coherency"],
         "dequant_vs_preunpack": p1["dequant_vs_preunpack"],
         "kv_tiered_scaling": p2["kv_tiered_scaling"],

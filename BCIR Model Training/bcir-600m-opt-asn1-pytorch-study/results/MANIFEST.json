@@ -1,7 +1,7 @@
 {
   "study": "bcir-600m-opt-asn1-pytorch-study",
   "file_count": 49,
-  "total_bytes": 5777965,
+  "total_bytes": 5774562,
   "files": [
     {
       "path": "schemas/BCIR-Model600M-WeightBlock.ecn",
@@ -75,8 +75,8 @@
     },
     {
       "path": "src/stage4_600m_ham_systems_deep_dive.py",
-      "bytes": 35444,
-      "sha256": "6d3af6b44eabf2ba187a20670598ee2f3ce17b0368ad6e8b97663ba4d487a939"
+      "bytes": 35873,
+      "sha256": "e81f783e02107d62d74947bd97975f6cc9bde2ee2afd2cfe938697e061ca2015"
     },
     {
       "path": "results/stage0_gate0_verify.json",
@@ -170,28 +170,28 @@
     },
     {
       "path": "results/stage4_600m_ham_systems_deep_dive.json",
-      "bytes": 34943,
-      "sha256": "23bbd6ab26848f232d88ed3fac1c2af02f2aba7856a7f5aa301acfd59615684c"
+      "bytes": 35245,
+      "sha256": "feb018b99c125e305128e9fb9c2dd65a257b1b32ef0652ce3dd58566f5b50e2c"
     },
     {
       "path": "results/stage4_cache_coherency.csv",
-      "bytes": 1342,
-      "sha256": "e5bb8f7a9627f53ae113544f66d412bd252f708617ef64e502cde0c0edc4e618"
+      "bytes": 1346,
+      "sha256": "259cbfc5f73a10cf54a1dfb896196ca4ad3b8a33cb472fe50e349fdb1336291d"
     },
     {
       "path": "results/stage4_dequant_vs_preunpack.csv",
-      "bytes": 2212,
-      "sha256": "9e28cdae2bf297aa6af06074af88790571785b2a90b5c495ea92f4d63f34a7c7"
+      "bytes": 2208,
+      "sha256": "6e57a2f7b7ab5f12f20009a17bdf1d88d274ff3d05245a2ab6515c24d35e7df6"
     },
     {
       "path": "results/stage4_ham_batch_disk.csv",
-      "bytes": 498,
-      "sha256": "54416831f0d40b6c879e678f29f96b6cc905077643abce5da1f8c37d7fb6ea26"
+      "bytes": 500,
+      "sha256": "e598a5443ef1be5fef875b42f67af430375928d5ae6d96bd5984add96faa9553"
     },
     {
       "path": "results/stage4_kv_tiered_scaling.csv",
-      "bytes": 1665,
-      "sha256": "89a8f68bf415af96f4709edce1d7a4c47aa3e9ba119f8cc57840675de48fff83"
+      "bytes": 1672,
+      "sha256": "4aeb84a3098794e2148202f37c5980b92e357de663af539b360b773898abd559"
     },
     {
       "path": "results/stage4_nvme_bandwidth_wall.csv",
@@ -200,13 +200,13 @@
     },
     {
       "path": "results/stage4_ooc_moe_scale.csv",
-      "bytes": 713,
-      "sha256": "5a8bbe237616ef8cbc1da24af7b09eb70bb94fe27778671dbb716a861ebcc202"
+      "bytes": 714,
+      "sha256": "69457ac0a9ce7e34e5c5d4c1e2d4f67555e257cef4d3170eee800e95cb532012"
     },
     {
       "path": "results/stage4_train_batch_ga.csv",
-      "bytes": 643,
-      "sha256": "807ea81e24180b79ab9aeea759d778b3ef630203c7add1d415cd4e86a3eaf9fd"
+      "bytes": 644,
+      "sha256": "01d91506a28bf151758068eced208fb0051a7161974a98ea01618c832e891956"
     },
     {
       "path": "figures/fig1_600m_tokens_per_sec_frontier.png",
@@ -245,8 +245,8 @@
     },
     {
       "path": "figures/fig8_ham_systems_deep_dive.png",
-      "bytes": 1039810,
-      "sha256": "26813a19033698b1cdeac6ae03010106c51644b9d520c7cea7646d65265c5b2a"
+      "bytes": 1035665,
+      "sha256": "5bc8b4c2736895c2cb1af8253edb1de5818967bdadf85ed22fd3c04309306cf0"
     }
   ]
 }

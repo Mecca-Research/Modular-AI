@@ -1,5 +1,5 @@
 config,virtual_params_b,n_layers,n_experts,cache_slots,disk_pool_mib,ram_cache_mib,projected_serving_mib,hit_rate,disk_mib_read_per_tok,io_ms_per_tok,moe_compute_ms_per_tok,moe_stage_tok_per_s,est_full_model_tok_per_s,crc_checks_passed,peak_rss_mib,bit_diffs_vs_ref,coherency_ok
-OOC_1.5B_MoE_24L_32E_NoCache,1.67,24,32,0,810.0,0.0,121.7,0.0,44.3,84.49,9.97,10.59,9.39,252,3613.0,0,1
-OOC_1.5B_MoE_24L_32E_HAM_64slots,1.67,24,32,64,810.0,67.5,189.2,0.9583,1.93,4.57,8.73,75.2,39.53,22,3613.0,0,1
-OOC_3.0B_MoE_24L_64E_NoCache,3.18,24,64,0,1620.0,0.0,121.7,0.0,43.88,89.82,10.1,10.01,8.94,208,3613.0,0,1
-OOC_3.0B_MoE_24L_64E_HAM_64slots,3.18,24,64,64,1620.0,67.5,189.2,0.9583,1.93,4.85,8.69,73.86,39.16,22,3613.0,0,1
+OOC_1.5B_MoE_24L_32E_NoCache,1.67,24,32,0,810.0,0.0,121.7,0.0,44.3,113.83,10.17,8.06,7.35,252,3654.3,0,1
+OOC_1.5B_MoE_24L_32E_HAM_64slots,1.67,24,32,64,810.0,67.5,189.2,0.9583,1.93,9.44,6.68,62.03,35.56,22,3654.3,0,1
+OOC_3.0B_MoE_24L_64E_NoCache,3.18,24,64,0,1620.0,0.0,121.7,0.0,43.88,91.79,9.69,9.85,8.81,208,3654.3,0,1
+OOC_3.0B_MoE_24L_64E_HAM_64slots,3.18,24,64,64,1620.0,67.5,189.2,0.9583,1.93,4.92,9.03,71.67,38.53,22,3654.3,0,1
