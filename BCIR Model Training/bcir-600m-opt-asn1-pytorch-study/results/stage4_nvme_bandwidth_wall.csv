@@ -1,0 +1,11 @@
+scenario,evidence_scope,batch_working_set_mib,batch_tokens,amortized_mib_per_tok,disk_miss_mib_per_tok,dram_gb_s,storage_mb_s,compute_ms,dram_ms,disk_ms,roofline_bound_ms,theoretical_max_tok_s,bottleneck,pebble_l3_excess_mib
+Dense_600M_ColdVirtio_661MBs_B1,measured_host_bw,475.1,1,475.1,475.1,18.0,661.2,16.522,27.021,753.446,753.446,1.33,Tier3_Storage_IO,430.1
+Dense_600M_ColdGen4NVMe_7GBs_B1,modelled_nvme_gen4,475.1,1,475.1,475.1,50.0,7000.0,16.522,9.728,71.168,71.168,14.05,Tier3_Storage_IO,430.1
+Dense_3B_Q4_ColdGen4NVMe_7GBs_B1,modelled_nvme_gen4,1688.0,1,1688.0,1688.0,50.0,7000.0,81.523,35.164,252.857,252.857,3.95,Tier3_Storage_IO,1643.0
+Dense_3B_Q4_ColdGen4NVMe_7GBs_B16,modelled_nvme_gen4,1688.0,16,105.5,105.5,50.0,7000.0,81.522,2.198,15.804,81.522,12.27,Compute_AVX2_FMA,1643.0
+MoE_600M_ColdVirtio_661MBs_B1,measured_host_bw,136.86,1,136.86,23.4,18.0,661.2,5.231,7.317,37.109,37.109,26.95,Tier3_Storage_IO,91.86
+MoE_600M_ColdVirtio_661MBs_B8,measured_host_bw,267.45,8,33.43,17.7,18.0,661.2,5.231,1.866,28.07,28.07,35.63,Tier3_Storage_IO,222.45
+MoE_600M_HAM95_Virtio_661MBs_B1,measured_host_bw,136.86,1,136.86,1.17,18.0,661.2,5.231,7.317,1.855,7.317,136.66,DRAM_BW,91.86
+MoE_3B_ColdGen4NVMe_7GBs_B1,modelled_nvme_gen4,198.0,1,198.0,42.0,50.0,7000.0,7.337,3.916,6.291,7.337,136.3,Compute_AVX2_FMA,153.0
+MoE_3B_HAM95_Gen4NVMe_7GBs_B1,modelled_nvme_gen4,198.0,1,198.0,2.1,50.0,7000.0,7.337,3.916,0.315,7.337,136.3,Compute_AVX2_FMA,153.0
+MoE_3B_HAM95_Virtio_661MBs_B1,measured_host_bw,198.0,1,198.0,2.1,18.0,661.2,7.337,10.879,3.33,10.879,91.92,DRAM_BW,153.0

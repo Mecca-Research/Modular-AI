@@ -1,0 +1,67 @@
+-- BCIR-Model600M-WeightBlock.ecn: X.692 Encoding Control Notation (ECN)
+-- bit-exact layout specification for BCIR-ASN1-600M packed weight groups.
+--
+-- Specifies:
+--   1. Symmetric 4-bit weight code in [-7..7] transformed via increment:7
+--      into a 4-bit unsigned nibble (0..14, reserving 15 as forbidden/sentinel)
+--      matching BCIR's BCIRQ4T/UPER-Q4 two-weights-per-byte wire layout.
+--   2. 6-bit OCP MXFP6_E2M3 element code in [0..63] packed 32 weights per 24 bytes
+--      (16B lo4 nibbles + 4B hi_exp + 4B sign bit-planes for branchless AVX2 SIMD)
+--      alongside an 8-bit E8M0 shared exponent and 1-bit active/skip presence flag.
+--   3. Exact textual concatenation order with zero inter-field padding so the
+--      32-weight group header sits directly before its packed payload.
+
+Model600MWeightEncodings ENCODING-DEFINITIONS ::= BEGIN
+
+  #Q4-code       ::= #INT
+  #MX6-code      ::= #INT
+  #E8M0-exp      ::= #INT
+  #Skip-flag     ::= #BOOL
+  #Pad-bits      ::= #PAD
+  #Block-header  ::= #CONCATENATION
+
+  WeightGroupHeader-structure ::= #Block-header {
+      sharedExp   #E8M0-exp,
+      isActive    #Skip-flag,
+      reserved    #Pad-bits
+  }
+
+  -- X.692 cl. 24.3.5: shift symmetric [-7..7] into [0..14] so 4 bits encode
+  -- two weights per byte with zero sign-extension branches in AVX2 vpshufb.
+  biasQ4 #TRANSFORM ::= { INT-TO-INT increment:7 }
+
+  q4CodeCond #CONDITIONAL-INT ::= {
+      ELSE
+      ENCODING-SPACE SIZE 4 MULTIPLE OF bit
+      TRANSFORMS { biasQ4 }
+      ENCODING positive-int
+  }
+  q4CodeField #Q4-code ::= { ENCODING q4CodeCond }
+
+  mx6CodeCond #CONDITIONAL-INT ::= {
+      ELSE
+      ENCODING-SPACE SIZE 6 MULTIPLE OF bit
+      ENCODING positive-int
+  }
+  mx6CodeField #MX6-code ::= { ENCODING mx6CodeCond }
+
+  e8m0ExpCond #CONDITIONAL-INT ::= {
+      ELSE
+      ENCODING-SPACE SIZE 8 MULTIPLE OF bit
+      ENCODING positive-int
+  }
+  e8m0ExpField #E8M0-exp ::= { ENCODING e8m0ExpCond }
+
+  activeFlag #Skip-flag ::= {
+      ENCODING-SPACE SIZE 1 MULTIPLE OF bit
+      TRUE-PATTERN bits:'1'B
+      FALSE-PATTERN bits:'0'B
+  }
+
+  headerPad #Pad-bits ::= { ENCODING-SPACE SIZE 7 MULTIPLE OF bit }
+
+  blockHeader #Block-header ::= { CONCATENATION ORDER textual ALIGNMENT none }
+
+  pduOuter #OUTER ::= { MULTIPLE OF octet POST-PADDING zero }
+
+END
