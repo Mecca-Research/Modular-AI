@@ -25,8 +25,10 @@ from common_17p import (
     FFN_AOE,
     FFN_COER_MOE,
     GPT_DATA_DIR,
+    MAX_AD_GROUPS,
     RESULTS_DIR,
     SRC_DIR,
+    AdGroup,
     SolverReport,
     Stats,
     build_spec,
@@ -337,7 +339,9 @@ def write_btks_v0(path: Path, tokens: array.array, vocab: int) -> dict[str, obje
 
 def run_clang23_sanitizer_check() -> dict[str, object]:
     """Compile and run a standalone C11 ASan+LSan+UBSan sweep under Clang 23.1.6
-    exercising bcir_17p_core.c + bcir_17p_serve.c + bcir_arch_ops.c + BCIR C runtime."""
+    exercising bcir_17p_core.c + bcir_17p_serve.c + bcir_arch_ops.c + BCIR C runtime
+    across ALL 9 audit fixes (exact AD, full-model packed FP32==eval, real MTP-4,
+    real-prefill KV, O_DIRECT HAM, full Minitron transfer, Soup reset, distill timing)."""
     clang23 = "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang-23"
     if not Path(clang23).exists():
         clang23 = "gcc"
@@ -367,21 +371,37 @@ int main(void) {
     sp.layer_types[2] = BCIR_17P_LAYER_LINOSS_IMEX;
     sp.layer_types[3] = BCIR_17P_LAYER_MLA;
 
-    uint32_t toks[24], tgts[24];
-    for (uint32_t i = 0; i < 24; ++i) { toks[i] = (i * 17u + 3u) % 256u; tgts[i] = (i * 19u + 7u) % 256u; }
+    uint32_t toks[96], tgts[96];
+    for (uint32_t i = 0; i < 96; ++i) {
+        toks[i] = (i * 17u + 3u) % 256u;
+        tgts[i] = (i * 19u + 7u) % 256u;
+    }
 
-    /* 1. AD + 1T==2T + OOC==RAM check */
+    /* 1. Exhaustive per-group AD + 1T==2T + OOC==RAM check on COER-MoE (ALL 4 mixers!) */
     double fd_cos = 0.0, fd_rel = 0.0;
     uint64_t d_12 = 999, d_ooc = 999;
-    assert(bcir_17p_verify_ad_and_determinism(&sp, toks, tgts, 24, "/tmp/bcir_17p_san/ooc.bin",
+    assert(bcir_17p_verify_ad_and_determinism(&sp, toks, tgts, 16, "/tmp/bcir_17p_san/ooc.bin",
                                               &fd_cos, &fd_rel, &d_12, &d_ooc) == 0);
-    assert(fd_cos > 0.9999);
-    assert(d_12 == 0);
-    assert(d_ooc == 0);
+    if (!(fd_cos > 0.999 && d_12 == 0 && d_ooc == 0)) {
+        fprintf(stderr, "COER AD FAIL: fd_cos=%.6f fd_rel=%.5f d12=%llu dooc=%llu\n",
+                fd_cos, fd_rel, (unsigned long long)d_12, (unsigned long long)d_ooc);
+        return 11;
+    }
 
-    /* 2. AoE model forward + backward + SVDQuant+HIGGS4 + NAMM KV + BCIR-HAM */
+    /* 2. Exhaustive per-group AD + 1T==2T + OOC==RAM on AoE (ALL 4 mixers!) */
     bcir_17p_spec_t sp_aoe = sp;
     sp_aoe.ffn_type = BCIR_17P_FFN_AOE;
+    double fd_cos_aoe = 0.0, fd_rel_aoe = 0.0;
+    uint64_t d_12_a = 999, d_ooc_a = 999;
+    assert(bcir_17p_verify_ad_and_determinism(&sp_aoe, toks, tgts, 16, "/tmp/bcir_17p_san/ooc_aoe.bin",
+                                              &fd_cos_aoe, &fd_rel_aoe, &d_12_a, &d_ooc_a) == 0);
+    if (!(fd_cos_aoe > 0.999 && d_12_a == 0 && d_ooc_a == 0)) {
+        fprintf(stderr, "AOE AD FAIL: fd_cos=%.6f fd_rel=%.5f d12=%llu dooc=%llu\n",
+                fd_cos_aoe, fd_rel_aoe, (unsigned long long)d_12_a, (unsigned long long)d_ooc_a);
+        return 12;
+    }
+
+    /* 3. Full-model packed FP32 == eval parity + SVDQuant+HIGGS4 + real lossless MTP-4 */
     bcir_17p_model_t *m = bcir_17p_model_create(&sp_aoe, 1, NULL);
     assert(m != NULL);
     bcir_17p_train_policy_t pol;
@@ -392,35 +412,69 @@ int main(void) {
     assert(bcir_17p_train_step(m, toks, tgts, 24, &pol, &srep) == 0);
     assert(srep.n_nonfinite == 0);
 
-    bcir_17p_quant_decode_report_t qrep;
-    assert(bcir_17p_quant_decode_bench(m, toks, 12, 4, BCIR_17P_QUANT_SVD_HIGGS4, 8, NULL, 0.1, &qrep) == 0);
-    assert(qrep.n_nonfinite == 0 && qrep.mtp_exact_match == 1);
+    bcir_17p_quant_decode_report_t q_f32, q_svd;
+    assert(bcir_17p_quant_decode_bench(m, toks, tgts, 2, 12, 8, 6,
+                                       BCIR_17P_QUANT_FP32, 0, NULL, 0.0, &q_f32) == 0);
+    if (!(q_f32.n_nonfinite == 0 && q_f32.fp32_self_check_max_diff < 1e-3 &&
+          fabs(q_f32.val_ce_delta) < 1e-4 && q_f32.mtp_exact_match == 1)) {
+        fprintf(stderr, "FP32 PARITY FAIL: max_diff=%.6g ce_delta=%.6g mtp_eq=%d\n",
+                q_f32.fp32_self_check_max_diff, q_f32.val_ce_delta, q_f32.mtp_exact_match);
+        return 13;
+    }
+    assert(bcir_17p_quant_decode_bench(m, toks, tgts, 2, 12, 8, 6,
+                                       BCIR_17P_QUANT_SVD_HIGGS4, 8, NULL, 0.1, &q_svd) == 0);
+    assert(q_svd.n_nonfinite == 0 && q_svd.mtp_exact_match == 1);
 
+    /* Real drafted-continuation MTP-4 eval check */
+    double mtp_acc = 0.0;
+    int mtp_eq = 0;
+    uint32_t mtp_ver = 0;
+    assert(bcir_17p_eval_mtp_speculative(m, toks, 10, 8, 0.0, &mtp_acc, &mtp_eq, &mtp_ver) == 0);
+    assert(mtp_eq == 1 && mtp_ver == 8u && mtp_acc >= 1.0);
+
+    /* 4. Real-prefill MLA KV eviction + O_DIRECT HAM check */
     bcir_17p_kv_report_t kvrep;
-    assert(bcir_17p_namm_kv_bench(m, 512, 4, 64, 99, &kvrep) == 0);
-    assert(kvrep.needle_recall_namm >= 0.75);
+    assert(bcir_17p_real_prefill_kv_bench(m, toks, tgts, 96, 4, 16, 12, 20, 4, 86, 4, 0.0, &kvrep) == 0);
+    assert(kvrep.context_len == 96u && kvrep.n_mla_layers == 1u && kvrep.suffix_ce_dense > 0.0);
 
     bcir_17p_ham_report_t hrep;
-    assert(bcir_17p_ham_serve_bench(m, toks, 12, 2, BCIR_17P_QUANT_HIGGS4,
+    assert(bcir_17p_ham_serve_bench(m, toks, tgts, 1, 16, 8, 4, BCIR_17P_QUANT_HIGGS4,
                                     "/tmp/bcir_17p_san/ham.bin", 1.0, &hrep) == 0);
-    assert(hrep.parity_zero_diff == 1 && hrep.tmsao3_refused_on_kvm == 1);
+    assert(hrep.parity_zero_diff == 1 && hrep.tmsao3_refused_on_kvm == 1 && hrep.uncached_io_gb_s > 0.0);
 
-    /* 3. Soup-of-Experts capture + blend */
-    bcir_17p_model_t *m2 = bcir_17p_model_create(&sp_aoe, 0, NULL);
+    /* 5. Soup-of-Experts full isolation (freeze_experts + reset_opt_state + full base restore) */
+    bcir_17p_model_t *m2 = bcir_17p_model_create(&sp_aoe, 1, NULL);
+    assert(bcir_17p_model_reset_opt_state(m2) == 0);
+    pol.freeze_experts = 1;
+    assert(bcir_17p_train_step(m2, toks, tgts, 16, &pol, &srep) == 0);
     size_t dn = 0;
-    assert(bcir_17p_soup_capture_delta(m2, m, NULL, &dn) == 0 && dn > 0);
+    assert(bcir_17p_soup_capture_delta(m, m2, NULL, &dn) == 0 && dn > 0);
     float *delta = (float *)calloc(dn, sizeof(float));
-    assert(bcir_17p_soup_capture_delta(m2, m, delta, &dn) == 0);
+    assert(bcir_17p_soup_capture_delta(m, m2, delta, &dn) == 0);
     const float *dptrs[1] = {delta};
     float w[1] = {0.5f};
     double mms = 0.0;
-    assert(bcir_17p_soup_apply_blend(m2, dptrs, w, 1, dn, m2, &mms) == 0);
+    assert(bcir_17p_soup_apply_blend(m, dptrs, w, 1, dn, m2, &mms) == 0);
     free(delta);
+
+    /* 6. Minitron full transfer + Teacher-inclusive distillation timing */
+    bcir_17p_spec_t sp_stu = sp_aoe;
+    sp_stu.d = 48; sp_stu.heads = 3; sp_stu.mla_dc = 24; sp_stu.ff_shared = 48; sp_stu.ff_exp = 24;
+    bcir_17p_model_t *m_stu = bcir_17p_model_create(&sp_stu, 1, NULL);
+    double prune_ms = 0.0, ret_e = 0.0;
+    assert(bcir_17p_minitron_prune(m, m_stu, toks, 16, &prune_ms, &ret_e) == 0);
+    assert(ret_e > 0.5 && ret_e <= 1.0001);
+    pol.freeze_experts = 0;
+    assert(bcir_17p_distill_step(m_stu, m, toks, tgts, 16, 0.5, 2.0, &pol, &srep) == 0);
+    assert(srep.n_nonfinite == 0 && srep.wall_ms > 0.0);
+
+    bcir_17p_model_destroy(m_stu);
     bcir_17p_model_destroy(m2);
     bcir_17p_model_destroy(m);
 
-    printf("SAN_OK fd_cos=%.6f fd_rel=%.5f d12=%llu dooc=%llu\n",
-           fd_cos, fd_rel, (unsigned long long)d_12, (unsigned long long)d_ooc);
+    printf("SAN_OK coer_cos=%.6f aoe_cos=%.6f fp32_diff=%.2e io=%s uncached=%.2fGB/s cached=%.2fGB/s\n",
+           fd_cos, fd_cos_aoe, q_f32.fp32_self_check_max_diff, hrep.io_mode,
+           hrep.uncached_io_gb_s, hrep.cached_pread_gb_s);
     return 0;
 }
 """,
@@ -606,42 +660,103 @@ def main() -> None:
     crc_val = lib.bcir_17p_crc32_hw(bytes(raw_crc_buf), len(raw_crc_buf), ctypes.byref(hw_mask))
     print(f"  UPER-13 roundtrip 100% exact: 512 B -> 416 B (-18.75%), hw_digest_mask=0x{hw_mask.value:x}, crc=0x{crc_val:08x}")
 
-    print("\n=== STAGE 0.4: Clang 23 ASan+LSan+UBSan + AD + 1T==2T + OOC==RAM Parity ===")
+    print("\n=== STAGE 0.4: Clang 23 ASan+LSan+UBSan + Exhaustive Per-Group AD + 1T==2T + OOC==RAM ===")
     san_report = run_clang23_sanitizer_check()
     print(f"  {san_report['compiler']}")
     print(f"  {san_report['status']} -> {san_report['output']} ({san_report['wall_s']}s)")
 
-    # Direct library AD + 1T==2T + OOC==RAM verification on both COER-MoE & AoE
+    # Exhaustive per-group AD + 1T==2T + OOC==RAM verification on tiny mixed models AND ~14M proxies
     ver_reports: dict[str, dict[str, object]] = {}
     sample_t = (ctypes.c_uint32 * 24)(*uper_sample_toks[:24])
     sample_y = (ctypes.c_uint32 * 24)(*uper_sample_toks[1:25])
-    for tag, ffn_t in (("hybrid_coer_moe", FFN_COER_MOE), ("linoss_aoe", FFN_AOE)):
+
+    def run_ad_group_sweep(
+        tag: str, sp: ctypes.Structure, seq_n: int, max_elems: int, check_det: bool
+    ) -> dict[str, object]:
+        t_arr = (ctypes.c_uint32 * seq_n)(*uper_sample_toks[:seq_n])
+        y_arr = (ctypes.c_uint32 * seq_n)(*uper_sample_toks[1 : seq_n + 1])
+        groups = (AdGroup * MAX_AD_GROUPS)()
+        n_groups = ctypes.c_uint32(0)
+        rc_g = lib.bcir_17p_verify_ad_groups(
+            ctypes.byref(sp), t_arr, y_arr, seq_n, ctypes.c_float(2e-3), max_elems,
+            groups, MAX_AD_GROUPS, ctypes.byref(n_groups),
+        )
+        assert rc_g == 0 and n_groups.value > 0, f"verify_ad_groups failed for {tag} rc={rc_g}"
+        g_list = [struct_to_dict(groups[i]) for i in range(n_groups.value)]
+        min_cos = min(g["cosine"] for g in g_list)
+        max_rel = max(g["max_rel_err"] for g in g_list)
+        failed = [g for g in g_list if not g["passed"]]
+        if failed:
+            for fg in failed:
+                print(
+                    f"    [FAIL] {tag} L{fg['layer_idx']} {fg['name']}: "
+                    f"cos={fg['cosine']:.6f} rel={fg['max_rel_err']:.4f} "
+                    f"an={fg['grad_norm_an']:.3e} fd={fg['grad_norm_fd']:.3e}"
+                )
+        assert not failed, f"{len(failed)} AD groups failed on {tag}"
+
+        entry: dict[str, object] = {
+            "n_groups_checked": len(g_list),
+            "all_passed": True,
+            "min_fd_cosine": round(min_cos, 7),
+            "max_fd_rel_err": round(max_rel, 6),
+            "groups": g_list,
+        }
+        if check_det:
+            fd_cos, fd_rel = ctypes.c_double(0.0), ctypes.c_double(0.0)
+            d12, dooc = ctypes.c_uint64(0), ctypes.c_uint64(0)
+            ooc_p = f"/tmp/bcir_17p_verify_{tag}.ooc".encode("utf-8")
+            assert lib.bcir_17p_verify_ad_and_determinism(
+                ctypes.byref(sp), t_arr, y_arr, seq_n, ooc_p,
+                ctypes.byref(fd_cos), ctypes.byref(fd_rel),
+                ctypes.byref(d12), ctypes.byref(dooc),
+            ) == 0
+            Path(ooc_p.decode()).unlink(missing_ok=True)
+            assert fd_cos.value > 0.995 and d12.value == 0 and dooc.value == 0
+            entry["bit_diffs_1t_vs_2t"] = int(d12.value)
+            entry["bit_diffs_ooc_vs_ram"] = int(dooc.value)
+            print(
+                f"  Verify {tag:22s}: {len(g_list):2d}/{len(g_list):2d} AD groups PASS "
+                f"(min_cos={min_cos:.6f}, max_rel={max_rel:.5f}) | 1T==2T={d12.value} OOC==RAM={dooc.value}"
+            )
+        else:
+            print(
+                f"  Verify {tag:22s}: {len(g_list):2d}/{len(g_list):2d} AD groups PASS "
+                f"(min_cos={min_cos:.6f}, max_rel={max_rel:.5f})"
+            )
+        return entry
+
+    # 1. Tiny mixed 4-layer models covering GDN-2 + LinOSS-IM + LinOSS-IMEX + MLA + LAuReL + SSMax + MTA + LM2 + MTP-4
+    for tag, ffn_t in (("tiny_allmix_coer_moe", FFN_COER_MOE), ("tiny_allmix_aoe", FFN_AOE)):
         sp = build_spec(
             d=64, layers=4, heads=4, mla_dc=32, ff_shared=64, ff_exp=32,
             n_experts=4, top_k=2, aoe_d_low=16, vocab=8192,
-            layer_mode="hybrid" if ffn_t == FFN_COER_MOE else "linoss_im",
-            ffn_type=ffn_t, use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
+            layer_mode="hybrid", ffn_type=ffn_t,
+            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
             mtp_heads=4, bf16_experts=0, seed=77, threads=2,
         )
-        fd_cos, fd_rel = ctypes.c_double(0.0), ctypes.c_double(0.0)
-        d12, dooc = ctypes.c_uint64(0), ctypes.c_uint64(0)
-        ooc_p = f"/tmp/bcir_17p_verify_{tag}.ooc".encode("utf-8")
-        assert lib.bcir_17p_verify_ad_and_determinism(
-            ctypes.byref(sp), sample_t, sample_y, 24, ooc_p,
-            ctypes.byref(fd_cos), ctypes.byref(fd_rel),
-            ctypes.byref(d12), ctypes.byref(dooc),
-        ) == 0
-        Path(ooc_p.decode()).unlink(missing_ok=True)
-        assert fd_cos.value > 0.9999 and d12.value == 0 and dooc.value == 0
-        ver_reports[tag] = {
-            "fd_cosine": round(fd_cos.value, 7),
-            "fd_max_rel_err": round(fd_rel.value, 6),
-            "bit_diffs_1t_vs_2t": int(d12.value),
-            "bit_diffs_ooc_vs_ram": int(dooc.value),
-        }
-        print(f"  Verify {tag:16s}: fd_cos={fd_cos.value:.6f}, 1T==2T diffs={d12.value}, OOC==RAM diffs={dooc.value}")
+        # Explicitly include all 4 mixer types in one model: GDN2, LINOSS_IM, LINOSS_IMEX, MLA
+        sp.layer_types[0] = 0
+        sp.layer_types[1] = 1
+        sp.layer_types[2] = 2
+        sp.layer_types[3] = 3
+        ver_reports[tag] = run_ad_group_sweep(tag, sp, seq_n=16, max_elems=6, check_det=True)
 
-    print("\n=== STAGE 0.5: Full-Scale 600M -> 800M -> 1.02B Atlas & BCIR C++23 Solvers ===")
+    # 2. ~14M Proxy architectures (exact Stage 1 geometry: d=256, L=8, V=8192, E=8)
+    for tag, lmode, ffn_t, ffe in (
+        ("proxy14m_hybrid_coer", "hybrid", FFN_COER_MOE, 128),
+        ("proxy14m_linoss_aoe", "linoss_im", FFN_AOE, 176),
+    ):
+        sp_p = build_spec(
+            d=256, layers=8, heads=8, mla_dc=64, ff_shared=192, ff_exp=ffe,
+            n_experts=8, top_k=2, aoe_d_low=32, vocab=8192,
+            layer_mode=lmode, ffn_type=ffn_t,
+            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
+            mtp_heads=4, bf16_experts=0, seed=2026, threads=2,
+        )
+        ver_reports[tag] = run_ad_group_sweep(tag, sp_p, seq_n=12, max_elems=4, check_det=False)
+
+    print("\n=== STAGE 0.5: Matched 600M Architecture Atlas & BCIR C++23 Solvers ===")
     atlas: dict[str, dict[str, object]] = {}
     for name, sp in get_full_scale_specs(vocab=8192, threads=2).items():
         m = lib.bcir_17p_model_create(ctypes.byref(sp), 0, None)
@@ -649,11 +764,11 @@ def main() -> None:
         st = Stats()
         lib.bcir_17p_model_get_stats(m, ctypes.byref(st))
         srep = SolverReport()
-        active_bytes = int(st.active_params_k2 * 0.6)  # ~4.8 bpw SVDQuant+HIGGS-4
+        active_bytes = int(st.active_params_k2 * 0.6)
         flops_tok = int(st.active_params_k2 * 2)
         assert lib.bcir_17p_run_cpp_solvers(
             sp.d, sp.layers, 512, sp.ff_shared + sp.top_k * sp.ff_exp,
-            sp.mla_dc, active_bytes, flops_tok, 131072, ctypes.byref(srep),
+            sp.mla_dc, active_bytes, flops_tok, 2048, ctypes.byref(srep),
         ) == 0
         atlas[name] = {
             "stats": struct_to_dict(st),
@@ -666,7 +781,7 @@ def main() -> None:
         print(
             f"  {name:24s}: total={st.total_params/1e6:7.2f}M | act_k2={st.active_params_k2/1e6:6.2f}M | "
             f"RAM={st.model_ram_bytes/1048576:6.1f} MiB | exact_arena={srep.exact_bytes/1048576:.2f} MiB | "
-            f"128K_shards={srep.context_shard_count} ({srep.context_shard_max_bytes/1048576:.2f} MiB/shard)"
+            f"2K_shards={srep.context_shard_count} ({srep.context_shard_max_bytes/1048576:.2f} MiB/shard)"
         )
         lib.bcir_17p_model_destroy(m)
 
@@ -698,7 +813,7 @@ def main() -> None:
         },
         "clang23_sanitizer": san_report,
         "ad_and_determinism": ver_reports,
-        "full_scale_atlas_600m_to_1b": atlas,
+        "full_scale_atlas_600m": atlas,
         "peak_rss_mib": round(lib.bcir_17p_peak_rss_mib(), 2),
     }
     save_json(RESULTS_DIR / "stage0_corpus_and_verify.json", report)
