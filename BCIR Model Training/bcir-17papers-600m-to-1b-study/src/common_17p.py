@@ -58,6 +58,7 @@ QUANT_NAMES = {
 }
 
 MAX_LAYERS = 40
+MAX_AD_GROUPS = 128
 
 
 class Spec(ctypes.Structure):
@@ -98,6 +99,7 @@ class TrainPolicy(ctypes.Structure):
         ("use_sgg", ctypes.c_int),
         ("use_sparse_opt", ctypes.c_int),
         ("ooc_opt_mode", ctypes.c_int),
+        ("freeze_experts", ctypes.c_int),
         ("philox_key", ctypes.c_uint32 * 2),
         ("step_index", ctypes.c_uint64),
         ("ooc_path", ctypes.c_char_p),
@@ -158,6 +160,20 @@ class EvalReport(ctypes.Structure):
     ]
 
 
+class AdGroup(ctypes.Structure):
+    _fields_ = [
+        ("name", ctypes.c_char * 48),
+        ("layer_idx", ctypes.c_uint32),
+        ("n_checked", ctypes.c_uint32),
+        ("cosine", ctypes.c_double),
+        ("max_rel_err", ctypes.c_double),
+        ("max_abs_err", ctypes.c_double),
+        ("grad_norm_an", ctypes.c_double),
+        ("grad_norm_fd", ctypes.c_double),
+        ("passed", ctypes.c_int),
+    ]
+
+
 class QuantDecodeReport(ctypes.Structure):
     _fields_ = [
         ("quant_mode", ctypes.c_int),
@@ -170,11 +186,20 @@ class QuantDecodeReport(ctypes.Structure):
         ("tok_per_s_b8", ctypes.c_double),
         ("tok_per_s_mtp_b1", ctypes.c_double),
         ("mtp_accept_len", ctypes.c_double),
+        ("mtp_tokens_verified", ctypes.c_uint32),
+        ("fp32_self_check_max_diff", ctypes.c_double),
+        ("val_ce_fp32", ctypes.c_double),
+        ("val_ce_quant", ctypes.c_double),
+        ("val_ce_delta", ctypes.c_double),
+        ("val_ppl_fp32", ctypes.c_double),
+        ("val_ppl_quant", ctypes.c_double),
+        ("val_ppl_delta", ctypes.c_double),
+        ("top1_next_tok_acc_fp32", ctypes.c_double),
+        ("top1_next_tok_acc_quant", ctypes.c_double),
+        ("top1_agree_vs_fp32", ctypes.c_double),
         ("max_logit_abs_diff", ctypes.c_double),
         ("rel_logit_l2_diff", ctypes.c_double),
         ("kl_div_vs_f32", ctypes.c_double),
-        ("val_ppl_delta", ctypes.c_double),
-        ("top1_match", ctypes.c_int),
         ("mtp_exact_match", ctypes.c_int),
         ("n_nonfinite", ctypes.c_uint64),
     ]
@@ -183,6 +208,11 @@ class QuantDecodeReport(ctypes.Structure):
 class KvReport(ctypes.Structure):
     _fields_ = [
         ("context_len", ctypes.c_uint32),
+        ("n_mla_layers", ctypes.c_uint32),
+        ("sink_tokens", ctypes.c_uint32),
+        ("window_tokens", ctypes.c_uint32),
+        ("eval_tail_tokens", ctypes.c_uint32),
+        ("passkey_span_len", ctypes.c_uint32),
         ("dense_fp16_kv_mib", ctypes.c_double),
         ("sink_win_q4_kv_mib", ctypes.c_double),
         ("namm_sink_q4_kv_mib", ctypes.c_double),
@@ -190,8 +220,18 @@ class KvReport(ctypes.Structure):
         ("namm_score_us", ctypes.c_double),
         ("attn_l2_err_sink_q4", ctypes.c_double),
         ("attn_l2_err_namm_q4", ctypes.c_double),
-        ("needle_recall_dense", ctypes.c_double),
-        ("needle_recall_namm", ctypes.c_double),
+        ("suffix_ce_dense", ctypes.c_double),
+        ("suffix_ce_sink_q4", ctypes.c_double),
+        ("suffix_ce_namm_q4", ctypes.c_double),
+        ("suffix_ppl_dense", ctypes.c_double),
+        ("suffix_ppl_sink_q4", ctypes.c_double),
+        ("suffix_ppl_namm_q4", ctypes.c_double),
+        ("passkey_key_retained_frac", ctypes.c_double),
+        ("passkey_ce_dense", ctypes.c_double),
+        ("passkey_ce_sink_q4", ctypes.c_double),
+        ("passkey_ce_namm_q4", ctypes.c_double),
+        ("passkey_top1_agree_sink_q4", ctypes.c_double),
+        ("passkey_top1_agree_namm_q4", ctypes.c_double),
         ("decode_us_per_tok_dense", ctypes.c_double),
         ("decode_us_per_tok_namm", ctypes.c_double),
     ]
@@ -203,11 +243,13 @@ class HamReport(ctypes.Structure):
         ("ram_resident_mib", ctypes.c_double),
         ("l3_hot_mib", ctypes.c_double),
         ("cold_expert_hit_rate", ctypes.c_double),
-        ("virtio_read_gb_s", ctypes.c_double),
-        ("ham_tok_per_s_b1", ctypes.c_double),
-        ("ham_tok_per_s_b4", ctypes.c_double),
-        ("ham_tok_per_s_b8", ctypes.c_double),
-        ("ham_tok_per_s_mtp_b1", ctypes.c_double),
+        ("uncached_io_gb_s", ctypes.c_double),
+        ("cached_pread_gb_s", ctypes.c_double),
+        ("io_mode", ctypes.c_char * 32),
+        ("ham_tok_per_s_b1_cold", ctypes.c_double),
+        ("ham_tok_per_s_b4_cold", ctypes.c_double),
+        ("ham_tok_per_s_b8_cold", ctypes.c_double),
+        ("ham_tok_per_s_b8_cached", ctypes.c_double),
         ("modelled_nvme_gen4_tok_s_b1", ctypes.c_double),
         ("modelled_nvme_gen4_tok_s_b8", ctypes.c_double),
         ("peak_rss_mib", ctypes.c_double),
@@ -234,7 +276,9 @@ def struct_to_dict(s: ctypes.Structure) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for name, _ in s._fields_:
         val = getattr(s, name)
-        if hasattr(val, "__len__") and not isinstance(val, (bytes, str)):
+        if isinstance(val, bytes):
+            out[name] = val.decode("utf-8", errors="replace")
+        elif hasattr(val, "__len__") and not isinstance(val, str):
             out[name] = list(val)
         else:
             out[name] = val
@@ -394,6 +438,8 @@ def load_lib(force: bool = False) -> ctypes.CDLL:
     lib.bcir_17p_model_save_weights.restype = ctypes.c_int
     lib.bcir_17p_model_load_weights.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
     lib.bcir_17p_model_load_weights.restype = ctypes.c_int
+    lib.bcir_17p_model_reset_opt_state.argtypes = [ctypes.c_void_p]
+    lib.bcir_17p_model_reset_opt_state.restype = ctypes.c_int
     lib.bcir_17p_current_rss_mib.argtypes = []
     lib.bcir_17p_current_rss_mib.restype = ctypes.c_double
     lib.bcir_17p_peak_rss_mib.argtypes = []
@@ -418,6 +464,13 @@ def load_lib(force: bool = False) -> ctypes.CDLL:
         ctypes.POINTER(EvalReport),
     ]
     lib.bcir_17p_eval.restype = ctypes.c_int
+
+    lib.bcir_17p_eval_mtp_speculative.argtypes = [
+        ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_double, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_int),
+        ctypes.POINTER(ctypes.c_uint32),
+    ]
+    lib.bcir_17p_eval_mtp_speculative.restype = ctypes.c_int
 
     lib.bcir_17p_generate_sample.argtypes = [
         ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32, ctypes.c_uint32,
@@ -446,7 +499,8 @@ def load_lib(force: bool = False) -> ctypes.CDLL:
     lib.bcir_17p_soup_apply_blend.restype = ctypes.c_int
 
     lib.bcir_17p_quant_decode_bench.argtypes = [
-        ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
         ctypes.c_int, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint8), ctypes.c_double,
         ctypes.POINTER(QuantDecodeReport),
     ]
@@ -458,17 +512,27 @@ def load_lib(force: bool = False) -> ctypes.CDLL:
     ]
     lib.bcir_17p_prefill_bench.restype = ctypes.c_int
 
-    lib.bcir_17p_namm_kv_bench.argtypes = [
-        ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
-        ctypes.POINTER(KvReport),
+    lib.bcir_17p_real_prefill_kv_bench.argtypes = [
+        ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_double, ctypes.POINTER(KvReport),
     ]
-    lib.bcir_17p_namm_kv_bench.restype = ctypes.c_int
+    lib.bcir_17p_real_prefill_kv_bench.restype = ctypes.c_int
 
     lib.bcir_17p_ham_serve_bench.argtypes = [
-        ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32, ctypes.c_uint32,
+        ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32,
         ctypes.c_int, ctypes.c_char_p, ctypes.c_double, ctypes.POINTER(HamReport),
     ]
     lib.bcir_17p_ham_serve_bench.restype = ctypes.c_int
+
+    lib.bcir_17p_verify_ad_groups.argtypes = [
+        ctypes.POINTER(Spec), ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_uint32, ctypes.c_float, ctypes.c_uint32,
+        ctypes.POINTER(AdGroup), ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32),
+    ]
+    lib.bcir_17p_verify_ad_groups.restype = ctypes.c_int
 
     lib.bcir_17p_verify_ad_and_determinism.argtypes = [
         ctypes.POINTER(Spec), ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32),
@@ -551,52 +615,39 @@ def build_spec(
     return sp
 
 
-def get_full_scale_specs(vocab: int = 8192, threads: int = 2) -> dict[str, Spec]:
-    """The 5 primary + 1 Minitron full-scale architectures (600M -> 800M -> 1.02B)
-    selected by Stage 1 viability screening & STAR evolutionary Pareto synthesis."""
+def get_matched_600m_shootout_specs(
+    seed: int, vocab: int = 8192, threads: int = 2
+) -> dict[str, Spec]:
+    """Matched 600M multi-seed shootout pair (exact ~620M parameter parity,
+    identical seed, identical batches, identical µP LR, exact reverse-mode AD)."""
     return {
-        # M1: Prior PR #837 baseline anchor re-evaluated on the expanded 101 MiB GPT Data corpus
+        # M2: Hybrid 12 GDN-2 + 6 LinOSS-IM + 6 MLA-SSMax-MTA-LM2 + LAuReL + COER-MoE + MTP-4 (621.60M)
+        "M2_BCIR_Next_600M": build_spec(
+            d=1024, layers=24, heads=16, mla_dc=256, ff_shared=640, ff_exp=384,
+            n_experts=16, top_k=2, vocab=vocab, layer_mode="hybrid", ffn_type=FFN_COER_MOE,
+            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1, mtp_heads=4,
+            bf16_experts=1, seed=seed, threads=threads,
+        ),
+        # M3: Pure 18 LinOSS-IM + 6 MLA-SSMax-MTA-LM2 + LAuReL + Router-Free AoE + MTP-4 (620.08M)
+        "M3_BCIR_AoE_LinOSS_600M": build_spec(
+            d=1024, layers=24, heads=16, mla_dc=256, ff_shared=640, ff_exp=528,
+            n_experts=16, top_k=2, aoe_d_low=64, vocab=vocab, layer_mode="linoss_im",
+            ffn_type=FFN_AOE, use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
+            mtp_heads=4, bf16_experts=1, seed=seed, threads=threads,
+        ),
+    }
+
+
+def get_full_scale_specs(vocab: int = 8192, threads: int = 2) -> dict[str, Spec]:
+    """Full reference spec table (including matched 600M shootout specs)."""
+    return {
         "M1_BCIR_v1_ASN1_600M": build_spec(
             d=1024, layers=24, heads=16, mla_dc=256, ff_shared=640, ff_exp=384,
             n_experts=16, top_k=2, vocab=vocab, layer_mode="gdn2", ffn_type=FFN_COER_MOE,
             use_laurel=0, use_ssmax=0, use_mta=0, use_lm2=0, mtp_heads=1,
             bf16_experts=1, seed=101, threads=threads,
         ),
-        # M2: STAR Pareto Champion at 600M combining all positive 17-paper mechanisms
-        "M2_BCIR_Next_600M": build_spec(
-            d=1024, layers=24, heads=16, mla_dc=256, ff_shared=640, ff_exp=384,
-            n_experts=16, top_k=2, vocab=vocab, layer_mode="hybrid", ffn_type=FFN_COER_MOE,
-            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1, mtp_heads=4,
-            bf16_experts=1, seed=202, threads=threads,
-        ),
-        # M3: Router-Free AoE + Pure LinOSS-IM 600M architectural challenger
-        "M3_BCIR_AoE_LinOSS_600M": build_spec(
-            d=1024, layers=24, heads=16, mla_dc=256, ff_shared=640, ff_exp=528,
-            n_experts=16, top_k=2, aoe_d_low=64, vocab=vocab, layer_mode="linoss_im",
-            ffn_type=FFN_AOE, use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
-            mtp_heads=4, bf16_experts=1, seed=303, threads=threads,
-        ),
-        # M4: SlimLM mid-scale sweet spot (800M) + 4-domain Soup-of-Experts specialist merge
-        "M4_BCIR_Next_800M": build_spec(
-            d=1152, layers=24, heads=18, mla_dc=256, ff_shared=768, ff_exp=448,
-            n_experts=16, top_k=2, vocab=vocab, layer_mode="hybrid", ffn_type=FFN_COER_MOE,
-            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1, mtp_heads=4,
-            bf16_experts=1, seed=404, threads=threads,
-        ),
-        # M5: Full 1.02B parameter model trained live via OOC AdaBF16+SGG (<= 3.5 GiB RSS!)
-        "M5_BCIR_Next_1B": build_spec(
-            d=1280, layers=28, heads=20, mla_dc=320, ff_shared=768, ff_exp=416,
-            n_experts=16, top_k=2, vocab=vocab, layer_mode="hybrid", ffn_type=FFN_COER_MOE,
-            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1, mtp_heads=4,
-            bf16_experts=1, seed=505, threads=threads,
-        ),
-        # M6: Minitron 1.02B -> 600M structured-pruned + KL-distilled student
-        "M6_BCIR_Minitron_600M": build_spec(
-            d=1024, layers=24, heads=16, mla_dc=256, ff_shared=640, ff_exp=384,
-            n_experts=16, top_k=2, vocab=vocab, layer_mode="hybrid", ffn_type=FFN_COER_MOE,
-            use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1, mtp_heads=4,
-            bf16_experts=1, seed=606, threads=threads,
-        ),
+        **get_matched_600m_shootout_specs(seed=101, vocab=vocab, threads=threads),
     }
 
 
