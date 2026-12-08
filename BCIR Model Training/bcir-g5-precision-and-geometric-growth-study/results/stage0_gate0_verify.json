@@ -1,0 +1,287 @@
+{
+  "stage": "stage0_gate0_verify",
+  "host": {
+    "timestamp_utc": "2026-12-08T00:38:07Z",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gib": 7.772,
+    "has_avx2": true,
+    "has_fma": true,
+    "has_f16c": true,
+    "has_avx512": false,
+    "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "clang23_version": "clang version 23.1.6 (https://github.com/conda-forge/clangdev-feedstock 2607ad814147f37fdd84f5bb58ac45576da1a85b)",
+    "bcir_git_head": "d4d6174121e277799d9325b78fec1db9eeecc4e3",
+    "modular_ai_git_head": "11ba21795c699807815b590f8c54626d0e66d062",
+    "max_rss_mib": 33.14
+  },
+  "gcc13_build_ok": true,
+  "posit32_selftest_rc": 0,
+  "clang23_sanitizer_gate": {
+    "passed": true,
+    "returncode": 0,
+    "stdout": "CLANG23_ASAN_LSAN_UBSAN_ALL_PASS",
+    "stderr": "",
+    "compiler": "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang"
+  },
+  "g1_exact_invariants": {
+    "apollonian_deterministic_t0_to_t7": [
+      {
+        "generation_t": 0,
+        "n_nodes": 3,
+        "n_edges": 3,
+        "expected_v": 3,
+        "expected_e": 3,
+        "max_degree": 2,
+        "min_degree": 2,
+        "mean_degree": 2.0,
+        "avg_clustering": 1.0,
+        "hub_top10_share": 0.333333,
+        "diameter": 1,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 1,
+        "n_nodes": 4,
+        "n_edges": 6,
+        "expected_v": 4,
+        "expected_e": 6,
+        "max_degree": 3,
+        "min_degree": 3,
+        "mean_degree": 3.0,
+        "avg_clustering": 1.0,
+        "hub_top10_share": 0.25,
+        "diameter": 1,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 2,
+        "n_nodes": 7,
+        "n_edges": 15,
+        "expected_v": 7,
+        "expected_e": 15,
+        "max_degree": 6,
+        "min_degree": 3,
+        "mean_degree": 4.2857,
+        "avg_clustering": 0.814286,
+        "hub_top10_share": 0.2,
+        "diameter": 2,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 3,
+        "n_nodes": 16,
+        "n_edges": 42,
+        "expected_v": 16,
+        "expected_e": 42,
+        "max_degree": 12,
+        "min_degree": 3,
+        "mean_degree": 5.25,
+        "avg_clustering": 0.773011,
+        "hub_top10_share": 0.25,
+        "diameter": 3,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 4,
+        "n_nodes": 43,
+        "n_edges": 123,
+        "expected_v": 43,
+        "expected_e": 123,
+        "max_degree": 24,
+        "min_degree": 3,
+        "mean_degree": 5.7209,
+        "avg_clustering": 0.795382,
+        "hub_top10_share": 0.353659,
+        "diameter": 3,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 5,
+        "n_nodes": 124,
+        "n_edges": 366,
+        "expected_v": 124,
+        "expected_e": 366,
+        "max_degree": 48,
+        "min_degree": 3,
+        "mean_degree": 5.9032,
+        "avg_clustering": 0.814461,
+        "hub_top10_share": 0.397541,
+        "diameter": 4,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 6,
+        "n_nodes": 367,
+        "n_edges": 1095,
+        "expected_v": 367,
+        "expected_e": 1095,
+        "max_degree": 96,
+        "min_degree": 3,
+        "mean_degree": 5.9673,
+        "avg_clustering": 0.823243,
+        "hub_top10_share": 0.412329,
+        "diameter": 5,
+        "exact_formula_pass": true
+      },
+      {
+        "generation_t": 7,
+        "n_nodes": 1096,
+        "n_edges": 3282,
+        "expected_v": 1096,
+        "expected_e": 3282,
+        "max_degree": 192,
+        "min_degree": 3,
+        "mean_degree": 5.9891,
+        "avg_clustering": 0.826601,
+        "hub_top10_share": 0.419104,
+        "diameter": null,
+        "exact_formula_pass": true
+      }
+    ],
+    "apollonian_random": [
+      {
+        "n_nodes": 43,
+        "n_edges": 123,
+        "max_degree": 26,
+        "avg_clustering": 0.759519,
+        "hub_top10_share": 0.325203,
+        "diameter": 5
+      },
+      {
+        "n_nodes": 124,
+        "n_edges": 366,
+        "max_degree": 45,
+        "avg_clustering": 0.752834,
+        "hub_top10_share": 0.321038,
+        "diameter": 6
+      },
+      {
+        "n_nodes": 367,
+        "n_edges": 1095,
+        "max_degree": 78,
+        "avg_clustering": 0.76017,
+        "hub_top10_share": 0.332877,
+        "diameter": 8
+      }
+    ],
+    "matched_budget_dag_parity_N124_E366": [
+      {
+        "family": "apollonian_det",
+        "n_nodes": 124,
+        "n_edges": 366,
+        "max_degree": 48,
+        "avg_clustering": 0.814461,
+        "hub_top10_share": 0.397541,
+        "diameter": 4
+      },
+      {
+        "family": "apollonian_rand",
+        "n_nodes": 124,
+        "n_edges": 366,
+        "max_degree": 45,
+        "avg_clustering": 0.752834,
+        "hub_top10_share": 0.321038,
+        "diameter": 6
+      },
+      {
+        "family": "expander",
+        "n_nodes": 124,
+        "n_edges": 366,
+        "max_degree": 6,
+        "avg_clustering": 0.0,
+        "hub_top10_share": 0.106557,
+        "diameter": 14
+      },
+      {
+        "family": "preferential_attachment",
+        "n_nodes": 124,
+        "n_edges": 366,
+        "max_degree": 21,
+        "avg_clustering": 0.06331,
+        "hub_top10_share": 0.218579,
+        "diameter": 5
+      },
+      {
+        "family": "local_strided",
+        "n_nodes": 124,
+        "n_edges": 366,
+        "max_degree": 6,
+        "avg_clustering": 0.611828,
+        "hub_top10_share": 0.106557,
+        "diameter": 41
+      }
+    ],
+    "farey_ford_invariants": [
+      {
+        "max_denom_D": 4,
+        "n_fractions": 7,
+        "unimodular_all_pass": true,
+        "ford_tangency_all_pass": true,
+        "min_gap_exact": "1/12",
+        "min_gap_float": 0.08333333333333333,
+        "bf16_preserves_order": true,
+        "fp32_preserves_order": true
+      },
+      {
+        "max_denom_D": 8,
+        "n_fractions": 23,
+        "unimodular_all_pass": true,
+        "ford_tangency_all_pass": true,
+        "min_gap_exact": "1/56",
+        "min_gap_float": 0.017857142857142856,
+        "bf16_preserves_order": true,
+        "fp32_preserves_order": true
+      },
+      {
+        "max_denom_D": 16,
+        "n_fractions": 81,
+        "unimodular_all_pass": true,
+        "ford_tangency_all_pass": true,
+        "min_gap_exact": "1/240",
+        "min_gap_float": 0.004166666666666667,
+        "bf16_preserves_order": false,
+        "fp32_preserves_order": true
+      },
+      {
+        "max_denom_D": 32,
+        "n_fractions": 325,
+        "unimodular_all_pass": true,
+        "ford_tangency_all_pass": true,
+        "min_gap_exact": "1/992",
+        "min_gap_float": 0.0010080645161290322,
+        "bf16_preserves_order": false,
+        "fp32_preserves_order": true
+      },
+      {
+        "max_denom_D": 64,
+        "n_fractions": 1261,
+        "unimodular_all_pass": true,
+        "ford_tangency_all_pass": true,
+        "min_gap_exact": "1/4032",
+        "min_gap_float": 0.000248015873015873,
+        "bf16_preserves_order": false,
+        "fp32_preserves_order": true
+      }
+    ],
+    "rump_midrad_ball_check": {
+      "exact_rational": "-54767/66192",
+      "exact_float": -0.8273960599468214,
+      "fp64_naive_catastrophic": -1.1805916207174113e+21,
+      "ball_53bit_contains_exact": true,
+      "ball_53bit_sign_certified": null,
+      "ball_53bit_radius": 5.646761519323529e+21,
+      "ball_128bit_contains_exact": true,
+      "ball_128bit_sign_certified": -1,
+      "ball_128bit_radius": 7.346839692639297e-40,
+      "ball_256bit_contains_exact": true,
+      "ball_256bit_sign_certified": -1,
+      "ball_256bit_radius": 2.1590421387736112e-78,
+      "f64_ball_flags_uncertainty": true
+    }
+  },
+  "all_gates_passed": true
+}

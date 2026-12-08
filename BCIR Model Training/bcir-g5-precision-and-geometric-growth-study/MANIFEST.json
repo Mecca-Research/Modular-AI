@@ -1,0 +1,196 @@
+{
+  "study": "bcir-g5-precision-and-geometric-growth-study",
+  "n_files": 38,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8832,
+      "sha256": "c082189ee7d8b31dca5bbe53abfe252f7e1ad306b36680ae547fced6b52b659c"
+    },
+    {
+      "path": "figures/fig01_g5_small_graphs_and_accumulators.png",
+      "bytes": 221721,
+      "sha256": "6923f1f429a74924e6025b417e71690d3d1582bce0b61d65ebf67e2a9a9062b2"
+    },
+    {
+      "path": "figures/fig02_g5_real_bcir_layer_transfer.png",
+      "bytes": 393132,
+      "sha256": "4e58dff5faf4994dfba8283219713b58590869eae5d51e580d7ce03771d8c542"
+    },
+    {
+      "path": "figures/fig03_n1_n2_streaming_and_ode_pde.png",
+      "bytes": 209086,
+      "sha256": "4e7fb4046200523d682d24e24be454fb91dbca272170344693ce1570594854ca"
+    },
+    {
+      "path": "figures/fig04_n3_outlier_shared_exp_real_kv.png",
+      "bytes": 267386,
+      "sha256": "f73d820e21c28d0181900d21f41908818b47ca13efb36de49e5869eed3aaba43"
+    },
+    {
+      "path": "figures/fig05_n4_quire_kulisch_and_tile_crossover.png",
+      "bytes": 378107,
+      "sha256": "b367285541b929273c8e7f5b86c7c1533ce50baa70dd2f65859c281afcafaa6a"
+    },
+    {
+      "path": "figures/fig06_g1_g2_geometric_topologies.png",
+      "bytes": 356049,
+      "sha256": "49c68404720afa2f056f3fa820c1cc2bc1b3571937c5085015baee5d9f24e898"
+    },
+    {
+      "path": "figures/fig07_g3_g4_adaptive_growth_and_persistence.png",
+      "bytes": 368452,
+      "sha256": "d2e3d38694d1423dfdffae93988591ba082dd89e36af12a999235931a4123786"
+    },
+    {
+      "path": "figures/fig08_n6_50m_multiseed_precision_sweep.png",
+      "bytes": 862025,
+      "sha256": "a0aa868b950d9f2d8ecf290b468998c4dcdc69e3f8b5053aeb887538077ac6ee"
+    },
+    {
+      "path": "results/stage0_gate0_verify.json",
+      "bytes": 7876,
+      "sha256": "24877d544577472f4ee2f74f27a2e06d3d9ea3847902b07670ff4b0122aca7be"
+    },
+    {
+      "path": "results/stage1_g5_graph_precision_and_bcir_layer.json",
+      "bytes": 47727,
+      "sha256": "e8f37f5519ca9b9ee6e56fe2b0070e1d2d68af31e502c54bcc35f1ec9a59cce5"
+    },
+    {
+      "path": "results/stage2_streaming_ode_outliers_fallbacks.json",
+      "bytes": 91125,
+      "sha256": "efb629c7773591745284ecedb2fe11fa17da950bdb3219ad672a4cf449e240c9"
+    },
+    {
+      "path": "results/stage3_geometric_growth_g2_g3_g4.json",
+      "bytes": 40008,
+      "sha256": "ba2e13982c2202f0ea4141a57a4ebb65265212ef6ccaf329992866afb30a61f3"
+    },
+    {
+      "path": "results/stage4_50m_multiseed_precision_sweep.json",
+      "bytes": 270775,
+      "sha256": "b03f332d6cb210c574f27d10092e680547bab653351058beee798ae981581220"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_Kahan_seed137.json",
+      "bytes": 13462,
+      "sha256": "d646dcd5858eb91a4a55d43c0d15e9ccbc5ea31221bbee1a4c36ee4c1baa0312"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_Kahan_seed271.json",
+      "bytes": 13439,
+      "sha256": "8cbda11f805a8b774d6384a399ca78350689cfb8b22338f91428062918414f65"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_Kahan_seed42.json",
+      "bytes": 13419,
+      "sha256": "77ff49410ef47f6bb817bfe222f6b0f9cc996451067ef8a42a27ce032cf34bd8"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_PhiloxSR_seed137.json",
+      "bytes": 13511,
+      "sha256": "f38d8e21177a8f79e20434b7a5878d0e734961ec5f1f468c8c76a8de7c1264a3"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_PhiloxSR_seed271.json",
+      "bytes": 13464,
+      "sha256": "f8e4ad1ef31d8064676cd7c36bf345d06ba231358665c4b9881fb2bdf1016c16"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_PhiloxSR_seed42.json",
+      "bytes": 13477,
+      "sha256": "1cd882cd4eea0aefca9e3a643e18dcbf043ad11629ad9502ea33205305443c07"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_RNE_seed137.json",
+      "bytes": 13469,
+      "sha256": "543c9740683101d0f35c74c1e068bb73d5ef3cda17d8df1d650427b4c10c1e6b"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_RNE_seed271.json",
+      "bytes": 13455,
+      "sha256": "1a3811435125246528da59b6daa00a0a555f59c0b4445588349344b85169c9ef"
+    },
+    {
+      "path": "results/stage4_shards/shard_BF16_Master_RNE_seed42.json",
+      "bytes": 13471,
+      "sha256": "15140cbedacf61ade377d0ade5f9ddf7a9c440fe636744d265bfb4802f18a624"
+    },
+    {
+      "path": "results/stage4_shards/shard_FP32_Ref_seed137.json",
+      "bytes": 13484,
+      "sha256": "7e4b75852ff3b5b295a1553d21a540a5436e92854a0db29fd96e89df60585571"
+    },
+    {
+      "path": "results/stage4_shards/shard_FP32_Ref_seed271.json",
+      "bytes": 13482,
+      "sha256": "0347b6bfd8d3648ebf941d5e2d397a730d528410fc0118808bbb04f22e7d5a36"
+    },
+    {
+      "path": "results/stage4_shards/shard_FP32_Ref_seed42.json",
+      "bytes": 13447,
+      "sha256": "d4ac4f03dce1a260280a88046a48f6875da5ff2a07981994fa12c70d057a87ac"
+    },
+    {
+      "path": "results/stage4_shards/shard_GraphAware_BCIR_G5_seed137.json",
+      "bytes": 13509,
+      "sha256": "d8dc2b0ebec045604fe7d156379b40d126a01411feccf32c5781ec4510dd0143"
+    },
+    {
+      "path": "results/stage4_shards/shard_GraphAware_BCIR_G5_seed271.json",
+      "bytes": 13485,
+      "sha256": "7c65fe66e28992182ada60df4ecf3881ff6a555199d8315b2391d484d90dc9d6"
+    },
+    {
+      "path": "results/stage4_shards/shard_GraphAware_BCIR_G5_seed42.json",
+      "bytes": 13499,
+      "sha256": "c4570c5dbff96673555ec3718031c8eadf59907f2c98ae3185b33575f4842406"
+    },
+    {
+      "path": "src/bcir_g5_geo_engine.c",
+      "bytes": 86310,
+      "sha256": "8d30b844af6ca507223740c4ef6be2ec14df1bcee15b7cbe0d66400d339d04e2"
+    },
+    {
+      "path": "src/bcir_g5_geo_engine.h",
+      "bytes": 8358,
+      "sha256": "d9500b74dcd4ab4af013b28d63be1b625311bc73556f6ab6b367cdded0029bba"
+    },
+    {
+      "path": "src/common_g5_geo.py",
+      "bytes": 13954,
+      "sha256": "1d6d22d39741593440117ce13445de2b5bf847cb1786287b9b73630974f2c292"
+    },
+    {
+      "path": "src/stage0_gate0_verify.py",
+      "bytes": 17132,
+      "sha256": "0e5dbef8671e0b09624723b2188668b3eb9fa81d239513f1e68ce91b1b870aa7"
+    },
+    {
+      "path": "src/stage1_g5_graph_precision_and_bcir_layer.py",
+      "bytes": 35602,
+      "sha256": "e3c10bb864db0e51ea8536f41942f733e49f7405e1b35e0fba1a5b1a607597a1"
+    },
+    {
+      "path": "src/stage2_streaming_ode_outliers_fallbacks.py",
+      "bytes": 24251,
+      "sha256": "2d44605178b024163c5d55c3e3e5b9fe0697c6aa579c647b05ee748dab603973"
+    },
+    {
+      "path": "src/stage3_geometric_growth_g2_g3_g4.py",
+      "bytes": 47353,
+      "sha256": "461a63bedf56fda647d06bf21cb18aa1041383d01bf06c1787859eb3b1a130d3"
+    },
+    {
+      "path": "src/stage4_50m_multiseed_precision_sweep.py",
+      "bytes": 15425,
+      "sha256": "0a3e90df1286d62716985ef1000ec3ed8f766a8c4fcc9846011a6201ea8679ca"
+    },
+    {
+      "path": "src/stage5_figures_and_manifest.py",
+      "bytes": 25195,
+      "sha256": "7f69184bfd8042abd02ffc14136a0305ecb0ab9c10117e45e42980b0ddbc6106"
+    }
+  ]
+}
