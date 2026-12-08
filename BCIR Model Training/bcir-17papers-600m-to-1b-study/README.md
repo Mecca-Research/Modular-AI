@@ -28,9 +28,9 @@ All experiments were executed live on the isolated development host (**2 vCPU In
 | `D3_gpt_narrative_dialogue` | `Modular-AI/GPT Data` (Narrative) | 17 | 9.98 MiB | 2,212,827 | 642,879 | 3.782 |
 | **Total** | **4 Domains (`V = 8,192` native BPE)** | **640** | **98.94 MiB** | **27,491,261** | **1,108,369** | **3.628** |
 
-- **Native BCIR BPE (`bcir_bpe.c`)**: `4.34 MB/s` (`1.20M tok/s`), tokenizer SHA-256 `41739a06b6c34f5a...`.
+- **Native BCIR BPE (`bcir_bpe.c`)**: `4.50 MB/s` (`1.24M tok/s`), tokenizer SHA-256 `41739a06b6c34f5a...`.
 - **ASN.1 UPER-13 & Hardware CRC-32**: exact round-trip across 256 chunks (`512 B → 416 B`, `-18.75%` 13-bit vs `uint16` packing ratio); `PCLMULQDQ` active (`hw_digest_mask = 0x4`, `crc32 = 0x21e4df78`).
-- **Clang 23.1.6 ASan + LSan + UBSan**: **`PASS` (`0` errors, `0` leaks)** on the full C11 training + stateful serving + `O_DIRECT` HAM + `Minitron` + `Soup` + `distill` test harness (`coer_cos = 0.999319`, `aoe_cos = 0.999899`, full-model packed `FP32` vs `bcir_17p_eval` max diff **`3.73e-07`**, `io = O_DIRECT uncached = 0.08 GB/s cached = 3.76 GB/s`).
+- **Clang 23.1.6 ASan + LSan + UBSan**: **`PASS` (`0` errors, `0` leaks)** on the full C11 training + stateful serving + `MTP-9` snapshot + `MTP-10` rejection + physically packed compressed-latent KV + `O_DIRECT` HAM + `Minitron` (including scalar `linoss_dt[0]` preservation under channel pruning) + `Soup` + `distill` test harness (`coer_cos = 0.999319`, `aoe_cos = 0.999899`, full-model packed `FP32` vs `bcir_17p_eval` max diff **`3.73e-07`**, `mtp9_eq = 1`, `dt0 = 0.75/-0.25`, `io = O_DIRECT uncached = 0.11 GB/s cached = 3.82 GB/s`).
 - **Exhaustive Per-Group Central Finite-Difference AD Verification (`361 / 361 PASS`)**:
   - `tiny_allmix_coer_moe` (exercises `GDN-2`, `LinOSS-IM`, `LinOSS-IMEX`, `MLA+RoPE+SSMax+MTA+LM2`, `LAuReL-1/2`, `Shared FFN`, `COER-MoE`, `MTP-4`, `embed/norm/head`): **`89 / 89 PASS`**, `min_cos = 0.998776`, `1T == 2T = 0` bit diffs, `OOC == RAM = 0` bit diffs.
   - `tiny_allmix_aoe` (same all-mixer stack with router-free `AoE`): **`97 / 97 PASS`**, `min_cos = 0.999639`, `1T == 2T = 0`, `OOC == RAM = 0`.
@@ -125,22 +125,24 @@ Every Stage 3 measurement reloaded the exact SHA-256-verified Stage 2 Seed 101 c
   - Real lossless `MTP-4` (`mtp_exact_match = 1` verified token-for-token against plain `B=1` greedy with full state rollback) achieves `1.00×` acceptance on `M2` (`12.58 tok/s` FP16) and **`2.00×` acceptance on `M3` (`25.90 tok/s` FP16)**, proving empirically that `B=4` verification on a 2-core memory-bound CPU requires `>~2.7×` acceptance before surpassing plain `B=1` (`34.36 tok/s`).
   - **Full-Model Prefill (`T = 128 / 256 / 512`)**: `M2` achieves **`16.66 / 16.61 / 15.68 tok/s`** (`7.68 / 15.42 / 32.65 s` TTFT) vs `M3` `13.26 / 13.11 / 12.01 tok/s` (`9.66 / 19.53 / 42.63 s`).
 
-### 4.2 Real-Prefill MLA KV Eviction & Natural Unboosted BPE Passkey Recall (Exact `T = 256..2048`)
+### 4.2 Physically Packed Compressed-Latent MLA KV Eviction & Natural Unboosted BPE Passkey Recall (Exact `T = 256..2048`)
+
+All three policies allocate **zero** expanded `mla_K`/`mla_V` buffers (`alloc_mla_kv = 0`), store only compressed `c_kv` latents (`dc = 256` across `6` MLA layers, `3,072 B/tok` in FP16) in physically packed buffers (`hot_f16` FP16 + bit-packed `cold_q4` 4-bit signed nibbles + group-64 scales + `orig_pos`, with evicted NAMM slots unallocated), evaluate full-model tail CE and attention L2 error through exact MLA NOPE/Value absorption + RoPE reprojection from unpacked `c_kv`, and report exact `sum(alloc_bytes) / 1024²` MiB and timed packed-latent decode latency:
 
 ![Stage 3 Real-Prefill MLA KV Eviction](figures/fig5_stage3_real_prefill_kv_eviction.png)
 
-| Model | Exact `T` | Dense FP16 KV | Sink+Win ColdQ4 | NAMM+ColdQ4 (`Evict %`) | MLA Rel L2 (`SQ4 / NAMM`) | Held-Out Suffix CE (`D / SQ4 / NAMM`) | Unboosted Passkey Keep % | Passkey CE (`D / NAMM`) | Fair Timed `Q·K` Attn (`D → N`) |
+| Model | Exact `T` | Dense FP16 Latent (`alloc_bytes`) | Sink+Win Cold-INT4 (`alloc_bytes`) | NAMM+Cold-INT4 (`Evict %`) | MLA Rel L2 (`SQ4 / NAMM`) | Held-Out Suffix CE (`D / SQ4 / NAMM`) | Unboosted Passkey Keep % | Passkey CE (`D / NAMM`) | Packed-Latent Attn (`D → N`) |
 |---|---:|---:|---:|---:|---:|---|---:|---|---:|
-| `M2_Next_600M` | 256 | 0.84 MiB | 0.44 MiB | 0.39 MiB (`28.5%`) | `0.020 / 0.053` | `8.365 / 8.365 / 8.363` | `45.8%` | `9.887 / 9.885` | `2.57 → 1.81 ms` (`1.42×`) |
-| `M2_Next_600M` | 512 | 1.69 MiB | 0.68 MiB | 0.54 MiB (`33.9%`) | `0.023 / 0.058` | `8.371 / 8.371 / 8.372` | `33.3%` | `9.896 / 9.895` | `5.83 → 3.86 ms` (`1.51×`) |
-| `M2_Next_600M` | 1,024 | 3.38 MiB | 1.11 MiB | 0.82 MiB (`34.7%`) | `0.025 / 0.060` | `8.521 / 8.522 / 8.525` | `0.0%` | `9.889 / 9.887` | `15.14 → 8.70 ms` (`1.74×`) |
-| `M2_Next_600M` | **2,048** | **6.75 MiB** | 1.98 MiB | **1.35 MiB (`36.9%`)** | **`0.026 / 0.062`** | **`8.200 / 8.199 / 8.199`** | **`20.8%`** | `9.894 / 9.891` | **`36.74 → 21.53 ms` (`1.71×`)** |
-| `M3_AoE_600M` | 256 | 0.84 MiB | 0.44 MiB | 0.38 MiB (`32.4%`) | `0.022 / 0.045` | `8.360 / 8.360 / 8.356` | `37.5%` | `10.081 / 10.079` | `2.66 → 1.76 ms` (`1.52×`) |
-| `M3_AoE_600M` | 512 | 1.69 MiB | 0.68 MiB | 0.53 MiB (`37.4%`) | `0.024 / 0.048` | `7.681 / 7.682 / 7.678` | `12.5%` | `10.081 / 10.077` | `5.82 → 4.05 ms` (`1.44×`) |
-| `M3_AoE_600M` | 1,024 | 3.38 MiB | 1.11 MiB | 0.77 MiB (`40.3%`) | `0.027 / 0.056` | `8.173 / 8.174 / 8.172` | `4.2%` | `10.078 / 10.075` | `18.20 → 9.17 ms` (`1.99×`) |
-| `M3_AoE_600M` | **2,048** | **6.75 MiB** | 1.98 MiB | **1.27 MiB (`41.4%`)** | **`0.027 / 0.056`** | **`8.154 / 8.154 / 8.152`** | **`8.3%`** | `10.097 / 10.092` | **`41.64 → 20.89 ms` (`1.99×`)** |
+| `M2_Next_600M` | 256 | 0.75 MiB | 0.41 MiB | 0.36 MiB (`28.5%`) | `0.011 / 0.047` | `8.365 / 8.365 / 8.363` | `45.8%` | `9.887 / 9.884` | `12.41 → 9.07 ms` (`1.37×`) |
+| `M2_Next_600M` | 512 | 1.50 MiB | 0.64 MiB | 0.51 MiB (`33.9%`) | `0.011 / 0.049` | `8.371 / 8.371 / 8.372` | `33.3%` | `9.896 / 9.896` | `13.04 → 9.45 ms` (`1.38×`) |
+| `M2_Next_600M` | 1,024 | 3.00 MiB | 1.08 MiB | 0.79 MiB (`34.7%`) | `0.011 / 0.049` | `8.521 / 8.521 / 8.525` | `0.0%` | `9.889 / 9.887` | `23.58 → 18.19 ms` (`1.30×`) |
+| `M2_Next_600M` | **2,048** | **6.00 MiB** | 1.94 MiB | **1.31 MiB (`36.9%`)** | **`0.012 / 0.051`** | **`8.200 / 8.200 / 8.200`** | **`20.8%`** | `9.894 / 9.889` | **`47.40 → 33.22 ms` (`1.43×`)** |
+| `M3_AoE_600M` | 256 | 0.75 MiB | 0.41 MiB | 0.35 MiB (`32.4%`) | `0.011 / 0.038` | `8.360 / 8.360 / 8.356` | `37.5%` | `10.081 / 10.078` | `8.53 → 5.95 ms` (`1.43×`) |
+| `M3_AoE_600M` | 512 | 1.50 MiB | 0.64 MiB | 0.49 MiB (`37.4%`) | `0.011 / 0.038` | `7.681 / 7.682 / 7.678` | `12.5%` | `10.081 / 10.076` | `12.87 → 9.16 ms` (`1.40×`) |
+| `M3_AoE_600M` | 1,024 | 3.00 MiB | 1.08 MiB | 0.74 MiB (`40.3%`) | `0.012 / 0.044` | `8.173 / 8.173 / 8.171` | `4.2%` | `10.078 / 10.075` | `22.74 → 15.83 ms` (`1.44×`) |
+| `M3_AoE_600M` | **2,048** | **6.00 MiB** | 1.94 MiB | **1.24 MiB (`41.4%`)** | **`0.011 / 0.042`** | **`8.154 / 8.154 / 8.152`** | **`8.3%`** | `10.097 / 10.091` | **`44.50 → 30.06 ms` (`1.48×`)** |
 
-- **Honest KV Eviction Takeaway**: On real model prefill with zero synthetic salience boosting and zero 128K extrapolation, `Sink+Win ColdQ4` achieves `0.020–0.027` MLA relative L2 error and `-70.7%` KV bytes at `T = 2,048`, while `NAMM + ColdQ4` reaches `-80.0%` (`M2`) to `-81.2%` (`M3`) KV bytes with `0.045–0.062` MLA relative L2 error, `<= 0.004` nat suffix CE drift, and **`1.71×–1.99×` fair timed `Q·K` attention speedup**. However, without artificial salience boosting, the untrained NAMM MLP only retains **`0.0%–45.8%`** of cold-zone natural BPE passkey slots (and because a 6-step model has not acquired in-context copying, `Passkey CE ≈ 9.89–10.10` for both Dense and NAMM). Learning NAMM's eviction MLP on long-trained models remains an explicit future requirement before claiming passkey-safe eviction.
+- **Honest Packed-Latent KV Eviction Takeaway**: Quantizing and physically bit-packing compressed `c_kv` latents (`dc = 256`) BEFORE `W_p3`/`W_p4` projection achieves **`0.011–0.012`** MLA relative L2 error and `-67.6%` exact heap bytes (`6.00 → 1.94 MiB`) under `Sink+Win Cold-INT4` at `T = 2,048`, while `NAMM + Cold-INT4` reaches **`-78.1%` (`1.31 MiB`, `M2`) to `-79.4%` (`1.24 MiB`, `M3`)** exact heap bytes with `0.038–0.051` MLA relative L2 error, `<= 0.004` nat suffix CE drift, and **`1.43×–1.48×` timed packed-latent attention speedup** (reflecting the real bit-packed INT4 unpack and latent RoPE reprojection cost on retained slots). Without artificial salience boosting, the untrained NAMM MLP still retains only **`0.0%–45.8%`** of cold-zone natural BPE passkey slots (and because a 6-step model has not acquired in-context copying, `Passkey CE ≈ 9.89–10.10` for both Dense and NAMM). Learning NAMM's eviction MLP on long-trained models remains an explicit future requirement before claiming passkey-safe eviction.
 
 ### 4.3 Honest `O_DIRECT` Cold Disk vs Warm Page-Cache `BCIR-HAM` (`192 MiB` Resident RAM Cap)
 

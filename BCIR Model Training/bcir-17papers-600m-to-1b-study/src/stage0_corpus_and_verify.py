@@ -350,7 +350,7 @@ def run_clang23_sanitizer_check() -> dict[str, object]:
     driver_c = san_dir / "san_driver.c"
     driver_c.write_text(
         r"""
-#include "bcir_17p_engine.h"
+#include "bcir_17p_internal.h"
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
@@ -404,6 +404,7 @@ int main(void) {
     /* 3. Full-model packed FP32 == eval parity + SVDQuant+HIGGS4 + real lossless MTP-4 */
     bcir_17p_model_t *m = bcir_17p_model_create(&sp_aoe, 1, NULL);
     assert(m != NULL);
+    assert(m->stats.kv_bytes_per_tok_f16 == 1u * sp_aoe.mla_dc * 2ull);
     bcir_17p_train_policy_t pol;
     memset(&pol, 0, sizeof(pol));
     pol.lr = 1e-3; pol.weight_decay = 0.01; pol.grad_clip = 1.0;
@@ -425,6 +426,27 @@ int main(void) {
                                        BCIR_17P_QUANT_SVD_HIGGS4, 8, NULL, 0.1, &q_svd) == 0);
     assert(q_svd.n_nonfinite == 0 && q_svd.mtp_exact_match == 1);
 
+    /* 3b. Codex regression: mtp_heads = 9 (n_ver = 9) must pass without stack overflow,
+     *     and mtp_heads = 10 (> BCIR_17P_MAX_MTP_HEADS) must be rejected cleanly */
+    bcir_17p_spec_t sp_mtp10 = sp_aoe;
+    sp_mtp10.mtp_heads = BCIR_17P_MAX_MTP_HEADS + 1u;
+    assert(bcir_17p_model_create(&sp_mtp10, 0, NULL) == NULL);
+
+    bcir_17p_spec_t sp_mtp9 = sp_aoe;
+    sp_mtp9.mtp_heads = BCIR_17P_MAX_MTP_HEADS;
+    bcir_17p_model_t *m_mtp9 = bcir_17p_model_create(&sp_mtp9, 0, NULL);
+    assert(m_mtp9 != NULL);
+    bcir_17p_quant_decode_report_t q_mtp9;
+    assert(bcir_17p_quant_decode_bench(m_mtp9, toks, tgts, 1, 16, 6, 10,
+                                       BCIR_17P_QUANT_FP32, 0, NULL, 0.0, &q_mtp9) == 0);
+    assert(q_mtp9.n_nonfinite == 0 && q_mtp9.mtp_exact_match == 1);
+    double mtp9_acc = 0.0;
+    int mtp9_eq = 0;
+    uint32_t mtp9_ver = 0;
+    assert(bcir_17p_eval_mtp_speculative(m_mtp9, toks, 6, 10, 0.0, &mtp9_acc, &mtp9_eq, &mtp9_ver) == 0);
+    assert(mtp9_eq == 1 && mtp9_ver == 10u && mtp9_acc >= 1.0);
+    bcir_17p_model_destroy(m_mtp9);
+
     /* Real drafted-continuation MTP-4 eval check */
     double mtp_acc = 0.0;
     int mtp_eq = 0;
@@ -432,10 +454,15 @@ int main(void) {
     assert(bcir_17p_eval_mtp_speculative(m, toks, 10, 8, 0.0, &mtp_acc, &mtp_eq, &mtp_ver) == 0);
     assert(mtp_eq == 1 && mtp_ver == 8u && mtp_acc >= 1.0);
 
-    /* 4. Real-prefill MLA KV eviction + O_DIRECT HAM check */
+    /* 4. Real-prefill physically packed compressed latent MLA KV eviction + O_DIRECT HAM check */
     bcir_17p_kv_report_t kvrep;
     assert(bcir_17p_real_prefill_kv_bench(m, toks, tgts, 96, 4, 16, 12, 20, 4, 86, 4, 0.0, &kvrep) == 0);
+    double exp_dense_mib = (double)(1u * 96u * sp_aoe.mla_dc * 2u) / (1024.0 * 1024.0);
     assert(kvrep.context_len == 96u && kvrep.n_mla_layers == 1u && kvrep.suffix_ce_dense > 0.0);
+    assert(fabs(kvrep.dense_fp16_kv_mib - exp_dense_mib) < 1e-9);
+    assert(kvrep.dense_fp16_kv_mib > kvrep.sink_win_q4_kv_mib);
+    assert(kvrep.sink_win_q4_kv_mib >= kvrep.namm_sink_q4_kv_mib && kvrep.namm_sink_q4_kv_mib > 0.0);
+    assert(kvrep.decode_us_per_tok_dense > 0.0 && kvrep.decode_us_per_tok_namm > 0.0);
 
     bcir_17p_ham_report_t hrep;
     assert(bcir_17p_ham_serve_bench(m, toks, tgts, 1, 16, 8, 4, BCIR_17P_QUANT_HIGGS4,
@@ -457,13 +484,18 @@ int main(void) {
     assert(bcir_17p_soup_apply_blend(m, dptrs, w, 1, dn, m2, &mms) == 0);
     free(delta);
 
-    /* 6. Minitron full transfer + Teacher-inclusive distillation timing */
+    /* 6. Minitron full transfer + Codex LinOSS scalar linoss_dt[0] preservation when ch_idx[0] != 0 */
+    m->final_norm[0] = 0.0f; /* force channel 0 to lowest importance so ch_idx[0] != 0 */
+    m->layers[1].linoss_dt[0] = 0.75f;
+    m->layers[2].linoss_dt[0] = -0.25f;
     bcir_17p_spec_t sp_stu = sp_aoe;
     sp_stu.d = 48; sp_stu.heads = 3; sp_stu.mla_dc = 24; sp_stu.ff_shared = 48; sp_stu.ff_exp = 24;
     bcir_17p_model_t *m_stu = bcir_17p_model_create(&sp_stu, 1, NULL);
     double prune_ms = 0.0, ret_e = 0.0;
     assert(bcir_17p_minitron_prune(m, m_stu, toks, 16, &prune_ms, &ret_e) == 0);
     assert(ret_e > 0.5 && ret_e <= 1.0001);
+    assert(fabsf(m_stu->layers[1].linoss_dt[0] - 0.75f) < 1e-6f);
+    assert(fabsf(m_stu->layers[2].linoss_dt[0] - (-0.25f)) < 1e-6f);
     pol.freeze_experts = 0;
     assert(bcir_17p_distill_step(m_stu, m, toks, tgts, 16, 0.5, 2.0, &pol, &srep) == 0);
     assert(srep.n_nonfinite == 0 && srep.wall_ms > 0.0);
@@ -472,9 +504,10 @@ int main(void) {
     bcir_17p_model_destroy(m2);
     bcir_17p_model_destroy(m);
 
-    printf("SAN_OK coer_cos=%.6f aoe_cos=%.6f fp32_diff=%.2e io=%s uncached=%.2fGB/s cached=%.2fGB/s\n",
-           fd_cos, fd_cos_aoe, q_f32.fp32_self_check_max_diff, hrep.io_mode,
-           hrep.uncached_io_gb_s, hrep.cached_pread_gb_s);
+    printf("SAN_OK coer_cos=%.6f aoe_cos=%.6f fp32_diff=%.2e mtp9_eq=%d dt0=%.2f/%.2f kv_mib=%.5f/%.5f io=%s uncached=%.2fGB/s cached=%.2fGB/s\n",
+           fd_cos, fd_cos_aoe, q_f32.fp32_self_check_max_diff, q_mtp9.mtp_exact_match,
+           0.75f, -0.25f, kvrep.dense_fp16_kv_mib, kvrep.namm_sink_q4_kv_mib,
+           hrep.io_mode, hrep.uncached_io_gb_s, hrep.cached_pread_gb_s);
     return 0;
 }
 """,

@@ -3,12 +3,12 @@
   "study": "bcir-17papers-600m-to-1b-study",
   "audit_version": "v2_exact_ad_validated_600m",
   "artifact_count": 22,
-  "total_bytes": 3579924,
+  "total_bytes": 3611025,
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 21536,
-      "sha256": "5d5c29ac1f7008bf70a909b752d188b3bc4f4e5a1a18a407732158944354b92c"
+      "bytes": 22568,
+      "sha256": "8d9e85c771b196f6595f1bdfcf70b656782c111772c1aafb771aaddf09151f50"
     },
     {
       "path": "figures/fig1_exact_ad_and_stage1_ablations.png",
@@ -32,8 +32,8 @@
     },
     {
       "path": "figures/fig5_stage3_real_prefill_kv_eviction.png",
-      "bytes": 535791,
-      "sha256": "1aecce1f3756e4a5e815071828bca7c7130e83ed4a5aeac778c59d27a1f14c0e"
+      "bytes": 543173,
+      "sha256": "b472f0463388f1fa734e119c6dd15fd4887d8d03efbf3709eec0f0a791886e1d"
     },
     {
       "path": "figures/fig6_stage3_odirect_ham_and_memory.png",
@@ -42,8 +42,8 @@
     },
     {
       "path": "results/stage0_corpus_and_verify.json",
-      "bytes": 137687,
-      "sha256": "cbe31482b7089fb07ae1c560503deeda73fbdee9874871184391526803428b56"
+      "bytes": 137736,
+      "sha256": "dd32320a1e0d015cae727b8ecd49989ac654413a83981d2306f21723b31028e8"
     },
     {
       "path": "results/stage1_17paper_viability_and_star.json",
@@ -57,18 +57,18 @@
     },
     {
       "path": "results/stage3_throughput_quant_kv_ham.json",
-      "bytes": 28975,
-      "sha256": "05cbb74a585fb9406b1517c427cfc84e6cf076b9b8b85e312d511faa7b06815a"
+      "bytes": 28930,
+      "sha256": "be2b48561fefb4c10557a5eb72edd9829ce3ad7840abc14558a9d0d4f360a730"
     },
     {
       "path": "src/bcir_17p_core.c",
-      "bytes": 200392,
-      "sha256": "3d163136d30035030ffe74f1a16e30377bea8c1bc3fc5eba4d28bf107b470531"
+      "bytes": 200586,
+      "sha256": "89c59238337407099f2a2f76347658ad4b03f05ddf6fd50921fc18ac4f31fc84"
     },
     {
       "path": "src/bcir_17p_engine.h",
-      "bytes": 21783,
-      "sha256": "069de05ac170e28ed4869c0abc7510fe579c80f3e0fac4008b74783f1c358bff"
+      "bytes": 21878,
+      "sha256": "eb4f567eca92773b7b13317599efb089bb20e436bf4c95060c647117122599fc"
     },
     {
       "path": "src/bcir_17p_internal.h",
@@ -77,8 +77,8 @@
     },
     {
       "path": "src/bcir_17p_serve.c",
-      "bytes": 123886,
-      "sha256": "a58a26a4a22591f5a6f87ab2c27a3566388849256bb674509c7361bf73651d81"
+      "bytes": 144146,
+      "sha256": "112131a7440804eca6a7f574e26551be3ee2935c2e7c9eaed37b4e62556b8387"
     },
     {
       "path": "src/bcir_17p_solvers.cpp",
@@ -92,8 +92,8 @@
     },
     {
       "path": "src/stage0_corpus_and_verify.py",
-      "bytes": 33970,
-      "sha256": "d6a99cb327e1c557b7759b82f6a9eb4d23cb2e779d6be4a052a85feda8f5f8b6"
+      "bytes": 36037,
+      "sha256": "b2827b293281197a0d0145abb0bf0b26b8104959d44d9ed584352545f14620e8"
     },
     {
       "path": "src/stage1_17paper_viability_and_star.py",
@@ -112,8 +112,8 @@
     },
     {
       "path": "src/stage4_figures_and_manifest.py",
-      "bytes": 25410,
-      "sha256": "521d0730ab996b5a497c890cc6b534076b7bea4f83ac6c490624ab3ce4be30c8"
+      "bytes": 25477,
+      "sha256": "5bba4901996ea95b215b1f2b23adbcb21ec6e6677b1c1130676a960f191f659c"
     }
   ]
 }

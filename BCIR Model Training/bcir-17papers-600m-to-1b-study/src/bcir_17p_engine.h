@@ -65,6 +65,8 @@ enum {
 
 #define BCIR_17P_MAX_LAYERS 40
 #define BCIR_17P_MAX_AD_GROUPS 128
+#define BCIR_17P_MAX_MTP_EXTRA 8u
+#define BCIR_17P_MAX_MTP_HEADS (BCIR_17P_MAX_MTP_EXTRA + 1u)
 
 typedef struct {
     uint32_t d;           /* Model width (e.g. 256, 1024) */

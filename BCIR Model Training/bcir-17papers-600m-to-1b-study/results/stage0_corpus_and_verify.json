@@ -9,8 +9,8 @@
     "total_tokens": 28599630,
     "vocab_size": 8192,
     "tokenizer_sha256": "41739a06b6c34f5ad607c687ee5b677c395842bd6710e33ea4ccbad778925079",
-    "native_bpe_encode_mb_s": 4.34,
-    "native_bpe_encode_mtok_s": 1.2,
+    "native_bpe_encode_mb_s": 4.5,
+    "native_bpe_encode_mtok_s": 1.24,
     "domains": {
       "D0_bcir_ir_spec": {
         "docs": 430,
@@ -125,7 +125,7 @@
     "raw_uint16_bytes_per_256": 512,
     "uper13_bytes_per_256": 416,
     "storage_savings_pct": 18.75,
-    "roundtrip_wall_ms": 32.821,
+    "roundtrip_wall_ms": 23.961,
     "hw_digest_mask": "0x4",
     "pclmulqdq_active": true,
     "crc32_hex": "0x21e4df78"
@@ -133,8 +133,8 @@
   "clang23_sanitizer": {
     "compiler": "clang version 23.1.6 (https://github.com/conda-forge/clangdev-feedstock 2607ad814147f37fdd84f5bb58ac45576da1a85b)",
     "status": "PASS (ASan+LSan+UBSan 0 errors, 0 leaks)",
-    "output": "SAN_OK coer_cos=0.999319 aoe_cos=0.999899 fp32_diff=3.73e-07 io=O_DIRECT uncached=0.08GB/s cached=3.76GB/s",
-    "wall_s": 86.01
+    "output": "SAN_OK coer_cos=0.999319 aoe_cos=0.999899 fp32_diff=3.73e-07 mtp9_eq=1 dt0=0.75/-0.25 kv_mib=0.00586/0.00324 io=O_DIRECT uncached=0.11GB/s cached=3.82GB/s",
+    "wall_s": 96.49
   },
   "ad_and_determinism": {
     "tiny_allmix_coer_moe": {
@@ -4161,13 +4161,13 @@
         "routed_ffn_params": 452984832,
         "model_ram_bytes": 1544228864,
         "opt_ram_bytes": 0,
-        "kv_bytes_per_tok_f16": 3456
+        "kv_bytes_per_tok_f16": 3072
       },
       "cpp_solvers": {
         "n_items": 8,
         "exact_bytes": 7880704,
         "first_fit_bytes": 12599296,
-        "solve_ms": 0.241378,
+        "solve_ms": 0.118256,
         "pebble_total_io": 129691440,
         "roofline_bound_ns": 7205080.0,
         "dispatch_rail": 1,
@@ -4194,13 +4194,13 @@
         "routed_ffn_params": 452984832,
         "model_ram_bytes": 1580639360,
         "opt_ram_bytes": 0,
-        "kv_bytes_per_tok_f16": 3456
+        "kv_bytes_per_tok_f16": 3072
       },
       "cpp_solvers": {
         "n_items": 8,
         "exact_bytes": 7880704,
         "first_fit_bytes": 12599296,
-        "solve_ms": 0.10631,
+        "solve_ms": 0.061747,
         "pebble_total_io": 135153016,
         "roofline_bound_ns": 7508500.888888889,
         "dispatch_rail": 1,
@@ -4227,13 +4227,13 @@
         "routed_ffn_params": 453378048,
         "model_ram_bytes": 1573758080,
         "opt_ram_bytes": 0,
-        "kv_bytes_per_tok_f16": 3456
+        "kv_bytes_per_tok_f16": 3072
       },
       "cpp_solvers": {
         "n_items": 8,
         "exact_bytes": 9060352,
         "first_fit_bytes": 13778944,
-        "solve_ms": 0.062078,
+        "solve_ms": 0.063712,
         "pebble_total_io": 149131844,
         "roofline_bound_ns": 8285102.444444444,
         "dispatch_rail": 1,
@@ -4246,5 +4246,5 @@
       "model_ram_mib": 1500.85
     }
   },
-  "peak_rss_mib": 1916.5
+  "peak_rss_mib": 1986.9
 }

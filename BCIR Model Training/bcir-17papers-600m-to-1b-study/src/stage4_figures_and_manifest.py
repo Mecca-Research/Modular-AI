@@ -321,21 +321,21 @@ def fig5_real_prefill_kv_eviction(s3: dict) -> None:
     n_m2 = [r["namm_sink_q4_kv_mib"] for r in kv_m2]
     n_m3 = [r["namm_sink_q4_kv_mib"] for r in kv_m3]
 
-    ax1.plot(ts, dense, "o--", linewidth=2.3, color=PALETTE[4], label="Dense MLA FP16 KV (6 Layers)")
-    ax1.plot(ts, sq4, "s-", linewidth=2.2, color=PALETTE[0], label="L3 Sink+Win FP16 + ColdQ4")
-    ax1.plot(ts, n_m2, "D-", linewidth=2.3, color=PALETTE[2], label="NAMM + ColdQ4 (M2, 28.5–36.9% evict)")
-    ax1.plot(ts, n_m3, "^-", linewidth=2.3, color=PALETTE[1], label="NAMM + ColdQ4 (M3, 32.4–41.4% evict)")
+    ax1.plot(ts, dense, "o--", linewidth=2.3, color=PALETTE[4], label="Dense MLA FP16 Latent KV (6 Layers, dc=256)")
+    ax1.plot(ts, sq4, "s-", linewidth=2.2, color=PALETTE[0], label="Sink+Win Hot-FP16 + Cold Bit-Packed INT4")
+    ax1.plot(ts, n_m2, "D-", linewidth=2.3, color=PALETTE[2], label="NAMM + Cold-INT4 (M2, 28.5–36.9% evict)")
+    ax1.plot(ts, n_m3, "^-", linewidth=2.3, color=PALETTE[1], label="NAMM + Cold-INT4 (M3, 32.4–41.4% evict)")
     for t, dv, nv in zip(ts, dense, n_m3):
         ax1.annotate(f"{dv:.2f}", (t, dv), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8, color=PALETTE[4])
         ax1.annotate(f"{nv:.2f} MiB", (t, nv), textcoords="offset points", xytext=(0, -14), ha="center", fontsize=8, color=PALETTE[1], fontweight="bold")
     ax1.set_xticks(ts)
-    ax1.set_ylim(-0.4, 7.6)
+    ax1.set_ylim(-0.4, 6.9)
     ax1.set_xlabel("Exact Measured Context Length T (No 128K Extrapolation)")
-    ax1.set_ylabel("MLA KV Cache Footprint (MiB)")
-    ax1.set_title("A. Real-Prefill MLA KV Cache Compression (T = 256 → 2,048)")
+    ax1.set_ylabel("Physically Allocated MLA Latent KV Cache (MiB)")
+    ax1.set_title("A. Packed Compressed-Latent MLA KV Footprint (T = 256 → 2,048)")
     ax1.legend(loc="upper left", frameon=True)
 
-    # Right: Honest Relative MLA Output L2 Error + Fair Timed Q.K Attention Speedup + Unboosted Passkey Retention
+    # Right: Honest Relative MLA Output L2 Error + Fair Timed Packed-Latent Speedup + Unboosted Passkey Retention
     x = np.arange(len(ts))
     w = 0.20
     l2_sq4 = [0.5 * (a["attn_l2_err_sink_q4"] + b["attn_l2_err_sink_q4"]) for a, b in zip(kv_m2, kv_m3)]
@@ -344,19 +344,19 @@ def fig5_real_prefill_kv_eviction(s3: dict) -> None:
     spd_m2 = [r["decode_us_per_tok_dense"] / r["decode_us_per_tok_namm"] for r in kv_m2]
     spd_m3 = [r["decode_us_per_tok_dense"] / r["decode_us_per_tok_namm"] for r in kv_m3]
 
-    b1 = ax2.bar(x - w, l2_sq4, w, label="Sink+Win ColdQ4 MLA Rel L2", color=PALETTE[0], edgecolor="#222")
-    b2 = ax2.bar(x, l2_n_m2, w, label="NAMM+ColdQ4 MLA Rel L2 (M2)", color=PALETTE[2], edgecolor="#222")
-    b3 = ax2.bar(x + w, l2_n_m3, w, label="NAMM+ColdQ4 MLA Rel L2 (M3)", color=PALETTE[1], edgecolor="#222")
+    b1 = ax2.bar(x - w, l2_sq4, w, label="Sink+Win Cold-INT4 MLA Rel L2", color=PALETTE[0], edgecolor="#222")
+    b2 = ax2.bar(x, l2_n_m2, w, label="NAMM+Cold-INT4 MLA Rel L2 (M2)", color=PALETTE[2], edgecolor="#222")
+    b3 = ax2.bar(x + w, l2_n_m3, w, label="NAMM+Cold-INT4 MLA Rel L2 (M3)", color=PALETTE[1], edgecolor="#222")
     ax2.set_xticks(x)
     ax2.set_xticklabels([f"T={t}\nPK:{100*kv_m2[i]['passkey_key_retained_frac']:.0f}%/{100*kv_m3[i]['passkey_key_retained_frac']:.0f}%" for i, t in enumerate(ts)], fontsize=8.3)
-    ax2.set_ylim(0, 0.115)
+    ax2.set_ylim(0, 0.095)
     ax2.set_ylabel("Mean Real MLA Attention Output Relative L2 Error")
     ax2.set_xlabel("Context Length & Unboosted Cold Passkey Retention % (M2 / M3)")
 
     ax2b = ax2.twinx()
     ax2b.spines["top"].set_visible(False)
-    ax2b.plot(x, spd_m2, "o--", color="#111111", linewidth=2.0, label="Fair Q·K Speedup M2 (×)")
-    ax2b.plot(x, spd_m3, "s-", color=PALETTE[3], linewidth=2.2, label="Fair Q·K Speedup M3 (×)")
+    ax2b.plot(x, spd_m2, "o--", color="#111111", linewidth=2.0, label="Packed-Latent Speedup M2 (×)")
+    ax2b.plot(x, spd_m3, "s-", color=PALETTE[3], linewidth=2.2, label="Packed-Latent Speedup M3 (×)")
     for i, (s2v, s3v) in enumerate(zip(spd_m2, spd_m3)):
         top_v = max(s2v, s3v)
         ax2b.annotate(
@@ -364,15 +364,15 @@ def fig5_real_prefill_kv_eviction(s3: dict) -> None:
             ha="center", fontsize=8.0, fontweight="bold", color=PALETTE[3],
             bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=PALETTE[3], alpha=0.92),
         )
-    ax2b.set_ylim(0.55, 2.35)
-    ax2b.set_ylabel("Fair Timed Q·K Attention Speedup (Dense / NAMM)")
-    ax2.set_title("B. Honest MLA L2 Error (<=0.062), Fair Q·K Speedup & Unboosted Passkey Keep")
+    ax2b.set_ylim(0.75, 2.05)
+    ax2b.set_ylabel("Packed-Latent Attention Speedup (Dense / NAMM)")
+    ax2.set_title("B. Packed-Latent MLA L2 Error (<=0.051), Decode Speedup & Passkey Keep")
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2b.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.6, frameon=True)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.5, frameon=True)
 
-    fig.suptitle("Stage 3: Real-Prefill MLA KV Eviction (Zero Synthetic Boosting, Fair Timed Q·K, Suffix ΔCE <= 0.004)", fontsize=12.6, fontweight="bold", y=0.98)
+    fig.suptitle("Stage 3: Physically Packed Compressed-Latent MLA KV Eviction (Exact alloc_bytes, Suffix ΔCE <= 0.004)", fontsize=12.4, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(FIGURES_DIR / "fig5_stage3_real_prefill_kv_eviction.png", dpi=300)
     plt.close(fig)

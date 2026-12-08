@@ -560,7 +560,7 @@ typedef struct {
     uint16_t               *embed_f16;
     packed_mat_t            w_head;
     uint32_t                n_mtp_extra;
-    packed_mat_t            mtp_proj[8];
+    packed_mat_t            mtp_proj[BCIR_17P_MAX_MTP_EXTRA];
     packed_layer_full_t    *layers;
     size_t                  total_packed_bytes;
     size_t                  active_shared_bytes;
@@ -572,7 +572,7 @@ static void packed_model_free(packed_model_t *pm) {
     free(pm->embed_f32);
     free(pm->embed_f16);
     packed_mat_free(&pm->w_head);
-    for (uint32_t k = 0; k < pm->n_mtp_extra && k < 8u; ++k) packed_mat_free(&pm->mtp_proj[k]);
+    for (uint32_t k = 0; k < pm->n_mtp_extra && k < BCIR_17P_MAX_MTP_EXTRA; ++k) packed_mat_free(&pm->mtp_proj[k]);
     if (pm->layers && pm->src) {
         for (uint32_t l = 0; l < pm->src->spec.layers; ++l) {
             packed_layer_full_t *pl = &pm->layers[l];
@@ -630,8 +630,10 @@ static int packed_model_build(const bcir_17p_model_t *m, int quant_mode, uint32_
     pm->total_packed_bytes += pm->w_head.packed_bytes + (size_t)d * sizeof(float);
     pm->active_shared_bytes += pm->w_head.packed_bytes + (size_t)d * (is_fp32 ? 4u : 2u);
 
+    if (s->mtp_heads > BCIR_17P_MAX_MTP_HEADS) {
+        packed_model_free(pm); return -3;
+    }
     pm->n_mtp_extra = (s->mtp_heads > 1u) ? (s->mtp_heads - 1u) : 0u;
-    if (pm->n_mtp_extra > 8u) pm->n_mtp_extra = 8u;
     for (uint32_t k = 0; k < pm->n_mtp_extra; ++k) {
         if (packed_mat_build_ex(m->mtp_proj + (size_t)k * d * d, d, d, 0, aux_mode, 0u,
                                 &pm->mtp_proj[k]) != 0) {
@@ -829,8 +831,8 @@ static void serve_state_reset(const bcir_17p_model_t *m, serve_state_t *st) {
     (void)s;
 }
 
-static int serve_state_init(const bcir_17p_model_t *m, uint32_t batch, uint32_t max_T,
-                            serve_state_t *st) {
+static int serve_state_init_ex(const bcir_17p_model_t *m, uint32_t batch, uint32_t max_T,
+                               int alloc_mla_kv, serve_state_t *st) {
     memset(st, 0, sizeof(*st));
     const bcir_17p_spec_t *s = &m->spec;
     st->batch = batch;
@@ -858,8 +860,10 @@ static int serve_state_init(const bcir_17p_model_t *m, uint32_t batch, uint32_t 
             st->linoss_z[l] = (float *)calloc((size_t)batch * st->d, sizeof(float));
             st->linoss_y[l] = (float *)calloc((size_t)batch * st->d, sizeof(float));
         } else if (L->layer_type == BCIR_17P_LAYER_MLA) {
-            st->mla_K[l] = (float *)calloc((size_t)batch * max_T * st->d, sizeof(float));
-            st->mla_V[l] = (float *)calloc((size_t)batch * max_T * st->d, sizeof(float));
+            if (alloc_mla_kv) {
+                st->mla_K[l] = (float *)calloc((size_t)batch * max_T * st->d, sizeof(float));
+                st->mla_V[l] = (float *)calloc((size_t)batch * max_T * st->d, sizeof(float));
+            }
             if (s->use_mta) {
                 st->mla_sring[l] = (float *)calloc((size_t)batch * st->H * 3u * max_T, sizeof(float));
             }
@@ -870,6 +874,11 @@ static int serve_state_init(const bcir_17p_model_t *m, uint32_t batch, uint32_t 
     }
     serve_state_reset(m, st);
     return 0;
+}
+
+static int serve_state_init(const bcir_17p_model_t *m, uint32_t batch, uint32_t max_T,
+                            serve_state_t *st) {
+    return serve_state_init_ex(m, batch, max_T, 1, st);
 }
 
 /* Snapshot / restore non-KV recurrent state for exact B=1 MTP rollback */
@@ -891,12 +900,445 @@ static void serve_state_copy_b1_recurrent(const serve_state_t *src, serve_state_
     }
 }
 
-/* Optional KV policy hook for real-prefill KV eviction evaluation */
+/* ---------------------------------------------------------------------------
+ * Physically Packed Compressed Latent MLA KV Cache (FP16 Hot + Bit-Packed INT4 Cold)
+ *
+ * Every byte reported in `bcir_17p_kv_report_t` equals `sum(alloc_bytes)` of the
+ * live packed buffers actually read during attention evaluation and decode timing.
+ * Evicted slots are never allocated or stored, and cold `c_kv` latents are quantized
+ * into 4-bit signed nibbles BEFORE projection through `W_p3`/`W_p4`.
+ * ---------------------------------------------------------------------------*/
+
+#define BCIR_17P_KV_Q4_GRP 64u
+
 typedef struct {
-    int            enabled;
-    uint32_t       prefix_len;
-    const uint8_t *keep_masks[BCIR_17P_MAX_LAYERS]; /* NULL = keep all; [prefix_len] */
-    float         *out_y_att_per_mla[BCIR_17P_MAX_LAYERS]; /* optional [d] capture */
+    uint32_t  dc;          /* compressed latent dimension (s->mla_dc) */
+    uint32_t  q4_bytes;    /* (dc + 1u) / 2u packed 4-bit nibbles per cold slot */
+    uint32_t  q4_ngrp;     /* (dc + 63u) / 64u per-group FP32 scales per cold slot */
+    uint32_t  hot_cap;     /* capacity of hot FP16 buffer */
+    uint32_t  n_hot;       /* resident hot FP16 slots */
+    uint32_t  n_cold;      /* resident cold bit-packed INT4 slots */
+    uint16_t *hot_f16;     /* [hot_cap * dc] FP16 latent vectors */
+    uint32_t *hot_pos;     /* [hot_cap] original positions (NULL when dense contiguous 0..n_hot-1) */
+    uint8_t  *cold_q4;     /* [n_cold * q4_bytes] 4-bit signed nibbles biased +8 */
+    float    *cold_scales; /* [n_cold * q4_ngrp] group-64 scales */
+    uint32_t *cold_pos;    /* [n_cold] original positions */
+    size_t    alloc_bytes; /* exact physically allocated heap bytes for this layer's KV cache */
+} packed_latent_kv_t;
+
+typedef struct {
+    uint32_t  max_slots;
+    uint32_t  max_T;
+    uint32_t  H;
+    uint32_t  dc;
+    uint32_t  rope_d;
+    float    *C_scr;       /* [max_slots * dc] transient unpacked c_kv */
+    uint32_t *pos_scr;     /* [max_slots] */
+    float    *Q_abs;       /* [H * dc] absorbed NOPE queries */
+    float    *S_slots;     /* [max_slots * H] */
+    float    *K_rope;      /* [max_slots * H * rope_d] */
+    float    *P_slots;     /* [H * max_slots] */
+    float    *O_c;         /* [H * dc] absorbed latent value sum */
+    uint8_t  *present;     /* [max_T] */
+    float    *att_s;       /* [H * max_T] */
+    float    *att_p;       /* [H * max_T] */
+    float    *att_pm;      /* [H * max_T] */
+    float    *conv_tmp;    /* [max_T] */
+    float    *rope_cos;    /* [max_T * (rope_d / 2)] */
+    float    *rope_sin;    /* [max_T * (rope_d / 2)] */
+} packed_kv_scratch_t;
+
+static void pack_latent_f16_slot(const float *src, uint32_t dc, uint16_t *dst_f16) {
+    for (uint32_t i = 0; i < dc; ++i) dst_f16[i] = f32_to_fp16(src[i]);
+}
+
+static void unpack_latent_f16_slot(const uint16_t *src_f16, uint32_t dc, float *dst) {
+    for (uint32_t i = 0; i < dc; ++i) dst[i] = fp16_to_f32(src_f16[i]);
+}
+
+static void pack_latent_q4_slot(const float *src, uint32_t dc, uint8_t *dst_q4, float *dst_sc) {
+    uint32_t q4_bytes = (dc + 1u) / 2u;
+    memset(dst_q4, 0, q4_bytes);
+    uint32_t g_idx = 0u;
+    for (uint32_t g0 = 0; g0 < dc; g0 += BCIR_17P_KV_Q4_GRP, ++g_idx) {
+        uint32_t g1 = (g0 + BCIR_17P_KV_Q4_GRP <= dc) ? (g0 + BCIR_17P_KV_Q4_GRP) : dc;
+        float amax = 1e-8f;
+        for (uint32_t i = g0; i < g1; ++i) {
+            float a = fabsf(src[i]);
+            if (a > amax) amax = a;
+        }
+        float sc = amax / 7.0f;
+        float isc = 1.0f / sc;
+        dst_sc[g_idx] = sc;
+        for (uint32_t i = g0; i < g1; ++i) {
+            int q = (int)lrintf(src[i] * isc);
+            if (q < -7) q = -7;
+            if (q > 7) q = 7;
+            uint8_t nib = (uint8_t)(q + 8);
+            if ((i & 1u) == 0u) {
+                dst_q4[i >> 1] |= (uint8_t)(nib & 0x0Fu);
+            } else {
+                dst_q4[i >> 1] |= (uint8_t)((nib & 0x0Fu) << 4);
+            }
+        }
+    }
+}
+
+static void unpack_latent_q4_slot(const uint8_t *src_q4, const float *src_sc,
+                                  uint32_t dc, float *dst) {
+    uint32_t g_idx = 0u;
+    for (uint32_t g0 = 0; g0 < dc; g0 += BCIR_17P_KV_Q4_GRP, ++g_idx) {
+        uint32_t g1 = (g0 + BCIR_17P_KV_Q4_GRP <= dc) ? (g0 + BCIR_17P_KV_Q4_GRP) : dc;
+        float sc = src_sc[g_idx];
+        for (uint32_t i = g0; i < g1; ++i) {
+            uint8_t b = src_q4[i >> 1];
+            int nib = ((i & 1u) == 0u) ? (int)(b & 0x0Fu) : (int)((b >> 4) & 0x0Fu);
+            dst[i] = (float)(nib - 8) * sc;
+        }
+    }
+}
+
+static void packed_latent_kv_free(packed_latent_kv_t *kv) {
+    if (!kv) return;
+    free(kv->hot_f16);
+    free(kv->hot_pos);
+    free(kv->cold_q4);
+    free(kv->cold_scales);
+    free(kv->cold_pos);
+    memset(kv, 0, sizeof(*kv));
+}
+
+static int packed_latent_kv_init_from_prefix(uint32_t dc, const float *c_kv_prefix, uint32_t P,
+                                             uint32_t sink_tokens, uint32_t window_tokens,
+                                             uint32_t eval_tail_tokens, int dense_all_hot,
+                                             const uint8_t *keep_mask, packed_latent_kv_t *kv) {
+    memset(kv, 0, sizeof(*kv));
+    kv->dc = dc;
+    kv->q4_bytes = (dc + 1u) / 2u;
+    kv->q4_ngrp = (dc + BCIR_17P_KV_Q4_GRP - 1u) / BCIR_17P_KV_Q4_GRP;
+
+    if (dense_all_hot) {
+        kv->hot_cap = P + eval_tail_tokens;
+        size_t hot_bytes = (size_t)kv->hot_cap * dc * sizeof(uint16_t);
+        kv->hot_f16 = (uint16_t *)malloc(hot_bytes);
+        if (!kv->hot_f16) { packed_latent_kv_free(kv); return -1; }
+        kv->alloc_bytes = hot_bytes;
+        for (uint32_t i = 0; i < P; ++i) {
+            pack_latent_f16_slot(c_kv_prefix + (size_t)i * dc, dc, kv->hot_f16 + (size_t)i * dc);
+        }
+        kv->n_hot = P;
+        kv->n_cold = 0u;
+        return 0;
+    }
+
+    uint32_t n_hot_pref = 0u, n_cold_keep = 0u;
+    for (uint32_t i = 0; i < P; ++i) {
+        int pinned = (i < sink_tokens) || (i + window_tokens >= P);
+        if (pinned) {
+            n_hot_pref++;
+        } else if (!keep_mask || keep_mask[i]) {
+            n_cold_keep++;
+        }
+    }
+
+    kv->hot_cap = n_hot_pref + eval_tail_tokens;
+    size_t hot_f16_b = (size_t)kv->hot_cap * dc * sizeof(uint16_t);
+    size_t hot_pos_b = (size_t)kv->hot_cap * sizeof(uint32_t);
+    kv->hot_f16 = (uint16_t *)malloc(hot_f16_b > 0 ? hot_f16_b : 1u);
+    kv->hot_pos = (uint32_t *)malloc(hot_pos_b > 0 ? hot_pos_b : 1u);
+    if (!kv->hot_f16 || !kv->hot_pos) { packed_latent_kv_free(kv); return -1; }
+    kv->alloc_bytes = hot_f16_b + hot_pos_b;
+
+    if (n_cold_keep > 0u) {
+        size_t q4_b = (size_t)n_cold_keep * kv->q4_bytes;
+        size_t sc_b = (size_t)n_cold_keep * kv->q4_ngrp * sizeof(float);
+        size_t cp_b = (size_t)n_cold_keep * sizeof(uint32_t);
+        kv->cold_q4 = (uint8_t *)malloc(q4_b);
+        kv->cold_scales = (float *)malloc(sc_b);
+        kv->cold_pos = (uint32_t *)malloc(cp_b);
+        if (!kv->cold_q4 || !kv->cold_scales || !kv->cold_pos) {
+            packed_latent_kv_free(kv);
+            return -1;
+        }
+        kv->alloc_bytes += q4_b + sc_b + cp_b;
+    }
+
+    uint32_t hi = 0u, ci = 0u;
+    for (uint32_t i = 0; i < P; ++i) {
+        const float *src = c_kv_prefix + (size_t)i * dc;
+        int pinned = (i < sink_tokens) || (i + window_tokens >= P);
+        if (pinned) {
+            pack_latent_f16_slot(src, dc, kv->hot_f16 + (size_t)hi * dc);
+            kv->hot_pos[hi++] = i;
+        } else if (!keep_mask || keep_mask[i]) {
+            pack_latent_q4_slot(src, dc,
+                                kv->cold_q4 + (size_t)ci * kv->q4_bytes,
+                                kv->cold_scales + (size_t)ci * kv->q4_ngrp);
+            kv->cold_pos[ci++] = i;
+        }
+    }
+    kv->n_hot = hi;
+    kv->n_cold = ci;
+    return 0;
+}
+
+static void packed_latent_kv_append_hot(packed_latent_kv_t *kv, const float *c_new, uint32_t cur_p) {
+    if (!kv || kv->n_hot >= kv->hot_cap) return;
+    uint32_t idx = kv->n_hot++;
+    pack_latent_f16_slot(c_new, kv->dc, kv->hot_f16 + (size_t)idx * kv->dc);
+    if (kv->hot_pos) kv->hot_pos[idx] = cur_p;
+}
+
+static void packed_kv_scratch_free(packed_kv_scratch_t *scr) {
+    if (!scr) return;
+    free(scr->C_scr); free(scr->pos_scr); free(scr->Q_abs);
+    free(scr->S_slots); free(scr->K_rope); free(scr->P_slots);
+    free(scr->O_c); free(scr->present); free(scr->att_s);
+    free(scr->att_p); free(scr->att_pm); free(scr->conv_tmp);
+    free(scr->rope_cos); free(scr->rope_sin);
+    memset(scr, 0, sizeof(*scr));
+}
+
+static int packed_kv_scratch_init(uint32_t max_slots, uint32_t max_T, uint32_t H,
+                                  uint32_t dc, uint32_t rope_d, packed_kv_scratch_t *scr) {
+    memset(scr, 0, sizeof(*scr));
+    scr->max_slots = max_slots;
+    scr->max_T = max_T;
+    scr->H = H;
+    scr->dc = dc;
+    scr->rope_d = rope_d;
+    uint32_t half = rope_d / 2u;
+
+    scr->C_scr    = (float *)malloc((size_t)max_slots * dc * sizeof(float));
+    scr->pos_scr  = (uint32_t *)malloc((size_t)max_slots * sizeof(uint32_t));
+    scr->Q_abs    = (float *)malloc((size_t)H * dc * sizeof(float));
+    scr->S_slots  = (float *)malloc((size_t)max_slots * H * sizeof(float));
+    scr->K_rope   = (float *)malloc(((size_t)max_slots * H * (rope_d > 0u ? rope_d : 1u)) * sizeof(float));
+    scr->P_slots  = (float *)malloc((size_t)H * max_slots * sizeof(float));
+    scr->O_c      = (float *)malloc((size_t)H * dc * sizeof(float));
+    scr->present  = (uint8_t *)malloc((size_t)max_T);
+    scr->att_s    = (float *)malloc((size_t)H * max_T * sizeof(float));
+    scr->att_p    = (float *)malloc((size_t)H * max_T * sizeof(float));
+    scr->att_pm   = (float *)malloc((size_t)H * max_T * sizeof(float));
+    scr->conv_tmp = (float *)malloc((size_t)max_T * sizeof(float));
+    if (half > 0u) {
+        scr->rope_cos = (float *)malloc((size_t)max_T * half * sizeof(float));
+        scr->rope_sin = (float *)malloc((size_t)max_T * half * sizeof(float));
+    }
+    if (!scr->C_scr || !scr->pos_scr || !scr->Q_abs || !scr->S_slots || !scr->K_rope ||
+        !scr->P_slots || !scr->O_c || !scr->present || !scr->att_s || !scr->att_p ||
+        !scr->att_pm || !scr->conv_tmp || (half > 0u && (!scr->rope_cos || !scr->rope_sin))) {
+        packed_kv_scratch_free(scr);
+        return -1;
+    }
+    if (half > 0u) {
+        for (uint32_t j = 0; j < half; ++j) {
+            double freq = pow(10000.0, -2.0 * (double)j / (double)rope_d);
+            for (uint32_t pos = 0; pos < max_T; ++pos) {
+                double ang = (double)pos * freq;
+                scr->rope_cos[(size_t)pos * half + j] = (float)cos(ang);
+                scr->rope_sin[(size_t)pos * half + j] = (float)sin(ang);
+            }
+        }
+    }
+    return 0;
+}
+
+static void packed_latent_kv_attend(bcir_tensor_pool *pool,
+                                    const bcir_17p_spec_t *s,
+                                    const bcir_17p_layer_t *L,
+                                    const float *w_p3_rope,
+                                    const packed_latent_kv_t *kv,
+                                    const float *qb,
+                                    uint32_t cur_p,
+                                    float *mla_sring_opt,
+                                    uint32_t sring_max_T,
+                                    int apply_mta,
+                                    packed_kv_scratch_t *scr,
+                                    float *y_out) {
+    uint32_t d = s->d, H = s->heads, dh = d / H, dc = kv->dc;
+    uint32_t rope_d = s->mla_dr <= dh ? s->mla_dr : dh;
+    uint32_t nope_d = dh - rope_d;
+    uint32_t n_slots = kv->n_hot + kv->n_cold;
+    if (n_slots == 0u) {
+        memset(y_out, 0, d * sizeof(float));
+        return;
+    }
+
+    /* 1. Unpack physically stored FP16 hot + bit-packed INT4 cold latents into C_scr */
+    float *C_scr = scr->C_scr;
+    uint32_t *pos_scr = scr->pos_scr;
+    for (uint32_t i = 0; i < kv->n_hot; ++i) {
+        unpack_latent_f16_slot(kv->hot_f16 + (size_t)i * dc, dc, C_scr + (size_t)i * dc);
+        pos_scr[i] = kv->hot_pos ? kv->hot_pos[i] : i;
+    }
+    for (uint32_t j = 0; j < kv->n_cold; ++j) {
+        uint32_t s_i = kv->n_hot + j;
+        unpack_latent_q4_slot(kv->cold_q4 + (size_t)j * kv->q4_bytes,
+                              kv->cold_scales + (size_t)j * kv->q4_ngrp,
+                              dc, C_scr + (size_t)s_i * dc);
+        pos_scr[s_i] = kv->cold_pos[j];
+    }
+
+    float inv_sq_dh = 1.0f / sqrtf((float)dh);
+    float *S_slots = scr->S_slots;
+
+    /* 2. Exact MLA absorption for NOPE key dimensions (c = rope_d .. dh - 1) */
+    if (nope_d > 0u) {
+        float *Q_abs = scr->Q_abs;
+        for (uint32_t h = 0; h < H; ++h) {
+            const float *qh_nope = qb + (size_t)h * dh + rope_d;
+            float *qah = Q_abs + (size_t)h * dc;
+            for (uint32_t r = 0; r < dc; ++r) {
+                const float *wr = L->w_p3 + (size_t)r * d + (size_t)h * dh + rope_d;
+                float acc = 0.0f;
+                for (uint32_t c = 0; c < nope_d; ++c) acc += qh_nope[c] * wr[c];
+                qah[r] = acc;
+            }
+        }
+        bcir_tensor_mm_kblock_pool(pool, 0, 1, n_slots, H, dc, 1.0f, C_scr, Q_abs, 0.0f, S_slots);
+    } else {
+        memset(S_slots, 0, (size_t)n_slots * H * sizeof(float));
+    }
+
+    /* 3. Exact RoPE key projection from unpacked c_kv + position-faithful RoPE */
+    if (rope_d > 0u) {
+        uint32_t half = rope_d / 2u;
+        float *K_rope = scr->K_rope;
+        bcir_tensor_mm_kblock_pool(pool, 0, 0, n_slots, H * rope_d, dc, 1.0f,
+                                   C_scr, w_p3_rope, 0.0f, K_rope);
+        for (uint32_t s_i = 0; s_i < n_slots; ++s_i) {
+            uint32_t p_orig = pos_scr[s_i];
+            const float *rc = scr->rope_cos + (size_t)p_orig * half;
+            const float *rs = scr->rope_sin + (size_t)p_orig * half;
+            for (uint32_t h = 0; h < H; ++h) {
+                const float *qh = qb + (size_t)h * dh;
+                const float *kr = K_rope + ((size_t)s_i * H + h) * rope_d;
+                float rdot = 0.0f;
+                for (uint32_t j = 0; j < half; ++j) {
+                    float k0 = kr[j] * rc[j] - kr[half + j] * rs[j];
+                    float k1 = kr[j] * rs[j] + kr[half + j] * rc[j];
+                    rdot += qh[j] * k0 + qh[half + j] * k1;
+                }
+                if ((rope_d & 1u) != 0u) rdot += qh[rope_d - 1u] * kr[rope_d - 1u];
+                S_slots[(size_t)s_i * H + h] = (S_slots[(size_t)s_i * H + h] + rdot) * inv_sq_dh;
+            }
+        }
+    } else {
+        for (size_t idx = 0; idx < (size_t)n_slots * H; ++idx) S_slots[idx] *= inv_sq_dh;
+    }
+
+    /* 4. Softmax (+ optional MTA causal 2D score conv & head mix over resident slots) */
+    float *P_slots = scr->P_slots;
+    if (apply_mta && s->use_mta && L->mta_w && mla_sring_opt) {
+        uint32_t cur_len = cur_p + 1u;
+        uint8_t *present = scr->present;
+        memset(present, 0, cur_len);
+        for (uint32_t s_i = 0; s_i < n_slots; ++s_i) {
+            if (pos_scr[s_i] < cur_len) present[pos_scr[s_i]] = 1u;
+        }
+        for (uint32_t h = 0; h < H; ++h) {
+            float *sh_row = scr->att_s + (size_t)h * cur_len;
+            memset(sh_row, 0, cur_len * sizeof(float));
+            for (uint32_t s_i = 0; s_i < n_slots; ++s_i) {
+                uint32_t p_orig = pos_scr[s_i];
+                if (p_orig < cur_len) sh_row[p_orig] = S_slots[(size_t)s_i * H + h];
+            }
+            float *ring_h = mla_sring_opt + (size_t)h * 3u * sring_max_T;
+            memcpy(ring_h + (size_t)(cur_p % 3u) * sring_max_T, sh_row, cur_len * sizeof(float));
+            const float *kw = L->mta_w + h * 15u;
+            for (uint32_t k = 0; k < cur_len; ++k) {
+                if (!present[k]) {
+                    scr->conv_tmp[k] = -1e30f;
+                    continue;
+                }
+                double acc = 0.0;
+                for (uint32_t dq = 0; dq < BCIR_17P_MTA_CQ; ++dq) {
+                    if (dq > cur_p) continue;
+                    uint32_t qp = cur_p - dq;
+                    const float *rrow = ring_h + (size_t)(qp % 3u) * sring_max_T;
+                    for (uint32_t dk = 0; dk < BCIR_17P_MTA_CK; ++dk) {
+                        uint32_t k_plus = k + dk;
+                        if (k_plus < 2u) continue;
+                        uint32_t kp = k_plus - 2u;
+                        if (kp <= qp) {
+                            acc += (double)kw[dq * BCIR_17P_MTA_CK + dk] * (double)rrow[kp];
+                        }
+                    }
+                }
+                scr->conv_tmp[k] = (float)acc;
+            }
+            memcpy(sh_row, scr->conv_tmp, cur_len * sizeof(float));
+            float mx = -1e30f;
+            for (uint32_t k = 0; k < cur_len; ++k) {
+                if (present[k] && sh_row[k] > mx) mx = sh_row[k];
+            }
+            float *ph_row = scr->att_p + (size_t)h * cur_len;
+            float sum = 0.0f;
+            for (uint32_t k = 0; k < cur_len; ++k) {
+                float e = present[k] ? expf(sh_row[k] - mx) : 0.0f;
+                ph_row[k] = e;
+                sum += e;
+            }
+            float inv = 1.0f / (sum + 1e-12f);
+            for (uint32_t k = 0; k < cur_len; ++k) ph_row[k] *= inv;
+        }
+        const float *p_use = scr->att_p;
+        if (L->mta_mix && H >= 2u && (H % 2u) == 0u) {
+            bcir_arch_mta_head_mix(scr->att_p, H, cur_len, L->mta_mix, 2u, scr->att_pm);
+            p_use = scr->att_pm;
+        }
+        for (uint32_t h = 0; h < H; ++h) {
+            float *ph_out = P_slots + (size_t)h * n_slots;
+            const float *ph_in = p_use + (size_t)h * cur_len;
+            for (uint32_t s_i = 0; s_i < n_slots; ++s_i) {
+                uint32_t p_orig = pos_scr[s_i];
+                ph_out[s_i] = (p_orig < cur_len) ? ph_in[p_orig] : 0.0f;
+            }
+        }
+    } else {
+        for (uint32_t h = 0; h < H; ++h) {
+            float mx = -1e30f;
+            for (uint32_t s_i = 0; s_i < n_slots; ++s_i) {
+                float v = S_slots[(size_t)s_i * H + h];
+                if (v > mx) mx = v;
+            }
+            float *ph_out = P_slots + (size_t)h * n_slots;
+            float sum = 0.0f;
+            for (uint32_t s_i = 0; s_i < n_slots; ++s_i) {
+                float e = expf(S_slots[(size_t)s_i * H + h] - mx);
+                ph_out[s_i] = e;
+                sum += e;
+            }
+            float inv = 1.0f / (sum + 1e-12f);
+            for (uint32_t s_i = 0; s_i < n_slots; ++s_i) ph_out[s_i] *= inv;
+        }
+    }
+
+    /* 5. Exact MLA value absorption: O_c[H, dc] = P_slots[H, n_slots] @ C_scr[n_slots, dc],
+     *    then project each head once via L->w_p4[dc, d] */
+    float *O_c = scr->O_c;
+    bcir_tensor_mm_kblock_pool(pool, 0, 0, H, dc, n_slots, 1.0f, P_slots, C_scr, 0.0f, O_c);
+    memset(y_out, 0, d * sizeof(float));
+    for (uint32_t h = 0; h < H; ++h) {
+        const float *och = O_c + (size_t)h * dc;
+        float *yh = y_out + (size_t)h * dh;
+        for (uint32_t r = 0; r < dc; ++r) {
+            float v = och[r];
+            const float *wr = L->w_p4 + (size_t)r * d + (size_t)h * dh;
+            for (uint32_t c = 0; c < dh; ++c) yh[c] += v * wr[c];
+        }
+    }
+}
+
+/* Optional KV policy hook for physically packed compressed-latent KV evaluation */
+typedef struct {
+    int                  enabled;
+    packed_latent_kv_t  *packed_kv[BCIR_17P_MAX_LAYERS];
+    const float         *w_p3_rope[BCIR_17P_MAX_LAYERS];
+    packed_kv_scratch_t *scratch;
+    float               *out_y_att_per_mla[BCIR_17P_MAX_LAYERS];
+    float               *out_q_last_per_mla[BCIR_17P_MAX_LAYERS];
 } kv_eval_hook_t;
 
 /* Advance full packed model by 1 token across batch B (independent streams at position `pos`)
@@ -1035,109 +1477,127 @@ static void packed_model_step(const packed_model_t *pm, serve_state_t *st,
             packed_mat_mv_batch(m->pool, &pl->w_p4, buf4, mix_out, B);
         } else {
             /* Decoupled RoPE-MLA + SSMax + MTA + LM2 */
+            int use_packed_kv = (kv_hook_opt && kv_hook_opt->enabled &&
+                                 kv_hook_opt->packed_kv[l] && kv_hook_opt->scratch &&
+                                 B == 1u && !causal_verify_mode);
             packed_mat_mv_batch(m->pool, &pl->w_p1, xn, buf1, B);   /* q [B, d] */
             packed_mat_mv_batch(m->pool, &pl->w_p2, xn, buf2, B);   /* c_kv [B, dc] */
-            packed_mat_mv_batch(m->pool, &pl->w_p3, buf2, buf3, B); /* k [B, d] */
-            packed_mat_mv_batch(m->pool, &pl->w_p4, buf2, buf4, B); /* v [B, d] */
 
-            for (uint32_t b = 0; b < B; ++b) {
-                uint32_t sb = causal_verify_mode ? 0u : b;
-                uint32_t cur_p = causal_verify_mode ? (pos + b) : pos;
-                uint32_t cur_len = cur_p + 1u;
-                float *qb = buf1 + (size_t)b * d;
-                float *kb = buf3 + (size_t)b * d;
-                float *vb = buf4 + (size_t)b * d;
-
+            if (use_packed_kv) {
+                float *qb = buf1;
+                uint32_t cur_len = pos + 1u;
                 for (uint32_t h = 0; h < H; ++h) {
-                    bcir_17p_apply_rope_pair(qb + h * dh, rope_d, cur_p);
-                    bcir_17p_apply_rope_pair(kb + h * dh, rope_d, cur_p);
+                    bcir_17p_apply_rope_pair(qb + h * dh, rope_d, pos);
                     if (s->use_ssmax && L->ssmax_s) {
                         bcir_arch_ssmax_scale_q(qb + h * dh, dh, cur_len, L->ssmax_s[h], qb + h * dh);
                     }
                 }
-                float *K_cache = st->mla_K[l] + (size_t)sb * st->max_T * d;
-                float *V_cache = st->mla_V[l] + (size_t)sb * st->max_T * d;
-                memcpy(K_cache + (size_t)cur_p * d, kb, d * sizeof(float));
-                memcpy(V_cache + (size_t)cur_p * d, vb, d * sizeof(float));
+                if (kv_hook_opt->out_q_last_per_mla[l]) {
+                    memcpy(kv_hook_opt->out_q_last_per_mla[l], qb, d * sizeof(float));
+                }
+                packed_latent_kv_append_hot(kv_hook_opt->packed_kv[l], buf2, pos);
+                packed_latent_kv_attend(m->pool, s, L, kv_hook_opt->w_p3_rope[l],
+                                        kv_hook_opt->packed_kv[l], qb, pos,
+                                        st->mla_sring[l], st->max_T, 1,
+                                        kv_hook_opt->scratch, buf5);
+                if (kv_hook_opt->out_y_att_per_mla[l]) {
+                    memcpy(kv_hook_opt->out_y_att_per_mla[l], buf5, d * sizeof(float));
+                }
+            } else {
+                packed_mat_mv_batch(m->pool, &pl->w_p3, buf2, buf3, B); /* k [B, d] */
+                packed_mat_mv_batch(m->pool, &pl->w_p4, buf2, buf4, B); /* v [B, d] */
 
-                const uint8_t *kmask = (kv_hook_opt && kv_hook_opt->enabled) ? kv_hook_opt->keep_masks[l] : NULL;
-                uint32_t kmask_len = (kv_hook_opt && kv_hook_opt->enabled) ? kv_hook_opt->prefix_len : 0u;
+                for (uint32_t b = 0; b < B; ++b) {
+                    uint32_t sb = causal_verify_mode ? 0u : b;
+                    uint32_t cur_p = causal_verify_mode ? (pos + b) : pos;
+                    uint32_t cur_len = cur_p + 1u;
+                    float *qb = buf1 + (size_t)b * d;
+                    float *kb = buf3 + (size_t)b * d;
+                    float *vb = buf4 + (size_t)b * d;
 
-                for (uint32_t h = 0; h < H; ++h) {
-                    const float *qh = qb + h * dh;
-                    float *sh_row = att_s + (size_t)h * cur_len;
-                    for (uint32_t j = 0; j < cur_len; ++j) {
-                        const float *kj = K_cache + (size_t)j * d + h * dh;
-                        float dot = 0.0f;
-                        for (uint32_t c = 0; c < dh; ++c) dot += qh[c] * kj[c];
-                        sh_row[j] = dot * inv_sq_dh;
+                    for (uint32_t h = 0; h < H; ++h) {
+                        bcir_17p_apply_rope_pair(qb + h * dh, rope_d, cur_p);
+                        bcir_17p_apply_rope_pair(kb + h * dh, rope_d, cur_p);
+                        if (s->use_ssmax && L->ssmax_s) {
+                            bcir_arch_ssmax_scale_q(qb + h * dh, dh, cur_len, L->ssmax_s[h], qb + h * dh);
+                        }
                     }
-                    if (s->use_mta && L->mta_w && st->mla_sring[l]) {
-                        float *ring_h = st->mla_sring[l] + ((size_t)sb * H + h) * 3u * st->max_T;
-                        memcpy(ring_h + (size_t)(cur_p % 3u) * st->max_T, sh_row, cur_len * sizeof(float));
-                        const float *kw = L->mta_w + h * 15u;
-                        for (uint32_t k = 0; k < cur_len; ++k) {
-                            double acc = 0.0;
-                            for (uint32_t dq = 0; dq < BCIR_17P_MTA_CQ; ++dq) {
-                                if (dq > cur_p) continue;
-                                uint32_t qp = cur_p - dq;
-                                const float *rrow = ring_h + (size_t)(qp % 3u) * st->max_T;
-                                for (uint32_t dk = 0; dk < BCIR_17P_MTA_CK; ++dk) {
-                                    uint32_t k_plus = k + dk;
-                                    if (k_plus < 2u) continue;
-                                    uint32_t kp = k_plus - 2u;
-                                    if (kp <= qp) {
-                                        acc += (double)kw[dq * BCIR_17P_MTA_CK + dk] * (double)rrow[kp];
+                    float *K_cache = st->mla_K[l] + (size_t)sb * st->max_T * d;
+                    float *V_cache = st->mla_V[l] + (size_t)sb * st->max_T * d;
+                    memcpy(K_cache + (size_t)cur_p * d, kb, d * sizeof(float));
+                    memcpy(V_cache + (size_t)cur_p * d, vb, d * sizeof(float));
+
+                    for (uint32_t h = 0; h < H; ++h) {
+                        const float *qh = qb + h * dh;
+                        float *sh_row = att_s + (size_t)h * cur_len;
+                        for (uint32_t j = 0; j < cur_len; ++j) {
+                            const float *kj = K_cache + (size_t)j * d + h * dh;
+                            float dot = 0.0f;
+                            for (uint32_t c = 0; c < dh; ++c) dot += qh[c] * kj[c];
+                            sh_row[j] = dot * inv_sq_dh;
+                        }
+                        if (s->use_mta && L->mta_w && st->mla_sring[l]) {
+                            float *ring_h = st->mla_sring[l] + ((size_t)sb * H + h) * 3u * st->max_T;
+                            memcpy(ring_h + (size_t)(cur_p % 3u) * st->max_T, sh_row, cur_len * sizeof(float));
+                            const float *kw = L->mta_w + h * 15u;
+                            for (uint32_t k = 0; k < cur_len; ++k) {
+                                double acc = 0.0;
+                                for (uint32_t dq = 0; dq < BCIR_17P_MTA_CQ; ++dq) {
+                                    if (dq > cur_p) continue;
+                                    uint32_t qp = cur_p - dq;
+                                    const float *rrow = ring_h + (size_t)(qp % 3u) * st->max_T;
+                                    for (uint32_t dk = 0; dk < BCIR_17P_MTA_CK; ++dk) {
+                                        uint32_t k_plus = k + dk;
+                                        if (k_plus < 2u) continue;
+                                        uint32_t kp = k_plus - 2u;
+                                        if (kp <= qp) {
+                                            acc += (double)kw[dq * BCIR_17P_MTA_CK + dk] * (double)rrow[kp];
+                                        }
                                     }
                                 }
+                                sh_row[k] = (float)acc;
                             }
-                            sh_row[k] = (float)acc;
+                        }
+                        float mx = sh_row[0];
+                        for (uint32_t j = 1u; j < cur_len; ++j) {
+                            if (sh_row[j] > mx) mx = sh_row[j];
+                        }
+                        float *ph_row = att_p + (size_t)h * cur_len;
+                        float sum = 0.0f;
+                        for (uint32_t j = 0; j < cur_len; ++j) {
+                            float e = expf(sh_row[j] - mx);
+                            ph_row[j] = e;
+                            sum += e;
+                        }
+                        float inv = 1.0f / (sum + 1e-12f);
+                        for (uint32_t j = 0; j < cur_len; ++j) ph_row[j] *= inv;
+                    }
+
+                    const float *p_use = att_p;
+                    if (s->use_mta && L->mta_mix && H >= 2u && (H % 2u) == 0u) {
+                        bcir_arch_mta_head_mix(att_p, H, cur_len, L->mta_mix, 2u, att_pm);
+                        p_use = att_pm;
+                    }
+
+                    float *yb = buf5 + (size_t)b * d;
+                    memset(yb, 0, d * sizeof(float));
+                    for (uint32_t h = 0; h < H; ++h) {
+                        const float *ph_row = p_use + (size_t)h * cur_len;
+                        float *yh = yb + h * dh;
+                        for (uint32_t j = 0; j < cur_len; ++j) {
+                            float w = ph_row[j];
+                            if (w == 0.0f) continue;
+                            const float *vj = V_cache + (size_t)j * d + h * dh;
+                            for (uint32_t c = 0; c < dh; ++c) yh[c] += w * vj[c];
                         }
                     }
-                    /* Apply optional KV eviction mask on evicted prefix keys */
-                    float mx = -1e30f;
-                    for (uint32_t j = 0; j < cur_len; ++j) {
-                        if (kmask && j < kmask_len && !kmask[j]) {
-                            sh_row[j] = -1e30f;
-                        } else if (sh_row[j] > mx) {
-                            mx = sh_row[j];
-                        }
+                    if (kv_hook_opt && kv_hook_opt->enabled && kv_hook_opt->out_y_att_per_mla[l] && b == 0u) {
+                        memcpy(kv_hook_opt->out_y_att_per_mla[l], yb, d * sizeof(float));
                     }
-                    float *ph_row = att_p + (size_t)h * cur_len;
-                    float sum = 0.0f;
-                    for (uint32_t j = 0; j < cur_len; ++j) {
-                        float e = (kmask && j < kmask_len && !kmask[j]) ? 0.0f : expf(sh_row[j] - mx);
-                        ph_row[j] = e;
-                        sum += e;
+                    if (causal_verify_mode && verify_snaps_opt && st->mla_sring[l]) {
+                        memcpy(verify_snaps_opt[b].mla_sring[l], st->mla_sring[l],
+                               (size_t)H * 3u * st->max_T * sizeof(float));
                     }
-                    float inv = 1.0f / (sum + 1e-12f);
-                    for (uint32_t j = 0; j < cur_len; ++j) ph_row[j] *= inv;
-                }
-
-                const float *p_use = att_p;
-                if (s->use_mta && L->mta_mix && H >= 2u && (H % 2u) == 0u) {
-                    bcir_arch_mta_head_mix(att_p, H, cur_len, L->mta_mix, 2u, att_pm);
-                    p_use = att_pm;
-                }
-
-                float *yb = buf5 + (size_t)b * d;
-                memset(yb, 0, d * sizeof(float));
-                for (uint32_t h = 0; h < H; ++h) {
-                    const float *ph_row = p_use + (size_t)h * cur_len;
-                    float *yh = yb + h * dh;
-                    for (uint32_t j = 0; j < cur_len; ++j) {
-                        float w = ph_row[j];
-                        if (w == 0.0f) continue;
-                        const float *vj = V_cache + (size_t)j * d + h * dh;
-                        for (uint32_t c = 0; c < dh; ++c) yh[c] += w * vj[c];
-                    }
-                }
-                if (kv_hook_opt && kv_hook_opt->enabled && kv_hook_opt->out_y_att_per_mla[l] && b == 0u) {
-                    memcpy(kv_hook_opt->out_y_att_per_mla[l], yb, d * sizeof(float));
-                }
-                if (causal_verify_mode && verify_snaps_opt && st->mla_sring[l]) {
-                    memcpy(verify_snaps_opt[b].mla_sring[l], st->mla_sring[l],
-                           (size_t)H * 3u * st->max_T * sizeof(float));
                 }
             }
             packed_mat_mv_batch(m->pool, &pl->w_mla_o, buf5, mix_out, B);
@@ -1523,12 +1983,18 @@ int bcir_17p_quant_decode_bench(const bcir_17p_model_t *m,
         uint32_t n_ver = n_draft + 1u;
         serve_state_t st_m;
         serve_state_init(m, 1u, max_dec_T + n_ver, &st_m);
-        serve_state_t snaps[8];
-        for (uint32_t q = 0; q < n_ver; ++q) serve_state_init(m, 1u, max_dec_T + n_ver, &snaps[q]);
-
+        serve_state_t *snaps = (serve_state_t *)calloc(n_ver, sizeof(serve_state_t));
         float *h_ver = (float *)calloc((size_t)n_ver * d, sizeof(float));
         float *l_ver = (float *)calloc((size_t)n_ver * V, sizeof(float));
         uint32_t *mtp_seq = (uint32_t *)calloc(gen_steps + n_ver, sizeof(uint32_t));
+        if (!snaps || !h_ver || !l_ver || !mtp_seq) {
+            free(mtp_seq); free(l_ver); free(h_ver); free(snaps);
+            serve_state_free(&st_m);
+            free(greedy_b1_seq); free(h_last_b1); free(blog);
+            packed_model_free(&pm);
+            return -4;
+        }
+        for (uint32_t q = 0; q < n_ver; ++q) serve_state_init(m, 1u, max_dec_T + n_ver, &snaps[q]);
 
         /* Prefill exact same prompt (window 0, 0..p_len-1) */
         for (uint32_t t = 0; t < p_len; ++t) {
@@ -1541,21 +2007,21 @@ int bcir_17p_quant_decode_bench(const bcir_17p_model_t *m,
         uint32_t emitted = 1u;
         uint32_t cur_pos = p_len;
 
-        uint32_t draft[8] = {0};
+        uint32_t draft[BCIR_17P_MAX_MTP_EXTRA] = {0};
         packed_draft_mtp(&pm, h_last_b1, draft);
 
         uint32_t n_rounds = 0u;
         uint64_t total_acc = 0u;
         double tm0 = bcir_17p_now_ms();
         while (emitted < gen_steps) {
-            uint32_t vblock[9];
+            uint32_t vblock[BCIR_17P_MAX_MTP_HEADS];
             vblock[0] = cur_tok;
             for (uint32_t k = 0; k < n_draft; ++k) vblock[1u + k] = draft[k];
 
             packed_model_step(&pm, &st_m, vblock, n_ver, cur_pos, dynamic_k_margin,
                               1, snaps, NULL, h_ver, l_ver, NULL, NULL);
 
-            uint32_t verify_g[9] = {0}, acc_out[9] = {0};
+            uint32_t verify_g[BCIR_17P_MAX_MTP_HEADS] = {0}, acc_out[BCIR_17P_MAX_MTP_HEADS] = {0};
             for (uint32_t q = 0; q < n_ver; ++q) {
                 verify_g[q] = serve_argmax_f32(l_ver + (size_t)q * V, V);
             }
@@ -1587,6 +2053,7 @@ int bcir_17p_quant_decode_bench(const bcir_17p_model_t *m,
 
         free(mtp_seq); free(l_ver); free(h_ver);
         for (uint32_t q = 0; q < n_ver; ++q) serve_state_free(&snaps[q]);
+        free(snaps);
         serve_state_free(&st_m);
     }
 
@@ -1655,26 +2122,7 @@ int bcir_17p_prefill_bench(const bcir_17p_model_t *m, const uint32_t *tokens,
  * Real-Prefill MLA KV Eviction & Real BPE Passkey Recall (Zero Synthetic Boost)
  * ---------------------------------------------------------------------------*/
 
-static void quantize_kv_vec_int4_inplace(float *vec, uint32_t d, uint32_t grp) {
-    for (uint32_t g0 = 0; g0 < d; g0 += grp) {
-        uint32_t g1 = (g0 + grp <= d) ? (g0 + grp) : d;
-        float amax = 1e-8f;
-        for (uint32_t i = g0; i < g1; ++i) {
-            float a = fabsf(vec[i]);
-            if (a > amax) amax = a;
-        }
-        float sc = amax / 7.0f;
-        float isc = 1.0f / sc;
-        for (uint32_t i = g0; i < g1; ++i) {
-            int q = (int)lrintf(vec[i] * isc);
-            if (q < -7) q = -7;
-            if (q > 7) q = 7;
-            vec[i] = (float)q * sc;
-        }
-    }
-}
-
-/* Fast batched prefill of prefix [0..P-1] capturing exact recurrent state, MLA K/V,
+/* Fast batched prefill of prefix [0..P-1] capturing exact recurrent state, compressed MLA c_kv,
  * MTA score ring, LM2 state, AND real head-averaged MLA attention histories for NAMM! */
 static void prefill_capture_real_state(const bcir_17p_model_t *m,
                                        const uint32_t *tokens, uint32_t P,
@@ -1682,7 +2130,8 @@ static void prefill_capture_real_state(const bcir_17p_model_t *m,
                                        uint32_t hist_len,
                                        serve_state_t *st_out,
                                        float **mla_attn_hist_out,
-                                       float **mla_last_q_out) {
+                                       float **mla_last_q_out,
+                                       float **mla_c_kv_out) {
     const bcir_17p_spec_t *s = &m->spec;
     uint32_t d = s->d, V = s->vocab, H = s->heads, dh = d / H, dc = s->mla_dc;
     uint32_t rope_d = s->mla_dr <= dh ? s->mla_dr : dh;
@@ -1777,16 +2226,19 @@ static void prefill_capture_real_state(const bcir_17p_model_t *m,
             bcir_tensor_mm_kblock_pool(pool, 0, 1, P, d, d, 1.0f, y_eff, L->w_p4, 0.0f, mix_out);
             free(y_eff); free(gate); free(bu); free(u);
         } else {
-            /* MLA: exact streaming causal attention saving K/V, MTA 3-row ring, LM2 state,
-             * AND real normalized attention history over the last `hist_len` prefix queries! */
+            /* MLA: exact streaming causal attention exporting compressed c_kv, MTA 3-row ring,
+             * LM2 state, AND real normalized attention history over the last `hist_len` prefix queries! */
             float *q = (float *)calloc((size_t)P * d, sizeof(float));
             float *c_kv = (float *)calloc((size_t)P * dc, sizeof(float));
-            float *k = st_out->mla_K[l];
-            float *v = st_out->mla_V[l];
+            float *k = st_out->mla_K[l] ? st_out->mla_K[l] : (float *)calloc((size_t)P * d, sizeof(float));
+            float *v = st_out->mla_V[l] ? st_out->mla_V[l] : (float *)calloc((size_t)P * d, sizeof(float));
             float *y_att = (float *)calloc((size_t)P * d, sizeof(float));
 
             bcir_tensor_mm_kblock_pool(pool, 0, 1, P, d, d, 1.0f, xn, L->w_p1, 0.0f, q);
             bcir_tensor_mm_kblock_pool(pool, 0, 0, P, dc, d, 1.0f, xn, L->w_p2, 0.0f, c_kv);
+            if (mla_c_kv_out && mla_c_kv_out[l]) {
+                memcpy(mla_c_kv_out[l], c_kv, (size_t)P * dc * sizeof(float));
+            }
             bcir_tensor_mm_kblock_pool(pool, 0, 0, P, d, dc, 1.0f, c_kv, L->w_p3, 0.0f, k);
             bcir_tensor_mm_kblock_pool(pool, 0, 0, P, d, dc, 1.0f, c_kv, L->w_p4, 0.0f, v);
 
@@ -1897,6 +2349,7 @@ static void prefill_capture_real_state(const bcir_17p_model_t *m,
                 free(my); free(mq);
             }
             free(pm_row); free(p_row); free(s_row);
+            if (!st_out->mla_K[l]) { free(v); free(k); }
             free(y_att); free(c_kv); free(q);
         }
 
@@ -2046,16 +2499,6 @@ static void prefill_capture_real_state(const bcir_17p_model_t *m,
     free(exp_tmp); free(ffn_out); free(h_mid); free(mix_out); free(xn); free(h_b); free(h_a);
 }
 
-static void clone_serve_state_b1(const serve_state_t *src, serve_state_t *dst) {
-    serve_state_copy_b1_recurrent(src, dst);
-    for (uint32_t l = 0; l < src->Lcnt; ++l) {
-        if (src->mla_K[l] && dst->mla_K[l]) {
-            memcpy(dst->mla_K[l], src->mla_K[l], (size_t)src->max_T * src->d * sizeof(float));
-            memcpy(dst->mla_V[l], src->mla_V[l], (size_t)src->max_T * src->d * sizeof(float));
-        }
-    }
-}
-
 int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
                                    const uint32_t *tokens,
                                    const uint32_t *targets,
@@ -2076,7 +2519,8 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
     memset(out, 0, sizeof(*out));
     const bcir_17p_spec_t *s = &m->spec;
     uint32_t d = s->d, V = s->vocab, Lcnt = s->layers;
-    uint32_t H = s->heads, dh = d / H;
+    uint32_t H = s->heads, dh = d / H, dc = s->mla_dc;
+    uint32_t rope_d = s->mla_dr <= dh ? s->mla_dr : dh;
     uint32_t P = context_len - eval_tail_tokens;
     uint32_t hist_len = P >= 16u ? 16u : P;
 
@@ -2084,22 +2528,23 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
     for (uint32_t l = 0; l < Lcnt; ++l) if (s->layer_types[l] == BCIR_17P_LAYER_MLA) n_mla++;
     if (n_mla == 0) return -2;
 
-    /* 1. Single exact real prefill over [0..P-1] using the real trained model weights */
+    /* 1. Single exact real prefill over [0..P-1] with ZERO expanded persistent mla_K/mla_V */
     serve_state_t st_base;
-    serve_state_init(m, 1u, context_len + 4u, &st_base);
+    serve_state_init_ex(m, 1u, context_len + 4u, 0, &st_base);
     float *mla_hist[BCIR_17P_MAX_LAYERS] = {0};
     float *mla_q_last[BCIR_17P_MAX_LAYERS] = {0};
+    float *mla_c_base[BCIR_17P_MAX_LAYERS] = {0};
     for (uint32_t l = 0; l < Lcnt; ++l) {
         if (s->layer_types[l] == BCIR_17P_LAYER_MLA) {
-            mla_hist[l] = (float *)calloc((size_t)P * hist_len, sizeof(float));
+            mla_hist[l]   = (float *)calloc((size_t)P * hist_len, sizeof(float));
             mla_q_last[l] = (float *)calloc(d, sizeof(float));
+            mla_c_base[l] = (float *)calloc((size_t)P * dc, sizeof(float));
         }
     }
     prefill_capture_real_state(m, tokens, P, dynamic_k_margin, hist_len,
-                               &st_base, mla_hist, mla_q_last);
+                               &st_base, mla_hist, mla_q_last, mla_c_base);
 
     /* 2. Run NAMM on the REAL trained MLA attention histories (ZERO synthetic boosting!) */
-    /* MLP calibrated for mean-1.0 normalized real attention spectrogram features */
     float w1[4 * 4] = {0.40f, 0.30f, 0.15f, 0.20f,
                        0.35f, 0.25f, 0.10f, 0.25f,
                        0.30f, 0.20f, 0.15f, 0.15f,
@@ -2112,7 +2557,7 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
     uint8_t *namm_masks[BCIR_17P_MAX_LAYERS] = {0};
 
     double total_namm_us = 0.0;
-    uint64_t total_kept = 0, total_slots = 0, total_cold_kept = 0, total_cold = 0;
+    uint64_t total_kept = 0, total_slots = 0;
     uint64_t pk_kept_slots = 0, pk_total_slots = 0;
 
     for (uint32_t l = 0; l < Lcnt; ++l) {
@@ -2127,10 +2572,8 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
             if (pinned || evict_scores[i] >= 0.0f) {
                 namm_masks[l][i] = 1u;
                 total_kept++;
-                if (!pinned) total_cold_kept++;
             }
             total_slots++;
-            if (!pinned) total_cold++;
             if (passkey_key_len > 0 && i >= passkey_key_start && i < passkey_key_start + passkey_key_len) {
                 pk_total_slots++;
                 if (namm_masks[l][i]) pk_kept_slots++;
@@ -2138,49 +2581,101 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
         }
     }
 
-    /* 3. Build FP32 packed model once to step the FULL L-layer model across eval_tail_tokens
-     *    under ALL THREE KV policies (Dense, SinkWin ColdQ4, NAMM+SinkWin ColdQ4) */
+    /* 3. Build FP32 packed model + PHYSICALLY PACKED compressed latent KV caches
+     *    (ZERO expanded mla_K/mla_V allocated for st_dense, st_sq4, or st_namm!) */
     packed_model_t pm_f32;
     int rc = packed_model_build(m, BCIR_17P_QUANT_FP32, 0u, NULL, &pm_f32);
     if (rc != 0) {
-        for (uint32_t l = 0; l < Lcnt; ++l) { free(mla_hist[l]); free(mla_q_last[l]); free(namm_masks[l]); }
+        for (uint32_t l = 0; l < Lcnt; ++l) {
+            free(mla_hist[l]); free(mla_q_last[l]); free(mla_c_base[l]); free(namm_masks[l]);
+        }
         free(evict_scores); serve_state_free(&st_base);
         return rc;
     }
 
-    serve_state_t st_dense, st_sq4, st_namm;
-    serve_state_init(m, 1u, context_len + 4u, &st_dense);
-    serve_state_init(m, 1u, context_len + 4u, &st_sq4);
-    serve_state_init(m, 1u, context_len + 4u, &st_namm);
-    clone_serve_state_b1(&st_base, &st_dense);
-    clone_serve_state_b1(&st_base, &st_sq4);
-    clone_serve_state_b1(&st_base, &st_namm);
+    packed_kv_scratch_t kv_scr;
+    if (packed_kv_scratch_init(context_len, context_len, H, dc, rope_d, &kv_scr) != 0) {
+        for (uint32_t l = 0; l < Lcnt; ++l) {
+            free(mla_hist[l]); free(mla_q_last[l]); free(mla_c_base[l]); free(namm_masks[l]);
+        }
+        free(evict_scores); serve_state_free(&st_base); packed_model_free(&pm_f32);
+        return -3;
+    }
 
-    /* Quantize cold prefix K/V slots to INT4 (group 64) in st_sq4 and st_namm */
+    float *w_p3_rope[BCIR_17P_MAX_LAYERS] = {0};
+    packed_latent_kv_t kv_dense[BCIR_17P_MAX_LAYERS];
+    packed_latent_kv_t kv_sq4[BCIR_17P_MAX_LAYERS];
+    packed_latent_kv_t kv_namm[BCIR_17P_MAX_LAYERS];
+    memset(kv_dense, 0, sizeof(kv_dense));
+    memset(kv_sq4, 0, sizeof(kv_sq4));
+    memset(kv_namm, 0, sizeof(kv_namm));
+
+    int pack_err = 0;
     for (uint32_t l = 0; l < Lcnt; ++l) {
         if (s->layer_types[l] != BCIR_17P_LAYER_MLA) continue;
-        for (uint32_t i = 0; i < P; ++i) {
-            int pinned = (i < sink_tokens) || (i + window_tokens >= P);
-            if (!pinned) {
-                quantize_kv_vec_int4_inplace(st_sq4.mla_K[l] + (size_t)i * d, d, 64u);
-                quantize_kv_vec_int4_inplace(st_sq4.mla_V[l] + (size_t)i * d, d, 64u);
-                quantize_kv_vec_int4_inplace(st_namm.mla_K[l] + (size_t)i * d, d, 64u);
-                quantize_kv_vec_int4_inplace(st_namm.mla_V[l] + (size_t)i * d, d, 64u);
+        const bcir_17p_layer_t *L = &m->layers[l];
+        if (rope_d > 0u) {
+            w_p3_rope[l] = (float *)malloc((size_t)dc * H * rope_d * sizeof(float));
+            if (!w_p3_rope[l]) { pack_err = -4; break; }
+            for (uint32_t r = 0; r < dc; ++r) {
+                for (uint32_t h = 0; h < H; ++h) {
+                    memcpy(w_p3_rope[l] + ((size_t)r * H + h) * rope_d,
+                           L->w_p3 + (size_t)r * d + (size_t)h * dh,
+                           rope_d * sizeof(float));
+                }
             }
         }
+        if (packed_latent_kv_init_from_prefix(dc, mla_c_base[l], P, sink_tokens, window_tokens,
+                                              eval_tail_tokens, 1, NULL, &kv_dense[l]) != 0 ||
+            packed_latent_kv_init_from_prefix(dc, mla_c_base[l], P, sink_tokens, window_tokens,
+                                              eval_tail_tokens, 0, NULL, &kv_sq4[l]) != 0 ||
+            packed_latent_kv_init_from_prefix(dc, mla_c_base[l], P, sink_tokens, window_tokens,
+                                              eval_tail_tokens, 0, namm_masks[l], &kv_namm[l]) != 0) {
+            pack_err = -5;
+            break;
+        }
+        /* Release transient FP32 prefix latents immediately once packed */
+        free(mla_c_base[l]);
+        mla_c_base[l] = NULL;
     }
+    if (pack_err != 0) {
+        for (uint32_t l = 0; l < Lcnt; ++l) {
+            packed_latent_kv_free(&kv_dense[l]);
+            packed_latent_kv_free(&kv_sq4[l]);
+            packed_latent_kv_free(&kv_namm[l]);
+            free(w_p3_rope[l]);
+            free(mla_hist[l]); free(mla_q_last[l]); free(mla_c_base[l]); free(namm_masks[l]);
+        }
+        packed_kv_scratch_free(&kv_scr);
+        free(evict_scores); serve_state_free(&st_base); packed_model_free(&pm_f32);
+        return pack_err;
+    }
+
+    serve_state_t st_dense, st_sq4, st_namm;
+    serve_state_init_ex(m, 1u, context_len + 4u, 0, &st_dense);
+    serve_state_init_ex(m, 1u, context_len + 4u, 0, &st_sq4);
+    serve_state_init_ex(m, 1u, context_len + 4u, 0, &st_namm);
+    serve_state_copy_b1_recurrent(&st_base, &st_dense);
+    serve_state_copy_b1_recurrent(&st_base, &st_sq4);
+    serve_state_copy_b1_recurrent(&st_base, &st_namm);
 
     kv_eval_hook_t hk_d, hk_q, hk_n;
     memset(&hk_d, 0, sizeof(hk_d)); memset(&hk_q, 0, sizeof(hk_q)); memset(&hk_n, 0, sizeof(hk_n));
-    hk_d.enabled = 1; hk_d.prefix_len = P;
-    hk_q.enabled = 1; hk_q.prefix_len = P;
-    hk_n.enabled = 1; hk_n.prefix_len = P;
+    hk_d.enabled = 1; hk_d.scratch = &kv_scr;
+    hk_q.enabled = 1; hk_q.scratch = &kv_scr;
+    hk_n.enabled = 1; hk_n.scratch = &kv_scr;
     for (uint32_t l = 0; l < Lcnt; ++l) {
         if (s->layer_types[l] == BCIR_17P_LAYER_MLA) {
+            hk_d.packed_kv[l] = &kv_dense[l];
+            hk_q.packed_kv[l] = &kv_sq4[l];
+            hk_n.packed_kv[l] = &kv_namm[l];
+            hk_d.w_p3_rope[l] = w_p3_rope[l];
+            hk_q.w_p3_rope[l] = w_p3_rope[l];
+            hk_n.w_p3_rope[l] = w_p3_rope[l];
             hk_d.out_y_att_per_mla[l] = (float *)calloc(d, sizeof(float));
             hk_q.out_y_att_per_mla[l] = (float *)calloc(d, sizeof(float));
             hk_n.out_y_att_per_mla[l] = (float *)calloc(d, sizeof(float));
-            hk_n.keep_masks[l] = namm_masks[l];
+            hk_d.out_q_last_per_mla[l] = mla_q_last[l];
         }
     }
 
@@ -2243,101 +2738,45 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
         }
     }
 
-    /* 4. FAIR Timed MLA Attention Decode Comparison at EXACT `context_len` (Finding #5):
-     *    BOTH Dense and NAMM recompute Q.K dot products + softmax + P.V inside the timed loop! */
-    uint32_t *kept_idx_buf = (uint32_t *)malloc(P * sizeof(uint32_t));
-    float *sc_tmp = (float *)malloc(P * sizeof(float));
-    float *y_tmp  = (float *)malloc(dh * sizeof(float));
-    float inv_sq = 1.0f / sqrtf((float)dh);
-    const int reps = 8;
+    /* 4. FAIR Timed MLA Attention Decode Comparison on the EXACT Physically Packed Latent Caches:
+     *    BOTH Dense FP16 and NAMM Hot-FP16+Cold-INT4 unpack their live packed storage, compute
+     *    absorbed NOPE Q.K + projected RoPE Q.K + softmax + absorbed P.V inside the timed loop! */
+    float *y_time = (float *)calloc(d, sizeof(float));
+    const int reps = 4;
     double dense_us_sum = 0.0, namm_us_sum = 0.0;
     volatile float sink_guard = 0.0f;
 
     for (uint32_t l = 0; l < Lcnt; ++l) {
         if (s->layer_types[l] != BCIR_17P_LAYER_MLA) continue;
-        const float *K_d = st_base.mla_K[l];
-        const float *V_d = st_base.mla_V[l];
-        const float *K_n = st_namm.mla_K[l];
-        const float *V_n = st_namm.mla_V[l];
+        const bcir_17p_layer_t *L = &m->layers[l];
         const float *Q_l = mla_q_last[l];
 
-        uint32_t n_kept = 0;
-        for (uint32_t i = 0; i < P; ++i) if (namm_masks[l][i]) kept_idx_buf[n_kept++] = i;
-
-        /* Dense timer: Q.K + softmax + P.V over all P slots across all H heads */
         double td0 = bcir_17p_now_ms();
         for (int r = 0; r < reps; ++r) {
-            for (uint32_t h = 0; h < H; ++h) {
-                const float *qh = Q_l + h * dh;
-                float mx = -1e30f;
-                for (uint32_t i = 0; i < P; ++i) {
-                    const float *ki = K_d + (size_t)i * d + h * dh;
-                    float dot = 0.0f;
-                    for (uint32_t c = 0; c < dh; ++c) dot += qh[c] * ki[c];
-                    float s_val = dot * inv_sq;
-                    sc_tmp[i] = s_val;
-                    if (s_val > mx) mx = s_val;
-                }
-                float sum = 0.0f;
-                for (uint32_t i = 0; i < P; ++i) { sc_tmp[i] = expf(sc_tmp[i] - mx); sum += sc_tmp[i]; }
-                float inv = 1.0f / (sum + 1e-12f);
-                memset(y_tmp, 0, dh * sizeof(float));
-                for (uint32_t i = 0; i < P; ++i) {
-                    float w = sc_tmp[i] * inv;
-                    const float *vi = V_d + (size_t)i * d + h * dh;
-                    for (uint32_t c = 0; c < dh; ++c) y_tmp[c] += w * vi[c];
-                }
-                sink_guard += y_tmp[0];
-            }
+            packed_latent_kv_attend(m->pool, s, L, w_p3_rope[l], &kv_dense[l], Q_l,
+                                    context_len - 1u, NULL, 0u, 0, &kv_scr, y_time);
+            sink_guard += y_time[0];
         }
         dense_us_sum += ((bcir_17p_now_ms() - td0) * 1000.0) / (double)reps;
 
-        /* NAMM timer: RECOMPUTES Q.K + softmax + P.V over n_kept retained slots across all H heads! */
         double tn0 = bcir_17p_now_ms();
         for (int r = 0; r < reps; ++r) {
-            for (uint32_t h = 0; h < H; ++h) {
-                const float *qh = Q_l + h * dh;
-                float mx = -1e30f;
-                for (uint32_t idx = 0; idx < n_kept; ++idx) {
-                    uint32_t i = kept_idx_buf[idx];
-                    const float *ki = K_n + (size_t)i * d + h * dh;
-                    float dot = 0.0f;
-                    for (uint32_t c = 0; c < dh; ++c) dot += qh[c] * ki[c];
-                    float s_val = dot * inv_sq;
-                    sc_tmp[idx] = s_val;
-                    if (s_val > mx) mx = s_val;
-                }
-                float sum = 0.0f;
-                for (uint32_t idx = 0; idx < n_kept; ++idx) {
-                    sc_tmp[idx] = expf(sc_tmp[idx] - mx); sum += sc_tmp[idx];
-                }
-                float inv = 1.0f / (sum + 1e-12f);
-                memset(y_tmp, 0, dh * sizeof(float));
-                for (uint32_t idx = 0; idx < n_kept; ++idx) {
-                    uint32_t i = kept_idx_buf[idx];
-                    float w = sc_tmp[idx] * inv;
-                    const float *vi = V_n + (size_t)i * d + h * dh;
-                    for (uint32_t c = 0; c < dh; ++c) y_tmp[c] += w * vi[c];
-                }
-                sink_guard += y_tmp[0];
-            }
+            packed_latent_kv_attend(m->pool, s, L, w_p3_rope[l], &kv_namm[l], Q_l,
+                                    context_len - 1u, NULL, 0u, 0, &kv_scr, y_time);
+            sink_guard += y_time[0];
         }
         namm_us_sum += ((bcir_17p_now_ms() - tn0) * 1000.0) / (double)reps;
     }
     (void)sink_guard;
 
-    /* Exact UN-EXTRAPOLATED MLA KV bytes at `context_len` */
-    uint32_t d_kv = s->mla_dc + s->mla_dr;
-    uint32_t hot_toks = sink_tokens + window_tokens + eval_tail_tokens;
-    if (hot_toks > context_len) hot_toks = context_len;
-    uint32_t cold_toks = context_len - hot_toks;
-    double cold_retain_frac = total_cold > 0 ? (double)total_cold_kept / (double)total_cold : 1.0;
-
-    double dense_fp16_b  = (double)n_mla * (double)context_len * (double)d_kv * 2.0;
-    double sink_win_q4_b = (double)n_mla * ((double)hot_toks * d_kv * 2.0 +
-                                            (double)cold_toks * ((double)d_kv * 0.5 + 4.0));
-    double namm_q4_b     = (double)n_mla * ((double)hot_toks * d_kv * 2.0 +
-                                            (double)cold_toks * cold_retain_frac * ((double)d_kv * 0.5 + 4.0));
+    /* Exact physically allocated heap bytes of the evaluated packed latent caches */
+    size_t dense_alloc_b = 0u, sq4_alloc_b = 0u, namm_alloc_b = 0u;
+    for (uint32_t l = 0; l < Lcnt; ++l) {
+        if (s->layer_types[l] != BCIR_17P_LAYER_MLA) continue;
+        dense_alloc_b += kv_dense[l].alloc_bytes;
+        sq4_alloc_b   += kv_sq4[l].alloc_bytes;
+        namm_alloc_b  += kv_namm[l].alloc_bytes;
+    }
 
     out->context_len = context_len;
     out->n_mla_layers = n_mla;
@@ -2345,9 +2784,9 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
     out->window_tokens = window_tokens;
     out->eval_tail_tokens = eval_tail_tokens;
     out->passkey_span_len = passkey_key_len;
-    out->dense_fp16_kv_mib = dense_fp16_b / (1024.0 * 1024.0);
-    out->sink_win_q4_kv_mib = sink_win_q4_b / (1024.0 * 1024.0);
-    out->namm_sink_q4_kv_mib = namm_q4_b / (1024.0 * 1024.0);
+    out->dense_fp16_kv_mib = (double)dense_alloc_b / (1024.0 * 1024.0);
+    out->sink_win_q4_kv_mib = (double)sq4_alloc_b / (1024.0 * 1024.0);
+    out->namm_sink_q4_kv_mib = (double)namm_alloc_b / (1024.0 * 1024.0);
     out->namm_eviction_ratio = total_slots > 0 ? (1.0 - (double)total_kept / (double)total_slots) : 0.0;
     out->namm_score_us = total_namm_us;
     out->attn_l2_err_sink_q4 = l2_cnt > 0 ? l2_q_sum / (double)l2_cnt : 0.0;
@@ -2367,14 +2806,19 @@ int bcir_17p_real_prefill_kv_bench(const bcir_17p_model_t *m,
     out->decode_us_per_tok_dense = dense_us_sum;
     out->decode_us_per_tok_namm  = namm_us_sum;
 
-    free(y_tmp); free(sc_tmp); free(kept_idx_buf);
+    free(y_time);
     free(log_n); free(log_q); free(log_d);
     for (uint32_t l = 0; l < Lcnt; ++l) {
+        packed_latent_kv_free(&kv_dense[l]);
+        packed_latent_kv_free(&kv_sq4[l]);
+        packed_latent_kv_free(&kv_namm[l]);
+        free(w_p3_rope[l]);
         free(hk_d.out_y_att_per_mla[l]);
         free(hk_q.out_y_att_per_mla[l]);
         free(hk_n.out_y_att_per_mla[l]);
-        free(mla_hist[l]); free(mla_q_last[l]); free(namm_masks[l]);
+        free(mla_hist[l]); free(mla_q_last[l]); free(mla_c_base[l]); free(namm_masks[l]);
     }
+    packed_kv_scratch_free(&kv_scr);
     serve_state_free(&st_namm); serve_state_free(&st_sq4); serve_state_free(&st_dense);
     serve_state_free(&st_base);
     packed_model_free(&pm_f32);

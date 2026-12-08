@@ -405,7 +405,7 @@ bcir_17p_model_t *bcir_17p_model_create(const bcir_17p_spec_t *spec,
                                         int alloc_inram_opt,
                                         const char *ooc_opt_path) {
     if (!spec || spec->d == 0 || spec->layers == 0 || spec->layers > BCIR_17P_MAX_LAYERS ||
-        spec->vocab == 0 || spec->heads == 0) {
+        spec->vocab == 0 || spec->heads == 0 || spec->mtp_heads > BCIR_17P_MAX_MTP_HEADS) {
         return NULL;
     }
     bcir_17p_model_t *m = (bcir_17p_model_t *)calloc(1, sizeof(*m));
@@ -557,7 +557,7 @@ bcir_17p_model_t *bcir_17p_model_create(const bcir_17p_spec_t *spec,
         m->stats.active_params_k2 = m->stats.total_params;
         m->stats.active_params_k1 = m->stats.total_params;
     }
-    m->stats.kv_bytes_per_tok_f16 = (uint64_t)n_mla_layers * (spec->mla_dc + spec->mla_dr) * 2ull;
+    m->stats.kv_bytes_per_tok_f16 = (uint64_t)n_mla_layers * spec->mla_dc * 2ull;
 
     /* Reusable gradient & BF16 unpack slabs (1 layer at a time -> <= 3.3 GiB @ 1.01B!) */
     if (alloc_inram_opt || (ooc_opt_path && ooc_opt_path[0] != '\0')) {
@@ -1646,6 +1646,7 @@ int bcir_17p_eval_mtp_speculative(const bcir_17p_model_t *m,
     const bcir_17p_spec_t *s = &m->spec;
     uint32_t d = s->d, V = s->vocab;
     uint32_t n_extra = (s->mtp_heads > 1u) ? (s->mtp_heads - 1u) : 0u;
+    if (n_extra > BCIR_17P_MAX_MTP_EXTRA) return -1;
     uint32_t max_len = prompt_len + gen_tokens + n_extra + 4u;
 
     uint32_t *ctx_spec = (uint32_t *)calloc(max_len, sizeof(uint32_t));
@@ -1666,7 +1667,7 @@ int bcir_17p_eval_mtp_speculative(const bcir_17p_model_t *m,
     ctx_spec[cur_len++] = t0;
     uint32_t emitted = 1u;
 
-    uint32_t draft[8] = {0};
+    uint32_t draft[BCIR_17P_MAX_MTP_EXTRA] = {0};
     if (n_extra > 0u) {
         draft_mtp_from_hidden(m, h_buf + (size_t)(prompt_len - 1u) * d, draft);
     }
@@ -1688,7 +1689,7 @@ int bcir_17p_eval_mtp_speculative(const bcir_17p_model_t *m,
         for (uint32_t k = 0; k < n_extra; ++k) ctx_spec[cur_len + k] = draft[k];
         forward_full_hidden_and_logits(m, ctx_spec, vlen, dynamic_k_margin, h_buf, l_buf);
 
-        uint32_t target_g[9] = {0}, acc_out[9] = {0};
+        uint32_t target_g[BCIR_17P_MAX_MTP_HEADS] = {0}, acc_out[BCIR_17P_MAX_MTP_HEADS] = {0};
         for (uint32_t k = 0; k <= n_extra; ++k) {
             /* Position (cur_len - 1 + k) predicts token at (cur_len + k) */
             target_g[k] = argmax_f32(l_buf + (size_t)(cur_len - 1u + k) * V, V);
@@ -3214,7 +3215,7 @@ int bcir_17p_minitron_prune(const bcir_17p_model_t *teacher, bcir_17p_model_t *s
                         SL->w_p4[(size_t)r * ss->d + c] = TL->w_p4[(size_t)tr * ts->d + tc];
                     }
                     SL->linoss_a[r]  = TL->linoss_a[tr];
-                    SL->linoss_dt[r] = TL->linoss_dt[tr];
+                    SL->linoss_dt[r] = TL->linoss_dt[0]; /* scalar dt_scalar lives exclusively at index 0 */
                     SL->linoss_b[r]  = TL->linoss_b[tr];
                     SL->linoss_c[r]  = TL->linoss_c[tr];
                 }
