@@ -597,7 +597,7 @@ def run_stage1b(lib: ct.CDLL) -> Dict[str, Any]:
             arr_a.ctypes.data_as(ct.POINTER(ct.c_int)),
             measure_sens,
             ct.byref(rep),
-            None, None, None, None,
+            None, None, None, None, None,
         )
         assert rc == 0
         return struct_to_dict(rep)
@@ -693,6 +693,7 @@ def run_stage1b(lib: ct.CDLL) -> Dict[str, Any]:
     act_silu = np.zeros((t_export, ff), dtype=np.float32)
     mla_k = np.zeros((t_export, d), dtype=np.float32)
     mla_v = np.zeros((t_export, d), dtype=np.float32)
+    mla_q = np.zeros((t_export, d), dtype=np.float32)
     arr_f32 = np.array([G5_FMT_FP32] * 16, dtype=np.int32)
     arr_a32 = np.array([G5_ACC_FP32] * 16, dtype=np.int32)
     rep_big = RealLayerReport()
@@ -708,6 +709,7 @@ def run_stage1b(lib: ct.CDLL) -> Dict[str, Any]:
         act_silu.ctypes.data_as(ct.POINTER(ct.c_float)),
         mla_k.ctypes.data_as(ct.POINTER(ct.c_float)),
         mla_v.ctypes.data_as(ct.POINTER(ct.c_float)),
+        mla_q.ctypes.data_as(ct.POINTER(ct.c_float)),
     )
     assert rc == 0
 
@@ -717,7 +719,7 @@ def run_stage1b(lib: ct.CDLL) -> Dict[str, Any]:
     np.save(out_dir / "act_silu_T2048.npy", act_silu)
     np.save(out_dir / "mla_k_T2048.npy", mla_k)
     np.save(out_dir / "mla_v_T2048.npy", mla_v)
-    np.save(out_dir / "query_q_last.npy", np.ascontiguousarray(act_norm1[-1], dtype=np.float32))
+    np.save(out_dir / "mla_q_T2048.npy", mla_q)
 
     def _kurtosis(a: np.ndarray) -> float:
         flat = a.astype(np.float64).ravel()

@@ -88,11 +88,12 @@ int main(void) {
     float *o_si = (float *)calloc((size_t)T * ff, sizeof(float));
     float *o_k  = (float *)calloc((size_t)T * d, sizeof(float));
     float *o_v  = (float *)calloc((size_t)T * d, sizeof(float));
+    float *o_q  = (float *)calloc((size_t)T * d, sizeof(float));
     for (uint32_t i = 0; i < T * d; ++i) X[i] = 0.1f * (float)((int)(i % 13) - 6);
     int lfmt[G5_LAYER_NUM_NODES], lacc[G5_LAYER_NUM_NODES];
     for (int i = 0; i < G5_LAYER_NUM_NODES; ++i) { lfmt[i] = G5_FMT_BF16; lacc[i] = G5_ACC_FP32; }
     bcir_g5_real_layer_report_t lrep;
-    if (bcir_g5_real_layer_bench(d, H, dc, ff, T, X, 42u, lfmt, lacc, 1, &lrep, o_n1, o_si, o_k, o_v) != 0) {
+    if (bcir_g5_real_layer_bench(d, H, dc, ff, T, X, 42u, lfmt, lacc, 1, &lrep, o_n1, o_si, o_k, o_v, o_q) != 0) {
         fprintf(stderr, "FAIL: real_layer_bench\n");
         return 3;
     }
@@ -115,10 +116,10 @@ int main(void) {
         if (bcir_g5_pde_heat_bench(32, 128, 0.25, m, 42u, &prep) != 0) return 6;
     }
 
-    /* 5. Outlier shared-exp bench */
+    /* 5. Outlier shared-exp bench (using real projected RoPE query at prefix endpoint T-1) */
     bcir_g5_outlier_report_t ourep;
     for (int strat = 0; strat < 4; ++strat) {
-        if (bcir_g5_outlier_shared_exp_bench(o_k, o_v, o_n1, T, d, H, G5_FMT_MXFP8_E4M3, strat, 1, &ourep) != 0) {
+        if (bcir_g5_outlier_shared_exp_bench(o_k, o_v, o_q + (size_t)(T - 1u) * d, T, d, H, G5_FMT_MXFP8_E4M3, strat, 1, &ourep) != 0) {
             fprintf(stderr, "FAIL: outlier strat=%d\n", strat);
             return 7;
         }
@@ -143,15 +144,16 @@ int main(void) {
         return 11;
     }
 
-    /* 8. Tile-level AEDACI fallback bench */
+    /* 8. Tile-level AEDACI fallback bench: verify ill-conditioned tiles actually escalate */
     bcir_g5_tile_fallback_report_t trep;
     if (bcir_g5_tile_fallback_bench(8, 16, 32, 0.25, 1e3, 42u, &trep) != 0) return 12;
-    if (trep.max_err_tile_aedaci > 1e-6) {
-        fprintf(stderr, "FAIL: tile fallback err=%g\n", trep.max_err_tile_aedaci);
+    if (trep.n_escalated_tiles != 4u || trep.max_err_f32 < 0.9 || trep.max_err_tile_aedaci > 1e-5) {
+        fprintf(stderr, "FAIL: tile fallback esc=%llu f32_err=%g tile_err=%g\n",
+                (unsigned long long)trep.n_escalated_tiles, trep.max_err_f32, trep.max_err_tile_aedaci);
         return 13;
     }
 
-    free(o_v); free(o_k); free(o_si); free(o_n1); free(X);
+    free(o_q); free(o_v); free(o_k); free(o_si); free(o_n1); free(X);
     printf("CLANG23_ASAN_LSAN_UBSAN_ALL_PASS\n");
     return 0;
 }

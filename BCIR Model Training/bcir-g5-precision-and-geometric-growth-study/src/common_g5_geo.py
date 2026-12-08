@@ -317,6 +317,7 @@ def get_lib(force_rebuild: bool = False) -> ct.CDLL:
         ct.POINTER(ct.c_float),
         ct.POINTER(ct.c_float),
         ct.POINTER(ct.c_float),
+        ct.POINTER(ct.c_float),
     ]
     lib.bcir_g5_real_layer_bench.restype = ct.c_int
 

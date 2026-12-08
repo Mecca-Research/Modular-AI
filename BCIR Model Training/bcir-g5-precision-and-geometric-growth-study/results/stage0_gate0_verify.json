@@ -1,7 +1,7 @@
 {
   "stage": "stage0_gate0_verify",
   "host": {
-    "timestamp_utc": "2026-12-08T00:38:07Z",
+    "timestamp_utc": "2026-12-08T04:20:13Z",
     "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
     "python": "3.12.3",
     "numpy": "1.26.4",
@@ -14,9 +14,9 @@
     "has_avx512": false,
     "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "clang23_version": "clang version 23.1.6 (https://github.com/conda-forge/clangdev-feedstock 2607ad814147f37fdd84f5bb58ac45576da1a85b)",
-    "bcir_git_head": "d4d6174121e277799d9325b78fec1db9eeecc4e3",
-    "modular_ai_git_head": "11ba21795c699807815b590f8c54626d0e66d062",
-    "max_rss_mib": 33.14
+    "bcir_git_head": "3cd97a584268b8d150da56262cf232973d610aa3",
+    "modular_ai_git_head": "72e57b09c846410fe41dae5aed0059a8cf6c2230",
+    "max_rss_mib": 32.91
   },
   "gcc13_build_ok": true,
   "posit32_selftest_rc": 0,
@@ -191,10 +191,10 @@
         "family": "expander",
         "n_nodes": 124,
         "n_edges": 366,
-        "max_degree": 6,
-        "avg_clustering": 0.0,
-        "hub_top10_share": 0.106557,
-        "diameter": 14
+        "max_degree": 8,
+        "avg_clustering": 0.02836,
+        "hub_top10_share": 0.121585,
+        "diameter": 5
       },
       {
         "family": "preferential_attachment",

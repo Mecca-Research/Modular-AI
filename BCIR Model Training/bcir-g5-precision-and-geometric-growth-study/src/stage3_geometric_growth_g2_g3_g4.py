@@ -638,9 +638,12 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
             _, _, _, lbf = _forward(_quantize_bf16_np(X[:256]), p_bf)
             return float(np.linalg.norm(lbf - l32) / (np.linalg.norm(l32) + 1e-12))
 
-        total_flops = 0.0
+        train_flops = 0.0
+        probe_flops = 0.0
         func_delta_at_grow = 0.0
         growth_event_log: Dict[str, Any] = {}
+        new_lat_edge_coords: List[Tuple[int, int]] = []
+        new_lat_init_vals: Dict[Tuple[int, int], float] = {}
         g4_ckpts: List[Dict[str, Any]] = []
         ckpt_steps = {0, 40, 80, grow_step - 1, grow_step, 240, steps_total}
 
@@ -675,7 +678,7 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
             params["W1"] *= in_mask
             # Track exact forward+backward FLOPs (2 * MACs * 3 for fwd+bwd)
             active_params = float(np.sum(in_mask) + np.sum(lat_mask) + H * vocab)
-            total_flops += 6.0 * batch_size * active_params
+            train_flops += 6.0 * batch_size * active_params
 
             if track_g4 and st == grow_step - 1:
                 _, _, h_pre = _eval(X_val[:512], Y_val[:512], params)
@@ -691,6 +694,8 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                 if regime == "Selective_Apollonian_FaceSplit":
                     # Score all 27 active Apollonian triangular faces on VAL activation variance/residual
                     # and split the top-12 highest-residual faces (16 -> 28 units, exact E=3V-6=78!)
+                    val_active_before = float(np.sum(in_mask) + np.sum(lat_mask) + H * vocab)
+                    probe_flops += 2.0 * len(X_val) * val_active_before  # face-scoring val forward
                     _, a1_v, _, _ = _forward(X_val, params)
                     unit_var = np.var(a1_v, axis=0)
                     faces = list(g_cur.faces)
@@ -703,11 +708,21 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                     next_v = H_small
                     new_W1_cols = []
                     new_b1_vals = []
+                    Wlat_new = np.zeros((H_large, H_large), dtype=np.float32)
+                    Wlat_new[:H_small, :H_small] = params["Wlat"]
                     for a, b, c in chosen_faces:
                         w = next_v
                         next_v += 1
                         for p_v in (a, b, c):
-                            edges_new.add((min(p_v, w), max(p_v, w)))
+                            u_e, v_e = (min(p_v, w), max(p_v, w))
+                            edges_new.add((u_e, v_e))
+                            # Nonzero positive incoming lateral init so ReLU(a1 @ Wlat) is active and
+                            # every newly added Apollonian edge receives gradients; W2[w, :] = 0 keeps
+                            # output function-preserving (func_delta == 0.0 exact at insertion!).
+                            w_lat_init = float(rng.uniform(0.05, 0.20))
+                            Wlat_new[u_e, v_e] = np.float32(w_lat_init)
+                            new_lat_edge_coords.append((u_e, v_e))
+                            new_lat_init_vals[(u_e, v_e)] = w_lat_init
                         faces_new.remove((a, b, c))
                         faces_new.extend([(a, b, w), (b, c, w), (c, a, w)])
                         # Initialize new node's incoming feature from its parent triangle centroid + tiny symmetry break
@@ -725,8 +740,6 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                     lat_mask_new = _lat_mask_from_graph(g_new)
                     W1_new = np.concatenate([params["W1"], np.stack(new_W1_cols, axis=1)], axis=1)
                     b1_new = np.concatenate([params["b1"], np.array(new_b1_vals, dtype=np.float32)])
-                    Wlat_new = np.zeros((H_large, H_large), dtype=np.float32)
-                    Wlat_new[:H_small, :H_small] = params["Wlat"]
                     # Zero-init outgoing weights from new units -> EXACT 0.0 function perturbation at insertion!
                     W2_new = np.zeros((H_large, vocab), dtype=np.float32)
                     W2_new[:H_small, :] = params["W2"]
@@ -736,11 +749,14 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                     func_delta_at_grow = float(np.max(np.abs(logits_after - logits_before)))
 
                     # Warm-probe 15 steps on train ONLY to estimate candidate val improvement dQ (strictly no test!)
+                    # Account for FULL probe training + validation compute in probe_flops!
                     p_probe = {k: v.copy() for k, v in params_cand.items()}
                     mp = {k: np.zeros_like(v) for k, v in p_probe.items()}
                     vp = {k: np.zeros_like(v) for k, v in p_probe.items()}
                     in_mask_new = np.ones((d_in, H_large), dtype=np.float32)
+                    probe_active_params = float(np.sum(in_mask_new) + np.sum(lat_mask_new) + H_large * vocab)
                     pr_rng = np.random.default_rng(seed + 3333)
+                    probe_lat_grad_norm_sum = 0.0
                     for pst in range(1, 16):
                         pxb, pyb = _make_dataset(train_b, batch_size, pr_rng)
                         pz1, pa1, ph, plog = _forward(pxb, p_probe)
@@ -756,12 +772,17 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                         pzl = pa1 @ p_probe["Wlat"]
                         pdzl = 0.5 * pdh * (pzl > 0.0)
                         pg["Wlat"] = (pa1.T @ pdzl) * lat_mask_new
+                        if new_lat_edge_coords:
+                            gn_new = math.sqrt(sum(float(pg["Wlat"][u_e, v_e]) ** 2 for u_e, v_e in new_lat_edge_coords))
+                            probe_lat_grad_norm_sum += gn_new
                         pda1 = pdh + pdzl @ p_probe["Wlat"].T
                         pdz1 = pda1 * (pz1 > 0.0)
                         pg["W1"] = pxb.T @ pdz1
                         pg["b1"] = np.sum(pdz1, axis=0)
                         _adamw_step(p_probe, pg, mp, vp, pst, lr=3e-3, wd=1e-4)
                         p_probe["Wlat"] *= lat_mask_new
+                        probe_flops += 6.0 * batch_size * probe_active_params
+                    probe_flops += 2.0 * len(X_val) * probe_active_params  # post-probe val forward
                     val_ce_probe, _, _ = _eval(X_val, Y_val, p_probe)
                     num_err_after = _eval_bf16_num_err(X_val, p_probe)
 
@@ -793,6 +814,8 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                         "bcir_S_g_score": float(sg_score),
                         "bcir_accepted": sg_accepted,
                         "max_func_delta_at_insert": func_delta_at_grow,
+                        "n_new_lateral_edges": len(new_lat_edge_coords),
+                        "probe_new_lateral_grad_norm_sum": round(probe_lat_grad_norm_sum, 6),
                     }
                     # Adopt the zero-init candidate (always adopt if accepted; record status transparently!)
                     params = params_cand
@@ -821,9 +844,6 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                     lat_mask_new = _lat_mask_from_graph(g_new)
                     Wlat_new = np.zeros((H_large, H_large), dtype=np.float32)
                     Wlat_new[:H_small, :H_small] = params["Wlat"]
-                    # Note: existing lateral path stays untouched on 0..H_small-1, and new units have Wlat[:H_small, H_small:] = 0,
-                    # so h[H_small+j] == a1[u], wait: if u had lateral contribution z_lat[u] != 0, halving W2[u] would
-                    # change output unless we preserve exact a1+0.5*ReLU(z_lat) -> copy Wlat column u to H_small+j!
                     for j, u in enumerate(src_units):
                         Wlat_new[:H_small, H_small + j] = params["Wlat"][:H_small, u]
                     params_cand = {"W1": W1_new, "b1": b1_new, "Wlat": Wlat_new, "W2": W2_new, "b2": params["b2"].copy()}
@@ -848,7 +868,8 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
                     k_drop = min(len(active_idx[0]) // 4, len(inactive_idx[0]))
                     mags = np.abs(params["W1"][active_idx])
                     drop_ord = np.argsort(mags)[:k_drop]
-                    # Compute gradient magnitude on inactive weights using validation batch
+                    # Compute gradient magnitude on inactive weights using validation batch (accounted in probe_flops)
+                    probe_flops += 6.0 * 256.0 * float(d_in * H + np.sum(lat_mask) + H * vocab)
                     z1v, a1v, hv, logv = _forward(X_val[:256], params)
                     prv = _softmax(logv, axis=-1)
                     dlv = prv.copy()
@@ -876,6 +897,20 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
         val_ce, val_acc, _ = _eval(X_val, Y_val, params)
         test_ce, test_acc, _ = _eval(X_test, Y_test, params)
         final_num_err = _eval_bf16_num_err(X_val, params)
+        total_flops = train_flops + probe_flops
+
+        if new_lat_edge_coords:
+            deltas = [
+                abs(float(params["Wlat"][u_e, v_e]) - new_lat_init_vals[(u_e, v_e)])
+                for u_e, v_e in new_lat_edge_coords
+            ]
+            learned_cnt = sum(1 for dlt in deltas if dlt > 1e-6)
+            l2_delta = math.sqrt(sum(dlt * dlt for dlt in deltas))
+            growth_event_log["new_lateral_edges_learned_count"] = learned_cnt
+            growth_event_log["new_lateral_weight_l2_delta"] = round(l2_delta, 6)
+            assert learned_cnt > 0 and l2_delta > 1e-4, (
+                f"Added Apollonian lateral edges did not learn: learned={learned_cnt}, l2_delta={l2_delta}"
+            )
 
         summary = {
             "seed": seed,
@@ -885,6 +920,8 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
             "heldout_test_ce": test_ce,
             "heldout_test_acc": test_acc,
             "bf16_rel_l2_err": final_num_err,
+            "train_mflops": round(train_flops / 1e6, 3),
+            "probe_and_select_mflops": round(probe_flops / 1e6, 3),
             "total_mflops": round(total_flops / 1e6, 3),
             "wall_ms": round(wall_ms, 2),
             "growth_event": growth_event_log,
@@ -911,6 +948,8 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
             "heldout_test_ce_mean": float(np.mean([r["heldout_test_ce"] for r in runs])),
             "heldout_test_ce_std": float(np.std([r["heldout_test_ce"] for r in runs], ddof=1)),
             "heldout_test_acc_mean": float(np.mean([r["heldout_test_acc"] for r in runs])),
+            "train_mflops_mean": float(np.mean([r["train_mflops"] for r in runs])),
+            "probe_and_select_mflops_mean": float(np.mean([r["probe_and_select_mflops"] for r in runs])),
             "total_mflops_mean": float(np.mean([r["total_mflops"] for r in runs])),
             "bf16_rel_l2_err_mean": float(np.mean([r["bf16_rel_l2_err"] for r in runs])),
             "per_seed": runs,
@@ -918,7 +957,8 @@ def run_g3_and_g4(train_b: np.ndarray, val_b: np.ndarray, test_b: np.ndarray) ->
 
         print(
             f"  [G3 done] {reg:32s} test_CE={g3_out[reg]['heldout_test_ce_mean']:.4f} "
-            f"MFLOPs={g3_out[reg]['total_mflops_mean']:.1f}",
+            f"train={g3_out[reg]['train_mflops_mean']:.1f} probe={g3_out[reg]['probe_and_select_mflops_mean']:.1f} "
+            f"total={g3_out[reg]['total_mflops_mean']:.1f} MFLOPs",
             flush=True,
         )
 

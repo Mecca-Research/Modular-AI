@@ -153,8 +153,17 @@ def run_one_shard(policy_name: str, seed: int, steps: int = 36, seq_len: int = 1
     if skip_existing and shard_path.exists():
         try:
             d = json.loads(shard_path.read_text(encoding="utf-8"))
-            if int(d.get("steps", 0)) == steps:
-                print(f"SHARD SKIP (exists): {policy_name:21s} seed={seed:3d} (val_CE={d['val_final']['val_ce']:.4f})", flush=True)
+            if (
+                d.get("policy") == policy_name
+                and int(d.get("seed", -1)) == seed
+                and int(d.get("steps", -1)) == steps
+                and int(d.get("seq_len", -1)) == seq_len
+            ):
+                print(
+                    f"SHARD SKIP (exists): {policy_name:21s} seed={seed:3d} "
+                    f"(steps={steps}, seq_len={seq_len}, val_CE={d['val_final']['val_ce']:.4f})",
+                    flush=True,
+                )
                 return shard_path
         except Exception:
             pass
@@ -268,14 +277,29 @@ def run_one_shard(policy_name: str, seed: int, steps: int = 36, seq_len: int = 1
     return shard_path
 
 
-def merge_shards() -> None:
+def merge_shards(expected_steps: int | None = None, expected_seq_len: int | None = None) -> None:
     shards: Dict[str, List[Dict[str, Any]]] = {p: [] for p in POLICIES}
+    ref_cfg: Tuple[int, int, int, int] | None = None
     for p in POLICIES:
         for sd in SEEDS:
             sp = SHARD_DIR / f"shard_{p}_seed{sd}.json"
             if not sp.exists():
                 raise FileNotFoundError(f"Missing shard: {sp}")
-            shards[p].append(json.loads(sp.read_text(encoding="utf-8")))
+            rec = json.loads(sp.read_text(encoding="utf-8"))
+            if rec.get("policy") != p or int(rec.get("seed", -1)) != sd:
+                raise ValueError(f"Shard identity mismatch in {sp}: got ({rec.get('policy')}, {rec.get('seed')})")
+            cfg = (int(rec["steps"]), int(rec["seq_len"]), int(rec["total_tokens"]), int(rec["n_params"]))
+            if expected_steps is not None and cfg[0] != expected_steps:
+                raise ValueError(f"Shard {sp} has steps={cfg[0]} != expected {expected_steps}")
+            if expected_seq_len is not None and cfg[1] != expected_seq_len:
+                raise ValueError(f"Shard {sp} has seq_len={cfg[1]} != expected {expected_seq_len}")
+            if ref_cfg is None:
+                ref_cfg = cfg
+            elif cfg != ref_cfg:
+                raise ValueError(
+                    f"Incompatible shard config in {sp}: (steps, seq_len, total_tokens, n_params)={cfg} != {ref_cfg}"
+                )
+            shards[p].append(rec)
 
     # Equal-wall-time budget = minimum total_train_wall_s across all runs (so every policy is measured at exact same T_wall!)
     min_wall_s = min(r["total_train_wall_s"] for runs in shards.values() for r in runs)
@@ -306,6 +330,7 @@ def merge_shards() -> None:
             "n_seeds": len(runs),
             "n_params": runs[0]["n_params"],
             "steps": runs[0]["steps"],
+            "seq_len": runs[0]["seq_len"],
             "total_tokens_per_seed": runs[0]["total_tokens"],
             "val_ce_mean": float(np.mean(val_ces)),
             "val_ce_std": float(np.std(val_ces, ddof=1)),
@@ -342,7 +367,7 @@ def merge_shards() -> None:
     }
     out_path = RESULTS_DIR / "stage4_50m_multiseed_precision_sweep.json"
     save_json(out_path, payload)
-    print(f"\nStage 4 (50.13M Multi-Seed Sweep) MERGED -> {out_path}")
+    print(f"\nStage 4 ({summary['FP32_Ref']['n_params'] / 1e6:.2f}M Multi-Seed Sweep) MERGED -> {out_path}")
     for p, d in summary.items():
         print(
             f"  {p:21s} | val_CE={d['val_ce_mean']:.4f}±{d['val_ce_std']:.4f} "
@@ -364,7 +389,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.merge:
-        merge_shards()
+        merge_shards(expected_steps=args.steps, expected_seq_len=args.seq_len)
     elif args.policy is not None and args.seed is not None:
         run_one_shard(args.policy, args.seed, steps=args.steps, seq_len=args.seq_len, skip_existing=args.skip_existing)
     elif args.policy is not None:
@@ -377,7 +402,7 @@ def main() -> None:
         for p in POLICIES:
             for sd in SEEDS:
                 run_one_shard(p, sd, steps=args.steps, seq_len=args.seq_len, skip_existing=args.skip_existing)
-        merge_shards()
+        merge_shards(expected_steps=args.steps, expected_seq_len=args.seq_len)
 
 
 if __name__ == "__main__":

@@ -313,7 +313,7 @@ def plot_fig05_n4_quire_and_tile(s2: Dict[str, Any]) -> Path:
         fi = fracs.index(r["ill_frac"])
         grid[ti, fi] = r["speedup_tile_vs_f64"]
 
-    im = ax2.imshow(grid, aspect="auto", cmap="RdYlGn", vmin=0.5, vmax=1.8, origin="lower")
+    im = ax2.imshow(grid, aspect="auto", cmap="RdYlGn", vmin=0.55, vmax=1.35, origin="lower")
     for ti in range(len(tiles)):
         for fi in range(len(fracs)):
             v = grid[ti, fi]
@@ -324,7 +324,7 @@ def plot_fig05_n4_quire_and_tile(s2: Dict[str, Any]) -> Path:
     ax2.set_yticklabels([str(t) for t in tiles])
     ax2.set_xlabel("Ill-Conditioned Tile Fraction (p_ill)")
     ax2.set_ylabel("Tile Size (dots per guard boundary)")
-    ax2.set_title("B. N4D Tile-AEDACI vs FP64 (~1.0× L3-BW; vs Kulisch 10.8–23.6×)")
+    ax2.set_title("B. N4D Tile-AEDACI vs FP64 (Real Escalation; vs Kulisch 10.8–23.7×)")
     cbar = fig.colorbar(im, ax=ax2, shrink=0.9)
     cbar.set_label("Speedup vs Always-FP64 (>1.0× = faster)")
 
@@ -358,7 +358,7 @@ def plot_fig06_g1_g2(s0: Dict[str, Any], s3: Dict[str, Any]) -> Path:
     ax1.legend(lines1 + lines2, labels1 + labels2, loc="center left", framealpha=0.95)
 
     fams = ["apollonian_det", "apollonian_rand", "expander", "preferential_attachment", "local_strided"]
-    flbls = ["Apollonian\n(Det, d=3)", "Apollonian\n(Rand, d=5)", "Sparse\nExpander", "Preferential\nAttach", "Local +\nStrided"]
+    flbls = ["Apollonian\n(Det, d=3)", "Apollonian\n(Rand, d=5)", "Sparse\nExpander (d=4)", "Preferential\nAttach (d=4)", "Local +\nStrided (d=14)"]
     x = np.arange(len(fams))
     lm_ce = [g2[f]["lm_real_text"]["test_ce_mean"] for f in fams]
     lm_sd = [g2[f]["lm_real_text"]["test_ce_std"] for f in fams]
@@ -394,9 +394,9 @@ def plot_fig07_g3_g4(s3: Dict[str, Any]) -> Path:
     regs = [
         ("Fixed_Small", "Fixed Small (H=16)", "#7f7f7f", "o", (12, 8)),
         ("RigL_Rewire", "RigL Rewire (H=16)", "#ff7f0e", "s", (12, -4)),
-        ("Selective_Apollonian_FaceSplit", "Selective Apollonian\n(16→28, S(g)>0)", "#2ca02c", "*", (-165, 24)),
-        ("Net2Net_Widen", "Net2Net Widen (16→28)", "#9467bd", "D", (-175, -24)),
-        ("Fixed_Large", "Fixed Large (H=28)", "#1f77b4", "^", (-118, 22)),
+        ("Selective_Apollonian_FaceSplit", "Selective Apollonian\n(16→28, incl. probe)", "#2ca02c", "*", (-175, 42)),
+        ("Net2Net_Widen", "Net2Net Widen (16→28)", "#9467bd", "D", (-178, -24)),
+        ("Fixed_Large", "Fixed Large (H=28)", "#1f77b4", "^", (-78, 56)),
     ]
     for rkey, lbl, col, mk, offset in regs:
         d = g3[rkey]
@@ -420,9 +420,9 @@ def plot_fig07_g3_g4(s3: Dict[str, Any]) -> Path:
             arrowprops=dict(arrowstyle="->", color=col, lw=0.75, shrinkA=2, shrinkB=4),
             bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=col, alpha=0.9, lw=0.7),
         )
-    ax1.set_xlim(1420, 3160)
+    ax1.set_xlim(1420, 3180)
     ax1.set_ylim(3.095, 3.268)
-    ax1.set_xlabel("Total Training Compute (MFLOPs)")
+    ax1.set_xlabel("Inclusive Total Compute: Train + Probe/Select (MFLOPs)")
     ax1.set_ylabel("Held-Out Test Cross-Entropy (nats, 3 seeds)")
     ax1.set_title("A. G3 Adaptive Growth on Strict Val→Select / Held-Out Test Split")
     ax1.legend(loc="upper right", fontsize=7.4, framealpha=0.95)

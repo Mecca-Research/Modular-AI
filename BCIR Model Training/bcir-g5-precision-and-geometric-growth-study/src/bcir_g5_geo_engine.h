@@ -82,7 +82,8 @@ int bcir_g5_real_layer_bench(uint32_t d,
                              float *out_act_norm1,
                              float *out_act_silu,
                              float *out_mla_k,
-                             float *out_mla_v);
+                             float *out_mla_v,
+                             float *out_mla_q);
 
 /* Stage 2 N1: Stateful Error-Feedback Streaming Quantizer Benchmark */
 typedef struct {

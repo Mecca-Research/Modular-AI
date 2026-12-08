@@ -1,7 +1,7 @@
 {
   "stage": "stage4_50m_multiseed_precision_sweep",
   "host": {
-    "timestamp_utc": "2026-12-08T02:26:35Z",
+    "timestamp_utc": "2026-12-08T04:27:47Z",
     "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
     "python": "3.12.3",
     "numpy": "1.26.4",
@@ -14,9 +14,9 @@
     "has_avx512": false,
     "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "clang23_version": "clang version 23.1.6 (https://github.com/conda-forge/clangdev-feedstock 2607ad814147f37fdd84f5bb58ac45576da1a85b)",
-    "bcir_git_head": "d4d6174121e277799d9325b78fec1db9eeecc4e3",
-    "modular_ai_git_head": "11ba21795c699807815b590f8c54626d0e66d062",
-    "max_rss_mib": 31.29
+    "bcir_git_head": "3cd97a584268b8d150da56262cf232973d610aa3",
+    "modular_ai_git_head": "72e57b09c846410fe41dae5aed0059a8cf6c2230",
+    "max_rss_mib": 31.48
   },
   "model_spec": {
     "arch": "BCIR-Arch7d (GDN-2 + MLA + SwiGLU)",
@@ -33,6 +33,7 @@
       "n_seeds": 3,
       "n_params": 50478336,
       "steps": 36,
+      "seq_len": 128,
       "total_tokens_per_seed": 4608,
       "val_ce_mean": 3.6337752621532373,
       "val_ce_std": 0.03324259097345519,
@@ -1643,6 +1644,7 @@
       "n_seeds": 3,
       "n_params": 50478336,
       "steps": 36,
+      "seq_len": 128,
       "total_tokens_per_seed": 4608,
       "val_ce_mean": 3.589016304951436,
       "val_ce_std": 0.04849956205088204,
@@ -3253,6 +3255,7 @@
       "n_seeds": 3,
       "n_params": 50478336,
       "steps": 36,
+      "seq_len": 128,
       "total_tokens_per_seed": 4608,
       "val_ce_mean": 3.587221282124329,
       "val_ce_std": 0.07311881651476392,
@@ -4863,6 +4866,7 @@
       "n_seeds": 3,
       "n_params": 50478336,
       "steps": 36,
+      "seq_len": 128,
       "total_tokens_per_seed": 4608,
       "val_ce_mean": 3.6034555366962047,
       "val_ce_std": 0.1729755975038896,
@@ -6473,6 +6477,7 @@
       "n_seeds": 3,
       "n_params": 50478336,
       "steps": 36,
+      "seq_len": 128,
       "total_tokens_per_seed": 4608,
       "val_ce_mean": 3.6538876504242004,
       "val_ce_std": 0.07709166636590656,

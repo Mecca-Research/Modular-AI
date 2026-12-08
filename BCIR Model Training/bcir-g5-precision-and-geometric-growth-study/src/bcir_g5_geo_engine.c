@@ -862,7 +862,7 @@ static void run_real_layer_policy(const real_layer_w_t *W, const float *X,
                                   int perturb_node, float perturb_eps,
                                   float *Y_out,
                                   float *out_norm1, float *out_silu,
-                                  float *out_k, float *out_v) {
+                                  float *out_k, float *out_v, float *out_q) {
     uint32_t dh = d / H;
     float *n1 = (float *)calloc((size_t)T * d, sizeof(float));
     float *Q  = (float *)calloc((size_t)T * d, sizeof(float));
@@ -947,6 +947,7 @@ static void run_real_layer_policy(const real_layer_w_t *W, const float *X,
         }
         if (out_k) memcpy(out_k + (size_t)t * d, kt, d * sizeof(float));
         if (out_v) memcpy(out_v + (size_t)t * d, vt, d * sizeof(float));
+        if (out_q) memcpy(out_q + (size_t)t * d, qt, d * sizeof(float));
 
         /* Nodes 5, 6, 7: attn_scores (SSMax), softmax, attn_pv */
         double ssm = 0.35 * log((double)(t + 1u >= 2u ? t + 1u : 2u));
@@ -1086,7 +1087,8 @@ int bcir_g5_real_layer_bench(uint32_t d,
                              float *out_act_norm1,
                              float *out_act_silu,
                              float *out_mla_k,
-                             float *out_mla_v) {
+                             float *out_mla_v,
+                             float *out_mla_q) {
     if (!input_x || !node_fmt || !node_acc || !out || d == 0 || heads == 0 || (d % heads) != 0) return -1;
     memset(out, 0, sizeof(*out));
 
@@ -1125,7 +1127,7 @@ int bcir_g5_real_layer_bench(uint32_t d,
     double t0 = now_ns();
     run_real_layer_policy(&W, input_x, seq_len, d, heads, dc, ff,
                           node_fmt, node_acc, -1, 0.0f,
-                          Y_pol, out_act_norm1, out_act_silu, out_mla_k, out_mla_v);
+                          Y_pol, out_act_norm1, out_act_silu, out_mla_k, out_mla_v, out_mla_q);
     double dt_ns = now_ns() - t0;
 
     double diff2 = 0.0, ref2 = 0.0, dot = 0.0, pol2 = 0.0, maxe = 0.0;
@@ -1165,11 +1167,11 @@ int bcir_g5_real_layer_bench(uint32_t d,
         float *Y_base = (float *)calloc(ntot, sizeof(float));
         float *Y_pert = (float *)calloc(ntot, sizeof(float));
         run_real_layer_policy(&W, input_x, seq_len, d, heads, dc, ff,
-                              f32_fmt, f32_acc, -1, 0.0f, Y_base, NULL, NULL, NULL, NULL);
+                              f32_fmt, f32_acc, -1, 0.0f, Y_base, NULL, NULL, NULL, NULL, NULL);
         const float eps = 1e-3f;
         for (int node = 0; node < G5_LAYER_NUM_NODES; ++node) {
             run_real_layer_policy(&W, input_x, seq_len, d, heads, dc, ff,
-                                  f32_fmt, f32_acc, node, eps, Y_pert, NULL, NULL, NULL, NULL);
+                                  f32_fmt, f32_acc, node, eps, Y_pert, NULL, NULL, NULL, NULL, NULL);
             double d2 = 0.0;
             for (size_t i = 0; i < ntot; ++i) {
                 double df = (double)Y_pert[i] - (double)Y_base[i];
@@ -1490,6 +1492,7 @@ int bcir_g5_pde_heat_bench(uint32_t grid_m,
 static void compute_attn_out(const float *q, const float *K, const float *V,
                              uint32_t T, uint32_t d, uint32_t H, double *out_y) {
     uint32_t dh = d / H;
+    double ssm = 0.35 * log((double)(T >= 2u ? T : 2u));
     double inv_sq = 1.0 / sqrt((double)dh);
     double *sc = (double *)malloc(T * sizeof(double));
     for (uint32_t h = 0; h < H; ++h) {
@@ -1497,7 +1500,7 @@ static void compute_attn_out(const float *q, const float *K, const float *V,
         for (uint32_t t = 0; t < T; ++t) {
             double dot = 0.0;
             for (uint32_t c = 0; c < dh; ++c) {
-                dot += (double)q[h * dh + c] * (double)K[(size_t)t * d + h * dh + c];
+                dot += ((double)q[h * dh + c] * ssm) * (double)K[(size_t)t * d + h * dh + c];
             }
             sc[t] = dot * inv_sq;
             if (sc[t] > mx) mx = sc[t];
@@ -1916,7 +1919,7 @@ int bcir_g5_tile_fallback_bench(uint32_t tile_size,
                                 double kappa_thresh,
                                 uint32_t seed,
                                 bcir_g5_tile_fallback_report_t *out) {
-    if (!out || tile_size == 0 || n_tiles == 0 || (dot_len % 8u) != 0 || dot_len < 16u) return -1;
+    if (!out || tile_size == 0 || n_tiles == 0 || (dot_len % 8u) != 0 || dot_len < 24u) return -1;
     memset(out, 0, sizeof(*out));
 
     uint64_t total_dots = (uint64_t)n_tiles * (uint64_t)tile_size;
@@ -1926,23 +1929,57 @@ int bcir_g5_tile_fallback_bench(uint32_t tile_size,
     double *res_f32 = (double *)malloc(total_dots * sizeof(double));
     double *res_f64 = (double *)malloc(total_dots * sizeof(double));
     double *res_tile = (double *)malloc(total_dots * sizeof(double));
+    uint8_t *tile_ill = (uint8_t *)calloc(n_tiles, 1);
     uint32_t key[2] = {seed, seed ^ 0xCAFEBABEu};
 
+    /* Exact deterministic ill-tile count so every ill_frac > 0 escalates the declared fraction */
+    uint32_t n_ill_tiles = 0u;
+    if (ill_frac >= 1.0) {
+        n_ill_tiles = n_tiles;
+    } else if (ill_frac > 0.0) {
+        long long cnt = llround(ill_frac * (double)n_tiles);
+        if (cnt < 1) cnt = 1;
+        if (cnt > (long long)n_tiles) cnt = (long long)n_tiles;
+        n_ill_tiles = (uint32_t)cnt;
+    }
+    uint32_t *perm = (uint32_t *)malloc(n_tiles * sizeof(uint32_t));
+    for (uint32_t t = 0; t < n_tiles; ++t) perm[t] = t;
+    for (uint32_t t = n_tiles; t > 1u; --t) {
+        uint32_t j = bcir_rng_u32(key, 400u, t) % t;
+        uint32_t tmp = perm[t - 1u];
+        perm[t - 1u] = perm[j];
+        perm[j] = tmp;
+    }
+    for (uint32_t k = 0; k < n_ill_tiles; ++k) tile_ill[perm[k]] = 1u;
+    free(perm);
+
+    uint32_t n_chunks = dot_len / 8u;
+    uint32_t half_big = (n_chunks - 1u) / 2u; /* >= 1 since dot_len >= 24; 7 chunks for dot_len=128 */
+    uint32_t pos_end = half_big * 8u;
+    uint32_t sig_end = pos_end + 8u;
+    uint32_t neg_end = sig_end + half_big * 8u;
+
     for (uint32_t t = 0; t < n_tiles; ++t) {
-        double u = bcir_rng_unit_f64(bcir_rng_u32(key, 400u, 2u * t), bcir_rng_u32(key, 400u, 2u * t + 1u));
-        int is_ill = (u < ill_frac) ? 1 : 0;
+        int is_ill = (int)tile_ill[t];
         for (uint32_t j = 0; j < tile_size; ++j) {
             uint64_t d_idx = (uint64_t)t * tile_size + j;
             float *ai = A + d_idx * dot_len;
             float *bi = B + d_idx * dot_len;
             if (is_ill && (j == 0 || tile_size == 1u || (j % 4u == 0u))) {
-                /* Ill-conditioned dot (kappa ~ 1e6): large opposing terms + small signal */
+                /* Truly ill-conditioned balanced dot (kappa ~ 1.5e9 for dot_len=128):
+                 * exact +2^24 / -2^24 pairs flanking a 1.25 signal so AVX2 FP32 loses 100%
+                 * of the signal while FP64 recovers exact 1.25. */
                 for (uint32_t c = 0; c < dot_len; ++c) {
-                    ai[c] = (c < dot_len / 2u) ? 4096.0f : -4096.0f;
-                    bi[c] = 4096.0f;
+                    if (c < pos_end) {
+                        ai[c] = 4096.0f; bi[c] = 4096.0f;
+                    } else if (c < sig_end) {
+                        ai[c] = 0.5f; bi[c] = 0.3125f; /* 8 * 0.15625 = 1.25 exact */
+                    } else if (c < neg_end) {
+                        ai[c] = -4096.0f; bi[c] = 4096.0f;
+                    } else {
+                        ai[c] = 0.0f; bi[c] = 0.0f;
+                    }
                 }
-                ai[0] = 4096.0f; bi[0] = 4096.0f + 1e-3f;
-                ai[dot_len - 1u] = 1.0f; bi[dot_len - 1u] = 1.25f;
             } else {
                 /* Well-conditioned positive-biased dot (kappa ~ 2) */
                 for (uint32_t c = 0; c < dot_len; ++c) {
@@ -1954,6 +1991,7 @@ int bcir_g5_tile_fallback_bench(uint32_t tile_size,
             ref[d_idx] = dot_f64_avx2(ai, bi, dot_len);
         }
     }
+    free(tile_ill);
 
     const int reps = (total_dots < 4096u) ? 40 : 12;
     volatile double guard = 0.0;

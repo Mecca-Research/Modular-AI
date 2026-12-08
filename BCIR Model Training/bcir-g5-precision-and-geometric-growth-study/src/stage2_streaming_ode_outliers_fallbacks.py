@@ -184,7 +184,7 @@ def run_n3_outlier_shared_exp(lib: ct.CDLL) -> Dict[str, Any]:
     act_silu = np.ascontiguousarray(np.load(tdir / "act_silu_T2048.npy"), dtype=np.float32)
     mla_k = np.ascontiguousarray(np.load(tdir / "mla_k_T2048.npy"), dtype=np.float32)
     mla_v = np.ascontiguousarray(np.load(tdir / "mla_v_T2048.npy"), dtype=np.float32)
-    query_q = np.ascontiguousarray(np.load(tdir / "query_q_last.npy"), dtype=np.float32)
+    mla_q = np.ascontiguousarray(np.load(tdir / "mla_q_T2048.npy"), dtype=np.float32)
 
     mx_fmts = [G5_FMT_MXFP8_E4M3, G5_FMT_MXINT8, G5_FMT_MXFP6_E2M3, G5_FMT_MXFP4_E2M1]
     strats = {
@@ -239,7 +239,7 @@ def run_n3_outlier_shared_exp(lib: ct.CDLL) -> Dict[str, Any]:
         out[f"mla_kv_T{T_kv}_d768"] = _bench_tensor(
             np.ascontiguousarray(mla_k[:T_kv]),
             np.ascontiguousarray(mla_v[:T_kv]),
-            query_q,
+            np.ascontiguousarray(mla_q[T_kv - 1], dtype=np.float32),
             12,
             1,
         )
@@ -396,12 +396,23 @@ def run_n4_reference_and_fallbacks(lib: ct.CDLL) -> Dict[str, Any]:
     ill_fracs = [0.0, 0.01, 0.05, 0.10, 0.25, 0.50, 1.0]
     n4d_rows: List[Dict[str, Any]] = []
     for ts in tile_sizes:
-        n_tiles = max(32, 4096 // ts)
+        n_tiles = max(100, 4096 // ts)
         for p_ill in ill_fracs:
             trep = TileFallbackReport()
             rc = lib.bcir_g5_tile_fallback_bench(ts, n_tiles, 128, p_ill, 1e3, 42, ct.byref(trep))
             assert rc == 0
-            n4d_rows.append(struct_to_dict(trep))
+            row = struct_to_dict(trep)
+            if p_ill == 0.0:
+                assert row["n_escalated_tiles"] == 0, f"Unexpected escalation at p_ill=0: {row}"
+            else:
+                expected_ill = n_tiles if p_ill >= 1.0 else max(1, int(round(p_ill * n_tiles)))
+                assert row["n_escalated_tiles"] == expected_ill, (
+                    f"Tile-AEDACI escalation mismatch for ts={ts}, p_ill={p_ill}: "
+                    f"got {row['n_escalated_tiles']} != expected {expected_ill}"
+                )
+                assert row["max_err_f32"] > 0.9, f"Expected FP32 catastrophic failure at p_ill={p_ill}: {row}"
+            assert row["max_err_tile_aedaci"] < 1e-5, f"Tile-AEDACI failed accuracy: {row}"
+            n4d_rows.append(row)
 
     # Derived measured crossover against exact Kulisch fallback (using measured 128-elem FP32 guard & Kulisch costs)
     kul_128_ns = float(np.median([r["ns_per_elem_kulisch"] for r in n4c_rows])) * 128.0
@@ -454,8 +465,8 @@ def run_n5_reformulate_before_widening() -> Dict[str, Any]:
             {
                 "resolution": label,
                 "required_step_s": float(dec.required_step),
-                "fp32_spacing_s": float(dec.fp32_spacing),
-                "fp64_spacing_s": float(dec.fp64_spacing),
+                "fp32_spacing_s": float(dec.fp32_spacing) if dec.fp32_spacing is not None else None,
+                "fp64_spacing_s": float(dec.fp64_spacing) if dec.fp64_spacing is not None else None,
                 "fp32_sufficient": dec.fp32_sufficient,
                 "fp64_sufficient": dec.fp64_sufficient,
                 "recommendation": dec.recommended_representation,
@@ -499,6 +510,9 @@ def run_n5_reformulate_before_widening() -> Dict[str, Any]:
                 "fp32_zero_in_diff": mw.fp32_cancellation.zero_in_diff,
                 "naive_fp32_rel_err": mw.naive_fp32_rel_err,
                 "dedekind_fp32_rel_err": mw.dedekind_fp32_rel_err,
+                "truncation_gap_rel": float(mw.truncation_gap_rel),
+                "dedekind_tail_rel_bound": float(mw.dedekind_tail_rel_bound),
+                "truncation_certified": mw.truncation_certified,
                 "rewrite_recommended": mw.rewrite_recommended,
             }
         )

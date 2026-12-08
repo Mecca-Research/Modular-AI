@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 8832,
-      "sha256": "c082189ee7d8b31dca5bbe53abfe252f7e1ad306b36680ae547fced6b52b659c"
+      "bytes": 10375,
+      "sha256": "2e191aa90061ed180d6a7f2d7a908a912aaa7c68c58eaabdeec909e9beaa11e1"
     },
     {
       "path": "figures/fig01_g5_small_graphs_and_accumulators.png",
-      "bytes": 221721,
-      "sha256": "6923f1f429a74924e6025b417e71690d3d1582bce0b61d65ebf67e2a9a9062b2"
+      "bytes": 221745,
+      "sha256": "73e0b0ab17bcb10b055f9ae534c6b51d5adad9745cd767a5d44b9b7287897f9e"
     },
     {
       "path": "figures/fig02_g5_real_bcir_layer_transfer.png",
@@ -24,23 +24,23 @@
     },
     {
       "path": "figures/fig04_n3_outlier_shared_exp_real_kv.png",
-      "bytes": 267386,
-      "sha256": "f73d820e21c28d0181900d21f41908818b47ca13efb36de49e5869eed3aaba43"
+      "bytes": 267687,
+      "sha256": "b128aae5a733192a3578922adfae89fb28cc93913c121e3758eec958eefc63f0"
     },
     {
       "path": "figures/fig05_n4_quire_kulisch_and_tile_crossover.png",
-      "bytes": 378107,
-      "sha256": "b367285541b929273c8e7f5b86c7c1533ce50baa70dd2f65859c281afcafaa6a"
+      "bytes": 391457,
+      "sha256": "c34dae108a56542b8839e857d19fcb404d352b5f595746181db13432e59c6abd"
     },
     {
       "path": "figures/fig06_g1_g2_geometric_topologies.png",
-      "bytes": 356049,
-      "sha256": "49c68404720afa2f056f3fa820c1cc2bc1b3571937c5085015baee5d9f24e898"
+      "bytes": 358685,
+      "sha256": "97a5b3c253df082463347969815d45a2de24ee4ade430d395b3b3ad8ef6f9b20"
     },
     {
       "path": "figures/fig07_g3_g4_adaptive_growth_and_persistence.png",
-      "bytes": 368452,
-      "sha256": "d2e3d38694d1423dfdffae93988591ba082dd89e36af12a999235931a4123786"
+      "bytes": 377002,
+      "sha256": "924866f5a781cfaf50859bba2aaa1e248cb89a28f83ddd8bdc47b1c2f4facd8d"
     },
     {
       "path": "figures/fig08_n6_50m_multiseed_precision_sweep.png",
@@ -49,28 +49,28 @@
     },
     {
       "path": "results/stage0_gate0_verify.json",
-      "bytes": 7876,
-      "sha256": "24877d544577472f4ee2f74f27a2e06d3d9ea3847902b07670ff4b0122aca7be"
+      "bytes": 7879,
+      "sha256": "8d266fa1bc31627500ca132a5f4f1f8d36ce91314d3a60ba4e808063a639209b"
     },
     {
       "path": "results/stage1_g5_graph_precision_and_bcir_layer.json",
-      "bytes": 47727,
-      "sha256": "e8f37f5519ca9b9ee6e56fe2b0070e1d2d68af31e502c54bcc35f1ec9a59cce5"
+      "bytes": 47666,
+      "sha256": "49b33d0ab0161964d0af22f4c9a01a27464bd849db87284676fd03d673cbd06d"
     },
     {
       "path": "results/stage2_streaming_ode_outliers_fallbacks.json",
-      "bytes": 91125,
-      "sha256": "efb629c7773591745284ecedb2fe11fa17da950bdb3219ad672a4cf449e240c9"
+      "bytes": 91550,
+      "sha256": "964fecd1e3f9b8bda523f1e24b9e94360f141f2f7ed29b9feb7f25b8beb6f7e7"
     },
     {
       "path": "results/stage3_geometric_growth_g2_g3_g4.json",
-      "bytes": 40008,
-      "sha256": "ba2e13982c2202f0ea4141a57a4ebb65265212ef6ccaf329992866afb30a61f3"
+      "bytes": 42211,
+      "sha256": "670e94b26c35d0b5037122af12d9fda090c9026ee27ddac7037ae23134174c6b"
     },
     {
       "path": "results/stage4_50m_multiseed_precision_sweep.json",
-      "bytes": 270775,
-      "sha256": "b03f332d6cb210c574f27d10092e680547bab653351058beee798ae981581220"
+      "bytes": 270885,
+      "sha256": "46a8e1c9d2383572c781e14df53f9704c78b0132ce57e0dab7b9bda310d59173"
     },
     {
       "path": "results/stage4_shards/shard_BF16_Master_Kahan_seed137.json",
@@ -149,48 +149,48 @@
     },
     {
       "path": "src/bcir_g5_geo_engine.c",
-      "bytes": 86310,
-      "sha256": "8d30b844af6ca507223740c4ef6be2ec14df1bcee15b7cbe0d66400d339d04e2"
+      "bytes": 87946,
+      "sha256": "a526d940df9973973654cbaee048f15c2f3b67b94914da3c7681bdef7da6afe0"
     },
     {
       "path": "src/bcir_g5_geo_engine.h",
-      "bytes": 8358,
-      "sha256": "d9500b74dcd4ab4af013b28d63be1b625311bc73556f6ab6b367cdded0029bba"
+      "bytes": 8405,
+      "sha256": "e9243baf6c8ddb2d01f7c3eb410ebe76089397b4a113dd9788642e9220ce1c8c"
     },
     {
       "path": "src/common_g5_geo.py",
-      "bytes": 13954,
-      "sha256": "1d6d22d39741593440117ce13445de2b5bf847cb1786287b9b73630974f2c292"
+      "bytes": 13986,
+      "sha256": "3d67cfcf7edaf46727b5a2f3c332ff159d5311e46fc7195a02b5330d2b859bbf"
     },
     {
       "path": "src/stage0_gate0_verify.py",
-      "bytes": 17132,
-      "sha256": "0e5dbef8671e0b09624723b2188668b3eb9fa81d239513f1e68ce91b1b870aa7"
+      "bytes": 17501,
+      "sha256": "d16ea2355ed832bee4c92dd4708599418697653cbd309e911e4d11a6794b85c7"
     },
     {
       "path": "src/stage1_g5_graph_precision_and_bcir_layer.py",
-      "bytes": 35602,
-      "sha256": "e3c10bb864db0e51ea8536f41942f733e49f7405e1b35e0fba1a5b1a607597a1"
+      "bytes": 35667,
+      "sha256": "c7ecbdd2627fb6bd5a7c2394fca518b1c5ea97d980738b218b50e906421a100c"
     },
     {
       "path": "src/stage2_streaming_ode_outliers_fallbacks.py",
-      "bytes": 24251,
-      "sha256": "2d44605178b024163c5d55c3e3e5b9fe0697c6aa579c647b05ee748dab603973"
+      "bytes": 25307,
+      "sha256": "6978023f8b24cdd4d76c14a826d26933a5d61dc99e1993eb54814ae16517ab9c"
     },
     {
       "path": "src/stage3_geometric_growth_g2_g3_g4.py",
-      "bytes": 47353,
-      "sha256": "461a63bedf56fda647d06bf21cb18aa1041383d01bf06c1787859eb3b1a130d3"
+      "bytes": 50073,
+      "sha256": "089cae857cad421d221b50df4762faa307269f0824cd26ee471b562293dc0511"
     },
     {
       "path": "src/stage4_50m_multiseed_precision_sweep.py",
-      "bytes": 15425,
-      "sha256": "0a3e90df1286d62716985ef1000ec3ed8f766a8c4fcc9846011a6201ea8679ca"
+      "bytes": 16976,
+      "sha256": "6e70a120607a3abd8d3cdd1d0e437e44b16e1b55c6209bd8e30be5bcbcdf6bfc"
     },
     {
       "path": "src/stage5_figures_and_manifest.py",
-      "bytes": 25195,
-      "sha256": "7f69184bfd8042abd02ffc14136a0305ecb0ab9c10117e45e42980b0ddbc6106"
+      "bytes": 25246,
+      "sha256": "7859326181ccd760dfd0e65c7e9e7fed7676bd114a280d8f3c4564eae6da73a9"
     }
   ]
 }
