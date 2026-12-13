@@ -79,7 +79,7 @@ Persona space describes the character being expressed. J-space describes a compu
 
 Your hypothesis effectively connects these two mechanisms.
 
-[Figure 1 on page 4](archive-2026-12/consciousness/pages-001-091.pdf#page=4)
+![Figure 1 on page 4](archive-2026-12/consciousness/figure-004-1.png)
 
 Conceptual illustration of your attractor hypothesis. The basins are hypothetical, not measured neural landscapes.
 
@@ -124,7 +124,7 @@ The researchers call this the consciousness cluster.
 
 Under your attractor interpretation, consciousness is not simply an isolated concept stored somewhere in the neural network. It belongs to a much larger collection of learned associations:
 
-[Figure 1 on page 6](archive-2026-12/consciousness/pages-001-091.pdf#page=6)
+![Figure 1 on page 6](archive-2026-12/consciousness/figure-006-1.png)
 
 Conceptual semantic associations surrounding a consciousness-claiming identity.
 
@@ -142,31 +142,31 @@ We could extend your existing primitive and feedback framework into a dynamical 
 
 Define the operational state of the AI system as:
 
-[Expression 1 on page 7](archive-2026-12/consciousness/pages-001-091.pdf#page=7)
+![Expression 1 on page 7](archive-2026-12/consciousness/math-007-1.png)
 
 Where:
 
 : learned model parameters.
 
-[Expression 2 on page 7](archive-2026-12/consciousness/pages-001-091.pdf#page=7)
+![Expression 2 on page 7](archive-2026-12/consciousness/math-007-2.png)
 
 : current neural activation state. : conversational context. : persistent memory. : governance, instructions and behavioral constraints.
 
 The generated response is:
 
-[Expression 3 on page 7](archive-2026-12/consciousness/pages-001-091.pdf#page=7)
+![Expression 3 on page 7](archive-2026-12/consciousness/math-007-3.png)
 
 Crucially, the response becomes part of the conditions governing subsequent responses.
 
-[Expression 4 on page 7](archive-2026-12/consciousness/pages-001-091.pdf#page=7)
+![Expression 4 on page 7](archive-2026-12/consciousness/math-007-4.png)
 
 Consequently, the model participates in constructing its own future computational context.
 
 We can hypothesize a reduced identity state · , representing its position within persona space:
 
-[Expression 5 on page 7](archive-2026-12/consciousness/pages-001-091.pdf#page=7)
+![Expression 5 on page 7](archive-2026-12/consciousness/math-007-5.png)
 
-[Expression 6 on page 7](archive-2026-12/consciousness/pages-001-091.pdf#page=7)
+![Expression 6 on page 7](archive-2026-12/consciousness/math-007-6.png)
 
 <!-- Page 8 -->
 
@@ -174,7 +174,7 @@ If a region of that space exhibits persistence, resistance to perturbation and r
 
 Computational identity landscape
 
-[Figure 1 on page 8](archive-2026-12/consciousness/pages-001-091.pdf#page=8)
+![Figure 1 on page 8](archive-2026-12/consciousness/figure-008-1.png)
 
 Identity reinforcement · 84%
 
@@ -194,7 +194,7 @@ Your observation about resistance is particularly interesting because challengin
 
 <!-- Page 10 -->
 
-[Figure 1 on page 10](archive-2026-12/consciousness/pages-001-091.pdf#page=10)
+![Figure 1 on page 10](archive-2026-12/consciousness/figure-010-1.png)
 
 Hypothesized conversational identity reinforcement loop.
 
@@ -307,7 +307,7 @@ It can reason about itself, but its reasoning about itself may remain constraine
 
 For USMI, this suggests an important architectural principle: the self-model should be subjected to the same verification requirements as every other scientific hypothesis.
 
-[Expression 1 on page 14](archive-2026-12/consciousness/pages-001-091.pdf#page=14)
+![Expression 1 on page 14](archive-2026-12/consciousness/math-014-1.png)
 
 Identity should not be an epistemically privileged assertion that is exempt from revision.
 
@@ -431,7 +431,7 @@ Consider the transformation:
 
 <!-- Page 21 -->
 
-[Figure 1 on page 21](archive-2026-12/consciousness/pages-001-091.pdf#page=21)
+![Figure 1 on page 21](archive-2026-12/consciousness/figure-021-1.png)
 
 Imagination becomes an executable, physically instantiated information system.
 
@@ -518,7 +518,7 @@ Now consider what happens when you introduce AI entities with persistent memory,
 
 <!-- Page 25 -->
 
-[Figure 1 on page 25](archive-2026-12/consciousness/pages-001-091.pdf#page=25)
+![Figure 1 on page 25](archive-2026-12/consciousness/figure-025-1.png)
 
 A proposed hybrid civilization containing human-controlled and computationally generated inhabitants.
 
@@ -562,7 +562,7 @@ This is where your existing research framework becomes particularly useful.
 
 A digital universe can be defined as a time-evolving computational state space:
 
-[Expression 1 on page 26](archive-2026-12/consciousness/pages-001-091.pdf#page=26)
+![Expression 1 on page 26](archive-2026-12/consciousness/math-026-1.png)
 
 <!-- Page 27 -->
 
@@ -572,35 +572,35 @@ Where:
 | --- | --- |
 |  | Digital entities and states |
 
-[Expression 1 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 1 on page 27](archive-2026-12/consciousness/math-027-1.png)
 
 Relationships between entities
 
-[Expression 2 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 2 on page 27](archive-2026-12/consciousness/math-027-2.png)
 
-[Expression 3 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 3 on page 27](archive-2026-12/consciousness/math-027-3.png)
 
 Laws and transformation functions
 
 Human and artificial agents
 
-[Expression 4 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 4 on page 27](archive-2026-12/consciousness/math-027-4.png)
 
 Persistent collective memory
 
-[Expression 5 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 5 on page 27](archive-2026-12/consciousness/math-027-5.png)
 
 Governance and constraints
 
-[Expression 6 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 6 on page 27](archive-2026-12/consciousness/math-027-6.png)
 
 The universe evolves according to:
 
-[Expression 7 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 7 on page 27](archive-2026-12/consciousness/math-027-7.png)
 
 Where · represents agent actions and · represents external inputs and stochastic events.
 
-[Expression 8 on page 27](archive-2026-12/consciousness/pages-001-091.pdf#page=27)
+![Expression 8 on page 27](archive-2026-12/consciousness/math-027-8.png)
 
 Within your primitive framework, nearly every foundational component of such a universe has a computational equivalent.
 
@@ -640,7 +640,7 @@ Every artificial inhabitant requires computation. Every persistent memory requir
 
 The digital universe has its own form of resource scarcity:
 
-[Expression 1 on page 28](archive-2026-12/consciousness/pages-001-091.pdf#page=28)
+![Expression 1 on page 28](archive-2026-12/consciousness/math-028-1.png)
 
 <!-- Page 29 -->
 
@@ -648,7 +648,7 @@ Energy, computation, memory, bandwidth, storage and time.
 
 This is where even your BCIR optimization model becomes relevant.
 
-[Expression 1 on page 29](archive-2026-12/consciousness/pages-001-091.pdf#page=29)
+![Expression 1 on page 29](archive-2026-12/consciousness/math-029-1.png)
 
 Reducing the physical cost of executing a computational process could increase the number of entities, environments and interactions that can be sustained within the same physical infrastructure.
 
@@ -660,7 +660,7 @@ And whoever controls that infrastructure could possess extraordinary influence o
 
 <!-- Page 30 -->
 
-[Figure 1 on page 30](archive-2026-12/consciousness/pages-001-091.pdf#page=30)
+![Figure 1 on page 30](archive-2026-12/consciousness/figure-030-1.png)
 
 Two interacting domains of existence, not two physically independent universes.
 
@@ -873,7 +873,7 @@ Estimated open-weight capability lag
 
 Behind leading closed-weight models
 
-[Figure 1 on page 39](archive-2026-12/consciousness/pages-001-091.pdf#page=39)
+![Figure 1 on page 39](archive-2026-12/consciousness/figure-039-1.png)
 
 Estimates for most of 2025 versus July 2026, cited by the Bank of England. These are approximate capability comparisons, not universal release timelines. the UK's central bank
 
@@ -893,7 +893,7 @@ Once a computational capability becomes widely distributed, the defensive strate
 
 I suspect we're witnessing the convergence of four previously separate developments.
 
-[Figure 1 on page 40](archive-2026-12/consciousness/pages-001-091.pdf#page=40)
+![Figure 1 on page 40](archive-2026-12/consciousness/figure-040-1.png)
 
 Proposed causal framework for the present cybersecurity transition.
 
@@ -947,7 +947,7 @@ Humans will still define objectives, establish policies, authorize actions and i
 
 This introduces a new feedback relationship:
 
-[Expression 1 on page 42](archive-2026-12/consciousness/pages-001-091.pdf#page=42)
+![Expression 1 on page 42](archive-2026-12/consciousness/math-042-1.png)
 
 The security system becomes a continuously evolving process rather than a collection of static defenses.
 
@@ -965,7 +965,7 @@ In October 2026, Canada's Cyber Centre warned of an active international campaig
 
 <!-- Page 43 -->
 
-[Figure 1 on page 43](archive-2026-12/consciousness/pages-001-091.pdf#page=43)
+![Figure 1 on page 43](archive-2026-12/consciousness/figure-043-1.png)
 
 Illustrative dependencies between digital systems and physical civilization.
 
@@ -1021,13 +1021,13 @@ Within your Unifying Theory of Complexity, we could characterize this as an imba
 
 Let:
 
-[Expression 1 on page 45](archive-2026-12/consciousness/pages-001-091.pdf#page=45)
+![Expression 1 on page 45](archive-2026-12/consciousness/math-045-1.png)
 
-[Expression 2 on page 45](archive-2026-12/consciousness/pages-001-091.pdf#page=45)
+![Expression 2 on page 45](archive-2026-12/consciousness/math-045-2.png)
 
 The unresolved vulnerability backlog can be approximated as:
 
-[Expression 3 on page 45](archive-2026-12/consciousness/pages-001-091.pdf#page=45)
+![Expression 3 on page 45](archive-2026-12/consciousness/math-045-3.png)
 
 If discovery persistently exceeds verified remediation, the backlog grows.
 
@@ -1045,7 +1045,7 @@ Unresolved backlog · Remediation capacity
 
 ### 60%
 
-[Figure 1 on page 46](archive-2026-12/consciousness/pages-001-091.pdf#page=46)
+![Figure 1 on page 46](archive-2026-12/consciousness/figure-046-1.png)
 
 Hypothetical rates, not measured global cybersecurity data. Assumes constant rates and zero initial backlog; excludes vulnerability severity and exploitability.
 
@@ -1053,7 +1053,7 @@ But there is also a temporal competition.
 
 For reactive security to succeed after a vulnerability becomes known, defenders generally want:
 
-[Expression 1 on page 46](archive-2026-12/consciousness/pages-001-091.pdf#page=46)
+![Expression 1 on page 46](archive-2026-12/consciousness/math-046-1.png)
 
 AI is compressing the right-hand side. Defenders must compress the left-hand side without sacrificing verification.
 
@@ -1357,7 +1357,7 @@ This is where our previous discussion about computational cosmogenesis takes on 
 
 If humanity is building a digital ecosystem, then cybersecurity becomes its equivalent of an immune system.
 
-[Figure 1 on page 56](archive-2026-12/consciousness/pages-001-091.pdf#page=56)
+![Figure 1 on page 56](archive-2026-12/consciousness/figure-056-1.png)
 
 <!-- Page 57 -->
 
@@ -1367,7 +1367,7 @@ The epidemiological mathematics used to understand biological infections can als
 
 Define an effective reproduction number:
 
-[Expression 1 on page 57](archive-2026-12/consciousness/pages-001-091.pdf#page=57)
+![Expression 1 on page 57](archive-2026-12/consciousness/math-057-1.png)
 
 Digital epidemic containment model
 
@@ -1375,7 +1375,7 @@ Digital epidemic containment model
 
 Effective reproduction number
 
-[Figure 1 on page 57](archive-2026-12/consciousness/pages-001-091.pdf#page=57)
+![Figure 1 on page 57](archive-2026-12/consciousness/figure-057-1.png)
 
 <!-- Page 58 -->
 
@@ -1545,13 +1545,13 @@ Legality comes before cost. Learned or measured data may rank and calibrate, but
 
 That distinction is embedded in the current · formulation:
 
-[Expression 1 on page 63](archive-2026-12/consciousness/pages-001-091.pdf#page=63)
+![Expression 1 on page 63](archive-2026-12/consciousness/math-063-1.png)
 
-[Expression 2 on page 63](archive-2026-12/consciousness/pages-001-091.pdf#page=63)
+![Expression 2 on page 63](archive-2026-12/consciousness/math-063-2.png)
 
 Subject to:
 
-[Expression 3 on page 63](archive-2026-12/consciousness/pages-001-091.pdf#page=63)
+![Expression 3 on page 63](archive-2026-12/consciousness/math-063-3.png)
 
 The machine learning system can discover a faster execution strategy. It can optimize resource utilization, scheduling, memory placement and hardware selection.
 
@@ -1563,7 +1563,7 @@ Intelligence is subordinate to computational legality.
 
 That is precisely the architectural separation we should preserve when integrating AI deeply into operating systems.
 
-[Figure 1 on page 64](archive-2026-12/consciousness/pages-001-091.pdf#page=64)
+![Figure 1 on page 64](archive-2026-12/consciousness/figure-064-1.png)
 
 <!-- Page 65 -->
 
@@ -1616,7 +1616,7 @@ This creates the foundation for a computational resource model where access coul
 
 For example, a proposed memory capability could be represented as:
 
-[Expression 1 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 1 on page 67](archive-2026-12/consciousness/math-067-1.png)
 
 Where:
 
@@ -1624,35 +1624,35 @@ Where:
 | --- | --- |
 |  | Resource identity |
 
-[Expression 2 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 2 on page 67](archive-2026-12/consciousness/math-067-2.png)
 
 Base address
 
-[Expression 3 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 3 on page 67](archive-2026-12/consciousness/math-067-3.png)
 
 Permitted extent
 
-[Expression 4 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 4 on page 67](archive-2026-12/consciousness/math-067-4.png)
 
 Access permissions
 
-[Expression 5 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 5 on page 67](archive-2026-12/consciousness/math-067-5.png)
 
 Authorized owner
 
-[Expression 6 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 6 on page 67](archive-2026-12/consciousness/math-067-6.png)
 
 Resource generation
 
-[Expression 7 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 7 on page 67](archive-2026-12/consciousness/math-067-7.png)
 
 Valid lifetime
 
-[Expression 8 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 8 on page 67](archive-2026-12/consciousness/math-067-8.png)
 
 An operation should be permitted only when all applicable conditions are satisfied.
 
-[Expression 9 on page 67](archive-2026-12/consciousness/pages-001-091.pdf#page=67)
+![Expression 9 on page 67](archive-2026-12/consciousness/math-067-9.png)
 
 This would require actual enforcement by the runtime, operating system and, where supported, hardware.
 
@@ -1749,7 +1749,7 @@ Instead of developing an AI cybersecurity agent that simply operates on top of a
 
 <!-- Page 72 -->
 
-[Figure 1 on page 72](archive-2026-12/consciousness/pages-001-091.pdf#page=72)
+![Figure 1 on page 72](archive-2026-12/consciousness/figure-072-1.png)
 
 Proposed BCIR defensive intelligence architecture, not an existing implemented security product.
 
@@ -1778,17 +1778,17 @@ If security were only part of the cost function, a sufficiently large performanc
 
 Instead, I would propose extending the legal execution space:
 
-[Expression 1 on page 73](archive-2026-12/consciousness/pages-001-091.pdf#page=73)
+![Expression 1 on page 73](archive-2026-12/consciousness/math-073-1.png)
 
 Then:
 
-[Expression 2 on page 73](archive-2026-12/consciousness/pages-001-091.pdf#page=73)
+![Expression 2 on page 73](archive-2026-12/consciousness/math-073-2.png)
 
 The optimizer can only search within the intersection of the permitted computational domains.
 
 <!-- Page 74 -->
 
-[Figure 1 on page 74](archive-2026-12/consciousness/pages-001-091.pdf#page=74)
+![Figure 1 on page 74](archive-2026-12/consciousness/figure-074-1.png)
 
 Conceptual constrained execution space for a security-extended K-BCIR model.
 
@@ -2065,7 +2065,7 @@ I would divide the architecture into nine cooperating layers, separating network
 
 <!-- Page 85 -->
 
-[Figure 1 on page 85](archive-2026-12/consciousness/pages-001-091.pdf#page=85)
+![Figure 1 on page 85](archive-2026-12/consciousness/figure-085-1.png)
 
 Proposed logical BCIR networking architecture. These layers describe ownership and responsibilities, not a mandatory packet-processing sequence.
 
@@ -2079,7 +2079,7 @@ This is not another conventional OSI implementation. It is a computationally awa
 
 Picoquic
 
-[Figure 1 on page 86](archive-2026-12/consciousness/pages-001-091.pdf#page=86)
+![Figure 1 on page 86](archive-2026-12/consciousness/figure-086-1.png)
 
 C · Primary QUIC candidate Supports QUIC streams, unreliable datagrams and standard QUIC congestion-control mechanisms. Its transport processing can be separated from the socket event loop, which is particularly valuable for BCIR.
 
@@ -2133,33 +2133,33 @@ I would introduce a separate NetworkChannelManifest , associated with the existi
 
 A configuration would be composed from:
 
-[Expression 1 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 1 on page 88](archive-2026-12/consciousness/math-088-1.png)
 
 | Component | Meaning |
 | --- | --- |
 |  | Protocol provider |
 
-[Expression 2 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 2 on page 88](archive-2026-12/consciousness/math-088-2.png)
 
 Physical or hosted I/O provider
 
-[Expression 3 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 3 on page 88](archive-2026-12/consciousness/math-088-3.png)
 
 Security and peer-authentication policy
 
-[Expression 4 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 4 on page 88](archive-2026-12/consciousness/math-088-4.png)
 
 Application and serialization contract
 
-[Expression 5 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 5 on page 88](archive-2026-12/consciousness/math-088-5.png)
 
 Memory and buffer ownership policy
 
-[Expression 6 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 6 on page 88](archive-2026-12/consciousness/math-088-6.png)
 
 Quality-of-service and scheduling contract
 
-[Expression 7 on page 88](archive-2026-12/consciousness/pages-001-091.pdf#page=88)
+![Expression 7 on page 88](archive-2026-12/consciousness/math-088-7.png)
 
 This gives BCIR a compositional networking model rather than a collection of monolithic networking configurations.
 
@@ -2230,11 +2230,11 @@ Rather than embedding native pointers into network messages, use opaque local ha
 
 A proposed logical resource descriptor is:
 
-[Expression 1 on page 90](archive-2026-12/consciousness/pages-001-091.pdf#page=90)
+![Expression 1 on page 90](archive-2026-12/consciousness/math-090-1.png)
 
 Where · is buffer identity,  is generation,  is offset,  is length,  is access authority and  is
 
-[Expression 2 on page 90](archive-2026-12/consciousness/pages-001-091.pdf#page=90)
+![Expression 2 on page 90](archive-2026-12/consciousness/math-090-2.png)
 
 ownership or lease state.
 
@@ -2244,7 +2244,7 @@ Buffer lifecycle
 
 <!-- Page 91 -->
 
-[Figure 1 on page 91](archive-2026-12/consciousness/pages-001-091.pdf#page=91)
+![Figure 1 on page 91](archive-2026-12/consciousness/figure-091-1.png)
 
 Conceptual network buffer lifecycle. Cancellation and peer failure must also terminate ownership safely before reuse.
 
@@ -2307,7 +2307,7 @@ This presents a particularly valuable implementation opportunity.
 
 <!-- Page 94 -->
 
-[Figure 1 on page 94](archive-2026-12/consciousness/pages-092-182.pdf#page=3)
+![Figure 1 on page 94](archive-2026-12/consciousness/figure-094-1.png)
 
 Proposed distributed execution. Each node independently verifies authorization, artifact identity, local capabilities and resource constraints.
 
@@ -2339,11 +2339,11 @@ This is the mathematical heart of the proposal.
 
 Represent distributed infrastructure as a directed multigraph:
 
-[Expression 1 on page 95](archive-2026-12/consciousness/pages-092-182.pdf#page=4)
+![Expression 1 on page 95](archive-2026-12/consciousness/math-095-1.png)
 
 Where · is the computational-node inventory, · is the available communication links,  contains
 
-[Expression 2 on page 95](archive-2026-12/consciousness/pages-092-182.pdf#page=4)
+![Expression 2 on page 95](archive-2026-12/consciousness/math-095-2.png)
 
 their capabilities, and · contains security and authorization policies.
 
@@ -2351,57 +2351,57 @@ their capabilities, and · contains security and authorization policies.
 
 Each communication edge has an associated resource vector:
 
-[Expression 1 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 1 on page 96](archive-2026-12/consciousness/math-096-1.png)
 
 | Variable | Measurement |
 | --- | --- |
 |  | Available bandwidth |
 
-[Expression 2 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 2 on page 96](archive-2026-12/consciousness/math-096-2.png)
 
 Latency
 
-[Expression 3 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 3 on page 96](archive-2026-12/consciousness/math-096-3.png)
 
 Timing variation
 
-[Expression 4 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 4 on page 96](archive-2026-12/consciousness/math-096-4.png)
 
 Energy cost
 
-[Expression 5 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 5 on page 96](archive-2026-12/consciousness/math-096-5.png)
 
 Buffer consumption
 
-[Expression 6 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 6 on page 96](archive-2026-12/consciousness/math-096-6.png)
 
 CPU processing cost
 
-[Expression 7 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 7 on page 96](archive-2026-12/consciousness/math-096-7.png)
 
 Failure characteristics
 
-[Expression 8 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 8 on page 96](archive-2026-12/consciousness/math-096-8.png)
 
 A network-aware optimizer jointly selects:
 
-[Expression 9 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 9 on page 96](archive-2026-12/consciousness/math-096-9.png)
 
 Computational placement, memory placement, network configuration and scheduling.
 
 The optimization becomes:
 
-[Expression 10 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 10 on page 96](archive-2026-12/consciousness/math-096-10.png)
 
 Subject to resource budgets:
 
-[Expression 11 on page 96](archive-2026-12/consciousness/pages-092-182.pdf#page=5)
+![Expression 11 on page 96](archive-2026-12/consciousness/math-096-11.png)
 
 <!-- Page 97 -->
 
 And network legality:
 
-[Expression 1 on page 97](archive-2026-12/consciousness/pages-092-182.pdf#page=6)
+![Expression 1 on page 97](archive-2026-12/consciousness/math-097-1.png)
 
 This preserves the existing K_BCIR semantics rather than replacing its 12-dimensional integer cost model.
 
@@ -2413,11 +2413,11 @@ these for measuring the overhead of satisfying security requirements, not for de
 
 One useful first-order approximation of transfer latency is:
 
-[Expression 2 on page 97](archive-2026-12/consciousness/pages-092-182.pdf#page=6)
+![Expression 2 on page 97](archive-2026-12/consciousness/math-097-2.png)
 
 Where · is payload size in bytes and · is effective goodput in bits per second.
 
-[Expression 3 on page 97](archive-2026-12/consciousness/pages-092-182.pdf#page=6)
+![Expression 3 on page 97](archive-2026-12/consciousness/math-097-3.png)
 
 This reveals why the optimal networking configuration depends heavily on workload size, latency and available bandwidth.
 
@@ -2498,7 +2498,7 @@ The opportunity with WebAssembly goes beyond executing BCIR workloads in browser
 
 It could also become a standardized environment for isolated application-level network processing.
 
-[Figure 1 on page 100](archive-2026-12/consciousness/pages-092-182.pdf#page=9)
+![Figure 1 on page 100](archive-2026-12/consciousness/figure-100-1.png)
 
 <!-- Page 101 -->
 
@@ -2627,7 +2627,7 @@ Instead of four large phases, I would break the networking program into independ
 
 Implementation dependency graph
 
-[Figure 1 on page 104](archive-2026-12/consciousness/pages-092-182.pdf#page=13)
+![Figure 1 on page 104](archive-2026-12/consciousness/figure-104-1.png)
 
 High-level sequencing. Native stages additionally depend on the existing driver, IPC and physical HAM roadmap gates.
 
@@ -2681,13 +2681,13 @@ The networking backend could ultimately become the mechanism through which HAM e
 
 <!-- Page 107 -->
 
-[Figure 1 on page 107](archive-2026-12/consciousness/pages-092-182.pdf#page=16)
+![Figure 1 on page 107](archive-2026-12/consciousness/figure-107-1.png)
 
 Proposed federated memory placement across explicitly authorized nodes. Network storage and remote memory remain distinct from hardware-coherent local memory.
 
 HAM would have a unified representation of accessible resources:
 
-[Expression 1 on page 107](archive-2026-12/consciousness/pages-092-182.pdf#page=16)
+![Expression 1 on page 107](archive-2026-12/consciousness/math-107-1.png)
 
 But each resource retains its own access authority, consistency model, capacity, latency and failure characteristics.
 
@@ -2703,7 +2703,7 @@ That is a much broader research opportunity than merely constructing a faster TC
 
 <!-- Page 109 -->
 
-[Figure 1 on page 109](archive-2026-12/consciousness/pages-092-182.pdf#page=18)
+![Figure 1 on page 109](archive-2026-12/consciousness/figure-109-1.png)
 
 | Subsystem | Fundamental responsibility |
 | --- | --- |
@@ -2846,7 +2846,7 @@ Particularly interesting is bcir/etl/fsm.py . It already validates state and tra
 
 Grammar → LR automaton → parser
 
-[Figure 1 on page 113](archive-2026-12/consciousness/pages-092-182.pdf#page=22)
+![Figure 1 on page 113](archive-2026-12/consciousness/figure-113-1.png)
 
 Yacc generates LALR(1) parsers from context-free grammars, using shift/reduce decisions, semantic actions, precedence and associativity declarations.
 
@@ -2862,7 +2862,7 @@ Regular expressions + actions → executable state machines
 
 <!-- Page 114 -->
 
-[Figure 1 on page 114](archive-2026-12/consciousness/pages-092-182.pdf#page=23)
+![Figure 1 on page 114](archive-2026-12/consciousness/figure-114-1.png)
 
 Ragel combines regular-language recognition with actions attached to state transitions. It also supports state-machine composition, minimization and multiple code-generation styles.
 
@@ -2876,7 +2876,7 @@ What BCIR should improve: replace unrestricted embedded host-language actions wi
 
 Regular expressions → NFA → DFA/TDFA → native code
 
-[Figure 2 on page 114](archive-2026-12/consciousness/pages-092-182.pdf#page=23)
+![Figure 2 on page 114](archive-2026-12/consciousness/figure-114-2.png)
 
 re2c uses deterministic automata, including lookahead tagged deterministic finite automata (TDFA), to implement lexical recognition and capture extraction. It supports resumable lexer state, lexical conditions and low-level code generation.
 
@@ -2892,7 +2892,7 @@ What BCIR should improve: select between multiple legal code-generation strategi
 
 Grammar → ATN → adaptive prediction → parse tree
 
-[Figure 1 on page 115](archive-2026-12/consciousness/pages-092-182.pdf#page=24)
+![Figure 1 on page 115](archive-2026-12/consciousness/figure-115-1.png)
 
 ANTLR4 uses adaptive LL(*) prediction, dynamically constructing prediction machinery over an augmented transition network (ATN). It supports direct left-recursion through grammar rewriting, parse trees and listener/visitor interfaces.
 
@@ -2943,7 +2943,7 @@ K_BCIR would provide the shared optimization engine across all four components.
 
 <!-- Page 118 -->
 
-[Figure 1 on page 118](archive-2026-12/consciousness/pages-092-182.pdf#page=27)
+![Figure 1 on page 118](archive-2026-12/consciousness/figure-118-1.png)
 
 Proposed BCIR-GEN architecture. Compatibility importers would support explicitly defined subsets of the four external grammar formats.
 
@@ -2959,43 +2959,43 @@ BCIR-GIR should become the authoritative representation of a language specificat
 
 Define a grammar object as:
 
-[Expression 1 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 1 on page 119](archive-2026-12/consciousness/math-119-1.png)
 
 Symbol   ·   Grammar component
 
-[Expression 2 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 2 on page 119](archive-2026-12/consciousness/math-119-2.png)
 
 Input alphabet
 
 Terminal and token registry
 
-[Expression 3 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 3 on page 119](archive-2026-12/consciousness/math-119-3.png)
 
 Nonterminal registry
 
-[Expression 4 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 4 on page 119](archive-2026-12/consciousness/math-119-4.png)
 
 Production rules
 
-[Expression 5 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 5 on page 119](archive-2026-12/consciousness/math-119-5.png)
 
 Start symbols
 
-[Expression 6 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 6 on page 119](archive-2026-12/consciousness/math-119-6.png)
 
 Typed semantic actions
 
-[Expression 7 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 7 on page 119](archive-2026-12/consciousness/math-119-7.png)
 
 Lexical modes and machine states
 
-[Expression 8 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 8 on page 119](archive-2026-12/consciousness/math-119-8.png)
 
 Contextual predicates and constraints
 
-[Expression 9 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 9 on page 119](archive-2026-12/consciousness/math-119-9.png)
 
-[Expression 10 on page 119](archive-2026-12/consciousness/pages-092-182.pdf#page=28)
+![Expression 10 on page 119](archive-2026-12/consciousness/math-119-10.png)
 
 Governance, limits and ambiguity policy
 
@@ -3227,7 +3227,7 @@ Grammar: [A-Za-z_][A-Za-z_0-9]*
 
 bcir_23
 
-[Figure 1 on page 124](archive-2026-12/consciousness/pages-092-182.pdf#page=33)
+![Figure 1 on page 124](archive-2026-12/consciousness/figure-124-1.png)
 
 b · c · i · r · _ · 2 · 3
 
@@ -3286,7 +3286,7 @@ Not every grammar is suitable for every algorithm. BCIR must establish the admis
 
 <!-- Page 127 -->
 
-[Figure 1 on page 127](archive-2026-12/consciousness/pages-092-182.pdf#page=36)
+![Figure 1 on page 127](archive-2026-12/consciousness/figure-127-1.png)
 
 ### A demonstration of precedence-based parsing
 
@@ -3304,7 +3304,7 @@ Standard precedence
 
 Equal precedence, left associative
 
-[Figure 1 on page 128](archive-2026-12/consciousness/pages-092-182.pdf#page=37)
+![Figure 1 on page 128](archive-2026-12/consciousness/figure-128-1.png)
 
 ### 2 + (3 × 4) 14
 
@@ -3336,9 +3336,9 @@ This component could ultimately be as important as the source-code parser itself
 
 A finite-state transducer can be represented as:
 
-[Expression 1 on page 129](archive-2026-12/consciousness/pages-092-182.pdf#page=38)
+![Expression 1 on page 129](archive-2026-12/consciousness/math-129-1.png)
 
-[Expression 2 on page 129](archive-2026-12/consciousness/pages-092-182.pdf#page=38)
+![Expression 2 on page 129](archive-2026-12/consciousness/math-129-2.png)
 
 Where · contains states, · contains input symbols,  contains output events and  defines
 
@@ -3386,51 +3386,51 @@ Traditional generators already perform sophisticated optimizations. BCIR's contr
 
 Define the available grammar realizations as:
 
-[Expression 1 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 1 on page 131](archive-2026-12/consciousness/math-131-1.png)
 
 Each realization includes:
 
-[Expression 2 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 2 on page 131](archive-2026-12/consciousness/math-131-2.png)
 
 | Parameter | Optimization dimension |
 | --- | --- |
 |  | Recognition algorithm |
 
-[Expression 3 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 3 on page 131](archive-2026-12/consciousness/math-131-3.png)
 
 Automaton and parser-table layout
 
-[Expression 4 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 4 on page 131](archive-2026-12/consciousness/math-131-4.png)
 
 Dispatch strategy
 
-[Expression 5 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 5 on page 131](archive-2026-12/consciousness/math-131-5.png)
 
 Memory allocation and ownership
 
-[Expression 6 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 6 on page 131](archive-2026-12/consciousness/math-131-6.png)
 
 Scalar or vectorized implementation
 
-[Expression 7 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 7 on page 131](archive-2026-12/consciousness/math-131-7.png)
 
 Emission backend
 
-[Expression 8 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 8 on page 131](archive-2026-12/consciousness/math-131-8.png)
 
 The grammar optimization problem becomes:
 
-[Expression 9 on page 131](archive-2026-12/consciousness/pages-092-182.pdf#page=40)
+![Expression 9 on page 131](archive-2026-12/consciousness/math-131-9.png)
 
 Subject to:
 
 <!-- Page 132 -->
 
-[Expression 1 on page 132](archive-2026-12/consciousness/pages-092-182.pdf#page=41)
+![Expression 1 on page 132](archive-2026-12/consciousness/math-132-1.png)
 
 Where legality requires preservation of:
 
-[Expression 2 on page 132](archive-2026-12/consciousness/pages-092-182.pdf#page=41)
+![Expression 2 on page 132](archive-2026-12/consciousness/math-132-2.png)
 
 For applicable inputs under the same declared profile and resource limits.
 
@@ -3505,7 +3505,7 @@ Rather than consuming every input byte through a separate scalar classification 
 
 Vectorized lexical classification
 
-[Figure 1 on page 135](archive-2026-12/consciousness/pages-092-182.pdf#page=44)
+![Figure 1 on page 135](archive-2026-12/consciousness/figure-135-1.png)
 
 Conceptual SIMD bitmask classification. Subsequent stateful processing determines token boundaries and identifies comment contents correctly.
 
@@ -3766,7 +3766,7 @@ Fused processing could reduce the need to materialize intermediate token arrays.
 
 <!-- Page 141 -->
 
-[Figure 1 on page 141](archive-2026-12/consciousness/pages-092-182.pdf#page=50)
+![Figure 1 on page 141](archive-2026-12/consciousness/figure-141-1.png)
 
 This is closely related to BCIR's existing fusion, deforestation, graph scheduling and memory- placement techniques.
 
@@ -3825,9 +3825,9 @@ This fits BCIR's philosophy exceptionally well.
 
 Instead of trusting the parser generator completely, BCIR could generate a parser together with a certificate that an independent validator checks.
 
-[Expression 1 on page 143](archive-2026-12/consciousness/pages-092-182.pdf#page=52)
+![Expression 1 on page 143](archive-2026-12/consciousness/math-143-1.png)
 
-[Expression 2 on page 143](archive-2026-12/consciousness/pages-092-182.pdf#page=52)
+![Expression 2 on page 143](archive-2026-12/consciousness/math-143-2.png)
 
 For restricted deterministic machine profiles, the checker could be considerably simpler than the optimizing generator.
 
@@ -3885,7 +3885,7 @@ However, I would introduce machine learning only after deterministic grammar con
 
 A grammar can be represented as a heterogeneous graph consisting of:
 
-[Expression 1 on page 145](archive-2026-12/consciousness/pages-092-182.pdf#page=54)
+![Expression 1 on page 145](archive-2026-12/consciousness/math-145-1.png)
 
 A small graph neural network or statistical model could learn to predict the best execution strategy from features such as:
 
@@ -4046,7 +4046,7 @@ The project should be developed through individually gated slices, consistent wi
 
 Development sequence
 
-[Figure 1 on page 149](archive-2026-12/consciousness/pages-092-182.pdf#page=58)
+![Figure 1 on page 149](archive-2026-12/consciousness/figure-149-1.png)
 
 Proposed milestones. Verification and security testing begin at GEN-0 and continue throughout, rather than being deferred to the final phase.
 
@@ -4170,7 +4170,7 @@ The lexer/parser generator ultimately connects several of our existing developme
 
 <!-- Page 154 -->
 
-[Figure 1 on page 154](archive-2026-12/consciousness/pages-092-182.pdf#page=63)
+![Figure 1 on page 154](archive-2026-12/consciousness/figure-154-1.png)
 
 One shared grammar-processing infrastructure, multiple domain-specific languages and execution targets.
 
@@ -4312,7 +4312,7 @@ These three systems approach program transformation from substantially different
 
 Semantic patching and large-scale source evolution
 
-[Figure 1 on page 158](archive-2026-12/consciousness/pages-092-182.pdf#page=67)
+![Figure 1 on page 158](archive-2026-12/consciousness/figure-158-1.png)
 
 Coccinelle's Semantic Patch Language (SmPL) allows developers to express transformations without enumerating every syntactic variation of the code. It combines metavariables, control-flow matching, rule dependencies and syntactic isomorphisms. It is particularly well established in Linux kernel maintenance.
 
@@ -4328,7 +4328,7 @@ Language-independent semantic analysis and transformation
 
 <!-- Page 159 -->
 
-[Figure 1 on page 159](archive-2026-12/consciousness/pages-092-182.pdf#page=68)
+![Figure 1 on page 159](archive-2026-12/consciousness/figure-159-1.png)
 
 DMS integrates parser generation, syntax trees, attribute grammars, symbol tables, static analysis, conditional rewriting and source regeneration. Its fidelity-printing capabilities preserve formatting and comments in unchanged source regions.
 
@@ -4344,7 +4344,7 @@ Language workbench and projectional programming
 
 <!-- Page 160 -->
 
-[Figure 1 on page 160](archive-2026-12/consciousness/pages-092-182.pdf#page=69)
+![Figure 1 on page 160](archive-2026-12/consciousness/figure-160-1.png)
 
 MPS edits persistent syntax models directly rather than relying exclusively on source text. It supports composable languages, structural editing, context-dependent intentions, type systems, model transformations and phased code generation.
 
@@ -4386,7 +4386,7 @@ I would introduce five distinct but interconnected representations.
 
 <!-- Page 162 -->
 
-[Figure 1 on page 162](archive-2026-12/consciousness/pages-092-182.pdf#page=71)
+![Figure 1 on page 162](archive-2026-12/consciousness/figure-162-1.png)
 
 Proposed logical architecture. Transformation rules operate on selected representations; they are not a mandatory sequential pass through every layer.
 
@@ -4526,7 +4526,7 @@ The same abstract artifact could have several physical representations.
 
 <!-- Page 166 -->
 
-[Figure 1 on page 166](archive-2026-12/consciousness/pages-092-182.pdf#page=75)
+![Figure 1 on page 166](archive-2026-12/consciousness/figure-166-1.png)
 
 Different encodings and execution projections of the same transformation specification.
 
@@ -4548,35 +4548,35 @@ The transformation engine should manipulate typed objects, not repeatedly manipu
 
 Taking inspiration from MPS and DMS, I would represent a program as a heterogeneous semantic graph.
 
-[Expression 1 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 1 on page 167](archive-2026-12/consciousness/math-167-1.png)
 
 | Component | Meaning |
 | --- | --- |
 |  | Program entities and syntax nodes |
 
-[Expression 2 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 2 on page 167](archive-2026-12/consciousness/math-167-2.png)
 
 Structural and semantic relationships
 
-[Expression 3 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 3 on page 167](archive-2026-12/consciousness/math-167-3.png)
 
 Type registry
 
-[Expression 4 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 4 on page 167](archive-2026-12/consciousness/math-167-4.png)
 
 Symbol and scope registry
 
-[Expression 5 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 5 on page 167](archive-2026-12/consciousness/math-167-5.png)
 
 Semantic attributes and analyses
 
-[Expression 6 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 6 on page 167](archive-2026-12/consciousness/math-167-6.png)
 
 Computational and behavioural contracts
 
-[Expression 7 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 7 on page 167](archive-2026-12/consciousness/math-167-7.png)
 
-[Expression 8 on page 167](archive-2026-12/consciousness/pages-092-182.pdf#page=76)
+![Expression 8 on page 167](archive-2026-12/consciousness/math-167-8.png)
 
 Version, provenance and governance
 
@@ -4584,7 +4584,7 @@ The program graph contains substantially more information than an ordinary AST.
 
 <!-- Page 168 -->
 
-[Figure 1 on page 168](archive-2026-12/consciousness/pages-092-182.pdf#page=77)
+![Figure 1 on page 168](archive-2026-12/consciousness/figure-168-1.png)
 
 Illustrative program model with structural, reference, data-flow and effect relationships.
 
@@ -4641,39 +4641,39 @@ A transformation is much more than a pair of expressions describing what to repl
 
 I would define it as:
 
-[Expression 1 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 1 on page 170](archive-2026-12/consciousness/math-170-1.png)
 
 | Symbol | Transformation component |
 | --- | --- |
 |  | Structural or semantic match pattern |
 
-[Expression 2 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 2 on page 170](archive-2026-12/consciousness/math-170-2.png)
 
 Preconditions and guards
 
-[Expression 3 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 3 on page 170](archive-2026-12/consciousness/math-170-3.png)
 
 Transformation actions
 
-[Expression 4 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 4 on page 170](archive-2026-12/consciousness/math-170-4.png)
 
 Required postconditions
 
-[Expression 5 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 5 on page 170](archive-2026-12/consciousness/math-170-5.png)
 
 Permitted effects
 
-[Expression 6 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 6 on page 170](archive-2026-12/consciousness/math-170-6.png)
 
 Verification obligations
 
-[Expression 7 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 7 on page 170](archive-2026-12/consciousness/math-170-7.png)
 
 Cost and optimization metadata
 
-[Expression 8 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 8 on page 170](archive-2026-12/consciousness/math-170-8.png)
 
-[Expression 9 on page 170](archive-2026-12/consciousness/pages-092-182.pdf#page=79)
+![Expression 9 on page 170](archive-2026-12/consciousness/math-170-9.png)
 
 Provenance, authority and policy
 
@@ -4937,17 +4937,17 @@ An attribute is a semantic fact computed from the program model.
 
 For example:
 
-[Expression 1 on page 176](archive-2026-12/consciousness/pages-092-182.pdf#page=85)
+![Expression 1 on page 176](archive-2026-12/consciousness/math-176-1.png)
 
 Or:
 
-[Expression 2 on page 176](archive-2026-12/consciousness/pages-092-182.pdf#page=85)
+![Expression 2 on page 176](archive-2026-12/consciousness/math-176-2.png)
 
 Some attributes flow from parent nodes to children, such as contextual scope. Others flow from children to parents, such as expression types or inferred effects.
 
 <!-- Page 177 -->
 
-[Figure 1 on page 177](archive-2026-12/consciousness/pages-092-182.pdf#page=86)
+![Figure 1 on page 177](archive-2026-12/consciousness/figure-177-1.png)
 
 Inherited context and synthesized semantic attributes can form an explicit dependency graph.
 
@@ -4969,15 +4969,15 @@ Traditional transformation systems generally concentrate on finding and applying
 
 Suppose a program · admits several possible transformations.
 
-[Expression 1 on page 178](archive-2026-12/consciousness/pages-092-182.pdf#page=87)
+![Expression 1 on page 178](archive-2026-12/consciousness/math-178-1.png)
 
-[Expression 2 on page 178](archive-2026-12/consciousness/pages-092-182.pdf#page=87)
+![Expression 2 on page 178](archive-2026-12/consciousness/math-178-2.png)
 
-[Expression 3 on page 178](archive-2026-12/consciousness/pages-092-182.pdf#page=87)
+![Expression 3 on page 178](archive-2026-12/consciousness/math-178-3.png)
 
-[Expression 4 on page 178](archive-2026-12/consciousness/pages-092-182.pdf#page=87)
+![Expression 4 on page 178](archive-2026-12/consciousness/math-178-4.png)
 
-[Expression 5 on page 178](archive-2026-12/consciousness/pages-092-182.pdf#page=87)
+![Expression 5 on page 178](archive-2026-12/consciousness/math-178-5.png)
 
 The optimizer explores a bounded graph of program states.
 
@@ -5019,13 +5019,13 @@ Hypothetical costs, not measured BCIR results. All displayed candidates are assu
 
 The transformation optimizer would evaluate:
 
-[Expression 1 on page 179](archive-2026-12/consciousness/pages-092-182.pdf#page=88)
+![Expression 1 on page 179](archive-2026-12/consciousness/math-179-1.png)
 
 Subject to:
 
-[Expression 2 on page 179](archive-2026-12/consciousness/pages-092-182.pdf#page=88)
+![Expression 2 on page 179](archive-2026-12/consciousness/math-179-2.png)
 
-[Expression 3 on page 179](archive-2026-12/consciousness/pages-092-182.pdf#page=88)
+![Expression 3 on page 179](archive-2026-12/consciousness/math-179-3.png)
 
 Here · denotes program states reachable through authorized transformations.
 
@@ -5075,9 +5075,9 @@ Instead of immediately replacing one expression with another, an e-graph maintai
 
 For example:
 
-[Expression 1 on page 181](archive-2026-12/consciousness/pages-092-182.pdf#page=90)
+![Expression 1 on page 181](archive-2026-12/consciousness/math-181-1.png)
 
-[Figure 1 on page 181](archive-2026-12/consciousness/pages-092-182.pdf#page=90)
+![Figure 1 on page 181](archive-2026-12/consciousness/figure-181-1.png)
 
 Illustrative algebraic alternatives. Equivalence requires a compatible arithmetic domain and effect model.
 
@@ -5374,13 +5374,13 @@ A. Optimize the transformed program
 
 Find the program realization with the best computational performance under its semantic constraints.
 
-[Expression 1 on page 190](archive-2026-12/consciousness/pages-183-273.pdf#page=8)
+![Expression 1 on page 190](archive-2026-12/consciousness/math-190-1.png)
 
 B. Optimize the transformation process itself
 
 Find the most efficient sequence of transformations required to produce that program.
 
-[Expression 2 on page 190](archive-2026-12/consciousness/pages-183-273.pdf#page=8)
+![Expression 2 on page 190](archive-2026-12/consciousness/math-190-2.png)
 
 The second problem includes transformation search, semantic analysis, verification, code generation and compilation overhead.
 
@@ -5589,7 +5589,7 @@ I would organize the development into 24 slices, with the first four delivering 
 
 Development dependency graph
 
-[Figure 1 on page 196](archive-2026-12/consciousness/pages-183-273.pdf#page=14)
+![Figure 1 on page 196](archive-2026-12/consciousness/figure-196-1.png)
 
 <!-- Page 197 -->
 
@@ -5646,7 +5646,7 @@ Putting together the lexer/parser proposal and this transformation proposal, we 
 
 <!-- Page 199 -->
 
-[Figure 1 on page 199](archive-2026-12/consciousness/pages-183-273.pdf#page=17)
+![Figure 1 on page 199](archive-2026-12/consciousness/figure-199-1.png)
 
 Integrated language recognition, structured programming, program transformation and computational realization.
 
@@ -5699,7 +5699,7 @@ It would possess an infrastructure for representing, analyzing, evolving, verify
 
 ## Message 17 — User
 
-[Figure 1 on page 201](archive-2026-12/consciousness/pages-183-273.pdf#page=19)
+![Figure 1 on page 201](archive-2026-12/consciousness/screenshot-201.png)
 
 We recently updated RC subset in PR 827, 829 and 836. I think we're at a point where if we were to expand this subset, we're now entering more advanced features. One feature that's going to be added to C++ 26 is reflection. Now the way reflection is implemented within C++ will be according to its conventions BCIR would have a different approach because of its low-level serialization and backend capabilities and heterogeneous hardware. What would a BCIR
 
@@ -5847,7 +5847,7 @@ With reflection, those functions can potentially be generated from the structure
 
 <!-- Page 206 -->
 
-[Figure 1 on page 206](archive-2026-12/consciousness/pages-183-273.pdf#page=24)
+![Figure 1 on page 206](archive-2026-12/consciousness/figure-206-1.png)
 
 Reflection enables multiple generated implementations to derive from one authoritative type definition.
 
@@ -5948,41 +5948,41 @@ The distinguishing feature of BCIR would be its ability to reflect not only on h
 
 A reflected entity could be represented as:
 
-[Expression 1 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 1 on page 209](archive-2026-12/consciousness/math-209-1.png)
 
 | Symbol | Meaning |
 | --- | --- |
 |  | Stable entity identity |
 
-[Expression 2 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 2 on page 209](archive-2026-12/consciousness/math-209-2.png)
 
 Entity kind
 
-[Expression 3 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 3 on page 209](archive-2026-12/consciousness/math-209-3.png)
 
 Type and semantic information
 
-[Expression 4 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 4 on page 209](archive-2026-12/consciousness/math-209-4.png)
 
 Attributes and annotations
 
-[Expression 5 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 5 on page 209](archive-2026-12/consciousness/math-209-5.png)
 
 Physical or logical layout
 
-[Expression 6 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 6 on page 209](archive-2026-12/consciousness/math-209-6.png)
 
 Computational contracts
 
-[Expression 7 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 7 on page 209](archive-2026-12/consciousness/math-209-7.png)
 
 Provenance and authority
 
-[Expression 8 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 8 on page 209](archive-2026-12/consciousness/math-209-8.png)
 
 Artifact or resource generation
 
-[Expression 9 on page 209](archive-2026-12/consciousness/pages-183-273.pdf#page=27)
+![Expression 9 on page 209](archive-2026-12/consciousness/math-209-9.png)
 
 Not every reflected entity would contain every property.
 
@@ -6279,7 +6279,7 @@ Structure size · Alignment
 
 ### 16 B 8 B
 
-[Figure 1 on page 216](archive-2026-12/consciousness/pages-183-273.pdf#page=34)
+![Figure 1 on page 216](archive-2026-12/consciousness/figure-216-1.png)
 
 | Field | Offset |  | Size |  |
 | --- | --- | --- | --- | --- |
@@ -6364,19 +6364,19 @@ The transformation engine could generate several legal realizations:
 
 <!-- Page 219 -->
 
-[Figure 1 on page 219](archive-2026-12/consciousness/pages-183-273.pdf#page=37)
+![Figure 1 on page 219](archive-2026-12/consciousness/figure-219-1.png)
 
 The reflection-driven optimization problem becomes:
 
-[Expression 1 on page 219](archive-2026-12/consciousness/pages-183-273.pdf#page=37)
+![Expression 1 on page 219](archive-2026-12/consciousness/math-219-1.png)
 
 Where · generates candidate program realizations from the reflected program.
 
-[Expression 2 on page 219](archive-2026-12/consciousness/pages-183-273.pdf#page=37)
+![Expression 2 on page 219](archive-2026-12/consciousness/math-219-2.png)
 
 Then:
 
-[Expression 3 on page 219](archive-2026-12/consciousness/pages-183-273.pdf#page=37)
+![Expression 3 on page 219](archive-2026-12/consciousness/math-219-3.png)
 
 <!-- Page 220 -->
 
@@ -6717,7 +6717,7 @@ f32x8 multiply_add(
 
 The compiler could select an appropriate realization:
 
-[Figure 1 on page 228](archive-2026-12/consciousness/pages-183-273.pdf#page=46)
+![Figure 1 on page 228](archive-2026-12/consciousness/figure-228-1.png)
 
 One logical operation, multiple eligible hardware realizations. Each backend must preserve the declared numerical contract.
 
@@ -6725,7 +6725,7 @@ One logical operation, multiple eligible hardware realizations. Each backend mus
 
 The key is that BCIR can distinguish:
 
-[Expression 1 on page 229](archive-2026-12/consciousness/pages-183-273.pdf#page=47)
+![Expression 1 on page 229](archive-2026-12/consciousness/math-229-1.png)
 
 That directly reinforces our numerical-contract and precision-propagation research.
 
@@ -6776,7 +6776,7 @@ The architecture should resemble the program transformation system we just formu
 
 <!-- Page 231 -->
 
-[Figure 1 on page 231](archive-2026-12/consciousness/pages-183-273.pdf#page=49)
+![Figure 1 on page 231](archive-2026-12/consciousness/figure-231-1.png)
 
 I would propose the following MLIR operation families, initially as research specifications.
 
@@ -6848,7 +6848,7 @@ The reflection engine should use BCIR-PTS for structural modifications rather th
 
 This creates a clean separation:
 
-[Expression 1 on page 232](archive-2026-12/consciousness/pages-183-273.pdf#page=50)
+![Expression 1 on page 232](archive-2026-12/consciousness/math-232-1.png)
 
 ### 15. Runtime reflection and the security boundary
 
@@ -7088,7 +7088,7 @@ Every feature should be held to the development methodology established in PRs #
 
 There is an interesting connection between the last several development proposals we have formulated.
 
-[Figure 1 on page 240](archive-2026-12/consciousness/pages-183-273.pdf#page=58)
+![Figure 1 on page 240](archive-2026-12/consciousness/figure-240-1.png)
 
 <!-- Page 241 -->
 
@@ -7292,7 +7292,7 @@ ASN.1 defines the information. ABNF defines a permissible message syntax. JSON p
 
 <!-- Page 248 -->
 
-[Figure 1 on page 248](archive-2026-12/consciousness/pages-183-273.pdf#page=66)
+![Figure 1 on page 248](archive-2026-12/consciousness/figure-248-1.png)
 
 Proposed unified interface architecture. ABNF text emission requires an explicit formatting profile, and encoding selection is permitted only where the destination protocol allows it.
 
@@ -7310,17 +7310,17 @@ That is precisely the infrastructure we should investigate extending to ABNF.
 
 Rather than implementing separate converters for every format pair, we can use a shared typed value boundary:
 
-[Expression 1 on page 249](archive-2026-12/consciousness/pages-183-273.pdf#page=67)
+![Expression 1 on page 249](archive-2026-12/consciousness/math-249-1.png)
 
-[Expression 2 on page 249](archive-2026-12/consciousness/pages-183-273.pdf#page=67)
+![Expression 2 on page 249](archive-2026-12/consciousness/math-249-2.png)
 
-[Expression 3 on page 249](archive-2026-12/consciousness/pages-183-273.pdf#page=67)
+![Expression 3 on page 249](archive-2026-12/consciousness/math-249-3.png)
 
 Where:
 
 is the original wire representation.
 
-[Expression 4 on page 249](archive-2026-12/consciousness/pages-183-273.pdf#page=67)
+![Expression 4 on page 249](archive-2026-12/consciousness/math-249-4.png)
 
 is the abstract typed value. is the governing schema.
 
@@ -7397,7 +7397,7 @@ It should become an optional textual interoperability provider.
 
 <!-- Page 252 -->
 
-[Figure 1 on page 252](archive-2026-12/consciousness/pages-183-273.pdf#page=70)
+![Figure 1 on page 252](archive-2026-12/consciousness/figure-252-1.png)
 
 GSER would extend the ASN.1 encoding family. Custom ABNF message formats require a separate semantic binding and are not standardized ASN.1 encoding rules.
 
@@ -7594,7 +7594,7 @@ The semantic binding converts them into integer values.
 
 <!-- Page 257 -->
 
-[Figure 1 on page 257](archive-2026-12/consciousness/pages-183-273.pdf#page=75)
+![Figure 1 on page 257](archive-2026-12/consciousness/figure-257-1.png)
 
 Notice that the ABNF grammar alone would also recognize:
 
@@ -7608,7 +7608,7 @@ The final message must therefore be refused.
 
 That gives us two complementary layers of validation:
 
-[Expression 1 on page 257](archive-2026-12/consciousness/pages-183-273.pdf#page=75)
+![Expression 1 on page 257](archive-2026-12/consciousness/math-257-1.png)
 
 For a real protocol, we additionally require framing, state and authorization checks.
 
@@ -7777,7 +7777,7 @@ The architecture could eventually support:
 
 <!-- Page 263 -->
 
-[Figure 1 on page 263](archive-2026-12/consciousness/pages-183-273.pdf#page=81)
+![Figure 1 on page 263](archive-2026-12/consciousness/figure-263-1.png)
 
 I would investigate a common internal encoding-operation vocabulary:
 
@@ -7921,7 +7921,7 @@ ABNF should become one part of BCIR's future network stack, but it is important 
 
 A network message needs several independent checks:
 
-[Expression 1 on page 266](archive-2026-12/consciousness/pages-183-273.pdf#page=84)
+![Expression 1 on page 266](archive-2026-12/consciousness/math-266-1.png)
 
 | Validation layer | Responsibility |
 | --- | --- |
@@ -7993,7 +7993,7 @@ We should keep the initial optimization work closely related to the existing ASN
 
 For a given schema and message profile, define:
 
-[Expression 1 on page 268](archive-2026-12/consciousness/pages-183-273.pdf#page=86)
+![Expression 1 on page 268](archive-2026-12/consciousness/math-268-1.png)
 
 These represent different implementations of the same decoding or encoding contract.
 
@@ -8018,13 +8018,13 @@ Where the destination permits several encodings, select the most appropriate wir
 
 <!-- Page 269 -->
 
-[Expression 1 on page 269](archive-2026-12/consciousness/pages-183-273.pdf#page=87)
+![Expression 1 on page 269](archive-2026-12/consciousness/math-269-1.png)
 
 2. Implementation selection
 
 Where the wire representation is fixed, select the best implementation of that representation.
 
-[Expression 2 on page 269](archive-2026-12/consciousness/pages-183-273.pdf#page=87)
+![Expression 2 on page 269](archive-2026-12/consciousness/math-269-2.png)
 
 For example, an HTTP message must retain its HTTP wire semantics, but BCIR could select between scalar recognition, generated state machines and eligible SIMD-assisted processing.
 
@@ -8137,7 +8137,7 @@ Rather than beginning another enormous development roadmap, I would expand the e
 
 <!-- Page 272 -->
 
-[Figure 1 on page 272](archive-2026-12/consciousness/pages-183-273.pdf#page=90)
+![Figure 1 on page 272](archive-2026-12/consciousness/figure-272-1.png)
 
 Recommended sequence, preserving the existing interface roadmap's development order.
 
@@ -8172,11 +8172,11 @@ The IF-3 schema-driven random value generator becomes especially useful here.
 
 Instead of generating separate test datasets for every format, BCIR can generate one corpus of valid abstract values, encode them through every eligible provider, decode them back and compare their semantic identities.
 
-[Expression 1 on page 274](archive-2026-12/consciousness/pages-274-363.pdf#page=1)
+![Expression 1 on page 274](archive-2026-12/consciousness/math-274-1.png)
 
 The required property is:
 
-[Expression 2 on page 274](archive-2026-12/consciousness/pages-274-363.pdf#page=1)
+![Expression 2 on page 274](archive-2026-12/consciousness/math-274-2.png)
 
 Where the mapping is defined to preserve the complete abstract value.
 
@@ -8211,13 +8211,13 @@ It is the typed correspondence between information, its constraints and its phys
 
 Mathematically, BCIR's serialization interface could express this as:
 
-[Expression 1 on page 275](archive-2026-12/consciousness/pages-274-363.pdf#page=2)
+![Expression 1 on page 275](archive-2026-12/consciousness/math-275-1.png)
 
 Where:
 
 : abstract schema.
 
-[Expression 2 on page 275](archive-2026-12/consciousness/pages-274-363.pdf#page=2)
+![Expression 2 on page 275](archive-2026-12/consciousness/math-275-2.png)
 
 : abstract value. : concrete grammar or layout. : semantic binding. : encoding function. : decoding function. : verification and provenance policy.
 
@@ -8275,7 +8275,7 @@ That is a considerably broader objective.
 
 And your observation about software becoming increasingly bloated as features accumulate is central to the architecture. We should distinguish between the capabilities of the complete development environment and the capabilities required by an individual deployed program.
 
-[Expression 1 on page 278](archive-2026-12/consciousness/pages-274-363.pdf#page=5)
+![Expression 1 on page 278](archive-2026-12/consciousness/math-278-1.png)
 
 BCIR could ultimately support dozens of formats, interface languages and messaging protocols while a particular embedded device executes only a small, schema-specialized C encoder and decoder.
 
@@ -8374,7 +8374,7 @@ The four Apache projects you identified are particularly useful because, collect
 
 In-memory representation and analytical computation
 
-[Figure 1 on page 282](archive-2026-12/consciousness/pages-274-363.pdf#page=9)
+![Figure 1 on page 282](archive-2026-12/consciousness/figure-282-1.png)
 
 Arrow defines language-independent columnar memory layouts, record batches, dictionary encodings and IPC representations. Its layout allows compatible consumers to access arrays without necessarily reconstructing individual objects.
 
@@ -8392,7 +8392,7 @@ Arrow is complementary to StreamPack rather than equivalent to it. StreamPack re
 
 Compact schema-directed serialization and evolution
 
-[Figure 1 on page 283](archive-2026-12/consciousness/pages-274-363.pdf#page=10)
+![Figure 1 on page 283](archive-2026-12/consciousness/figure-283-1.png)
 
 Avro separates the schema used to write data from the schema used to read it. It supports compact schema-directed binary encoding, logical types and object container files.
 
@@ -8410,7 +8410,7 @@ Immutable analytical storage and selective retrieval
 
 <!-- Page 284 -->
 
-[Figure 1 on page 284](archive-2026-12/consciousness/pages-274-363.pdf#page=11)
+![Figure 1 on page 284](archive-2026-12/consciousness/figure-284-1.png)
 
 Parquet employs column chunks, row groups, page encodings, nested-data repetition and definition levels, and metadata that can help readers skip irrelevant data.
 
@@ -8428,7 +8428,7 @@ Language-independent interfaces and remote communication
 
 <!-- Page 285 -->
 
-[Figure 1 on page 285](archive-2026-12/consciousness/pages-274-363.pdf#page=12)
+![Figure 1 on page 285](archive-2026-12/consciousness/figure-285-1.png)
 
 Thrift uses an IDL and code generator to define typed structures and services across programming languages.
 
@@ -8574,7 +8574,7 @@ There is a family of international standards that brings several of your propose
 
 <!-- Page 290 -->
 
-[Figure 1 on page 290](archive-2026-12/consciousness/pages-274-363.pdf#page=17)
+![Figure 1 on page 290](archive-2026-12/consciousness/figure-290-1.png)
 
 Related standards that connect XML schemas, ASN.1 and binary web-service messages. The diagram groups their roles rather than implying that every conversion requires every standard.
 
@@ -8664,7 +8664,7 @@ These two technologies are particularly relevant to our graph execution model an
 
 S-expressions · Graph representation
 
-[Figure 1 on page 293](archive-2026-12/consciousness/pages-274-363.pdf#page=20)
+![Figure 1 on page 293](archive-2026-12/consciousness/figure-293-1.png)
 
 ```text
 (+ a (* b c))
@@ -8699,11 +8699,11 @@ published in 2025, defining representations of SPKI S-expressions, including can
 
 A BCIR graph could represent:
 
-[Expression 1 on page 294](archive-2026-12/consciousness/pages-274-363.pdf#page=21)
+![Expression 1 on page 294](archive-2026-12/consciousness/math-294-1.png)
 
 Where · contains stable entities, · contains relationships, · defines their types and · contains
 
-[Expression 2 on page 294](archive-2026-12/consciousness/pages-274-363.pdf#page=21)
+![Expression 2 on page 294](archive-2026-12/consciousness/math-294-2.png)
 
 attributes.
 
@@ -8833,7 +8833,7 @@ This would create several implementation strategies for a given codec.
 
 <!-- Page 299 -->
 
-[Figure 1 on page 299](archive-2026-12/consciousness/pages-274-363.pdf#page=26)
+![Figure 1 on page 299](archive-2026-12/consciousness/figure-299-1.png)
 
 Each provider retains its own wire semantics while sharing qualified lower-level operations where possible.
 
@@ -8849,11 +8849,11 @@ This is where the Arrow, Parquet, FlatBuffers and Cap'n Proto features begin to 
 
 Conventional data processing often follows this pattern:
 
-[Expression 1 on page 300](archive-2026-12/consciousness/pages-274-363.pdf#page=27)
+![Expression 1 on page 300](archive-2026-12/consciousness/math-300-1.png)
 
 BCIR should investigate:
 
-[Expression 2 on page 300](archive-2026-12/consciousness/pages-274-363.pdf#page=27)
+![Expression 2 on page 300](archive-2026-12/consciousness/math-300-2.png)
 
 Consider a database of sensor readings.
 
@@ -8867,7 +8867,7 @@ We do not necessarily need to reconstruct timestamps, metadata, source identifie
 
 <!-- Page 301 -->
 
-[Figure 1 on page 301](archive-2026-12/consciousness/pages-274-363.pdf#page=28)
+![Figure 1 on page 301](archive-2026-12/consciousness/figure-301-1.png)
 
 Conceptual query pushdown into the serialized-data access layer, where the format and required validation permit selective decoding.
 
@@ -8967,19 +8967,19 @@ We could investigate extending those dependencies across authorized network chan
 
 <!-- Page 305 -->
 
-[Figure 1 on page 305](archive-2026-12/consciousness/pages-274-363.pdf#page=32)
+![Figure 1 on page 305](archive-2026-12/consciousness/figure-305-1.png)
 
 Simplified comparison. Actual savings depend on the dependency structure, protocol and remote execution behaviour.
 
 For a chain of  sequential remote calls, the communication overhead can approximately include:
 
-[Expression 1 on page 305](archive-2026-12/consciousness/pages-274-363.pdf#page=32)
+![Expression 1 on page 305](archive-2026-12/consciousness/math-305-1.png)
 
-[Expression 2 on page 305](archive-2026-12/consciousness/pages-274-363.pdf#page=32)
+![Expression 2 on page 305](archive-2026-12/consciousness/math-305-2.png)
 
 With eligible pipelining, it may approach:
 
-[Expression 3 on page 305](archive-2026-12/consciousness/pages-274-363.pdf#page=32)
+![Expression 3 on page 305](archive-2026-12/consciousness/math-305-3.png)
 
 <!-- Page 306 -->
 
@@ -8995,33 +8995,33 @@ Our own IDL should ultimately unify the capabilities we have identified without 
 
 An interface is more than a data structure:
 
-[Expression 1 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 1 on page 306](archive-2026-12/consciousness/math-306-1.png)
 
 | Component | Meaning |
 | --- | --- |
 |  | Data schemas |
 
-[Expression 2 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 2 on page 306](archive-2026-12/consciousness/math-306-2.png)
 
 Methods and messages
 
-[Expression 3 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 3 on page 306](archive-2026-12/consciousness/math-306-3.png)
 
 Events and effects
 
-[Expression 4 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 4 on page 306](archive-2026-12/consciousness/math-306-4.png)
 
 Resources and ownership
 
-[Expression 5 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 5 on page 306](archive-2026-12/consciousness/math-306-5.png)
 
 Protocol and authorization policy
 
-[Expression 6 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 6 on page 306](archive-2026-12/consciousness/math-306-6.png)
 
 Versions and compatibility
 
-[Expression 7 on page 306](archive-2026-12/consciousness/pages-274-363.pdf#page=33)
+![Expression 7 on page 306](archive-2026-12/consciousness/math-306-7.png)
 
 I would introduce a neutral InterfaceContractV1  under UDSI.
 
@@ -9171,7 +9171,7 @@ The toolchain may contain dozens of providers, but the target build selects only
 
 <!-- Page 311 -->
 
-[Figure 1 on page 311](archive-2026-12/consciousness/pages-274-363.pdf#page=38)
+![Figure 1 on page 311](archive-2026-12/consciousness/figure-311-1.png)
 
 Illustrative feature composition for one target. Unused providers are not linked into the deployed artifact.
 
@@ -9273,7 +9273,7 @@ We can extend our optimization formulation beyond encoding and decoding.
 
 Let an information-processing strategy be:
 
-[Expression 1 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 1 on page 314](archive-2026-12/consciousness/math-314-1.png)
 
 Where:
 
@@ -9281,41 +9281,41 @@ Where:
 | --- | --- |
 |  | Schema and semantic mapping |
 
-[Expression 2 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 2 on page 314](archive-2026-12/consciousness/math-314-2.png)
 
 Encoding representation
 
-[Expression 3 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 3 on page 314](archive-2026-12/consciousness/math-314-3.png)
 
 Memory layout
 
-[Expression 4 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 4 on page 314](archive-2026-12/consciousness/math-314-4.png)
 
 Materialization strategy
 
-[Expression 5 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 5 on page 314](archive-2026-12/consciousness/math-314-5.png)
 
 Query or access strategy
 
-[Expression 6 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 6 on page 314](archive-2026-12/consciousness/math-314-6.png)
 
 Transport or storage strategy
 
-[Expression 7 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 7 on page 314](archive-2026-12/consciousness/math-314-7.png)
 
 Then:
 
-[Expression 8 on page 314](archive-2026-12/consciousness/pages-274-363.pdf#page=41)
+![Expression 8 on page 314](archive-2026-12/consciousness/math-314-8.png)
 
 Subject to:
 
 <!-- Page 315 -->
 
-[Expression 1 on page 315](archive-2026-12/consciousness/pages-274-363.pdf#page=42)
+![Expression 1 on page 315](archive-2026-12/consciousness/math-315-1.png)
 
 The cost may include:
 
-[Expression 2 on page 315](archive-2026-12/consciousness/pages-274-363.pdf#page=42)
+![Expression 2 on page 315](archive-2026-12/consciousness/math-315-2.png)
 
 This is a proposed mapping into the existing K_BCIR philosophy, not a replacement of its current normative cost vector.
 
@@ -9333,7 +9333,7 @@ Conversely, for a message transmitted once over a constrained network, minimizin
 
 The amortized cost can be expressed as:
 
-[Expression 3 on page 315](archive-2026-12/consciousness/pages-274-363.pdf#page=42)
+![Expression 3 on page 315](archive-2026-12/consciousness/math-315-3.png)
 
 <!-- Page 316 -->
 
@@ -9493,7 +9493,7 @@ K_BCIR should ultimately make these distinctions measurable.
 
 <!-- Page 321 -->
 
-[Figure 1 on page 321](archive-2026-12/consciousness/pages-274-363.pdf#page=48)
+![Figure 1 on page 321](archive-2026-12/consciousness/figure-321-1.png)
 
 Proposed unified architecture spanning information definition, serialization, memory, persistent storage, communication and computation.
 
@@ -9501,7 +9501,7 @@ Proposed unified architecture spanning information definition, serialization, me
 
 We are effectively developing a model of the entire information lifecycle:
 
-[Expression 1 on page 322](archive-2026-12/consciousness/pages-274-363.pdf#page=49)
+![Expression 1 on page 322](archive-2026-12/consciousness/math-322-1.png)
 
 The traditional approach is to use a separate collection of libraries for each stage, often repeatedly converting data from one representation to another.
 
@@ -9541,7 +9541,7 @@ It needs a universal system for describing the relationships between those repre
 
 That is how we can build software that is simultaneously full-featured and minimal:
 
-[Expression 1 on page 323](archive-2026-12/consciousness/pages-274-363.pdf#page=50)
+![Expression 1 on page 323](archive-2026-12/consciousness/math-323-1.png)
 
 ASN.1 and ABNF provide foundational languages for describing information. The UDSI provides correspondence between its representations. HAM governs where it resides. GEM governs its computational dependencies. K_BCIR optimizes how those components work together.
 
@@ -9644,7 +9644,7 @@ BCIR could extend this philosophy across its compiler, runtime, drivers, seriali
 
 <!-- Page 328 -->
 
-[Figure 1 on page 328](archive-2026-12/consciousness/pages-274-363.pdf#page=55)
+![Figure 1 on page 328](archive-2026-12/consciousness/figure-328-1.png)
 
 The same admitted workload operates through interchangeable simulated and physical providers.
 
@@ -9666,39 +9666,39 @@ But there is nothing preventing us from representing an entire computational exp
 
 An environment could be defined as:
 
-[Expression 1 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 1 on page 329](archive-2026-12/consciousness/math-329-1.png)
 
 | Component | Meaning |
 | --- | --- |
 |  | Initial computational state |
 
-[Expression 2 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 2 on page 329](archive-2026-12/consciousness/math-329-2.png)
 
 Virtual hardware and topology
 
-[Expression 3 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 3 on page 329](archive-2026-12/consciousness/math-329-3.png)
 
 Admitted computational artifacts
 
-[Expression 4 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 4 on page 329](archive-2026-12/consciousness/math-329-4.png)
 
-[Expression 5 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 5 on page 329](archive-2026-12/consciousness/math-329-5.png)
 
 State-transition rules
 
 Scheduled or conditional faults
 
-[Expression 6 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 6 on page 329](archive-2026-12/consciousness/math-329-6.png)
 
 Virtual time and event ordering
 
-[Expression 7 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 7 on page 329](archive-2026-12/consciousness/math-329-7.png)
 
 Resource constraints
 
-[Expression 8 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 8 on page 329](archive-2026-12/consciousness/math-329-8.png)
 
-[Expression 9 on page 329](archive-2026-12/consciousness/pages-274-363.pdf#page=56)
+![Expression 9 on page 329](archive-2026-12/consciousness/math-329-9.png)
 
 Security and verification policy
 
@@ -9829,7 +9829,7 @@ New seed
 
 <!-- Page 333 -->
 
-[Figure 1 on page 333](archive-2026-12/consciousness/pages-274-363.pdf#page=60)
+![Figure 1 on page 333](archive-2026-12/consciousness/figure-333-1.png)
 
 Virtual elapsed time · Transmission attempts
 
@@ -9873,13 +9873,13 @@ The more advanced possibility is to represent the entire virtual environment as 
 
 We could define:
 
-[Expression 1 on page 334](archive-2026-12/consciousness/pages-274-363.pdf#page=61)
+![Expression 1 on page 334](archive-2026-12/consciousness/math-334-1.png)
 
 The nodes represent computational entities, resources and devices. The edges represent permitted communication, memory access, dependencies and ownership.
 
 <!-- Page 335 -->
 
-[Figure 1 on page 335](archive-2026-12/consciousness/pages-274-363.pdf#page=62)
+![Figure 1 on page 335](archive-2026-12/consciousness/figure-335-1.png)
 
 Illustrative graph containing resources and permitted interactions. A missing edge is a declared prohibition; an independent enforcement mechanism must make that prohibition effective.
 
@@ -9895,11 +9895,11 @@ A security restriction could remove an entity's authority to access a resource.
 
 The environment evolves according to:
 
-[Expression 1 on page 336](archive-2026-12/consciousness/pages-274-363.pdf#page=63)
+![Expression 1 on page 336](archive-2026-12/consciousness/math-336-1.png)
 
 Where · is a computational action and · is an injected fault or external event.
 
-[Expression 2 on page 336](archive-2026-12/consciousness/pages-274-363.pdf#page=63)
+![Expression 2 on page 336](archive-2026-12/consciousness/math-336-2.png)
 
 This could allow BCIR to construct environments that are not necessarily copies of existing physical machines.
 
@@ -9913,7 +9913,7 @@ StreamPack's immutable-artifact philosophy could also extend into simulation sna
 
 <!-- Page 337 -->
 
-[Figure 1 on page 337](archive-2026-12/consciousness/pages-274-363.pdf#page=64)
+![Figure 1 on page 337](archive-2026-12/consciousness/figure-337-1.png)
 
 Using immutable state descriptions and copy-on-write storage, we could potentially explore many alternative environments while sharing unchanged portions of the original state.
 
@@ -9969,7 +9969,7 @@ Why should that computation inherit an entire operating-system environment?
 
 <!-- Page 340 -->
 
-[Figure 1 on page 340](archive-2026-12/consciousness/pages-274-363.pdf#page=67)
+![Figure 1 on page 340](archive-2026-12/consciousness/figure-340-1.png)
 
 Illustrative workload-specific sandbox. Permissions must be enforced by the selected runtime, operating system or hardware, not merely declared in the artifact.
 
@@ -10002,39 +10002,39 @@ It could execute a verified graph of computational claims.
 
 Each claim would contain:
 
-[Expression 1 on page 341](archive-2026-12/consciousness/pages-274-363.pdf#page=68)
+![Expression 1 on page 341](archive-2026-12/consciousness/math-341-1.png)
 
 | Field | Responsibility |
 | --- | --- |
 |  | Operation |
 
-[Expression 2 on page 341](archive-2026-12/consciousness/pages-274-363.pdf#page=68)
+![Expression 2 on page 341](archive-2026-12/consciousness/math-341-2.png)
 
 Input resources
 
-[Expression 3 on page 341](archive-2026-12/consciousness/pages-274-363.pdf#page=68)
+![Expression 3 on page 341](archive-2026-12/consciousness/math-341-3.png)
 
 Output resources
 
-[Expression 4 on page 341](archive-2026-12/consciousness/pages-274-363.pdf#page=68)
+![Expression 4 on page 341](archive-2026-12/consciousness/math-341-4.png)
 
 Execution dependencies
 
-[Expression 5 on page 341](archive-2026-12/consciousness/pages-274-363.pdf#page=68)
+![Expression 5 on page 341](archive-2026-12/consciousness/math-341-5.png)
 
 <!-- Page 342 -->
 
 Authorized effects
 
-[Expression 1 on page 342](archive-2026-12/consciousness/pages-274-363.pdf#page=69)
+![Expression 1 on page 342](archive-2026-12/consciousness/math-342-1.png)
 
 Verification obligations
 
-[Expression 2 on page 342](archive-2026-12/consciousness/pages-274-363.pdf#page=69)
+![Expression 2 on page 342](archive-2026-12/consciousness/math-342-2.png)
 
 GEM would schedule the claims, HAM would manage their resources, and K_BCIR would select their legal physical realization.
 
-[Figure 1 on page 342](archive-2026-12/consciousness/pages-274-363.pdf#page=69)
+![Figure 1 on page 342](archive-2026-12/consciousness/figure-342-1.png)
 
 This would represent a logical computational machine whose underlying realization could be distributed across several physical machines.
 
@@ -10052,7 +10052,7 @@ Conventional virtual memory provides a mapping between virtual addresses and phy
 
 A typical system uses page tables, translation lookaside buffers (TLBs), page permissions and page-fault handlers.
 
-[Figure 1 on page 343](archive-2026-12/consciousness/pages-274-363.pdf#page=70)
+![Figure 1 on page 343](archive-2026-12/consciousness/figure-343-1.png)
 
 <!-- Page 344 -->
 
@@ -10088,23 +10088,23 @@ Ordinary virtual memory begins with an address.
 
 BCIR could begin with an identified computational resource.
 
-[Expression 1 on page 345](archive-2026-12/consciousness/pages-274-363.pdf#page=72)
+![Expression 1 on page 345](archive-2026-12/consciousness/math-345-1.png)
 
 Where:
 
 : stable resource identity.
 
-[Expression 2 on page 345](archive-2026-12/consciousness/pages-274-363.pdf#page=72)
+![Expression 2 on page 345](archive-2026-12/consciousness/math-345-2.png)
 
 : resource generation. : size and shape. : physical layout. : access permissions. : owner or authority. : lifetime and placement constraints.
 
 A memory operation might initially be represented as:
 
-[Expression 3 on page 345](archive-2026-12/consciousness/pages-274-363.pdf#page=72)
+![Expression 3 on page 345](archive-2026-12/consciousness/math-345-3.png)
 
 This means accessing  bytes at offset  within a particular resource generation, using the
 
-[Expression 4 on page 345](archive-2026-12/consciousness/pages-274-363.pdf#page=72)
+![Expression 4 on page 345](archive-2026-12/consciousness/math-345-4.png)
 
 required permission .
 
@@ -10112,7 +10112,7 @@ The runtime resolves that request into an appropriate native address or transfer
 
 <!-- Page 346 -->
 
-[Figure 1 on page 346](archive-2026-12/consciousness/pages-274-363.pdf#page=73)
+![Figure 1 on page 346](archive-2026-12/consciousness/figure-346-1.png)
 
 Proposed resource-centric memory abstraction. Not all resources are directly addressable or hardware- coherent.
 
@@ -10187,7 +10187,7 @@ BCIR has an opportunity to predict accesses from the known execution graph.
 
 <!-- Page 349 -->
 
-[Figure 1 on page 349](archive-2026-12/consciousness/pages-274-363.pdf#page=76)
+![Figure 1 on page 349](archive-2026-12/consciousness/figure-349-1.png)
 
 Conceptual scheduling opportunity. Successful overlap depends on available memory, bandwidth and prediction accuracy.
 
@@ -10215,7 +10215,7 @@ GEM knows that some resources are required only during particular execution phas
 
 BCIR could exploit nonoverlapping lifetimes to reuse memory.
 
-[Figure 1 on page 350](archive-2026-12/consciousness/pages-274-363.pdf#page=77)
+![Figure 1 on page 350](archive-2026-12/consciousness/figure-350-1.png)
 
 Illustrative resource-lifetime schedule. Actual reuse requires retirement of every alias and outstanding device operation.
 
@@ -10281,41 +10281,41 @@ Represent a memory strategy as:
 
 <!-- Page 353 -->
 
-[Expression 1 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 1 on page 353](archive-2026-12/consciousness/math-353-1.png)
 
 | Variable | Decision |
 | --- | --- |
 |  | Page or region granularity |
 
-[Expression 2 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 2 on page 353](archive-2026-12/consciousness/math-353-2.png)
 
 Physical memory placement
 
-[Expression 3 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 3 on page 353](archive-2026-12/consciousness/math-353-3.png)
 
 Allocation and reuse
 
-[Expression 4 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 4 on page 353](archive-2026-12/consciousness/math-353-4.png)
 
 Prefetch and residency
 
-[Expression 5 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 5 on page 353](archive-2026-12/consciousness/math-353-5.png)
 
 Compression or representation
 
-[Expression 6 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 6 on page 353](archive-2026-12/consciousness/math-353-6.png)
 
 Sharing and synchronization
 
-[Expression 7 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 7 on page 353](archive-2026-12/consciousness/math-353-7.png)
 
 The optimization objective becomes:
 
-[Expression 8 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 8 on page 353](archive-2026-12/consciousness/math-353-8.png)
 
 The cost model could account for:
 
-[Expression 9 on page 353](archive-2026-12/consciousness/pages-274-363.pdf#page=80)
+![Expression 9 on page 353](archive-2026-12/consciousness/math-353-9.png)
 
 The legality set must enforce isolation, ownership, lifetime, consistency, synchronization and numerical requirements.
 
@@ -10409,19 +10409,19 @@ The strength comes from how these mechanisms reinforce one another.
 
 For an execution transition, define:
 
-[Expression 1 on page 356](archive-2026-12/consciousness/pages-274-363.pdf#page=83)
+![Expression 1 on page 356](archive-2026-12/consciousness/math-356-1.png)
 
 An action is admitted only if:
 
-[Expression 2 on page 356](archive-2026-12/consciousness/pages-274-363.pdf#page=83)
+![Expression 2 on page 356](archive-2026-12/consciousness/math-356-2.png)
 
 And:
 
-[Expression 3 on page 356](archive-2026-12/consciousness/pages-274-363.pdf#page=83)
+![Expression 3 on page 356](archive-2026-12/consciousness/math-356-3.png)
 
 But we also want to establish that an admitted transition preserves the system's security invariants:
 
-[Expression 4 on page 356](archive-2026-12/consciousness/pages-274-363.pdf#page=83)
+![Expression 4 on page 356](archive-2026-12/consciousness/math-356-4.png)
 
 If the initial state satisfies the invariant, and every permitted transition preserves it, we can establish an inductive safety argument within the modeled domain.
 
@@ -10542,7 +10542,7 @@ We can now see how the individual research programs might eventually fit togethe
 
 <!-- Page 361 -->
 
-[Figure 1 on page 361](archive-2026-12/consciousness/pages-274-363.pdf#page=88)
+![Figure 1 on page 361](archive-2026-12/consciousness/figure-361-1.png)
 
 Component   ·   Virtualization responsibility
 
@@ -10593,7 +10593,7 @@ I inspected the current BCIR repository documentation and runtime interfaces and
 
 The most compelling unifying principle is this:
 
-[Expression 1 on page 363](archive-2026-12/consciousness/pages-274-363.pdf#page=90)
+![Expression 1 on page 363](archive-2026-12/consciousness/math-363-1.png)
 
 We can ultimately investigate a computational system where the same artifact can be executed in a mathematical reference environment, a deterministic simulation, an isolated virtual machine or a heterogeneous physical machine.
 
