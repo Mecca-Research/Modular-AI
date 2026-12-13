@@ -53,7 +53,7 @@ Two particularly important discoveries sharpen the investigation: researchers ob
 
 ### 1. The molecule itself: what makes DMT biologically active?
 
-[Figure 1 on page 3](archive-2026-12/dmt/pages-001-082.pdf#page=3)
+![Figure 1 on page 3](archive-2026-12/dmt/figure-003-1.png)
 
 N,N-Dimethyltryptamine, molecular formula C₁₂H₁₆N₂ · Molar mass ≈ 188.27 g/mol
 
@@ -305,11 +305,11 @@ Why concentration matters
 
 Suppose a receptor's approximate binding affinity is represented by · , and the free ligand
 
-[Expression 1 on page 12](archive-2026-12/dmt/pages-001-082.pdf#page=12)
+![Expression 1 on page 12](archive-2026-12/dmt/math-012-1.png)
 
 concentration is · . A simplified single-site occupancy model is:
 
-[Expression 2 on page 12](archive-2026-12/dmt/pages-001-082.pdf#page=12)
+![Expression 2 on page 12](archive-2026-12/dmt/math-012-2.png)
 
 For illustration, at a free DMT concentration of 1 nM:
 
@@ -358,19 +358,19 @@ We can express the problem as two coupled layers.
 
 First, the molecule's local concentration changes according to synthesis, transport, and degradation:
 
-[Expression 1 on page 14](archive-2026-12/dmt/pages-001-082.pdf#page=14)
+![Expression 1 on page 14](archive-2026-12/dmt/math-014-1.png)
 
 Here,  identifies a specific compartment, such as extracellular space, cytoplasm, or an intracellular
 
-[Expression 2 on page 14](archive-2026-12/dmt/pages-001-082.pdf#page=14)
+![Expression 2 on page 14](archive-2026-12/dmt/math-014-2.png)
 
 membrane compartment.
 
 Second, receptor activation changes the subsequent cellular state:
 
-[Expression 3 on page 14](archive-2026-12/dmt/pages-001-082.pdf#page=14)
+![Expression 3 on page 14](archive-2026-12/dmt/math-014-3.png)
 
-[Expression 4 on page 14](archive-2026-12/dmt/pages-001-082.pdf#page=14)
+![Expression 4 on page 14](archive-2026-12/dmt/math-014-4.png)
 
 Where · represents calcium levels, kinase activity, gene-expression states, and other cellular
 
@@ -380,7 +380,7 @@ These are proposed modeling equations, not a validated DMT-specific UTC theory.
 
 The critical research question becomes:
 
-[Expression 5 on page 14](archive-2026-12/dmt/pages-001-082.pdf#page=14)
+![Expression 5 on page 14](archive-2026-12/dmt/math-014-5.png)
 
 If the answer is yes, we could investigate whether DMT changes the probability of recovery after hypoxia, the persistence of a neuronal structural change, or another measurable cellular outcome.
 
@@ -563,11 +563,11 @@ DMT induces the receptor conformation that enables this machinery to operate. Th
 
 This gives us a useful UTC distinction:
 
-[Expression 1 on page 22](archive-2026-12/dmt/pages-001-082.pdf#page=22)
+![Expression 1 on page 22](archive-2026-12/dmt/math-022-1.png)
 
 Yet:
 
-[Expression 2 on page 22](archive-2026-12/dmt/pages-001-082.pdf#page=22)
+![Expression 2 on page 22](archive-2026-12/dmt/math-022-2.png)
 
 A 2025 Nature Communications study directly resolved DMT and other psychedelics interacting with the 5-HT2A receptor at the structural level, giving strong physical evidence for the initial molecular-recognition event.
 
@@ -609,7 +609,7 @@ The most revealing feature of the biosynthetic system is that it branches. Serot
 
 The shared starting molecule: L-tryptophan
 
-[Figure 1 on page 24](archive-2026-12/dmt/pages-001-082.pdf#page=24)
+![Figure 1 on page 24](archive-2026-12/dmt/figure-024-1.png)
 
 Representative tryptophan-derived pathways showing serotonin and DMT as separate branches. AADC = aromatic amino acid decarboxylase; INMT = indoleethylamine N-methyltransferase. The diagram is a general pathway map, not proof that every organism uses the same enzymes.
 
@@ -679,7 +679,7 @@ This is one of the strongest findings for the concentration-centered hypothesis.
 
 <!-- Page 27 -->
 
-[Figure 1 on page 27](archive-2026-12/dmt/pages-001-082.pdf#page=27)
+![Figure 1 on page 27](archive-2026-12/dmt/figure-027-1.png)
 
 Psychotria viridis · Acacia acuminata
 
@@ -747,7 +747,7 @@ An important regulatory implication
 
 DMT concentration depends on several processes acting simultaneously:
 
-[Expression 1 on page 29](archive-2026-12/dmt/pages-001-082.pdf#page=29)
+![Expression 1 on page 29](archive-2026-12/dmt/math-029-1.png)
 
 An organism could theoretically produce a substantial amount of DMT but maintain a low steady- state concentration because it is rapidly degraded.
 
@@ -846,13 +846,13 @@ Here is where I think your hypothesis becomes testable.
 
 Define the biological response to DMT as:
 
-[Expression 1 on page 32](archive-2026-12/dmt/pages-001-082.pdf#page=32)
+![Expression 1 on page 32](archive-2026-12/dmt/math-032-1.png)
 
 Where:
 
 : Local free DMT concentration
 
-[Expression 2 on page 32](archive-2026-12/dmt/pages-001-082.pdf#page=32)
+![Expression 2 on page 32](archive-2026-12/dmt/math-032-2.png)
 
 : Spatial localization within cells and tissues : Receptor abundance, affinity, and accessibility : Existing biological state : Exposure duration and timing
 
@@ -860,21 +860,21 @@ Where:
 
 : Metabolism and competing signaling molecules
 
-[Expression 1 on page 33](archive-2026-12/dmt/pages-001-082.pdf#page=33)
+![Expression 1 on page 33](archive-2026-12/dmt/math-033-1.png)
 
 The function  need not be linear.
 
-[Expression 2 on page 33](archive-2026-12/dmt/pages-001-082.pdf#page=33)
+![Expression 2 on page 33](archive-2026-12/dmt/math-033-2.png)
 
 A small concentration change might produce a substantial response in a sensitive system, while a larger change produces little additional effect once receptors or downstream pathways saturate.
 
 For UTC, the deeper question concerns the state transitions produced by this interaction.
 
-[Expression 3 on page 33](archive-2026-12/dmt/pages-001-082.pdf#page=33)
+![Expression 3 on page 33](archive-2026-12/dmt/math-033-3.png)
 
 Here, · represents the other environmental and physiological inputs acting on the system.
 
-[Expression 4 on page 33](archive-2026-12/dmt/pages-001-082.pdf#page=33)
+![Expression 4 on page 33](archive-2026-12/dmt/math-033-4.png)
 
 We can then ask whether exposure changes the system's future response properties.
 
@@ -913,7 +913,7 @@ The strongest interpretation is that DMT is a potentially specialized, concentra
 
 There is one distinction I would carry forward into UTC research:
 
-[Expression 1 on page 34](archive-2026-12/dmt/pages-001-082.pdf#page=34)
+![Expression 1 on page 34](archive-2026-12/dmt/math-034-1.png)
 
 A metabolic side product can acquire potent effects simply because it happens to fit proteins evolved to respond to other compounds. Alternatively, natural selection can recruit that same chemistry into a specialized defense or signaling function.
 
@@ -963,7 +963,7 @@ That difference changes how we should interpret virtually everything we've disco
 
 ### 1. The real foundation is not DMT. It's the indole chemical architecture.
 
-[Figure 1 on page 37](archive-2026-12/dmt/pages-001-082.pdf#page=37)
+![Figure 1 on page 37](archive-2026-12/dmt/figure-037-1.png)
 
 The indole ring consists of two fused rings: a six-membered benzene ring and a five-membered pyrrole ring containing nitrogen.
 
@@ -1069,17 +1069,17 @@ The last entry is particularly revealing. Even the intact indole ring is not nec
 
 The pattern is not:
 
-[Expression 1 on page 41](archive-2026-12/dmt/pages-001-082.pdf#page=41)
+![Expression 1 on page 41](archive-2026-12/dmt/math-041-1.png)
 
 It is:
 
-[Expression 2 on page 41](archive-2026-12/dmt/pages-001-082.pdf#page=41)
+![Expression 2 on page 41](archive-2026-12/dmt/math-041-2.png)
 
 Some products become indispensable. Others become specialists. Some may have little functional significance in a given organism.
 
 Serotonin versus DMT: the critical comparison
 
-[Figure 1 on page 41](archive-2026-12/dmt/pages-001-082.pdf#page=41)
+![Figure 1 on page 41](archive-2026-12/dmt/figure-041-1.png)
 
 Serotonin · DMT
 
@@ -1173,9 +1173,9 @@ We can describe this as location-dependent signaling.
 
 Consider the difference:
 
-[Expression 1 on page 44](archive-2026-12/dmt/pages-001-082.pdf#page=44)
+![Expression 1 on page 44](archive-2026-12/dmt/math-044-1.png)
 
-[Expression 2 on page 44](archive-2026-12/dmt/pages-001-082.pdf#page=44)
+![Expression 2 on page 44](archive-2026-12/dmt/math-044-2.png)
 
 These are simplified routes rather than exclusive pathways. Serotonin can also participate in intracellular biology, and DMT's intracellular effects depend on the experimental setting.
 
@@ -1285,11 +1285,11 @@ At a receptor that recognizes both DMT and serotonin, the ligands may compete fo
 
 A simplified competitive-binding expression illustrates the issue:
 
-[Expression 1 on page 48](archive-2026-12/dmt/pages-001-082.pdf#page=48)
+![Expression 1 on page 48](archive-2026-12/dmt/math-048-1.png)
 
 Where · represents DMT, · serotonin, and · and · their respective dissociation constants.
 
-[Expression 2 on page 48](archive-2026-12/dmt/pages-001-082.pdf#page=48)
+![Expression 2 on page 48](archive-2026-12/dmt/math-048-2.png)
 
 This simplified model assumes equilibrium competition at one receptor-binding site.
 
@@ -1346,19 +1346,19 @@ A biochemical network needs to distinguish the roles of a molecule as a precurso
 
 For DMT, we can model the chain as:
 
-[Expression 1 on page 50](archive-2026-12/dmt/pages-001-082.pdf#page=50)
+![Expression 1 on page 50](archive-2026-12/dmt/math-050-1.png)
 
 This establishes a production pathway.
 
 Separately:
 
-[Expression 2 on page 50](archive-2026-12/dmt/pages-001-082.pdf#page=50)
+![Expression 2 on page 50](archive-2026-12/dmt/math-050-2.png)
 
 This establishes pharmacological capability.
 
 Neither pathway, by itself, establishes:
 
-[Expression 3 on page 50](archive-2026-12/dmt/pages-001-082.pdf#page=50)
+![Expression 3 on page 50](archive-2026-12/dmt/math-050-3.png)
 
 That final connection requires its own experiments.
 
@@ -1434,7 +1434,7 @@ The goal would not be to create a more powerful version of DMT. It would be to r
 
 And two important discoveries from 2025 and 2026 show just how far researchers have progressed.
 
-[Figure 1 on page 54](archive-2026-12/dmt/pages-001-082.pdf#page=54)
+![Figure 1 on page 54](archive-2026-12/dmt/figure-054-1.png)
 
 AUGUST 2025 · NATURE NEUROSCIENCE Neuronal growth without classic psychedelic-like responses
 
@@ -1446,7 +1446,7 @@ The neuronal structural changes were necessary for its sustained antidepressant-
 
 <!-- Page 55 -->
 
-[Figure 1 on page 55](archive-2026-12/dmt/pages-001-082.pdf#page=55)
+![Figure 1 on page 55](archive-2026-12/dmt/figure-055-1.png)
 
 JANUARY 2026 · NATURE A signaling mechanism that may distinguish psychedelic effects
 
@@ -1472,7 +1472,7 @@ Before looking at experimental psychoplastogens, there's an established medicati
 
 Sumatriptan
 
-[Figure 1 on page 56](archive-2026-12/dmt/pages-001-082.pdf#page=56)
+![Figure 1 on page 56](archive-2026-12/dmt/figure-056-1.png)
 
 Sumatriptan is an approved migraine medication. Its structure retains the indole ring, two-carbon chain, and N,N-dimethylamine arrangement found in DMT, but adds a substituted sulfonamide-containing side group to the indole ring.
 
@@ -1542,7 +1542,7 @@ That's a much richer design space than simply reducing the dose of DMT.
 
 We can now expand beyond DMT into the broader biochemical network. There are several major pathways, and they lead to very different physiological systems.
 
-[Figure 1 on page 58](archive-2026-12/dmt/pages-001-082.pdf#page=58)
+![Figure 1 on page 58](archive-2026-12/dmt/figure-058-1.png)
 
 Tryptophan metabolism branches into serotonin-related signaling, kynurenine metabolism, and microbial indole products. Their biological functions overlap but are not interchangeable.
 
@@ -1681,7 +1681,7 @@ Pathway E: Melatonin and biological timing
 
 Another major branch is:
 
-[Expression 1 on page 63](archive-2026-12/dmt/pages-001-082.pdf#page=63)
+![Expression 1 on page 63](archive-2026-12/dmt/math-063-1.png)
 
 <!-- Page 64 -->
 
@@ -1750,15 +1750,15 @@ Your broader framework of primitives, molecular transformations, simulation, fee
 
 For each candidate compound · , define a response vector:
 
-[Expression 1 on page 66](archive-2026-12/dmt/pages-001-082.pdf#page=66)
+![Expression 1 on page 66](archive-2026-12/dmt/math-066-1.png)
 
-[Expression 2 on page 66](archive-2026-12/dmt/pages-001-082.pdf#page=66)
+![Expression 2 on page 66](archive-2026-12/dmt/math-066-2.png)
 
 The measurements would be obtained from relevant cell, tissue, and organism experiments. They are not interchangeable, and several represent multidimensional outcomes rather than single biological quantities.
 
 The optimization problem is then:
 
-[Expression 3 on page 66](archive-2026-12/dmt/pages-001-082.pdf#page=66)
+![Expression 3 on page 66](archive-2026-12/dmt/math-066-3.png)
 
 <!-- Page 67 -->
 
@@ -1766,7 +1766,7 @@ subject to constraints on pharmacokinetics, toxicity, receptor selectivity, and 
 
 Here, · is a clinically meaningful benefit rather than simply an increase in some molecular
 
-[Expression 1 on page 67](archive-2026-12/dmt/pages-001-082.pdf#page=67)
+![Expression 1 on page 67](archive-2026-12/dmt/math-067-1.png)
 
 marker, and · represents unwanted effects.
 
@@ -1776,7 +1776,7 @@ For an immune-focused program, the endpoint could be restoration of epithelial b
 
 A UTC registry could track the evidence as:
 
-[Expression 2 on page 67](archive-2026-12/dmt/pages-001-082.pdf#page=67)
+![Expression 2 on page 67](archive-2026-12/dmt/math-067-2.png)
 
 Each connection should carry its own experimental provenance, confidence, species, exposure conditions, and safety observations.
 
@@ -1818,7 +1818,7 @@ The maximal potential is not unlimited enhancement of biological processes. It i
 
 And for UTC, that suggests a much stronger foundational proposition:
 
-[Expression 1 on page 69](archive-2026-12/dmt/pages-001-082.pdf#page=69)
+![Expression 1 on page 69](archive-2026-12/dmt/math-069-1.png)
 
 The research frontier is not simply to build new indole compounds. It is to determine how much control a small molecule can exert over a complex biological system, how reliably that control can be isolated to a desired pathway, and where unavoidable interactions impose the limits.
 
@@ -1852,7 +1852,7 @@ And I agree with the ethical concern underlying your question. An experiment can
 
 ### 1. The scientific landscape is already changing
 
-[Figure 1 on page 71](archive-2026-12/dmt/pages-001-082.pdf#page=71)
+![Figure 1 on page 71](archive-2026-12/dmt/figure-071-1.png)
 
 APRIL 2025 TO APRIL 2026 The FDA began implementing a roadmap to reduce animal testing.
 
@@ -1868,7 +1868,7 @@ Its Complement-ARIE initiative supports the development and standardization of a
 
 <!-- Page 72 -->
 
-[Figure 1 on page 72](archive-2026-12/dmt/pages-001-082.pdf#page=72)
+![Figure 1 on page 72](archive-2026-12/dmt/figure-072-1.png)
 
 SEPTEMBER 2026 A broader framework for replacing isolated animal models emerged.
 
@@ -1898,7 +1898,7 @@ We should distinguish changes to the ring itself from changes to the groups atta
 
 <!-- Page 73 -->
 
-[Figure 1 on page 73](archive-2026-12/dmt/pages-001-082.pdf#page=73)
+![Figure 1 on page 73](archive-2026-12/dmt/figure-073-1.png)
 
 The ring positions, side chains, and nitrogen-containing substituents provide different ways of changing how a molecule interacts with biological targets.
 
@@ -1986,7 +1986,7 @@ The model is an impressive advance, but an independent evaluation reported subst
 
 This illustrates something fundamental for UTC:
 
-[Expression 1 on page 76](archive-2026-12/dmt/pages-001-082.pdf#page=76)
+![Expression 1 on page 76](archive-2026-12/dmt/math-076-1.png)
 
 Accuracy also depends on whether the model encodes the relevant mechanisms, has sufficient experimental data, and has been independently validated.
 
@@ -2075,7 +2075,7 @@ We would store their molecular identities, measured receptor affinities, cellula
 
 Each record needs provenance and uncertainty:
 
-[Expression 1 on page 79](archive-2026-12/dmt/pages-001-082.pdf#page=79)
+![Expression 1 on page 79](archive-2026-12/dmt/math-079-1.png)
 
 The context is as important as the result. A receptor affinity measured in a recombinant cell system cannot automatically be treated as an equivalent response in a human brain.
 
@@ -2091,7 +2091,7 @@ We could train graph neural networks on known compound–target relationships an
 
 The goal isn't merely to predict binding affinity. We want to predict a vector of relevant activities:
 
-[Expression 1 on page 80](archive-2026-12/dmt/pages-001-082.pdf#page=80)
+![Expression 1 on page 80](archive-2026-12/dmt/math-080-1.png)
 
 These are example assay outputs, not automatically comparable measurements. Receptor agonism, transporter inhibition, and enzyme activity require distinct models.
 
@@ -2111,9 +2111,9 @@ This is where mechanistic differential equations become important.
 
 A generalized cellular model might be:
 
-[Expression 1 on page 81](archive-2026-12/dmt/pages-001-082.pdf#page=81)
+![Expression 1 on page 81](archive-2026-12/dmt/math-081-1.png)
 
-[Expression 2 on page 81](archive-2026-12/dmt/pages-001-082.pdf#page=81)
+![Expression 2 on page 81](archive-2026-12/dmt/math-081-2.png)
 
 Where  represents the biological state,  represents compound-dependent receptor inputs, and
 
@@ -2145,7 +2145,7 @@ You identified the primary limitation of ordinary cell cultures correctly.
 
 A cell colony can reveal a molecular response, but it cannot reproduce an entire interacting immune, endocrine, metabolic, and nervous system.
 
-[Figure 1 on page 82](archive-2026-12/dmt/pages-001-082.pdf#page=82)
+![Figure 1 on page 82](archive-2026-12/dmt/figure-082-1.png)
 
 The best emerging approach is to combine computational models with increasingly complex human-derived laboratory systems.
 
@@ -2159,7 +2159,7 @@ development.
 
 <!-- Page 83 -->
 
-[Figure 1 on page 83](archive-2026-12/dmt/pages-083-123.pdf#page=1)
+![Figure 1 on page 83](archive-2026-12/dmt/figure-083-1.png)
 
 Blood–brain barrier models · Immune-competent tissue models
 
@@ -2175,7 +2175,7 @@ We could eventually combine several such systems with mathematical representatio
 
 For example:
 
-[Expression 1 on page 83](archive-2026-12/dmt/pages-083-123.pdf#page=1)
+![Expression 1 on page 83](archive-2026-12/dmt/math-083-1.png)
 
 That would be a limited multi-organ simulation, not a complete virtual human. Physical multi- organ chips also require careful scaling of fluid volumes, transport, and metabolic capacity.
 
@@ -2239,7 +2239,7 @@ The EU's EURL ECVAM continues to develop and validate nonanimal testing approach
 
 Companies developing the practical technologies
 
-[Figure 1 on page 86](archive-2026-12/dmt/pages-083-123.pdf#page=4)
+![Figure 1 on page 86](archive-2026-12/dmt/figure-086-1.png)
 
 Emulate
 
@@ -2300,7 +2300,7 @@ How UTC fits
 
 The system maps naturally onto the UTC research architecture:
 
-[Expression 1 on page 88](archive-2026-12/dmt/pages-083-123.pdf#page=6)
+![Expression 1 on page 88](archive-2026-12/dmt/math-088-1.png)
 
 Each engine contributes a different form of evidence.
 
@@ -2382,7 +2382,7 @@ For certain narrowly defined processes, we already have quite useful predictive 
 
 But there is a productive intermediate approach:
 
-[Expression 1 on page 91](archive-2026-12/dmt/pages-083-123.pdf#page=9)
+![Expression 1 on page 91](archive-2026-12/dmt/math-091-1.png)
 
 That combination can support increasingly accurate, testable predictions without assuming that we have completely simulated life.
 
@@ -2496,7 +2496,7 @@ Every graph relationship should carry a source, biological context, evidence typ
 
 These are the systems I would investigate as architectural references, ordered by how directly they address different parts of your proposal.
 
-[Figure 1 on page 96](archive-2026-12/dmt/pages-083-123.pdf#page=14)
+![Figure 1 on page 96](archive-2026-12/dmt/figure-096-1.png)
 
 CLOSEST AI CELL-SIMULATION PROJECT
 
@@ -2508,7 +2508,7 @@ It learns representations of cellular states and predicts how gene expression ch
 
 Virtual Cell Initiative
 
-[Figure 2 on page 96](archive-2026-12/dmt/pages-083-123.pdf#page=14)
+![Figure 2 on page 96](archive-2026-12/dmt/figure-096-2.png)
 
 CLOSEST AI REASONING AND MODEL-PLATFORM APPROACH
 
@@ -2522,7 +2522,7 @@ Virtual Cells Platform
 
 <!-- Page 97 -->
 
-[Figure 1 on page 97](archive-2026-12/dmt/pages-083-123.pdf#page=15)
+![Figure 1 on page 97](archive-2026-12/dmt/figure-097-1.png)
 
 LATEST CELL-SPECIFIC GENOMIC PREDICTION
 
@@ -2534,7 +2534,7 @@ It was trained on more than 100 million single-cell profiles across 68 tissues a
 
 AlphaGenome 2 research announcement
 
-[Figure 2 on page 97](archive-2026-12/dmt/pages-083-123.pdf#page=15)
+![Figure 2 on page 97](archive-2026-12/dmt/figure-097-2.png)
 
 CLOSEST MECHANISTIC WHOLE-CELL PRECEDENT
 
@@ -2548,7 +2548,7 @@ Unlike a purely statistical foundation model, it explicitly simulates interconne
 
 Whole-cell models and resources
 
-[Figure 3 on page 97](archive-2026-12/dmt/pages-083-123.pdf#page=15)
+![Figure 3 on page 97](archive-2026-12/dmt/figure-097-3.png)
 
 CLOSEST INTEGRATED WHOLE-BODY VISION
 
@@ -2562,7 +2562,7 @@ Its EDITH roadmap specifically addresses the transition from separate organ mode
 
 European initiative
 
-[Figure 1 on page 98](archive-2026-12/dmt/pages-083-123.pdf#page=16)
+![Figure 1 on page 98](archive-2026-12/dmt/figure-098-1.png)
 
 CLOSEST DEPLOYABLE WHOLE-BODY PHARMACOLOGY ENGINE
 
@@ -2704,11 +2704,11 @@ And every relationship needs a distinction between observation, mechanistic infe
 
 I would retain your registry-oriented approach:
 
-[Expression 1 on page 102](archive-2026-12/dmt/pages-083-123.pdf#page=20)
+![Expression 1 on page 102](archive-2026-12/dmt/math-102-1.png)
 
 But extend it with the biological context:
 
-[Expression 2 on page 102](archive-2026-12/dmt/pages-083-123.pdf#page=20)
+![Expression 2 on page 102](archive-2026-12/dmt/math-102-2.png)
 
 A prediction of 5-HT2A activity in an engineered human cell line is not automatically a prediction about cortical neurons in a living person. The registry must preserve that difference.
 
@@ -2754,13 +2754,13 @@ The AI's job would not be simply to remember biological information.
 
 It would estimate state transitions.
 
-[Expression 1 on page 104](archive-2026-12/dmt/pages-083-123.pdf#page=22)
+![Expression 1 on page 104](archive-2026-12/dmt/math-104-1.png)
 
 Where:
 
 is the current biological state.
 
-[Expression 2 on page 104](archive-2026-12/dmt/pages-083-123.pdf#page=22)
+![Expression 2 on page 104](archive-2026-12/dmt/math-104-2.png)
 
 is an intervention, such as a molecular exposure or genetic perturbation. describes cellular, anatomical, environmental, and physiological context. is the available experimental evidence.
 
@@ -2838,7 +2838,7 @@ The longer the prediction horizon, the greater the opportunity for unmodeled fee
 
 We should therefore evaluate prediction quality as a function of time:
 
-[Expression 1 on page 106](archive-2026-12/dmt/pages-083-123.pdf#page=24)
+![Expression 1 on page 106](archive-2026-12/dmt/math-106-1.png)
 
 A system may predict a transcriptional response after several hours accurately and perform poorly when forecasting tissue remodeling after several months.
 
@@ -2912,7 +2912,7 @@ My recommendation is to build the first version as a biological prediction and v
 
 The architectural principle I would use is:
 
-[Expression 1 on page 109](archive-2026-12/dmt/pages-083-123.pdf#page=27)
+![Expression 1 on page 109](archive-2026-12/dmt/math-109-1.png)
 
 The objective isn't merely to collect everything biology knows. It is to make the known relationships executable, keep the unknown relationships identifiable, and progressively turn uncertainty into experimentally supported knowledge.
 
@@ -2954,7 +2954,7 @@ The long-term destination is a virtual biological research environment spanning 
 
 ### 1. What the current repository already provides
 
-[Figure 1 on page 111](archive-2026-12/dmt/pages-083-123.pdf#page=29)
+![Figure 1 on page 111](archive-2026-12/dmt/figure-111-1.png)
 
 A working 3D visual simulation
 
@@ -2966,7 +2966,7 @@ The repository contains numerical integration, seeded random-number generation, 
 
 <!-- Page 112 -->
 
-[Figure 1 on page 112](archive-2026-12/dmt/pages-083-123.pdf#page=30)
+![Figure 1 on page 112](archive-2026-12/dmt/figure-112-1.png)
 
 An existing evidence and calibration pipeline
 
@@ -3190,11 +3190,11 @@ Proposed visualization modes
 
 <!-- Page 118 -->
 
-[Figure 1 on page 118](archive-2026-12/dmt/pages-083-123.pdf#page=36)
+![Figure 1 on page 118](archive-2026-12/dmt/figure-118-1.png)
 
 Reaction Explorer · Cellular Simulator
 
-[Figure 2 on page 118](archive-2026-12/dmt/pages-083-123.pdf#page=36)
+![Figure 2 on page 118](archive-2026-12/dmt/figure-118-2.png)
 
 Select molecules, trace pathways, display reactions and · Animate differentiation, signaling, migration, and experimentally
 
@@ -3293,7 +3293,7 @@ They reported three particularly important changes: increased global functional 
 
 <!-- Page 124 -->
 
-[Figure 1 on page 124](archive-2026-12/dmt/pages-124-163.pdf#page=1)
+![Figure 1 on page 124](archive-2026-12/dmt/figure-124-1.png)
 
 Research visualization of altered connectivity between functional brain networks under DMT. These measurements concern correlated activity, not physical rewiring of the brain.
 
@@ -3425,7 +3425,7 @@ Long before modern DMT neuroscience, Heinrich Klüver identified recurring categ
 
 <!-- Page 129 -->
 
-[Figure 1 on page 129](archive-2026-12/dmt/pages-124-163.pdf#page=6)
+![Figure 1 on page 129](archive-2026-12/dmt/figure-129-1.png)
 
 Tunnels and funnels · Spirals and vortices
 
@@ -3750,11 +3750,11 @@ The former can be studied experimentally. The latter has not been established as
 
 I would replace the stronger Jungian assumption with a more testable model:
 
-[Expression 1 on page 140](archive-2026-12/dmt/pages-124-163.pdf#page=17)
+![Expression 1 on page 140](archive-2026-12/dmt/math-140-1.png)
 
-[Expression 2 on page 140](archive-2026-12/dmt/pages-124-163.pdf#page=17)
+![Expression 2 on page 140](archive-2026-12/dmt/math-140-2.png)
 
-[Expression 3 on page 140](archive-2026-12/dmt/pages-124-163.pdf#page=17)
+![Expression 3 on page 140](archive-2026-12/dmt/math-140-3.png)
 
 For example, humans are exceptionally sensitive to faces, biological movement, social intention, and emotionally meaningful interactions.
 
@@ -3784,11 +3784,11 @@ The brain must continually infer what caused its sensory inputs.
 
 In computational terms, one simplified version of this process is Bayesian inference:
 
-[Expression 1 on page 141](archive-2026-12/dmt/pages-124-163.pdf#page=18)
+![Expression 1 on page 141](archive-2026-12/dmt/math-141-1.png)
 
 Where · is a hypothesis about what is happening and · is the available sensory evidence.
 
-[Expression 2 on page 141](archive-2026-12/dmt/pages-124-163.pdf#page=18)
+![Expression 2 on page 141](archive-2026-12/dmt/math-141-2.png)
 
 During a psychedelic state, the weighting, precision, and interactions of sensory signals and internally generated predictions may change.
 
@@ -3816,13 +3816,13 @@ We can now formulate something more rigorous than a general claim about hallucin
 
 Suppose we define the neurological state of an individual as:
 
-[Expression 1 on page 142](archive-2026-12/dmt/pages-124-163.pdf#page=19)
+![Expression 1 on page 142](archive-2026-12/dmt/math-142-1.png)
 
 Where:
 
 : receptor activation and cellular signaling
 
-[Expression 2 on page 142](archive-2026-12/dmt/pages-124-163.pdf#page=19)
+![Expression 2 on page 142](archive-2026-12/dmt/math-142-2.png)
 
 : neural-network dynamics : sensory and visual representations : body and self-location representations : agency and self–other attribution : memory and personal expectations : situational and cultural context
 
@@ -3830,9 +3830,9 @@ Where:
 
 An intervention changes the probability of subsequent states:
 
-[Expression 1 on page 143](archive-2026-12/dmt/pages-124-163.pdf#page=20)
+![Expression 1 on page 143](archive-2026-12/dmt/math-143-1.png)
 
-[Expression 2 on page 143](archive-2026-12/dmt/pages-124-163.pdf#page=20)
+![Expression 2 on page 143](archive-2026-12/dmt/math-143-2.png)
 
 Here, · represents an input such as DMT exposure or a sleep-state transition, while · contains
 
@@ -3848,7 +3848,7 @@ Illustrative perceptual-state model
 
 <!-- Page 144 -->
 
-[Figure 1 on page 144](archive-2026-12/dmt/pages-124-163.pdf#page=21)
+![Figure 1 on page 144](archive-2026-12/dmt/figure-144-1.png)
 
 This is a conceptual two-dimensional projection, not a measured map of the brain. Actual experience would require many more variables, including self–other discrimination, sensory evidence, emotion, and physiological state.
 
@@ -3918,7 +3918,7 @@ The similarity among recurring entity encounters may tell us more about the shar
 
 I would formulate the working UTC hypothesis as:
 
-[Expression 1 on page 147](archive-2026-12/dmt/pages-124-163.pdf#page=24)
+![Expression 1 on page 147](archive-2026-12/dmt/math-147-1.png)
 
 The difficult scientific question is no longer whether DMT can produce these experiences. That is firmly established.
 
@@ -3950,7 +3950,7 @@ But we should distinguish what these technologies can measure from what they can
 
 ### 1. What Neuropixels and SLAy actually do
 
-[Figure 1 on page 149](archive-2026-12/dmt/pages-124-163.pdf#page=26)
+![Figure 1 on page 149](archive-2026-12/dmt/figure-149-1.png)
 
 Neuropixels
 
@@ -4044,7 +4044,7 @@ Figure 3, page 4: the autoencoder
 
 <!-- Page 152 -->
 
-[Figure 1 on page 152](archive-2026-12/dmt/pages-124-163.pdf#page=29)
+![Figure 1 on page 152](archive-2026-12/dmt/figure-152-1.png)
 
 SLAy encodes neuronal spike waveforms into a 15-dimensional learned representation. It uses short recordings across eight nearby electrode channels, enabling comparison of waveform shapes without relying entirely on conventional linear PCA features.
 
@@ -4054,13 +4054,13 @@ Figure 4, page 5: correcting neuronal identities
 
 The algorithm combines three measurements:
 
-[Expression 1 on page 152](archive-2026-12/dmt/pages-124-163.pdf#page=29)
+![Expression 1 on page 152](archive-2026-12/dmt/math-152-1.png)
 
 Where:
 
 measures similarity between learned spike-waveform representations.
 
-[Expression 2 on page 152](archive-2026-12/dmt/pages-124-163.pdf#page=29)
+![Expression 2 on page 152](archive-2026-12/dmt/math-152-2.png)
 
 measures structure in the cross-correlogram using earth-mover's distance. penalizes combinations suggesting refractory-period violations.
 
@@ -4146,7 +4146,7 @@ Also, simultaneous firing is not proof of communication between two neurons. Net
 
 There are several candidate systems connected to DMT's known subjective effects.
 
-[Figure 1 on page 155](archive-2026-12/dmt/pages-124-163.pdf#page=32)
+![Figure 1 on page 155](archive-2026-12/dmt/figure-155-1.png)
 
 Anatomical reference. These are candidate systems, not a map of a proven DMT hallucination circuit.
 
@@ -4213,7 +4213,7 @@ This is perhaps the most practical part of the entire proposal.
 
 I found an existing dataset that is unusually close to what we're looking for.
 
-[Figure 1 on page 158](archive-2026-12/dmt/pages-124-163.pdf#page=35)
+![Figure 1 on page 158](archive-2026-12/dmt/figure-158-1.png)
 
 EXISTING RESEARCH DATASET · ALLEN 2026 Neuropixels Ultra & Psychedelics
 
@@ -4267,19 +4267,19 @@ A UTC neural-state simulation
 
 For the computational model, each observed neuron can be represented by a sequence of spike times:
 
-[Expression 1 on page 159](archive-2026-12/dmt/pages-124-163.pdf#page=36)
+![Expression 1 on page 159](archive-2026-12/dmt/math-159-1.png)
 
 We then estimate a latent neural population state · :
 
-[Expression 2 on page 159](archive-2026-12/dmt/pages-124-163.pdf#page=36)
+![Expression 2 on page 159](archive-2026-12/dmt/math-159-2.png)
 
 <!-- Page 160 -->
 
-[Expression 1 on page 160](archive-2026-12/dmt/pages-124-163.pdf#page=37)
+![Expression 1 on page 160](archive-2026-12/dmt/math-160-1.png)
 
 Here, · represents the experimental intervention, · describes the relevant biological and
 
-[Expression 2 on page 160](archive-2026-12/dmt/pages-124-163.pdf#page=37)
+![Expression 2 on page 160](archive-2026-12/dmt/math-160-2.png)
 
 behavioral context, and · captures unresolved variation.
 
@@ -4289,13 +4289,13 @@ The important outputs would include estimates of changes in activity, burst patt
 
 A probabilistic model might predict:
 
-[Expression 3 on page 160](archive-2026-12/dmt/pages-124-163.pdf#page=37)
+![Expression 3 on page 160](archive-2026-12/dmt/math-160-3.png)
 
 But it must not claim to predict a particular conscious experience unless it has been calibrated against matching human reports.
 
 Visualization: the living neural network
 
-[Figure 1 on page 160](archive-2026-12/dmt/pages-124-163.pdf#page=37)
+![Figure 1 on page 160](archive-2026-12/dmt/figure-160-1.png)
 
 <!-- Page 161 -->
 
@@ -4366,7 +4366,7 @@ For UTC, I would make Neuropixels + SLAy a measurement and verification subsyste
 
 The ultimate target would be to construct a model linking:
 
-[Expression 1 on page 163](archive-2026-12/dmt/pages-124-163.pdf#page=40)
+![Expression 1 on page 163](archive-2026-12/dmt/math-163-1.png)
 
 The first three transitions are increasingly open to direct measurement and mechanistic testing. The final transition, from neural dynamics to the detailed content of conscious experience, remains the largest unsolved problem.
 
