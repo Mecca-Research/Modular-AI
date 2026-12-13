@@ -90,7 +90,7 @@ Several of them have already reached experimental demonstration.
 
 <!-- Page 5 -->
 
-[Figure 1 on page 5](archive-2026-12/warfare/pages-001-048.pdf#page=5)
+![Figure 1 on page 5](archive-2026-12/warfare/figure-005-1.png)
 
 THOR: United States
 
@@ -100,7 +100,7 @@ High-power microwave counter-drone technology. On April 5, 2023, the US Air Forc
 
 Experimental demonstration
 
-[Figure 2 on page 5](archive-2026-12/warfare/pages-001-048.pdf#page=5)
+![Figure 2 on page 5](archive-2026-12/warfare/figure-005-2.png)
 
 RFDEW: United Kingdom
 
@@ -148,7 +148,7 @@ A bird, a civilian drone and an unauthorized drone can present overlapping senso
 
 Researchers are already investigating several relevant sensing modalities.
 
-[Figure 1 on page 6](archive-2026-12/warfare/pages-001-048.pdf#page=6)
+![Figure 1 on page 6](archive-2026-12/warfare/figure-006-1.png)
 
 Micro-Doppler radar
 
@@ -160,7 +160,7 @@ Observing thermal characteristics independently of ordinary visible illumination
 
 <!-- Page 7 -->
 
-[Figure 1 on page 7](archive-2026-12/warfare/pages-001-048.pdf#page=7)
+![Figure 1 on page 7](archive-2026-12/warfare/figure-007-1.png)
 
 Collective motion analysis
 
@@ -186,7 +186,7 @@ The scientific problem is one of inference under incomplete observability.
 
 There is, however, a crucial distinction:
 
-[Expression 1 on page 7](archive-2026-12/warfare/pages-001-048.pdf#page=7)
+![Expression 1 on page 7](archive-2026-12/warfare/math-007-1.png)
 
 Successfully identifying a drone does not establish hostile intent. Civilian drones are extensively used for agriculture, search and rescue, infrastructure inspection, environmental monitoring, filmmaking and medical deliveries.
 
@@ -202,7 +202,7 @@ To defend against autonomous offensive machines, societies may increasingly adop
 
 In the context of your USMI primitive-overlay architecture, the physical capabilities of a system cannot be separated from the constraints governing its behaviour.
 
-[Figure 1 on page 8](archive-2026-12/warfare/pages-001-048.pdf#page=8)
+![Figure 1 on page 8](archive-2026-12/warfare/figure-008-1.png)
 
 <!-- Page 9 -->
 
@@ -226,7 +226,7 @@ A future civilian protection strategy would therefore need to evaluate more than
 
 Its governing objective should be something closer to:
 
-[Expression 1 on page 9](archive-2026-12/warfare/pages-001-048.pdf#page=9)
+![Expression 1 on page 9](archive-2026-12/warfare/math-009-1.png)
 
 That changes the optimization problem from maximizing destructive capability to minimizing total societal harm.
 
@@ -254,7 +254,7 @@ That is precisely the kind of feedback imbalance that makes complex systems unst
 
 <!-- Page 11 -->
 
-[Figure 1 on page 11](archive-2026-12/warfare/pages-001-048.pdf#page=11)
+![Figure 1 on page 11](archive-2026-12/warfare/figure-011-1.png)
 
 Conceptual positive feedback loop. Without effective regulatory and diplomatic constraints, defensive and offensive developments can accelerate one another.
 
@@ -316,7 +316,7 @@ I would therefore separate machine intelligence from destructive authority into 
 
 <!-- Page 16 -->
 
-[Figure 1 on page 16](archive-2026-12/warfare/pages-001-048.pdf#page=16)
+![Figure 1 on page 16](archive-2026-12/warfare/figure-016-1.png)
 
 Conceptual risk model, not empirical measurements. Intelligence and destructive authority are independent dimensions.
 
@@ -336,7 +336,7 @@ One important technical distinction is that resistance to radio-frequency jammin
 
 Nevertheless, the larger phenomenon is clear: offensive and defensive technologies continuously adapt in response to each other.
 
-[Figure 1 on page 17](archive-2026-12/warfare/pages-001-048.pdf#page=17)
+![Figure 1 on page 17](archive-2026-12/warfare/figure-017-1.png)
 
 Illustrative offensive-defensive coevolution. Each technological breakthrough can temporarily invalidate existing protections.
 
@@ -385,23 +385,23 @@ This reminds me directly of the registry-first knowledge architecture we establi
 
 A digital airspace registry could represent an observation as:
 
-[Expression 1 on page 19](archive-2026-12/warfare/pages-001-048.pdf#page=19)
+![Expression 1 on page 19](archive-2026-12/warfare/math-019-1.png)
 
 Where:
 
 = reported identity
 
-[Expression 2 on page 19](archive-2026-12/warfare/pages-001-048.pdf#page=19)
+![Expression 2 on page 19](archive-2026-12/warfare/math-019-2.png)
 
 = authorization status = observed state = observation time = information provenance = confidence
 
 But there are three fundamentally separate questions:
 
-[Expression 3 on page 19](archive-2026-12/warfare/pages-001-048.pdf#page=19)
+![Expression 3 on page 19](archive-2026-12/warfare/math-019-3.png)
 
-[Expression 4 on page 19](archive-2026-12/warfare/pages-001-048.pdf#page=19)
+![Expression 4 on page 19](archive-2026-12/warfare/math-019-4.png)
 
-[Expression 5 on page 19](archive-2026-12/warfare/pages-001-048.pdf#page=19)
+![Expression 5 on page 19](archive-2026-12/warfare/math-019-5.png)
 
 <!-- Page 20 -->
 
@@ -464,15 +464,15 @@ I think this is the deepest part of your argument.
 
 Traditional warfare often measures military superiority through destructive capacity:
 
-[Expression 1 on page 22](archive-2026-12/warfare/pages-001-048.pdf#page=22)
+![Expression 1 on page 22](archive-2026-12/warfare/math-022-1.png)
 
 But what if we instead measured security through the ability to preserve societal functioning despite hostile actions?
 
-[Expression 2 on page 22](archive-2026-12/warfare/pages-001-048.pdf#page=22)
+![Expression 2 on page 22](archive-2026-12/warfare/math-022-2.png)
 
 A civilian protection system should minimize a much broader cost function:
 
-[Expression 3 on page 22](archive-2026-12/warfare/pages-001-048.pdf#page=22)
+![Expression 3 on page 22](archive-2026-12/warfare/math-022-3.png)
 
 This resembles our BCIR optimization philosophy, except the objective here is societal preservation rather than computational efficiency.
 
@@ -499,9 +499,9 @@ But the distinction matters enormously.
 
 Two possible technological trajectories
 
-[Figure 1 on page 24](archive-2026-12/warfare/pages-001-048.pdf#page=24)
+![Figure 1 on page 24](archive-2026-12/warfare/figure-024-1.png)
 
-[Figure 2 on page 24](archive-2026-12/warfare/pages-001-048.pdf#page=24)
+![Figure 2 on page 24](archive-2026-12/warfare/figure-024-2.png)
 
 Two hypothetical trajectories, not forecasts. The second requires effective protections alongside diplomacy, regulation and arms control.
 
@@ -724,7 +724,7 @@ I would organize the civilian protection simulation into several research domain
 
 This would be an excellent application of a federated simulation architecture within USMI, bringing together physical, statistical, agent-based and causal models.
 
-[Expression 1 on page 33](archive-2026-12/warfare/pages-001-048.pdf#page=33)
+![Expression 1 on page 33](archive-2026-12/warfare/math-033-1.png)
 
 Each simulator would represent a different portion of the civilian environment, while the verification layer would assess model assumptions, uncertainty and agreement with observed outcomes.
 
@@ -736,15 +736,15 @@ The most important theoretical contribution of your argument is that the existen
 
 There are two counterfactual outcomes:
 
-[Expression 2 on page 33](archive-2026-12/warfare/pages-001-048.pdf#page=33)
+![Expression 2 on page 33](archive-2026-12/warfare/math-033-2.png)
 
-[Expression 3 on page 33](archive-2026-12/warfare/pages-001-048.pdf#page=33)
+![Expression 3 on page 33](archive-2026-12/warfare/math-033-3.png)
 
 The net protective benefit is:
 
 <!-- Page 34 -->
 
-[Expression 1 on page 34](archive-2026-12/warfare/pages-001-048.pdf#page=34)
+![Expression 1 on page 34](archive-2026-12/warfare/math-034-1.png)
 
 A positive result indicates an expected reduction in harm. However, legal authorization, distinction, proportionality and precautions remain independent constraints.
 
@@ -892,7 +892,7 @@ Academic research describes 5GW as increasingly concerned with perception, narra
 
 [academic.ou… +2]
 
-[Figure 1 on page 40](archive-2026-12/warfare/pages-001-048.pdf#page=40)
+![Figure 1 on page 40](archive-2026-12/warfare/figure-040-1.png)
 
 <!-- Page 41 -->
 
@@ -943,13 +943,13 @@ Territory, resources, political influence, strategic access, regime survival or 
 
 We can represent that incentive with a simplified strategic model:
 
-[Expression 1 on page 42](archive-2026-12/warfare/pages-001-048.pdf#page=42)
+![Expression 1 on page 42](archive-2026-12/warfare/math-042-1.png)
 
 Where:
 
 = perceived probability of achieving strategic objectives
 
-[Expression 2 on page 42](archive-2026-12/warfare/pages-001-048.pdf#page=42)
+![Expression 2 on page 42](archive-2026-12/warfare/math-042-2.png)
 
 = expected strategic benefit = direct cost of warfare = economic and political consequences
 
@@ -957,15 +957,15 @@ Where:
 
 = uncertainty and escalation risk
 
-[Expression 1 on page 43](archive-2026-12/warfare/pages-001-048.pdf#page=43)
+![Expression 1 on page 43](archive-2026-12/warfare/math-043-1.png)
 
 Meanwhile:
 
-[Expression 2 on page 43](archive-2026-12/warfare/pages-001-048.pdf#page=43)
+![Expression 2 on page 43](archive-2026-12/warfare/math-043-2.png)
 
 The strategic objective of 6GW-P would be to establish a durable condition where:
 
-[Expression 3 on page 43](archive-2026-12/warfare/pages-001-048.pdf#page=43)
+![Expression 3 on page 43](archive-2026-12/warfare/math-043-3.png)
 
 And not merely for one country, but across the international system.
 
@@ -973,7 +973,7 @@ And not merely for one country, but across the international system.
 
 ### The proposed strategic transition
 
-[Figure 1 on page 44](archive-2026-12/warfare/pages-001-048.pdf#page=44)
+![Figure 1 on page 44](archive-2026-12/warfare/figure-044-1.png)
 
 Hypothetical strategic model, not a quantitative forecast. Protection reduces the expected benefits of aggression while cooperation increases the benefits of peace.
 
@@ -1001,7 +1001,7 @@ The missing element is effective cooperation between regional security systems.
 
 Federated collective security architecture
 
-[Figure 1 on page 46](archive-2026-12/warfare/pages-001-048.pdf#page=46)
+![Figure 1 on page 46](archive-2026-12/warfare/figure-046-1.png)
 
 Illustrative federation of regional institutions, not proposed territorial divisions or spheres of influence.
 
@@ -1160,7 +1160,7 @@ Your metaphor of an octopus is quite appropriate, although I would represent it 
 
 <!-- Page 54 -->
 
-[Figure 1 on page 54](archive-2026-12/warfare/pages-049-096.pdf#page=6)
+![Figure 1 on page 54](archive-2026-12/warfare/figure-054-1.png)
 
 Conceptual model of institutional interdependence. Connections represent potential relationships, not evidence of universal coordination or control.
 
@@ -1196,7 +1196,7 @@ I would divide the emergence of fifth-generation warfare into six historical pha
 
 1945–1960
 
-[Figure 1 on page 55](archive-2026-12/warfare/pages-049-096.pdf#page=7)
+![Figure 1 on page 55](archive-2026-12/warfare/figure-055-1.png)
 
 Institutional formation
 
@@ -1206,7 +1206,7 @@ Permanent military establishments, nuclear weapons, intelligence agencies, corpo
 
 1960–1979
 
-[Figure 1 on page 56](archive-2026-12/warfare/pages-049-096.pdf#page=8)
+![Figure 1 on page 56](archive-2026-12/warfare/figure-056-1.png)
 
 Expansion and exposure
 
@@ -1214,7 +1214,7 @@ Domestic surveillance, covert political intervention, behavioral experiments and
 
 1980–1990
 
-[Figure 2 on page 56](archive-2026-12/warfare/pages-049-096.pdf#page=8)
+![Figure 2 on page 56](archive-2026-12/warfare/figure-056-2.png)
 
 Proxy warfare and clandestine networks
 
@@ -1222,7 +1222,7 @@ Foreign militias, covert financing, arms transfers and relationships with irregu
 
 1991–2000
 
-[Figure 3 on page 56](archive-2026-12/warfare/pages-049-096.pdf#page=8)
+![Figure 3 on page 56](archive-2026-12/warfare/figure-056-3.png)
 
 Digital and economic integration
 
@@ -1230,7 +1230,7 @@ Global telecommunications, interconnected markets and computer networks create a
 
 2001–2012
 
-[Figure 4 on page 56](archive-2026-12/warfare/pages-049-096.pdf#page=8)
+![Figure 4 on page 56](archive-2026-12/warfare/figure-056-4.png)
 
 Global counterterrorism
 
@@ -1238,7 +1238,7 @@ Security institutions expand their focus to non-state organizations, individuals
 
 2013–2026
 
-[Figure 5 on page 56](archive-2026-12/warfare/pages-049-096.pdf#page=8)
+![Figure 5 on page 56](archive-2026-12/warfare/figure-056-5.png)
 
 Algorithmic and autonomous integration
 
@@ -1260,7 +1260,7 @@ Both Allen and his brother, John Foster Dulles, were partners at the prominent c
 
 Two particularly important historical examples emerged during their tenure.
 
-[Figure 1 on page 57](archive-2026-12/warfare/pages-049-096.pdf#page=9)
+![Figure 1 on page 57](archive-2026-12/warfare/figure-057-1.png)
 
 1953: Iran
 
@@ -1272,7 +1272,7 @@ This demonstrates the intersection of intelligence operations, geopolitical comp
 
 [+1]
 
-[Figure 2 on page 57](archive-2026-12/warfare/pages-049-096.pdf#page=9)
+![Figure 2 on page 57](archive-2026-12/warfare/figure-057-2.png)
 
 1954: Guatemala
 
@@ -1419,7 +1419,7 @@ This creates an exchange of resources and influence: entertainment producers may
 
 C. Gaming and recruitment
 
-[Figure 1 on page 62](archive-2026-12/warfare/pages-049-096.pdf#page=14)
+![Figure 1 on page 62](archive-2026-12/warfare/figure-062-1.png)
 
 America's Army
 
@@ -1463,7 +1463,7 @@ That distinction was historically important.
 
 Expansion of the security environment
 
-[Figure 1 on page 64](archive-2026-12/warfare/pages-049-096.pdf#page=16)
+![Figure 1 on page 64](archive-2026-12/warfare/figure-064-1.png)
 
 Conceptual expansion of security attention, not a classification of civilians as legitimate military targets.
 
@@ -1543,7 +1543,7 @@ On September 28, 2026, the Office of the Director of National Intelligence relea
 
 [intelligence.g… +1]
 
-[Figure 1 on page 67](archive-2026-12/warfare/pages-049-096.pdf#page=19)
+![Figure 1 on page 67](archive-2026-12/warfare/figure-067-1.png)
 
 Commercial data can serve different institutional purposes. This does not imply that every company provides its data to intelligence agencies.
 
@@ -1616,21 +1616,21 @@ Conventional warfare can be represented primarily as an antagonistic coupling be
 
 Fifth-generation warfare is better represented as a multilayer network:
 
-[Expression 1 on page 70](archive-2026-12/warfare/pages-049-096.pdf#page=22)
+![Expression 1 on page 70](archive-2026-12/warfare/math-070-1.png)
 
 Where · represents actors, · represents institutional relationships, · represents functional layers
 
-[Expression 2 on page 70](archive-2026-12/warfare/pages-049-096.pdf#page=22)
+![Expression 2 on page 70](archive-2026-12/warfare/math-070-2.png)
 
 and · represents their evolution over time.
 
 The functional layers include:
 
-[Expression 3 on page 70](archive-2026-12/warfare/pages-049-096.pdf#page=22)
+![Expression 3 on page 70](archive-2026-12/warfare/math-070-3.png)
 
 Each participant has its own objective function.
 
-[Expression 4 on page 70](archive-2026-12/warfare/pages-049-096.pdf#page=22)
+![Expression 4 on page 70](archive-2026-12/warfare/math-070-4.png)
 
 Where its state, resources, constraints and objectives determine its behavior.
 
@@ -1640,7 +1640,7 @@ There does not need to be one globally shared objective for the system to exhibi
 
 Institutional expansion feedback loop
 
-[Figure 1 on page 71](archive-2026-12/warfare/pages-049-096.pdf#page=23)
+![Figure 1 on page 71](archive-2026-12/warfare/figure-071-1.png)
 
 A proposed systems-level causal model. Actual causal relationships require individual historical and empirical verification.
 
@@ -1934,7 +1934,7 @@ The self-reinforcing security dilemma
 
 <!-- Page 86 -->
 
-[Figure 1 on page 86](archive-2026-12/warfare/pages-049-096.pdf#page=38)
+![Figure 1 on page 86](archive-2026-12/warfare/figure-086-1.png)
 
 One possible feedback mechanism within the conflict. It is not a complete causal explanation or an assignment of equal responsibility.
 
@@ -2115,9 +2115,9 @@ Human attention is finite. News organizations possess finite editorial resources
 
 We can represent that constraint as:
 
-[Expression 1 on page 92](archive-2026-12/warfare/pages-049-096.pdf#page=44)
+![Expression 1 on page 92](archive-2026-12/warfare/math-092-1.png)
 
-[Expression 2 on page 92](archive-2026-12/warfare/pages-049-096.pdf#page=44)
+![Expression 2 on page 92](archive-2026-12/warfare/math-092-2.png)
 
 Where · represents the attention allocated to event .
 
@@ -2125,7 +2125,7 @@ Where · represents the attention allocated to event .
 
 Competing events and public attention
 
-[Figure 1 on page 93](archive-2026-12/warfare/pages-049-096.pdf#page=45)
+![Figure 1 on page 93](archive-2026-12/warfare/figure-093-1.png)
 
 Hypothetical attention displacement model. These curves are illustrative and do not represent measured Epstein or Iran news coverage.
 
@@ -2199,13 +2199,13 @@ The broader environment supporting such conflict can exhibit emergent instabilit
 
 <!-- Page 96 -->
 
-[Figure 1 on page 96](archive-2026-12/warfare/pages-049-096.pdf#page=48)
+![Figure 1 on page 96](archive-2026-12/warfare/figure-096-1.png)
 
 Multilayer network model. Connectivity represents institutional dependencies and possible interactions, not proof that every participant is engaged in warfare.
 
 From the Unifying Theory of Complexity perspective, we can express this environment as:
 
-[Expression 1 on page 96](archive-2026-12/warfare/pages-049-096.pdf#page=48)
+![Expression 1 on page 96](archive-2026-12/warfare/math-096-1.png)
 
 <!-- Page 97 -->
 
@@ -2215,27 +2215,27 @@ Where:
 | --- | --- |
 |  | Current state of civilization |
 
-[Expression 1 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 1 on page 97](archive-2026-12/warfare/math-097-1.png)
 
 Actions of independent participants
 
-[Expression 2 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 2 on page 97](archive-2026-12/warfare/math-097-2.png)
 
 Information available to participants
 
-[Expression 3 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 3 on page 97](archive-2026-12/warfare/math-097-3.png)
 
 Resources and institutional capabilities
 
-[Expression 4 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 4 on page 97](archive-2026-12/warfare/math-097-4.png)
 
-[Expression 5 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 5 on page 97](archive-2026-12/warfare/math-097-5.png)
 
 Governance and legal constraints
 
 External shocks, uncertainty and errors
 
-[Expression 6 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 6 on page 97](archive-2026-12/warfare/math-097-6.png)
 
 Crucially, the actors do not necessarily possess a shared objective function.
 
@@ -2243,7 +2243,7 @@ Each actor attempts to optimize something different. Their interactions can neve
 
 A particularly dangerous feedback loop is:
 
-[Expression 7 on page 97](archive-2026-12/warfare/pages-097-144.pdf#page=1)
+![Expression 7 on page 97](archive-2026-12/warfare/math-097-7.png)
 
 This is a proposed causal mechanism, not a universal law. Independent oversight, democratic institutions, diplomacy and technological safeguards can interrupt it.
 
@@ -2259,9 +2259,9 @@ A missing piece of evidence is a missing piece of evidence. It is not automatica
 
 Within USMI, this suggests a particular application of the hypothesis-generation and verification architecture:
 
-[Expression 1 on page 98](archive-2026-12/warfare/pages-097-144.pdf#page=2)
+![Expression 1 on page 98](archive-2026-12/warfare/math-098-1.png)
 
-[Expression 2 on page 98](archive-2026-12/warfare/pages-097-144.pdf#page=2)
+![Expression 2 on page 98](archive-2026-12/warfare/math-098-2.png)
 
 A hypothesis should remain explicitly distinguishable from an observation.
 
@@ -2453,7 +2453,7 @@ Each subsystem can report success according to its own metrics while the larger 
 
 The proposed lexicographic hierarchy changes this by establishing a constitutional ordering of objectives:
 
-[Expression 1 on page 106](archive-2026-12/warfare/pages-097-144.pdf#page=10)
+![Expression 1 on page 106](archive-2026-12/warfare/math-106-1.png)
 
 No amount of lower-level optimization should compensate for a violation of a higher-level invariant.
 
@@ -2544,13 +2544,13 @@ This ordering also draws inspiration from Rawls's lexical priority of basic libe
 
 Within the UTC and USMI architecture, we can separate the system into two foundational layers:
 
-[Expression 1 on page 109](archive-2026-12/warfare/pages-097-144.pdf#page=13)
+![Expression 1 on page 109](archive-2026-12/warfare/math-109-1.png)
 
 The physical layer determines what is possible.
 
 The governance layer determines what is permissible.
 
-[Expression 2 on page 109](archive-2026-12/warfare/pages-097-144.pdf#page=13)
+![Expression 2 on page 109](archive-2026-12/warfare/math-109-2.png)
 
 A physically realizable action is not necessarily an admissible action.
 
@@ -2562,11 +2562,11 @@ That distinction applies equally to an artificial intelligence system, a corpora
 
 Most conventional optimization frameworks use some variation of a weighted objective:
 
-[Expression 1 on page 110](archive-2026-12/warfare/pages-097-144.pdf#page=14)
+![Expression 1 on page 110](archive-2026-12/warfare/math-110-1.png)
 
 Where · represents human welfare, · economic output and · strategic advantage.
 
-[Expression 2 on page 110](archive-2026-12/warfare/pages-097-144.pdf#page=14)
+![Expression 2 on page 110](archive-2026-12/warfare/math-110-2.png)
 
 The problem is compensability.
 
@@ -2616,7 +2616,7 @@ This exposes an important distinction between two possible approaches:
 
 Strict lexicographic optimization: Always maximize higher-priority objectives before considering lower-priority objectives. Threshold-constrained optimization: Once an adequate higher-priority threshold is reached, allow lower-priority optimization without violating that threshold.
 
-[Expression 1 on page 111](archive-2026-12/warfare/pages-097-144.pdf#page=15)
+![Expression 1 on page 111](archive-2026-12/warfare/math-111-1.png)
 
 Your proposed · formulation actually uses the second approach for resilience.
 
@@ -2634,43 +2634,43 @@ Insufficient oxygen is dangerous, but excessive particulate exposure is also dan
 
 We therefore define:
 
-[Expression 1 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 1 on page 112](archive-2026-12/warfare/math-112-1.png)
 
 | Variable | Physiological domain |
 | --- | --- |
 |  | Nutrition and caloric adequacy |
 
-[Expression 2 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 2 on page 112](archive-2026-12/warfare/math-112-2.png)
 
 Water and hydration
 
-[Expression 3 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 3 on page 112](archive-2026-12/warfare/math-112-3.png)
 
 Thermal conditions
 
-[Expression 4 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 4 on page 112](archive-2026-12/warfare/math-112-4.png)
 
 Air quality
 
-[Expression 5 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 5 on page 112](archive-2026-12/warfare/math-112-5.png)
 
 Sleep and rest
 
-[Expression 6 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 6 on page 112](archive-2026-12/warfare/math-112-6.png)
 
 Essential medical needs
 
-[Expression 7 on page 112](archive-2026-12/warfare/pages-097-144.pdf#page=16)
+![Expression 7 on page 112](archive-2026-12/warfare/math-112-7.png)
 
 <!-- Page 113 -->
 
 Shelter and sanitation
 
-[Expression 1 on page 113](archive-2026-12/warfare/pages-097-144.pdf#page=17)
+![Expression 1 on page 113](archive-2026-12/warfare/math-113-1.png)
 
 The physiological envelope becomes:
 
-[Expression 2 on page 113](archive-2026-12/warfare/pages-097-144.pdf#page=17)
+![Expression 2 on page 113](archive-2026-12/warfare/math-113-2.png)
 
 Thresholds are individualized where necessary. Children, older adults, pregnant individuals, people with disabilities and people with chronic illnesses do not all possess identical physiological requirements.
 
@@ -2680,37 +2680,37 @@ Another mathematical correction is necessary. Calories, liters, temperatures and
 
 Define:
 
-[Expression 3 on page 113](archive-2026-12/warfare/pages-097-144.pdf#page=17)
+![Expression 3 on page 113](archive-2026-12/warfare/math-113-3.png)
 
 Then:
 
-[Expression 4 on page 113](archive-2026-12/warfare/pages-097-144.pdf#page=17)
+![Expression 4 on page 113](archive-2026-12/warfare/math-113-4.png)
 
-[Expression 5 on page 113](archive-2026-12/warfare/pages-097-144.pdf#page=17)
+![Expression 5 on page 113](archive-2026-12/warfare/math-113-5.png)
 
 Where · is an appropriate normalization scale for physiological dimension .
 
 The total instantaneous individual deficit is:
 
-[Expression 6 on page 113](archive-2026-12/warfare/pages-097-144.pdf#page=17)
+![Expression 6 on page 113](archive-2026-12/warfare/math-113-6.png)
 
 The time-dependent cumulative deficit is:
 
 <!-- Page 114 -->
 
-[Expression 1 on page 114](archive-2026-12/warfare/pages-097-144.pdf#page=18)
+![Expression 1 on page 114](archive-2026-12/warfare/math-114-1.png)
 
 And the population-level deficit is:
 
-[Expression 2 on page 114](archive-2026-12/warfare/pages-097-144.pdf#page=18)
+![Expression 2 on page 114](archive-2026-12/warfare/math-114-2.png)
 
 However, cumulative deficits alone could conceal short but life-threatening events. We should additionally report:
 
-[Expression 3 on page 114](archive-2026-12/warfare/pages-097-144.pdf#page=18)
+![Expression 3 on page 114](archive-2026-12/warfare/math-114-3.png)
 
 And:
 
-[Expression 4 on page 114](archive-2026-12/warfare/pages-097-144.pdf#page=18)
+![Expression 4 on page 114](archive-2026-12/warfare/math-114-4.png)
 
 These distinguish severity, duration and population exposure.
 
@@ -2726,23 +2726,23 @@ A static snapshot of resource allocations is insufficient for sixth-generation p
 
 We therefore need to transform the original realization state into a dynamic state-space model.
 
-[Expression 1 on page 115](archive-2026-12/warfare/pages-097-144.pdf#page=19)
+![Expression 1 on page 115](archive-2026-12/warfare/math-115-1.png)
 
 Where:
 
 represents the current state of civilization.
 
-[Expression 2 on page 115](archive-2026-12/warfare/pages-097-144.pdf#page=19)
+![Expression 2 on page 115](archive-2026-12/warfare/math-115-2.png)
 
 represents authorized policy and resource allocation decisions. represents external disturbances and uncertainty.
 
 The state space includes:
 
-[Expression 3 on page 115](archive-2026-12/warfare/pages-097-144.pdf#page=19)
+![Expression 3 on page 115](archive-2026-12/warfare/math-115-3.png)
 
 The civilizational viability envelope is the set of states satisfying physical, physiological, ecological and governance requirements:
 
-[Expression 4 on page 115](archive-2026-12/warfare/pages-097-144.pdf#page=19)
+![Expression 4 on page 115](archive-2026-12/warfare/math-115-4.png)
 
 <!-- Page 116 -->
 
@@ -2750,7 +2750,7 @@ The strategic objective is to preserve the system within this envelope despite e
 
 Civilizational viability state space
 
-[Figure 1 on page 116](archive-2026-12/warfare/pages-097-144.pdf#page=20)
+![Figure 1 on page 116](archive-2026-12/warfare/figure-116-1.png)
 
 Conceptual state-space representation. Protective systems preserve viability and restore it when disturbances force the system outside its desired envelope.
 
@@ -2758,9 +2758,9 @@ The robust viability region is:
 
 <!-- Page 117 -->
 
-[Expression 1 on page 117](archive-2026-12/warfare/pages-097-144.pdf#page=21)
+![Expression 1 on page 117](archive-2026-12/warfare/math-117-1.png)
 
-[Expression 2 on page 117](archive-2026-12/warfare/pages-097-144.pdf#page=21)
+![Expression 2 on page 117](archive-2026-12/warfare/math-117-2.png)
 
 Here,  is an admissible adaptive policy and · represents a bounded set of modeled disturbances.
 
@@ -2776,7 +2776,7 @@ A society with substantial food production but no resilience against supply disr
 
 One of the most important weaknesses in the original formulation is what happens when:
 
-[Expression 3 on page 117](archive-2026-12/warfare/pages-097-144.pdf#page=21)
+![Expression 3 on page 117](archive-2026-12/warfare/math-117-3.png)
 
 Consider a society suffering a natural disaster, famine or war. There might temporarily be insufficient resources to satisfy every physiological requirement.
 
@@ -2800,11 +2800,11 @@ Mandatory physiological floors cannot currently be satisfied. The system priorit
 
 In Mode C, a possible recovery objective is:
 
-[Expression 1 on page 118](archive-2026-12/warfare/pages-097-144.pdf#page=22)
+![Expression 1 on page 118](archive-2026-12/warfare/math-118-1.png)
 
 Where · represents severe preventable harm and · represents the time required to
 
-[Expression 2 on page 118](archive-2026-12/warfare/pages-097-144.pdf#page=22)
+![Expression 2 on page 118](archive-2026-12/warfare/math-118-2.png)
 
 restore viability.
 
@@ -2896,11 +2896,11 @@ A country's food production, agricultural land, water resources, soil health, en
 
 We can define resource coverage:
 
-[Expression 1 on page 122](archive-2026-12/warfare/pages-097-144.pdf#page=26)
+![Expression 1 on page 122](archive-2026-12/warfare/math-122-1.png)
 
 Where  denotes a region and  denotes an essential resource.
 
-[Expression 2 on page 122](archive-2026-12/warfare/pages-097-144.pdf#page=26)
+![Expression 2 on page 122](archive-2026-12/warfare/math-122-2.png)
 
 But aggregate availability is insufficient. We must also evaluate accessibility, distribution, affordability, quality and continuity.
 
@@ -2938,7 +2938,7 @@ A population that unanimously believes incorrect information is not epistemicall
 
 Instead, we define epistemic security through several properties:
 
-[Expression 1 on page 123](archive-2026-12/warfare/pages-097-144.pdf#page=27)
+![Expression 1 on page 123](archive-2026-12/warfare/math-123-1.png)
 
 The objective is to preserve access to information and improve the individual's ability to assess it independently.
 
@@ -2958,11 +2958,11 @@ Our previous analysis identified how institutions can persist, expand and acquir
 
 The protective doctrine therefore requires constraints on institutional authority itself.
 
-[Expression 1 on page 124](archive-2026-12/warfare/pages-097-144.pdf#page=28)
+![Expression 1 on page 124](archive-2026-12/warfare/math-124-1.png)
 
 Where · represents the actions of institution , and its authorized action space is determined by
 
-[Expression 2 on page 124](archive-2026-12/warfare/pages-097-144.pdf#page=28)
+![Expression 2 on page 124](archive-2026-12/warfare/math-124-2.png)
 
 law, legitimate purpose and independent oversight.
 
@@ -2980,23 +2980,23 @@ Let:
 
 <!-- Page 125 -->
 
-[Expression 1 on page 125](archive-2026-12/warfare/pages-097-144.pdf#page=29)
+![Expression 1 on page 125](archive-2026-12/warfare/math-125-1.png)
 
 Where · represents a normalized buffer above the relevant minimum requirement.
 
-[Expression 2 on page 125](archive-2026-12/warfare/pages-097-144.pdf#page=29)
+![Expression 2 on page 125](archive-2026-12/warfare/math-125-2.png)
 
 The least resilient individual is:
 
-[Expression 3 on page 125](archive-2026-12/warfare/pages-097-144.pdf#page=29)
+![Expression 3 on page 125](archive-2026-12/warfare/math-125-3.png)
 
 At the regional level:
 
-[Expression 4 on page 125](archive-2026-12/warfare/pages-097-144.pdf#page=29)
+![Expression 4 on page 125](archive-2026-12/warfare/math-125-4.png)
 
 At the international level:
 
-[Expression 5 on page 125](archive-2026-12/warfare/pages-097-144.pdf#page=29)
+![Expression 5 on page 125](archive-2026-12/warfare/math-125-5.png)
 
 This produces a nested maximin architecture.
 
@@ -3004,7 +3004,7 @@ This produces a nested maximin architecture.
 
 From individual resilience to global security
 
-[Figure 1 on page 126](archive-2026-12/warfare/pages-097-144.pdf#page=30)
+![Figure 1 on page 126](archive-2026-12/warfare/figure-126-1.png)
 
 Global protection is built upon individual protection, not the reverse.
 
@@ -3012,13 +3012,13 @@ Strict maximin has limitations, however. A single erroneous observation could di
 
 One extension is leximin optimization, in which individual resilience scores are sorted from lowest to highest:
 
-[Expression 1 on page 126](archive-2026-12/warfare/pages-097-144.pdf#page=30)
+![Expression 1 on page 126](archive-2026-12/warfare/math-126-1.png)
 
 Then:
 
 <!-- Page 127 -->
 
-[Expression 1 on page 127](archive-2026-12/warfare/pages-097-144.pdf#page=31)
+![Expression 1 on page 127](archive-2026-12/warfare/math-127-1.png)
 
 This prioritizes the least resilient person, followed by the second least resilient, and so forth.
 
@@ -3032,11 +3032,11 @@ This is where the proposed framework starts challenging the conventional militar
 
 Let the annual available public budget be:
 
-[Expression 2 on page 127](archive-2026-12/warfare/pages-097-144.pdf#page=31)
+![Expression 2 on page 127](archive-2026-12/warfare/math-127-2.png)
 
 The allocation must satisfy:
 
-[Expression 3 on page 127](archive-2026-12/warfare/pages-097-144.pdf#page=31)
+![Expression 3 on page 127](archive-2026-12/warfare/math-127-3.png)
 
 Instead of treating each budget category as an independent political bargaining process, we evaluate its marginal contribution to higher-priority objectives.
 
@@ -3102,27 +3102,27 @@ Sixth-generation protective doctrine would instead emphasize the capacity to abs
 
 Define a normalized societal functioning index:
 
-[Expression 1 on page 129](archive-2026-12/warfare/pages-097-144.pdf#page=33)
+![Expression 1 on page 129](archive-2026-12/warfare/math-129-1.png)
 
-[Expression 2 on page 129](archive-2026-12/warfare/pages-097-144.pdf#page=33)
+![Expression 2 on page 129](archive-2026-12/warfare/math-129-2.png)
 
 Where · represents full modeled functionality and lower values represent degradation.
 
 Resilience over interval · can be expressed as:
 
-[Expression 3 on page 129](archive-2026-12/warfare/pages-097-144.pdf#page=33)
+![Expression 3 on page 129](archive-2026-12/warfare/math-129-3.png)
 
 <!-- Page 130 -->
 
-[Expression 1 on page 130](archive-2026-12/warfare/pages-097-144.pdf#page=34)
+![Expression 1 on page 130](archive-2026-12/warfare/math-130-1.png)
 
 A complementary measure is the cumulative functional loss:
 
-[Expression 2 on page 130](archive-2026-12/warfare/pages-097-144.pdf#page=34)
+![Expression 2 on page 130](archive-2026-12/warfare/math-130-2.png)
 
 Protective superiority through resilience
 
-[Figure 1 on page 130](archive-2026-12/warfare/pages-097-144.pdf#page=34)
+![Figure 1 on page 130](archive-2026-12/warfare/figure-130-1.png)
 
 Illustrative recovery trajectories, not measured conflict outcomes. The shaded region represents cumulative functional loss in the less resilient society.
 
@@ -3146,19 +3146,19 @@ The ultimate strategic ambition of 6GW-P is to change the incentives underlying 
 
 For actor , define:
 
-[Expression 1 on page 131](archive-2026-12/warfare/pages-097-144.pdf#page=35)
+![Expression 1 on page 131](archive-2026-12/warfare/math-131-1.png)
 
-[Expression 2 on page 131](archive-2026-12/warfare/pages-097-144.pdf#page=35)
+![Expression 2 on page 131](archive-2026-12/warfare/math-131-2.png)
 
-[Expression 3 on page 131](archive-2026-12/warfare/pages-097-144.pdf#page=35)
+![Expression 3 on page 131](archive-2026-12/warfare/math-131-3.png)
 
 Where · represents warfare and · represents peaceful cooperation.
 
-[Expression 4 on page 131](archive-2026-12/warfare/pages-097-144.pdf#page=35)
+![Expression 4 on page 131](archive-2026-12/warfare/math-131-4.png)
 
 The desired condition is:
 
-[Expression 5 on page 131](archive-2026-12/warfare/pages-097-144.pdf#page=35)
+![Expression 5 on page 131](archive-2026-12/warfare/math-131-5.png)
 
 <!-- Page 132 -->
 
@@ -3166,13 +3166,13 @@ However, this condition alone does not guarantee stability. Actors might misjudg
 
 We therefore require a cooperative equilibrium in which unilateral aggression does not produce a reliable strategic advantage.
 
-[Expression 1 on page 132](archive-2026-12/warfare/pages-097-144.pdf#page=36)
+![Expression 1 on page 132](archive-2026-12/warfare/math-132-1.png)
 
 For collective peaceful strategy profile · :
 
-[Expression 2 on page 132](archive-2026-12/warfare/pages-097-144.pdf#page=36)
+![Expression 2 on page 132](archive-2026-12/warfare/math-132-2.png)
 
-[Expression 3 on page 132](archive-2026-12/warfare/pages-097-144.pdf#page=36)
+![Expression 3 on page 132](archive-2026-12/warfare/math-132-3.png)
 
 For every actor  and relevant unilateral deviation · .
 
@@ -3212,41 +3212,41 @@ Your two-component optimality gap is valuable because it prevents economic indic
 
 For 6GW-P, I would expand it into a multidimensional civilizational deficit registry:
 
-[Expression 1 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 1 on page 133](archive-2026-12/warfare/math-133-1.png)
 
 Gap   ·   Interpretation
 
-[Expression 2 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 2 on page 133](archive-2026-12/warfare/math-133-2.png)
 
 Physical or resource feasibility violations
 
-[Expression 3 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 3 on page 133](archive-2026-12/warfare/math-133-3.png)
 
 Unmet essential physiological needs
 
-[Expression 4 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 4 on page 133](archive-2026-12/warfare/math-133-4.png)
 
 Documented violations of mandatory legal protections
 
-[Expression 5 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 5 on page 133](archive-2026-12/warfare/math-133-5.png)
 
 Insufficient protective reserves
 
-[Expression 6 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 6 on page 133](archive-2026-12/warfare/math-133-6.png)
 
 Environmental sustainability violations
 
-[Expression 7 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 7 on page 133](archive-2026-12/warfare/math-133-7.png)
 
 Unresolved exposure to violence and instability
 
-[Expression 8 on page 133](archive-2026-12/warfare/pages-097-144.pdf#page=37)
+![Expression 8 on page 133](archive-2026-12/warfare/math-133-8.png)
 
 Deficiencies in information access and verification
 
 <!-- Page 134 -->
 
-[Expression 1 on page 134](archive-2026-12/warfare/pages-097-144.pdf#page=38)
+![Expression 1 on page 134](archive-2026-12/warfare/math-134-1.png)
 
 Foregone productive efficiency within the admissible state space
 
@@ -3254,15 +3254,15 @@ These gaps should never be collapsed into a single national performance score.
 
 For the economic gap, we also need a normalization that remains defined when optimal economic output is zero or negative:
 
-[Expression 2 on page 134](archive-2026-12/warfare/pages-097-144.pdf#page=38)
+![Expression 2 on page 134](archive-2026-12/warfare/math-134-2.png)
 
-[Expression 3 on page 134](archive-2026-12/warfare/pages-097-144.pdf#page=38)
+![Expression 3 on page 134](archive-2026-12/warfare/math-134-3.png)
 
 Where · is a declared normalization constant.
 
 If the current realization is outside the admissible economic optimization space:
 
-[Expression 4 on page 134](archive-2026-12/warfare/pages-097-144.pdf#page=38)
+![Expression 4 on page 134](archive-2026-12/warfare/math-134-4.png)
 
 However, conventional economic output may still be measured and published. We should not suppress GDP statistics during humanitarian crises; we should prevent those statistics from being represented as sufficient evidence of societal success.
 
@@ -3318,7 +3318,7 @@ Rather than using artificial intelligence as an autonomous war machine, we could
 
 The generalized formulation becomes:
 
-[Expression 1 on page 135](archive-2026-12/warfare/pages-097-144.pdf#page=39)
+![Expression 1 on page 135](archive-2026-12/warfare/math-135-1.png)
 
 Each subsystem possesses its own domain knowledge, simulation capabilities and transformation functions, but shares the constitutional protection overlay.
 
@@ -3326,21 +3326,21 @@ Each subsystem possesses its own domain knowledge, simulation capabilities and t
 
 Simulation federation
 
-[Expression 1 on page 136](archive-2026-12/warfare/pages-097-144.pdf#page=40)
+![Expression 1 on page 136](archive-2026-12/warfare/math-136-1.png)
 
 The system generates candidate policies:
 
-[Expression 2 on page 136](archive-2026-12/warfare/pages-097-144.pdf#page=40)
+![Expression 2 on page 136](archive-2026-12/warfare/math-136-2.png)
 
 Each policy hypothesis contains:
 
-[Expression 3 on page 136](archive-2026-12/warfare/pages-097-144.pdf#page=40)
+![Expression 3 on page 136](archive-2026-12/warfare/math-136-3.png)
 
 However, I would make a significant change to an additive verification function in this application.
 
 Safety and rights verification must be conjunctive rather than compensatory.
 
-[Expression 4 on page 136](archive-2026-12/warfare/pages-097-144.pdf#page=40)
+![Expression 4 on page 136](archive-2026-12/warfare/math-136-4.png)
 
 If any mandatory verification fails, a high economic score cannot compensate for it.
 
@@ -3452,11 +3452,11 @@ This allows protective research to generate a continual peace dividend rather th
 
 We can now consolidate the entire doctrine into a constrained dynamic optimization problem.
 
-[Expression 1 on page 140](archive-2026-12/warfare/pages-097-144.pdf#page=44)
+![Expression 1 on page 140](archive-2026-12/warfare/math-140-1.png)
 
 Subject to:
 
-[Expression 2 on page 140](archive-2026-12/warfare/pages-097-144.pdf#page=44)
+![Expression 2 on page 140](archive-2026-12/warfare/math-140-2.png)
 
 When these constraints cannot simultaneously be satisfied, the humanitarian restoration regime is activated, with violations transparently recorded rather than concealed through mathematical aggregation.
 
@@ -3489,7 +3489,7 @@ And an artificial intelligence system cannot claim successful optimization if it
 
 Perhaps the most consequential outcome of this research would be a new definition of power itself:
 
-[Expression 1 on page 142](archive-2026-12/warfare/pages-097-144.pdf#page=46)
+![Expression 1 on page 142](archive-2026-12/warfare/math-142-1.png)
 
 Not the capacity to impose one's will.
 
@@ -3642,19 +3642,19 @@ Military spending can increase dramatically while certain dimensions of military
 
 The military expenditure paradox
 
-[Figure 1 on page 149](archive-2026-12/warfare/pages-145-192.pdf#page=5)
+![Figure 1 on page 149](archive-2026-12/warfare/figure-149-1.png)
 
-[Figure 2 on page 149](archive-2026-12/warfare/pages-145-192.pdf#page=5)
+![Figure 2 on page 149](archive-2026-12/warfare/figure-149-2.png)
 
 Hypothetical trajectory when resource consumption exceeds replenishment. Not a quantitative forecast of US military strength.
 
 We can formalize this as a stock-flow problem:
 
-[Expression 1 on page 149](archive-2026-12/warfare/pages-145-192.pdf#page=5)
+![Expression 1 on page 149](archive-2026-12/warfare/math-149-1.png)
 
 Where · is available productive or material capacity, · is replenishment, · is consumption and
 
-[Expression 2 on page 149](archive-2026-12/warfare/pages-145-192.pdf#page=5)
+![Expression 2 on page 149](archive-2026-12/warfare/math-149-2.png)
 
 is degradation.
 
@@ -3759,7 +3759,7 @@ This is the documented infrastructure of influence, not speculation.
 
 The institutional feedback architecture
 
-[Figure 1 on page 153](archive-2026-12/warfare/pages-145-192.pdf#page=9)
+![Figure 1 on page 153](archive-2026-12/warfare/figure-153-1.png)
 
 Proposed reinforcing feedback mechanism. Documented financial and institutional relationships establish the possibility of this mechanism, not proof that every war results from it.
 
@@ -3891,7 +3891,7 @@ That can develop into a reinforcing process:
 
 <!-- Page 158 -->
 
-[Expression 1 on page 158](archive-2026-12/warfare/pages-145-192.pdf#page=14)
+![Expression 1 on page 158](archive-2026-12/warfare/math-158-1.png)
 
 If international institutions become less credible, countries may increasingly conclude that their security depends on independent military expansion rather than collective legal protections.
 
@@ -3929,35 +3929,35 @@ Using our Unifying Theory of Complexity, we could begin developing a mathematica
 
 Let each institution possess an internal state:
 
-[Expression 1 on page 159](archive-2026-12/warfare/pages-145-192.pdf#page=15)
+![Expression 1 on page 159](archive-2026-12/warfare/math-159-1.png)
 
 | Variable | Institutional property |
 | --- | --- |
 |  | Budget and resources |
 
-[Expression 2 on page 159](archive-2026-12/warfare/pages-145-192.pdf#page=15)
+![Expression 2 on page 159](archive-2026-12/warfare/math-159-2.png)
 
 Legal and operational authority
 
-[Expression 3 on page 159](archive-2026-12/warfare/pages-145-192.pdf#page=15)
+![Expression 3 on page 159](archive-2026-12/warfare/math-159-3.png)
 
 <!-- Page 160 -->
 
 Organizational capacity
 
-[Expression 1 on page 160](archive-2026-12/warfare/pages-145-192.pdf#page=16)
+![Expression 1 on page 160](archive-2026-12/warfare/math-160-1.png)
 
 Network of institutional relationships
 
-[Expression 2 on page 160](archive-2026-12/warfare/pages-145-192.pdf#page=16)
+![Expression 2 on page 160](archive-2026-12/warfare/math-160-2.png)
 
 Institutional memory and established missions
 
-[Expression 3 on page 160](archive-2026-12/warfare/pages-145-192.pdf#page=16)
+![Expression 3 on page 160](archive-2026-12/warfare/math-160-3.png)
 
 The evolution of an institution becomes:
 
-[Expression 4 on page 160](archive-2026-12/warfare/pages-145-192.pdf#page=16)
+![Expression 4 on page 160](archive-2026-12/warfare/math-160-4.png)
 
 The important feature is that an institution's current state depends on its historical state. It does not automatically reset when its original political objective disappears.
 
@@ -3967,7 +3967,7 @@ This introduces institutional hysteresis.
 
 Institutional hysteresis
 
-[Figure 1 on page 161](archive-2026-12/warfare/pages-145-192.pdf#page=17)
+![Figure 1 on page 161](archive-2026-12/warfare/figure-161-1.png)
 
 Conceptual model: institutional capacity may expand rapidly during a crisis but contract slowly when the original threat diminishes.
 
@@ -4200,7 +4200,7 @@ Nevertheless, it provides an important scientific foundation for understanding w
 
 To answer your question about scientists and companies, a substantial portion of directed-energy research is publicly documented.
 
-[Figure 1 on page 171](archive-2026-12/warfare/pages-145-192.pdf#page=27)
+![Figure 1 on page 171](archive-2026-12/warfare/figure-171-1.png)
 
 Active Denial System (ADS)
 
@@ -4208,7 +4208,7 @@ Developer: Raytheon, Air Force Research Laboratory and the Joint Non-Lethal Weap
 
 Publicly acknowledged research into producing a temporary physiological heating sensation in humans. Human-directed electromagnetic system. Every CRS Report +1
 
-[Figure 2 on page 171](archive-2026-12/warfare/pages-145-192.pdf#page=27)
+![Figure 2 on page 171](archive-2026-12/warfare/figure-171-2.png)
 
 HELIOS
 
@@ -4218,7 +4218,7 @@ Naval directed-energy laser system delivered to the US Navy in August 2022. Mili
 
 <!-- Page 172 -->
 
-[Figure 1 on page 172](archive-2026-12/warfare/pages-145-192.pdf#page=28)
+![Figure 1 on page 172](archive-2026-12/warfare/figure-172-1.png)
 
 THOR
 
@@ -4226,7 +4226,7 @@ Developer: Air Force Research Laboratory.
 
 High-power microwave system publicly demonstrated against drones in April 2023. Counter-electronics system. afrl.af.mil
 
-[Figure 2 on page 172](archive-2026-12/warfare/pages-145-192.pdf#page=28)
+![Figure 2 on page 172](archive-2026-12/warfare/figure-172-2.png)
 
 Leonidas
 
@@ -4234,7 +4234,7 @@ Developer: Epirus.
 
 Commercially developed high-power microwave technology contracted by the US Army. Counter-drone and counter-electronics system. epirusinc.com +1
 
-[Figure 3 on page 172](archive-2026-12/warfare/pages-145-192.pdf#page=28)
+![Figure 3 on page 172](archive-2026-12/warfare/figure-172-3.png)
 
 Mjölnir
 
@@ -4294,7 +4294,7 @@ These are reported medical incidents, not a registry of confirmed weapons attack
 
 Selected public testimonies
 
-[Figure 1 on page 174](archive-2026-12/warfare/pages-145-192.pdf#page=30)
+![Figure 1 on page 174](archive-2026-12/warfare/figure-174-1.png)
 
 Marc Polymeropoulos
 
@@ -4302,7 +4302,7 @@ Former senior CIA operations officer who reported becoming severely ill during a
 
 First-person account, April 2024
 
-[Figure 2 on page 174](archive-2026-12/warfare/pages-145-192.pdf#page=30)
+![Figure 2 on page 174](archive-2026-12/warfare/figure-174-2.png)
 
 Mark Lenzi
 
@@ -4312,7 +4312,7 @@ State Department security officer stationed in Guangzhou. He reported unusual se
 
 <!-- Page 175 -->
 
-[Figure 1 on page 175](archive-2026-12/warfare/pages-145-192.pdf#page=31)
+![Figure 1 on page 175](archive-2026-12/warfare/figure-175-1.png)
 
 Olivia Troye
 
@@ -4320,7 +4320,7 @@ Former homeland security and counterterrorism adviser to Vice President Mike Pen
 
 60 Minutes interview, 2022
 
-[Figure 2 on page 175](archive-2026-12/warfare/pages-145-192.pdf#page=31)
+![Figure 2 on page 175](archive-2026-12/warfare/figure-175-2.png)
 
 Miles Taylor
 
@@ -4328,7 +4328,7 @@ Former Department of Homeland Security official who publicly described experienc
 
 CBS interview, February 2022
 
-[Figure 3 on page 175](archive-2026-12/warfare/pages-145-192.pdf#page=31)
+![Figure 3 on page 175](archive-2026-12/warfare/figure-175-3.png)
 
 Joe Kent
 
@@ -4436,13 +4436,13 @@ Directed energy is an umbrella category covering several fundamentally different
 
 <!-- Page 179 -->
 
-[Figure 1 on page 179](archive-2026-12/warfare/pages-145-192.pdf#page=35)
+![Figure 1 on page 179](archive-2026-12/warfare/figure-179-1.png)
 
 Electromagnetic energy
 
 Radiofrequency radiation, microwaves and other electromagnetic fields. Established biological interactions include tissue heating and certain sensory phenomena.
 
-[Figure 2 on page 179](archive-2026-12/warfare/pages-145-192.pdf#page=35)
+![Figure 2 on page 179](archive-2026-12/warfare/figure-179-2.png)
 
 Acoustic energy
 
@@ -4452,7 +4452,7 @@ Electromagnetic neurostimulation
 
 Technologies such as transcranial magnetic stimulation demonstrate that controlled electromagnetic fields can influence neural activity under specific clinical conditions.
 
-[Figure 3 on page 179](archive-2026-12/warfare/pages-145-192.pdf#page=35)
+![Figure 3 on page 179](archive-2026-12/warfare/figure-179-3.png)
 
 Optical energy
 
@@ -4492,7 +4492,7 @@ Researchers including Mingmin Zhao developed a system capable of estimating huma
 
 <!-- Page 181 -->
 
-[Figure 1 on page 181](archive-2026-12/warfare/pages-145-192.pdf#page=37)
+![Figure 1 on page 181](archive-2026-12/warfare/figure-181-1.png)
 
 7
 
@@ -4517,7 +4517,7 @@ The first three are information acquisition problems. The fourth is an energy-de
 
 These are not interchangeable.
 
-[Figure 1 on page 182](archive-2026-12/warfare/pages-145-192.pdf#page=38)
+![Figure 1 on page 182](archive-2026-12/warfare/figure-182-1.png)
 
 Demonstrating wireless sensing does not demonstrate a capability to cause injury through that sensing infrastructure.
 
@@ -4558,7 +4558,7 @@ An observable medical symptom is not necessarily an observable cause.
 
 We can represent a clinical observation as:
 
-[Expression 1 on page 183](archive-2026-12/warfare/pages-145-192.pdf#page=39)
+![Expression 1 on page 183](archive-2026-12/warfare/math-183-1.png)
 
 <!-- Page 184 -->
 
@@ -4566,19 +4566,19 @@ Where:
 
 represents biological state.
 
-[Expression 1 on page 184](archive-2026-12/warfare/pages-145-192.pdf#page=40)
+![Expression 1 on page 184](archive-2026-12/warfare/math-184-1.png)
 
 represents environmental exposures. represents other clinical and contextual factors. represents measurement uncertainty.
 
 The scientific challenge is an inverse problem:
 
-[Expression 2 on page 184](archive-2026-12/warfare/pages-145-192.pdf#page=40)
+![Expression 2 on page 184](archive-2026-12/warfare/math-184-2.png)
 
 Multiple physical and medical processes can produce similar symptoms.
 
 Accordingly:
 
-[Expression 3 on page 184](archive-2026-12/warfare/pages-145-192.pdf#page=40)
+![Expression 3 on page 184](archive-2026-12/warfare/math-184-3.png)
 
 This is critical. Even if a particular exposure can produce headaches, vertigo or cognitive problems, those symptoms alone cannot establish that the exposure occurred.
 
@@ -4616,7 +4616,7 @@ Your previous integrative neural enhancement research could intersect with this 
 
 However, we should be careful not to assume that strengthening the body makes it resistant to an unknown physical exposure.
 
-[Figure 1 on page 185](archive-2026-12/warfare/pages-145-192.pdf#page=41)
+![Figure 1 on page 185](archive-2026-12/warfare/figure-185-1.png)
 
 Neuroplasticity and recovery
 
@@ -4628,7 +4628,7 @@ Investigating its role in neurological health, inflammation and environmental ex
 
 <!-- Page 186 -->
 
-[Figure 1 on page 186](archive-2026-12/warfare/pages-145-192.pdf#page=42)
+![Figure 1 on page 186](archive-2026-12/warfare/figure-186-1.png)
 
 Cellular metabolic resilience
 
@@ -4650,43 +4650,43 @@ Rather than attempting to reverse-engineer a hypothetical human-targeting weapon
 
 Each reported event receives a stable registry identity:
 
-[Expression 1 on page 186](archive-2026-12/warfare/pages-145-192.pdf#page=42)
+![Expression 1 on page 186](archive-2026-12/warfare/math-186-1.png)
 
 | Registry field | Content |
 | --- | --- |
 |  | Anonymized incident identifier |
 
-[Expression 2 on page 186](archive-2026-12/warfare/pages-145-192.pdf#page=42)
+![Expression 2 on page 186](archive-2026-12/warfare/math-186-2.png)
 
 Incident and disclosure dates
 
-[Expression 3 on page 186](archive-2026-12/warfare/pages-145-192.pdf#page=42)
+![Expression 3 on page 186](archive-2026-12/warfare/math-186-3.png)
 
 General geographical context
 
-[Expression 4 on page 186](archive-2026-12/warfare/pages-145-192.pdf#page=42)
+![Expression 4 on page 186](archive-2026-12/warfare/math-186-4.png)
 
 <!-- Page 187 -->
 
 Consensually provided medical findings
 
-[Expression 1 on page 187](archive-2026-12/warfare/pages-145-192.pdf#page=43)
+![Expression 1 on page 187](archive-2026-12/warfare/math-187-1.png)
 
 Independently verified environmental observations
 
-[Expression 2 on page 187](archive-2026-12/warfare/pages-145-192.pdf#page=43)
+![Expression 2 on page 187](archive-2026-12/warfare/math-187-2.png)
 
 Source provenance
 
-[Expression 3 on page 187](archive-2026-12/warfare/pages-145-192.pdf#page=43)
+![Expression 3 on page 187](archive-2026-12/warfare/math-187-3.png)
 
 Competing causal hypotheses
 
-[Expression 4 on page 187](archive-2026-12/warfare/pages-145-192.pdf#page=43)
+![Expression 4 on page 187](archive-2026-12/warfare/math-187-4.png)
 
 Verification status
 
-[Expression 5 on page 187](archive-2026-12/warfare/pages-145-192.pdf#page=43)
+![Expression 5 on page 187](archive-2026-12/warfare/math-187-5.png)
 
 The system should preserve separate evidence grades for each claim.
 
@@ -4843,9 +4843,9 @@ Electromagnetic waves obey Maxwell's equations and, in linear media, the princip
 
 If two electromagnetic fields coexist within a region:
 
-[Expression 1 on page 194](archive-2026-12/warfare/pages-193-288.pdf#page=2)
+![Expression 1 on page 194](archive-2026-12/warfare/math-194-1.png)
 
-[Expression 2 on page 194](archive-2026-12/warfare/pages-193-288.pdf#page=2)
+![Expression 2 on page 194](archive-2026-12/warfare/math-194-2.png)
 
 Their interaction can produce constructive or destructive interference.
 
@@ -4853,7 +4853,7 @@ Their interaction can produce constructive or destructive interference.
 
 Constructive versus destructive interference
 
-[Figure 1 on page 195](archive-2026-12/warfare/pages-193-288.pdf#page=3)
+![Figure 1 on page 195](archive-2026-12/warfare/figure-195-1.png)
 
 Relative phase · 180°
 
@@ -4905,7 +4905,7 @@ There is currently no validated personal electromagnetic cancellation device for
 
 Destructive interference is actually only one of several physical mechanisms through which electromagnetic exposure can be reduced.
 
-[Figure 1 on page 197](archive-2026-12/warfare/pages-193-288.pdf#page=5)
+![Figure 1 on page 197](archive-2026-12/warfare/figure-197-1.png)
 
 Conceptual electromagnetic shielding mechanisms. Real materials can exhibit several mechanisms simultaneously.
 
@@ -4948,7 +4948,7 @@ An electromagnetic emission can be invisible to human vision without being physi
 
 The human eye observes only a small portion of the electromagnetic spectrum.
 
-[Figure 1 on page 199](archive-2026-12/warfare/pages-193-288.pdf#page=7)
+![Figure 1 on page 199](archive-2026-12/warfare/figure-199-1.png)
 
 Schematic electromagnetic spectrum, not to scale.
 
@@ -4987,11 +4987,11 @@ Our integrative neural enhancement research could therefore be extended in two d
 
 The objective would be to understand how neurological systems maintain stability and recover from disturbances across multiple possible causes.
 
-[Expression 1 on page 200](archive-2026-12/warfare/pages-193-288.pdf#page=8)
+![Expression 1 on page 200](archive-2026-12/warfare/math-200-1.png)
 
 Where · represents a multidimensional biological state rather than a single health score.
 
-[Expression 2 on page 200](archive-2026-12/warfare/pages-193-288.pdf#page=8)
+![Expression 2 on page 200](archive-2026-12/warfare/math-200-2.png)
 
 This connects directly with our feedback hierarchy:
 
@@ -5061,7 +5061,7 @@ R6: Legal protection Bodily integrity, privacy, research ethics and institutiona
 
 The research program would use the same lexicographic constraints that we established for civilizational preservation.
 
-[Expression 1 on page 203](archive-2026-12/warfare/pages-193-288.pdf#page=11)
+![Expression 1 on page 203](archive-2026-12/warfare/math-203-1.png)
 
 No improvement in detection accuracy, technological sophistication or protective efficiency could justify introducing an unacceptable health risk.
 
@@ -5087,13 +5087,13 @@ For that reason, active electromagnetic experiments should remain confined to ap
 
 We now have enough to define the beginnings of a scientific research architecture, without requiring access to classified weapons information.
 
-[Expression 1 on page 204](archive-2026-12/warfare/pages-193-288.pdf#page=12)
+![Expression 1 on page 204](archive-2026-12/warfare/math-204-1.png)
 
 Each simulator addresses a different physical or biological domain.
 
 The verification system would establish:
 
-[Expression 2 on page 204](archive-2026-12/warfare/pages-193-288.pdf#page=12)
+![Expression 2 on page 204](archive-2026-12/warfare/math-204-2.png)
 
 This would be a particularly interesting application of USMI's federated simulation capabilities because the problem crosses electromagnetism, materials science, neuroscience, medicine and causal inference.
 
@@ -5109,7 +5109,7 @@ But the scientific response to that problem should not be another invisible weap
 
 It should be the development of three protective capabilities:
 
-[Expression 1 on page 205](archive-2026-12/warfare/pages-193-288.pdf#page=13)
+![Expression 1 on page 205](archive-2026-12/warfare/math-205-1.png)
 
 And alongside them, independent verification and legal accountability.
 
@@ -5193,7 +5193,7 @@ The secondary neurological injury cascade
 
 <!-- Page 210 -->
 
-[Figure 1 on page 210](archive-2026-12/warfare/pages-193-288.pdf#page=18)
+![Figure 1 on page 210](archive-2026-12/warfare/figure-210-1.png)
 
 Conceptual secondary injury cascade studied in neurological injury research. It is not a demonstrated pathway for anomalous health incidents.
 
@@ -5205,7 +5205,7 @@ An initial injury may be brief, while inflammatory, metabolic or neurological co
 
 That suggests two distinct medical research objectives:
 
-[Expression 1 on page 211](archive-2026-12/warfare/pages-193-288.pdf#page=19)
+![Expression 1 on page 211](archive-2026-12/warfare/math-211-1.png)
 
 Even when the original cause remains unknown, some secondary dysfunctions may be independently identifiable and treatable.
 
@@ -5320,7 +5320,7 @@ Your suggestion about clothing and building materials belongs to an established 
 
 There are numerous material families currently studied for their electromagnetic properties.
 
-[Figure 1 on page 215](archive-2026-12/warfare/pages-193-288.pdf#page=23)
+![Figure 1 on page 215](archive-2026-12/warfare/figure-215-1.png)
 
 Conductive textiles
 
@@ -5391,7 +5391,7 @@ Therefore, failure to detect a proposed exposure cannot be treated as confirmati
 
 A robust research framework must permit three outcomes:
 
-[Expression 1 on page 217](archive-2026-12/warfare/pages-193-288.pdf#page=25)
+![Expression 1 on page 217](archive-2026-12/warfare/math-217-1.png)
 
 The unresolved category is particularly important. It preserves the possibility of future discoveries without forcing us to accept an explanation prematurely.
 
@@ -5405,13 +5405,13 @@ Let the neurological state be:
 
 <!-- Page 218 -->
 
-[Expression 1 on page 218](archive-2026-12/warfare/pages-193-288.pdf#page=26)
+![Expression 1 on page 218](archive-2026-12/warfare/math-218-1.png)
 
 Its evolution can be modeled as:
 
-[Expression 2 on page 218](archive-2026-12/warfare/pages-193-288.pdf#page=26)
+![Expression 2 on page 218](archive-2026-12/warfare/math-218-2.png)
 
-[Expression 3 on page 218](archive-2026-12/warfare/pages-193-288.pdf#page=26)
+![Expression 3 on page 218](archive-2026-12/warfare/math-218-3.png)
 
 Where  represents medically appropriate interventions and · represents disturbances of
 
@@ -5419,7 +5419,7 @@ potentially different origins.
 
 The optimization objective becomes:
 
-[Expression 4 on page 218](archive-2026-12/warfare/pages-193-288.pdf#page=26)
+![Expression 4 on page 218](archive-2026-12/warfare/math-218-4.png)
 
 Subject to clinical safety, informed consent and independently validated treatment constraints.
 
@@ -5482,19 +5482,19 @@ There is a deeper strategic principle emerging from your argument.
 
 Conventional warfare:
 
-[Expression 1 on page 220](archive-2026-12/warfare/pages-193-288.pdf#page=28)
+![Expression 1 on page 220](archive-2026-12/warfare/math-220-1.png)
 
 Sixth-generation protective doctrine:
 
-[Expression 2 on page 220](archive-2026-12/warfare/pages-193-288.pdf#page=28)
+![Expression 2 on page 220](archive-2026-12/warfare/math-220-2.png)
 
 <!-- Page 221 -->
 
 The protection-led research objective
 
-[Figure 1 on page 221](archive-2026-12/warfare/pages-193-288.pdf#page=29)
+![Figure 1 on page 221](archive-2026-12/warfare/figure-221-1.png)
 
-[Figure 2 on page 221](archive-2026-12/warfare/pages-193-288.pdf#page=29)
+![Figure 2 on page 221](archive-2026-12/warfare/figure-221-2.png)
 
 Hypothetical research objective, not evidence of existing protective effectiveness against clandestine weapons.
 
@@ -5724,7 +5724,7 @@ That is an enormous difference in biological persistence between two compartment
 
 Illustrative DHA persistence in different biological compartments
 
-[Figure 1 on page 231](archive-2026-12/warfare/pages-193-288.pdf#page=39)
+![Figure 1 on page 231](archive-2026-12/warfare/figure-231-1.png)
 
 Idealized exponential turnover using half-life estimates from separate studies. This represents turnover of a modeled pool without replenishment, not actual DHA depletion during normal life or a prediction of supplementation benefits.
 
@@ -5742,11 +5742,11 @@ Creatine is another particularly interesting compound for integrative neural enh
 
 Its function involves the creatine kinase reaction:
 
-[Expression 1 on page 232](archive-2026-12/warfare/pages-193-288.pdf#page=40)
+![Expression 1 on page 232](archive-2026-12/warfare/math-232-1.png)
 
 This provides a rapidly accessible energy-buffering mechanism.
 
-[Figure 1 on page 232](archive-2026-12/warfare/pages-193-288.pdf#page=40)
+![Figure 1 on page 232](archive-2026-12/warfare/figure-232-1.png)
 
 Simplified relationship between mitochondrial ATP production and phosphocreatine-mediated energy buffering.
 
@@ -5821,7 +5821,7 @@ The electron transport chain contains several molecular complexes that can assoc
 
 <!-- Page 236 -->
 
-[Figure 1 on page 236](archive-2026-12/warfare/pages-193-288.pdf#page=44)
+![Figure 1 on page 236](archive-2026-12/warfare/figure-236-1.png)
 
 Schematic inner mitochondrial membrane. Complexes I, III and IV can associate into respiratory supercomplexes. Complex II and ATP synthase are shown separately. Not a molecular-scale structural model.
 
@@ -5894,11 +5894,11 @@ Mitochondrial respiration and ATP production.
 
 The governing relationship can be represented through the Fick principle:
 
-[Expression 1 on page 238](archive-2026-12/warfare/pages-193-288.pdf#page=46)
+![Expression 1 on page 238](archive-2026-12/warfare/math-238-1.png)
 
 Where · is cardiac output, and the concentration difference represents tissue oxygen extraction.
 
-[Expression 2 on page 238](archive-2026-12/warfare/pages-193-288.pdf#page=46)
+![Expression 2 on page 238](archive-2026-12/warfare/math-238-2.png)
 
 Each stage can become a bottleneck.
 
@@ -5941,7 +5941,7 @@ However, there is currently no good clinical evidence that consuming kombucha to
 
 The term biofilm also needs refinement. A biofilm is a particular organized microbial structure, and biofilms are not inherently beneficial. The more appropriate objective would be a metabolically supportive and ecologically stable gut microbiome.
 
-[Figure 1 on page 240](archive-2026-12/warfare/pages-193-288.pdf#page=48)
+![Figure 1 on page 240](archive-2026-12/warfare/figure-240-1.png)
 
 Conceptual gut–brain interaction model. It does not establish a clinical neuroprotective effect from kombucha.
 
@@ -6013,7 +6013,7 @@ Vitamin B6 is another example. It is essential for normal neurological function,
 
 The nutritional viability envelope
 
-[Figure 1 on page 243](archive-2026-12/warfare/pages-193-288.pdf#page=51)
+![Figure 1 on page 243](archive-2026-12/warfare/figure-243-1.png)
 
 Conceptual dose-response relationship for an essential nutrient. Actual curves differ by nutrient, tissue, individual and health condition.
 
@@ -6045,37 +6045,37 @@ The central distinction would be between nutrient availability, persistent struc
 
 Let the biological state be:
 
-[Expression 1 on page 244](archive-2026-12/warfare/pages-193-288.pdf#page=52)
+![Expression 1 on page 244](archive-2026-12/warfare/math-244-1.png)
 
 <!-- Page 245 -->
 
 State variable   ·   Biological subsystem
 
-[Expression 1 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 1 on page 245](archive-2026-12/warfare/math-245-1.png)
 
 Nutrient availability and tissue concentrations
 
-[Expression 2 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 2 on page 245](archive-2026-12/warfare/math-245-2.png)
 
 Mitochondrial metabolic capacity
 
-[Expression 3 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 3 on page 245](archive-2026-12/warfare/math-245-3.png)
 
 Vascular and oxygen transport capacity
 
-[Expression 4 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 4 on page 245](archive-2026-12/warfare/math-245-4.png)
 
 Neural structural and synaptic integrity
 
-[Expression 5 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 5 on page 245](archive-2026-12/warfare/math-245-5.png)
 
 Immune and inflammatory regulation
 
-[Expression 6 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 6 on page 245](archive-2026-12/warfare/math-245-6.png)
 
 Gastrointestinal and microbial ecosystem
 
-[Expression 7 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 7 on page 245](archive-2026-12/warfare/math-245-7.png)
 
 Cellular maintenance and repair capacity
 
@@ -6083,15 +6083,15 @@ Cellular maintenance and repair capacity
 
 For each nutrient , within biological compartment :
 
-[Expression 8 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 8 on page 245](archive-2026-12/warfare/math-245-8.png)
 
-[Expression 9 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 9 on page 245](archive-2026-12/warfare/math-245-9.png)
 
 Where:
 
 = absorption and availability.
 
-[Expression 10 on page 245](archive-2026-12/warfare/pages-193-288.pdf#page=53)
+![Expression 10 on page 245](archive-2026-12/warfare/math-245-10.png)
 
 = net transport between compartments. = metabolic utilization. = elimination.
 
@@ -6109,7 +6109,7 @@ Duration of replenishment · 12 weeks
 
 Relative daily input · 1.0 units
 
-[Figure 1 on page 246](archive-2026-12/warfare/pages-193-288.pdf#page=54)
+![Figure 1 on page 246](archive-2026-12/warfare/figure-246-1.png)
 
 Fraction of theoretical equilibrium · Modeled accumulated amount
 
@@ -6129,9 +6129,9 @@ However, the next mathematical layer is even more important.
 
 For biological structure :
 
-[Expression 1 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 1 on page 247](archive-2026-12/warfare/math-247-1.png)
 
-[Expression 2 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 2 on page 247](archive-2026-12/warfare/math-247-2.png)
 
 Where:
 
@@ -6139,31 +6139,31 @@ Where:
 | --- | --- |
 |  | Available nutritional substrates |
 
-[Expression 3 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 3 on page 247](archive-2026-12/warfare/math-247-3.png)
 
 Cellular energy availability
 
-[Expression 4 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 4 on page 247](archive-2026-12/warfare/math-247-4.png)
 
-[Expression 5 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 5 on page 247](archive-2026-12/warfare/math-247-5.png)
 
 Physiological stimulation
 
 Gene expression and regulatory signaling
 
-[Expression 6 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 6 on page 247](archive-2026-12/warfare/math-247-6.png)
 
-[Expression 7 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 7 on page 247](archive-2026-12/warfare/math-247-7.png)
 
 Biological stressors
 
 Structural synthesis and maintenance
 
-[Expression 8 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 8 on page 247](archive-2026-12/warfare/math-247-8.png)
 
 Structural degradation and turnover
 
-[Expression 9 on page 247](archive-2026-12/warfare/pages-193-288.pdf#page=55)
+![Expression 9 on page 247](archive-2026-12/warfare/math-247-9.png)
 
 This model moves beyond pharmacokinetics.
 
@@ -6177,9 +6177,9 @@ That could include mitochondrial biogenesis, vascular adaptation, protein turnov
 
 Instead of treating higher nutrient concentration as evidence of improved protection, define resilience using measurable biological performance:
 
-[Expression 1 on page 248](archive-2026-12/warfare/pages-193-288.pdf#page=56)
+![Expression 1 on page 248](archive-2026-12/warfare/math-248-1.png)
 
-[Expression 2 on page 248](archive-2026-12/warfare/pages-193-288.pdf#page=56)
+![Expression 2 on page 248](archive-2026-12/warfare/math-248-2.png)
 
 Where · is a validated measure of functional integrity during a safe, controlled physiological
 
@@ -6187,7 +6187,7 @@ challenge and recovery period.
 
 Hypothetical biological resilience trajectories
 
-[Figure 1 on page 248](archive-2026-12/warfare/pages-193-288.pdf#page=56)
+![Figure 1 on page 248](archive-2026-12/warfare/figure-248-1.png)
 
 Proposed research hypothesis, not demonstrated protection against neurological injury or directed-energy exposure.
 
@@ -6216,7 +6216,7 @@ For combined nutrient experiments, the primary problem is the combinatorial expl
 
 Even 25 ingredients, with only three possible inclusion or concentration states each, produce:
 
-[Expression 1 on page 249](archive-2026-12/warfare/pages-193-288.pdf#page=57)
+![Expression 1 on page 249](archive-2026-12/warfare/math-249-1.png)
 
 possible combinations.
 
@@ -6228,13 +6228,13 @@ This is where USMI's federated simulation, hypothesis generation, active learnin
 
 The simulation federation would include:
 
-[Expression 1 on page 250](archive-2026-12/warfare/pages-193-288.pdf#page=58)
+![Expression 1 on page 250](archive-2026-12/warfare/math-250-1.png)
 
 This could build upon our StemCellSimulator and proposed whole-body biological simulator, rather than requiring an entirely separate biological modeling platform.
 
 The optimizer must nevertheless follow our lexicographic safety hierarchy:
 
-[Expression 2 on page 250](archive-2026-12/warfare/pages-193-288.pdf#page=58)
+![Expression 2 on page 250](archive-2026-12/warfare/math-250-2.png)
 
 No improvement in a cognitive measurement can compensate for induced nutrient toxicity, organ damage or physiological instability.
 
@@ -6288,7 +6288,7 @@ Blaise Metreweli, Chief of MI6
 
 <!-- Page 253 -->
 
-[Figure 1 on page 253](archive-2026-12/warfare/pages-193-288.pdf#page=61)
+![Figure 1 on page 253](archive-2026-12/warfare/figure-253-1.png)
 
 Previously responsible for the agency's technology and innovation division, known as Q.
 
@@ -6468,7 +6468,7 @@ NSSIF is the British government's venture capital organization for dual-use tech
 
 <!-- Page 259 -->
 
-[Figure 1 on page 259](archive-2026-12/warfare/pages-193-288.pdf#page=67)
+![Figure 1 on page 259](archive-2026-12/warfare/figure-259-1.png)
 
 Conceptual map of publicly documented British security institutions and relationships. It does not represent a unified command structure.
 
@@ -6677,47 +6677,47 @@ Its purpose would be to evaluate claims made by governments, intelligence agenci
 
 Every public intelligence claim receives a structured record:
 
-[Expression 1 on page 265](archive-2026-12/warfare/pages-193-288.pdf#page=73)
+![Expression 1 on page 265](archive-2026-12/warfare/math-265-1.png)
 
 | Field | Meaning |
 | --- | --- |
 |  | Stable claim identifier |
 
-[Expression 2 on page 265](archive-2026-12/warfare/pages-193-288.pdf#page=73)
+![Expression 2 on page 265](archive-2026-12/warfare/math-265-2.png)
 
 Publication and event dates
 
-[Expression 3 on page 265](archive-2026-12/warfare/pages-193-288.pdf#page=73)
+![Expression 3 on page 265](archive-2026-12/warfare/math-265-3.png)
 
 Source and institutional affiliation
 
-[Expression 4 on page 265](archive-2026-12/warfare/pages-193-288.pdf#page=73)
+![Expression 4 on page 265](archive-2026-12/warfare/math-265-4.png)
 
 <!-- Page 266 -->
 
 Publicly inspectable evidence
 
-[Expression 1 on page 266](archive-2026-12/warfare/pages-193-288.pdf#page=74)
+![Expression 1 on page 266](archive-2026-12/warfare/math-266-1.png)
 
 Assessed probability, if provided
 
-[Expression 2 on page 266](archive-2026-12/warfare/pages-193-288.pdf#page=74)
+![Expression 2 on page 266](archive-2026-12/warfare/math-266-2.png)
 
 Analytical confidence
 
-[Expression 3 on page 266](archive-2026-12/warfare/pages-193-288.pdf#page=74)
+![Expression 3 on page 266](archive-2026-12/warfare/math-266-3.png)
 
 Outstanding uncertainties
 
-[Expression 4 on page 266](archive-2026-12/warfare/pages-193-288.pdf#page=74)
+![Expression 4 on page 266](archive-2026-12/warfare/math-266-4.png)
 
 Proposed mitigation measures
 
-[Expression 5 on page 266](archive-2026-12/warfare/pages-193-288.pdf#page=74)
+![Expression 5 on page 266](archive-2026-12/warfare/math-266-5.png)
 
 Revision and correction history
 
-[Expression 6 on page 266](archive-2026-12/warfare/pages-193-288.pdf#page=74)
+![Expression 6 on page 266](archive-2026-12/warfare/math-266-6.png)
 
 Every claim should be independently decomposed into observation, inference, prediction and policy recommendation.
 
@@ -6755,13 +6755,13 @@ This is the sort of record we could create for every consequential intelligence 
 
 A useful preliminary risk model would distinguish probability, consequences and uncertainty.
 
-[Expression 1 on page 267](archive-2026-12/warfare/pages-193-288.pdf#page=75)
+![Expression 1 on page 267](archive-2026-12/warfare/math-267-1.png)
 
 Where:
 
 is a specified hazard.
 
-[Expression 2 on page 267](archive-2026-12/warfare/pages-193-288.pdf#page=75)
+![Expression 2 on page 267](archive-2026-12/warfare/math-267-2.png)
 
 is the assessment timeframe. is the available evidence.
 
@@ -6769,7 +6769,7 @@ is the potential loss associated with that hazard.
 
 For a simplified binary event:
 
-[Expression 3 on page 267](archive-2026-12/warfare/pages-193-288.pdf#page=75)
+![Expression 3 on page 267](archive-2026-12/warfare/math-267-3.png)
 
 But the uncertainty surrounding both probability and consequences must remain visible.
 
@@ -6783,7 +6783,7 @@ Using our lexicographic hierarchy:
 
 <!-- Page 268 -->
 
-[Expression 1 on page 268](archive-2026-12/warfare/pages-193-288.pdf#page=76)
+![Expression 1 on page 268](archive-2026-12/warfare/math-268-1.png)
 
 This prevents national security institutions from treating improved threat detection as sufficient justification for unlimited surveillance, restrictions or institutional expansion.
 
@@ -6795,7 +6795,7 @@ Your argument about fear is especially important because public threat perceptio
 
 <!-- Page 269 -->
 
-[Figure 1 on page 269](archive-2026-12/warfare/pages-193-288.pdf#page=77)
+![Figure 1 on page 269](archive-2026-12/warfare/figure-269-1.png)
 
 Proposed causal hypothesis, not evidence that MI6 deliberately engineers public anxiety.
 
@@ -6856,7 +6856,7 @@ Our own research must be held to exactly the same evidentiary standards that we 
 
 That is where the registry-first, simulator-federated and verification-oriented architecture of USMI becomes particularly relevant.
 
-[Expression 1 on page 271](archive-2026-12/warfare/pages-193-288.pdf#page=79)
+![Expression 1 on page 271](archive-2026-12/warfare/math-271-1.png)
 
 Its purpose would not be to create another intelligence authority. Its purpose would be to increase the number of people capable of independently evaluating authoritative claims.
 
@@ -6931,7 +6931,7 @@ But first, let's examine what Metreweli actually said on December 5, 2026, becau
 
 ### 1. What did the MI6 chief actually say about Russia, Iran and China?
 
-[Figure 1 on page 276](archive-2026-12/warfare/pages-193-288.pdf#page=84)
+![Figure 1 on page 276](archive-2026-12/warfare/figure-276-1.png)
 
 Blaise Metreweli
 
@@ -7047,7 +7047,7 @@ The question for independent analysis is whether long-term commitments create in
 
 ### 3. Boris Johnson and the potential peace agreement of 2022
 
-[Figure 1 on page 280](archive-2026-12/warfare/pages-193-288.pdf#page=88)
+![Figure 1 on page 280](archive-2026-12/warfare/figure-280-1.png)
 
 Boris Johnson
 
@@ -7141,7 +7141,7 @@ Intelligence agencies cannot independently negotiate binding treaties or overrid
 
 But from a sixth-generation protective perspective, successful prediction is an intermediate achievement, not the ultimate objective.
 
-[Expression 1 on page 283](archive-2026-12/warfare/pages-193-288.pdf#page=91)
+![Expression 1 on page 283](archive-2026-12/warfare/math-283-1.png)
 
 An intelligence system that accurately predicts a catastrophe has demonstrated analytical capability. A political and security system that successfully prevents the catastrophe has demonstrated protective capability.
 
@@ -7241,7 +7241,7 @@ What appears to be a long list of independent emerging dangers can partly be und
 
 <!-- Page 287 -->
 
-[Figure 1 on page 287](archive-2026-12/warfare/pages-193-288.pdf#page=95)
+![Figure 1 on page 287](archive-2026-12/warfare/figure-287-1.png)
 
 Recursive AI improvement, for instance, could accelerate vulnerability discovery, software development, cryptographic research, robotic control and biological research.
 
@@ -7342,7 +7342,7 @@ Taking your description of Aeon Ship's High Command as a conceptual model, we ca
 
 <!-- Page 291 -->
 
-[Figure 1 on page 291](archive-2026-12/warfare/pages-289-383.pdf#page=3)
+![Figure 1 on page 291](archive-2026-12/warfare/figure-291-1.png)
 
 Proposed High Command analogy. It represents overlapping institutional capabilities, not an established secret organization or centralized command structure.
 
@@ -7422,7 +7422,7 @@ The assessment registry
 
 Every published intelligence claim becomes a research object:
 
-[Expression 1 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 1 on page 294](archive-2026-12/warfare/math-294-1.png)
 
 Where:
 
@@ -7430,41 +7430,41 @@ Where:
 | --- | --- |
 |  | Exact claim |
 
-[Expression 2 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 2 on page 294](archive-2026-12/warfare/math-294-2.png)
 
 Accessible evidence
 
-[Expression 3 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 3 on page 294](archive-2026-12/warfare/math-294-3.png)
 
 Assessed probability
 
-[Expression 4 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 4 on page 294](archive-2026-12/warfare/math-294-4.png)
 
 Forecast horizon
 
-[Expression 5 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 5 on page 294](archive-2026-12/warfare/math-294-5.png)
 
 Competing hypotheses
 
-[Expression 6 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 6 on page 294](archive-2026-12/warfare/math-294-6.png)
 
 Proposed mitigation
 
-[Expression 7 on page 294](archive-2026-12/warfare/pages-289-383.pdf#page=6)
+![Expression 7 on page 294](archive-2026-12/warfare/math-294-7.png)
 
 <!-- Page 295 -->
 
 Subsequent verification
 
-[Expression 1 on page 295](archive-2026-12/warfare/pages-289-383.pdf#page=7)
+![Expression 1 on page 295](archive-2026-12/warfare/math-295-1.png)
 
 For quantitative predictions, we can use the established Brier score:
 
-[Expression 2 on page 295](archive-2026-12/warfare/pages-289-383.pdf#page=7)
+![Expression 2 on page 295](archive-2026-12/warfare/math-295-2.png)
 
 Where · is a predicted probability and · is the observed binary outcome.
 
-[Expression 3 on page 295](archive-2026-12/warfare/pages-289-383.pdf#page=7)
+![Expression 3 on page 295](archive-2026-12/warfare/math-295-3.png)
 
 Lower scores indicate better probabilistic forecasting performance.
 
@@ -7492,7 +7492,7 @@ Your criticism ultimately suggests that intelligence institutions should be eval
 
 Our earlier lexicographic hierarchy gives us a basis for developing an alternative set of performance objectives.
 
-[Expression 1 on page 296](archive-2026-12/warfare/pages-289-383.pdf#page=8)
+![Expression 1 on page 296](archive-2026-12/warfare/math-296-1.png)
 
 Subject to lawful authority, privacy protections, independent verification and oversight.
 
@@ -7520,7 +7520,7 @@ Our previous fifth-generation model can now include another feedback mechanism.
 
 <!-- Page 298 -->
 
-[Figure 1 on page 298](archive-2026-12/warfare/pages-289-383.pdf#page=10)
+![Figure 1 on page 298](archive-2026-12/warfare/figure-298-1.png)
 
 Proposed security-dilemma feedback loop. It does not imply equal responsibility for specific military actions.
 
@@ -7566,7 +7566,7 @@ But it requires rigorous sourcing, independently reproducible analysis, privacy 
 
 For sixth-generation protective doctrine, I would establish a new measure of institutional intelligence:
 
-[Expression 1 on page 300](archive-2026-12/warfare/pages-289-383.pdf#page=12)
+![Expression 1 on page 300](archive-2026-12/warfare/math-300-1.png)
 
 Identifying threats remains necessary. But identifying opportunities to remove the conditions that produce those threats is equally important.
 
@@ -7736,7 +7736,7 @@ Its significance for our research is that Russia's military institutions develop
 
 Georgia: a particularly revealing precedent
 
-[Figure 1 on page 308](archive-2026-12/warfare/pages-289-383.pdf#page=20)
+![Figure 1 on page 308](archive-2026-12/warfare/figure-308-1.png)
 
 Regional geography before the 2022 full-scale invasion, showing Ukraine, Georgia and the contested territories of Abkhazia and South Ossetia. This is a historical map, not a current territorial-control assessment.
 
@@ -7907,7 +7907,7 @@ The Russia–Ukraine war did not begin in February 2022. That was the beginning 
 
 The initial armed conflict began in 2014.
 
-[Figure 1 on page 314](archive-2026-12/warfare/pages-289-383.pdf#page=26)
+![Figure 1 on page 314](archive-2026-12/warfare/figure-314-1.png)
 
 Historical 2019 map showing annexed Crimea and the portions of eastern Ukraine outside Ukrainian government control. Crimea and Donbas are distinct territorial disputes.
 
@@ -8119,7 +8119,7 @@ The Ukrainian government faced a decision involving economic disruption and pote
 
 A simplified representation would be:
 
-[Expression 1 on page 322](archive-2026-12/warfare/pages-289-383.pdf#page=34)
+![Expression 1 on page 322](archive-2026-12/warfare/math-322-1.png)
 
 Economic panic is not a trivial concern. It can undermine access to essential services and weaken national resilience.
 
@@ -8291,9 +8291,9 @@ Economically, sunk costs should not independently justify further investment. Po
 
 The potential narrowing of diplomatic opportunities
 
-[Figure 1 on page 328](archive-2026-12/warfare/pages-289-383.pdf#page=40)
+![Figure 1 on page 328](archive-2026-12/warfare/figure-328-1.png)
 
-[Figure 2 on page 328](archive-2026-12/warfare/pages-289-383.pdf#page=40)
+![Figure 2 on page 328](archive-2026-12/warfare/figure-328-2.png)
 
 Conceptual institutional-entrenchment model, not measured diplomatic data. Negotiating opportunities can also reopen when incentives or leadership priorities change.
 
@@ -8454,11 +8454,11 @@ Instead of simply rewarding the cessation of hostilities, economic cooperation c
 
 We can represent this through a peace dividend:
 
-[Expression 1 on page 333](archive-2026-12/warfare/pages-289-383.pdf#page=45)
+![Expression 1 on page 333](archive-2026-12/warfare/math-333-1.png)
 
 <!-- Page 334 -->
 
-[Expression 1 on page 334](archive-2026-12/warfare/pages-289-383.pdf#page=46)
+![Expression 1 on page 334](archive-2026-12/warfare/math-334-1.png)
 
 Where · and · represent the actor's net benefits under peaceful cooperation and continued
 
@@ -8466,7 +8466,7 @@ warfare, respectively.
 
 A sustainable settlement would attempt to establish:
 
-[Expression 2 on page 334](archive-2026-12/warfare/pages-289-383.pdf#page=46)
+![Expression 2 on page 334](archive-2026-12/warfare/math-334-2.png)
 
 for all participating societies, while preserving the higher-priority legal and humanitarian constraints.
 
@@ -8480,7 +8480,7 @@ Rather than developing a simulator that predicts which army can defeat the other
 
 Let:
 
-[Expression 3 on page 334](archive-2026-12/warfare/pages-289-383.pdf#page=46)
+![Expression 3 on page 334](archive-2026-12/warfare/math-334-3.png)
 
 Variable   ·   State-space dimension
 
@@ -8488,31 +8488,31 @@ Variable   ·   State-space dimension
 
 Humanitarian conditions
 
-[Expression 1 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 1 on page 335](archive-2026-12/warfare/math-335-1.png)
 
 Infrastructure integrity
 
-[Expression 2 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 2 on page 335](archive-2026-12/warfare/math-335-2.png)
 
 Economic functioning
 
-[Expression 3 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 3 on page 335](archive-2026-12/warfare/math-335-3.png)
 
 Institutional and military commitments
 
-[Expression 4 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 4 on page 335](archive-2026-12/warfare/math-335-4.png)
 
 Territorial disputes
 
-[Expression 5 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 5 on page 335](archive-2026-12/warfare/math-335-5.png)
 
 Credibility of agreements
 
-[Expression 6 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 6 on page 335](archive-2026-12/warfare/math-335-6.png)
 
 Catastrophic escalation risk
 
-[Expression 7 on page 335](archive-2026-12/warfare/pages-289-383.pdf#page=47)
+![Expression 7 on page 335](archive-2026-12/warfare/math-335-7.png)
 
 The simulation would examine competing diplomatic scenarios under uncertain assumptions.
 
@@ -8578,7 +8578,7 @@ It does mean conflict prevention should explicitly account for catastrophic poss
 
 Under the 6GW-P model:
 
-[Expression 1 on page 337](archive-2026-12/warfare/pages-289-383.pdf#page=49)
+![Expression 1 on page 337](archive-2026-12/warfare/math-337-1.png)
 
 Even a low probability of catastrophic escalation can deserve substantial preventive attention.
 
@@ -8592,7 +8592,7 @@ We can now represent the historical evolution of the Ukraine conflict through a 
 
 <!-- Page 338 -->
 
-[Figure 1 on page 338](archive-2026-12/warfare/pages-289-383.pdf#page=50)
+![Figure 1 on page 338](archive-2026-12/warfare/figure-338-1.png)
 
 Proposed causal architecture. The arrows represent interacting historical mechanisms, not quantified causal contributions or equal legal responsibility.
 
@@ -8735,7 +8735,7 @@ The following would be the conceptual experimental architecture.
 
 Controlled environmental comparison
 
-[Figure 1 on page 345](archive-2026-12/warfare/pages-289-383.pdf#page=57)
+![Figure 1 on page 345](archive-2026-12/warfare/figure-345-1.png)
 
 Conceptual institutional research design. Both environments must satisfy established human safety standards. No deliberate exposure to hazardous radiation is proposed.
 
@@ -8811,7 +8811,7 @@ There is no universal list of harmful frequencies.
 
 The biological significance of electromagnetic exposure depends on multiple interacting physical variables.
 
-[Expression 1 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 1 on page 348](archive-2026-12/warfare/math-348-1.png)
 
 Where:
 
@@ -8819,27 +8819,27 @@ Where:
 | --- | --- |
 |  | Frequency |
 
-[Expression 2 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 2 on page 348](archive-2026-12/warfare/math-348-2.png)
 
 Electric field strength
 
-[Expression 3 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 3 on page 348](archive-2026-12/warfare/math-348-3.png)
 
 Magnetic flux density
 
-[Expression 4 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 4 on page 348](archive-2026-12/warfare/math-348-4.png)
 
 Exposure duration
 
-[Expression 5 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 5 on page 348](archive-2026-12/warfare/math-348-5.png)
 
 Material and biological interaction properties
 
-[Expression 6 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 6 on page 348](archive-2026-12/warfare/math-348-6.png)
 
 Exposure geometry
 
-[Expression 7 on page 348](archive-2026-12/warfare/pages-289-383.pdf#page=60)
+![Expression 7 on page 348](archive-2026-12/warfare/math-348-7.png)
 
 The presence of a particular frequency does not establish that the exposure is hazardous.
 
@@ -8880,7 +8880,7 @@ One of the advantages of your broader research approach is that it could investi
 
 Environmental and physiological verification architecture
 
-[Figure 1 on page 350](archive-2026-12/warfare/pages-289-383.pdf#page=62)
+![Figure 1 on page 350](archive-2026-12/warfare/figure-350-1.png)
 
 Proposed multidisciplinary research architecture, not a validated diagnostic system.
 
@@ -8985,23 +8985,23 @@ This is a particularly interesting application of the USMI hypothesis-verificati
 
 Let the observed clinical state be:
 
-[Expression 1 on page 354](archive-2026-12/warfare/pages-289-383.pdf#page=66)
+![Expression 1 on page 354](archive-2026-12/warfare/math-354-1.png)
 
 Where:
 
 is the underlying biological state.
 
-[Expression 2 on page 354](archive-2026-12/warfare/pages-289-383.pdf#page=66)
+![Expression 2 on page 354](archive-2026-12/warfare/math-354-2.png)
 
 represents environmental conditions. represents contextual and clinical variables. represents measurement uncertainty.
 
 The system must evaluate competing causal hypotheses:
 
-[Expression 3 on page 354](archive-2026-12/warfare/pages-289-383.pdf#page=66)
+![Expression 3 on page 354](archive-2026-12/warfare/math-354-3.png)
 
 Using Bayesian updating:
 
-[Expression 4 on page 354](archive-2026-12/warfare/pages-289-383.pdf#page=66)
+![Expression 4 on page 354](archive-2026-12/warfare/math-354-4.png)
 
 The critical requirement is that prior probabilities and evidence likelihoods cannot simply be invented.
 
@@ -9009,7 +9009,7 @@ They must be grounded in clinical prevalence, independently validated environmen
 
 Furthermore, the verification architecture should preserve four distinct variables:
 
-[Expression 5 on page 354](archive-2026-12/warfare/pages-289-383.pdf#page=66)
+![Expression 5 on page 354](archive-2026-12/warfare/math-354-5.png)
 
 <!-- Page 355 -->
 
@@ -9056,7 +9056,7 @@ This sequencing is deliberate. It prevents expensive protective engineering from
 
 Returning to our sixth-generation mathematical framework, the research objective would be:
 
-[Expression 1 on page 356](archive-2026-12/warfare/pages-289-383.pdf#page=68)
+![Expression 1 on page 356](archive-2026-12/warfare/math-356-1.png)
 
 Under this hierarchy, no improvement in experimental knowledge could justify knowingly exposing participants to harmful conditions.
 
@@ -9292,7 +9292,7 @@ The government is explicitly pursuing greater integration between intelligence, 
 
 <!-- Page 366 -->
 
-[Figure 1 on page 366](archive-2026-12/warfare/pages-289-383.pdf#page=78)
+![Figure 1 on page 366](archive-2026-12/warfare/figure-366-1.png)
 
 Conceptual representation derived from the government's published intelligence strategy. It represents institutional interdependence, not a secret unified command structure.
 
@@ -9495,13 +9495,13 @@ Both outcomes are possible.
 
 Using our UTC framework, we could distinguish sovereign capacity from institutional coupling:
 
-[Expression 1 on page 373](archive-2026-12/warfare/pages-289-383.pdf#page=85)
+![Expression 1 on page 373](archive-2026-12/warfare/math-373-1.png)
 
 Where:
 
 represents independent decision-making capacity.
 
-[Expression 2 on page 373](archive-2026-12/warfare/pages-289-383.pdf#page=85)
+![Expression 2 on page 373](archive-2026-12/warfare/math-373-2.png)
 
 represents external dependencies.
 
@@ -9611,7 +9611,7 @@ The government's apparent optimization objectives include sovereignty, internati
 
 Our framework would instead require these objectives to remain subordinate to civilian welfare and fundamental rights.
 
-[Expression 1 on page 377](archive-2026-12/warfare/pages-289-383.pdf#page=89)
+![Expression 1 on page 377](archive-2026-12/warfare/math-377-1.png)
 
 The order is intentional.
 
@@ -9627,7 +9627,7 @@ Quantifying secondary security effects
 
 The proposed expansion should be examined through multiple independent dimensions:
 
-[Expression 1 on page 378](archive-2026-12/warfare/pages-289-383.pdf#page=90)
+![Expression 1 on page 378](archive-2026-12/warfare/math-378-1.png)
 
 An intelligence expansion might reduce one category of risk while increasing another.
 
@@ -9645,7 +9645,7 @@ There is another systemic mechanism potentially emerging from the Canadian examp
 
 <!-- Page 379 -->
 
-[Figure 1 on page 379](archive-2026-12/warfare/pages-289-383.pdf#page=91)
+![Figure 1 on page 379](archive-2026-12/warfare/figure-379-1.png)
 
 Proposed reinforcing feedback mechanism. Not a prediction that Canada's new intelligence service will necessarily produce these outcomes.
 
