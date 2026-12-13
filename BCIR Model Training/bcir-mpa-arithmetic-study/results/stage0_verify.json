@@ -1,0 +1,28 @@
+{
+  "clang_asan_ubsan_lsan": {
+    "compiler": "/home/antigravity/.cache/bcir/mamba/envs/m23/bin/clang",
+    "output": "test_mpa: OK",
+    "status": "PASS"
+  },
+  "differential_checks": {
+    "mpa1_4096bit_bcir_eq_gmp_eq_flint": true,
+    "mpa2_hilbert8_bcir_c_eq_py_eq_flint_eq_sympy": true,
+    "mpa3_cyclic3_bcir_f4_eq_sympy_groebner": true,
+    "mpa4_q_zeta8_orthogonality": true,
+    "worked_crt_farey_3_11": true
+  },
+  "host": {
+    "cpu_count": 2,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "library_built": "/tmp/libbcir_mpa_study.so",
+  "stage": "stage0_mpa_verify",
+  "versions": {
+    "flint_arb": "3.0.1",
+    "gmp": "6.3.0",
+    "mpfr": "4.2.1",
+    "sympy": "1.12"
+  }
+}

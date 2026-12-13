@@ -1,0 +1,512 @@
+{
+  "host": {
+    "cpu_count": 2,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "mpa5": {
+    "systems": [
+      {
+        "arb128_ok": true,
+        "arb128_rad": 1.8479656818601554e-38,
+        "arb128_us": 23.491989135742188,
+        "arb256_ok": true,
+        "arb256_rad": 5.4298489420076055e-77,
+        "arb256_us": 41.121002197265625,
+        "bcir_dixon_us": 75.39700317382812,
+        "bcir_multimod_us": 79.30000305175781,
+        "cond_fp64": 1.564715173136162,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 1.969936514440965e-16,
+            "qualified_cost_us": 0.5,
+            "selected_rung": "fp64_lu",
+            "speedup_vs_always_exact": 158.60000610351562,
+            "total_error": 1.969936514440965e-16
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 1.510734045458758e-08,
+            "qualified_cost_us": 0.3,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 264.3333435058594,
+            "total_error": 0.0010000151073404546
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 1.969936514440965e-16,
+            "qualified_cost_us": 0.5,
+            "selected_rung": "fp64_lu",
+            "speedup_vs_always_exact": 158.60000610351562,
+            "total_error": 1.0001969936514441e-12
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 1.510734045458758e-08,
+            "qualified_cost_us": 0.3,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 264.3333435058594,
+            "total_error": 1.0151073404545875e-06
+          }
+        },
+        "fp32_err": 1.510734045458758e-08,
+        "fp64_err": 1.969936514440965e-16,
+        "fp64_us": 0.5,
+        "mpfr128_err": 1.0130585220859618e-16,
+        "mpfr128_us": 26.92401123046875,
+        "n": 8,
+        "system": "well_cond_8"
+      },
+      {
+        "arb128_ok": true,
+        "arb128_rad": 3.5117528631119754e-35,
+        "arb128_us": 4.292999267578125,
+        "arb256_ok": true,
+        "arb256_rad": 1.0320114130180303e-73,
+        "arb256_us": 6.134002685546875,
+        "bcir_dixon_us": 8.393997192382812,
+        "bcir_multimod_us": 7.2760009765625,
+        "cond_fp64": 15513.73873893144,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 2.3385518407222792e-14,
+            "qualified_cost_us": 0.3,
+            "selected_rung": "fp64_lu",
+            "speedup_vs_always_exact": 24.253336588541668,
+            "total_error": 2.3385518407222792e-14
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 2.8491315606726816e-08,
+            "qualified_cost_us": 0.2,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 36.3800048828125,
+            "total_error": 0.0010000284913156067
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 2.3385518407222792e-14,
+            "qualified_cost_us": 0.3,
+            "selected_rung": "fp64_lu",
+            "speedup_vs_always_exact": 24.253336588541668,
+            "total_error": 1.0233855184072229e-12
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 2.8491315606726816e-08,
+            "qualified_cost_us": 0.2,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 36.3800048828125,
+            "total_error": 1.0284913156067269e-06
+          }
+        },
+        "fp32_err": 2.8491315606726816e-08,
+        "fp64_err": 2.3385518407222792e-14,
+        "fp64_us": 0.20098876953125,
+        "mpfr128_err": 1.0822939697939505e-16,
+        "mpfr128_us": 4.8130035400390625,
+        "n": 4,
+        "system": "hilbert_4"
+      },
+      {
+        "arb128_ok": true,
+        "arb128_rad": 5.5315670047830315e-30,
+        "arb128_us": 12.084991455078125,
+        "arb256_ok": true,
+        "arb256_rad": 1.6255814413293537e-68,
+        "arb256_us": 18.069000244140625,
+        "bcir_dixon_us": 23.188003540039062,
+        "bcir_multimod_us": 20.298995971679688,
+        "cond_fp64": 14951058.640287453,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 1.3070080190594062e-11,
+            "qualified_cost_us": 0.4080047607421875,
+            "selected_rung": "fp64_lu",
+            "speedup_vs_always_exact": 49.751860578181685,
+            "total_error": 1.3070080190594062e-11
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 3.722617183998829e-08,
+            "qualified_cost_us": 0.2448028564453125,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 82.9197676303028,
+            "total_error": 0.00100003722617184
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 1.3070080190594062e-11,
+            "qualified_cost_us": 0.4080047607421875,
+            "selected_rung": "fp64_lu",
+            "speedup_vs_always_exact": 49.751860578181685,
+            "total_error": 1.4070080190594062e-11
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 3.722617183998829e-08,
+            "qualified_cost_us": 0.2448028564453125,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 82.9197676303028,
+            "total_error": 1.0372261718399883e-06
+          }
+        },
+        "fp32_err": 3.722617183998829e-08,
+        "fp64_err": 1.3070080190594062e-11,
+        "fp64_us": 0.4080047607421875,
+        "mpfr128_err": 1.432088450678163e-19,
+        "mpfr128_us": 13.445999145507812,
+        "n": 6,
+        "system": "hilbert_6"
+      },
+      {
+        "arb128_ok": true,
+        "arb128_rad": 2.0039163291544448e-24,
+        "arb128_us": 24.210006713867188,
+        "arb256_ok": true,
+        "arb256_rad": 5.888976747065828e-63,
+        "arb256_us": 38.253997802734375,
+        "bcir_dixon_us": 39.81800842285156,
+        "bcir_multimod_us": 31.005996704101562,
+        "cond_fp64": 15257576390.317106,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 0.0,
+            "qualified_cost_us": 24.210006713867188,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.2807099589254438,
+            "total_error": 0.0
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 3.079174290110619e-08,
+            "qualified_cost_us": 0.3042022705078125,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 101.92559264052326,
+            "total_error": 0.0010000307917429011
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 0.0,
+            "qualified_cost_us": 24.210006713867188,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.2807099589254438,
+            "total_error": 1e-12
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 3.079174290110619e-08,
+            "qualified_cost_us": 0.3042022705078125,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 101.92559264052326,
+            "total_error": 1.030791742901106e-06
+          }
+        },
+        "fp32_err": 3.079174290110619e-08,
+        "fp64_err": 2.347033264790982e-08,
+        "fp64_us": 0.5070037841796875,
+        "mpfr128_err": 9.026330216718653e-17,
+        "mpfr128_us": 25.483001708984375,
+        "n": 8,
+        "system": "hilbert_8"
+      },
+      {
+        "arb128_ok": true,
+        "arb128_rad": 1.3833441841700289e-18,
+        "arb128_us": 40.18598937988281,
+        "arb256_ok": true,
+        "arb256_rad": 4.0652831843368376e-57,
+        "arb256_us": 68.43598937988281,
+        "bcir_dixon_us": 70.41600036621094,
+        "bcir_multimod_us": 61.725006103515625,
+        "cond_fp64": 16026814201420.361,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 1.3833441841700289e-18,
+            "qualified_cost_us": 40.18598937988281,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5359832383376701,
+            "total_error": 1.3833441841700289e-18
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 2.733822752013143e-06,
+            "qualified_cost_us": 0.44100036621093747,
+            "selected_rung": "fp32_lu",
+            "speedup_vs_always_exact": 139.9658840056191,
+            "total_error": 0.0010027338227520132
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 1.3833441841700289e-18,
+            "qualified_cost_us": 40.18598937988281,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5359832383376701,
+            "total_error": 1.0000013833441842e-12
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 1.3833441841700289e-18,
+            "qualified_cost_us": 40.18598937988281,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5359832383376701,
+            "total_error": 1.0000000000013834e-06
+          }
+        },
+        "fp32_err": 2.733822752013143e-06,
+        "fp64_err": 7.525164558696488e-06,
+        "fp64_us": 0.7350006103515625,
+        "mpfr128_err": 9.89717668224278e-17,
+        "mpfr128_us": 50.69999694824219,
+        "n": 10,
+        "system": "hilbert_10"
+      },
+      {
+        "arb128_ok": true,
+        "arb128_rad": 2.600480010209198e-12,
+        "arb128_us": 61.722991943359375,
+        "arb256_ok": true,
+        "arb256_rad": 7.561974672197792e-51,
+        "arb256_us": 106.71499633789062,
+        "bcir_dixon_us": 114.46200561523438,
+        "bcir_multimod_us": 97.56300354003906,
+        "cond_fp64": 1.6817339821188914e+16,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 2.600480010209198e-12,
+            "qualified_cost_us": 61.722991943359375,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5806590132501772,
+            "total_error": 2.600480010209198e-12
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 2.600480010209198e-12,
+            "qualified_cost_us": 61.722991943359375,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5806590132501772,
+            "total_error": 0.00100000000260048
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 2.600480010209198e-12,
+            "qualified_cost_us": 61.722991943359375,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5806590132501772,
+            "total_error": 3.600480010209198e-12
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 2.600480010209198e-12,
+            "qualified_cost_us": 61.722991943359375,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.5806590132501772,
+            "total_error": 1.0000026004800103e-06
+          }
+        },
+        "fp32_err": 0.9999999799284227,
+        "fp64_err": 0.008464928387844862,
+        "fp64_us": 1.08599853515625,
+        "mpfr128_err": 3.1507832009781603e-18,
+        "mpfr128_us": 75.45700073242188,
+        "n": 12,
+        "system": "hilbert_12"
+      },
+      {
+        "arb128_ok": true,
+        "arb128_rad": 1.5673059488036158e-05,
+        "arb128_us": 93.33299255371094,
+        "arb256_ok": true,
+        "arb256_rad": 4.592701110998498e-44,
+        "arb256_us": 164.572998046875,
+        "bcir_dixon_us": 159.2310028076172,
+        "bcir_multimod_us": 162.6009979248047,
+        "cond_fp64": 4.320803866301624e+18,
+        "decisions": {
+          "exact_input_0": {
+            "input_dominated": false,
+            "op_error": 0.0,
+            "qualified_cost_us": 159.2310028076172,
+            "selected_rung": "bcir_exact_dixon",
+            "speedup_vs_always_exact": 1.02116418949681,
+            "total_error": 0.0
+          },
+          "noisy_1e-3": {
+            "input_dominated": true,
+            "op_error": 1.5673059488036158e-05,
+            "qualified_cost_us": 93.33299255371094,
+            "selected_rung": "arb128_ball",
+            "speedup_vs_always_exact": 1.7421599101864396,
+            "total_error": 0.0010156730594880362
+          },
+          "sensor_1e-12": {
+            "input_dominated": false,
+            "op_error": 0.0,
+            "qualified_cost_us": 159.2310028076172,
+            "selected_rung": "bcir_exact_dixon",
+            "speedup_vs_always_exact": 1.02116418949681,
+            "total_error": 1e-12
+          },
+          "sensor_1e-6": {
+            "input_dominated": true,
+            "op_error": 0.0,
+            "qualified_cost_us": 159.2310028076172,
+            "selected_rung": "bcir_exact_dixon",
+            "speedup_vs_always_exact": 1.02116418949681,
+            "total_error": 1e-06
+          }
+        },
+        "fp32_err": 0.999999999968196,
+        "fp64_err": 1.1555051312131346,
+        "fp64_us": 1.5260009765625,
+        "mpfr128_err": 1.3163906005925048e-16,
+        "mpfr128_us": 106.5469970703125,
+        "n": 14,
+        "system": "hilbert_14"
+      }
+    ],
+    "target_error": 1e-10
+  },
+  "mpa7": {
+    "g5_graph_amplification": [
+      {
+        "exact_output": 7998.9516508216875,
+        "graph_shape": "linear_chain",
+        "rel_errors": {
+          "g5_graph_aware": 0.00013106082197719007,
+          "uniform_bf16": 0.00013106082197719007,
+          "uniform_fp32": 1.1669732359114198e-09,
+          "uniform_fp64": 9.096139008961266e-16
+        }
+      },
+      {
+        "exact_output": 8063.3930395400885,
+        "graph_shape": "binary_tree",
+        "rel_errors": {
+          "g5_graph_aware": 1.847069506637673e-08,
+          "uniform_bf16": 0.007861831766011025,
+          "uniform_fp32": 1.847069506637673e-08,
+          "uniform_fp64": 1.127930509294389e-16
+        }
+      },
+      {
+        "exact_output": 7966.96,
+        "graph_shape": "high_fanout_reconvergent",
+        "rel_errors": {
+          "g5_graph_aware": 4.903062151232062e-09,
+          "uniform_bf16": 0.00414712763714139,
+          "uniform_fp32": 2.0225131359562465e-08,
+          "uniform_fp64": 0.0
+        }
+      }
+    ],
+    "moe_router_farey_separation": {
+      "bf16_order_preserved": false,
+      "bf16_top2": [
+        0,
+        1
+      ],
+      "exact_top2": [
+        15,
+        14
+      ],
+      "farey_required_eps": 5e-07,
+      "fp32_order_preserved": true,
+      "fp32_top2": [
+        15,
+        14
+      ],
+      "fp64_order_preserved": true,
+      "fp64_top2": [
+        15,
+        14
+      ],
+      "min_gap": 1e-06,
+      "n_experts": 16
+    },
+    "rmsnorm_cancellation": {
+      "candidates": [
+        {
+          "accumulator": "fp32",
+          "algorithm": "onepass_var",
+          "cost_us": 12.767935040756129,
+          "peak_bytes": 2048,
+          "rel_error": 1.0,
+          "representation": "bf16",
+          "rung_id": "bf16_onepass"
+        },
+        {
+          "accumulator": "fp32",
+          "algorithm": "onepass_var",
+          "cost_us": 13.664779980899766,
+          "peak_bytes": 4096,
+          "rel_error": 1.0,
+          "representation": "fp32",
+          "rung_id": "fp32_onepass"
+        },
+        {
+          "accumulator": "fp32",
+          "algorithm": "shifted_two_pass",
+          "cost_us": 31.429010050487705,
+          "peak_bytes": 4096,
+          "rel_error": 6.314069508329538e-06,
+          "representation": "fp32",
+          "rung_id": "fp32_reformulated_shift"
+        },
+        {
+          "accumulator": "fp32_comp",
+          "algorithm": "kahan_shifted",
+          "cost_us": 4281.0040031326935,
+          "peak_bytes": 4160,
+          "rel_error": 6.314069508329538e-06,
+          "representation": "fp32",
+          "rung_id": "fp32_kahan_shift"
+        },
+        {
+          "accumulator": "fp64",
+          "algorithm": "onepass_var",
+          "cost_us": 12.768984961439855,
+          "peak_bytes": 8192,
+          "rel_error": 2.715085694226683e-08,
+          "representation": "fp64",
+          "rung_id": "fp64_onepass"
+        },
+        {
+          "accumulator": "fp64",
+          "algorithm": "shifted_two_pass",
+          "cost_us": 25.684830034151673,
+          "peak_bytes": 8192,
+          "rel_error": 3.166472047980508e-14,
+          "representation": "fp64",
+          "rung_id": "fp64_reformulated_shift"
+        },
+        {
+          "accumulator": "exact",
+          "algorithm": "exact_var",
+          "cost_us": 5560.64400007017,
+          "peak_bytes": 32768,
+          "rel_error": 0.0,
+          "representation": "bigint_frac",
+          "rung_id": "exact_rational"
+        }
+      ],
+      "exact_variance": 0.33133428698349,
+      "pareto_frontier": [
+        "fp64_onepass",
+        "fp64_reformulated_shift",
+        "exact_rational"
+      ],
+      "pareto_selected": "fp64_onepass",
+      "rejected_error": 4,
+      "rejected_memory": 0
+    }
+  },
+  "stage": "stage4_mpa5_and_mpa7"
+}

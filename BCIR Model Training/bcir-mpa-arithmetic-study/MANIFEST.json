@@ -1,0 +1,95 @@
+{
+  "file_count": 22,
+  "files": {
+    "README.md": {
+      "bytes": 7799,
+      "sha256": "48ad27dfd6800a232bf26002977ade8cd774fd89233c6587dc5724043a6f96be"
+    },
+    "figures/fig01_mpa1_mul_ntt_crossovers.png": {
+      "bytes": 416106,
+      "sha256": "ee234fad0680466fe844a9ecbf151f9e81154408bb094bbac69cfd6fd2946ab0"
+    },
+    "figures/fig02_mpa4_cyclotomic_vs_ntt_vs_fft.png": {
+      "bytes": 415871,
+      "sha256": "29f9bac7a943169342bb58e9fd77d3915faa7700c56c6383978272743a9b2037"
+    },
+    "figures/fig03_mpa2_exact_linalg_crossovers.png": {
+      "bytes": 465063,
+      "sha256": "f6376ab1b72b24fe432d2ef9c1236c526c8a2d737bcdb4839f75938cfcfb1fc4"
+    },
+    "figures/fig04_mpa2_residual_vs_forward_error_and_arb.png": {
+      "bytes": 382649,
+      "sha256": "1ae0031ece41f1fc843a46e858d166993ba377641475684e1a8e1b886fcadc1b"
+    },
+    "figures/fig05_mpa6_ham_static_memory_and_io.png": {
+      "bytes": 254227,
+      "sha256": "344146fd968623a2ee6659d6f50b51f931ff3ec1d3ce02db0fc6cb5a14ac76e1"
+    },
+    "figures/fig06_mpa3_f4_groebner_and_density.png": {
+      "bytes": 331252,
+      "sha256": "baf3f4f7af5d09a0bb42a43a970677a32e8feee4d1bc81a3f5e61c836c3fa4cd"
+    },
+    "figures/fig07_mpa8_algebraic_rewrite_verification.png": {
+      "bytes": 261314,
+      "sha256": "16ca1fed8a817da1aec5c945a6bbc5277900bed20287add6b6f1cf35cd5d23a5"
+    },
+    "figures/fig08_mpa5_mpa7_adaptive_ladder_and_g5_pareto.png": {
+      "bytes": 262297,
+      "sha256": "c1bea1a9d7ef5a4184ecf1696b71183c5e83342e4ff9620fdaa01146a6b79c9d"
+    },
+    "results/stage0_verify.json": {
+      "bytes": 779,
+      "sha256": "21565772d6699e1a618cd3ce7e918452dd4b5e0e6824a5c1beed8adc5298f8c7"
+    },
+    "results/stage1_mpa1_mpa4.json": {
+      "bytes": 18361,
+      "sha256": "fdbc48e0e01f49c7f7014c9723466f23ceb4448aaa9fc3442ce40fba9c16377c"
+    },
+    "results/stage2_mpa2_mpa6.json": {
+      "bytes": 51642,
+      "sha256": "e60174a57fa9bcd8385bd69f82742f44d372bc00057aa97d169233765e654352"
+    },
+    "results/stage3_mpa3_mpa8.json": {
+      "bytes": 14138,
+      "sha256": "e91a8b2ed00781eb5daa36b00a7015e164d75e848f1d46caebb543cd519ae4e8"
+    },
+    "results/stage4_mpa5_mpa7.json": {
+      "bytes": 17585,
+      "sha256": "71d9df592e9c27becf32ef72498d8b47bd637f5cf9e66940a5df52faefcbb59b"
+    },
+    "src/bcir_mpa_study_bench.c": {
+      "bytes": 45641,
+      "sha256": "76453b183755cb60a447b31a8335a8fd60b2c83ab047fbf69daa5b4fb125c5c0"
+    },
+    "src/mpa_study_common.py": {
+      "bytes": 9196,
+      "sha256": "30bd34ac43d91671764c3fed3ccf8c85a0cfe619ad31c5b00fb64f0ce1ebdccc"
+    },
+    "src/stage0_mpa_verify.py": {
+      "bytes": 5239,
+      "sha256": "c04fc1669ec258bf6d80025956f0c3d47138867e561c289b84fe5a3cccb83b80"
+    },
+    "src/stage1_mpa1_and_mpa4_mul_ntt_cyclotomic.py": {
+      "bytes": 7807,
+      "sha256": "979cc9aaf3a0018e580bd5676c6fd7cdf620cea93e99246a3951fc8f5eeebf9b"
+    },
+    "src/stage2_mpa2_and_mpa6_exact_linalg_ham.py": {
+      "bytes": 10226,
+      "sha256": "55e88c172c1e4d2751f8f645cbc404600ea23d0cc23ea99093a5abce2d7e35dc"
+    },
+    "src/stage3_mpa3_and_mpa8_f4_groebner_rewrites.py": {
+      "bytes": 23094,
+      "sha256": "1cd3e59c247bf4841109fe7ff474f971fb75b7733e19660ac12b38f00a122277"
+    },
+    "src/stage4_mpa5_and_mpa7_adaptive_ladder_g5_pareto.py": {
+      "bytes": 19738,
+      "sha256": "224dcfa579e8f0c7e01b06bcddcaef07af34d5f568df8cea28128f3679915c4e"
+    },
+    "src/stage5_figures_and_manifest.py": {
+      "bytes": 31614,
+      "sha256": "60d67428f3b20d0f0dcde75e49eaf0c02f3369e5aaeff2ceb4a32b13006ec91e"
+    }
+  },
+  "schema": "bcir.study-manifest/1",
+  "study": "bcir-mpa-arithmetic-study"
+}
