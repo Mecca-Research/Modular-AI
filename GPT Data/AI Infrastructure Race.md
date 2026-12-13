@@ -88,7 +88,7 @@ One technical clarification: a model isn't permanently tied to the framework tha
 
 ### 2. OpenAI's Jalapeño chip confirms a major shift
 
-[Figure 1 on page 4](archive-2026-12/infrastructure/pages-001-046.pdf#page=4)
+![Figure 1 on page 4](archive-2026-12/infrastructure/figure-004-1.png)
 
 OpenAI and Broadcom unveiled Jalapeño on June 24, 2026.
 
@@ -208,7 +208,7 @@ That is much closer to an experimental laboratory than a traditional web corpus.
 
 The industry doesn't have one overall winner. Different organizations lead different layers of the stack.
 
-[Figure 1 on page 8](archive-2026-12/infrastructure/pages-001-046.pdf#page=8)
+![Figure 1 on page 8](archive-2026-12/infrastructure/figure-008-1.png)
 
 NVIDIA: Strongest integrated commercial GPU software ecosystem
 
@@ -218,7 +218,7 @@ NVIDIA's advantage isn't simply making powerful GPUs. It's the integration of ha
 
 [Megatron Bridge]
 
-[Figure 2 on page 8](archive-2026-12/infrastructure/pages-001-046.pdf#page=8)
+![Figure 2 on page 8](archive-2026-12/infrastructure/figure-008-2.png)
 
 Google DeepMind: A leader in vertically integrated training
 
@@ -230,7 +230,7 @@ Google has spent years making the compiler and distributed runtime understand th
 
 <!-- Page 9 -->
 
-[Figure 1 on page 9](archive-2026-12/infrastructure/pages-001-046.pdf#page=9)
+![Figure 1 on page 9](archive-2026-12/infrastructure/figure-009-1.png)
 
 AMD and the open compiler ecosystem: Important for portability
 
@@ -240,7 +240,7 @@ This is a particularly important competitive area if the future involves heterog
 
 [iree.dev]
 
-[Figure 2 on page 9](archive-2026-12/infrastructure/pages-001-046.pdf#page=9)
+![Figure 2 on page 9](archive-2026-12/infrastructure/figure-009-2.png)
 
 Amazon Web Services: Strongest challenger in cloud-specific custom silicon
 
@@ -250,7 +250,7 @@ Of particular interest, AWS's October 19, 2026 release introduced a native PyTor
 
 [AWS Neuron … +1]
 
-[Figure 3 on page 9](archive-2026-12/infrastructure/pages-001-046.pdf#page=9)
+![Figure 3 on page 9](archive-2026-12/infrastructure/figure-009-3.png)
 
 Apple: Leader in accessible unified-memory ML infrastructure
 
@@ -432,7 +432,7 @@ In other words, make the information universal without forcing every physical re
 
 I would measure the system using something closer to:
 
-[Expression 1 on page 15](archive-2026-12/infrastructure/pages-001-046.pdf#page=15)
+![Expression 1 on page 15](archive-2026-12/infrastructure/math-015-1.png)
 
 This is a conceptual multi-objective efficiency measure, not a standard benchmark. The individual factors must also be reported, since the product alone can obscure tradeoffs.
 
@@ -522,7 +522,7 @@ That would be a substantially different capability. And it gives BCIR a concrete
 
 ## Message 3 — User
 
-[Figure 1 on page 19](archive-2026-12/infrastructure/pages-001-046.pdf#page=19)
+![Figure 1 on page 19](archive-2026-12/infrastructure/screenshot-019.jpeg)
 
 Or I wanted to talk a bit about the machine learning libraries and AI labs. They all seem to have used PyTorch at some point and or JAX. But XLL, ML pathways and obviously other ones TensorFlow, scikit- learn. They probably tested all of them, XLA. And some are better than others. PyTorch seems to have risen to the top It's interesting. OpenAI seems to have the best looking structure on paper, PyTorch related tooling, Triton custom GPU kernels and distributed infrastructure. That's their approach I would use compared to XAI, JAX, Rust and Kubernetes. Sure, you got the job done because you built your own data center and thousands of GPUs. But it hasn't been able to catch up to OpenAI or Anthropic. They use PyTorch, JAX and Triton. And I'm sure they use, again, custom PyTorch tooling, custom Triton, custom kernels. Google's interesting because not only did they build their own machine learning libraries but their own AI hardware before other companies. But they also locked themselves into their Tensor processing units. They might not be as good as current Nvidia GPUs. But they're stuck. This is what makes the Gemini models different and unique from the ground up they're different. But I would argue their overall models haven't been as good. I'm surprised. Google, Meta, and Nvidia, they have the hardware, have the money, but they haven't been able to produce models that have been competitive. Yes, their latest model Gemini 4 is on par with the current models. But that this always happens with Google. They'll release a model, it will be on par. But then they'll fall behind for like six months or a year before they release another model. And Meta has only released one competitive model recently. Who knows if they can continue and keep up. DeepSeek is interesting. DeepSeek and Kimi, they did not have compute. They had to use systems engineering, intelligent training and release all their information, which the other companies probably ended up using. And new research has shown that curated data can train a smaller model to be smarter quicker. But it does reach a
 
@@ -576,7 +576,7 @@ The weight-adjoint GEMM was still slower than Intel MKL at deeper contexts, repo
 
 Existing execution pattern
 
-[Figure 1 on page 23](archive-2026-12/infrastructure/pages-001-046.pdf#page=23)
+![Figure 1 on page 23](archive-2026-12/infrastructure/figure-023-1.png)
 
 Each task can traverse more input data than fits comfortably in its local cache.
 
@@ -584,7 +584,7 @@ Proposed split-K execution
 
 <!-- Page 24 -->
 
-[Figure 1 on page 24](archive-2026-12/infrastructure/pages-001-046.pdf#page=24)
+![Figure 1 on page 24](archive-2026-12/infrastructure/figure-024-1.png)
 
 Partition the reduction dimension, produce partial products, then combine them in a defined order.
 
@@ -618,7 +618,7 @@ But neither company was operating without substantial compute. DeepSeek-V3's rep
 
 [arxiv.org +1]
 
-[Figure 1 on page 25](archive-2026-12/infrastructure/pages-001-046.pdf#page=25)
+![Figure 1 on page 25](archive-2026-12/infrastructure/figure-025-1.png)
 
 DeepSeek: Architecture and systems co-design 671B total parameters, 37B activated per token in DeepSeek-V3. The notable techniques include multi-head latent attention, expert load balancing without auxiliary loss, FP8 mixed-precision training and overlapping computation with communication.
 
@@ -626,7 +626,7 @@ The greatest lesson for BCIR is the engineering of communication and execution a
 
 [deepseek-ai/Dee…]
 
-[Figure 2 on page 25](archive-2026-12/infrastructure/pages-001-046.pdf#page=25)
+![Figure 2 on page 25](archive-2026-12/infrastructure/figure-025-2.png)
 
 Moonshot AI: Training optimizer and agentic systems co-design 1T total parameters, 32B activated per token in Kimi K2. Its MuonClip optimizer is particularly interesting because it changes the optimization mathematics rather than simply accelerating conventional AdamW. Moonshot also documented coordinated training and inference engines for reinforcement learning.
 
@@ -769,7 +769,7 @@ But we should separate verified scientific content from speculative proposals an
 
 A particularly valuable approach would be to extract hypothesis records in a consistent structure:
 
-[Expression 1 on page 30](archive-2026-12/infrastructure/pages-001-046.pdf#page=30)
+![Expression 1 on page 30](archive-2026-12/infrastructure/math-030-1.png)
 
 Now that archive can be used for retrieval, targeted fine-tuning, experimental planning and evaluation.
 
@@ -849,7 +849,7 @@ No. The publicly disclosed designs are fundamentally different.
 
 <!-- Page 33 -->
 
-[Figure 1 on page 33](archive-2026-12/infrastructure/pages-001-046.pdf#page=33)
+![Figure 1 on page 33](archive-2026-12/infrastructure/figure-033-1.png)
 
 Cerebras Systems WSE-3 · OpenAI Jalapeño
 
@@ -938,7 +938,7 @@ The fair experiment would compare equivalent programs or data operations through
 
 That gives BCIR a meaningful performance target:
 
-[Expression 1 on page 36](archive-2026-12/infrastructure/pages-001-046.pdf#page=36)
+![Expression 1 on page 36](archive-2026-12/infrastructure/math-036-1.png)
 
 The test should measure both total time and each component independently.
 
@@ -1017,17 +1017,17 @@ I would formulate the next major BCIR research objective as:
 
 <!-- Page 39 -->
 
-[Expression 1 on page 39](archive-2026-12/infrastructure/pages-001-046.pdf#page=39)
+![Expression 1 on page 39](archive-2026-12/infrastructure/math-039-1.png)
 
 And extend the optimization objective beyond merely minimizing execution time:
 
-[Expression 2 on page 39](archive-2026-12/infrastructure/pages-001-046.pdf#page=39)
+![Expression 2 on page 39](archive-2026-12/infrastructure/math-039-2.png)
 
 subject to correctness, hardware and learning-quality constraints.
 
 Here,  is the execution strategy, · the hardware configuration, · the data/learning strategy,
 
-[Expression 3 on page 39](archive-2026-12/infrastructure/pages-001-046.pdf#page=39)
+![Expression 3 on page 39](archive-2026-12/infrastructure/math-039-3.png)
 
 and the objective vector represents time, energy, memory, cost and reliability risk. The system would search for Pareto-optimal candidates rather than pretend one metric determines everything.
 
@@ -1117,7 +1117,7 @@ An example: matrix multiplication
 
 Consider:
 
-[Expression 1 on page 44](archive-2026-12/infrastructure/pages-001-046.pdf#page=44)
+![Expression 1 on page 44](archive-2026-12/infrastructure/math-044-1.png)
 
 A high-level implementation specifies matrix multiplication. A hardware-aware implementation must also decide:
 
@@ -1310,17 +1310,17 @@ Then the optimizer selects an execution strategy using both the hardware's prope
 
 One possible formulation is:
 
-[Expression 1 on page 50](archive-2026-12/infrastructure/pages-047-092.pdf#page=4)
+![Expression 1 on page 50](archive-2026-12/infrastructure/math-050-1.png)
 
 Where:
 
 : candidate execution strategy
 
-[Expression 2 on page 50](archive-2026-12/infrastructure/pages-047-092.pdf#page=4)
+![Expression 2 on page 50](archive-2026-12/infrastructure/math-050-2.png)
 
 : workload characteristics : physical hardware capabilities : current thermal, power and contention conditions : measured performance and historical execution evidence
 
-[Expression 3 on page 50](archive-2026-12/infrastructure/pages-047-092.pdf#page=4)
+![Expression 3 on page 50](archive-2026-12/infrastructure/math-050-3.png)
 
 The important restriction is · : only strategies meeting the declared numerical, memory,
 
@@ -1398,7 +1398,7 @@ And the system should know when changing strategies is worth the transition over
 
 This brings in another necessary control:
 
-[Expression 1 on page 52](archive-2026-12/infrastructure/pages-047-092.pdf#page=6)
+![Expression 1 on page 52](archive-2026-12/infrastructure/math-052-1.png)
 
 <!-- Page 53 -->
 
@@ -1491,7 +1491,7 @@ That would turn the optimization methodology currently being exercised in PR #82
 
 ## Message 7 — User
 
-[Figure 1 on page 56](archive-2026-12/infrastructure/pages-047-092.pdf#page=10)
+![Figure 1 on page 56](archive-2026-12/infrastructure/screenshot-056.jpeg)
 
 Intel 64 and IA-34… PDF
 
@@ -1499,7 +1499,7 @@ Here is the Intel Manual. The manual doesn’t cover the µop cache, JCC erratum
 
 ## Message 8 — User
 
-[Figure 2 on page 56](archive-2026-12/infrastructure/pages-047-092.pdf#page=10)
+![Figure 2 on page 56](archive-2026-12/infrastructure/screenshot-056.jpeg)
 
 <!-- Page 57 -->
 
@@ -1551,11 +1551,11 @@ It also suggests how BCIR's kernel selector should evolve.
 
 Instead of deciding:
 
-[Expression 1 on page 58](archive-2026-12/infrastructure/pages-047-092.pdf#page=12)
+![Expression 1 on page 58](archive-2026-12/infrastructure/math-058-1.png)
 
 We should eventually select using:
 
-[Expression 2 on page 58](archive-2026-12/infrastructure/pages-047-092.pdf#page=12)
+![Expression 2 on page 58](archive-2026-12/infrastructure/math-058-2.png)
 
 The software cannot assume that a matrix fits in L1 simply because its dimensions are small enough. Other operations, model weights and threads compete for the same cache hierarchy.
 
@@ -1583,11 +1583,11 @@ But if the processor is actually operating at 3.4 GHz, it has executed approxima
 
 Therefore:
 
-[Expression 1 on page 59](archive-2026-12/infrastructure/pages-047-092.pdf#page=13)
+![Expression 1 on page 59](archive-2026-12/infrastructure/math-059-1.png)
 
 But:
 
-[Expression 2 on page 59](archive-2026-12/infrastructure/pages-047-092.pdf#page=13)
+![Expression 2 on page 59](archive-2026-12/infrastructure/math-059-2.png)
 
 in general.
 
@@ -1729,7 +1729,7 @@ This instruction scales a floating-point number using a power of two.
 
 Its essential operation is:
 
-[Expression 1 on page 63](archive-2026-12/infrastructure/pages-047-092.pdf#page=17)
+![Expression 1 on page 63](archive-2026-12/infrastructure/math-063-1.png)
 
 It also has defined rounding, overflow, underflow, masking, and special-value behavior.
 
@@ -1755,7 +1755,7 @@ An instruction entry should include:
 
 <!-- Page 64 -->
 
-[Expression 1 on page 64](archive-2026-12/infrastructure/pages-047-092.pdf#page=18)
+![Expression 1 on page 64](archive-2026-12/infrastructure/math-064-1.png)
 
 The hardware-specific performance characteristics should then be associated with the instruction separately.
 
@@ -1838,7 +1838,7 @@ A third registry could then retain the verified execution portfolios produced by
 
 In effect:
 
-[Expression 1 on page 65](archive-2026-12/infrastructure/pages-047-092.pdf#page=19)
+![Expression 1 on page 65](archive-2026-12/infrastructure/math-065-1.png)
 
 <!-- Page 66 -->
 
@@ -1950,7 +1950,7 @@ And the Intel documentation reveals another layer: even identical machine instru
 
 That suggests an important direction for BCIR:
 
-[Expression 1 on page 69](archive-2026-12/infrastructure/pages-047-092.pdf#page=23)
+![Expression 1 on page 69](archive-2026-12/infrastructure/math-069-1.png)
 
 I would make the immediate engineering priority a hardware-aware, evidence-backed kernel selection system, using the current decoder benchmarks as its first experimental corpus.
 
@@ -2286,7 +2286,7 @@ APERF accounts for actual delivered processor performance, while MPERF supplies 
 
 With appropriate conditions, effective active-core frequency can be estimated using:
 
-[Expression 1 on page 78](archive-2026-12/infrastructure/pages-047-092.pdf#page=32)
+![Expression 1 on page 78](archive-2026-12/infrastructure/math-078-1.png)
 
 Without those counters, we cannot directly measure that relationship through the standard APERF/MPERF mechanism.
 
@@ -2320,11 +2320,11 @@ The Linux power-capping framework exposes supported RAPL energy domains through 
 
 With suitable access, we could measure:
 
-[Expression 1 on page 79](archive-2026-12/infrastructure/pages-047-092.pdf#page=33)
+![Expression 1 on page 79](archive-2026-12/infrastructure/math-079-1.png)
 
 For a model-training run:
 
-[Expression 2 on page 79](archive-2026-12/infrastructure/pages-047-092.pdf#page=33)
+![Expression 2 on page 79](archive-2026-12/infrastructure/math-079-2.png)
 
 This is one of the measurements I would eventually want for BCIR.
 
@@ -2672,11 +2672,11 @@ A conventional UART uses asynchronous serial framing.
 
 For an 8N1 configuration, each transmitted byte requires:
 
-[Expression 1 on page 89](archive-2026-12/infrastructure/pages-047-092.pdf#page=43)
+![Expression 1 on page 89](archive-2026-12/infrastructure/math-089-1.png)
 
 That means the theoretical payload rate is:
 
-[Expression 2 on page 89](archive-2026-12/infrastructure/pages-047-092.pdf#page=43)
+![Expression 2 on page 89](archive-2026-12/infrastructure/math-089-2.png)
 
 Assuming continuous transmission without additional framing or flow-control overhead:
 
@@ -2744,7 +2744,7 @@ We should measure more than raw throughput.
 
 I propose:
 
-[Expression 1 on page 91](archive-2026-12/infrastructure/pages-047-092.pdf#page=45)
+![Expression 1 on page 91](archive-2026-12/infrastructure/math-091-1.png)
 
 Alongside that metric, we must independently track:
 
@@ -2902,7 +2902,7 @@ The driver would not need to perform the bit sampling itself. Instead, it would 
 
 The optimizer could then evaluate:
 
-[Expression 1 on page 95](archive-2026-12/infrastructure/pages-093-184.pdf#page=3)
+![Expression 1 on page 95](archive-2026-12/infrastructure/math-095-1.png)
 
 subject to the required communication reliability.
 
@@ -2962,11 +2962,11 @@ Cancellation becomes a transition request, not immediate proof that the hardware
 
 We could express a basic safety invariant as:
 
-[Expression 1 on page 97](archive-2026-12/infrastructure/pages-093-184.pdf#page=5)
+![Expression 1 on page 97](archive-2026-12/infrastructure/math-097-1.png)
 
 Where · is a buffer.
 
-[Expression 2 on page 97](archive-2026-12/infrastructure/pages-093-184.pdf#page=5)
+![Expression 2 on page 97](archive-2026-12/infrastructure/math-097-2.png)
 
 The underlying implementation may use atomic operations, fences, synchronization primitives, and platform DMA APIs.
 
@@ -3123,13 +3123,13 @@ Now we introduce the adaptive optimizer.
 
 The optimizer evaluates different execution candidates using workload characteristics and available measurements.
 
-[Expression 1 on page 101](archive-2026-12/infrastructure/pages-093-184.pdf#page=9)
+![Expression 1 on page 101](archive-2026-12/infrastructure/math-101-1.png)
 
 Where:
 
 : proposed execution strategy.
 
-[Expression 2 on page 101](archive-2026-12/infrastructure/pages-093-184.pdf#page=9)
+![Expression 2 on page 101](archive-2026-12/infrastructure/math-101-2.png)
 
 : hardware capabilities. : communication workload. : relevant runtime conditions.
 
@@ -3191,17 +3191,17 @@ I would extend it with a model for safe receive-buffer headroom.
 
 For a sustained receive stream:
 
-[Expression 1 on page 103](archive-2026-12/infrastructure/pages-093-184.pdf#page=11)
+![Expression 1 on page 103](archive-2026-12/infrastructure/math-103-1.png)
 
 Where · includes the worst-case time before the receiver can drain data.
 
-[Expression 2 on page 103](archive-2026-12/infrastructure/pages-093-184.pdf#page=11)
+![Expression 2 on page 103](archive-2026-12/infrastructure/math-103-2.png)
 
 The hardware FIFO must have sufficient remaining capacity for those arriving bytes, including any additional in-flight characters and a safety margin.
 
 Thus:
 
-[Expression 3 on page 103](archive-2026-12/infrastructure/pages-093-184.pdf#page=11)
+![Expression 3 on page 103](archive-2026-12/infrastructure/math-103-3.png)
 
 This gives the optimization system a constraint.
 
@@ -3534,7 +3534,7 @@ The XMC7000 documentation distinguishes two DMA controllers.
 
 DataWire: peripheral DMA · DMAC: memory DMA
 
-[Figure 1 on page 113](archive-2026-12/infrastructure/pages-093-184.pdf#page=21)
+![Figure 1 on page 113](archive-2026-12/infrastructure/figure-113-1.png)
 
 <!-- Page 114 -->
 
@@ -3575,7 +3575,7 @@ The following page demonstrates why DMA becomes beneficial when multiple transfe
 
 This gives BCIR an immediate optimization problem:
 
-[Expression 1 on page 114](archive-2026-12/infrastructure/pages-093-184.pdf#page=22)
+![Expression 1 on page 114](archive-2026-12/infrastructure/math-114-1.png)
 
 <!-- Page 115 -->
 
@@ -3743,7 +3743,7 @@ Linux's DMAengine guide explicitly distinguishes asynchronous termination from s
 
 For BCIR, I would enforce:
 
-[Expression 1 on page 120](archive-2026-12/infrastructure/pages-093-184.pdf#page=28)
+![Expression 1 on page 120](archive-2026-12/infrastructure/math-120-1.png)
 
 A buffer's generation number should also be checked before accepting completion.
 
@@ -3848,7 +3848,7 @@ Consider a system containing several memory resources.
 
 Proposed BCIR heterogeneous memory fabric
 
-[Figure 1 on page 123](archive-2026-12/infrastructure/pages-093-184.pdf#page=31)
+![Figure 1 on page 123](archive-2026-12/infrastructure/figure-123-1.png)
 
 Conceptual resource relationships, not assertions that every illustrated device-to-device transfer is physically supported. HAM must discover and verify each actual route.
 
@@ -3915,7 +3915,7 @@ It is designed to support applications and device drivers requiring carefully ma
 
 For BCIR, the conceptual invariant should be:
 
-[Expression 1 on page 125](archive-2026-12/infrastructure/pages-093-184.pdf#page=33)
+![Expression 1 on page 125](archive-2026-12/infrastructure/math-125-1.png)
 
 A correctly configured IOMMU can enforce the mapped address range for compatible hardware. BCIR must still verify its higher-level resource identities and policy.
 
@@ -4120,7 +4120,7 @@ The optimizer should choose the appropriate mechanism.
 
 A more complete cost model would be:
 
-[Expression 1 on page 132](archive-2026-12/infrastructure/pages-093-184.pdf#page=40)
+![Expression 1 on page 132](archive-2026-12/infrastructure/math-132-1.png)
 
 For overlapping operations, the overall makespan must be computed from the execution dependency graph, not by simply adding each duration.
 
@@ -4305,7 +4305,7 @@ Why this matters for the compiler
 
 NVMe is an unusually good fit for BCIR's StreamPack and planned execution system because storage requests naturally contain:
 
-[Expression 1 on page 138](archive-2026-12/infrastructure/pages-093-184.pdf#page=46)
+![Expression 1 on page 138](archive-2026-12/infrastructure/math-138-1.png)
 
 Instead of having BCIR translate a storage operation into dozens of unrelated runtime decisions, the compiler could generate a validated execution plan with a specific queue, mapped buffers, admitted operations, and completion conditions.
 
@@ -4452,7 +4452,7 @@ The native driver would have to handle alignment, memory-page boundaries, scatte
 
 A transfer would conceptually have:
 
-[Expression 1 on page 143](archive-2026-12/infrastructure/pages-093-184.pdf#page=51)
+![Expression 1 on page 143](archive-2026-12/infrastructure/math-143-1.png)
 
 The BCIR interface can describe the operation in structured JSON, but the physical NVMe controller receives its standard binary command descriptors.
 
@@ -4715,11 +4715,11 @@ Some computations may be cheaper to repeat than the cost of moving and storing t
 
 This yields a more comprehensive optimization problem:
 
-[Expression 1 on page 151](archive-2026-12/infrastructure/pages-093-184.pdf#page=59)
+![Expression 1 on page 151](archive-2026-12/infrastructure/math-151-1.png)
 
 Where the candidate  combines storage location, movement route, prefetch decisions, buffer
 
-[Expression 2 on page 151](archive-2026-12/infrastructure/pages-093-184.pdf#page=59)
+![Expression 2 on page 151](archive-2026-12/infrastructure/math-151-2.png)
 
 allocation, execution order and resource eviction.
 
@@ -4866,7 +4866,7 @@ HAM should represent them through a universal resource contract without erasing 
 
 A suitable resource model needs at least:
 
-[Expression 1 on page 157](archive-2026-12/infrastructure/pages-093-184.pdf#page=65)
+![Expression 1 on page 157](archive-2026-12/infrastructure/math-157-1.png)
 
 Then the optimizer decides which resources can legally hold a given object and which routes are available.
 
@@ -4892,7 +4892,7 @@ I would proceed with NV0–NV4 as the first focused development campaign, using 
 
 The most valuable first milestone is not a headline SSD performance result. It is a complete, independently verified chain:
 
-[Expression 1 on page 158](archive-2026-12/infrastructure/pages-093-184.pdf#page=66)
+![Expression 1 on page 158](archive-2026-12/infrastructure/math-158-1.png)
 
 Once that works, the next substantial experiment is to compare BCIR's complete execution path against Linux and SPDK and establish exactly where the overhead comes from.
 
@@ -5115,11 +5115,11 @@ The shared BCIR memory service should establish which device may access which bu
 
 Proposed memory execution contract
 
-[Expression 1 on page 166](archive-2026-12/infrastructure/pages-093-184.pdf#page=74)
+![Expression 1 on page 166](archive-2026-12/infrastructure/math-166-1.png)
 
 A device can submit a request involving · only after its access has been admitted.
 
-[Expression 2 on page 166](archive-2026-12/infrastructure/pages-093-184.pdf#page=74)
+![Expression 2 on page 166](archive-2026-12/infrastructure/math-166-2.png)
 
 The resulting DMA mapping must remain valid until the hardware no longer references it.
 
@@ -5534,7 +5534,7 @@ CPU versus supported direct accelerator transfer. Cache and memory residency. Co
 
 A useful abstract objective would be:
 
-[Expression 1 on page 179](archive-2026-12/infrastructure/pages-093-184.pdf#page=87)
+![Expression 1 on page 179](archive-2026-12/infrastructure/math-179-1.png)
 
 Here, the bracketed quantities form a multi-objective cost vector. BCIR would need Pareto selection or an explicit workload policy, not an undefined minimization of unrelated units.
 
@@ -6175,7 +6175,7 @@ We should benchmark three implementations:
 
 A useful decomposition is:
 
-[Expression 1 on page 197](archive-2026-12/infrastructure/pages-185-276.pdf#page=13)
+![Expression 1 on page 197](archive-2026-12/infrastructure/math-197-1.png)
 
 These durations may overlap, so their sum represents a serialized accounting model rather than necessarily the observed wall-clock latency.
 
@@ -6237,7 +6237,7 @@ The opportunity isn't necessarily to replace the smartphone with a pocket-sized 
 
 ### 1. Qualcomm is already moving in this direction
 
-[Figure 1 on page 201](archive-2026-12/infrastructure/pages-185-276.pdf#page=17)
+![Figure 1 on page 201](archive-2026-12/infrastructure/figure-201-1.png)
 
 Snapdragon 8 Elite Extreme Gen 6
 
@@ -6267,7 +6267,7 @@ We already have gaming phones moving in the direction you're describing.
 
 <!-- Page 202 -->
 
-[Figure 1 on page 202](archive-2026-12/infrastructure/pages-185-276.pdf#page=18)
+![Figure 1 on page 202](archive-2026-12/infrastructure/figure-202-1.png)
 
 REDMAGIC 12 Pro
 
@@ -6737,13 +6737,13 @@ The optimizer could record which workloads achieve the greatest verified learnin
 
 This is also where the K_BCIR execution cost model becomes useful. The scheduler could consider:
 
-[Expression 1 on page 218](archive-2026-12/infrastructure/pages-185-276.pdf#page=34)
+![Expression 1 on page 218](archive-2026-12/infrastructure/math-218-1.png)
 
 <!-- Page 219 -->
 
 subject to thermal, battery, latency, memory and user-priority constraints.
 
-[Expression 1 on page 219](archive-2026-12/infrastructure/pages-185-276.pdf#page=35)
+![Expression 1 on page 219](archive-2026-12/infrastructure/math-219-1.png)
 
 Here, · represents improvement on meaningful held-out evaluations, not merely a
 
@@ -7349,7 +7349,7 @@ The TPM maintains Platform Configuration Registers (PCRs).
 
 When a new event is measured, the relevant PCR is extended:
 
-[Expression 1 on page 241](archive-2026-12/infrastructure/pages-185-276.pdf#page=57)
+![Expression 1 on page 241](archive-2026-12/infrastructure/math-241-1.png)
 
 The result depends on the previous PCR value, the new measurement and their order.
 
@@ -7739,7 +7739,7 @@ That is where the existing verifier and generation-identity design become valuab
 
 Your proposed simulation program is well chosen, but I would separate the environments by the security property they can actually prove.
 
-[Figure 1 on page 253](archive-2026-12/infrastructure/pages-185-276.pdf#page=69)
+![Figure 1 on page 253](archive-2026-12/infrastructure/figure-253-1.png)
 
 Laboratory A: QEMU + OVMF + swtpm
 
@@ -7749,7 +7749,7 @@ QEMU officially documents external swtpm  support with emulated TPM device inter
 
 [GitHub]
 
-[Figure 2 on page 253](archive-2026-12/infrastructure/pages-185-276.pdf#page=69)
+![Figure 2 on page 253](archive-2026-12/infrastructure/figure-253-2.png)
 
 Laboratory B: OpenTitan
 
@@ -7759,7 +7759,7 @@ OpenTitan provides an Earl Grey Verilator target and a documented simulation wor
 
 [OpenTitan D… +2]
 
-[Figure 3 on page 253](archive-2026-12/infrastructure/pages-185-276.pdf#page=69)
+![Figure 3 on page 253](archive-2026-12/infrastructure/figure-253-3.png)
 
 Laboratory C: Caliptra
 
@@ -7929,7 +7929,7 @@ The security service would validate this record and its underlying evidence befo
 
 For BCIR's JIT system, that establishes the connection:
 
-[Expression 1 on page 257](archive-2026-12/infrastructure/pages-185-276.pdf#page=73)
+![Expression 1 on page 257](archive-2026-12/infrastructure/math-257-1.png)
 
 K_BCIR could then optimize performance only among candidates that have already satisfied the applicable security requirements.
 
@@ -8102,13 +8102,13 @@ The November 8 roadmap proposes AIS-1: Knowledge Epoch. I consider this the high
 
 A knowledge epoch binds the exact versions involved in an operation:
 
-[Expression 1 on page 263](archive-2026-12/infrastructure/pages-185-276.pdf#page=79)
+![Expression 1 on page 263](archive-2026-12/infrastructure/math-263-1.png)
 
 Where:
 
 : Unicode data and algorithm generation.
 
-[Expression 2 on page 263](archive-2026-12/infrastructure/pages-185-276.pdf#page=79)
+![Expression 2 on page 263](archive-2026-12/infrastructure/math-263-2.png)
 
 : database catalog generations. : embedding sets and their row identities. : tokenizer identity. : learned query projection. : model weights or checkpoint generation. : planner baseline and relevant execution contracts.
 
@@ -8118,7 +8118,7 @@ The digest must use an unambiguous canonical encoding, rather than simply concat
 
 A retrieval operation returns an answer bound to . A training step identifies the epoch used to
 
-[Expression 1 on page 264](archive-2026-12/infrastructure/pages-185-276.pdf#page=80)
+![Expression 1 on page 264](archive-2026-12/infrastructure/math-264-1.png)
 
 prepare its data. An agent-produced artifact records the epoch and evidence used to generate and verify it.
 
@@ -8182,13 +8182,13 @@ A training step could request a batch, query associated knowledge, execute neura
 
 The sequence becomes:
 
-[Expression 1 on page 266](archive-2026-12/infrastructure/pages-185-276.pdf#page=82)
+![Expression 1 on page 266](archive-2026-12/infrastructure/math-266-1.png)
 
 GEM+ can schedule compatible stages to overlap.
 
 For example, while the trainer computes on batch , the database service may retrieve records for
 
-[Expression 2 on page 266](archive-2026-12/infrastructure/pages-185-276.pdf#page=82)
+![Expression 2 on page 266](archive-2026-12/infrastructure/math-266-2.png)
 
 batch · , and the text service may prepare batch · .
 
@@ -8330,7 +8330,7 @@ Once the graph is legal, GEM+ can schedule independent operations to overlap.
 
 That means K_BCIR and GEM+ work together:
 
-[Expression 1 on page 270](archive-2026-12/infrastructure/pages-185-276.pdf#page=86)
+![Expression 1 on page 270](archive-2026-12/infrastructure/math-270-1.png)
 
 Then StreamPack supplies the compiled execution representation consumed by the appropriate executor.
 
@@ -8389,9 +8389,9 @@ This is promising, but we shouldn't assume that scanning the data once means doi
 
 For · different query vectors over · records of dimension , the arithmetic can still approach:
 
-[Expression 1 on page 272](archive-2026-12/infrastructure/pages-185-276.pdf#page=88)
+![Expression 1 on page 272](archive-2026-12/infrastructure/math-272-1.png)
 
-[Expression 2 on page 272](archive-2026-12/infrastructure/pages-185-276.pdf#page=88)
+![Expression 2 on page 272](archive-2026-12/infrastructure/math-272-2.png)
 
 The opportunity is reducing repeated memory reads, loop overhead and dispatch costs, potentially using matrix-style computation.
 
@@ -8425,7 +8425,7 @@ Refinement C: Retrieval caching requires epoch-aware invalidation
 
 AL4 should key a cache not merely by the query text, but by the complete semantic request and its knowledge epoch.
 
-[Expression 1 on page 273](archive-2026-12/infrastructure/pages-185-276.pdf#page=89)
+![Expression 1 on page 273](archive-2026-12/infrastructure/math-273-1.png)
 
 <!-- Page 274 -->
 
@@ -8860,7 +8860,7 @@ The current bcir/kbcir/cost.py
 
 explicitly defines:
 
-[Expression 1 on page 287](archive-2026-12/infrastructure/pages-277-367.pdf#page=11)
+![Expression 1 on page 287](archive-2026-12/infrastructure/math-287-1.png)
 
 Its dimensions are:
 
@@ -8944,21 +8944,21 @@ This is a genuine hardware-aware optimization mechanism.
 
 But its cost model is still coarse
 
-[Expression 1 on page 290](archive-2026-12/infrastructure/pages-277-367.pdf#page=14)
+![Expression 1 on page 290](archive-2026-12/infrastructure/math-290-1.png)
 
 For a matrix multiplication · , it estimates:
 
-[Expression 2 on page 290](archive-2026-12/infrastructure/pages-277-367.pdf#page=14)
+![Expression 2 on page 290](archive-2026-12/infrastructure/math-290-2.png)
 
 where · is the modeled vector width and · represents an FMA-related throughput factor.
 
-[Expression 3 on page 290](archive-2026-12/infrastructure/pages-277-367.pdf#page=14)
+![Expression 3 on page 290](archive-2026-12/infrastructure/math-290-3.png)
 
 It also estimates traffic associated with reloading A, B and C tiles.
 
 The bottleneck is:
 
-[Expression 4 on page 290](archive-2026-12/infrastructure/pages-277-367.pdf#page=14)
+![Expression 4 on page 290](archive-2026-12/infrastructure/math-290-4.png)
 
 <!-- Page 291 -->
 
@@ -9348,19 +9348,19 @@ The decision is not simply whether packed B makes matrix multiplication faster.
 
 We need:
 
-[Expression 1 on page 301](archive-2026-12/infrastructure/pages-277-367.pdf#page=25)
+![Expression 1 on page 301](archive-2026-12/infrastructure/math-301-1.png)
 
 against
 
-[Expression 2 on page 301](archive-2026-12/infrastructure/pages-277-367.pdf#page=25)
+![Expression 2 on page 301](archive-2026-12/infrastructure/math-301-2.png)
 
 where · is the number of times the packed representation is reused.
 
-[Expression 3 on page 301](archive-2026-12/infrastructure/pages-277-367.pdf#page=25)
+![Expression 3 on page 301](archive-2026-12/infrastructure/math-301-3.png)
 
 Packing is worthwhile when:
 
-[Expression 4 on page 301](archive-2026-12/infrastructure/pages-277-367.pdf#page=25)
+![Expression 4 on page 301](archive-2026-12/infrastructure/math-301-4.png)
 
 subject to memory-capacity and correctness constraints.
 
@@ -9454,13 +9454,13 @@ For a parallel workflow, latency depends on the critical path, overlap and resou
 
 A useful formulation is:
 
-[Expression 1 on page 304](archive-2026-12/infrastructure/pages-277-367.pdf#page=28)
+![Expression 1 on page 304](archive-2026-12/infrastructure/math-304-1.png)
 
 <!-- Page 305 -->
 
 subject to:
 
-[Expression 1 on page 305](archive-2026-12/infrastructure/pages-277-367.pdf#page=29)
+![Expression 1 on page 305](archive-2026-12/infrastructure/math-305-1.png)
 
 This is compatible with BCIR's existing constrained optimization, Pareto objectives and GEM+ schedule model.
 
@@ -10113,7 +10113,7 @@ A local optimization result does not necessarily produce a global performance im
 
 Consider this workflow:
 
-[Expression 1 on page 321](archive-2026-12/infrastructure/pages-277-367.pdf#page=45)
+![Expression 1 on page 321](archive-2026-12/infrastructure/math-321-1.png)
 
 The NVMe optimizer might choose a larger batch size.
 
@@ -10129,7 +10129,7 @@ K_BCIR and GEM+ must evaluate the combined effects.
 
 I recommend keeping the existing twelve-axis cost representation:
 
-[Expression 1 on page 322](archive-2026-12/infrastructure/pages-277-367.pdf#page=46)
+![Expression 1 on page 322](archive-2026-12/infrastructure/math-322-1.png)
 
 The global coordinator then applies workload objectives, including critical-path execution time, peak memory and hard energy limits.
 
@@ -10458,7 +10458,7 @@ Therefore, BCIR can control the AML execution environment in its own kernel, but
 
 ### 4. A particularly useful discovery: ACPICA
 
-[Figure 1 on page 331](archive-2026-12/infrastructure/pages-277-367.pdf#page=55)
+![Figure 1 on page 331](archive-2026-12/infrastructure/figure-331-1.png)
 
 ACPICA
 
@@ -10745,7 +10745,7 @@ And for dynamic power management, let ACPI and other qualified hardware provider
 
 The resulting relationship is:
 
-[Expression 1 on page 340](archive-2026-12/infrastructure/pages-277-367.pdf#page=64)
+![Expression 1 on page 340](archive-2026-12/infrastructure/math-340-1.png)
 
 This gives BCIR the benefit of ACPI's programmable firmware model without coupling the entire operating system to AML or sacrificing compatibility with existing x86 and ARM platforms.
 
@@ -10870,7 +10870,7 @@ BCIR takes a more explicitly layered approach:
 
 <!-- Page 345 -->
 
-[Expression 1 on page 345](archive-2026-12/infrastructure/pages-277-367.pdf#page=69)
+![Expression 1 on page 345](archive-2026-12/infrastructure/math-345-1.png)
 
 The BCIR representation must describe more than tensor computation. It also needs resource ownership, driver effects, device states, firmware interfaces and future IPC operations.
 
@@ -10908,11 +10908,11 @@ BCIR: Verify candidates and optimize constrained costs
 
 BCIR's formulation is broader:
 
-[Expression 1 on page 346](archive-2026-12/infrastructure/pages-277-367.pdf#page=70)
+![Expression 1 on page 346](archive-2026-12/infrastructure/math-346-1.png)
 
 subject to resource budgets:
 
-[Expression 2 on page 346](archive-2026-12/infrastructure/pages-277-367.pdf#page=70)
+![Expression 2 on page 346](archive-2026-12/infrastructure/math-346-2.png)
 
 K_BCIR can reason about memory, execution time, power, thermal constraints, synchronization, reliability, verification and other resources.
 
@@ -10942,7 +10942,7 @@ The combined optimizer I would build
 
 The strongest synthesis is:
 
-[Expression 1 on page 347](archive-2026-12/infrastructure/pages-277-367.pdf#page=71)
+![Expression 1 on page 347](archive-2026-12/infrastructure/math-347-1.png)
 
 The detailed loop:
 
@@ -11018,7 +11018,7 @@ tinygrad's NVMe implementation demonstrates that an AI execution framework can i
 
 This aligns with BCIR's goal of optimizing:
 
-[Expression 1 on page 350](archive-2026-12/infrastructure/pages-277-367.pdf#page=74)
+![Expression 1 on page 350](archive-2026-12/infrastructure/math-350-1.png)
 
 instead of relying on an opaque series of file, page-cache, copy and runtime operations.
 
@@ -11264,7 +11264,7 @@ BCIR has a substantially larger research scope.
 
 That includes the unified AI system we discussed:
 
-[Expression 1 on page 358](archive-2026-12/infrastructure/pages-277-367.pdf#page=82)
+![Expression 1 on page 358](archive-2026-12/infrastructure/math-358-1.png)
 
 Here is where the two could cooperate.
 
@@ -11280,7 +11280,7 @@ Its database would retain the experiment, artifact identities, performance measu
 
 That creates a feedback loop:
 
-[Expression 2 on page 358](archive-2026-12/infrastructure/pages-277-367.pdf#page=82)
+![Expression 2 on page 358](archive-2026-12/infrastructure/math-358-2.png)
 
 tinygrad supplies strong examples of the middle execution and kernel-tuning stages.
 
@@ -11395,7 +11395,7 @@ For every test, record correctness and end-to-end timing as well as isolated ker
 
 For performance, collect:
 
-[Expression 1 on page 362](archive-2026-12/infrastructure/pages-277-367.pdf#page=86)
+![Expression 1 on page 362](archive-2026-12/infrastructure/math-362-1.png)
 
 <!-- Page 363 -->
 
@@ -11516,7 +11516,7 @@ I would not try to make BCIR another tinygrad. I would use tinygrad to close BCI
 
 The strongest research direction is to combine three capabilities:
 
-[Expression 1 on page 367](archive-2026-12/infrastructure/pages-277-367.pdf#page=91)
+![Expression 1 on page 367](archive-2026-12/infrastructure/math-367-1.png)
 
 Then use RuntimeChannel, device-local optimizers, HAM and BCIR's evidence system to bring those decisions onto actual hardware.
 
