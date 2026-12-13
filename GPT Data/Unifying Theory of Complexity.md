@@ -1,8 +1,8 @@
 # Unifying Theory of Complexity
 
 - Source: https://chatgpt.com/c/6a50c9bf-86f4-83ea-8097-19d7f441e1ab
-- Capture date: 2026-10-14
-- Messages captured: 64
+- Original capture date: 2026-10-14
+- Messages captured: 64 in this file, 20 in the [December continuation](UTC-2026-12/README.md), 84 total
 - Capture: all 32 displayed turns, including the full final response and embedded research report.
 - Formatting: original wording retained; equation delimiters adapted for GitHub.
 
@@ -50172,3 +50172,9 @@ And that ties right back to the oldest UTC architecture:
 What we've added now is that after stability and composition emerge, **the whole begins constraining its own parts while the parts continually regenerate the whole**.
 
 That is a new closure layer, and I think it's important enough that we should preserve it explicitly rather than burying it inside CSC.
+
+---
+
+## December 13, 2026 continuation
+
+[Continue with messages 65–84](UTC-2026-12/README.md), from optical moiré lattices to Presto experiments. [Printed pages 667–814](UTC-2026-12/pages-667-814.pdf) preserve the overlap with message 64. [Editorial readings](UTC-2026-12/readings.md) cover 46 clipped passages separately.
