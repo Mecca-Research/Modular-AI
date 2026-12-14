@@ -16,9 +16,11 @@ from mpa_study_common import (
     collect_host_info,
     generate_30bit_primes,
     load_study_library,
+    require_bcir_root,
     save_json,
     struct_to_dict,
 )
+require_bcir_root()
 from bcir.kbcir.mpa import plan_exact_linear_solve
 
 
@@ -97,7 +99,7 @@ def run_mpa2(lib: ctypes.CDLL) -> dict[str, object]:
     # 3. Random Dense n = 8, 12, 16, 20, 24, 28, 32, 40, 48, 64 (crossover map!)
     for n in (8, 12, 16, 20, 24, 28, 32, 40, 48, 64):
         A, b, cond = make_random_dense(n, seed=1000 + n)
-        cases.append(("random_dense", n, A, b, cond, primes_30, n <= 48))
+        cases.append(("random_dense", n, A, b, cond, primes_30, True))
 
     # 4. Sparse Banded n = 16, 24, 32, 48, 64
     for n in (16, 24, 32, 48, 64):
@@ -116,7 +118,7 @@ def run_mpa2(lib: ctypes.CDLL) -> dict[str, object]:
         A_c = (ctypes.c_int64 * (n * n))(*[A[i][j] for i in range(n) for j in range(n)])
         b_c = (ctypes.c_int64 * n)(*b)
         p_c = (ctypes.c_uint32 * len(plist))(*plist)
-        reps = 7 if n <= 16 else (5 if n <= 32 else 3)
+        reps = 7 if n <= 16 else 5
         res = Mpa2Result()
         rc = lib.mpa_study_bench_linalg_mpa2(
             n, A_c, b_c, p_c, len(plist),
@@ -180,25 +182,30 @@ def run_mpa6(lib: ctypes.CDLL) -> dict[str, object]:
         A_c = (ctypes.c_int64 * (n * n))(*[A[i][j] for i in range(n) for j in range(n)])
         b_c = (ctypes.c_int64 * n)(*b)
         p_c = (ctypes.c_uint32 * len(primes_30))(*primes_30)
-        res = Mpa6Result()
-        rc = lib.mpa_study_bench_ham_mpa6(
-            n, A_c, b_c, p_c, len(primes_30),
-            str(ham_file).encode("utf-8"),
-            ctypes.byref(res),
-        )
-        assert rc == 0 and res.all_modes_exact_match == 1 and res.dma_admitted == 1
-        d = struct_to_dict(res)
-        d["arena_vs_unrestricted_mem_ratio"] = res.arena_reuse_peak_bytes / float(max(res.unrestricted_peak_bytes, 1))
-        d["sm_incumbent_vs_unrestricted_ratio"] = res.sm_incumbent_bytes / float(max(res.unrestricted_peak_bytes, 1))
-        d["ham_io_fraction"] = res.ham_io_us / max(res.ham_total_us, 1e-6)
-        d["ham_slowdown_vs_arena"] = res.ham_total_us / max(res.arena_reuse_us, 1e-6)
+        trials: list[dict[str, object]] = []
+        for _ in range(3):
+            res = Mpa6Result()
+            rc = lib.mpa_study_bench_ham_mpa6(
+                n, A_c, b_c, p_c, len(primes_30),
+                str(ham_file).encode("utf-8"),
+                ctypes.byref(res),
+            )
+            assert rc == 0 and res.all_modes_exact_match == 1 and res.dma_admitted == 1
+            trials.append(struct_to_dict(res))
+        trials.sort(key=lambda t: float(t["ham_total_us"]))
+        d = dict(trials[1])  # median trial by total HAM wall-clock latency
+        d["ham_total_us_trials"] = [float(t["ham_total_us"]) for t in trials]
+        d["arena_vs_unrestricted_mem_ratio"] = int(d["arena_reuse_peak_bytes"]) / float(max(int(d["unrestricted_peak_bytes"]), 1))
+        d["sm_incumbent_vs_unrestricted_ratio"] = int(d["sm_incumbent_bytes"]) / float(max(int(d["unrestricted_peak_bytes"]), 1))
+        d["ham_io_fraction"] = float(d["ham_io_us"]) / max(float(d["ham_total_us"]), 1e-6)
+        d["ham_slowdown_vs_arena"] = float(d["ham_total_us"]) / max(float(d["arena_reuse_us"]), 1e-6)
         ham_rows.append(d)
         print(
-            f"[MPA-6] n={n:2d} (P={res.primes_used:2d}): Unres={res.unrestricted_peak_bytes/1024:7.1f}KiB  "
-            f"SM_inc={res.sm_incumbent_bytes/1024:6.1f}KiB (LB={res.sm_lower_bound_bytes/1024:6.1f}KiB)  "
-            f"Arena={res.arena_reuse_peak_bytes/1024:6.1f}KiB ({d['arena_vs_unrestricted_mem_ratio']*100:4.1f}%)  "
-            f"t_arena={res.arena_reuse_us/1000:6.2f}ms  t_HAM={res.ham_total_us/1000:6.2f}ms "
-            f"(IO={d['ham_io_fraction']*100:4.1f}%, O_DIRECT={res.used_o_direct}, DMA_desc={res.dma_desc_count})"
+            f"[MPA-6] n={n:2d} (P={d['primes_used']:2d}): Unres={int(d['unrestricted_peak_bytes'])/1024:7.1f}KiB  "
+            f"SM_inc={int(d['sm_incumbent_bytes'])/1024:6.1f}KiB (LB={int(d['sm_lower_bound_bytes'])/1024:6.1f}KiB)  "
+            f"Arena={int(d['arena_reuse_peak_bytes'])/1024:6.1f}KiB ({d['arena_vs_unrestricted_mem_ratio']*100:4.1f}%)  "
+            f"t_arena={float(d['arena_reuse_us'])/1000:6.2f}ms  t_HAM={float(d['ham_total_us'])/1000:6.2f}ms "
+            f"(IO={d['ham_io_fraction']*100:4.1f}%, O_DIRECT={d['used_o_direct']}, DMA_desc={d['dma_desc_count']})"
         )
 
     ham_file.unlink(missing_ok=True)

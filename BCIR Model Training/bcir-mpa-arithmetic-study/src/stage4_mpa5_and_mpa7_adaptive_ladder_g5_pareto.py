@@ -16,8 +16,10 @@ from mpa_study_common import (
     collect_host_info,
     generate_30bit_primes,
     load_study_library,
+    require_bcir_root,
     save_json,
 )
+require_bcir_root()
 from bcir.kbcir.mpa import (
     PrecisionLadderCandidate,
     evaluate_precision_ladder,
@@ -31,21 +33,6 @@ def make_hilbert_scaled(n: int) -> tuple[list[list[int]], list[int], float]:
     b = [i + 1 if i % 2 == 0 else -(i + 2) for i in range(n)]
     cond = float(np.linalg.cond(np.array(A, dtype=np.float64)))
     return A, b, cond
-
-
-def fp32_lu_forward_err(A: list[list[int]], b: list[int], x_exact: np.ndarray) -> tuple[float, float]:
-    Af = np.array(A, dtype=np.float32)
-    bf = np.array(b, dtype=np.float32)
-    t0 = time.perf_counter()
-    try:
-        xf = np.linalg.solve(Af, bf).astype(np.float64)
-        err = float(np.linalg.norm(xf - x_exact) / max(np.linalg.norm(x_exact), 1e-30))
-        if not math.isfinite(err):
-            err = 1e30
-    except np.linalg.LinAlgError:
-        err = 1e30
-    us = (time.perf_counter() - t0) * 1e6
-    return err, us
 
 
 def run_mpa5(lib: ctypes.CDLL) -> dict[str, object]:
@@ -80,29 +67,24 @@ def run_mpa5(lib: ctypes.CDLL) -> dict[str, object]:
         A_c = (ctypes.c_int64 * (n * n))(*[A[i][j] for i in range(n) for j in range(n)])
         b_c = (ctypes.c_int64 * n)(*b)
         res = Mpa2Result()
-        rc = lib.mpa_study_bench_linalg_mpa2(n, A_c, b_c, p_c, len(primes), 0, 1, 1, 5, ctypes.byref(res))
+        rc = lib.mpa_study_bench_linalg_mpa2(n, A_c, b_c, p_c, len(primes), 0, 1, 1, 7, ctypes.byref(res))
         assert rc == 0 and res.bcir_multimod_ok == 1
-
-        # Exact reference in float64 via high-precision numpy/sympy-free MPFR solve proxy
-        # (use scipy/numpy on well-cond or exact python bareiss for small n<=14)
-        from bcir.kbcir.mpa import bareiss_solve_exact
-        x_ex = np.array([float(v) for v in bareiss_solve_exact(A, b).x], dtype=np.float64)
-        fp32_err, _ = fp32_lu_forward_err(A, b, x_ex)
+        assert res.fp32_lu_us > 0.0 and res.fp64_lu_us > 0.0
 
         def to_frac(v: float) -> Fraction:
             if not math.isfinite(v) or v < 0:
                 return Fraction(10**30)
             return Fraction(v).limit_denominator(10**18)
 
-        # Build the 5 real measured rungs
+        # Build the measured rungs (every latency and error directly measured in C)
         rungs = [
             PrecisionLadderCandidate(
                 "fp32_lu", "binary_float", "fp32", "lu", "fp32", "dense",
-                Fraction(1, 2**23), to_frac(fp32_err), max(res.fp64_lu_us * 0.6, 0.2), n * (n + 1) * 4,
+                Fraction(1, 2**23), to_frac(res.fp32_rel_forward_err), res.fp32_lu_us, n * (n + 1) * 4,
             ),
             PrecisionLadderCandidate(
                 "fp64_lu", "binary_float", "fp64", "lu", "fp64", "dense",
-                Fraction(1, 2**52), to_frac(res.fp64_rel_forward_err), max(res.fp64_lu_us, 0.3), n * (n + 1) * 8,
+                Fraction(1, 2**52), to_frac(res.fp64_rel_forward_err), res.fp64_lu_us, n * (n + 1) * 8,
             ),
             PrecisionLadderCandidate(
                 "arb128_ball", "real_ball", "arb_128", "arb_mat_solve", "arb_128", "blocked",
@@ -144,7 +126,8 @@ def run_mpa5(lib: ctypes.CDLL) -> dict[str, object]:
             "system": name,
             "n": n,
             "cond_fp64": cond,
-            "fp32_err": fp32_err,
+            "fp32_err": res.fp32_rel_forward_err,
+            "fp32_us": res.fp32_lu_us,
             "fp64_err": res.fp64_rel_forward_err,
             "fp64_us": res.fp64_lu_us,
             "mpfr128_err": res.mpfr128_rel_forward_err,

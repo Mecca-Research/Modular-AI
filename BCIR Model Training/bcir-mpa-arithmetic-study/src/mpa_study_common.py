@@ -11,11 +11,53 @@ import subprocess
 import sys
 
 STUDY_ROOT = Path(__file__).resolve().parents[1]
-BCIR_ROOT = Path("/home/antigravity/Mecca-Research/Binary-Correspondence-Intermediate-Representation")
-if str(BCIR_ROOT) not in sys.path:
+REQUIRED_BCIR_REPO = "https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation"
+REQUIRED_BCIR_REVISION = "BCIR PR #843 (branch feat/bcir-mpa-architecture; provides runtime/c/bcir_mpa.c and bcir/kbcir/mpa.py)"
+
+
+def _has_bcir_mpa(path: Path) -> bool:
+    return (path / "runtime" / "c" / "bcir_mpa.c").is_file() and (
+        path / "bcir" / "kbcir" / "mpa.py"
+    ).is_file()
+
+
+def resolve_bcir_root() -> Path | None:
+    """Resolve the BCIR checkout via $BCIR_ROOT or sibling repository auto-discovery."""
+    env_root = os.environ.get("BCIR_ROOT")
+    if env_root:
+        cand = Path(env_root).expanduser().resolve()
+        return cand if _has_bcir_mpa(cand) else None
+    candidates: list[Path] = []
+    # Standard sibling checkout: <parent>/Modular-AI and <parent>/Binary-Correspondence-Intermediate-Representation
+    if len(STUDY_ROOT.parents) >= 3:
+        candidates.append(STUDY_ROOT.parents[2] / "Binary-Correspondence-Intermediate-Representation")
+    candidates.append(Path.cwd() / "Binary-Correspondence-Intermediate-Representation")
+    for cand in candidates:
+        if _has_bcir_mpa(cand):
+            return cand
+    return None
+
+
+def require_bcir_root() -> Path:
+    """Return a validated BCIR checkout path or raise an actionable error."""
+    root = resolve_bcir_root()
+    if root is None:
+        env_val = os.environ.get("BCIR_ROOT", "<unset>")
+        raise RuntimeError(
+            "BCIR-MPA sources (runtime/c/bcir_mpa.c and bcir/kbcir/mpa.py) were not found. "
+            f"BCIR_ROOT={env_val!r}. Set BCIR_ROOT=/path/to/Binary-Correspondence-Intermediate-Representation "
+            f"checked out at {REQUIRED_BCIR_REVISION} ({REQUIRED_BCIR_REPO})."
+        )
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    return root
+
+
+BCIR_ROOT = resolve_bcir_root()
+if BCIR_ROOT is not None and str(BCIR_ROOT) not in sys.path:
     sys.path.insert(0, str(BCIR_ROOT))
 
-LIB_PATH = Path("/tmp/libbcir_mpa_study.so")
+LIB_PATH = Path(os.environ.get("BCIR_MPA_STUDY_LIB", "/tmp/libbcir_mpa_study.so"))
 
 
 class Mpa1Result(ctypes.Structure):
@@ -64,6 +106,7 @@ class Mpa2Result(ctypes.Structure):
         ("flint_multimod_us", ctypes.c_double),
         ("flint_dixon_us", ctypes.c_double),
         ("flint_auto_us", ctypes.c_double),
+        ("fp32_lu_us", ctypes.c_double),
         ("fp64_lu_us", ctypes.c_double),
         ("mpfr128_lu_us", ctypes.c_double),
         ("arb64_us", ctypes.c_double),
@@ -82,6 +125,7 @@ class Mpa2Result(ctypes.Structure):
         ("dixon_steps_used", ctypes.c_uint32),
         ("dixon_arena_peak", ctypes.c_size_t),
         ("bareiss_arena_peak", ctypes.c_size_t),
+        ("fp32_rel_forward_err", ctypes.c_double),
         ("fp64_rel_residual", ctypes.c_double),
         ("fp64_rel_forward_err", ctypes.c_double),
         ("mpfr128_rel_forward_err", ctypes.c_double),
@@ -119,24 +163,25 @@ class Mpa6Result(ctypes.Structure):
 def build_study_library(force: bool = False) -> Path:
     if LIB_PATH.exists() and not force:
         return LIB_PATH
-    c_inc = str(BCIR_ROOT / "runtime" / "c")
-    cpp_inc = str(BCIR_ROOT / "runtime" / "cpp")
+    bcir_root = require_bcir_root()
+    c_inc = str(bcir_root / "runtime" / "c")
+    cpp_inc = str(bcir_root / "runtime" / "cpp")
     cmds = [
         [
             "g++", "-std=c++23", "-O3", "-fPIC", "-I", c_inc, "-I", cpp_inc,
-            "-c", str(BCIR_ROOT / "runtime" / "cpp" / "bcir_static_memory.cpp"),
+            "-c", str(bcir_root / "runtime" / "cpp" / "bcir_static_memory.cpp"),
             "-o", "/tmp/bcir_sm.o",
         ],
         [
             "gcc", "-std=c11", "-O3", "-march=native", "-fPIC", "-Wall", "-Wextra", "-Werror",
             "-I", c_inc, "-I", cpp_inc,
-            "-c", str(BCIR_ROOT / "runtime" / "c" / "bcir_mpa.c"),
+            "-c", str(bcir_root / "runtime" / "c" / "bcir_mpa.c"),
             "-o", "/tmp/bcir_mpa.o",
         ],
         [
             "gcc", "-std=c11", "-O3", "-march=native", "-fPIC", "-Wall", "-Wextra", "-Werror",
             "-I", c_inc, "-I", cpp_inc,
-            "-c", str(BCIR_ROOT / "runtime" / "c" / "bcir_dma.c"),
+            "-c", str(bcir_root / "runtime" / "c" / "bcir_dma.c"),
             "-o", "/tmp/bcir_dma.o",
         ],
         [

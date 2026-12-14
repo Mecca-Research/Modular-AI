@@ -487,8 +487,48 @@ int mpa_study_bench_conv_mpa4(int n, int coeff_scale_bits, int repeats, uint32_t
 }
 
 /* --------------------------------------------------------------------------
- * MPA-2 & MPA-5: Exact Rational vs FP64/MPFR/Arb Linear System Benchmark
+ * MPA-2 & MPA-5: Exact Rational vs FP32/FP64/MPFR/Arb Linear System Benchmark
  * -------------------------------------------------------------------------- */
+static int fp32_lu_solve(uint32_t n, const int64_t *A_in, const int64_t *b_in, float *x_out) {
+    float *M = (float *)malloc((size_t)n * (size_t)(n + 1U) * sizeof(float));
+    if (!M) return -1;
+    for (uint32_t i = 0; i < n; ++i) {
+        for (uint32_t j = 0; j < n; ++j) M[(size_t)i * (n + 1U) + j] = (float)A_in[(size_t)i * n + j];
+        M[(size_t)i * (n + 1U) + n] = (float)b_in[i];
+    }
+    for (uint32_t col = 0; col < n; ++col) {
+        uint32_t piv = col;
+        float best = fabsf(M[(size_t)col * (n + 1U) + col]);
+        for (uint32_t r = col + 1U; r < n; ++r) {
+            float v = fabsf(M[(size_t)r * (n + 1U) + col]);
+            if (v > best) { best = v; piv = r; }
+        }
+        if (best == 0.0f || !isfinite(best)) { free(M); return -2; }
+        if (piv != col) {
+            for (uint32_t c = col; c <= n; ++c) {
+                float t = M[(size_t)col * (n + 1U) + c];
+                M[(size_t)col * (n + 1U) + c] = M[(size_t)piv * (n + 1U) + c];
+                M[(size_t)piv * (n + 1U) + c] = t;
+            }
+        }
+        float pv = M[(size_t)col * (n + 1U) + col];
+        for (uint32_t r = col + 1U; r < n; ++r) {
+            float f = M[(size_t)r * (n + 1U) + col] / pv;
+            for (uint32_t c = col + 1U; c <= n; ++c) {
+                M[(size_t)r * (n + 1U) + c] -= f * M[(size_t)col * (n + 1U) + c];
+            }
+        }
+    }
+    for (int i = (int)n - 1; i >= 0; --i) {
+        float s = M[(size_t)i * (n + 1U) + n];
+        for (uint32_t j = (uint32_t)i + 1U; j < n; ++j) s -= M[(size_t)i * (n + 1U) + j] * x_out[j];
+        x_out[i] = s / M[(size_t)i * (n + 1U) + (uint32_t)i];
+        if (!isfinite(x_out[i])) { free(M); return -3; }
+    }
+    free(M);
+    return 0;
+}
+
 static int fp64_lu_solve(uint32_t n, const int64_t *A_in, const int64_t *b_in, double *x_out) {
     double *M = (double *)malloc((size_t)n * (size_t)(n + 1U) * sizeof(double));
     if (!M) return -1;
@@ -528,14 +568,12 @@ static int fp64_lu_solve(uint32_t n, const int64_t *A_in, const int64_t *b_in, d
     return 0;
 }
 
-static int mpfr_lu_solve(uint32_t n, const int64_t *A_in, const int64_t *b_in, mpfr_prec_t prec, double *x_out_d) {
+static int mpfr_lu_solve(uint32_t n, const int64_t *A_in, const int64_t *b_in, mpfr_prec_t prec, mpfr_t *x_out) {
     size_t cols = (size_t)n + 1U;
     mpfr_t *M = (mpfr_t *)malloc((size_t)n * cols * sizeof(mpfr_t));
-    mpfr_t *X = (mpfr_t *)malloc((size_t)n * sizeof(mpfr_t));
-    if (!M || !X) { free(M); free(X); return -1; }
+    if (!M) return -1;
     for (size_t k = 0; k < (size_t)n * cols; ++k) mpfr_init2(M[k], prec);
     for (uint32_t i = 0; i < n; ++i) {
-        mpfr_init2(X[i], prec);
         for (uint32_t j = 0; j < n; ++j) mpfr_set_sj(M[(size_t)i * cols + j], A_in[(size_t)i * n + j], MPFR_RNDN);
         mpfr_set_sj(M[(size_t)i * cols + n], b_in[i], MPFR_RNDN);
     }
@@ -566,17 +604,15 @@ static int mpfr_lu_solve(uint32_t n, const int64_t *A_in, const int64_t *b_in, m
         for (int i = (int)n - 1; i >= 0; --i) {
             mpfr_set(tmp, M[(size_t)i * cols + n], MPFR_RNDN);
             for (uint32_t j = (uint32_t)i + 1U; j < n; ++j) {
-                mpfr_mul(f, M[(size_t)i * cols + j], X[j], MPFR_RNDN);
+                mpfr_mul(f, M[(size_t)i * cols + j], x_out[j], MPFR_RNDN);
                 mpfr_sub(tmp, tmp, f, MPFR_RNDN);
             }
-            mpfr_div(X[i], tmp, M[(size_t)i * cols + (uint32_t)i], MPFR_RNDN);
-            x_out_d[i] = mpfr_get_d(X[i], MPFR_RNDN);
+            mpfr_div(x_out[i], tmp, M[(size_t)i * cols + (uint32_t)i], MPFR_RNDN);
         }
     }
     mpfr_clear(tmp); mpfr_clear(f); mpfr_clear(a1); mpfr_clear(a2);
     for (size_t k = 0; k < (size_t)n * cols; ++k) mpfr_clear(M[k]);
-    for (uint32_t i = 0; i < n; ++i) mpfr_clear(X[i]);
-    free(M); free(X);
+    free(M);
     return ok;
 }
 
@@ -589,6 +625,7 @@ typedef struct {
     double flint_multimod_us;
     double flint_dixon_us;
     double flint_auto_us;
+    double fp32_lu_us;
     double fp64_lu_us;
     double mpfr128_lu_us;
     double arb64_us;
@@ -607,6 +644,7 @@ typedef struct {
     uint32_t dixon_steps_used;
     size_t dixon_arena_peak;
     size_t bareiss_arena_peak;
+    double fp32_rel_forward_err;
     double fp64_rel_residual;
     double fp64_rel_forward_err;
     double mpfr128_rel_forward_err;
@@ -773,14 +811,40 @@ int mpa_study_bench_linalg_mpa2(uint32_t n, const int64_t *A, const int64_t *b,
         }
     }
 
-    /* 5. FP64 Pivoted LU: Wilkinson backward residual vs true forward error */
+    /* 5a. FP32 Pivoted LU: real measured latency and true forward error */
+    int fp_sub = (n <= 16U) ? 32 : 1;
+    float *x_fp32 = (float *)calloc((size_t)n, sizeof(float));
+    int fp32_rc = fp32_lu_solve(n, A, b, x_fp32);
+    for (int r = 0; r < repeats; ++r) {
+        double t0 = now_us();
+        for (int s = 0; s < fp_sub; ++s) {
+            fp32_lu_solve(n, A, b, x_fp32);
+        }
+        ts[r] = (now_us() - t0) / (double)fp_sub;
+    }
+    res->fp32_lu_us = median_us(ts, repeats);
+    if (fp32_rc == 0) {
+        double err_sq32 = 0.0;
+        for (uint32_t i = 0; i < n; ++i) {
+            double ei = (double)x_fp32[i] - x_exact_d[i];
+            err_sq32 += ei * ei;
+        }
+        double rel32 = (norm_x > 0.0) ? sqrt(err_sq32) / norm_x : sqrt(err_sq32);
+        res->fp32_rel_forward_err = isfinite(rel32) ? rel32 : 1e30;
+    } else {
+        res->fp32_rel_forward_err = 1e30;
+    }
+
+    /* 5b. FP64 Pivoted LU: Wilkinson backward residual vs true forward error */
     double *x_fp64 = (double *)calloc((size_t)n, sizeof(double));
     int fp_rc = fp64_lu_solve(n, A, b, x_fp64);
     if (fp_rc == 0) {
         for (int r = 0; r < repeats; ++r) {
             double t0 = now_us();
-            fp64_lu_solve(n, A, b, x_fp64);
-            ts[r] = now_us() - t0;
+            for (int s = 0; s < fp_sub; ++s) {
+                fp64_lu_solve(n, A, b, x_fp64);
+            }
+            ts[r] = (now_us() - t0) / (double)fp_sub;
         }
         res->fp64_lu_us = median_us(ts, repeats);
         double res_sq = 0.0, err_sq = 0.0, norm_xf = 0.0, norm_A = 0.0;
@@ -802,22 +866,47 @@ int mpa_study_bench_linalg_mpa2(uint32_t n, const int64_t *A, const int64_t *b,
         res->fp64_rel_forward_err = (norm_x > 0.0) ? sqrt(err_sq) / norm_x : sqrt(err_sq);
     }
 
-    /* 6. MPFR 128-bit Pivoted LU */
-    double *x_mpfr = (double *)calloc((size_t)n, sizeof(double));
-    if (mpfr_lu_solve(n, A, b, 128, x_mpfr) == 0) {
-        int m_reps = (n > 32U) ? 1 : repeats;
-        for (int r = 0; r < m_reps; ++r) {
-            double t0 = now_us();
-            mpfr_lu_solve(n, A, b, 128, x_mpfr);
-            ts[r] = now_us() - t0;
+    /* 6. MPFR 128-bit Pivoted LU: compute forward error in 256-bit MPFR BEFORE converting to double */
+    mpfr_t *x_mpfr = (mpfr_t *)malloc((size_t)n * sizeof(mpfr_t));
+    if (x_mpfr) {
+        for (uint32_t i = 0; i < n; ++i) mpfr_init2(x_mpfr[i], 128);
+        if (mpfr_lu_solve(n, A, b, 128, x_mpfr) == 0) {
+            int m_reps = (n > 32U) ? 1 : repeats;
+            for (int r = 0; r < m_reps; ++r) {
+                double t0 = now_us();
+                mpfr_lu_solve(n, A, b, 128, x_mpfr);
+                ts[r] = now_us() - t0;
+            }
+            res->mpfr128_lu_us = median_us(ts, m_reps);
+
+            mpfr_prec_t err_prec = 256;
+            mpfr_t err_sq_m, norm_sq_m, x_ex_m, diff_m, sq_m;
+            mpq_t q_tmp;
+            mpfr_init2(err_sq_m, err_prec); mpfr_set_ui(err_sq_m, 0U, MPFR_RNDN);
+            mpfr_init2(norm_sq_m, err_prec); mpfr_set_ui(norm_sq_m, 0U, MPFR_RNDN);
+            mpfr_init2(x_ex_m, err_prec); mpfr_init2(diff_m, err_prec); mpfr_init2(sq_m, err_prec);
+            mpq_init(q_tmp);
+            for (uint32_t i = 0; i < n; ++i) {
+                fmpq_get_mpq(q_tmp, fmpq_mat_entry(fX_auto, (slong)i, 0));
+                mpfr_set_q(x_ex_m, q_tmp, MPFR_RNDN);
+                mpfr_sub(diff_m, x_mpfr[i], x_ex_m, MPFR_RNDN);
+                mpfr_mul(sq_m, diff_m, diff_m, MPFR_RNDN);
+                mpfr_add(err_sq_m, err_sq_m, sq_m, MPFR_RNDN);
+                mpfr_mul(sq_m, x_ex_m, x_ex_m, MPFR_RNDN);
+                mpfr_add(norm_sq_m, norm_sq_m, sq_m, MPFR_RNDN);
+            }
+            mpfr_sqrt(err_sq_m, err_sq_m, MPFR_RNDN);
+            mpfr_sqrt(norm_sq_m, norm_sq_m, MPFR_RNDN);
+            if (!mpfr_zero_p(norm_sq_m)) {
+                mpfr_div(err_sq_m, err_sq_m, norm_sq_m, MPFR_RNDN);
+            }
+            res->mpfr128_rel_forward_err = mpfr_get_d(err_sq_m, MPFR_RNDN);
+            mpq_clear(q_tmp);
+            mpfr_clear(err_sq_m); mpfr_clear(norm_sq_m);
+            mpfr_clear(x_ex_m); mpfr_clear(diff_m); mpfr_clear(sq_m);
         }
-        res->mpfr128_lu_us = median_us(ts, m_reps);
-        double err_sq = 0.0;
-        for (uint32_t i = 0; i < n; ++i) {
-            double ei = x_mpfr[i] - x_exact_d[i];
-            err_sq += ei * ei;
-        }
-        res->mpfr128_rel_forward_err = (norm_x > 0.0) ? sqrt(err_sq) / norm_x : sqrt(err_sq);
+        for (uint32_t i = 0; i < n; ++i) mpfr_clear(x_mpfr[i]);
+        free(x_mpfr);
     }
 
     /* 7. FLINT/Arb Certified Real Ball arb_mat_solve_lu at prec = 64, 128, 256 */
@@ -860,7 +949,7 @@ int mpa_study_bench_linalg_mpa2(uint32_t n, const int64_t *A, const int64_t *b,
     arb_mat_clear(aA); arb_mat_clear(aB); arb_mat_clear(aX);
     fmpz_mat_clear(fA); fmpz_mat_clear(fB);
     fmpq_mat_clear(fX_auto); fmpq_mat_clear(fX_fflu); fmpq_mat_clear(fX_mm); fmpq_mat_clear(fX_dix);
-    free(x_exact_d); free(x_fp64); free(x_mpfr);
+    free(x_exact_d); free(x_fp32); free(x_fp64);
     free(xn); free(xd); free(out_limbs); free(ts); free(arena_buf);
     return 0;
 }
@@ -868,6 +957,41 @@ int mpa_study_bench_linalg_mpa2(uint32_t n, const int64_t *A, const int64_t *b,
 /* --------------------------------------------------------------------------
  * MPA-6: Memory-Aware & HAM-Tiered Elimination (bcir_static_memory + bcir_dma + O_DIRECT)
  * -------------------------------------------------------------------------- */
+static uint32_t i64_mod_u32_local(int64_t v, uint32_t p) {
+    int64_t r = v % (int64_t)p;
+    return (uint32_t)(r < 0 ? r + (int64_t)p : r);
+}
+
+static int pwrite_all(int fd, const void *buf, size_t len, off_t off) {
+    const uint8_t *p = (const uint8_t *)buf;
+    size_t done = 0U;
+    while (done < len) {
+        ssize_t w = pwrite(fd, p + done, len - done, off + (off_t)done);
+        if (w < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        if (w == 0) return -1;
+        done += (size_t)w;
+    }
+    return 0;
+}
+
+static int pread_all(int fd, void *buf, size_t len, off_t off) {
+    uint8_t *p = (uint8_t *)buf;
+    size_t done = 0U;
+    while (done < len) {
+        ssize_t r = pread(fd, p + done, len - done, off + (off_t)done);
+        if (r < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        if (r == 0) return -1; /* unexpected EOF */
+        done += (size_t)r;
+    }
+    return 0;
+}
+
 typedef struct {
     int n;
     int primes_used;
@@ -1013,7 +1137,7 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
     /* Add arena scratch of the last prime + CRT state */
     res->unrestricted_peak_bytes = unres_bytes + (size_t)crt_bytes + (size_t)n * (size_t)n * sizeof(uint32_t);
 
-    /* 4. Mode C: HAM O_DIRECT streamed staging (write aligned prime matrix + read back + checkpoint CRT) */
+    /* 4. Mode C: HAM O_DIRECT streamed staging + full CRT + Farey reconstruction + exact A*x==b verify + checkpoint */
     size_t io_buf_sz = aligned_slot;
     void *io_buf = NULL;
     if (posix_memalign(&io_buf, 4096U, io_buf_sz) != 0) io_buf = NULL;
@@ -1029,58 +1153,236 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
     size_t total_io = 0U;
     size_t ckpt_bytes = 0U;
     int ham_match = 1;
+    int ham_solved = 0;
+    size_t ham_used = 0U;
+    size_t ham_slots_written = 0U;
     if (fd >= 0 && io_buf) {
         uint32_t *bm_s = (uint32_t *)malloc((size_t)n * sizeof(uint32_t));
         uint32_t *xm_s = (uint32_t *)malloc((size_t)n * sizeof(uint32_t));
-        size_t ham_arena_cap = (size_t)n * (size_t)(n + 2U) * sizeof(uint32_t) * 2U + 65536U;
+        size_t ham_arena_cap = 64U * 1024U * 1024U;
         uint8_t *ham_abuf = (uint8_t *)malloc(ham_arena_cap);
-        for (size_t k = 0; k < got_p; ++k) {
-            uint32_t p = used_p[k];
-            double tc0 = now_us();
-            memset(io_buf, 0, io_buf_sz);
-            uint32_t *Am = (uint32_t *)io_buf;
+        bcir_mpa_bigint_t *ham_n = (bcir_mpa_bigint_t *)malloc((size_t)n * sizeof(bcir_mpa_bigint_t));
+        bcir_mpa_bigint_t *ham_d = (bcir_mpa_bigint_t *)malloc((size_t)n * sizeof(bcir_mpa_bigint_t));
+        uint32_t *ham_out_limbs = (uint32_t *)malloc(2U * (size_t)n * limb_cap * sizeof(uint32_t));
+        if (!bm_s || !xm_s || !ham_abuf || !ham_n || !ham_d || !ham_out_limbs) {
+            ham_match = 0;
+        } else {
             for (uint32_t i = 0; i < n; ++i) {
-                int64_t bv = b[i] % (int64_t)p;
-                bm_s[i] = (uint32_t)(bv < 0 ? bv + (int64_t)p : bv);
-                for (uint32_t j = 0; j < n; ++j) {
-                    int64_t av = A[(size_t)i * n + j] % (int64_t)p;
-                    Am[(size_t)i * n + j] = (uint32_t)(av < 0 ? av + (int64_t)p : av);
+                bcir_mpa_bi_init(&ham_n[i], ham_out_limbs + (2U * (size_t)i) * limb_cap, limb_cap);
+                bcir_mpa_bi_init(&ham_d[i], ham_out_limbs + (2U * (size_t)i + 1U) * limb_cap, limb_cap);
+            }
+            bcir_mpa_arena_t ham_arena;
+            bcir_mpa_arena_init(&ham_arena, ham_abuf, ham_arena_cap);
+
+            /* Allocate persistent CRT accumulators (R_ham[n], M_ham, tmp_ham, k_ham) in ham_arena */
+            size_t max_cap = n_primes + 4U;
+            bcir_mpa_bigint_t *R_ham = (bcir_mpa_bigint_t *)bcir_mpa_arena_alloc(
+                &ham_arena, (size_t)n * sizeof(bcir_mpa_bigint_t), 8U);
+            bcir_mpa_bigint_t M_ham, tmp_ham, k_ham;
+            int init_ok = (R_ham != NULL) &&
+                (bcir_mpa_bi_alloc(&M_ham, max_cap, &ham_arena) == BCIR_MPA_OK) &&
+                (bcir_mpa_bi_alloc(&tmp_ham, max_cap + 2U, &ham_arena) == BCIR_MPA_OK) &&
+                (bcir_mpa_bi_alloc(&k_ham, 2U, &ham_arena) == BCIR_MPA_OK);
+            for (uint32_t i = 0; init_ok && i < n; ++i) {
+                if (bcir_mpa_bi_alloc(&R_ham[i], max_cap + 2U, &ham_arena) != BCIR_MPA_OK) {
+                    init_ok = 0;
+                } else {
+                    bcir_mpa_bi_zero(&R_ham[i]);
                 }
             }
-            comp_us += (now_us() - tc0);
-
-            /* Stage prime matrix out to HAM and read back into single DRAM tile */
-            double ti0 = now_us();
-            off_t off = (off_t)(k * io_buf_sz);
-            ssize_t w = pwrite(fd, io_buf, io_buf_sz, off);
-            ssize_t r = pread(fd, io_buf, io_buf_sz, off);
-            io_us += (now_us() - ti0);
-            if (w > 0) total_io += (size_t)w;
-            if (r > 0) total_io += (size_t)r;
-
-            tc0 = now_us();
-            uint32_t detm = 0U;
-            bcir_mpa_arena_init(&arena, ham_abuf, ham_arena_cap);
-            int r_lu = bcir_mpa_mod_lu_solve_u32(n, (const uint32_t *)io_buf, bm_s, p, xm_s, &detm, &arena);
-            comp_us += (now_us() - tc0);
-            if (r_lu != BCIR_MPA_OK || memcmp(xm_s, all_xmod[k], (size_t)n * sizeof(uint32_t)) != 0) {
+            if (!init_ok) {
                 ham_match = 0;
+            } else {
+                (void)bcir_mpa_bi_set_u64(&M_ham, 1ULL);
+                for (size_t pi = 0; pi < n_primes; ++pi) {
+                    uint32_t p = primes[pi];
+                    if (p < 2U || p >= (1U << 30)) continue;
+
+                    double tc0 = now_us();
+                    memset(io_buf, 0, io_buf_sz);
+                    uint32_t *Am = (uint32_t *)io_buf;
+                    for (uint32_t i = 0; i < n; ++i) {
+                        bm_s[i] = i64_mod_u32_local(b[i], p);
+                        for (uint32_t j = 0; j < n; ++j) {
+                            Am[(size_t)i * n + j] = i64_mod_u32_local(A[(size_t)i * n + j], p);
+                        }
+                    }
+                    comp_us += (now_us() - tc0);
+
+                    /* Stage prime matrix out to HAM, poison DRAM tile, and read entire slot back */
+                    off_t off = (off_t)(ham_slots_written * io_buf_sz);
+                    double ti0 = now_us();
+                    int w_rc = pwrite_all(fd, io_buf, io_buf_sz, off);
+                    io_us += (now_us() - ti0);
+                    if (w_rc != 0) {
+                        ham_match = 0;
+                        break;
+                    }
+                    total_io += io_buf_sz;
+                    ham_slots_written += 1U;
+
+                    /* Poison io_buf so any failed/short read cannot silently reuse pre-write data */
+                    memset(io_buf, 0xA5, io_buf_sz);
+
+                    ti0 = now_us();
+                    int r_rc = pread_all(fd, io_buf, io_buf_sz, off);
+                    io_us += (now_us() - ti0);
+                    if (r_rc != 0) {
+                        ham_match = 0;
+                        break;
+                    }
+                    total_io += io_buf_sz;
+
+                    tc0 = now_us();
+                    uint32_t detm = 0U;
+                    size_t pmark = bcir_mpa_arena_mark(&ham_arena);
+                    int r_lu = bcir_mpa_mod_lu_solve_u32(
+                        n, (const uint32_t *)io_buf, bm_s, p, xm_s, &detm, &ham_arena);
+                    bcir_mpa_arena_reset(&ham_arena, pmark);
+                    if (r_lu == BCIR_MPA_ERR_SINGULAR) {
+                        comp_us += (now_us() - tc0);
+                        continue;
+                    }
+                    if (r_lu != BCIR_MPA_OK) {
+                        comp_us += (now_us() - tc0);
+                        ham_match = 0;
+                        break;
+                    }
+
+                    /* Garner CRT accumulation in HAM mode (matching bcir_mpa_solve_multimodular_exact) */
+                    if (ham_used == 0U) {
+                        for (uint32_t i = 0; i < n; ++i) {
+                            (void)bcir_mpa_bi_set_u64(&R_ham[i], (uint64_t)xm_s[i]);
+                        }
+                        (void)bcir_mpa_bi_set_u64(&M_ham, (uint64_t)p);
+                    } else {
+                        uint32_t m_mod_p = bcir_mpa_bi_mod_u32(&M_ham, p);
+                        uint32_t inv_m = 0U;
+                        if (bcir_mpa_mod_inv(m_mod_p, p, &inv_m) != BCIR_MPA_OK) {
+                            comp_us += (now_us() - tc0);
+                            continue;
+                        }
+                        int crt_ok = 1;
+                        for (uint32_t i = 0; i < n; ++i) {
+                            uint32_t r_mod_p = bcir_mpa_bi_mod_u32(&R_ham[i], p);
+                            uint32_t diff = xm_s[i] >= r_mod_p ? (xm_s[i] - r_mod_p)
+                                                               : (xm_s[i] + p - r_mod_p);
+                            uint32_t ki = (uint32_t)(((uint64_t)diff * (uint64_t)inv_m) % (uint64_t)p);
+                            if (ki != 0U) {
+                                (void)bcir_mpa_bi_set_u64(&k_ham, (uint64_t)ki);
+                                if (bcir_mpa_bi_mul(&M_ham, &k_ham, &tmp_ham) != BCIR_MPA_OK ||
+                                    bcir_mpa_bi_add(&R_ham[i], &tmp_ham, &R_ham[i]) != BCIR_MPA_OK) {
+                                    crt_ok = 0;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!crt_ok || bcir_mpa_bi_mul_u32_add(&M_ham, p, 0U) != BCIR_MPA_OK) {
+                            comp_us += (now_us() - tc0);
+                            ham_match = 0;
+                            break;
+                        }
+                    }
+
+                    /* Cross-check modular residue against Mode A (unrestricted) */
+                    if (ham_used < got_p &&
+                        (p != used_p[ham_used] ||
+                         memcmp(xm_s, all_xmod[ham_used], (size_t)n * sizeof(uint32_t)) != 0)) {
+                        ham_match = 0;
+                    }
+                    ham_used += 1U;
+
+                    /* Periodic Farey rational reconstruction + exact A*x == b verification */
+                    if (ham_used <= 4U || (ham_used % 4U) == 0U || pi + 1U == n_primes) {
+                        size_t vmark = bcir_mpa_arena_mark(&ham_arena);
+                        int all_rec = 1;
+                        for (uint32_t i = 0; i < n; ++i) {
+                            if (bcir_mpa_bi_farey_reconstruct(&R_ham[i], &M_ham, &ham_n[i], &ham_d[i], &ham_arena) !=
+                                BCIR_MPA_OK) {
+                                all_rec = 0;
+                                break;
+                            }
+                        }
+                        if (all_rec &&
+                            bcir_mpa_verify_rational_solution(n, A, b, ham_n, ham_d, &ham_arena) == BCIR_MPA_OK) {
+                            bcir_mpa_arena_reset(&ham_arena, vmark);
+                            comp_us += (now_us() - tc0);
+                            ham_solved = 1;
+                            break;
+                        }
+                        bcir_mpa_arena_reset(&ham_arena, vmark);
+                    }
+                    comp_us += (now_us() - tc0);
+                }
+
+                /* Verify HAM's own reconstructed rational solution matches Mode B exact reference limb-for-limb */
+                if (!ham_solved || ham_used != P) {
+                    ham_match = 0;
+                } else {
+                    for (uint32_t i = 0; i < n; ++i) {
+                        if (bcir_mpa_bi_cmp(&ham_n[i], &ref_n[i]) != 0 ||
+                            bcir_mpa_bi_cmp(&ham_d[i], &ref_d[i]) != 0) {
+                            ham_match = 0;
+                            break;
+                        }
+                    }
+                }
+
+                /* Serialize HAM's own reconstructed rational certificate (ham_n, ham_d) and commit to HAM */
+                if (ham_match) {
+                    size_t payload_bytes = sizeof(uint32_t);
+                    for (uint32_t i = 0; i < n; ++i) {
+                        payload_bytes += 2U * sizeof(int32_t) + 2U * sizeof(uint32_t) +
+                                         (ham_n[i].len + ham_d[i].len) * sizeof(uint32_t);
+                    }
+                    size_t min_ck = (size_t)cert_bytes > payload_bytes ? (size_t)cert_bytes : payload_bytes;
+                    size_t ck_sz = ((min_ck + 4095U) / 4096U) * 4096U;
+                    void *ck_buf = NULL;
+                    if (posix_memalign(&ck_buf, 4096U, ck_sz) == 0 && ck_buf) {
+                        double tc0 = now_us();
+                        memset(ck_buf, 0, ck_sz);
+                        uint8_t *dst = (uint8_t *)ck_buf;
+                        memcpy(dst, &n, sizeof(uint32_t));
+                        dst += sizeof(uint32_t);
+                        for (uint32_t i = 0; i < n; ++i) {
+                            int32_t sn = (int32_t)ham_n[i].sign;
+                            uint32_t ln = (uint32_t)ham_n[i].len;
+                            int32_t sd = (int32_t)ham_d[i].sign;
+                            uint32_t ld = (uint32_t)ham_d[i].len;
+                            memcpy(dst, &sn, sizeof(sn)); dst += sizeof(sn);
+                            memcpy(dst, &ln, sizeof(ln)); dst += sizeof(ln);
+                            if (ln > 0U) {
+                                memcpy(dst, ham_n[i].limbs, (size_t)ln * sizeof(uint32_t));
+                                dst += (size_t)ln * sizeof(uint32_t);
+                            }
+                            memcpy(dst, &sd, sizeof(sd)); dst += sizeof(sd);
+                            memcpy(dst, &ld, sizeof(ld)); dst += sizeof(ld);
+                            if (ld > 0U) {
+                                memcpy(dst, ham_d[i].limbs, (size_t)ld * sizeof(uint32_t));
+                                dst += (size_t)ld * sizeof(uint32_t);
+                            }
+                        }
+                        comp_us += (now_us() - tc0);
+
+                        double ti0 = now_us();
+                        int cw_rc = pwrite_all(fd, ck_buf, ck_sz, (off_t)(ham_slots_written * io_buf_sz));
+                        io_us += (now_us() - ti0);
+                        if (cw_rc == 0) {
+                            total_io += ck_sz;
+                            ckpt_bytes = ck_sz;
+                        } else {
+                            ham_match = 0;
+                        }
+                        free(ck_buf);
+                    } else {
+                        ham_match = 0;
+                    }
+                }
             }
+            res->ham_dram_peak_bytes = io_buf_sz + ham_arena.peak + 2U * (size_t)n * sizeof(uint32_t);
         }
-        /* Write final CRT checkpoint block (4096-aligned) */
-        size_t ck_sz = (((size_t)cert_bytes + 4095U) / 4096U) * 4096U;
-        void *ck_buf = NULL;
-        if (posix_memalign(&ck_buf, 4096U, ck_sz) == 0 && ck_buf) {
-            memset(ck_buf, 0, ck_sz);
-            memcpy(ck_buf, ref_limbs, (size_t)n * sizeof(uint32_t));
-            double ti0 = now_us();
-            ssize_t w = pwrite(fd, ck_buf, ck_sz, (off_t)(got_p * io_buf_sz));
-            io_us += (now_us() - ti0);
-            if (w > 0) { total_io += (size_t)w; ckpt_bytes = (size_t)w; }
-            free(ck_buf);
-        }
-        res->ham_dram_peak_bytes = io_buf_sz + ham_arena_cap + (size_t)crt_bytes;
         free(bm_s); free(xm_s); free(ham_abuf);
+        free(ham_n); free(ham_d); free(ham_out_limbs);
         close(fd);
         unlink(ham_backing_path);
     } else {
@@ -1091,7 +1393,7 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
     res->ham_total_us = io_us + comp_us;
     res->ham_total_io_bytes = total_io;
     res->ham_checkpoint_bytes = ckpt_bytes;
-    res->all_modes_exact_match = ham_match && (got_p == P);
+    res->all_modes_exact_match = ham_match && ham_solved && (got_p == P) && (ham_used == P);
 
     free(io_buf);
     for (size_t k = 0; k < got_p; ++k) { free(all_Amod[k]); free(all_bmod[k]); free(all_xmod[k]); }

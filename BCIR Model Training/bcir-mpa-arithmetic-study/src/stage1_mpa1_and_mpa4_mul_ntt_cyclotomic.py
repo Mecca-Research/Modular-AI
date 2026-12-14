@@ -14,9 +14,11 @@ from mpa_study_common import (
     STUDY_ROOT,
     collect_host_info,
     load_study_library,
+    require_bcir_root,
     save_json,
     struct_to_dict,
 )
+require_bcir_root()
 from bcir.kbcir.mpa import (
     CyclotomicElement,
     NTT_P1,

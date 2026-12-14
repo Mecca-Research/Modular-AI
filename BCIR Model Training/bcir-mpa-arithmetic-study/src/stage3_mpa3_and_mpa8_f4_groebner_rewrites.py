@@ -15,8 +15,10 @@ from mpa_study_common import (
     STUDY_ROOT,
     collect_host_info,
     load_study_library,
+    require_bcir_root,
     save_json,
 )
+require_bcir_root()
 from bcir.kbcir.mpa import (
     DEFAULT_MODULAR_PRIMES,
     Poly,
@@ -162,7 +164,7 @@ def f4_modp_with_c11_rref(
             zeros += batch_sp - added
 
     reduced = tuple(_autoreduce_basis(basis))
-    ok = verify_groebner_ideal_equivalence(generators, reduced)
+    ok = verify_groebner_ideal_equivalence(generators, reduced, _reverse_by_construction=True)
     if not ok and use_f5_signature:
         return f4_modp_with_c11_rref(lib, generators, prime, use_f5_signature=False)
     return {
@@ -191,6 +193,8 @@ def modular_f4_c11_exact(lib: ctypes.CDLL, generators: list[Poly], *, use_f5: bo
         try:
             mg = [g.mod(p) for g in generators]
         except ModularSingularError:
+            continue
+        if any(m.is_zero() or m.lm() != g.lm() for g, m in zip(generators, mg)):
             continue
         r = f4_modp_with_c11_rref(lib, mg, p, use_f5_signature=use_f5)
         tot_sp += r["spairs"]
@@ -445,6 +449,18 @@ def eval_poly_at(p: Poly, vals: list[float]) -> float:
     return acc
 
 
+def eval_poly_at_fp32(p: Poly, vals: list[np.float32]) -> np.float32:
+    """Evaluate polynomial strictly in IEEE-754 binary32 at every intermediate operation."""
+    acc = np.float32(0.0)
+    for mon, coeff in p.terms.items():
+        term = np.float32(float(coeff))
+        for v, e in zip(vals, mon):
+            for _ in range(e):
+                term = np.float32(term * v)
+        acc = np.float32(acc + term)
+    return acc
+
+
 def run_mpa8() -> dict[str, object]:
     """MPA-8: 10 valid + 8 subtle invalid compiler/algebraic rewrites (numerical vs exact Gröbner)."""
     x, y, z, w, a, b = sp.symbols("x y z w a b")
@@ -515,7 +531,7 @@ def run_mpa8() -> dict[str, object]:
         if grid_pass and not expected_valid:
             grid_false_cert += 1
 
-        # 3. Random continuous FP32 (tol=1e-5) and FP64 (tol=1e-10) numerical testing on variety
+        # 3. Random continuous FP32 (tol=1e-5, true binary32 intermediates) and FP64 (tol=1e-10) testing on variety
         fp32_pass = True
         fp64_pass = True
         for _ in range(16):
@@ -532,8 +548,8 @@ def run_mpa8() -> dict[str, object]:
             else:
                 pt = [float(v) for v in rng.uniform(-1.0, 1.0, size=len(syms))]
             val64 = abs(eval_poly_at(diff_p, pt))
-            val32 = abs(float(np.float32(eval_poly_at(lhs_p, [float(np.float32(u)) for u in pt])) -
-                              np.float32(eval_poly_at(rhs_p, [float(np.float32(u)) for u in pt]))))
+            pt32 = [np.float32(u) for u in pt]
+            val32 = abs(float(np.float32(eval_poly_at_fp32(lhs_p, pt32) - eval_poly_at_fp32(rhs_p, pt32))))
             if val32 > 1e-5:
                 fp32_pass = False
             if val64 > 1e-10:

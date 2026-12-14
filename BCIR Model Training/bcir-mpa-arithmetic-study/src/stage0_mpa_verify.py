@@ -13,7 +13,6 @@ import sys
 import sympy as sp
 
 from mpa_study_common import (
-    BCIR_ROOT,
     Mpa1Result,
     Mpa2Result,
     STUDY_ROOT,
@@ -21,8 +20,10 @@ from mpa_study_common import (
     collect_host_info,
     generate_30bit_primes,
     load_study_library,
+    require_bcir_root,
     save_json,
 )
+BCIR_ROOT = require_bcir_root()
 from bcir.kbcir.mpa import (
     CyclotomicElement,
     Poly,
@@ -92,6 +93,8 @@ def main() -> None:
     r2 = Mpa2Result()
     assert lib.mpa_study_bench_linalg_mpa2(n, A_c, b_c, p_c, len(primes), 1, 1, 1, 3, ctypes.byref(r2)) == 0
     assert r2.bcir_bareiss_ok == 1 and r2.bcir_multimod_ok == 1 and r2.bcir_dixon_ok == 1
+    assert r2.fp32_lu_us > 0.0 and r2.fp64_lu_us > 0.0
+    assert 0.0 < r2.mpfr128_rel_forward_err < 1e-24, f"unexpected MPFR128 Hilbert-8 err: {r2.mpfr128_rel_forward_err}"
 
     # 4. Differential check: Cyclic-3 Gröbner basis BCIR Modular F4 == SymPy groebner
     x, y, z = sp.symbols("x y z")
