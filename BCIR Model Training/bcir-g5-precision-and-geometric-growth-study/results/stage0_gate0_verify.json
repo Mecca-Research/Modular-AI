@@ -1,7 +1,7 @@
 {
   "stage": "stage0_gate0_verify",
   "host": {
-    "timestamp_utc": "2026-12-08T04:20:13Z",
+    "timestamp_utc": "2026-12-14T02:16:36Z",
     "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
     "python": "3.12.3",
     "numpy": "1.26.4",
@@ -14,9 +14,9 @@
     "has_avx512": false,
     "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "clang23_version": "clang version 23.1.6 (https://github.com/conda-forge/clangdev-feedstock 2607ad814147f37fdd84f5bb58ac45576da1a85b)",
-    "bcir_git_head": "3cd97a584268b8d150da56262cf232973d610aa3",
-    "modular_ai_git_head": "72e57b09c846410fe41dae5aed0059a8cf6c2230",
-    "max_rss_mib": 32.91
+    "bcir_git_head": "4b74a7e07bdba9e2aced899fe8c86931fa8ffc30",
+    "modular_ai_git_head": "305ca30bbca2401d3b52298bf6ad545c95389578",
+    "max_rss_mib": 35.88
   },
   "gcc13_build_ok": true,
   "posit32_selftest_rc": 0,

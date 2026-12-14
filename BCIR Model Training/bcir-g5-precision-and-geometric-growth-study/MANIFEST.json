@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 10375,
-      "sha256": "2e191aa90061ed180d6a7f2d7a908a912aaa7c68c58eaabdeec909e9beaa11e1"
+      "bytes": 10896,
+      "sha256": "15018ae76d6f659aa81d01f3489117f72efe77a7c44c747c54cc89164ed70f5c"
     },
     {
       "path": "figures/fig01_g5_small_graphs_and_accumulators.png",
@@ -24,13 +24,13 @@
     },
     {
       "path": "figures/fig04_n3_outlier_shared_exp_real_kv.png",
-      "bytes": 267687,
-      "sha256": "b128aae5a733192a3578922adfae89fb28cc93913c121e3758eec958eefc63f0"
+      "bytes": 268806,
+      "sha256": "817e324e1d779c891a7a79d171560872fb4daa295968d945bfe016d3a31f1ec0"
     },
     {
       "path": "figures/fig05_n4_quire_kulisch_and_tile_crossover.png",
-      "bytes": 391457,
-      "sha256": "c34dae108a56542b8839e857d19fcb404d352b5f595746181db13432e59c6abd"
+      "bytes": 399367,
+      "sha256": "fb4a8633d35c6fcc70bd2273e185e2ce8643d769de0467965006f66134a27303"
     },
     {
       "path": "figures/fig06_g1_g2_geometric_topologies.png",
@@ -50,7 +50,7 @@
     {
       "path": "results/stage0_gate0_verify.json",
       "bytes": 7879,
-      "sha256": "8d266fa1bc31627500ca132a5f4f1f8d36ce91314d3a60ba4e808063a639209b"
+      "sha256": "4ead9bbede2d3590d73eb8ef0794fe543303004b3becc69242307f5b14b7abd6"
     },
     {
       "path": "results/stage1_g5_graph_precision_and_bcir_layer.json",
@@ -59,8 +59,8 @@
     },
     {
       "path": "results/stage2_streaming_ode_outliers_fallbacks.json",
-      "bytes": 91550,
-      "sha256": "964fecd1e3f9b8bda523f1e24b9e94360f141f2f7ed29b9feb7f25b8beb6f7e7"
+      "bytes": 91396,
+      "sha256": "ded5434f7e122e7e52e82b4c411581df59a2a42bbd1265da31f9c9109c9296ec"
     },
     {
       "path": "results/stage3_geometric_growth_g2_g3_g4.json",
@@ -149,8 +149,8 @@
     },
     {
       "path": "src/bcir_g5_geo_engine.c",
-      "bytes": 87946,
-      "sha256": "a526d940df9973973654cbaee048f15c2f3b67b94914da3c7681bdef7da6afe0"
+      "bytes": 92300,
+      "sha256": "7b484fb23a56d28b70227d718476a686f4bc224a59d676cbfa3445a774feb57f"
     },
     {
       "path": "src/bcir_g5_geo_engine.h",
@@ -189,8 +189,8 @@
     },
     {
       "path": "src/stage5_figures_and_manifest.py",
-      "bytes": 25246,
-      "sha256": "7859326181ccd760dfd0e65c7e9e7fed7676bd114a280d8f3c4564eae6da73a9"
+      "bytes": 25542,
+      "sha256": "faf55a49d87bebf94f6bcc2d61205a8ac90da228028171e6688106b8bf326f93"
     }
   ]
 }

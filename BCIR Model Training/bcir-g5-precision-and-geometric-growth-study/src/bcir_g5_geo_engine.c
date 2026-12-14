@@ -283,7 +283,7 @@ static posit32_t posit32_from_f64(double x) {
     /* Regime encoding: if k >= 0 -> (k+1) ones then 0; if k < 0 -> (-k) zeros then 1 */
     uint32_t reg_len = (uint32_t)(k >= 0 ? (k + 2) : (-k + 1));
     uint64_t reg_bits = (k >= 0) ? ((((uint64_t)1u << (k + 1)) - 1u) << 1) : 1u;
-    if (reg_len >= 31u) {
+    if (reg_len > 31u) {
         uint32_t u = (k >= 0) ? 0x7FFFFFFFu : 0x00000001u;
         return s ? (0u - u) : u;
     }
@@ -305,7 +305,14 @@ static posit32_t posit32_from_f64(double x) {
         if (payload > 0x7FFFFFFFu) payload = 0x7FFFFFFFu;
         u = (uint32_t)payload;
     } else {
-        u = (uint32_t)reg_bits;
+        /* rem == 0 (reg_len == 31): representable regime-only values 0x7FFFFFFE (2^116)
+         * and 0x00000001 (2^-120). Round to nearest even at geometric midpoint 2^(4k+2). */
+        uint64_t payload = reg_bits;
+        int round_bit = (es_val >> 1) & 1;
+        int sticky = ((es_val & 1) != 0) || (frac_d > 0.0);
+        if (round_bit && (sticky || (payload & 1u))) payload += 1u;
+        if (payload > 0x7FFFFFFFu) payload = 0x7FFFFFFFu;
+        u = (uint32_t)payload;
     }
     return s ? (0u - u) : u;
 }
@@ -404,42 +411,22 @@ static double quire32_to_f64(const quire32_t *q) {
     return neg ? -val : val;
 }
 
-int bcir_g5_posit32_selftest(void) {
-    const double vals[9] = {0.0, 1.0, -1.0, 0.5, -2.25, 3.14159265, -1e-10, 1e10, 1e20};
-    /* Exact Posit(32, es=2) tapered relative precision bounds:
-     * near 1.0 (fbits=27) <= 2^-28; at 1e+-10 (fbits=19) <= 2^-20; at 1e20 (fbits=11) <= 2^-12 */
-    const double tols[9] = {0.0, 1e-15, 1e-15, 1e-15, 1e-15, 5e-9, 1.5e-6, 1.5e-6, 3e-4};
-    for (int i = 0; i < 9; ++i) {
-        posit32_t p = posit32_from_f64(vals[i]);
-        double r = posit32_to_f64(p);
-        double err = (vals[i] == 0.0) ? fabs(r) : fabs(r - vals[i]) / fabs(vals[i]);
-        if (err > tols[i]) return -(i + 1);
-    }
-    /* Exact Quire cancellation test: 1e12 * 1 + 1 * 1 - 1e12 * 1 == 1.0 */
-    quire32_t q;
-    quire32_zero(&q);
-    posit32_t p_big = posit32_from_f64(1e12);
-    posit32_t p_nbig = posit32_from_f64(-1e12);
-    posit32_t p_one = posit32_from_f64(1.0);
-    quire32_fma(&q, p_big, p_one);
-    quire32_fma(&q, p_one, p_one);
-    quire32_fma(&q, p_nbig, p_one);
-    double qr = quire32_to_f64(&q);
-    if (fabs(qr - 1.0) > 1e-12) return -100;
-
-    /* Exact Kulisch cancellation test: 1e12f * 1 + 1 * 1 - 1e12f * 1 == 1.0 */
-    kulisch_acc_t ka;
-    kulisch_zero(&ka);
-    kulisch_fma_f32(&ka, 1e12f, 1.0f);
-    kulisch_fma_f32(&ka, 1.0f, 1.0f);
-    kulisch_fma_f32(&ka, -1e12f, 1.0f);
-    if (fabs(kulisch_to_f64(&ka) - 1.0) > 1e-12) return -101;
-    return 0;
-}
-
 /* ============================================================================
  * 3. OCP MX v1.0 Block-32 Quantizers (E8M0 Shared Exponent)
  * ============================================================================*/
+static inline int ocp_mx_shared_exp(float max_abs, int elem_max_exp) {
+    if (max_abs <= 0.0f || !isfinite(max_abs)) {
+        return -127;
+    }
+    int e;
+    (void)frexpf(max_abs, &e);
+    int largest_pow2 = e - 1; /* floor(log2(max_abs)) */
+    int shared = largest_pow2 - elem_max_exp;
+    if (shared < -127) shared = -127;
+    if (shared > 127) shared = 127;
+    return shared;
+}
+
 static inline float quant_elem_mxfp8_e4m3(float v) {
     if (v == 0.0f) return 0.0f;
     float av = fabsf(v);
@@ -475,16 +462,18 @@ static inline float quant_elem_mxfp4_e2m1(float v) {
     float bd = fabsf(av - lut[0]);
     for (int i = 1; i < 8; ++i) {
         float d = fabsf(av - lut[i]);
-        if (d < bd) { bd = d; best = i; }
+        /* Round-to-nearest-even: on exact midpoint ties, prefer the even code (i & 1) == 0 */
+        if (d < bd || (d == bd && (i & 1) == 0)) { bd = d; best = i; }
     }
     return copysignf(lut[best], v);
 }
 
 static void mx_quant_block32(const float *src, float *dst, size_t n, int mx_fmt) {
-    float max_code = 448.0f;
-    if (mx_fmt == G5_FMT_MXINT8) max_code = 127.0f;
-    else if (mx_fmt == G5_FMT_MXFP6_E2M3) max_code = 7.5f;
-    else if (mx_fmt == G5_FMT_MXFP4_E2M1) max_code = 6.0f;
+    /* OCP MX v1.0 Section 6.3: shared_exp = floor(log2(amax)) - elem_max_exp */
+    int elem_max_exp = 8; /* MXFP8 E4M3: max normal 448 = 1.75 * 2^8 */
+    if (mx_fmt == G5_FMT_MXINT8) elem_max_exp = 6;       /* max normal 127 = 1.984375 * 2^6 */
+    else if (mx_fmt == G5_FMT_MXFP6_E2M3) elem_max_exp = 2; /* max normal 7.5 = 1.875 * 2^2 */
+    else if (mx_fmt == G5_FMT_MXFP4_E2M1) elem_max_exp = 2; /* max normal 6.0 = 1.5 * 2^2 */
 
     for (size_t base = 0; base < n; base += 32u) {
         size_t len = (base + 32u <= n) ? 32u : (n - base);
@@ -497,11 +486,9 @@ static void mx_quant_block32(const float *src, float *dst, size_t n, int mx_fmt)
             for (size_t i = 0; i < len; ++i) dst[base + i] = 0.0f;
             continue;
         }
-        /* OCP MX E8M0 shared power-of-two scale */
-        int e_max;
-        (void)frexpf(amax / max_code, &e_max);
-        float scale = ldexpf(1.0f, e_max);
-        float inv = 1.0f / scale;
+        int sh = ocp_mx_shared_exp(amax, elem_max_exp);
+        float scale = ldexpf(1.0f, sh);
+        float inv = ldexpf(1.0f, -sh);
         for (size_t i = 0; i < len; ++i) {
             float s = src[base + i] * inv;
             float q;
@@ -519,6 +506,100 @@ static void mx_quant_block32(const float *src, float *dst, size_t n, int mx_fmt)
             dst[base + i] = q * scale;
         }
     }
+}
+
+int bcir_g5_posit32_selftest(void) {
+    const double vals[9] = {0.0, 1.0, -1.0, 0.5, -2.25, 3.14159265, -1e-10, 1e10, 1e20};
+    /* Exact Posit(32, es=2) tapered relative precision bounds:
+     * near 1.0 (fbits=27) <= 2^-28; at 1e+-10 (fbits=19) <= 2^-20; at 1e20 (fbits=11) <= 2^-12 */
+    const double tols[9] = {0.0, 1e-15, 1e-15, 1e-15, 1e-15, 5e-9, 1.5e-6, 1.5e-6, 3e-4};
+    for (int i = 0; i < 9; ++i) {
+        posit32_t p = posit32_from_f64(vals[i]);
+        double r = posit32_to_f64(p);
+        double err = (vals[i] == 0.0) ? fabs(r) : fabs(r - vals[i]) / fabs(vals[i]);
+        if (err > tols[i]) return -(i + 1);
+    }
+
+    /* Regime-only Posit(32, es=2) endpoint round-trip & tie-to-even verification:
+     * +2^116 -> 0x7FFFFFFE, -2^116 -> 0x80000002, +2^120 -> 0x7FFFFFFF, -2^120 -> 0x80000001,
+     * +2^-120 -> 0x00000001, -2^-120 -> 0xFFFFFFFF, midpoints 2^118 -> 0x7FFFFFFE, 2^-118 -> 0x00000002 */
+    if (posit32_from_f64(ldexp(1.0, 116)) != 0x7FFFFFFEu) return -20;
+    if (posit32_to_f64(0x7FFFFFFEu) != ldexp(1.0, 116)) return -21;
+    if (posit32_from_f64(-ldexp(1.0, 116)) != 0x80000002u) return -22;
+    if (posit32_to_f64(0x80000002u) != -ldexp(1.0, 116)) return -23;
+    if (posit32_from_f64(ldexp(1.0, 120)) != 0x7FFFFFFFu) return -24;
+    if (posit32_to_f64(0x7FFFFFFFu) != ldexp(1.0, 120)) return -25;
+    if (posit32_from_f64(-ldexp(1.0, 120)) != 0x80000001u) return -26;
+    if (posit32_to_f64(0x80000001u) != -ldexp(1.0, 120)) return -27;
+    if (posit32_from_f64(ldexp(1.0, -120)) != 0x00000001u) return -28;
+    if (posit32_to_f64(0x00000001u) != ldexp(1.0, -120)) return -29;
+    if (posit32_from_f64(-ldexp(1.0, -120)) != 0xFFFFFFFFu) return -30;
+    if (posit32_to_f64(0xFFFFFFFFu) != -ldexp(1.0, -120)) return -31;
+    if (posit32_from_f64(ldexp(1.0, 118)) != 0x7FFFFFFEu) return -32;
+    if (posit32_from_f64(ldexp(1.0, -118)) != 0x00000002u) return -33;
+
+    /* Exact Quire dot on finite regime-only input 2^116 * 1.0 */
+    quire32_t q_hi;
+    quire32_zero(&q_hi);
+    quire32_fma(&q_hi, posit32_from_f64(ldexp(1.0, 116)), posit32_from_f64(1.0));
+    if (quire32_to_f64(&q_hi) != ldexp(1.0, 116)) return -34;
+
+    /* Exact Quire cancellation test: 1e12 * 1 + 1 * 1 - 1e12 * 1 == 1.0 */
+    quire32_t q;
+    quire32_zero(&q);
+    posit32_t p_big = posit32_from_f64(1e12);
+    posit32_t p_nbig = posit32_from_f64(-1e12);
+    posit32_t p_one = posit32_from_f64(1.0);
+    quire32_fma(&q, p_big, p_one);
+    quire32_fma(&q, p_one, p_one);
+    quire32_fma(&q, p_nbig, p_one);
+    double qr = quire32_to_f64(&q);
+    if (fabs(qr - 1.0) > 1e-12) return -100;
+
+    /* Exact Kulisch cancellation test: 1e12f * 1 + 1 * 1 - 1e12f * 1 == 1.0 */
+    kulisch_acc_t ka;
+    kulisch_zero(&ka);
+    kulisch_fma_f32(&ka, 1e12f, 1.0f);
+    kulisch_fma_f32(&ka, 1.0f, 1.0f);
+    kulisch_fma_f32(&ka, -1e12f, 1.0f);
+    if (fabs(kulisch_to_f64(&ka) - 1.0) > 1e-12) return -101;
+
+    /* MXFP4 midpoint tie-to-even verification (scalar & block32) */
+    const float mp_in[7]  = {0.25f, 0.75f, 1.25f, 1.75f, 2.5f, 3.5f, 5.0f};
+    const float mp_exp[7] = {0.0f,  1.0f,  1.0f,  2.0f,  2.0f, 4.0f, 4.0f};
+    for (int i = 0; i < 7; ++i) {
+        if (quant_elem_mxfp4_e2m1(mp_in[i]) != mp_exp[i]) return -(110 + i);
+        if (quant_elem_mxfp4_e2m1(-mp_in[i]) != -mp_exp[i]) return -(120 + i);
+    }
+
+    /* OCP MX block32 shared-exponent exact round-trip verification (power-of-2 amax/max_code) */
+    float blk_in[32], blk_out[32];
+    memset(blk_in, 0, sizeof(blk_in));
+    blk_in[0] = 6.0f; blk_in[1] = 0.5f;
+    mx_quant_block32(blk_in, blk_out, 32u, G5_FMT_MXFP4_E2M1);
+    if (blk_out[0] != 6.0f || blk_out[1] != 0.5f) return -130;
+
+    memset(blk_in, 0, sizeof(blk_in));
+    blk_in[0] = 4.0f; blk_in[1] = 0.75f; blk_in[2] = 1.75f; blk_in[3] = 3.5f;
+    mx_quant_block32(blk_in, blk_out, 32u, G5_FMT_MXFP4_E2M1);
+    if (blk_out[0] != 4.0f || blk_out[1] != 1.0f || blk_out[2] != 2.0f || blk_out[3] != 4.0f) return -131;
+
+    memset(blk_in, 0, sizeof(blk_in));
+    blk_in[0] = 448.0f; blk_in[1] = ldexpf(1.0f, -9);
+    mx_quant_block32(blk_in, blk_out, 32u, G5_FMT_MXFP8_E4M3);
+    if (blk_out[0] != 448.0f || blk_out[1] != ldexpf(1.0f, -9)) return -132;
+
+    memset(blk_in, 0, sizeof(blk_in));
+    blk_in[0] = 7.5f; blk_in[1] = 0.125f;
+    mx_quant_block32(blk_in, blk_out, 32u, G5_FMT_MXFP6_E2M3);
+    if (blk_out[0] != 7.5f || blk_out[1] != 0.125f) return -133;
+
+    memset(blk_in, 0, sizeof(blk_in));
+    blk_in[0] = 127.0f; blk_in[1] = 1.0f;
+    mx_quant_block32(blk_in, blk_out, 32u, G5_FMT_MXINT8);
+    if (blk_out[0] != 127.0f || blk_out[1] != 1.0f) return -134;
+
+    return 0;
 }
 
 /* ============================================================================

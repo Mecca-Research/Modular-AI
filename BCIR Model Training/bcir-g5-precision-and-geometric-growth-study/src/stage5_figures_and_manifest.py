@@ -324,7 +324,10 @@ def plot_fig05_n4_quire_and_tile(s2: Dict[str, Any]) -> Path:
     ax2.set_yticklabels([str(t) for t in tiles])
     ax2.set_xlabel("Ill-Conditioned Tile Fraction (p_ill)")
     ax2.set_ylabel("Tile Size (dots per guard boundary)")
-    ax2.set_title("B. N4D Tile-AEDACI vs FP64 (Real Escalation; vs Kulisch 10.8–23.7×)")
+    k_rows = s2["n4_reference_and_fallbacks"]["n4d_tile_aedaci_vs_kulisch_derived"]
+    k_lo = next(r["speedup_vs_always_kulisch"] for r in k_rows if abs(r["ill_frac"] - 0.05) < 1e-9)
+    k_hi = next(r["speedup_vs_always_kulisch"] for r in k_rows if abs(r["ill_frac"] - 0.0) < 1e-9)
+    ax2.set_title(f"B. N4D Tile-AEDACI vs FP64 (Real Escalation; vs Kulisch {k_lo:.1f}–{k_hi:.1f}×)")
     cbar = fig.colorbar(im, ax=ax2, shrink=0.9)
     cbar.set_label("Speedup vs Always-FP64 (>1.0× = faster)")
 
