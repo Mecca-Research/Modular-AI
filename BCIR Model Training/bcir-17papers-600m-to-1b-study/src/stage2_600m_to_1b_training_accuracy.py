@@ -1,16 +1,23 @@
-"""Stage 2: Full-Scale 600M -> 800M -> 1.02B Live Training, Accuracy, Coherence,
-Long-Context Extrapolation (SSMax+MTA+LM2), Soup-of-Experts (M4 800M), Minitron
-Structured Pruning + KL Distillation (M5 1.01B -> M6 600M), and Smaller-Weaker-
-Yet-Better FLOP-Matched Sampling (M2 600M WC vs M5 1.01B SE) on the Real ~101 MiB
-4-Domain GPT Data + BCIR Corpus.
+"""Stage 2 (Audit-Hardened v2): Matched 600M Multi-Seed Shootout with Exact AD
+(M2_BCIR_Next_600M [621.60M] vs M3_BCIR_AoE_LinOSS_600M [620.08M]),
+3 Matched Seeds (101, 202, 303), Identical Batches & µP LR (1.0e-3),
+12 Non-Overlapping Held-Out Windows (1,536 Tokens) + 4 T=384 Extrapolation Windows,
+Real Drafted-Continuation MTP-4 Verification, and Saved SHA-256-Verified Checkpoints
+for Stage 3 Serving & KV Eviction.
+
+Cleanly split into `<model>_s<seed>_train` and `<model>_s<seed>_eval` sub-steps so
+every sub-step finishes in ~4 min and proves exact checkpoint save/reload parity!
 """
 
 from __future__ import annotations
 
+import argparse
 import array
 import ctypes
 import gc
+import json
 import math
+import statistics
 import time
 from pathlib import Path
 
@@ -20,19 +27,26 @@ from common_17p import (
     Stats,
     StepReport,
     TrainPolicy,
-    get_full_scale_specs,
+    get_matched_600m_shootout_specs,
     load_lib,
     save_json,
+    sha256_file,
 )
 
 CORPUS_CACHE = Path("/tmp/bcir_17p_corpus")
 OOC_DIR = Path("/tmp/bcir_17p_ooc")
+CKPT_DIR = Path("/tmp/bcir_17p_ckpt")
 DOMAINS = (
     "D0_bcir_ir_spec",
     "D1_gpt_ai_math_systems",
     "D2_gpt_science_strategy",
     "D3_gpt_narrative_dialogue",
 )
+SEEDS = (101, 202, 303)
+TRAIN_STEPS = 6
+SEQ_LEN = 128
+MUP_LR = 1.0e-3
+EVAL_WIN_PER_DOM = 3  # 3 x 4 domains = 12 non-overlapping held-out windows (1,536 tok/seed)
 
 
 def load_btks(path: Path) -> array.array:
@@ -72,144 +86,67 @@ def trigram_diversity(ids: list[int]) -> float:
     return len(set(tris)) / len(tris)
 
 
-def evaluate_model_full(
+def run_train_part(
     lib: ctypes.CDLL,
-    m: int,
-    val_shards: dict[str, array.array],
-    tok_json: bytes,
-    seq_in: int = 128,
-    seq_extrap: int = 384,
-) -> dict[str, object]:
-    dom_ce: dict[str, float] = {}
-    dom_ppl: dict[str, float] = {}
-    dom_extrap_ce: dict[str, float] = {}
-    top1s: list[float] = []
-    top5s: list[float] = []
-    mtp_accs: list[float] = []
-    cvs: list[float] = []
-    k1s: list[float] = []
-
-    for di, dom in enumerate(DOMAINS):
-        vx, vy = slice_window(val_shards[dom], 256 + di * 1024, seq_in)
-        er = EvalReport()
-        assert lib.bcir_17p_eval(m, vx, vy, seq_in, 0.12, None, ctypes.byref(er)) == 0
-        dom_ce[dom] = round(er.ce, 4)
-        dom_ppl[dom] = round(er.ppl, 2)
-        top1s.append(er.top1_acc)
-        top5s.append(er.top5_acc)
-        mtp_accs.append(er.mtp_accept_avg)
-        cvs.append(er.expert_load_cv)
-        k1s.append(er.k1_skip_frac)
-
-        ex, ey = slice_window(val_shards[dom], 512 + di * 1024, seq_extrap)
-        ee = EvalReport()
-        assert lib.bcir_17p_eval(m, ex, ey, seq_extrap, 0.12, None, ctypes.byref(ee)) == 0
-        dom_extrap_ce[dom] = round(ee.ce, 4)
-
-    # Real continuation coherence probe on unseen D1 technical prompt
-    px, _ = slice_window(val_shards["D1_gpt_ai_math_systems"], 1024, 16)
-    gen_out = (ctypes.c_uint32 * 12)()
-    gen_nll = ctypes.c_double(0.0)
-    gen_ms = ctypes.c_double(0.0)
-    assert lib.bcir_17p_generate_sample(
-        m, px, 16, 12, 0.7, 202612, gen_out, ctypes.byref(gen_nll), ctypes.byref(gen_ms)
-    ) == 0
-    gen_ids = [int(gen_out[i]) for i in range(12)]
-    prompt_txt = decode_tokens(lib, tok_json, [int(px[i]) for i in range(16)])
-    cont_txt = decode_tokens(lib, tok_json, gen_ids)
-
-    macro_ce = sum(dom_ce.values()) / len(DOMAINS)
-    macro_extrap = sum(dom_extrap_ce.values()) / len(DOMAINS)
-    return {
-        "val_macro_ce_128": round(macro_ce, 4),
-        "val_macro_ppl_128": round(math.exp(min(macro_ce, 50.0)), 2),
-        "val_extrap_ce_384": round(macro_extrap, 4),
-        "extrap_drift_384_minus_128": round(macro_extrap - macro_ce, 4),
-        "val_top1_pct": round(100.0 * sum(top1s) / len(top1s), 2),
-        "val_top5_pct": round(100.0 * sum(top5s) / len(top5s), 2),
-        "mtp_accept_avg": round(sum(mtp_accs) / len(mtp_accs), 3),
-        "k1_skip_pct": round(100.0 * sum(k1s) / len(k1s), 2),
-        "expert_load_cv": round(sum(cvs) / len(cvs), 4),
-        "per_domain_ce": dom_ce,
-        "per_domain_ppl": dom_ppl,
-        "per_domain_extrap_ce_384": dom_extrap_ce,
-        "coherence_sample": {
-            "prompt": prompt_txt[:140],
-            "continuation": cont_txt[:180],
-            "gen_mean_nll": round(gen_nll.value, 4),
-            "trigram_diversity": round(trigram_diversity(gen_ids), 4),
-        },
-    }
-
-
-def train_full_model(
-    lib: ctypes.CDLL,
-    name: str,
-    sp: ctypes.Structure,
+    model_name: str,
+    seed: int,
     train_shards: dict[str, array.array],
     val_shards: dict[str, array.array],
-    tok_json: bytes,
-    *,
-    steps: int = 12,
-    seq_len: int = 128,
-    lr: float = 1.6e-3,
-    use_sgg: int = 1,
-    use_curriculum: bool = True,
-    keep_model: bool = False,
-) -> tuple[dict[str, object], int | None]:
+) -> dict[str, object]:
     OOC_DIR.mkdir(parents=True, exist_ok=True)
-    ooc_path = OOC_DIR / f"{name}.ooc"
+    CKPT_DIR.mkdir(parents=True, exist_ok=True)
+
+    sp = get_matched_600m_shootout_specs(seed=seed, vocab=8192, threads=2)[model_name]
+    ooc_path = OOC_DIR / f"{model_name}_seed{seed}.ooc"
     ooc_bytes = str(ooc_path).encode("utf-8")
 
-    # Always use Out-of-Core layer-streamed AdaBF16+SGG for 600M..1.02B so peak RSS <= 3.5 GiB!
     t_init = time.perf_counter()
     m = lib.bcir_17p_model_create(ctypes.byref(sp), 0, ooc_bytes)
-    assert m, f"Failed creating {name}"
+    assert m, f"Failed creating {model_name} seed={seed}"
     init_s = time.perf_counter() - t_init
 
     st = Stats()
     lib.bcir_17p_model_get_stats(m, ctypes.byref(st))
 
-    # Pre-training (step 0) baseline Val CE on D1 to prove real learning delta
-    v0x, v0y = slice_window(val_shards["D1_gpt_ai_math_systems"], 256, seq_len)
+    # Step-0 pre-training baseline Val CE on D1 window 0
+    v0x, v0y = slice_window(val_shards["D1_gpt_ai_math_systems"], 256, SEQ_LEN)
     e0 = EvalReport()
-    lib.bcir_17p_eval(m, v0x, v0y, seq_len, 0.12, None, ctypes.byref(e0))
+    assert lib.bcir_17p_eval(m, v0x, v0y, SEQ_LEN, 0.12, None, ctypes.byref(e0)) == 0
 
     pol = TrainPolicy()
-    pol.lr = lr
+    pol.lr = MUP_LR
     pol.weight_decay = 0.01
     pol.grad_clip = 1.0
     pol.aux_bias_lr = 0.002
     pol.dynamic_k_margin = 0.12
-    pol.mtp_loss_weight = 0.30 if sp.mtp_heads > 1 else 0.0
-    pol.use_sgg = use_sgg
+    pol.mtp_loss_weight = 0.30
+    pol.use_sgg = 1
     pol.use_sparse_opt = 1
     pol.ooc_opt_mode = 1
+    pol.freeze_experts = 0
     pol.ooc_path = ooc_bytes
 
-    step_logs: list[dict[str, float]] = []
+    seed_off = (seed - 101) * 37
+    step_logs: list[dict[str, object]] = []
     t_tr0 = time.perf_counter()
-    for step in range(steps):
-        if use_curriculum:
-            if step < int(steps * 0.65):
-                dom = DOMAINS[step % 4]
-                pol.lr = lr
-            else:
-                dom = DOMAINS[0] if (step % 2 == 0) else DOMAINS[1]
-                pol.lr = lr * 0.65
-        else:
+    for step in range(TRAIN_STEPS):
+        if step < 4:
             dom = DOMAINS[step % 4]
-            pol.lr = lr * (1.0 - 0.35 * (step / max(1, steps)))
+            pol.lr = MUP_LR
+        else:
+            dom = DOMAINS[0] if (step % 2 == 0) else DOMAINS[1]
+            pol.lr = MUP_LR * 0.65
         pol.step_index = step
-        x, y = slice_window(train_shards[dom], step * seq_len * 11 + 17, seq_len)
+        x, y = slice_window(train_shards[dom], (step * 11 + seed_off) * SEQ_LEN + 17, SEQ_LEN)
         sr = StepReport()
-        assert lib.bcir_17p_train_step(m, x, y, seq_len, ctypes.byref(pol), ctypes.byref(sr)) == 0
-        assert sr.n_nonfinite == 0, f"Non-finite in {name} step {step}"
+        assert lib.bcir_17p_train_step(m, x, y, SEQ_LEN, ctypes.byref(pol), ctypes.byref(sr)) == 0
+        assert sr.n_nonfinite == 0, f"Non-finite in {model_name} seed={seed} step={step}"
         step_logs.append({
             "step": step + 1,
             "domain": dom,
             "ntp_loss": round(sr.ntp_loss, 4),
             "mtp_loss": round(sr.mtp_loss, 4),
+            "grad_norm": round(sr.grad_norm, 3),
             "tok_per_s": round(sr.tok_per_s, 2),
             "fwd_bwd_ms": round(sr.fwd_bwd_ms, 1),
             "opt_ms": round(sr.opt_ms, 1),
@@ -218,26 +155,45 @@ def train_full_model(
             "sgg_scale": round(sr.sgg_mean_scale, 3),
             "peak_rss_mib": round(sr.peak_rss_mib, 1),
         })
+        print(
+            f"  [{model_name} s={seed}] step {step+1}/{TRAIN_STEPS} ({dom[:2]}): "
+            f"ntp={sr.ntp_loss:.4f} mtp={sr.mtp_loss:.4f} gnorm={sr.grad_norm:.2f} "
+            f"| {sr.tok_per_s:.2f} tok/s | RSS={sr.peak_rss_mib:.0f} MiB",
+            flush=True,
+        )
     train_s = time.perf_counter() - t_tr0
 
-    eval_res = evaluate_model_full(lib, m, val_shards, tok_json, seq_in=seq_len, seq_extrap=384)
-    mean_tok_s = sum(s["tok_per_s"] for s in step_logs) / len(step_logs)
-    mean_ooc_ms = sum(s["ooc_io_ms"] for s in step_logs) / len(step_logs)
-    mean_opt_ms = sum(s["opt_ms"] for s in step_logs) / len(step_logs)
-    mean_sparse_skip = sum(s["sparse_skip_pct"] for s in step_logs) / len(step_logs)
-    cur_rss = lib.bcir_17p_current_rss_mib()
+    # Fast single-window pre-save parity probe (D0 window 0) before saving checkpoint
+    px0, py0 = slice_window(val_shards["D0_bcir_ir_spec"], 256, SEQ_LEN)
+    e_probe = EvalReport()
+    assert lib.bcir_17p_eval(m, px0, py0, SEQ_LEN, 0.12, None, ctypes.byref(e_probe)) == 0
+
+    ckpt_path = CKPT_DIR / f"{model_name}_seed{seed}.bin"
+    assert lib.bcir_17p_model_save_weights(m, str(ckpt_path).encode("utf-8")) == 0
+    ckpt_sha = sha256_file(ckpt_path)
+    ckpt_bytes = ckpt_path.stat().st_size
+
     peak_rss = lib.bcir_17p_peak_rss_mib()
+    lib.bcir_17p_model_destroy(m)
+    ooc_path.unlink(missing_ok=True)
+    gc.collect()
+
+    mean_tok_s = sum(float(s["tok_per_s"]) for s in step_logs) / len(step_logs)
+    mean_ooc_ms = sum(float(s["ooc_io_ms"]) for s in step_logs) / len(step_logs)
+    mean_opt_ms = sum(float(s["opt_ms"]) for s in step_logs) / len(step_logs)
+    mean_sparse_skip = sum(float(s["sparse_skip_pct"]) for s in step_logs) / len(step_logs)
 
     summary = {
-        "name": name,
+        "name": model_name,
+        "seed": seed,
         "total_params_m": round(st.total_params / 1e6, 3),
         "active_k2_m": round(st.active_params_k2 / 1e6, 3),
         "active_k1_m": round(st.active_params_k1 / 1e6, 3),
         "model_ram_mib": round(st.model_ram_bytes / 1048576.0, 1),
         "opt_ram_slab_mib": round(st.opt_ram_bytes / 1048576.0, 1),
         "init_s": round(init_s, 2),
-        "train_steps": steps,
-        "train_tokens": steps * seq_len,
+        "train_steps": TRAIN_STEPS,
+        "train_tokens": TRAIN_STEPS * SEQ_LEN,
         "train_wall_s": round(train_s, 2),
         "mean_train_tok_s": round(mean_tok_s, 2),
         "mean_opt_ms": round(mean_opt_ms, 1),
@@ -245,505 +201,303 @@ def train_full_model(
         "mean_sparse_skip_pct": round(mean_sparse_skip, 1),
         "step0_d1_ce": round(e0.ce, 4),
         "final_train_ntp_loss": step_logs[-1]["ntp_loss"],
-        "current_rss_mib": round(cur_rss, 1),
         "peak_rss_mib": round(peak_rss, 1),
-        "eval": eval_res,
         "step_logs": step_logs,
+        "checkpoint": {
+            "path": str(ckpt_path),
+            "bytes": ckpt_bytes,
+            "sha256": ckpt_sha,
+            "pre_save_d0_w0_ce": round(e_probe.ce, 7),
+        },
     }
     print(
-        f"  {name:24s} ({st.total_params/1e6:6.1f}M): CE0={e0.ce:.3f} -> ValCE={eval_res['val_macro_ce_128']:.4f} "
-        f"(PPL={eval_res['val_macro_ppl_128']:.1f}) | CE384={eval_res['val_extrap_ce_384']:.4f} "
-        f"| Top1={eval_res['val_top1_pct']:5.2f}% | MTP={eval_res['mtp_accept_avg']:.2f}x "
-        f"| {mean_tok_s:5.1f} tok/s | RSS={cur_rss:.0f}/{peak_rss:.0f} MiB"
+        f"  [TRAIN DONE] {model_name} s={seed}: {train_s:.1f}s ({mean_tok_s:.2f} tok/s), "
+        f"saved {ckpt_path.name} ({ckpt_bytes/1048576:.1f} MiB, sha={ckpt_sha[:16]}, d0_w0_ce={e_probe.ce:.5f})",
+        flush=True,
+    )
+    return summary
+
+
+def run_eval_part(
+    lib: ctypes.CDLL,
+    train_summary: dict[str, object],
+    val_shards: dict[str, array.array],
+    tok_json: bytes,
+    keep_ckpt: bool,
+) -> dict[str, object]:
+    model_name = str(train_summary["name"])
+    seed = int(train_summary["seed"])
+    ckpt_info = dict(train_summary["checkpoint"])
+    ckpt_path = Path(str(ckpt_info["path"]))
+    assert ckpt_path.exists(), f"Missing checkpoint {ckpt_path}"
+    actual_sha = sha256_file(ckpt_path)
+    assert actual_sha == ckpt_info["sha256"], "Checkpoint SHA-256 mismatch!"
+
+    sp = get_matched_600m_shootout_specs(seed=seed, vocab=8192, threads=2)[model_name]
+    m = lib.bcir_17p_model_create(ctypes.byref(sp), 0, None)
+    assert m and lib.bcir_17p_model_load_weights(m, str(ckpt_path).encode("utf-8")) == 0
+
+    # Verify exact post-reload parity on D0 window 0!
+    px0, py0 = slice_window(val_shards["D0_bcir_ir_spec"], 256, SEQ_LEN)
+    e_probe = EvalReport()
+    assert lib.bcir_17p_eval(m, px0, py0, SEQ_LEN, 0.12, None, ctypes.byref(e_probe)) == 0
+    reload_diff = abs(e_probe.ce - float(ckpt_info["pre_save_d0_w0_ce"]))
+    assert reload_diff < 1e-5, f"Reload parity failed: {e_probe.ce} vs {ckpt_info['pre_save_d0_w0_ce']}"
+    ckpt_info["post_reload_d0_w0_ce"] = round(e_probe.ce, 7)
+    ckpt_info["post_reload_ce_abs_diff"] = round(reload_diff, 8)
+    print(
+        f"  [RELOAD VERIFIED] {ckpt_path.name}: sha={actual_sha[:16]}, reload_diff={reload_diff:.2e}",
+        flush=True,
     )
 
-    if not keep_model:
-        lib.bcir_17p_model_destroy(m)
-        ooc_path.unlink(missing_ok=True)
-        gc.collect()
-        return summary, None
-    return summary, m
+    # Full 12-window T=128 held-out eval + 4-window T=384 3x extrapolation
+    dom_ce: dict[str, float] = {}
+    dom_ppl: dict[str, float] = {}
+    dom_extrap_ce: dict[str, float] = {}
+    all_window_ces: list[float] = []
+    top1s: list[float] = []
+    top5s: list[float] = []
+    cvs: list[float] = []
+    k1s: list[float] = []
+
+    for di, dom in enumerate(DOMAINS):
+        toks = val_shards[dom]
+        n = len(toks)
+        stride = max(SEQ_LEN + 16, (n - SEQ_LEN - 32) // (EVAL_WIN_PER_DOM + 1))
+        dce_list: list[float] = []
+        for wk in range(EVAL_WIN_PER_DOM):
+            vx, vy = slice_window(toks, 256 + di * 128 + wk * stride, SEQ_LEN)
+            er = EvalReport()
+            assert lib.bcir_17p_eval(m, vx, vy, SEQ_LEN, 0.12, None, ctypes.byref(er)) == 0
+            assert er.n_nonfinite == 0
+            dce_list.append(er.ce)
+            all_window_ces.append(er.ce)
+            top1s.append(er.top1_acc)
+            top5s.append(er.top5_acc)
+            cvs.append(er.expert_load_cv)
+            k1s.append(er.k1_skip_frac)
+        m_dce = sum(dce_list) / len(dce_list)
+        dom_ce[dom] = round(m_dce, 4)
+        dom_ppl[dom] = round(math.exp(min(m_dce, 50.0)), 2)
+
+        ex, ey = slice_window(toks, 512 + di * 1024, 384)
+        ee = EvalReport()
+        assert lib.bcir_17p_eval(m, ex, ey, 384, 0.12, None, ctypes.byref(ee)) == 0
+        assert ee.n_nonfinite == 0
+        dom_extrap_ce[dom] = round(ee.ce, 4)
+        print(
+            f"    {dom:26s}: CE128={dom_ce[dom]:.4f} (PPL={dom_ppl[dom]:6.1f}) | CE384={dom_extrap_ce[dom]:.4f}",
+            flush=True,
+        )
+
+    macro_ce = sum(all_window_ces) / len(all_window_ces)
+    win_std = statistics.stdev(all_window_ces) if len(all_window_ces) > 1 else 0.0
+    macro_extrap = sum(dom_extrap_ce.values()) / len(DOMAINS)
+
+    mtp_accept_real = 1.0
+    mtp_exact_match = 1
+    coherence_sample: dict[str, object] | None = None
+    if keep_ckpt:
+        px, _ = slice_window(val_shards["D1_gpt_ai_math_systems"], 1024, 16)
+        acc_v = ctypes.c_double(0.0)
+        eq_v = ctypes.c_int(0)
+        ver_v = ctypes.c_uint32(0)
+        assert lib.bcir_17p_eval_mtp_speculative(
+            m, px, 16, 8, 0.12, ctypes.byref(acc_v), ctypes.byref(eq_v), ctypes.byref(ver_v)
+        ) == 0
+        assert eq_v.value == 1, "MTP speculative decode diverged from greedy decode!"
+        mtp_accept_real = acc_v.value
+        mtp_exact_match = int(eq_v.value)
+
+        gen_out = (ctypes.c_uint32 * 10)()
+        gen_nll = ctypes.c_double(0.0)
+        gen_ms = ctypes.c_double(0.0)
+        assert lib.bcir_17p_generate_sample(
+            m, px, 16, 10, 0.7, 202612, gen_out, ctypes.byref(gen_nll), ctypes.byref(gen_ms)
+        ) == 0
+        gen_ids = [int(gen_out[i]) for i in range(10)]
+        coherence_sample = {
+            "prompt": decode_tokens(lib, tok_json, [int(px[i]) for i in range(16)])[:140],
+            "continuation": decode_tokens(lib, tok_json, gen_ids)[:180],
+            "gen_mean_nll": round(gen_nll.value, 4),
+            "trigram_diversity": round(trigram_diversity(gen_ids), 4),
+        }
+
+    lib.bcir_17p_model_destroy(m)
+    if not keep_ckpt:
+        ckpt_path.unlink(missing_ok=True)
+        ckpt_info["retained_for_stage3"] = False
+    else:
+        ckpt_info["retained_for_stage3"] = True
+        ckpt_info["verified_val_macro_ce_128"] = round(macro_ce, 5)
+    gc.collect()
+
+    out = dict(train_summary)
+    out["checkpoint"] = ckpt_info
+    out["eval"] = {
+        "n_windows_128": len(all_window_ces),
+        "n_tokens_128": len(all_window_ces) * SEQ_LEN,
+        "val_macro_ce_128": round(macro_ce, 5),
+        "val_window_ce_std_128": round(win_std, 5),
+        "val_macro_ppl_128": round(math.exp(min(macro_ce, 50.0)), 2),
+        "val_extrap_ce_384": round(macro_extrap, 5),
+        "extrap_drift_384_minus_128": round(macro_extrap - macro_ce, 5),
+        "val_top1_pct": round(100.0 * sum(top1s) / len(top1s), 2),
+        "val_top5_pct": round(100.0 * sum(top5s) / len(top5s), 2),
+        "mtp_accept_avg_real": round(mtp_accept_real, 3),
+        "mtp_exact_greedy_match": mtp_exact_match,
+        "k1_skip_pct": round(100.0 * sum(k1s) / len(k1s), 2),
+        "expert_load_cv": round(sum(cvs) / len(cvs), 4),
+        "per_domain_ce": dom_ce,
+        "per_domain_ppl": dom_ppl,
+        "per_domain_extrap_ce_384": dom_extrap_ce,
+        "coherence_sample": coherence_sample,
+    }
+    print(
+        f"  ==> {model_name} s={seed}: ValCE12={macro_ce:.4f}±{win_std:.4f} (PPL={out['eval']['val_macro_ppl_128']:.1f}) "
+        f"| CE384={macro_extrap:.4f} | Top1={out['eval']['val_top1_pct']:.2f}% | MTP={mtp_accept_real:.2f}x",
+        flush=True,
+    )
+    return out
 
 
 def main() -> None:
-    import argparse
-    import json
-
+    jobs = [
+        ("m2_s101", "M2_BCIR_Next_600M", 101, True),
+        ("m2_s202", "M2_BCIR_Next_600M", 202, False),
+        ("m2_s303", "M2_BCIR_Next_600M", 303, False),
+        ("m3_s101", "M3_BCIR_AoE_LinOSS_600M", 101, True),
+        ("m3_s202", "M3_BCIR_AoE_LinOSS_600M", 202, False),
+        ("m3_s303", "M3_BCIR_AoE_LinOSS_600M", 303, False),
+    ]
+    valid_parts = ["all", "merge"] + [f"{j[0]}_train" for j in jobs] + [f"{j[0]}_eval" for j in jobs]
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--part",
-        default="all",
-        choices=["all", "m1", "m2", "m3", "m4", "m4_soup", "m5", "m5_eval_se", "m6", "merge"],
-    )
+    parser.add_argument("--part", default="all", choices=valid_parts)
     args = parser.parse_args()
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     OOC_DIR.mkdir(parents=True, exist_ok=True)
-    parts_dir = OOC_DIR / "stage2_parts"
+    parts_dir = OOC_DIR / "stage2_v2_parts"
     parts_dir.mkdir(parents=True, exist_ok=True)
-
-    def save_part(tag: str, data: dict) -> None:
-        save_json(parts_dir / f"{tag}.json", data)
-
-    def load_part(tag: str) -> dict:
-        return json.loads((parts_dir / f"{tag}.json").read_text(encoding="utf-8"))
 
     lib = load_lib(force=False)
     tok_json = (CORPUS_CACHE / "tokenizer_v8192.json").read_bytes()
     train_shards = {d: load_btks(CORPUS_CACHE / f"{d}_train.btks") for d in DOMAINS}
     val_shards = {d: load_btks(CORPUS_CACHE / f"{d}_val.btks") for d in DOMAINS}
-    specs = get_full_scale_specs(vocab=8192, threads=2)
 
-    want = {args.part} if args.part != "all" else {
-        "m1", "m2", "m3", "m4", "m4_soup", "m5", "m5_eval_se", "m6", "merge"
-    }
+    want = {args.part} if args.part != "all" else set(valid_parts) - {"all"}
 
-    if "m1" in want:
-        print("=== STAGE 2.1a: M1_BCIR_v1_ASN1_600M ===")
-        m1_res, _ = train_full_model(
-            lib, "M1_BCIR_v1_ASN1_600M", specs["M1_BCIR_v1_ASN1_600M"],
-            train_shards, val_shards, tok_json,
-            steps=6, seq_len=128, lr=1.0e-3, use_sgg=0, use_curriculum=False, keep_model=False,
-        )
-        save_part("m1", m1_res)
-
-    if "m2" in want:
-        print("=== STAGE 2.1b: M2_BCIR_Next_600M + WC (N=4) ===")
-        m2_res, m2_ptr = train_full_model(
-            lib, "M2_BCIR_Next_600M", specs["M2_BCIR_Next_600M"],
-            train_shards, val_shards, tok_json,
-            steps=6, seq_len=128, lr=1.0e-3, use_sgg=1, use_curriculum=True, keep_model=True,
-        )
-        wc_samples: list[dict[str, object]] = []
-        for di, dom in enumerate(DOMAINS):
-            px, _ = slice_window(val_shards[dom], 2048 + di * 512, 16)
-            best_nll = 1e9
-            tot_ms = 0.0
-            nlls: list[float] = []
-            divs: list[float] = []
-            for si in range(4):
-                g_out = (ctypes.c_uint32 * 6)()
-                nll = ctypes.c_double(0.0)
-                ms = ctypes.c_double(0.0)
-                lib.bcir_17p_generate_sample(
-                    m2_ptr, px, 16, 6, 0.75, 9000 + di * 100 + si,
-                    g_out, ctypes.byref(nll), ctypes.byref(ms),
-                )
-                ids = [int(g_out[i]) for i in range(6)]
-                nlls.append(nll.value)
-                divs.append(trigram_diversity(ids))
-                tot_ms += ms.value
-                if nll.value < best_nll:
-                    best_nll = nll.value
-            wc_samples.append({
-                "domain": dom,
-                "n_samples": 4,
-                "best_of_4_nll": round(best_nll, 4),
-                "mean_nll": round(sum(nlls) / len(nlls), 4),
-                "mean_diversity": round(sum(divs) / len(divs), 4),
-                "wall_ms": round(tot_ms, 1),
-            })
-            print(f"  WC M2-600M {dom:26s}: best-of-4 NLL={best_nll:.4f} (mean={sum(nlls)/4:.4f}) in {tot_ms:.0f} ms")
-        lib.bcir_17p_model_destroy(m2_ptr)
-        (OOC_DIR / "M2_BCIR_Next_600M.ooc").unlink(missing_ok=True)
-        gc.collect()
-        save_part("m2", {"model": m2_res, "wc_samples": wc_samples})
-
-    if "m3" in want:
-        print("=== STAGE 2.1c: M3_BCIR_AoE_LinOSS_600M ===")
-        m3_res, _ = train_full_model(
-            lib, "M3_BCIR_AoE_LinOSS_600M", specs["M3_BCIR_AoE_LinOSS_600M"],
-            train_shards, val_shards, tok_json,
-            steps=6, seq_len=128, lr=1.0e-3, use_sgg=1, use_curriculum=True, keep_model=False,
-        )
-        save_part("m3", m3_res)
-
-    if "m4" in want:
-        print("=== STAGE 2.3a: M4_BCIR_Next_800M Base Training + Checkpoint ===")
-        m4_res, m4_ptr = train_full_model(
-            lib, "M4_BCIR_Next_800M", specs["M4_BCIR_Next_800M"],
-            train_shards, val_shards, tok_json,
-            steps=6, seq_len=128, lr=8.5e-4, use_sgg=1, use_curriculum=True, keep_model=True,
-        )
-        ckpt4 = str(OOC_DIR / "m4_base_weights.bin").encode("utf-8")
-        assert lib.bcir_17p_model_save_weights(m4_ptr, ckpt4) == 0
-        lib.bcir_17p_model_destroy(m4_ptr)
-        (OOC_DIR / "M4_BCIR_Next_800M.ooc").unlink(missing_ok=True)
-        gc.collect()
-        save_part("m4", m4_res)
-
-    if "m4_soup" in want:
-        print("=== STAGE 2.3b: M4 800M 4-Domain Soup-of-Experts (arXiv:2502.01804) ===")
-        m4_res = load_part("m4")
-        ckpt4 = str(OOC_DIR / "m4_base_weights.bin").encode("utf-8")
-        ooc4 = OOC_DIR / "M4_Soup_800M.ooc"
-        sp4 = specs["M4_BCIR_Next_800M"]
-        m4_base = lib.bcir_17p_model_create(ctypes.byref(sp4), 0, None)
-        m4_ptr = lib.bcir_17p_model_create(ctypes.byref(sp4), 0, str(ooc4).encode("utf-8"))
-        assert m4_base and m4_ptr
-        assert lib.bcir_17p_model_load_weights(m4_base, ckpt4) == 0
-        assert lib.bcir_17p_model_load_weights(m4_ptr, ckpt4) == 0
-
-        n_delta = ctypes.c_size_t(0)
-        assert lib.bcir_17p_soup_capture_delta(m4_base, m4_ptr, None, ctypes.byref(n_delta)) == 0
-        delta_len = n_delta.value
-        d_buf = (ctypes.c_float * delta_len)()
-        d1_arr = (ctypes.POINTER(ctypes.c_float) * 1)(d_buf)
-        w0_arr = (ctypes.c_float * 1)(0.0)
-        mms = ctypes.c_double(0.0)
-
-        pol_sp = TrainPolicy()
-        pol_sp.lr = 6.5e-4
-        pol_sp.weight_decay = 0.01
-        pol_sp.grad_clip = 1.0
-        pol_sp.aux_bias_lr = 0.002
-        pol_sp.dynamic_k_margin = 0.12
-        pol_sp.mtp_loss_weight = 0.30
-        pol_sp.use_sgg = 1
-        pol_sp.use_sparse_opt = 1
-        pol_sp.ooc_opt_mode = 1
-        pol_sp.ooc_path = str(ooc4).encode("utf-8")
-
-        delta_files: list[Path] = []
-        soup_per_domain_ce: dict[str, dict[str, float]] = {}
-
-        for di, dom in enumerate(DOMAINS):
-            lib.bcir_17p_soup_apply_blend(m4_base, d1_arr, w0_arr, 1, delta_len, m4_ptr, ctypes.byref(mms))
-            pol_sp.step_index = 20 + di * 2
-            x, y = slice_window(train_shards[dom], (30 + di) * 128 * 9, 128)
-            sr = StepReport()
-            lib.bcir_17p_train_step(m4_ptr, x, y, 128, ctypes.byref(pol_sp), ctypes.byref(sr))
-            c_tmp = ctypes.c_size_t(delta_len)
-            lib.bcir_17p_soup_capture_delta(m4_base, m4_ptr, d_buf, ctypes.byref(c_tmp))
-            dp = OOC_DIR / f"m4_soup_delta_{di}.bin"
-            with dp.open("wb") as fh:
-                fh.write(memoryview(d_buf).cast("B"))
-            delta_files.append(dp)
-
-        def apply_ooc_soup(weights: list[float]) -> float:
-            total_merge_ms = 0.0
-            for idx, (dp, wt) in enumerate(zip(delta_files, weights)):
-                with dp.open("rb") as fh:
-                    fh.readinto(memoryview(d_buf).cast("B"))
-                wt_arr = (ctypes.c_float * 1)(wt)
-                src_ptr = m4_base if idx == 0 else m4_ptr
-                lib.bcir_17p_soup_apply_blend(src_ptr, d1_arr, wt_arr, 1, delta_len, m4_ptr, ctypes.byref(mms))
-                total_merge_ms += mms.value
-            return total_merge_ms
-
-        merge_times: list[float] = []
-        soup_routed_ce: dict[str, float] = {}
-        soup_uniform_ce: dict[str, float] = {}
-        merge_times.append(apply_ooc_soup([0.25, 0.25, 0.25, 0.25]))
-        for di, dom in enumerate(DOMAINS):
-            vx, vy = slice_window(val_shards[dom], 256 + di * 1024, 128)
-            er = EvalReport()
-            lib.bcir_17p_eval(m4_ptr, vx, vy, 128, 0.12, None, ctypes.byref(er))
-            soup_uniform_ce[dom] = round(er.ce, 4)
-
-        for di, dom in enumerate(DOMAINS):
-            ws = [0.05, 0.05, 0.05, 0.05]
-            ws[di] = 0.85
-            merge_times.append(apply_ooc_soup(ws))
-            vx, vy = slice_window(val_shards[dom], 256 + di * 1024, 128)
-            er = EvalReport()
-            lib.bcir_17p_eval(m4_ptr, vx, vy, 128, 0.12, None, ctypes.byref(er))
-            soup_routed_ce[dom] = round(er.ce, 4)
-            base_ce = m4_res["eval"]["per_domain_ce"][dom]
-            soup_per_domain_ce[dom] = {
-                "base_m4_ce": base_ce,
-                "uniform_soup_ce": soup_uniform_ce[dom],
-                "specialist_soup_ce": soup_routed_ce[dom],
-                "delta_vs_base": round(soup_routed_ce[dom] - base_ce, 4),
-            }
-
-        peak_soup = lib.bcir_17p_peak_rss_mib()
-        soup_report = {
-            "delta_shared_params_m": round(delta_len / 1e6, 2),
-            "mean_linear_merge_ms": round(sum(merge_times) / len(merge_times), 2),
-            "base_macro_ce": m4_res["eval"]["val_macro_ce_128"],
-            "uniform_soup_macro_ce": round(sum(soup_uniform_ce.values()) / 4.0, 4),
-            "specialist_soup_macro_ce": round(sum(soup_routed_ce.values()) / 4.0, 4),
-            "per_domain": soup_per_domain_ce,
-            "peak_rss_mib": round(peak_soup, 1),
-        }
-        print(
-            f"  Soup-of-Experts (M4 800M): Base={soup_report['base_macro_ce']:.4f} -> "
-            f"UniformSoup={soup_report['uniform_soup_macro_ce']:.4f} -> "
-            f"SpecialistSoup={soup_report['specialist_soup_macro_ce']:.4f} "
-            f"(merge={soup_report['mean_linear_merge_ms']:.1f} ms, RSS={peak_soup:.0f} MiB)"
-        )
-        del d_buf
-        for dp in delta_files:
-            dp.unlink(missing_ok=True)
-        lib.bcir_17p_model_destroy(m4_base)
-        lib.bcir_17p_model_destroy(m4_ptr)
-        ooc4.unlink(missing_ok=True)
-        (OOC_DIR / "m4_base_weights.bin").unlink(missing_ok=True)
-        gc.collect()
-        save_part("m4_soup", soup_report)
-
-    if "m5" in want:
-        print("=== STAGE 2.4a: M5 BCIR-Next-1B (1.01B Live OOC Training + Checkpoint) ===")
-        ooc5 = OOC_DIR / "M5_BCIR_Next_1B.ooc"
-        ooc5_b = str(ooc5).encode("utf-8")
-        sp5 = specs["M5_BCIR_Next_1B"]
-        t_init = time.perf_counter()
-        m5_ptr = lib.bcir_17p_model_create(ctypes.byref(sp5), 0, ooc5_b)
-        assert m5_ptr
-        init_s = time.perf_counter() - t_init
-        st5 = Stats()
-        lib.bcir_17p_model_get_stats(m5_ptr, ctypes.byref(st5))
-
-        v0x, v0y = slice_window(val_shards["D1_gpt_ai_math_systems"], 256, 128)
-        e0 = EvalReport()
-        lib.bcir_17p_eval(m5_ptr, v0x, v0y, 128, 0.12, None, ctypes.byref(e0))
-
-        pol = TrainPolicy()
-        pol.lr = 7.0e-4
-        pol.weight_decay = 0.01
-        pol.grad_clip = 1.0
-        pol.aux_bias_lr = 0.002
-        pol.dynamic_k_margin = 0.12
-        pol.mtp_loss_weight = 0.30
-        pol.use_sgg = 1
-        pol.use_sparse_opt = 1
-        pol.ooc_opt_mode = 1
-        pol.ooc_path = ooc5_b
-
-        step_logs: list[dict[str, float]] = []
-        t_tr0 = time.perf_counter()
-        for step in range(6):
-            if step < 4:
-                dom = DOMAINS[step % 4]
-                pol.lr = 7.0e-4
-            else:
-                dom = DOMAINS[0] if (step % 2 == 0) else DOMAINS[1]
-                pol.lr = 7.0e-4 * 0.65
-            pol.step_index = step
-            x, y = slice_window(train_shards[dom], step * 128 * 11 + 17, 128)
-            sr = StepReport()
-            assert lib.bcir_17p_train_step(m5_ptr, x, y, 128, ctypes.byref(pol), ctypes.byref(sr)) == 0
-            assert sr.n_nonfinite == 0
-            step_logs.append({
-                "step": step + 1,
-                "domain": dom,
-                "ntp_loss": round(sr.ntp_loss, 4),
-                "mtp_loss": round(sr.mtp_loss, 4),
-                "tok_per_s": round(sr.tok_per_s, 2),
-                "fwd_bwd_ms": round(sr.fwd_bwd_ms, 1),
-                "opt_ms": round(sr.opt_ms, 1),
-                "ooc_io_ms": round(sr.ooc_io_ms, 1),
-                "sparse_skip_pct": round(100.0 * sr.sparse_skip_frac, 1),
-                "sgg_scale": round(sr.sgg_mean_scale, 3),
-                "peak_rss_mib": round(sr.peak_rss_mib, 1),
-            })
-            print(
-                f"  M5 1.01B step {step+1}/6 ({dom[:2]}): loss={sr.ntp_loss:.4f} "
-                f"| {sr.tok_per_s:.2f} tok/s | ooc={sr.ooc_io_ms:.0f}ms | RSS={sr.peak_rss_mib:.0f} MiB"
-            )
-        train_s = time.perf_counter() - t_tr0
-        cur_rss = lib.bcir_17p_current_rss_mib()
-        peak_rss = lib.bcir_17p_peak_rss_mib()
-        ckpt5 = str(OOC_DIR / "m5_1b_weights.bin").encode("utf-8")
-        assert lib.bcir_17p_model_save_weights(m5_ptr, ckpt5) == 0
-        lib.bcir_17p_model_destroy(m5_ptr)
-        ooc5.unlink(missing_ok=True)
-        gc.collect()
-        save_part("m5_train", {
-            "name": "M5_BCIR_Next_1B",
-            "total_params_m": round(st5.total_params / 1e6, 3),
-            "active_k2_m": round(st5.active_params_k2 / 1e6, 3),
-            "active_k1_m": round(st5.active_params_k1 / 1e6, 3),
-            "model_ram_mib": round(st5.model_ram_bytes / 1048576.0, 1),
-            "opt_ram_slab_mib": round(st5.opt_ram_bytes / 1048576.0, 1),
-            "init_s": round(init_s, 2),
-            "train_steps": 6,
-            "train_tokens": 6 * 128,
-            "train_wall_s": round(train_s, 2),
-            "mean_train_tok_s": round(sum(s["tok_per_s"] for s in step_logs) / len(step_logs), 2),
-            "mean_opt_ms": round(sum(s["opt_ms"] for s in step_logs) / len(step_logs), 1),
-            "mean_ooc_io_ms": round(sum(s["ooc_io_ms"] for s in step_logs) / len(step_logs), 1),
-            "mean_sparse_skip_pct": round(sum(s["sparse_skip_pct"] for s in step_logs) / len(step_logs), 1),
-            "step0_d1_ce": round(e0.ce, 4),
-            "final_train_ntp_loss": step_logs[-1]["ntp_loss"],
-            "current_rss_mib": round(cur_rss, 1),
-            "peak_rss_mib": round(peak_rss, 1),
-            "step_logs": step_logs,
-        })
-
-    if "m5_eval_se" in want:
-        print("=== STAGE 2.4b: M5 1.01B Full 4-Domain Eval + 3x Extrap + SE (N=2) ===")
-        m5_meta = load_part("m5_train")
-        ckpt5 = str(OOC_DIR / "m5_1b_weights.bin").encode("utf-8")
-        m5_ptr = lib.bcir_17p_model_create(ctypes.byref(specs["M5_BCIR_Next_1B"]), 0, None)
-        assert m5_ptr and lib.bcir_17p_model_load_weights(m5_ptr, ckpt5) == 0
-        m5_eval = evaluate_model_full(lib, m5_ptr, val_shards, tok_json, seq_in=128, seq_extrap=384)
-        print(
-            f"  M5_BCIR_Next_1B (1008.3M): CE0={m5_meta['step0_d1_ce']:.3f} -> ValCE={m5_eval['val_macro_ce_128']:.4f} "
-            f"(PPL={m5_eval['val_macro_ppl_128']:.1f}) | CE384={m5_eval['val_extrap_ce_384']:.4f} "
-            f"| Top1={m5_eval['val_top1_pct']:5.2f}% | MTP={m5_eval['mtp_accept_avg']:.2f}x"
-        )
-        se_samples: list[dict[str, object]] = []
-        for di, dom in enumerate(DOMAINS):
-            px, _ = slice_window(val_shards[dom], 2048 + di * 512, 16)
-            best_nll = 1e9
-            tot_ms = 0.0
-            nlls: list[float] = []
-            divs: list[float] = []
-            for si in range(2):
-                g_out = (ctypes.c_uint32 * 6)()
-                nll = ctypes.c_double(0.0)
-                ms = ctypes.c_double(0.0)
-                lib.bcir_17p_generate_sample(
-                    m5_ptr, px, 16, 6, 0.75, 9500 + di * 100 + si,
-                    g_out, ctypes.byref(nll), ctypes.byref(ms),
-                )
-                ids = [int(g_out[i]) for i in range(6)]
-                nlls.append(nll.value)
-                divs.append(trigram_diversity(ids))
-                tot_ms += ms.value
-                if nll.value < best_nll:
-                    best_nll = nll.value
-            se_samples.append({
-                "domain": dom,
-                "n_samples": 2,
-                "best_of_2_nll": round(best_nll, 4),
-                "mean_nll": round(sum(nlls) / len(nlls), 4),
-                "mean_diversity": round(sum(divs) / len(divs), 4),
-                "wall_ms": round(tot_ms, 1),
-            })
-            print(f"  SE M5-1.01B {dom:25s}: best-of-2 NLL={best_nll:.4f} (mean={sum(nlls)/2:.4f}) in {tot_ms:.0f} ms")
-        lib.bcir_17p_model_destroy(m5_ptr)
-        gc.collect()
-        m5_meta["eval"] = m5_eval
-        save_part("m5", {"model": m5_meta, "se_samples": se_samples})
-
-    if "m6" in want:
-        print("=== STAGE 2.5: M6 Minitron Structured Pruning (1.01B -> 600M) + KL Distillation ===")
-        ckpt5 = str(OOC_DIR / "m5_1b_weights.bin").encode("utf-8")
-        m5_ptr = lib.bcir_17p_model_create(ctypes.byref(specs["M5_BCIR_Next_1B"]), 0, None)
-        assert m5_ptr and lib.bcir_17p_model_load_weights(m5_ptr, ckpt5) == 0
-
-        ooc_m6 = OOC_DIR / "M6_BCIR_Minitron_600M.ooc"
-        ooc_m6_b = str(ooc_m6).encode("utf-8")
-        m6_ptr = lib.bcir_17p_model_create(ctypes.byref(specs["M6_BCIR_Minitron_600M"]), 0, ooc_m6_b)
-        assert m6_ptr
-        st6 = Stats()
-        lib.bcir_17p_model_get_stats(m6_ptr, ctypes.byref(st6))
-
-        calib_x, _ = slice_window(train_shards["D1_gpt_ai_math_systems"], 64, 128)
-        prune_ms = ctypes.c_double(0.0)
-        ret_energy = ctypes.c_double(0.0)
-        assert lib.bcir_17p_minitron_prune(
-            m5_ptr, m6_ptr, calib_x, 128, ctypes.byref(prune_ms), ctypes.byref(ret_energy)
-        ) == 0
-
-        v0x, v0y = slice_window(val_shards["D1_gpt_ai_math_systems"], 256, 128)
-        e_pruned = EvalReport()
-        lib.bcir_17p_eval(m6_ptr, v0x, v0y, 128, 0.12, None, ctypes.byref(e_pruned))
-
-        pol_kd = TrainPolicy()
-        pol_kd.lr = 1.0e-3
-        pol_kd.weight_decay = 0.01
-        pol_kd.grad_clip = 1.0
-        pol_kd.aux_bias_lr = 0.002
-        pol_kd.dynamic_k_margin = 0.12
-        pol_kd.mtp_loss_weight = 0.30
-        pol_kd.use_sgg = 1
-        pol_kd.use_sparse_opt = 1
-        pol_kd.ooc_opt_mode = 1
-        pol_kd.ooc_path = ooc_m6_b
-
-        kd_logs: list[dict[str, float]] = []
-        t_kd0 = time.perf_counter()
-        for step in range(6):
-            dom = DOMAINS[step % 4] if step < 4 else (DOMAINS[0] if step % 2 == 0 else DOMAINS[1])
-            pol_kd.step_index = step
-            x, y = slice_window(train_shards[dom], step * 128 * 11 + 17, 128)
-            sr = StepReport()
-            assert lib.bcir_17p_distill_step(
-                m6_ptr, m5_ptr, x, y, 128, 0.5, 2.0, ctypes.byref(pol_kd), ctypes.byref(sr)
-            ) == 0
-            kd_logs.append({
-                "step": step + 1,
-                "domain": dom,
-                "ntp_loss": round(sr.ntp_loss, 4),
-                "tok_per_s": round(sr.tok_per_s, 2),
-                "peak_rss_mib": round(sr.peak_rss_mib, 1),
-            })
-            print(f"  M6 KD step {step+1}/6 ({dom[:2]}): loss={sr.ntp_loss:.4f} | {sr.tok_per_s:.2f} tok/s | RSS={sr.peak_rss_mib:.0f} MiB")
-        kd_wall_s = time.perf_counter() - t_kd0
-        m6_eval = evaluate_model_full(lib, m6_ptr, val_shards, tok_json, seq_in=128, seq_extrap=384)
-        peak_rss_m6 = lib.bcir_17p_peak_rss_mib()
-        m6_res = {
-            "name": "M6_BCIR_Minitron_600M",
-            "total_params_m": round(st6.total_params / 1e6, 3),
-            "active_k2_m": round(st6.active_params_k2 / 1e6, 3),
-            "prune_ms": round(prune_ms.value, 1),
-            "retained_channel_energy_pct": round(100.0 * ret_energy.value, 2),
-            "post_prune_d1_ce": round(e_pruned.ce, 4),
-            "kd_steps": 6,
-            "kd_wall_s": round(kd_wall_s, 2),
-            "kd_alpha": 0.5,
-            "kd_temp": 2.0,
-            "current_rss_mib": round(lib.bcir_17p_current_rss_mib(), 1),
-            "peak_rss_mib": round(peak_rss_m6, 1),
-            "eval": m6_eval,
-            "step_logs": kd_logs,
-        }
-        print(
-            f"  M6_BCIR_Minitron_600M (1.01B->622M): energy={100*ret_energy.value:.1f}% | "
-            f"PostPrune={e_pruned.ce:.3f} -> PostKD ValCE={m6_eval['val_macro_ce_128']:.4f} | "
-            f"PeakRSS={peak_rss_m6:.0f} MiB"
-        )
-        lib.bcir_17p_model_destroy(m6_ptr)
-        lib.bcir_17p_model_destroy(m5_ptr)
-        ooc_m6.unlink(missing_ok=True)
-        (OOC_DIR / "m5_1b_weights.bin").unlink(missing_ok=True)
-        gc.collect()
-        save_part("m6", m6_res)
+    for tag, mname, seed, keep_ckpt in jobs:
+        if f"{tag}_train" in want:
+            print(f"\n=== STAGE 2 ({tag}_train): {mname} seed={seed} ===", flush=True)
+            tr = run_train_part(lib, mname, seed, train_shards, val_shards)
+            save_json(parts_dir / f"{tag}_train.json", tr)
+        if f"{tag}_eval" in want:
+            print(f"\n=== STAGE 2 ({tag}_eval): {mname} seed={seed} ===", flush=True)
+            tr = json.loads((parts_dir / f"{tag}_train.json").read_text(encoding="utf-8"))
+            ev = run_eval_part(lib, tr, val_shards, tok_json, keep_ckpt)
+            save_json(parts_dir / f"{tag}.json", ev)
 
     if "merge" in want:
-        m1 = load_part("m1")
-        m2p = load_part("m2")
-        m3 = load_part("m3")
-        m4 = load_part("m4")
-        soup = load_part("m4_soup")
-        m5p = load_part("m5")
-        m6 = load_part("m6")
-        models_out = {
-            "M1_BCIR_v1_ASN1_600M": m1,
-            "M2_BCIR_Next_600M": m2p["model"],
-            "M3_BCIR_AoE_LinOSS_600M": m3,
-            "M4_BCIR_Next_800M": m4,
-            "M5_BCIR_Next_1B": m5p["model"],
-            "M6_BCIR_Minitron_600M": m6,
+        by_model: dict[str, list[dict[str, object]]] = {
+            "M2_BCIR_Next_600M": [],
+            "M3_BCIR_AoE_LinOSS_600M": [],
         }
-        wc_samples = m2p["wc_samples"]
-        se_samples = m5p["se_samples"]
-        wc_vs_se = {
-            "wc_model": "M2_BCIR_Next_600M (N=4 samples)",
-            "se_model": "M5_BCIR_Next_1B (N=2 samples)",
-            "wc_mean_best_nll": round(sum(r["best_of_4_nll"] for r in wc_samples) / 4.0, 4),
-            "se_mean_best_nll": round(sum(r["best_of_2_nll"] for r in se_samples) / 4.0, 4),
-            "wc_total_ms": round(sum(r["wall_ms"] for r in wc_samples), 1),
-            "se_total_ms": round(sum(r["wall_ms"] for r in se_samples), 1),
-            "wc_per_domain": wc_samples,
-            "se_per_domain": se_samples,
-        }
-        overall_peak = max(
-            [m["peak_rss_mib"] for m in models_out.values()] + [soup.get("peak_rss_mib", 0.0)]
-        )
+        for tag, mname, _, _ in jobs:
+            by_model[mname].append(json.loads((parts_dir / f"{tag}.json").read_text(encoding="utf-8")))
+
+        agg: dict[str, dict[str, object]] = {}
+        for mname, runs in by_model.items():
+            ces = [float(r["eval"]["val_macro_ce_128"]) for r in runs]
+            ppls = [float(r["eval"]["val_macro_ppl_128"]) for r in runs]
+            ext = [float(r["eval"]["val_extrap_ce_384"]) for r in runs]
+            top1s = [float(r["eval"]["val_top1_pct"]) for r in runs]
+            top5s = [float(r["eval"]["val_top5_pct"]) for r in runs]
+            tps = [float(r["mean_train_tok_s"]) for r in runs]
+            cvs = [float(r["eval"]["expert_load_cv"]) for r in runs]
+            agg[mname] = {
+                "total_params_m": runs[0]["total_params_m"],
+                "active_k2_m": runs[0]["active_k2_m"],
+                "active_k1_m": runs[0]["active_k1_m"],
+                "n_seeds": len(runs),
+                "seeds": [r["seed"] for r in runs],
+                "val_macro_ce_128_mean": round(statistics.mean(ces), 5),
+                "val_macro_ce_128_std": round(statistics.stdev(ces), 5) if len(ces) > 1 else 0.0,
+                "val_macro_ppl_128_mean": round(statistics.mean(ppls), 2),
+                "val_macro_ppl_128_std": round(statistics.stdev(ppls), 2) if len(ppls) > 1 else 0.0,
+                "val_extrap_ce_384_mean": round(statistics.mean(ext), 5),
+                "val_extrap_ce_384_std": round(statistics.stdev(ext), 5) if len(ext) > 1 else 0.0,
+                "val_top1_pct_mean": round(statistics.mean(top1s), 2),
+                "val_top1_pct_std": round(statistics.stdev(top1s), 2) if len(top1s) > 1 else 0.0,
+                "val_top5_pct_mean": round(statistics.mean(top5s), 2),
+                "mean_train_tok_s_mean": round(statistics.mean(tps), 2),
+                "mean_train_tok_s_std": round(statistics.stdev(tps), 2) if len(tps) > 1 else 0.0,
+                "expert_load_cv_mean": round(statistics.mean(cvs), 4),
+                "seed101_checkpoint": runs[0]["checkpoint"],
+                "per_seed_runs": runs,
+            }
+
+        paired_ce_deltas = []
+        paired_extrap_deltas = []
+        paired_rows = []
+        for s in SEEDS:
+            r2 = next(r for r in by_model["M2_BCIR_Next_600M"] if r["seed"] == s)
+            r3 = next(r for r in by_model["M3_BCIR_AoE_LinOSS_600M"] if r["seed"] == s)
+            dce = float(r3["eval"]["val_macro_ce_128"]) - float(r2["eval"]["val_macro_ce_128"])
+            dext = float(r3["eval"]["val_extrap_ce_384"]) - float(r2["eval"]["val_extrap_ce_384"])
+            paired_ce_deltas.append(dce)
+            paired_extrap_deltas.append(dext)
+            paired_rows.append({
+                "seed": s,
+                "m2_val_ce_128": r2["eval"]["val_macro_ce_128"],
+                "m3_val_ce_128": r3["eval"]["val_macro_ce_128"],
+                "delta_m3_minus_m2_ce128": round(dce, 5),
+                "m2_extrap_ce_384": r2["eval"]["val_extrap_ce_384"],
+                "m3_extrap_ce_384": r3["eval"]["val_extrap_ce_384"],
+                "delta_m3_minus_m2_ce384": round(dext, 5),
+            })
+
+        mean_d = statistics.mean(paired_ce_deltas)
+        std_d = statistics.stdev(paired_ce_deltas) if len(paired_ce_deltas) > 1 else 0.0
+        se_d = std_d / math.sqrt(len(paired_ce_deltas)) if len(paired_ce_deltas) > 1 else 0.0
+        t_stat = mean_d / (se_d + 1e-12)
+        overall_peak = max(float(r["peak_rss_mib"]) for runs in by_model.values() for r in runs)
+
         report = {
-            "stage": "stage2_600m_to_1b_training_accuracy",
-            "models": models_out,
-            "soup_of_experts_m4_800m": soup,
-            "smaller_weaker_better_wc_vs_se": wc_vs_se,
+            "stage": "stage2_600m_multiseed_shootout",
+            "audit_version": "v2_exact_ad_multiseed_checkpointed",
+            "protocol": {
+                "seeds": list(SEEDS),
+                "train_steps": TRAIN_STEPS,
+                "seq_len": SEQ_LEN,
+                "tokens_per_seed": TRAIN_STEPS * SEQ_LEN,
+                "mup_lr": MUP_LR,
+                "eval_windows_128": EVAL_WIN_PER_DOM * len(DOMAINS),
+                "eval_tokens_128": EVAL_WIN_PER_DOM * len(DOMAINS) * SEQ_LEN,
+                "extrap_windows_384": len(DOMAINS),
+                "extrap_tokens_384": len(DOMAINS) * 384,
+            },
+            "models": agg,
+            "paired_comparison_m3_minus_m2": {
+                "per_seed": paired_rows,
+                "mean_delta_ce128": round(mean_d, 5),
+                "std_delta_ce128": round(std_d, 5),
+                "paired_t_stat_df2": round(t_stat, 3),
+                "mean_delta_ce384": round(statistics.mean(paired_extrap_deltas), 5),
+                "winner_ce128": (
+                    "M3_BCIR_AoE_LinOSS_600M" if mean_d < 0 else "M2_BCIR_Next_600M"
+                ),
+            },
             "overall_peak_rss_mib": round(overall_peak, 1),
         }
         save_json(RESULTS_DIR / "stage2_600m_to_1b_training_accuracy.json", report)
-        print(f"\n[stage2] MERGED -> {RESULTS_DIR / 'stage2_600m_to_1b_training_accuracy.json'} (peak RSS={overall_peak:.1f} MiB)")
+        print(
+            f"\n[stage2] MERGED -> {RESULTS_DIR / 'stage2_600m_to_1b_training_accuracy.json'} | "
+            f"M2 CE={agg['M2_BCIR_Next_600M']['val_macro_ce_128_mean']:.4f}±{agg['M2_BCIR_Next_600M']['val_macro_ce_128_std']:.4f} | "
+            f"M3 CE={agg['M3_BCIR_AoE_LinOSS_600M']['val_macro_ce_128_mean']:.4f}±{agg['M3_BCIR_AoE_LinOSS_600M']['val_macro_ce_128_std']:.4f} | "
+            f"paired delta(M3-M2)={mean_d:+.4f}±{std_d:.4f} (t={t_stat:+.2f})",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

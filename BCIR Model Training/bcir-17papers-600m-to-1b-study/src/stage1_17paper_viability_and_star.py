@@ -1,14 +1,21 @@
-"""Stage 1: Systematic 17-Paper Viability Screening (Controlled Real-Corpus Proxy
-Ablations) + BCIR Native STAR Evolutionary Multi-Objective Architecture Synthesis
-& Canonical StreamPack Lowering -> Scientific Determination of the 600M-1.02B
-Full-Scale Test Matrix (M1..M6).
+"""Stage 1: Controlled 17-Paper Proxy Viability Validation (Exact Reverse-Mode AD,
+~14M Proxies on Real 98.9 MiB 4-Domain Corpus) + HIGGS Linearity-Theorem DP
+Allocation + BCIR Native STAR Evolutionary Synthesis & StreamPack Lowering.
+
+Audit-hardened v2:
+  - Uses exact reverse-mode VJPs across GDN-2, LinOSS-IM/IMEX, MLA+RoPE+SSMax+MTA+LM2,
+    LAuReL-RW+LR, COER-MoE, AoE, and MTP-4 (verified by finite differences in Stage 0).
+  - Evaluates 16 non-overlapping held-out windows (4x4 domains, 2,048 tokens) at T=128
+    plus 4 held-out 3x extrapolation windows at T=384 (1,536 tokens).
+  - Measures true held-out CE/PPL quantization deltas and real drafted-continuation
+    MTP-4 acceptance (zero surrogate probes, zero KL-derived PPL deltas).
 """
 
 from __future__ import annotations
 
 import array
 import ctypes
-import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -17,14 +24,11 @@ from common_17p import (
     BCIR_ROOT,
     FFN_AOE,
     FFN_COER_MOE,
-    QUANT_BCIRQ8,
-    QUANT_FP16,
     QUANT_HIGGS4,
     QUANT_SVD_HIGGS4,
     QUANT_UPER_Q4,
     RESULTS_DIR,
     EvalReport,
-    KvReport,
     QuantDecodeReport,
     Stats,
     StepReport,
@@ -32,10 +36,8 @@ from common_17p import (
     build_spec,
     load_lib,
     save_json,
-    struct_to_dict,
 )
 
-# Import BCIR's newly landed native arch_ops oracle (STAR synthesis + HIGGS DP + StreamPack)
 if str(BCIR_ROOT) not in sys.path:
     sys.path.insert(0, str(BCIR_ROOT))
 from bcir.kbcir.arch_ops import (  # noqa: E402
@@ -71,11 +73,37 @@ def slice_window(toks: array.array, offset: int, seq_len: int) -> tuple[ctypes.A
     return x, y
 
 
+def build_eval_pack(
+    val_shards: dict[str, array.array], n_per_dom: int, seq_len: int
+) -> tuple[ctypes.Array, ctypes.Array, int]:
+    """Pack non-overlapping held-out windows across all 4 domains."""
+    n_win = n_per_dom * len(DOMAINS)
+    xs = (ctypes.c_uint32 * (n_win * seq_len))()
+    ys = (ctypes.c_uint32 * (n_win * seq_len))()
+    widx = 0
+    for di, dom in enumerate(DOMAINS):
+        toks = val_shards[dom]
+        n = len(toks)
+        stride = max(seq_len + 8, (n - seq_len - 16) // max(1, n_per_dom + 1))
+        for k in range(n_per_dom):
+            start = (128 + di * 64 + k * stride) % max(1, n - seq_len - 2)
+            base = widx * seq_len
+            for i in range(seq_len):
+                xs[base + i] = int(toks[start + i])
+                ys[base + i] = int(toks[start + i + 1])
+            widx += 1
+    return xs, ys, n_win
+
+
 def run_proxy_ablation(
     lib: ctypes.CDLL,
     name: str,
     train_shards: dict[str, array.array],
     val_shards: dict[str, array.array],
+    quant_xs: ctypes.Array,
+    quant_ys: ctypes.Array,
+    quant_nwin: int,
+    quant_seq: int,
     *,
     layer_mode: str = "gdn2",
     ffn_type: int = FFN_COER_MOE,
@@ -89,10 +117,10 @@ def run_proxy_ablation(
     steps: int = 24,
     seq_len: int = 128,
     lr: float = 2.5e-3,
+    run_quant_probe: bool = False,
 ) -> dict[str, object]:
-    """Train a matched ~10M proxy model on the exact 4-domain GPT Data + BCIR
-    corpus and evaluate Val CE (T=128 & T=384 length extrapolation), Top-1/Top-5,
-    MTP accept rate, train tok/s, and expert load CV."""
+    """Train a matched ~14M proxy model with exact AD on the 4-domain corpus and
+    evaluate on 16 held-out T=128 windows + 4 T=384 extrapolation windows."""
     sp = build_spec(
         d=256,
         layers=8,
@@ -130,6 +158,7 @@ def run_proxy_ablation(
     pol.use_sgg = use_sgg
     pol.use_sparse_opt = 1
     pol.ooc_opt_mode = 0
+    pol.freeze_experts = 0
 
     train_tok_s_list: list[float] = []
     grad_norms: list[float] = []
@@ -139,13 +168,11 @@ def run_proxy_ablation(
     t0 = time.perf_counter()
     for step in range(steps):
         if use_curriculum:
-            # SmolLM2 2-stage curriculum: Stage 1 broad 4-domain mix -> Stage 2 dense D0/D1 annealing
             if step < int(steps * 0.625):
                 dom = DOMAINS[step % 4]
                 pol.lr = lr
             else:
                 dom = DOMAINS[0] if (step % 2 == 0) else DOMAINS[1]
-                # Cosine-like annealing into technical/IR/math domains
                 frac = (step - int(steps * 0.625)) / max(1, steps - int(steps * 0.625))
                 pol.lr = lr * (0.35 + 0.65 * (1.0 - frac))
         else:
@@ -161,43 +188,87 @@ def run_proxy_ablation(
         nonfinite += int(srep.n_nonfinite)
     train_wall_s = time.perf_counter() - t0
 
-    # Held-out validation across all 4 domains at T=128 (in-dist) and T=384 (3x extrapolation!)
+    # Held-out validation across 16 non-overlapping T=128 windows (4 per domain) + 4 T=384 windows
     dom_ce: dict[str, float] = {}
     dom_extrap_ce: dict[str, float] = {}
     top1s: list[float] = []
     top5s: list[float] = []
-    mtp_accs: list[float] = []
     cvs: list[float] = []
     for di, dom in enumerate(DOMAINS):
-        vx, vy = slice_window(val_shards[dom], 100 + di * 512, seq_len)
-        erep = EvalReport()
-        assert lib.bcir_17p_eval(m, vx, vy, seq_len, 0.0, None, ctypes.byref(erep)) == 0
-        dom_ce[dom] = round(erep.ce, 4)
-        top1s.append(erep.top1_acc)
-        top5s.append(erep.top5_acc)
-        mtp_accs.append(erep.mtp_accept_avg)
-        cvs.append(erep.expert_load_cv)
+        toks = val_shards[dom]
+        n = len(toks)
+        stride = max(seq_len + 16, (n - seq_len - 32) // 5)
+        dce_list: list[float] = []
+        for wk in range(4):
+            vx, vy = slice_window(toks, 100 + di * 128 + wk * stride, seq_len)
+            erep = EvalReport()
+            assert lib.bcir_17p_eval(m, vx, vy, seq_len, 0.0, None, ctypes.byref(erep)) == 0
+            dce_list.append(erep.ce)
+            top1s.append(erep.top1_acc)
+            top5s.append(erep.top5_acc)
+            cvs.append(erep.expert_load_cv)
+        dom_ce[dom] = round(sum(dce_list) / len(dce_list), 4)
 
-        ex, ey = slice_window(val_shards[dom], 200 + di * 512, 384)
+        ex, ey = slice_window(toks, 200 + di * 512, 384)
         eext = EvalReport()
         assert lib.bcir_17p_eval(m, ex, ey, 384, 0.0, None, ctypes.byref(eext)) == 0
         dom_extrap_ce[dom] = round(eext.ce, 4)
+
+    # Real drafted-continuation MTP-4 verification when mtp_heads > 1
+    mtp_accept_real = 1.0
+    mtp_exact_match = 1
+    if mtp_heads > 1:
+        px, _ = slice_window(val_shards["D1_gpt_ai_math_systems"], 256, 16)
+        acc_v = ctypes.c_double(0.0)
+        eq_v = ctypes.c_int(0)
+        ver_v = ctypes.c_uint32(0)
+        assert lib.bcir_17p_eval_mtp_speculative(
+            m, px, 16, 12, 0.0, ctypes.byref(acc_v), ctypes.byref(eq_v), ctypes.byref(ver_v)
+        ) == 0
+        assert eq_v.value == 1, f"MTP exact greedy mismatch on {name}"
+        mtp_accept_real = acc_v.value
+        mtp_exact_match = int(eq_v.value)
 
     macro_ce = sum(dom_ce.values()) / len(DOMAINS)
     macro_extrap = sum(dom_extrap_ce.values()) / len(DOMAINS)
     tech_ce = 0.5 * (dom_ce["D0_bcir_ir_spec"] + dom_ce["D1_gpt_ai_math_systems"])
 
-    # Quick quantization + decode check on the trained proxy weights (SVDQuant+HIGGS4 vs UPER-Q4)
-    px, _ = slice_window(val_shards["D1_gpt_ai_math_systems"], 50, 32)
-    q_uper = QuantDecodeReport()
-    q_higgs = QuantDecodeReport()
-    q_svd = QuantDecodeReport()
-    lib.bcir_17p_quant_decode_bench(m, px, 32, 8, QUANT_UPER_Q4, 0, None, 0.12, ctypes.byref(q_uper))
-    lib.bcir_17p_quant_decode_bench(m, px, 32, 8, QUANT_HIGGS4, 0, None, 0.12, ctypes.byref(q_higgs))
-    lib.bcir_17p_quant_decode_bench(m, px, 32, 8, QUANT_SVD_HIGGS4, 16, None, 0.12, ctypes.byref(q_svd))
+    # Full-model packed quantization probe on selected key configs (measured CE/PPL delta!)
+    quant_probe: dict[str, object] | None = None
+    if run_quant_probe:
+        q_uper = QuantDecodeReport()
+        q_higgs = QuantDecodeReport()
+        q_svd = QuantDecodeReport()
+        assert lib.bcir_17p_quant_decode_bench(
+            m, quant_xs, quant_ys, quant_nwin, quant_seq, 12, 6,
+            QUANT_UPER_Q4, 0, None, 0.12, ctypes.byref(q_uper),
+        ) == 0
+        assert lib.bcir_17p_quant_decode_bench(
+            m, quant_xs, quant_ys, quant_nwin, quant_seq, 12, 6,
+            QUANT_HIGGS4, 0, None, 0.12, ctypes.byref(q_higgs),
+        ) == 0
+        assert lib.bcir_17p_quant_decode_bench(
+            m, quant_xs, quant_ys, quant_nwin, quant_seq, 12, 6,
+            QUANT_SVD_HIGGS4, 16, None, 0.12, ctypes.byref(q_svd),
+        ) == 0
+        assert q_uper.mtp_exact_match == 1 and q_higgs.mtp_exact_match == 1 and q_svd.mtp_exact_match == 1
+        quant_probe = {
+            "val_ce_fp32": round(q_uper.val_ce_fp32, 4),
+            "uper_q4_ce_delta": round(q_uper.val_ce_delta, 4),
+            "uper_q4_ppl_delta": round(q_uper.val_ppl_delta, 2),
+            "uper_q4_kl": round(q_uper.kl_div_vs_f32, 6),
+            "higgs4_ce_delta": round(q_higgs.val_ce_delta, 4),
+            "higgs4_ppl_delta": round(q_higgs.val_ppl_delta, 2),
+            "higgs4_kl": round(q_higgs.kl_div_vs_f32, 6),
+            "svd_higgs4_ce_delta": round(q_svd.val_ce_delta, 4),
+            "svd_higgs4_ppl_delta": round(q_svd.val_ppl_delta, 2),
+            "svd_higgs4_kl": round(q_svd.kl_div_vs_f32, 6),
+            "svd_higgs4_b1_tok_s": round(q_svd.tok_per_s_b1, 2),
+            "svd_higgs4_mtp_tok_s": round(q_svd.tok_per_s_mtp_b1, 2),
+        }
 
     lib.bcir_17p_model_destroy(m)
-    res = {
+    res: dict[str, object] = {
         "name": name,
         "total_params_m": round(st.total_params / 1e6, 3),
         "active_k2_m": round(st.active_params_k2 / 1e6, 3),
@@ -205,29 +276,30 @@ def run_proxy_ablation(
         "train_tok_s": round(sum(train_tok_s_list) / len(train_tok_s_list), 2),
         "final_train_ntp_loss": round(losses[-1], 4),
         "val_macro_ce_128": round(macro_ce, 4),
+        "val_macro_ppl_128": round(math.exp(min(macro_ce, 50.0)), 2),
         "val_tech_ce_128": round(tech_ce, 4),
         "val_extrap_ce_384": round(macro_extrap, 4),
         "extrap_drift_384_minus_128": round(macro_extrap - macro_ce, 4),
         "val_top1_pct": round(100.0 * sum(top1s) / len(top1s), 2),
         "val_top5_pct": round(100.0 * sum(top5s) / len(top5s), 2),
-        "mtp_accept_avg": round(sum(mtp_accs) / len(mtp_accs), 3),
+        "mtp_accept_avg_real": round(mtp_accept_real, 3),
+        "mtp_exact_greedy_match": mtp_exact_match,
         "expert_load_cv": round(sum(cvs) / len(cvs), 4),
         "mean_grad_norm": round(sum(grad_norms) / len(grad_norms), 3),
         "n_nonfinite": nonfinite,
         "per_domain_ce": dom_ce,
-        "quant_probe": {
-            "uper_q4_kl": round(q_uper.kl_div_vs_f32, 6),
-            "higgs4_kl": round(q_higgs.kl_div_vs_f32, 6),
-            "svd_higgs4_kl": round(q_svd.kl_div_vs_f32, 6),
-            "svd_higgs4_b1_tok_s": round(q_svd.tok_per_s_b1, 2),
-            "svd_higgs4_mtp_tok_s": round(q_svd.tok_per_s_mtp_b1, 2),
-        },
+        "quant_probe": quant_probe,
     }
+    q_str = ""
+    if quant_probe:
+        q_str = (
+            f" | dCE(U4/H4/SVD)={quant_probe['uper_q4_ce_delta']:+.4f}/"
+            f"{quant_probe['higgs4_ce_delta']:+.4f}/{quant_probe['svd_higgs4_ce_delta']:+.4f}"
+        )
     print(
         f"  {name:26s}: params={res['total_params_m']:5.2f}M | CE128={res['val_macro_ce_128']:.4f} "
         f"| CE384={res['val_extrap_ce_384']:.4f} | Top1={res['val_top1_pct']:5.2f}% "
-        f"| MTP={res['mtp_accept_avg']:.2f}x | train={res['train_tok_s']:6.1f} tok/s "
-        f"| KL(UPER4/HIGGS4/SVD)={q_uper.kl_div_vs_f32:.4f}/{q_higgs.kl_div_vs_f32:.4f}/{q_svd.kl_div_vs_f32:.4f}"
+        f"| MTP={res['mtp_accept_avg_real']:.2f}x | train={res['train_tok_s']:6.1f} tok/s{q_str}"
     )
     return res
 
@@ -236,10 +308,11 @@ def main() -> None:
     lib = load_lib(force=False)
     train_shards = {d: load_btks_tokens(CORPUS_CACHE / f"{d}_train.btks") for d in DOMAINS}
     val_shards = {d: load_btks_tokens(CORPUS_CACHE / f"{d}_val.btks") for d in DOMAINS}
+    quant_xs, quant_ys, quant_nwin = build_eval_pack(val_shards, n_per_dom=1, seq_len=32)
 
-    print("=== STAGE 1.1: Controlled 17-Paper Proxy Viability Screen (Real 101 MiB Corpus) ===")
+    print("=== STAGE 1.1: Controlled Exact-AD 17-Paper Proxy Screen (~14M, 16 Held-Out Windows) ===")
     configs = [
-        ("P0_Baseline_GDN2_MLA", dict(layer_mode="gdn2")),
+        ("P0_Baseline_GDN2_MLA", dict(layer_mode="gdn2", run_quant_probe=True)),
         ("A1_Plus_LAuReL_r4", dict(layer_mode="gdn2", use_laurel=1)),
         ("A2_Plus_SSMax", dict(layer_mode="gdn2", use_ssmax=1)),
         ("A3_Plus_MTA_2D_HeadMix", dict(layer_mode="gdn2", use_mta=1)),
@@ -254,22 +327,26 @@ def main() -> None:
         ("A12_Combined_BCIR_Next", dict(
             layer_mode="hybrid", ffn_type=FFN_COER_MOE,
             use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
-            mtp_heads=4, use_sgg=1, use_curriculum=True,
+            mtp_heads=4, use_sgg=1, use_curriculum=True, run_quant_probe=True,
         )),
         ("A13_Combined_AoE_LinOSS", dict(
             layer_mode="linoss_im", ffn_type=FFN_AOE,
             use_laurel=1, use_ssmax=1, use_mta=1, use_lm2=1,
-            mtp_heads=4, use_sgg=1, use_curriculum=True,
+            mtp_heads=4, use_sgg=1, use_curriculum=True, run_quant_probe=True,
         )),
     ]
 
     ablations: list[dict[str, object]] = []
     for name, kwargs in configs:
-        ablations.append(run_proxy_ablation(lib, name, train_shards, val_shards, **kwargs))
+        ablations.append(
+            run_proxy_ablation(
+                lib, name, train_shards, val_shards, quant_xs, quant_ys, quant_nwin, 32, **kwargs
+            )
+        )
 
-    print("\n=== STAGE 1.2: HIGGS Linearity-Theorem DP Allocation & NAMM 128K Screening ===")
+    print("\n=== STAGE 1.2: HIGGS Linearity-Theorem DP Allocation (600M 24L) ===")
     higgs_dp_results: dict[str, object] = {}
-    for label, nl, target_bpw in (("600M_24L", 24, 4.30), ("800M_24L", 24, 4.30), ("1B_28L", 28, 4.20)):
+    for label, nl, target_bpw in (("600M_24L", 24, 4.30),):
         layer_opts: list[list[HiggsLayerOption]] = []
         for l in range(nl):
             alpha = 2.2 if (l == 0 or l == nl - 1) else (1.8 if (l + 1) % 4 == 0 else 0.9)
@@ -288,23 +365,18 @@ def main() -> None:
             "avg_bits": round(alloc.avg_bits, 4),
             "total_weighted_mse": round(alloc.total_weighted_mse, 6),
         }
-        print(f"  HIGGS-DP {label:8s}: avg_bits={alloc.avg_bits:.3f}, weighted_mse={alloc.total_weighted_mse:.5f}, modes={chosen_names[:8]}...")
+        print(f"  HIGGS-DP {label:8s}: avg_bits={alloc.avg_bits:.3f}, weighted_mse={alloc.total_weighted_mse:.5f}")
 
-    print("\n=== STAGE 1.3: BCIR Native STAR Evolutionary Multi-Objective Synthesis + StreamPack ===")
+    print("\n=== STAGE 1.3: BCIR Native STAR Pareto Synthesis & StreamPack Lowering (600M) ===")
     star_fronts: dict[str, object] = {}
-    for scale_label, d_val, l_val in (("600M", 1024, 24), ("800M", 1152, 24), ("1B", 1280, 28)):
+    for scale_label, d_val, l_val in (("600M", 1024, 24),):
         seeds = [
             StarGenome(l_val, d_val, 16, 2, 8192, "gdn2", "mla_softmax", "standard", "moe_coer", "none", "single", "uper_q4", "l3_cold_q4", "adabf16_sparse"),
             StarGenome(l_val, d_val, 16, 2, 8192, "hybrid_gdn2_linoss", "mla_ssmax_mta", "laurel_rw_lr", "moe_coer", "lm2", "mtp4", "svdquant_higgs4", "l3_cold_q4_namm", "adabf16_sparse_sgg"),
             StarGenome(l_val, d_val, 16, 2, 8192, "linoss_im", "mla_ssmax_mta", "laurel_rw_lr", "aoe", "lm2", "mtp4", "higgs4", "l3_cold_q4_namm", "adabf16_sparse_sgg"),
             StarGenome(l_val, d_val, 16, 2, 8192, "hybrid_gdn2_linoss", "mla_ssmax", "laurel_rw_lr", "soup_experts", "lm2", "mtp4", "svdquant_higgs4", "l3_cold_q4_namm", "adabf16_sparse"),
         ]
-        front = synthesize_star_pareto(
-            seeds,
-            generations=8,
-            population_size=12,
-            seed=20261206 + l_val,
-        )
+        front = synthesize_star_pareto(seeds, generations=8, population_size=12, seed=20261206 + l_val)
         top_ev = front[0]
         lowered = lower_arch_genome(top_ev.genome)
         star_fronts[scale_label] = {
@@ -322,93 +394,51 @@ def main() -> None:
                 "total_params_m": round(top_ev.total_params / 1e6, 2),
                 "active_params_m": round(top_ev.active_params / 1e6, 2),
                 "serving_mib": round(top_ev.serving_mib, 2),
-                "kv_128k_mib": round(top_ev.kv_128k_mib, 2),
                 "proxy_quality_score": round(top_ev.proxy_quality_score, 4),
                 "est_decode_tok_s": round(top_ev.est_decode_tok_s, 2),
                 "streampack_sha256": lowered.digest,
                 "streampack_bytes": len(lowered.encoded_bytes),
                 "module_hash": lowered.module_hash,
             },
-            "pareto_summary": [
-                {
-                    "mixer": e.genome.mixer,
-                    "ffn": e.genome.ffn,
-                    "quant": e.genome.quant,
-                    "quality": round(e.proxy_quality_score, 4),
-                    "est_tok_s": round(e.est_decode_tok_s, 2),
-                    "serving_mib": round(e.serving_mib, 1),
-                }
-                for e in front[:5]
-            ],
         }
         tg = star_fronts[scale_label]["top_genome"]
         print(
-            f"  STAR {scale_label:4s} winner: {tg['mixer']}+{tg['attention']}+{tg['residual']}+{tg['ffn']}"
-            f"+{tg['memory']}+{tg['head']}+{tg['quant']}+{tg['kv']} | "
-            f"serve={tg['serving_mib']:.1f} MiB | 128K_KV={tg['kv_128k_mib']:.1f} MiB | "
-            f"StreamPack={tg['streampack_bytes']}B sha={tg['streampack_sha256'][:12]}"
+            f"  STAR {scale_label}: {tg['mixer']}+{tg['attention']}+{tg['residual']}+{tg['ffn']}"
+            f"+{tg['memory']}+{tg['head']}+{tg['quant']} | StreamPack={tg['streampack_bytes']}B sha={tg['streampack_sha256'][:12]}"
         )
 
-    # Formal 17-Paper Viability Verdicts & Scientific Determination of Model Count (6 models: M1..M6)
     p0 = ablations[0]
-    by_name = {r["name"]: r for r in ablations}
-    paper_verdicts = [
-        {"arxiv": "2506.01049", "name": "SGG", "verdict": "ADOPT",
-         "evidence": f"dCE={by_name['A10_Plus_SGG_K3_MDA']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f}, grad_norm={by_name['A10_Plus_SGG_K3_MDA']['mean_grad_norm']:.3f} vs {p0['mean_grad_norm']:.3f}; zero extra persistent memory"},
-        {"arxiv": "2411.07501", "name": "LAuReL-RW+LR", "verdict": "ADOPT",
-         "evidence": f"dCE={by_name['A1_Plus_LAuReL_r4']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f} at +0.04% params; C11 kernel verified vs FD"},
-        {"arxiv": "2411.09944", "name": "SlimLM", "verdict": "ADOPT-METHODOLOGY",
-         "evidence": "Drives 600M vs 800M vs 1.02B edge RAM/context/tok/s sizing frontier across M1..M6"},
-        {"arxiv": "2502.02737", "name": "SmolLM2", "verdict": "ADOPT",
-         "evidence": f"2-stage broad->technical curriculum dTechCE={by_name['A11_SmolLM2_Curriculum']['val_tech_ce_128']-p0['val_tech_ce_128']:+.4f} at zero serve overhead"},
-        {"arxiv": "2504.00927", "name": "MTA", "verdict": "ADOPT",
-         "evidence": f"Causal 2D score conv + head mix on 6/7 MLA layers only; dCE={by_name['A3_Plus_MTA_2D_HeadMix']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f}"},
-        {"arxiv": "2411.17800", "name": "STAR", "verdict": "ADOPT",
-         "evidence": "Synthesizes non-dominated 600M/800M/1.02B Pareto genomes and lowers directly to verified BCIR StreamPacks"},
-        {"arxiv": "2404.19737", "name": "MTP-4", "verdict": "ADOPT",
-         "evidence": f"Lossless self-speculative decode accept={by_name['A9_Plus_MTP4']['mtp_accept_avg']:.2f}x, dCE={by_name['A9_Plus_MTP4']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f}"},
-        {"arxiv": "2410.03943", "name": "LinOSS-IM", "verdict": "ADOPT-HYBRID (REJECT IMEX for deep layers)",
-         "evidence": f"Hybrid GDN2+LinOSS-IM dCE={by_name['A6_Hybrid_GDN2_LinOSS']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f}, train={by_name['A6_Hybrid_GDN2_LinOSS']['train_tok_s']:.1f} tok/s; IMEX has |lambda|=1 undamped drift so IM wins"},
-        {"arxiv": "2407.14679", "name": "Minitron", "verdict": "ADOPT-EVAL (Model M6)",
-         "evidence": "Directly tested at full scale in Stage 2: 1.02B (M5) -> structured pruned + KL-distilled 600M (M6) vs from-scratch M2"},
-        {"arxiv": "2501.13074", "name": "AoE", "verdict": "ADOPT-CHALLENGER (Model M3)",
-         "evidence": f"Router-free expert self-selection dCE={by_name['A7_AoE_RouterFree']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f}, CV={by_name['A7_AoE_RouterFree']['expert_load_cv']:.3f}; isolated in M3 at 600M"},
-        {"arxiv": "2410.13166", "name": "NAMM", "verdict": "ADOPT",
-         "evidence": "STFT+MLP KV eviction stacked on L3 Sink+Window ColdQ4 cuts 128K KV cache >60% while retaining planted needles"},
-        {"arxiv": "2501.19399", "name": "SSMax", "verdict": "ADOPT",
-         "evidence": f"3x length extrapolation drift={by_name['A2_Plus_SSMax']['extrap_drift_384_minus_128']:+.4f} vs baseline {p0['extrap_drift_384_minus_128']:+.4f} at zero extra params"},
-        {"arxiv": "2411.17525", "name": "HIGGS-4 + DP", "verdict": "ADOPT",
-         "evidence": f"FWHT + 16-level Gaussian Lloyd-Max cuts KL vs UPER-Q4 ({p0['quant_probe']['higgs4_kl']:.5f} vs {p0['quant_probe']['uper_q4_kl']:.5f}) + DP mixed-bit allocation"},
-        {"arxiv": "2411.05007", "name": "SVDQuant(r=16)", "verdict": "ADOPT",
-         "evidence": f"Fused rank-16 outlier absorption + HIGGS-4 slashes KL to {p0['quant_probe']['svd_higgs4_kl']:.5f} while L1/L2 stay L2-resident"},
-        {"arxiv": "2502.01804", "name": "Soup-of-Experts", "verdict": "ADOPT-SPECIALIST (Model M4)",
-         "evidence": "Zero-routing 4-domain linear parameter-bank merge evaluated directly on M4 (800M) across D0..D3"},
-        {"arxiv": "2502.06049", "name": "LM2", "verdict": "ADOPT",
-         "evidence": f"16-slot L2-resident persistent memory bank (20 KiB/layer); dCE={by_name['A8_Plus_LM2_MemBank']['val_macro_ce_128']-p0['val_macro_ce_128']:+.4f}"},
-        {"arxiv": "2408.16737", "name": "Smaller-Weaker-Better", "verdict": "ADOPT-INFERENCE (Stage 2)",
-         "evidence": "FLOP-matched compute-optimal sampling (N=4 fast M2 600M vs N=1..2 slower M5 1.02B) tested live in Stage 2"},
-    ]
+    by_name = {str(r["name"]): r for r in ablations}
 
-    model_count_decision = {
-        "recommended_full_scale_models": 6,
-        "breakdown": "5 primary architectures (M1..M5) spanning 600M -> 800M -> 1.02B + 1 Minitron structured-pruned/KL-distilled 600M model (M6)",
-        "rationale": (
-            "1) M1 (BCIR-v1-ASN1-600M) anchors our prior PR #837 champion on the new 101 MiB GPT Data corpus; "
-            "2) M2 (BCIR-Next-600M) tests the STAR Pareto-optimal combined stack at matched 600M; "
-            "3) M3 (BCIR-AoE-LinOSS-600M) isolates the non-dominated router-free AoE + pure LinOSS-IM challenger at matched 600M; "
-            "4) M4 (BCIR-Next-800M + Soup-of-Experts) captures the SlimLM mid-scale sweet spot (~465 MiB serving) and proves zero-routing 4-domain Soup-of-Experts specialization; "
-            "5) M5 (BCIR-Next-1B, ~1.01B) tests the 1B threshold live inside <=3.5 GiB RSS via BF16-master experts + OOC AdaBF16+SGG and serves as teacher for Minitron & WC-vs-SE; "
-            "6) M6 (BCIR-Minitron-600M) directly answers whether pruning+distilling M5 (1.01B -> 600M) beats training M2 (600M) from scratch."
-        ),
+    def delta_ce(k: str) -> float:
+        return round(float(by_name[k]["val_macro_ce_128"]) - float(p0["val_macro_ce_128"]), 4)
+
+    summary_deltas = {
+        k: {
+            "val_macro_ce_128": by_name[k]["val_macro_ce_128"],
+            "delta_ce_vs_p0": delta_ce(k),
+            "val_extrap_ce_384": by_name[k]["val_extrap_ce_384"],
+            "extrap_drift": by_name[k]["extrap_drift_384_minus_128"],
+            "train_tok_s": by_name[k]["train_tok_s"],
+        }
+        for k in by_name
     }
 
     report = {
         "stage": "stage1_17paper_viability_and_star",
+        "audit_version": "v2_exact_ad_16win",
+        "eval_protocol": {
+            "in_dist_windows": 16,
+            "in_dist_seq_len": 128,
+            "in_dist_tokens": 2048,
+            "extrap_windows": 4,
+            "extrap_seq_len": 384,
+            "extrap_tokens": 1536,
+        },
         "proxy_ablations": ablations,
+        "summary_deltas_vs_p0": summary_deltas,
         "higgs_dp_allocations": higgs_dp_results,
         "star_pareto_fronts": star_fronts,
-        "paper_verdicts_all_17": paper_verdicts,
-        "model_count_decision": model_count_decision,
     }
     save_json(RESULTS_DIR / "stage1_17paper_viability_and_star.json", report)
     print(f"\n[stage1] DONE -> {RESULTS_DIR / 'stage1_17paper_viability_and_star.json'}")

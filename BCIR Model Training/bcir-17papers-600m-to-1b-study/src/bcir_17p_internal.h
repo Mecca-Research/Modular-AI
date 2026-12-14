@@ -203,5 +203,6 @@ void bcir_17p_gemv_q8_avx2(const int8_t *W_q, const float *scales, const float *
 void bcir_17p_gemv_uper4_avx2(const uint8_t *W_q4, const float *scales, const float *x,
                               float *y, uint32_t M, uint32_t K);
 void bcir_17p_apply_rope_pair(float *v, uint32_t dim, uint32_t pos);
+void bcir_17p_apply_rope_pair_bwd(float *dv, uint32_t dim, uint32_t pos);
 
 #endif /* BCIR_17P_INTERNAL_H */
