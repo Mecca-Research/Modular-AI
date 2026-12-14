@@ -206,7 +206,7 @@ int mpa_study_bench_mul(int bit_width, int repeats, uint32_t seed, mpa1_result_t
 
     /* 3. BCIR Schoolbook */
     int sb_inner = (bit_width >= 16384) ? 1 : inner;
-    int sb_reps = (bit_width >= 65536) ? 3 : repeats;
+    int sb_reps = (bit_width >= 65536 && repeats > 3) ? 3 : repeats;
     bcir_mpa_mul_schoolbook(a, n, b, n, o_sb);
     for (int r = 0; r < sb_reps; ++r) {
         double t0 = now_us();
@@ -930,16 +930,29 @@ int mpa_study_bench_linalg_mpa2(uint32_t n, const int64_t *A, const int64_t *b,
             }
             t_med = median_us(ts, repeats);
             double max_rad = 0.0;
-            for (uint32_t i = 0; i < n; ++i) {
+            double *rads = (double *)malloc((size_t)n * sizeof(double));
+            if (!rads) { ok = 0; }
+            for (uint32_t i = 0; ok && i < n; ++i) {
                 arb_srcptr ent = arb_mat_entry(aX, (slong)i, 0);
                 if (!arb_is_finite(ent) || !arb_contains_fmpq(ent, fmpq_mat_entry(fX_auto, (slong)i, 0))) {
                     ok = 0;
                     break;
                 }
                 double rad = mag_get_d(arb_radref(ent));
+                rads[i] = rad;
                 if (rad > max_rad) max_rad = rad;
             }
-            max_rel_rad = (ok && norm_x > 0.0) ? (max_rad / norm_x) : (ok ? max_rad : -1.0);
+            double rad_l2 = 0.0;
+            if (ok && max_rad > 0.0) {
+                double sum_sq = 0.0;
+                for (uint32_t i = 0; i < n; ++i) {
+                    double s = rads[i] / max_rad;
+                    sum_sq += s * s;
+                }
+                rad_l2 = max_rad * sqrt(sum_sq);
+            }
+            free(rads);
+            max_rel_rad = (ok && norm_x > 0.0) ? (rad_l2 / norm_x) : (ok ? rad_l2 : -1.0);
         }
         if (p_idx == 0) { res->arb64_ok = ok; res->arb64_us = t_med; res->arb64_max_rad = max_rel_rad; }
         if (p_idx == 1) { res->arb128_ok = ok; res->arb128_us = t_med; res->arb128_max_rad = max_rel_rad; }
@@ -1043,26 +1056,63 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
         free(abuf); free(ref_n); free(ref_d); free(ref_limbs);
         return -2;
     }
+    size_t out_buf_bytes = 2U * (size_t)n * (sizeof(bcir_mpa_bigint_t) + limb_cap * sizeof(uint32_t));
+    size_t mat_bytes = (size_t)n * (size_t)n * sizeof(uint32_t);
+    size_t aligned_slot = ((mat_bytes + 4095U) / 4096U) * 4096U;
+    size_t a_xmod = (((size_t)n * sizeof(uint32_t) + 7U) & ~(size_t)7U);
+    size_t a_Rarr = (((size_t)n * sizeof(bcir_mpa_bigint_t) + 7U) & ~(size_t)7U);
+    size_t a_M = ((((n_primes + 4U) * sizeof(uint32_t)) + 7U) & ~(size_t)7U);
+    size_t a_tmp = ((((n_primes + 6U) * sizeof(uint32_t)) + 7U) & ~(size_t)7U);
+    size_t a_kbi = 8U;
+    size_t actual_crt_bytes = a_xmod + a_Rarr + a_M + a_tmp + a_kbi + (size_t)n * a_tmp;
     res->primes_used = (int)primes_used;
-    res->arena_reuse_peak_bytes = arena.peak;
+    res->arena_reuse_peak_bytes = arena.peak + out_buf_bytes;
 
-    /* 1. Plan exact lifetimes using REAL BCIR C++23 runtime/cpp/bcir_static_memory.cpp!
-     * Items:
-     *   - rid 0: persistent CRT accumulator vector R[n] + M (live [0, 2*P + 2])
-     *   - rid 1: persistent proof/solution certificate (x_num, x_den) (live [2*P, 2*P + 2])
-     *   - rid 2..P+1: per-prime modular elimination matrix A_mod + b_mod + LU scratch (live [2*k, 2*k+2])
+    /* Compute actual serialized checkpoint buffer size from exact reference solution */
+    size_t ref_payload_bytes = sizeof(uint32_t);
+    for (uint32_t i = 0; i < n; ++i) {
+        ref_payload_bytes += 2U * sizeof(int32_t) + 2U * sizeof(uint32_t) +
+                             (ref_n[i].len + ref_d[i].len) * sizeof(uint32_t);
+    }
+    size_t cert_bytes = 2U * (size_t)n * (primes_used + 4U) * sizeof(uint32_t);
+    size_t min_ck_plan = cert_bytes > ref_payload_bytes ? cert_bytes : ref_payload_bytes;
+    size_t ck_plan_sz = ((min_ck_plan + 4095U) / 4096U) * 4096U;
+
+    /* 1. Plan exact full-solve lifetimes using REAL BCIR C++23 runtime/cpp/bcir_static_memory.cpp!
+     * Accounts for EVERY real buffer and runtime capacity:
+     *   - rid 0: persistent CRT accumulators R[n] + M + tmp + k (n_primes+4 limb cap, live [0, 3*P])
+     *   - rid 1: persistent rational outputs (x_num, x_den + 2*n*limb_cap limbs, live [0, 3*P + 2])
+     *   - rid 2: final 4096-aligned checkpoint serialization buffer (live [3*P, 3*P + 2], after CRT release)
+     *   - per-prime k = 0..P-1:
+     *       - elimination matrix A_mod + b_mod + LU scratch (floored at O_DIRECT slot, live [3*k, 3*k + 1])
+     *       - on periodic verify steps: Farey + exact A*x==b verification scratch (live [3*k + 1, 3*k + 2])
      */
     size_t P = primes_used;
-    size_t n_items = P + 2U;
+    size_t prime_mat_bytes = (size_t)n * (size_t)(n + 2U) * sizeof(uint32_t) * 2U;
+    if (aligned_slot > prime_mat_bytes) prime_mat_bytes = aligned_slot;
+    size_t verify_scratch_bytes = (arena.peak > actual_crt_bytes) ? (arena.peak - actual_crt_bytes) : prime_mat_bytes;
+    size_t n_verify_steps = 0U;
+    for (size_t k = 0; k < P; ++k) {
+        size_t u = k + 1U;
+        if (u <= 4U || (u % 4U) == 0U || u == P) n_verify_steps += 1U;
+    }
+    size_t n_items = 3U + P + n_verify_steps;
     bcir_sm_item *items = (bcir_sm_item *)malloc(n_items * sizeof(bcir_sm_item));
     bcir_sm_offset *offs = (bcir_sm_offset *)malloc(n_items * sizeof(bcir_sm_offset));
-    int64_t crt_bytes = (int64_t)((n + 2U) * (P + 4U) * sizeof(uint32_t));
-    int64_t prime_mat_bytes = (int64_t)((size_t)n * (size_t)(n + 2U) * sizeof(uint32_t) * 2U);
-    int64_t cert_bytes = (int64_t)(2U * (size_t)n * (P + 4U) * sizeof(uint32_t));
-    items[0] = (bcir_sm_item){0, crt_bytes, 64, 0, (int64_t)(2U * P + 2U)};
-    items[1] = (bcir_sm_item){1, cert_bytes, 64, (int64_t)(2U * P), (int64_t)(2U * P + 2U)};
+    size_t idx_it = 0U;
+    items[idx_it++] = (bcir_sm_item){0, (int64_t)actual_crt_bytes, 64, 0, (int64_t)(3U * P)};
+    items[idx_it++] = (bcir_sm_item){1, (int64_t)out_buf_bytes, 64, 0, (int64_t)(3U * P + 2U)};
+    items[idx_it++] = (bcir_sm_item){2, (int64_t)ck_plan_sz, 4096, (int64_t)(3U * P), (int64_t)(3U * P + 2U)};
     for (size_t k = 0; k < P; ++k) {
-        items[2U + k] = (bcir_sm_item){(int64_t)(2U + k), prime_mat_bytes, 64, (int64_t)(2U * k), (int64_t)(2U * k + 2U)};
+        items[idx_it++] = (bcir_sm_item){
+            (int64_t)idx_it, (int64_t)prime_mat_bytes, 64, (int64_t)(3U * k), (int64_t)(3U * k + 1U)
+        };
+        size_t u = k + 1U;
+        if (u <= 4U || (u % 4U) == 0U || u == P) {
+            items[idx_it++] = (bcir_sm_item){
+                (int64_t)idx_it, (int64_t)verify_scratch_bytes, 64, (int64_t)(3U * k + 1U), (int64_t)(3U * k + 2U)
+            };
+        }
     }
     bcir_host_allocator alloc = bcir_host_allocator_default();
     int64_t lb = 0;
@@ -1079,8 +1129,6 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
     free(items); free(offs);
 
     /* 2. Compile REAL BCIR C11 DMA descriptors (runtime/c/bcir_dma.c) for DRAM <-> HAM staging */
-    size_t mat_bytes = (size_t)n * (size_t)n * sizeof(uint32_t);
-    size_t aligned_slot = ((mat_bytes + 4095U) / 4096U) * 4096U;
     bcir_dma_bank banks[2] = {
         { (uint64_t)aligned_slot * 4U, 1U, 4096U },              /* Bank 0: DRAM staging window */
         { (uint64_t)aligned_slot * (uint64_t)(P + 4U), 1U, 4096U } /* Bank 1: HAM NVMe/file backing */
@@ -1099,7 +1147,7 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
     res->dma_admitted = (dma_rc == BCIR_DMA_OK && ref_bits == 0U);
     res->dma_desc_count = desc_cnt;
 
-    /* 3. Mode A: Unrestricted (retains all P modular matrices + per-prime solutions simultaneously) */
+    /* 3. Mode A: Unrestricted (retains all P modular matrices + per-prime solutions + CRT/output/verify) */
     uint32_t **all_Amod = (uint32_t **)calloc(P, sizeof(uint32_t *));
     uint32_t **all_bmod = (uint32_t **)calloc(P, sizeof(uint32_t *));
     uint32_t **all_xmod = (uint32_t **)calloc(P, sizeof(uint32_t *));
@@ -1134,8 +1182,8 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
         }
     }
     res->unrestricted_us = now_us() - t0;
-    /* Add arena scratch of the last prime + CRT state */
-    res->unrestricted_peak_bytes = unres_bytes + (size_t)crt_bytes + (size_t)n * (size_t)n * sizeof(uint32_t);
+    /* All P prime matrices + persistent CRT/output buffers + verification scratch */
+    res->unrestricted_peak_bytes = unres_bytes + actual_crt_bytes + out_buf_bytes + verify_scratch_bytes;
 
     /* 4. Mode C: HAM O_DIRECT streamed staging + full CRT + Farey reconstruction + exact A*x==b verify + checkpoint */
     size_t io_buf_sz = aligned_slot;
@@ -1328,6 +1376,14 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
                     }
                 }
 
+                /* Record Phase-1 simultaneous live DRAM peak (staging tile + CRT/verify arena + vectors + outputs) */
+                size_t ham_dram_peak = io_buf_sz + ham_arena.peak + 2U * (size_t)n * sizeof(uint32_t) + out_buf_bytes;
+
+                /* Release dead Phase-1 CRT/elimination buffers before Phase-2 checkpoint serialization */
+                free(bm_s); bm_s = NULL;
+                free(xm_s); xm_s = NULL;
+                free(ham_abuf); ham_abuf = NULL;
+
                 /* Serialize HAM's own reconstructed rational certificate (ham_n, ham_d) and commit to HAM */
                 if (ham_match) {
                     size_t payload_bytes = sizeof(uint32_t);
@@ -1339,6 +1395,8 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
                     size_t ck_sz = ((min_ck + 4095U) / 4096U) * 4096U;
                     void *ck_buf = NULL;
                     if (posix_memalign(&ck_buf, 4096U, ck_sz) == 0 && ck_buf) {
+                        size_t ckpt_live = io_buf_sz + out_buf_bytes + ck_sz;
+                        if (ckpt_live > ham_dram_peak) ham_dram_peak = ckpt_live;
                         double tc0 = now_us();
                         memset(ck_buf, 0, ck_sz);
                         uint8_t *dst = (uint8_t *)ck_buf;
@@ -1378,8 +1436,11 @@ int mpa_study_bench_ham_mpa6(uint32_t n, const int64_t *A, const int64_t *b,
                         ham_match = 0;
                     }
                 }
+                res->ham_dram_peak_bytes = ham_dram_peak;
             }
-            res->ham_dram_peak_bytes = io_buf_sz + ham_arena.peak + 2U * (size_t)n * sizeof(uint32_t);
+            if (res->ham_dram_peak_bytes == 0U) {
+                res->ham_dram_peak_bytes = io_buf_sz + ham_arena.peak + 2U * (size_t)n * sizeof(uint32_t) + out_buf_bytes;
+            }
         }
         free(bm_s); free(xm_s); free(ham_abuf);
         free(ham_n); free(ham_d); free(ham_out_limbs);

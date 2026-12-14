@@ -164,11 +164,11 @@ def make_fig04(s2: dict) -> None:
     arb128_x = [r["n"] for r in hilb if r["arb128_ok"]]
     arb128_y = [max(r["arb128_max_rad"], 1e-40) for r in hilb if r["arb128_ok"]]
     if arb128_x:
-        ax1.semilogy(arb128_x, arb128_y, "D-", lw=2, label="FLINT/Arb 128-bit Certified Relative Radius", color="#2ca02c")
+        ax1.semilogy(arb128_x, arb128_y, "D-", lw=2, label="FLINT/Arb 128-bit Certified L2 Rel. Radius", color="#2ca02c")
     ax1.axhline(1.0, color="black", ls=":", alpha=0.6, label="100% Error (Complete Digit Loss)")
     ax1.set_title("MPA-2: Hilbert Systems — Tiny Backward Residual vs Exploding Forward Error")
     ax1.set_xlabel("Hilbert Dimension n")
-    ax1.set_ylabel("Dimensionless Relative Error / Certified Radius (log)")
+    ax1.set_ylabel("Dimensionless Relative Error / Certified L2 Radius (log)")
     ax1.legend(loc="lower right", fontsize=7.8)
 
     vn = [r["n"] for r in vand]
@@ -178,11 +178,11 @@ def make_fig04(s2: dict) -> None:
     arb64_x = [r["n"] for r in vand if r["arb64_ok"]]
     arb64_y = [max(r["arb64_max_rad"], 1e-30) for r in vand if r["arb64_ok"]]
     if arb64_x:
-        ax2.semilogy(arb64_x, arb64_y, "P-", lw=2, label="FLINT/Arb 64-bit Certified Relative Radius", color="#9467bd")
+        ax2.semilogy(arb64_x, arb64_y, "P-", lw=2, label="FLINT/Arb 64-bit Certified L2 Rel. Radius", color="#9467bd")
     ax2.axhline(1.0, color="black", ls=":", alpha=0.6)
     ax2.set_title("MPA-2: Vandermonde Systems — Residual vs True Forward Error")
     ax2.set_xlabel("Vandermonde Dimension n")
-    ax2.set_ylabel("Dimensionless Relative Error / Certified Radius (log)")
+    ax2.set_ylabel("Dimensionless Relative Error / Certified L2 Radius (log)")
     ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.30), fontsize=8)
 
     fig.tight_layout()
@@ -194,18 +194,19 @@ def make_fig05(s2: dict) -> None:
     rows = s2["mpa6"]["measured_ham"]
     ns = [r["n"] for r in rows]
     x = np.arange(len(ns))
-    w = 0.25
+    w = 0.20
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2))
-    ax1.bar(x - w, [r["unrestricted_peak_bytes"] / 1024.0 for r in rows], width=w, label="Unrestricted Multi-Prime (All P in RAM)", color="#d62728")
-    ax1.bar(x, [r["sm_incumbent_bytes"] / 1024.0 for r in rows], width=w, label="BCIR C++23 Static-Memory Planned Peak", color="#2ca02c")
-    ax1.bar(x + w, [r["arena_reuse_peak_bytes"] / 1024.0 for r in rows], width=w, label="BCIR C11 Lifetime Arena Reuse Peak", color="#1f77b4")
+    ax1.bar(x - 1.5 * w, [r["unrestricted_peak_bytes"] / 1024.0 for r in rows], width=w, label="Unrestricted Multi-Prime (All P in RAM)", color="#d62728")
+    ax1.bar(x - 0.5 * w, [r["sm_incumbent_bytes"] / 1024.0 for r in rows], width=w, label="BCIR C++23 Static-Memory Full-Solve Plan", color="#2ca02c")
+    ax1.bar(x + 0.5 * w, [r["arena_reuse_peak_bytes"] / 1024.0 for r in rows], width=w, label="BCIR C11 Lifetime Arena Reuse Peak", color="#1f77b4")
+    ax1.bar(x + 1.5 * w, [r["ham_dram_peak_bytes"] / 1024.0 for r in rows], width=w, label="HAM Streamed Simultaneous Live DRAM Peak", color="#ff7f0e")
     ax1.plot(x, [r["sm_lower_bound_bytes"] / 1024.0 for r in rows], "ko--", lw=1.5, label="G26 Theoretical Lower Bound")
     ax1.set_xticks(x)
     ax1.set_xticklabels([f"n={r['n']}\n(P={r['primes_used']})" for r in rows])
     ax1.set_ylabel("Peak Working Memory (KiB)")
-    ax1.set_title("MPA-6: Lifetime-Aware Arena Reuse vs Unrestricted Multi-Prime Memory")
-    ax1.legend(loc="upper left", fontsize=8.2)
+    ax1.set_title("MPA-6: Full-Solve Working Memory (Unrestricted vs Planned/Arena/HAM)")
+    ax1.legend(loc="upper left", fontsize=7.8)
 
     # Right: Wall-clock compute vs HAM O_DIRECT I/O overhead (honest trade-off!)
     w2 = 0.32
@@ -366,7 +367,7 @@ def make_fig08(s4: dict) -> None:
         vals = [max(r["rel_errors"][pol], 1e-16) for r in g5_rows]
         ax2.bar(xs + (idx - 1.5) * w2, vals, width=w2, label=lbl, color=col)
     ax2.set_yscale("log")
-    ax2.set_ylim(1e-17, 1.5)
+    ax2.set_ylim(1e-17, 50.0)
     ax2.set_xticks(xs)
     ax2.set_xticklabels(["Linear Chain\n(Fanout=1)", "Binary Tree\n(Fanout=2)", "High-Fanout\nReconvergent (8x)"])
     ax2.set_ylabel("Relative Output Error vs Exact Rational (log)")
@@ -393,6 +394,13 @@ def write_readme_and_manifest(s0: dict, s1: dict, s2: dict, s3: dict, s4: dict) 
     ham80 = next(r for r in s2["mpa6"]["measured_ham"] if r["n"] == 80)
     k4 = next(r for r in s3["mpa3"]["benchmarks"] if r["benchmark"] == "Katsura-4")
     c_rms = {c["rung_id"]: c for c in rms["candidates"]}
+    g5_map = {r["graph_shape"]: r for r in s4["mpa7"]["g5_graph_amplification"]}
+    g5_chain = g5_map["linear_chain"]["rel_errors"]
+    g5_tree = g5_map["binary_tree"]["rel_errors"]
+    g5_diam = g5_map["high_fanout_reconvergent"]["rel_errors"]
+    g5_bf16_amp = g5_diam["uniform_bf16"] / max(g5_chain["uniform_bf16"], 1e-30)
+    g5_fp32_amp = g5_diam["uniform_fp32"] / max(g5_chain["uniform_fp32"], 1e-30)
+    g5_aware_gain = g5_diam["uniform_fp32"] / max(g5_diam["g5_graph_aware"], 1e-30)
     m5_sys = {r["system"]: r for r in s4["mpa5"]["systems"]}
     m5_well = m5_sys["well_cond_8"]
     m5_h6 = m5_sys["hilbert_6"]
@@ -447,7 +455,7 @@ If `BCIR_ROOT` is unset, `src/mpa_study_common.py` automatically searches for a 
 2. **MPA-2 (Exact Rational Linear Algebra vs FP32 / FP64 / MPFR / FLINT / Arb):**
    - 100% exact parity with FLINT `fmpq_mat_solve` across Hilbert (`n=4..14`), Vandermonde (`n=4..12`), Random Dense (`n=8..64`), Sparse Banded (`n=16..64`), and Unlucky-Prime Adversarial systems (`unlucky_skipped = 3` verified).
    - On random dense systems, BCIR Dixon p-adic beats Bareiss at **`n = {cx2['bcir_dixon_beats_bareiss_n']}`** and beats multi-prime LU+CRT at **`n = {cx2['bcir_dixon_beats_multimod_n']}`** (FLINT Dixon beats FLINT `fflu` at **`n = {cx2['flint_dixon_beats_fflu_n']}`**). On Hilbert `n = 14`, BCIR Multi-Prime CRT (`{h14['bcir_multimod_us']:.1f} µs`, `{h14['multimod_primes_used']}` primes) edges out FLINT Auto (`{h14['flint_auto_us']:.1f} µs`).
-   - On Hilbert `n = 14` (`κ ≈ {h14['cond_fp64']:.2e}`), FP64 LU exhibits a deceptively tiny Wilkinson backward residual (`{h14['fp64_rel_residual']:.2e}`) while suffering **complete forward-error collapse (`{h14['fp64_rel_forward_err']:.2f}` = {h14['fp64_rel_forward_err']*100:.0f}% error)** — proving residual alone cannot certify ill-conditioned solves. MPFR 128-bit evaluated directly at 256-bit precision against FLINT exact `fmpq_t` achieves `{h14['mpfr128_rel_forward_err']:.2e}` true forward error on Hilbert `n=14`; FLINT/Arb `arb_mat_solve_lu` honestly fails to certify at 64-bit for `n >= 12` (`arb64_ok = 0`) and certifies exact rational containment (`arb_contains_fmpq = True`) with relative radius `{h14['arb128_max_rad']:.2e}` at 128-bit and `{h14['arb256_max_rad']:.2e}` at 256-bit.
+   - On Hilbert `n = 14` (`κ ≈ {h14['cond_fp64']:.2e}`), FP64 LU exhibits a deceptively tiny Wilkinson backward residual (`{h14['fp64_rel_residual']:.2e}`) while suffering **complete forward-error collapse (`{h14['fp64_rel_forward_err']:.2f}` = {h14['fp64_rel_forward_err']*100:.0f}% error)** — proving residual alone cannot certify ill-conditioned solves. MPFR 128-bit evaluated directly at 256-bit precision against FLINT exact `fmpq_t` achieves `{h14['mpfr128_rel_forward_err']:.2e}` true forward error on Hilbert `n=14`; FLINT/Arb `arb_mat_solve_lu` honestly fails to certify at 64-bit for `n >= 12` (`arb64_ok = 0`) and certifies exact rational containment (`arb_contains_fmpq = True`) with Euclidean L2 relative radius `sqrt(sum(r_i^2))/||x||_2 = {h14['arb128_max_rad']:.2e}` at 128-bit and `{h14['arb256_max_rad']:.2e}` at 256-bit.
 3. **MPA-3 (Modified Buchberger / F4 / F5 + C11 Modular RREF vs SymPy):**
    - Exact reduced monic `grevlex` Gröbner basis equality + two-way ideal equivalence certificate (including verified reverse ideal containment) across all 6 benchmarks (`Cyclic-3`, `Katsura-3`, `Sparse_Quadrics_4v`, `BCIR_Plucker_G24`, `Cyclic-4`, `Katsura-4`).
    - Offloading Macaulay `F_p` elimination to C11 `bcir_mpa_f4_reduce_modp` with multi-prime CRT+Farey eliminates rational coefficient swell (`Katsura-4` and `Cyclic-4`) and keeps C11 RREF at `{k4['bcir_modular_f4_f5_c11']['c_rref_ms']:.2f} ms` on `Katsura-4` (while Python symbolic preprocessing remains the bottleneck vs SymPy's compiled sparse algebra).
@@ -455,13 +463,13 @@ If `BCIR_ROOT` is unset, `src/mpa_study_common.py` automatically searches for a 
    - At 25-bit signed coefficients (`n = 32..256`), FP64 FFT loses integer exactness on `17/32` up to `{int(c25_256['fp64_rounded_wrong_count'])}/256` output slots (`max_abs_err = {c25_256['fp64_max_abs_err']:.1f}`) while BCIR 3-prime NTT+CRT remains 100% exact (`0/256` wrong, `{c25_256['ntt_crt_us']:.1f} µs` at `n=256`, `{c25_256['acb128_dft_us']/c25_256['ntt_crt_us']:.2f}x` faster than FLINT/Arb `acb_dft_convol(128)` at `{c25_256['acb128_dft_us']:.1f} µs`) and FLINT/Arb 128-bit certifies tight balls containing exact truth.
    - Confirmed hypothesis: finite-field NTT wins decisively for exact convolution, while exact `Q(ζ_n)` arithmetic scales quadratically with `φ(n)` (`{cyc64['cyclotomic_to_ntt_ratio']:.2f}x` slower than Python NTT at `n=64`) and serves specialized symbolic identities.
 5. **MPA-5 (Adaptive Precision Ladder & Input-Uncertainty Separation):**
-   - Using directly measured C latencies across all rungs (including native C `fp32_lu_solve` and `fp64_lu_solve`), escalating only when required achieves **`{fp64_spd_min:.0f}x–{fp64_spd_max:.0f}x`** speedups over always-exact solving on well/moderately conditioned systems (`well_cond_8`: `{m5_well['decisions']['exact_input_0']['selected_rung']}` at `{m5_well['decisions']['exact_input_0']['qualified_cost_us']:.2f} µs`; `hilbert_6`: `{m5_h6['decisions']['exact_input_0']['selected_rung']}` at `{m5_h6['decisions']['exact_input_0']['qualified_cost_us']:.2f} µs`), escalates to `arb128_ball` at `κ = 10¹⁰–10¹⁶` and `{m5_h14['decisions']['exact_input_0']['selected_rung']}` on `hilbert_14` (`κ = {m5_h14['cond_fp64']:.1e}`), while halting escalation once input uncertainty (`δ = 10⁻³`) dominates (`well_cond_8` selects `{m5_well['decisions']['noisy_1e-3']['selected_rung']}` at measured `{m5_well['decisions']['noisy_1e-3']['qualified_cost_us']:.2f} µs`, `{m5_well['decisions']['noisy_1e-3']['speedup_vs_always_exact']:.0f}x` faster than always-exact).
+   - Using directly measured C latencies across all rungs (including native C `fp32_lu_solve` and `fp64_lu_solve`) and L2 Euclidean Arb radius bounds, escalating only when required achieves **`{fp64_spd_min:.0f}x–{fp64_spd_max:.0f}x`** speedups over always-exact solving on well/moderately conditioned systems (`well_cond_8`: `{m5_well['decisions']['exact_input_0']['selected_rung']}` at `{m5_well['decisions']['exact_input_0']['qualified_cost_us']:.2f} µs`; `hilbert_6`: `{m5_h6['decisions']['exact_input_0']['selected_rung']}` at `{m5_h6['decisions']['exact_input_0']['qualified_cost_us']:.2f} µs`), escalates to `arb128_ball` at `κ = 10¹⁰–10¹⁶` and `{m5_h14['decisions']['exact_input_0']['selected_rung']}` on `hilbert_14` (`κ = {m5_h14['cond_fp64']:.1e}`), while halting escalation once input uncertainty (`δ = 10⁻³`) dominates (`well_cond_8` selects `{m5_well['decisions']['noisy_1e-3']['selected_rung']}` at measured `{m5_well['decisions']['noisy_1e-3']['qualified_cost_us']:.2f} µs`, `{m5_well['decisions']['noisy_1e-3']['speedup_vs_always_exact']:.0f}x` faster than always-exact).
 6. **MPA-6 (Memory-Aware & HAM-Tiered Elimination with `bcir_static_memory.cpp` + `bcir_dma.c` + `O_DIRECT`):**
-   - C++23 static-memory lifetime scheduling (`bcir_sm_incumbent`, matching the G26 lower bound to the byte: `{ham80['sm_incumbent_bytes']/1024:.1f} KiB` vs `{ham80['unrestricted_peak_bytes']/1024:.1f} KiB` unrestricted at `n=80, P={ham80['primes_used']}`, a `{ham80['unrestricted_peak_bytes']/ham80['sm_incumbent_bytes']:.1f}x` reduction) and C11 single-arena reuse (`{ham80['arena_reuse_peak_bytes']/1024:.1f} KiB`, `{ham80['arena_vs_unrestricted_mem_ratio']*100:.1f}%` of unrestricted including exact verification buffers) achieve 100% exact parity with `bcir_dma.c` coalescing each matrix transfer to `{ham80['dma_desc_count']}` admitted DMA descriptor.
-   - Honest full-solve HAM trade-off: Mode C performs and times full `O_DIRECT` write/poison/read staging (`pwrite_all`/`pread_all` with full transfer verification) **plus** complete Garner CRT accumulation, Farey rational reconstruction, exact `A*x == b` verification, limb-for-limb reference parity, and serialized certificate checkpointing — incurring real disk I/O overhead (`{ham16['ham_io_fraction']*100:.1f}%` of runtime at `n=16` dropping to `{ham80['ham_io_fraction']*100:.1f}%` at `n=80`, `{ham80['ham_slowdown_vs_arena']:.2f}x` total slowdown vs in-RAM arena reuse at `n=80`), confirming HAM streaming pays off specifically when working sets exceed DRAM budgets and compute amortizes `O(n²)` I/O.
+   - Modeling every full-solve buffer (persistent CRT accumulators at runtime `n_primes+4` capacity, rational output arrays, per-prime elimination tiles, periodic Farey + exact `A*x == b` verification scratch, and 4096-aligned certificate serialization), C++23 static-memory lifetime scheduling (`bcir_sm_incumbent`) matches both the G26 lower bound and C11 single-arena reuse (`{ham80['sm_incumbent_bytes']/1024:.1f} KiB` planned & `{ham80['arena_reuse_peak_bytes']/1024:.1f} KiB` measured arena vs `{ham80['unrestricted_peak_bytes']/1024:.1f} KiB` unrestricted at `n=80, P={ham80['primes_used']}`, a **`{ham80['unrestricted_peak_bytes']/ham80['sm_incumbent_bytes']:.2f}x`** full-solve working-memory reduction, `{ham80['arena_vs_unrestricted_mem_ratio']*100:.1f}%` of unrestricted), with `bcir_dma.c` coalescing each matrix transfer to `{ham80['dma_desc_count']}` admitted DMA descriptor.
+   - Honest full-solve HAM trade-off: Mode C performs and times full `O_DIRECT` write/poison/read staging (`pwrite_all`/`pread_all` with full transfer verification) **plus** complete Garner CRT accumulation, Farey rational reconstruction, exact `A*x == b` verification, limb-for-limb reference parity, and serialized certificate checkpointing — tracking simultaneous live DRAM peaks across solve+verify and checkpoint phases (`{ham16['ham_dram_peak_bytes']/1024:.1f} KiB` at `n=16` up to `{ham80['ham_dram_peak_bytes']/1024:.1f} KiB` at `n=80`, including output limbs and `O_DIRECT` tile) while incurring real disk I/O overhead (`{ham16['ham_io_fraction']*100:.1f}%` of runtime at `n=16` dropping to `{ham80['ham_io_fraction']*100:.1f}%` at `n=80`, `{ham80['ham_slowdown_vs_arena']:.2f}x` total slowdown vs in-RAM arena reuse at `n=80`), confirming HAM streaming pays off specifically when working sets exceed DRAM budgets and compute amortizes `O(n²)` I/O.
 7. **MPA-7 (Joint G5 Graph-Aware Precision + BCIR-MPA Pareto Optimization):**
    - On large-offset RMSNorm variance (`x_i = 10⁴ + d_i`), naive one-pass BF16 and FP32 suffer `100%` catastrophic cancellation (`rel_err = {c_rms['fp32_onepass']['rel_error']:.2f}`); shifted reformulation in FP32 slashes error `{c_rms['fp32_onepass']['rel_error']/c_rms['fp32_reformulated_shift']['rel_error']:.0f}x` to `{c_rms['fp32_reformulated_shift']['rel_error']:.2e}`, while under the strict `10⁻⁶` contract `selected = {rms['pareto_selected']}` (`err = {c_rms['fp64_onepass']['rel_error']:.2e}`, `{c_rms['fp64_onepass']['cost_us']:.1f} µs`) and `fp64_reformulated_shift` reaches `{c_rms['fp64_reformulated_shift']['rel_error']:.2e}` (`{c_rms['fp64_reformulated_shift']['cost_us']:.1f} µs`).
-   - On fixed-budget G5 graphs (`depth=8, width=8`), high-fanout reconvergent diamonds and binary trees amplify BF16/FP32 rounding error `32x–60x` more than linear chains; G5+MPA graph-aware hub promotion cuts error `4.1x` below uniform FP32 on reconvergent diamonds while staying in BF16 on low-sensitivity chains.
+   - On fixed-budget G5 graphs (`depth=8, width=8`, identical exact output and exact-dyadic operator weights with all coefficients and ops strictly rounded to active precision), high-fanout reconvergent diamonds amplify rounding error **`{g5_bf16_amp:.1f}x`** in BF16 (`{g5_chain['uniform_bf16']:.2e} → {g5_diam['uniform_bf16']:.2e}`) and **`{g5_fp32_amp:.1f}x`** in FP32 (`{g5_chain['uniform_fp32']:.2e} → {g5_diam['uniform_fp32']:.2e}`) relative to linear chains (binary trees at `{g5_tree['uniform_bf16']:.2e}` BF16 / `{g5_tree['uniform_fp32']:.2e}` FP32); G5+MPA graph-aware hub promotion slashes reconvergent-diamond error to `{g5_diam['g5_graph_aware']:.2e}` (`{g5_aware_gain:.1e}x` below uniform FP32) while keeping low-sensitivity chains in BF16 and binary trees in FP32.
    - On near-tied MoE routing (`Δ = 10⁻⁶`), BF16 flips top-2 routing (`preserved={moe['bf16_order_preserved']}`) while FP32/FP64 (`preserved={moe['fp64_order_preserved']}`) satisfy the Farey separation bound `2ε < 1/(bd)`.
 8. **MPA-8 (Algebraic Rewrite Certification):**
    - Across 18 compiler/algebraic rewrites (10 valid, 8 subtle invalid), BCIR exact Gröbner certification achieves **`{m8['bcir_false_certifications']}/8` false certifications (0%)** and **`{m8['bcir_false_rejections']}/10` false rejections**, whereas small-grid (`{m8['small_grid_false_certifications']}/8`), true binary32 random FP32 (`{m8['random_fp32_false_certifications']}/8`), and random FP64 (`{m8['random_fp64_false_certifications']}/8`) numerical tests all falsely certify subtle invalid rewrites.

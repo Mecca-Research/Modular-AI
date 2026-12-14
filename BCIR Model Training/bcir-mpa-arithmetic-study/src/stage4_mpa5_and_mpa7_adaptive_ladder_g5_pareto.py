@@ -256,9 +256,12 @@ def run_mpa7() -> dict[str, object]:
     depth = 8
     width = 8
     g5_rows = []
-    # Exact base vector of 8 small rationals with large shared component (cancellation stress)
-    base_q = [Fraction(1000) + Fraction(int(rng.integers(-50, 51)), 100) for _ in range(width)]
+    # Exact base vector of 8 non-dyadic rationals around 3.0 so BF16, FP32, and FP64 all incur real rounding
+    base_q = [Fraction(3) + Fraction(int(rng.integers(-50, 51)), 100) for _ in range(width)]
 
+    # All three graph topologies share identical depth=8, width=8, exact dyadic operator weights
+    # (17/16, 3/16, 1/2, 3/4, 3/8 — exact in BF16, FP32, and FP64 so zero coefficient-quantization bias),
+    # and the EXACT SAME algebraic output sum; only fanout and signed reconvergence vary.
     for shape in ("linear_chain", "binary_tree", "high_fanout_reconvergent"):
         def eval_graph(mode: str) -> float:
             # Exact reference computed in Fraction; approximate in requested policy
@@ -269,48 +272,92 @@ def run_mpa7() -> dict[str, object]:
                     return float(np.float32(v))
                 return float(v)
 
+            def add_p(a: float, b: float, prec: str) -> float:
+                if prec == "bf16":
+                    return float(_bf16_round(np.array([np.float32(a) + np.float32(b)], dtype=np.float32))[0])
+                if prec == "fp32":
+                    return float(np.float32(a) + np.float32(b))
+                return float(a + b)
+
+            def sub_p(a: float, b: float, prec: str) -> float:
+                if prec == "bf16":
+                    return float(_bf16_round(np.array([np.float32(a) - np.float32(b)], dtype=np.float32))[0])
+                if prec == "fp32":
+                    return float(np.float32(a) - np.float32(b))
+                return float(a - b)
+
+            def mul_p(a: float, b: float, prec: str) -> float:
+                if prec == "bf16":
+                    return float(_bf16_round(np.array([np.float32(a) * np.float32(b)], dtype=np.float32))[0])
+                if prec == "fp32":
+                    return float(np.float32(a) * np.float32(b))
+                return float(a * b)
+
             if mode == "exact":
                 state = list(base_q)
                 for lvl in range(depth):
                     nxt = []
                     for i in range(width):
                         if shape == "linear_chain":
-                            nxt.append(state[i] * Fraction(1001, 1000) - Fraction(1))
+                            nxt.append(state[i] * Fraction(17, 16) - Fraction(3, 16))
                         elif shape == "binary_tree":
-                            nxt.append((state[i] + state[(i + 1) % width]) * Fraction(501, 1000) - Fraction(1))
+                            avg = (state[i] + state[(i + 1) % width]) * Fraction(1, 2)
+                            diff = (state[i] - state[(i + 1) % width]) * Fraction(1, 2)
+                            nxt.append(avg * Fraction(17, 16) + diff * Fraction(3, 4) - Fraction(3, 16))
                         else:
-                            # High fanout reconvergence with alternating signs: amplifies rounding error!
+                            # High-fanout signed reconvergence: sum_i s_i == 0 algebraically, preserving total sum
                             s = sum(state[j] if (i + j + lvl) % 2 == 0 else -state[j] for j in range(width))
-                            nxt.append(state[i] + s * Fraction(1, 4) - Fraction(1, 2))
+                            nxt.append((state[i] + s * Fraction(3, 8)) * Fraction(17, 16) - Fraction(3, 16))
                     state = nxt
                 return float(sum(state))
 
-            state_f = [cast(float(v), "bf16" if mode == "uniform_bf16" else ("fp32" if mode in ("uniform_fp32", "g5_graph_aware") else "fp64")) for v in base_q]
+            # Determine active execution precision for each graph shape under each policy
+            node_prec = (
+                "bf16"
+                if (mode == "uniform_bf16" or (mode == "g5_graph_aware" and shape == "linear_chain"))
+                else (
+                    "fp64"
+                    if (mode == "uniform_fp64" or (mode == "g5_graph_aware" and shape == "high_fanout_reconvergent"))
+                    else "fp32"
+                )
+            )
+            state_f = [cast(float(v), node_prec) for v in base_q]
+            c_17_16 = cast(17.0 / 16.0, node_prec)
+            c_3_16 = cast(3.0 / 16.0, node_prec)
+            c_half = cast(0.5, node_prec)
+            c_3_4 = cast(0.75, node_prec)
+            c_3_8 = cast(0.375, node_prec)
             for lvl in range(depth):
                 nxt_f = []
-                # G5 policy promotes reconvergent high-fanout hubs to FP64 while keeping low-fanout ops in BF16!
-                hub_prec = "fp64" if (mode == "g5_graph_aware" and shape == "high_fanout_reconvergent") else (
-                    "fp32" if (mode == "g5_graph_aware" and shape == "binary_tree") else (
-                        "bf16" if mode == "uniform_bf16" else ("fp32" if mode == "uniform_fp32" else "fp64")
-                    )
-                )
                 for i in range(width):
                     if shape == "linear_chain":
-                        p_use = "bf16" if mode in ("uniform_bf16", "g5_graph_aware") else hub_prec
-                        val = cast(cast(state_f[i] * 1.001, p_use) - 1.0, p_use)
+                        val = sub_p(mul_p(state_f[i], c_17_16, node_prec), c_3_16, node_prec)
                         nxt_f.append(val)
                     elif shape == "binary_tree":
-                        val = cast(cast(cast(state_f[i] + state_f[(i + 1) % width], hub_prec) * 0.501, hub_prec) - 1.0, hub_prec)
+                        avg = mul_p(add_p(state_f[i], state_f[(i + 1) % width], node_prec), c_half, node_prec)
+                        diff = mul_p(sub_p(state_f[i], state_f[(i + 1) % width], node_prec), c_half, node_prec)
+                        val = sub_p(
+                            add_p(mul_p(avg, c_17_16, node_prec), mul_p(diff, c_3_4, node_prec), node_prec),
+                            c_3_16,
+                            node_prec,
+                        )
                         nxt_f.append(val)
                     else:
-                        s = 0.0
+                        s = cast(0.0, node_prec)
                         for j in range(width):
                             term = state_f[j] if (i + j + lvl) % 2 == 0 else -state_f[j]
-                            s = cast(s + term, hub_prec)
-                        val = cast(cast(state_f[i] + cast(s * 0.25, hub_prec), hub_prec) - 0.5, hub_prec)
+                            s = add_p(s, term, node_prec)
+                        val = sub_p(
+                            mul_p(add_p(state_f[i], mul_p(s, c_3_8, node_prec), node_prec), c_17_16, node_prec),
+                            c_3_16,
+                            node_prec,
+                        )
                         nxt_f.append(val)
                 state_f = nxt_f
-            return float(sum(state_f))
+            total_out = cast(0.0, node_prec)
+            for v in state_f:
+                total_out = add_p(total_out, v, node_prec)
+            return float(total_out)
 
         truth = eval_graph("exact")
         errs = {}

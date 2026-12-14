@@ -2,8 +2,8 @@
   "file_count": 22,
   "files": {
     "README.md": {
-      "bytes": 9727,
-      "sha256": "ca8e005fad4d24cbba055c7e23fae379deacbadf0d624a68ecfe1fe2e3c64ea3"
+      "bytes": 10493,
+      "sha256": "09656b1e0d94c6481c692485bd7b69b5922e2df921ead14be768f235f2b87313"
     },
     "figures/fig01_mpa1_mul_ntt_crossovers.png": {
       "bytes": 414390,
@@ -14,16 +14,16 @@
       "sha256": "d079b508493867cb719c5d10734ac963d6f8f1a21e2a63125cf4e3e3133ec790"
     },
     "figures/fig03_mpa2_exact_linalg_crossovers.png": {
-      "bytes": 475980,
-      "sha256": "c73e64b5e245bb155c81a820c9335ad976be957eb86e8eaa516e68e06aa2a011"
+      "bytes": 472673,
+      "sha256": "2dbbcff2277a7acecd6ef87b822a3617d839a50eec9b3df122b5b7d77489a2ab"
     },
     "figures/fig04_mpa2_residual_vs_forward_error_and_arb.png": {
-      "bytes": 371504,
-      "sha256": "e4864e77f2ed24ab061c282d62b7ab942c73bf511e715ac3d6de2a2944b485e6"
+      "bytes": 373289,
+      "sha256": "3c092e4f96030bcd6230d5917485996902e82ef8218a1dbf4ab9ba47b4c59ab1"
     },
     "figures/fig05_mpa6_ham_static_memory_and_io.png": {
-      "bytes": 246445,
-      "sha256": "9d07a77a439db2e920db61b259f39713e586caad7212895587ff511b324adec7"
+      "bytes": 286103,
+      "sha256": "8acf97bf918e8c93765a259f050cda9609ea2a7b01e008161894294549aa8a3a"
     },
     "figures/fig06_mpa3_f4_groebner_and_density.png": {
       "bytes": 331637,
@@ -34,8 +34,8 @@
       "sha256": "16ca1fed8a817da1aec5c945a6bbc5277900bed20287add6b6f1cf35cd5d23a5"
     },
     "figures/fig08_mpa5_mpa7_adaptive_ladder_and_g5_pareto.png": {
-      "bytes": 263928,
-      "sha256": "a2ba2794820efc95bba1ae18f612f706178af43cfe692371a3765173a9001013"
+      "bytes": 266030,
+      "sha256": "fb436572fac279f0e73e92baf0fe63e18ab6b43eb0f31af8fe42040c27ff46a2"
     },
     "results/stage0_verify.json": {
       "bytes": 779,
@@ -46,8 +46,8 @@
       "sha256": "c9eb14f734db70cc3e96aae6d01f8e2189dcf0c2e490be0db6e1bf6ccab74aa6"
     },
     "results/stage2_mpa2_mpa6.json": {
-      "bytes": 55172,
-      "sha256": "4f23de323909afd9563b311ad1623f3642db91742786f83dbf795244c4c017f4"
+      "bytes": 55177,
+      "sha256": "db7eb661f3c83dcb11c9dd7a3865f7c7cec2710ebec0138d2bce520f4c41c124"
     },
     "results/stage3_mpa3_mpa8.json": {
       "bytes": 14146,
@@ -55,39 +55,39 @@
     },
     "results/stage4_mpa5_mpa7.json": {
       "bytes": 17937,
-      "sha256": "67a9937a414fb7346b679b5da8dabe9558cd4ca909e968a4bef118a0364ab67e"
+      "sha256": "d26274fbc32412901e943eb9a62bb1169d99e41f806d122b427cb17d8d425e5c"
     },
     "src/bcir_mpa_study_bench.c": {
-      "bytes": 59910,
-      "sha256": "8f4af0cfa680d2364d0084552b227945d83747994dd2204381b4a76f2b94f54b"
+      "bytes": 63349,
+      "sha256": "31a2949b14b0599ab942f6d4c7d2af7e7c4808ff54aae253d48469e21483b8c7"
     },
     "src/mpa_study_common.py": {
       "bytes": 11127,
       "sha256": "65529e415ca95887b8cc287d0bf705cb07528fd0424e74026269b9a303cb5e8a"
     },
     "src/stage0_mpa_verify.py": {
-      "bytes": 5453,
-      "sha256": "3408f02af997481d4754c2eabe3a2538d36eec8caf395c8a7bc33021d385f35d"
+      "bytes": 5669,
+      "sha256": "50278942acfada485a554638057a84e079d9433d0728c366889990b4c87bc818"
     },
     "src/stage1_mpa1_and_mpa4_mul_ntt_cyclotomic.py": {
       "bytes": 7850,
       "sha256": "6fca7a534022260a7df8581d06b8ead5ba89c953f3d4a4a5f19a6ead2569899c"
     },
     "src/stage2_mpa2_and_mpa6_exact_linalg_ham.py": {
-      "bytes": 10674,
-      "sha256": "21d3587bee7f1dfdd2d80da530fe083181bbc7ab6bfaaaa125fb4aeb19316abc"
+      "bytes": 10673,
+      "sha256": "4f1a0076c0bdd67f260c989f30009d9a44b0c6797c61f3b1192e73ef18b8943f"
     },
     "src/stage3_mpa3_and_mpa8_f4_groebner_rewrites.py": {
       "bytes": 23677,
       "sha256": "95269fac1d92f3bcb1f4d669edbf7968aeb9b7e2884f78d00d48ecdddb47a4d6"
     },
     "src/stage4_mpa5_and_mpa7_adaptive_ladder_g5_pareto.py": {
-      "bytes": 19020,
-      "sha256": "937e141180a8caac42ad3b597dd40efcf1d8eebefdb209c0cb5131f46064c193"
+      "bytes": 21246,
+      "sha256": "40216c316d31e013689dbf3af28b4148461d791c834609b0cfef8c05e150ba5c"
     },
     "src/stage5_figures_and_manifest.py": {
-      "bytes": 34700,
-      "sha256": "3f9d3cf583429f7729ef3fe86409d7e2e779d98ac238594a384b0f566cf48854"
+      "bytes": 36398,
+      "sha256": "1babfd1fc8f73d6200f168305f53257b174733107b0ba9a24d1f84fd6fc45ff0"
     }
   },
   "schema": "bcir.study-manifest/1",

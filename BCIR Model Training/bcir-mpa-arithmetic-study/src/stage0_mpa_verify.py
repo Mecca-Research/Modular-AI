@@ -70,10 +70,13 @@ def main() -> None:
     asan_bin.unlink(missing_ok=True)
     assert asan_run.stdout.strip() == "test_mpa: OK"
 
-    # 2. Differential check: MPA-1 mul 4096-bit BCIR == GMP == FLINT
+    # 2. Differential check: MPA-1 mul 4096-bit & 65536-bit (repeats=1 bounds check) BCIR == GMP == FLINT
     r1 = Mpa1Result()
     assert lib.mpa_study_bench_mul(4096, 3, 0x12345678, ctypes.byref(r1)) == 0
     assert r1.all_exact_vs_gmp == 1 and r1.gmp_eq_flint == 1
+    r1_64k = Mpa1Result()
+    assert lib.mpa_study_bench_mul(65536, 1, 0xCAFEBABE, ctypes.byref(r1_64k)) == 0
+    assert r1_64k.all_exact_vs_gmp == 1 and r1_64k.gmp_eq_flint == 1
 
     # 3. Differential check: Hilbert n=8 BCIR C == BCIR Python == FLINT == SymPy
     n = 8

@@ -173,7 +173,7 @@ def run_mpa2(lib: ctypes.CDLL) -> dict[str, object]:
 
 
 def run_mpa6(lib: ctypes.CDLL) -> dict[str, object]:
-    primes_30 = generate_30bit_primes(200)
+    primes_30 = generate_30bit_primes(64)
     ham_rows: list[dict[str, object]] = []
     ham_file = Path("/tmp/bcir_mpa6_ham_backing.bin")
 
