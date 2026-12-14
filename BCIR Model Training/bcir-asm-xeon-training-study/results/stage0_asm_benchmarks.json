@@ -1,0 +1,436 @@
+{
+  "caps_mask": 3,
+  "sustained_clock_ghz": 2.5668,
+  "avx2_fma_peak_1t_gflops": 73.1,
+  "avx2_fma_peak_2t_gflops": 137.25,
+  "bandwidth_sweep": [
+    {
+      "bytes_per_thread": 4096,
+      "bw_1t_gbs": 66.03,
+      "bw_2t_gbs": 123.94
+    },
+    {
+      "bytes_per_thread": 16384,
+      "bw_1t_gbs": 68.72,
+      "bw_2t_gbs": 137.2
+    },
+    {
+      "bytes_per_thread": 32768,
+      "bw_1t_gbs": 72.48,
+      "bw_2t_gbs": 138.4
+    },
+    {
+      "bytes_per_thread": 65536,
+      "bw_1t_gbs": 63.79,
+      "bw_2t_gbs": 133.53
+    },
+    {
+      "bytes_per_thread": 131072,
+      "bw_1t_gbs": 63.52,
+      "bw_2t_gbs": 129.79
+    },
+    {
+      "bytes_per_thread": 262144,
+      "bw_1t_gbs": 63.96,
+      "bw_2t_gbs": 116.21
+    },
+    {
+      "bytes_per_thread": 524288,
+      "bw_1t_gbs": 62.17,
+      "bw_2t_gbs": 123.94
+    },
+    {
+      "bytes_per_thread": 1048576,
+      "bw_1t_gbs": 44.34,
+      "bw_2t_gbs": 84.37
+    },
+    {
+      "bytes_per_thread": 4194304,
+      "bw_1t_gbs": 23.16,
+      "bw_2t_gbs": 44.06
+    },
+    {
+      "bytes_per_thread": 16777216,
+      "bw_1t_gbs": 21.3,
+      "bw_2t_gbs": 28.82
+    },
+    {
+      "bytes_per_thread": 33554432,
+      "bw_1t_gbs": 16.03,
+      "bw_2t_gbs": 17.73
+    },
+    {
+      "bytes_per_thread": 67108864,
+      "bw_1t_gbs": 11.07,
+      "bw_2t_gbs": 18.44
+    }
+  ],
+  "gemm_4way": [
+    {
+      "name": "NN_512x512x512",
+      "ta": 0,
+      "tb": 0,
+      "m": 512,
+      "n": 512,
+      "k": 512,
+      "c_kblock_gflops": 122.31,
+      "asm_kblock_gflops": 120.55,
+      "c_fused_gflops": 47.27,
+      "asm_fused_gflops": 111.74,
+      "llmasm_unblocked_gflops": 49.75,
+      "gas_packed_gflops": 98.04,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "NN_1024x1024x1024",
+      "ta": 0,
+      "tb": 0,
+      "m": 1024,
+      "n": 1024,
+      "k": 1024,
+      "c_kblock_gflops": 107.58,
+      "asm_kblock_gflops": 106.77,
+      "c_fused_gflops": 53.16,
+      "asm_fused_gflops": 101.74,
+      "llmasm_unblocked_gflops": 39.34,
+      "gas_packed_gflops": 100.67,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "NT_1024x2048x768",
+      "ta": 0,
+      "tb": 1,
+      "m": 1024,
+      "n": 2048,
+      "k": 768,
+      "c_kblock_gflops": 106.35,
+      "asm_kblock_gflops": 114.14,
+      "c_fused_gflops": 65.26,
+      "asm_fused_gflops": 92.52,
+      "llmasm_unblocked_gflops": 36.0,
+      "gas_packed_gflops": 84.99,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "TN_1024x1024x1024",
+      "ta": 1,
+      "tb": 0,
+      "m": 1024,
+      "n": 1024,
+      "k": 1024,
+      "c_kblock_gflops": 51.7,
+      "asm_kblock_gflops": 105.3,
+      "c_fused_gflops": 44.82,
+      "asm_fused_gflops": 96.0,
+      "llmasm_unblocked_gflops": 38.99,
+      "gas_packed_gflops": 80.8,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "TN_768x2048x1024",
+      "ta": 1,
+      "tb": 0,
+      "m": 768,
+      "n": 2048,
+      "k": 1024,
+      "c_kblock_gflops": 56.31,
+      "asm_kblock_gflops": 103.04,
+      "c_fused_gflops": 49.18,
+      "asm_fused_gflops": 97.41,
+      "llmasm_unblocked_gflops": 42.88,
+      "gas_packed_gflops": 85.59,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "NT_1024x688x256",
+      "ta": 0,
+      "tb": 1,
+      "m": 1024,
+      "n": 688,
+      "k": 256,
+      "c_kblock_gflops": 110.62,
+      "asm_kblock_gflops": 118.72,
+      "c_fused_gflops": 66.23,
+      "asm_fused_gflops": 109.84,
+      "llmasm_unblocked_gflops": 66.61,
+      "gas_packed_gflops": 101.36,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "TN_688x256x1024",
+      "ta": 1,
+      "tb": 0,
+      "m": 688,
+      "n": 256,
+      "k": 1024,
+      "c_kblock_gflops": 94.64,
+      "asm_kblock_gflops": 109.51,
+      "c_fused_gflops": 63.91,
+      "asm_fused_gflops": 111.67,
+      "llmasm_unblocked_gflops": 44.65,
+      "gas_packed_gflops": 106.04,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "NT_1024x8192x256",
+      "ta": 0,
+      "tb": 1,
+      "m": 1024,
+      "n": 8192,
+      "k": 256,
+      "c_kblock_gflops": 95.32,
+      "asm_kblock_gflops": 115.51,
+      "c_fused_gflops": 63.44,
+      "asm_fused_gflops": 95.03,
+      "llmasm_unblocked_gflops": 39.52,
+      "gas_packed_gflops": 74.04,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    },
+    {
+      "name": "TN_8192x256x1024",
+      "ta": 1,
+      "tb": 0,
+      "m": 8192,
+      "n": 256,
+      "k": 1024,
+      "c_kblock_gflops": 54.14,
+      "asm_kblock_gflops": 98.93,
+      "c_fused_gflops": 41.96,
+      "asm_fused_gflops": 95.96,
+      "llmasm_unblocked_gflops": 46.7,
+      "gas_packed_gflops": 64.77,
+      "bit_exact_kb": true,
+      "bit_exact_fus": true,
+      "bit_exact_llmasm": true,
+      "bit_exact_gas": true
+    }
+  ],
+  "cache_boundary_sweep": [
+    {
+      "dim": 64,
+      "ws_kib": 48.0,
+      "c_kb_gflops": 65.02,
+      "llmasm_gflops": 22.46,
+      "bcir_asm_gflops": 71.21
+    },
+    {
+      "dim": 128,
+      "ws_kib": 192.0,
+      "c_kb_gflops": 107.56,
+      "llmasm_gflops": 51.02,
+      "bcir_asm_gflops": 103.41
+    },
+    {
+      "dim": 256,
+      "ws_kib": 768.0,
+      "c_kb_gflops": 114.04,
+      "llmasm_gflops": 49.35,
+      "bcir_asm_gflops": 120.57
+    },
+    {
+      "dim": 384,
+      "ws_kib": 1728.0,
+      "c_kb_gflops": 124.34,
+      "llmasm_gflops": 98.82,
+      "bcir_asm_gflops": 121.32
+    },
+    {
+      "dim": 512,
+      "ws_kib": 3072.0,
+      "c_kb_gflops": 123.34,
+      "llmasm_gflops": 49.14,
+      "bcir_asm_gflops": 122.47
+    },
+    {
+      "dim": 768,
+      "ws_kib": 6912.0,
+      "c_kb_gflops": 119.41,
+      "llmasm_gflops": 52.96,
+      "bcir_asm_gflops": 120.9
+    },
+    {
+      "dim": 1024,
+      "ws_kib": 12288.0,
+      "c_kb_gflops": 112.32,
+      "llmasm_gflops": 41.44,
+      "bcir_asm_gflops": 113.85
+    },
+    {
+      "dim": 1536,
+      "ws_kib": 27648.0,
+      "c_kb_gflops": 80.37,
+      "llmasm_gflops": 32.79,
+      "bcir_asm_gflops": 109.43
+    }
+  ],
+  "swiglu_fused_proj": [
+    {
+      "rows": 1024,
+      "d": 256,
+      "ff": 688,
+      "c_ms": 12.498,
+      "c_gflops": 57.72,
+      "asm_fused_ms": 7.192,
+      "asm_fused_gflops": 100.3,
+      "speedup": 1.738,
+      "bit_exact": true
+    },
+    {
+      "rows": 1024,
+      "d": 512,
+      "ff": 1376,
+      "c_ms": 39.389,
+      "c_gflops": 73.26,
+      "asm_fused_ms": 28.296,
+      "asm_fused_gflops": 101.98,
+      "speedup": 1.392,
+      "bit_exact": true
+    },
+    {
+      "rows": 1024,
+      "d": 768,
+      "ff": 2048,
+      "c_ms": 80.869,
+      "c_gflops": 79.67,
+      "asm_fused_ms": 60.464,
+      "asm_fused_gflops": 106.55,
+      "speedup": 1.337,
+      "bit_exact": true
+    }
+  ],
+  "decoder_train_e2e": [
+    {
+      "tag": "0.80M_d128_L4",
+      "params": 803968,
+      "mem_mib": 62,
+      "c_tok_s": 9419.9,
+      "asm_tok_s": 9626.2,
+      "speedup": 1.022,
+      "bit_exact_loss": true,
+      "final_loss": 5.700452
+    },
+    {
+      "tag": "6.45M_d256_L6",
+      "params": 6450432,
+      "mem_mib": 316,
+      "c_tok_s": 1345.6,
+      "asm_tok_s": 1506.1,
+      "speedup": 1.119,
+      "bit_exact_loss": true,
+      "final_loss": 9.903182
+    },
+    {
+      "tag": "15.7M_d384_L8",
+      "params": 15735168,
+      "mem_mib": 551,
+      "c_tok_s": 659.0,
+      "asm_tok_s": 726.7,
+      "speedup": 1.103,
+      "bit_exact_loss": true,
+      "final_loss": 10.29078
+    },
+    {
+      "tag": "27.4M_d512_L8",
+      "params": 27402752,
+      "mem_mib": 819,
+      "c_tok_s": 394.5,
+      "asm_tok_s": 447.2,
+      "speedup": 1.134,
+      "bit_exact_loss": true,
+      "final_loss": 10.785756
+    }
+  ],
+  "f16c_decode_gemv": [
+    {
+      "rows": 2048,
+      "cols": 768,
+      "fp32_ms": 0.5124,
+      "f16c_ms": 0.0722,
+      "fp32_gbs": 12.28,
+      "f16c_gbs": 43.55,
+      "speedup": 7.09
+    },
+    {
+      "rows": 8192,
+      "cols": 256,
+      "fp32_ms": 0.606,
+      "f16c_ms": 0.1227,
+      "fp32_gbs": 13.84,
+      "f16c_gbs": 34.18,
+      "speedup": 4.94
+    },
+    {
+      "rows": 1376,
+      "cols": 512,
+      "fp32_ms": 0.2125,
+      "f16c_ms": 0.0279,
+      "fp32_gbs": 13.26,
+      "f16c_gbs": 50.44,
+      "speedup": 7.61
+    },
+    {
+      "rows": 8192,
+      "cols": 512,
+      "fp32_ms": 1.3661,
+      "f16c_ms": 0.221,
+      "fp32_gbs": 12.28,
+      "f16c_gbs": 37.96,
+      "speedup": 6.18
+    }
+  ],
+  "f16c_adamw": {
+    "params": 8388608,
+    "fp32_ms": 35.565,
+    "f16c_ms": 7.426,
+    "speedup": 4.79,
+    "fp32_state_bytes_per_param": 16.0,
+    "f16c_state_bytes_per_param": 12.125,
+    "opt_state_ram_saving_pct": 48.44
+  },
+  "disassembly_audit": {
+    "bcir_xeon_avx2_S": {
+      "vfmadd231ps_count": 44,
+      "vbroadcastss_count": 18,
+      "vcvtph2ps_count": 8,
+      "prefetcht0_count": 1,
+      "vperm2f128_count": 8,
+      "symbols": [
+        "bcir_gas_sgemm_6x16_acc",
+        "bcir_gas_transpose_8x8",
+        "bcir_gas_f16c_gemv_4rows"
+      ]
+    },
+    "llmasm_sgemm_ref_S": {
+      "vfmadd231ps_count": 12,
+      "vbroadcastss_count": 6,
+      "prefetcht0_count": 0,
+      "symbols": [
+        "llmasm_sgemm_6x16_nn_tile"
+      ]
+    }
+  }
+}
