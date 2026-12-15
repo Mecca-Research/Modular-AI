@@ -1,0 +1,48 @@
+{
+  "corpus_sources": {
+    "general_dir": "Modular-AI/GPT Data/*.md",
+    "general_docs_total": 237,
+    "general_train_docs": 68,
+    "general_val_docs": 8,
+    "tech_dir": "BCIR/docs/*.md",
+    "tech_docs_total": 107,
+    "tech_train_docs": 95,
+    "tech_val_docs": 12,
+    "document_level_split_zero_overlap": true,
+    "tech_train_docs_included": 17,
+    "fact_probe_all_verbatim_in_train": true
+  },
+  "tokenizer_path": "results/bpe8192_tokenizer.json",
+  "fact_probe_path": "results/fact_probe.json",
+  "fact_probe_count": 500,
+  "shard_paths_local_cache": {
+    "train": "/home/antigravity/.cache/bcir_asm_study/shards/train.bin",
+    "val_general": "/home/antigravity/.cache/bcir_asm_study/shards/val_general.bin",
+    "val_tech": "/home/antigravity/.cache/bcir_asm_study/shards/val_tech.bin"
+  },
+  "bpe": {
+    "vocab_size": 8192,
+    "merges": 7935,
+    "bcir_bpe_vocab_size": 8191,
+    "bcir_bpe_verified_roundtrip": true,
+    "tokenizer_sha256": "6380977251bc2f21b6f8109e4a3f0c6f540ec9fd697755180ecb22ea052d5665",
+    "train": {
+      "bytes": 35252993,
+      "tokens": 10971532,
+      "bytes_per_token": 3.213133,
+      "sha256": "ae82b32822264e5e6ff1d17e9196f179e1523ccc68c8c85d7d1aa41aa7fe8bc2"
+    },
+    "val_general": {
+      "bytes": 1631596,
+      "tokens": 517240,
+      "bytes_per_token": 3.154427,
+      "sha256": "b2e7ce7d071a6d83b8121c048888b5bac023716f37295c850840883f3287ef2c"
+    },
+    "val_tech": {
+      "bytes": 369389,
+      "tokens": 141314,
+      "bytes_per_token": 2.613959,
+      "sha256": "d8aa8b1bd79e644ed99923edbe2328260530901c5ff6e41d5a8864f68377ef02"
+    }
+  }
+}

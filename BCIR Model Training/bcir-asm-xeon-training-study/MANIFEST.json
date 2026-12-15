@@ -1,0 +1,201 @@
+{
+  "study": "bcir-asm-xeon-training-study",
+  "file_count": 39,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 10044,
+      "sha256": "d1d55c9ebba1c99ca2f01ffb9c74febc5081940e82c67ca15e4a8224c3039985"
+    },
+    {
+      "path": "figures/fig1_haswell_roofline_and_4way_gemm.png",
+      "bytes": 603210,
+      "sha256": "c9cd3cfb87eecd7dcfd7cdaf84c4f708a3790f1091be5a34bc4b6162e996cccf"
+    },
+    {
+      "path": "figures/fig2_asm_topology_amdahl_and_4arm_gemv.png",
+      "bytes": 494691,
+      "sha256": "a356c261a2787550054eaf2cfc718b2fef82e1a5fe9039907ee8344d63876e8b"
+    },
+    {
+      "path": "figures/fig3_r0_10arm_recall_ladder.png",
+      "bytes": 455972,
+      "sha256": "0910db73f564c6fc2133e6f4969aae0a9e551158e1e5670cb9095408e7c8ead7"
+    },
+    {
+      "path": "figures/fig4_r1_equal_tokens_and_wallclock_bpb.png",
+      "bytes": 599176,
+      "sha256": "7872a56bb0a7715522b7508de2604fa2c678cd99086e6b287e7b515794bf57d2"
+    },
+    {
+      "path": "figures/fig5_r1_extrapolation_and_state_memory.png",
+      "bytes": 357212,
+      "sha256": "86a05446ca99c00de037c83dcb0f9170e5e61d6ed3fd70b57d1e7e777f5d68e6"
+    },
+    {
+      "path": "figures/fig6_r2_proxy_validity_and_decode_pareto.png",
+      "bytes": 258407,
+      "sha256": "635e7b11cb93c0e8d38ee0012c68201b3d6d7ef8ac1ece55b6de042a1f658628"
+    },
+    {
+      "path": "figures/fig7_moe_and_f16c_axes.png",
+      "bytes": 270322,
+      "sha256": "1494a68b281d4c57641e5041d8114e68f4e77d266dc8c2bc6bd7021827c12201"
+    },
+    {
+      "path": "figures/fig8_haswell_vs_granite_rapids_sizing.png",
+      "bytes": 259165,
+      "sha256": "459657880eed0a4c7353adf5f0d9825136a295ac06e80c2863c68ad86bfa478b"
+    },
+    {
+      "path": "results/bpe8192_tokenizer.json",
+      "bytes": 367605,
+      "sha256": "6380977251bc2f21b6f8109e4a3f0c6f540ec9fd697755180ecb22ea052d5665"
+    },
+    {
+      "path": "results/data_manifest.json",
+      "bytes": 1608,
+      "sha256": "99c0c993b5081b64448ed7653ea8f50b9610ef3f4cef434750c4de6804493570"
+    },
+    {
+      "path": "results/dead_ends.jsonl",
+      "bytes": 2211,
+      "sha256": "97dbc7bae3657fb571ae62645ae016c95881337179d5619c9bc1873fdfd3689d"
+    },
+    {
+      "path": "results/fact_probe.json",
+      "bytes": 66099,
+      "sha256": "36ca0769949f3cef8e8cdaf6a834a912045fac91fb9dd6c33537b674ced65d89"
+    },
+    {
+      "path": "results/gradcheck_all_arms.json",
+      "bytes": 3765,
+      "sha256": "b680eb10b77ea5dc163336433b6f87577c42f86131f3d66ce3ac7c3d2c702e37"
+    },
+    {
+      "path": "results/host_fingerprint.json",
+      "bytes": 3423,
+      "sha256": "53b402975f02acf0171960bdeddca1d21f92720dc1b963a7a3d702822c45cf19"
+    },
+    {
+      "path": "results/r1_lr_sweeps.json",
+      "bytes": 2755,
+      "sha256": "a719a15d6d5fe68f0f3449a71c74fecf926a3f3de74b6736c7d3d837c46917a8"
+    },
+    {
+      "path": "results/results_log.jsonl",
+      "bytes": 90147,
+      "sha256": "841d0039507656dc041ad288070ebceb268a4008acd4ff91cd98fb6993a7aab1"
+    },
+    {
+      "path": "results/stage0_asm_benchmarks.json",
+      "bytes": 9707,
+      "sha256": "c8f257138ed7cae0f2add56e09a0e093e5aabf44594901d33a887134c7806e63"
+    },
+    {
+      "path": "results/stage0b_topology_amdahl_f16c.json",
+      "bytes": 16884,
+      "sha256": "b6c6a94f2c97ba10d1909312e425497b71ac3dbf5eaa0ae577cd040bb8882325"
+    },
+    {
+      "path": "results/stage1_r0_recall.json",
+      "bytes": 27199,
+      "sha256": "0bf1984804b30a8d76eb8d5d1e1502b675cdb466123479aef24f472690ffda66"
+    },
+    {
+      "path": "results/stage2_r1_lm_bakeoff.json",
+      "bytes": 80432,
+      "sha256": "a71b36412e3ce65f2e5b0ca84467a0eafd5c4bce98b500b83c74439e78dbd3d9"
+    },
+    {
+      "path": "results/stage3_r2_moe_f16c.json",
+      "bytes": 60400,
+      "sha256": "87ccdb18e8ce806756a11c37224ddf4343313be0f5abfede5fcc77f91781a0fa"
+    },
+    {
+      "path": "src/bcir_xeon_avx2.S",
+      "bytes": 8449,
+      "sha256": "85ee4c2651a2df9ec050b9aa83f4776b58fa595c42a73fce7e24aad3c51697ec"
+    },
+    {
+      "path": "src/bcir_xeon_bakeoff.h",
+      "bytes": 9947,
+      "sha256": "d9a54488a29293a706d8adfa9ddfb418908bfd6176cc3c0f3b1e68c8537b003a"
+    },
+    {
+      "path": "src/bcir_xeon_bakeoff_engine.c",
+      "bytes": 108285,
+      "sha256": "2c648f12bd82f2be115ee817aa44aa49390926b5c44988eab0a808ead68f4dee"
+    },
+    {
+      "path": "src/bcir_xeon_mixers.c",
+      "bytes": 51694,
+      "sha256": "d953e964a2d04f10b61e002a14fb2aed7e4f9f6b06e5bc1089a2419d2f526455"
+    },
+    {
+      "path": "src/build_bpe_corpus.c",
+      "bytes": 16426,
+      "sha256": "6fbd1090fde1905e64481ccff19664d2e13ad099f65695db76ea622b15dd9fee"
+    },
+    {
+      "path": "src/build_engine.py",
+      "bytes": 13791,
+      "sha256": "5ad04a5551cafb41b26b9b6f42c027b45c853d9c3393f5659c137be8314366f6"
+    },
+    {
+      "path": "src/llmasm_sgemm_ref.S",
+      "bytes": 3635,
+      "sha256": "a385111bc5d425528b3da230f1e64f145a8b58f62afcc0f0e172a35623b44a18"
+    },
+    {
+      "path": "src/reeval_saved_checkpoints.py",
+      "bytes": 14172,
+      "sha256": "6d25083e6c97d622240758b902ff1e804ce0ec3b0cc5962c4bb1f199e56db6a0"
+    },
+    {
+      "path": "src/stage0_bench.c",
+      "bytes": 32706,
+      "sha256": "499a30eef0d9e3f001536d7013fbad1682941fb98d80e6577330b543daaad35f"
+    },
+    {
+      "path": "src/stage0_host_probe_and_asm_bench.py",
+      "bytes": 16851,
+      "sha256": "69668d88ed194fc1df76b663d6e9c59129d8c92617b0a223d37110373b2b40d8"
+    },
+    {
+      "path": "src/stage0b_asm1_to_asm6_controls.py",
+      "bytes": 4236,
+      "sha256": "4acb49fa7e1dbfa0f5af331711cafde2ccc0587e0487f86fbcc1909bcab980ad"
+    },
+    {
+      "path": "src/stage0b_controls.c",
+      "bytes": 24887,
+      "sha256": "4426dfc7e1350a7db3198511ef679af2cb113611886e8cb5f9c0e8ac3b152e97"
+    },
+    {
+      "path": "src/stage1_r0_synthetic_recall_bakeoff.py",
+      "bytes": 10451,
+      "sha256": "cdac80fc8dc62ef09ac26b7db989be28a6242743c57e52fbe0f3f6e23d871415"
+    },
+    {
+      "path": "src/stage2_r1_real_corpus_bakeoff.py",
+      "bytes": 15618,
+      "sha256": "c4fddf4b66947d221d31265bc42deb3843b52fa07ead4890171f4d569435bb61"
+    },
+    {
+      "path": "src/stage3_r2_scaleup_moe_f16c_axes.py",
+      "bytes": 23029,
+      "sha256": "2090ad9e8f364eb11c98ee901893f86d13043f2506d23a5ef557059b6c1d34a6"
+    },
+    {
+      "path": "src/stage4_figures_readme_manifest.py",
+      "bytes": 38283,
+      "sha256": "9627266995a17413ace49371cda4a7506ca86cdba3b3fe8db1425f961a676116"
+    },
+    {
+      "path": "src/tokenize_fact_probe.c",
+      "bytes": 4633,
+      "sha256": "262e8adc3f75e00e6d4ad077fab2f9adbd3865ee2bcc01bcf8f36a2df0f497ec"
+    }
+  ]
+}
