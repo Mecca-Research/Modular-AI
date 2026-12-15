@@ -1,61 +1,74 @@
 #!/usr/bin/env python3
 """Stage 1 (R0): Resumable Synthetic Recall Ladder across all 10 architecture arms x 3 seeds.
 Applies the exact decision rules from BCIR_architecture_bake-off_plan.PDF:
+  - Auto-builds `bcir_xeon_bakeoff` from source via `src/build_engine.py` if missing/stale.
   - Runs all 10 arms (B0, B1, R1, R2, R3, H1, H2, H3, G1, W1) at ~0.73M matched
     non-embedding parameters (d=128, L=4, H=4, hd=32, V=64, B=16, T=64) x 3 seeds.
-  - Resumes automatically from results/results_log.jsonl; supports --arms ... to batch
-    cleanly within per-command wall-clock limits.
+  - Validates exact engine_sha256 + configuration provenance on every cached run before
+    skipping; refuses to mix incompatible runs or stamp false provenance unless `--fresh`
+    or a separate `--log-path` is specified.
   - Auto-finalizes results/stage1_r0_recall.json and results/dead_ends.jsonl once all
-    30 runs (10 arms x 3 seeds) are present.
+    30 verified runs (10 arms x 3 seeds) are present.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import statistics
 import subprocess
 import time
 from pathlib import Path
 
+from build_engine import (
+    assert_homogeneous_engine_sha,
+    compute_config_fingerprint,
+    ensure_engine_built,
+    load_verified_runs,
+    reset_stage_in_log,
+)
+
 STUDY_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = STUDY_DIR / "results"
-BIN_PATH = Path("/home/antigravity/.cache/bcir_asm_study/bin/bcir_xeon_bakeoff")
 
 ARMS = ["B0", "B1", "R1", "R2", "R3", "H1", "H2", "H3", "G1", "W1"]
 SEEDS = [101, 202, 303]
 STEPS = 400   # 400 * (B=16 * T=64 = 1024) = 409,600 tokens/run
+R0_CONFIG = {
+    "d": 128,
+    "layers": 4,
+    "heads": 4,
+    "kv_heads": 2,
+    "vocab": 64,
+    "match_ff_b0": 352,
+    "batch": 16,
+    "seq_len": 64,
+    "swa_win": 32,
+    "steps": STEPS,
+    "tokens_per_run": STEPS * 1024,
+    "lr": 5e-3,
+    "wd": 0.02,
+    "seeds": SEEDS,
+}
 
 
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        while True:
-            b = f.read(1 << 20)
-            if not b:
-                break
-            h.update(b)
-    return h.hexdigest()
-
-
-def run_one(arm: str, seed: int) -> dict:
+def run_one(bin_path: Path, arm: str, seed: int) -> dict:
     cmd = [
-        str(BIN_PATH),
+        str(bin_path),
         "--mode", "r0",
         "--arm", arm,
-        "--vocab", "64",
-        "--d", "128",
-        "--heads", "4",
-        "--kv-heads", "2",
-        "--layers", "4",
-        "--match-ff-b0", "352",
-        "--batch", "16",
-        "--seq-len", "64",
-        "--swa-win", "32",
-        "--steps", str(STEPS),
-        "--lr", "5e-3",
-        "--wd", "0.02",
+        "--vocab", str(R0_CONFIG["vocab"]),
+        "--d", str(R0_CONFIG["d"]),
+        "--heads", str(R0_CONFIG["heads"]),
+        "--kv-heads", str(R0_CONFIG["kv_heads"]),
+        "--layers", str(R0_CONFIG["layers"]),
+        "--match-ff-b0", str(R0_CONFIG["match_ff_b0"]),
+        "--batch", str(R0_CONFIG["batch"]),
+        "--seq-len", str(R0_CONFIG["seq_len"]),
+        "--swa-win", str(R0_CONFIG["swa_win"]),
+        "--steps", str(R0_CONFIG["steps"]),
+        "--lr", str(R0_CONFIG["lr"]),
+        "--wd", str(R0_CONFIG["wd"]),
         "--seed", str(seed),
         "--threads", "2",
     ]
@@ -63,26 +76,13 @@ def run_one(arm: str, seed: int) -> dict:
     return json.loads(out)
 
 
-def load_existing_r0(log_path: Path) -> dict[tuple[str, int], dict]:
-    done: dict[tuple[str, int], dict] = {}
-    if not log_path.exists():
-        return done
-    for line in log_path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        r = json.loads(line)
-        if r.get("stage") == "R0":
-            done[(r["arm"], int(r["seed"]))] = r
-    return done
-
-
-def finalize(existing: dict[tuple[str, int], dict], bin_sha: str) -> None:
+def finalize(existing: dict[tuple[str, int], dict], expected_bin_sha: str) -> None:
     dead_path = RES_DIR / "dead_ends.jsonl"
     dead_path.write_text("", encoding="utf-8")
 
     by_arm: dict[str, list[dict]] = {a: [existing[(a, s)] for s in SEEDS] for a in ARMS}
     all_runs = [existing[(a, s)] for a in ARMS for s in SEEDS]
+    verified_sha = assert_homogeneous_engine_sha(all_runs, expected_bin_sha)
     b0_non_emb = by_arm["B0"][0]["non_embed_params"]
 
     summary = []
@@ -173,8 +173,9 @@ def finalize(existing: dict[tuple[str, int], dict], bin_sha: str) -> None:
     tot_elapsed = round(sum(x["elapsed_s"] for x in all_runs), 2)
     out_doc = {
         "stage": "R0",
-        "engine_sha256": bin_sha,
-        "config": {"d": 128, "layers": 4, "heads": 4, "kv_heads": 2, "vocab": 64, "batch": 16, "seq_len": 64, "steps": STEPS, "tokens_per_run": STEPS * 1024, "lr": 5e-3, "seeds": SEEDS},
+        "engine_sha256": verified_sha,
+        "config_fingerprint": compute_config_fingerprint("R0", verified_sha, R0_CONFIG),
+        "config": R0_CONFIG,
         "elapsed_total_s": tot_elapsed,
         "summary": summary,
         "gate_verdicts": gate_verdicts,
@@ -198,23 +199,40 @@ def finalize(existing: dict[tuple[str, int], dict], bin_sha: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", nargs="*", default=ARMS)
+    ap.add_argument("--log-path", type=Path, default=RES_DIR / "results_log.jsonl")
+    ap.add_argument("--fresh", action="store_true", help="Clear existing R0 entries in --log-path before running")
+    ap.add_argument("--bcir-root", type=Path, default=None, help="Path to BCIR repo checkout")
     args = ap.parse_args()
 
     RES_DIR.mkdir(parents=True, exist_ok=True)
-    log_path = RES_DIR / "results_log.jsonl"
-    bin_sha = sha256_file(BIN_PATH)
-    existing = load_existing_r0(log_path)
+    log_path = args.log_path
+    bin_path, bin_sha = ensure_engine_built(bcir_root=args.bcir_root)
+    cfg_fp = compute_config_fingerprint("R0", bin_sha, R0_CONFIG)
+
+    if args.fresh:
+        removed = reset_stage_in_log(log_path, "R0")
+        print(f"[Stage 1 R0] --fresh cleared {removed} cached R0 entries from {log_path}")
+
+    existing = load_verified_runs(
+        log_path,
+        stage="R0",
+        expected_engine_sha=bin_sha,
+        expected_steps=R0_CONFIG["steps"],
+        expected_tokens=R0_CONFIG["tokens_per_run"],
+        expected_fingerprint=cfg_fp,
+    )
     t0 = time.time()
 
-    print(f"[Stage 1 R0] Engine SHA={bin_sha[:16]} | Existing={len(existing)}/30 | Target arms={args.arms}")
+    print(f"[Stage 1 R0] Engine SHA={bin_sha[:16]} | Verified cached={len(existing)}/30 | Target arms={args.arms}")
     for arm in args.arms:
         for seed in SEEDS:
             if (arm, seed) in existing:
-                print(f"  [SKIP] {arm:3s} s={seed} (already in results_log.jsonl)")
+                print(f"  [SKIP] {arm:3s} s={seed} (verified provenance match in {log_path.name})")
                 continue
-            r = run_one(arm, seed)
+            r = run_one(bin_path, arm, seed)
             r["stage"] = "R0"
             r["engine_sha256"] = bin_sha
+            r["config_fingerprint"] = cfg_fp
             existing[(arm, seed)] = r
             with open(log_path, "a", encoding="utf-8") as lf:
                 lf.write(json.dumps(r) + "\n")

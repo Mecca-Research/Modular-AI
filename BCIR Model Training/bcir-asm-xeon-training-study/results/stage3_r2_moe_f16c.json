@@ -45,15 +45,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 9.97285
+          "nll": 9.09351
         },
         "decode": {
-          "fp32_c_tok_s": 191.89,
-          "fp32_asm_tok_s": 336.52,
-          "f16c_tok_s": 649.53,
-          "pure_asm_speedup": 1.754,
-          "f16c_vs_fp32_asm": 1.93,
-          "f16c_vs_fp32_c": 3.385,
+          "fp32_c_tok_s": 188.14,
+          "fp32_asm_tok_s": 326.32,
+          "f16c_tok_s": 583.85,
+          "pure_asm_speedup": 1.734,
+          "f16c_vs_fp32_asm": 1.789,
+          "f16c_vs_fp32_c": 3.103,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -75,15 +75,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 10.19603
+          "nll": 8.87523
         },
         "decode": {
-          "fp32_c_tok_s": 197.96,
-          "fp32_asm_tok_s": 352.67,
-          "f16c_tok_s": 632.65,
-          "pure_asm_speedup": 1.781,
-          "f16c_vs_fp32_asm": 1.794,
-          "f16c_vs_fp32_c": 3.196,
+          "fp32_c_tok_s": 192.44,
+          "fp32_asm_tok_s": 321.38,
+          "f16c_tok_s": 587.66,
+          "pure_asm_speedup": 1.67,
+          "f16c_vs_fp32_asm": 1.829,
+          "f16c_vs_fp32_c": 3.054,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -105,15 +105,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 10.54675
+          "nll": 8.8081
         },
         "decode": {
-          "fp32_c_tok_s": 197.3,
-          "fp32_asm_tok_s": 352.66,
-          "f16c_tok_s": 716.5,
-          "pure_asm_speedup": 1.787,
-          "f16c_vs_fp32_asm": 2.032,
-          "f16c_vs_fp32_c": 3.632,
+          "fp32_c_tok_s": 178.4,
+          "fp32_asm_tok_s": 309.4,
+          "f16c_tok_s": 523.01,
+          "pure_asm_speedup": 1.734,
+          "f16c_vs_fp32_asm": 1.69,
+          "f16c_vs_fp32_c": 2.932,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -166,15 +166,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 9.97285
+          "nll": 9.09351
         },
         "decode": {
-          "fp32_c_tok_s": 191.89,
-          "fp32_asm_tok_s": 336.52,
-          "f16c_tok_s": 649.53,
-          "pure_asm_speedup": 1.754,
-          "f16c_vs_fp32_asm": 1.93,
-          "f16c_vs_fp32_c": 3.385,
+          "fp32_c_tok_s": 188.14,
+          "fp32_asm_tok_s": 326.32,
+          "f16c_tok_s": 583.85,
+          "pure_asm_speedup": 1.734,
+          "f16c_vs_fp32_asm": 1.789,
+          "f16c_vs_fp32_c": 3.103,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -291,7 +291,9 @@
         "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78",
         "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r2_B0_s101.bcirckpt",
         "checkpoint_sha256": "a377e0dce021a18c081943485cbc9a0afdf0f2edfd444a286080ca7b3397834a",
-        "checkpoint_bytes": 45897064
+        "checkpoint_bytes": 45897064,
+        "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
+        "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
       },
       {
         "mode": "lm",
@@ -471,15 +473,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 10.19603
+          "nll": 8.87523
         },
         "decode": {
-          "fp32_c_tok_s": 197.96,
-          "fp32_asm_tok_s": 352.67,
-          "f16c_tok_s": 632.65,
-          "pure_asm_speedup": 1.781,
-          "f16c_vs_fp32_asm": 1.794,
-          "f16c_vs_fp32_c": 3.196,
+          "fp32_c_tok_s": 192.44,
+          "fp32_asm_tok_s": 321.38,
+          "f16c_tok_s": 587.66,
+          "pure_asm_speedup": 1.67,
+          "f16c_vs_fp32_asm": 1.829,
+          "f16c_vs_fp32_c": 3.054,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -596,7 +598,9 @@
         "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78",
         "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r2_B1_s101.bcirckpt",
         "checkpoint_sha256": "7ee466883103e98fc13cb32fc6ca81fbaf14435b73a32f1317fea37cda268002",
-        "checkpoint_bytes": 45735272
+        "checkpoint_bytes": 45735272,
+        "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
+        "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
       },
       {
         "mode": "lm",
@@ -776,15 +780,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 10.54675
+          "nll": 8.8081
         },
         "decode": {
-          "fp32_c_tok_s": 197.3,
-          "fp32_asm_tok_s": 352.66,
-          "f16c_tok_s": 716.5,
-          "pure_asm_speedup": 1.787,
-          "f16c_vs_fp32_asm": 2.032,
-          "f16c_vs_fp32_c": 3.632,
+          "fp32_c_tok_s": 178.4,
+          "fp32_asm_tok_s": 309.4,
+          "f16c_tok_s": 523.01,
+          "pure_asm_speedup": 1.734,
+          "f16c_vs_fp32_asm": 1.69,
+          "f16c_vs_fp32_c": 2.932,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -901,7 +905,9 @@
         "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78",
         "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r2_H1_s101.bcirckpt",
         "checkpoint_sha256": "8dd959b651065bc3a46f6e85c1a37dbb08069ce7c8aa0ed608260a0974d8ae9a",
-        "checkpoint_bytes": 45838728
+        "checkpoint_bytes": 45838728,
+        "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
+        "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
       },
       {
         "mode": "lm",
@@ -1070,15 +1076,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.0,
-          "nll": 10.04187
+          "nll": 8.73226
         },
         "decode": {
-          "fp32_c_tok_s": 484.85,
-          "fp32_asm_tok_s": 909.03,
-          "f16c_tok_s": 1596.63,
-          "pure_asm_speedup": 1.875,
-          "f16c_vs_fp32_asm": 1.756,
-          "f16c_vs_fp32_c": 3.293,
+          "fp32_c_tok_s": 454.17,
+          "fp32_asm_tok_s": 901.91,
+          "f16c_tok_s": 1263.3,
+          "pure_asm_speedup": 1.986,
+          "f16c_vs_fp32_asm": 1.401,
+          "f16c_vs_fp32_c": 2.782,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -1095,15 +1101,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.002,
-          "nll": 9.70184
+          "nll": 8.77452
         },
         "decode": {
-          "fp32_c_tok_s": 470.14,
-          "fp32_asm_tok_s": 980.16,
-          "f16c_tok_s": 962.75,
-          "pure_asm_speedup": 2.085,
-          "f16c_vs_fp32_asm": 0.982,
-          "f16c_vs_fp32_c": 2.048,
+          "fp32_c_tok_s": 419.92,
+          "fp32_asm_tok_s": 863.19,
+          "f16c_tok_s": 1206.44,
+          "pure_asm_speedup": 2.056,
+          "f16c_vs_fp32_asm": 1.398,
+          "f16c_vs_fp32_c": 2.873,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -1140,15 +1146,15 @@
           "n": 500,
           "top1": 0.0,
           "top5": 0.002,
-          "nll": 9.70184
+          "nll": 8.77452
         },
         "decode": {
-          "fp32_c_tok_s": 470.14,
-          "fp32_asm_tok_s": 980.16,
-          "f16c_tok_s": 962.75,
-          "pure_asm_speedup": 2.085,
-          "f16c_vs_fp32_asm": 0.982,
-          "f16c_vs_fp32_c": 2.048,
+          "fp32_c_tok_s": 419.92,
+          "fp32_asm_tok_s": 863.19,
+          "f16c_tok_s": 1206.44,
+          "pure_asm_speedup": 2.056,
+          "f16c_vs_fp32_asm": 1.398,
+          "f16c_vs_fp32_c": 2.873,
           "logit_cosine": 1.0,
           "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
         },
@@ -1262,7 +1268,12 @@
           }
         ],
         "stage": "MoE_Axis",
-        "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78"
+        "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78",
+        "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
+        "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc",
+        "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_H1_moe_s101.bcirckpt",
+        "checkpoint_sha256": "b5073fa9bd7b61e0b735b50657075881a7523660bf4d8d1cfcfaa2e6290675c9",
+        "checkpoint_bytes": 33414600
       },
       {
         "mode": "lm",
@@ -1566,7 +1577,12 @@
         "stage": "MoE_Axis",
         "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78"
       }
-    ]
+    ],
+    "checkpoint": {
+      "path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_H1_moe_s101.bcirckpt",
+      "sha256": "b5073fa9bd7b61e0b735b50657075881a7523660bf4d8d1cfcfaa2e6290675c9",
+      "bytes": 33414600
+    }
   },
   "f16c_optimizer_axis": {
     "summary": {
@@ -2143,5 +2159,7 @@
         "hours_for_chinchilla_20x": 55555.6
       }
     ]
-  }
+  },
+  "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
+  "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
 }

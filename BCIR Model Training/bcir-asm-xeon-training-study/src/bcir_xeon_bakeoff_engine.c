@@ -19,6 +19,42 @@
 #include <string.h>
 #include <sys/resource.h>
 #include <time.h>
+#if defined(__F16C__) && defined(__AVX2__)
+#include <immintrin.h>
+#endif
+
+static inline float fp16_to_f32_scalar(uint16_t h) {
+    uint32_t s = (uint32_t)(h >> 15) << 31;
+    uint32_t e = (uint32_t)((h >> 10) & 0x1fu);
+    uint32_t m = (uint32_t)(h & 0x3ffu);
+    uint32_t bits;
+    if (e == 0u) {
+        if (m == 0u) {
+            bits = s;
+        } else {
+            float f = ldexpf((float)m, -24);
+            return (h & 0x8000u) ? -f : f;
+        }
+    } else if (e == 31u) {
+        bits = s | 0x7f800000u | (m << 13);
+    } else {
+        bits = s | ((e + 112u) << 23) | (m << 13);
+    }
+    float out;
+    memcpy(&out, &bits, 4u);
+    return out;
+}
+
+static void unpack_fp16_buf(size_t n, const uint16_t *src, float *dst) {
+    size_t i = 0;
+#if defined(__F16C__) && defined(__AVX2__)
+    for (; i + 8u <= n; i += 8u) {
+        __m128i hv = _mm_loadu_si128((const __m128i *)(src + i));
+        _mm256_storeu_ps(dst + i, _mm256_cvtph_ps(hv));
+    }
+#endif
+    for (; i < n; ++i) dst[i] = fp16_to_f32_scalar(src[i]);
+}
 
 static double now_s(void) {
     struct timespec ts;
@@ -931,6 +967,10 @@ static double adamw_step(bcir_model *m, float lr, float wd, float clip_norm) {
     return gnorm;
 }
 
+/* Forward declarations for decode parity check inside run_gradcheck_all */
+static void verify_decode_parity(const bcir_model *m, const uint32_t *seq_toks, uint32_t T,
+                                 const float *ref_logits, double *out_max_diff, int *out_state_exact);
+
 /* ============================================================================
  * 1. Exact Central Finite-Difference Gradient Check (ALL 10 Arms + MoE + 1T==2T)
  * ============================================================================ */
@@ -971,6 +1011,12 @@ static int run_gradcheck_all(void) {
         double loss2 = model_forward_backward(&m2, a2, toks, tgts, NULL, 2, 6, 1, 0, NULL);
         int bit_1t_2t = (memcmp(&loss1, &loss2, 8u) == 0) &&
                         (memcmp(m1.grads, m2.grads, m1.n_params * 4u) == 0);
+
+        /* Verify B=1 autoregressive decode (compressed MLA cache, SWA ring, recurrent)
+         * matches batched forward logits and bcir_state_bytes_at_context byte-for-byte! */
+        double dec_max_diff = 0.0;
+        int dec_state_exact = 0;
+        verify_decode_parity(&m1, toks, 6u, a1->logits, &dec_max_diff, &dec_state_exact);
 
         /* Sample parameters evenly across EVERY tensor + explicit architectural params */
         double max_rel = 0.0, max_abs = 0.0;
@@ -1013,12 +1059,16 @@ static int run_gradcheck_all(void) {
             dot_ag += ana * num; na2 += ana * ana; nn2 += num * num;
         }
         double cos_sim = dot_ag / (sqrt(na2) * sqrt(nn2) + 1e-30);
-        int pass = (allclose_ok && cos_sim > 0.99999 && bit_1t_2t && isfinite(loss1));
+        int pass = (allclose_ok && cos_sim > 0.99999 && bit_1t_2t && isfinite(loss1) &&
+                    dec_state_exact && dec_max_diff < 1e-4);
         if (!pass) all_ok = 0;
         printf("    {\"arm\":\"%s%s\",\"params\":%zu,\"loss\":%.6f,\"checked\":%d,"
-               "\"max_rel_err\":%.6e,\"max_abs_err\":%.6e,\"grad_cosine\":%.8f,\"bit_exact_1t_2t\":%s,\"pass\":%s}%s\n",
+               "\"max_rel_err\":%.6e,\"max_abs_err\":%.6e,\"grad_cosine\":%.8f,"
+               "\"bit_exact_1t_2t\":%s,\"decode_logit_max_diff\":%.6e,\"decode_state_exact\":%s,\"pass\":%s}%s\n",
                bcir_arm_name(arm), is_moe ? "+MoE" : "", m1.n_params, loss1, n_checked,
-               max_rel, max_abs, cos_sim, bit_1t_2t ? "true" : "false", pass ? "true" : "false",
+               max_rel, max_abs, cos_sim, bit_1t_2t ? "true" : "false",
+               dec_max_diff, dec_state_exact ? "true" : "false",
+               pass ? "true" : "false",
                (test_idx < ARM_COUNT) ? "," : "");
 
         free_acts(a1, cfg.layers); free_acts(a2, cfg.layers);
@@ -1129,12 +1179,21 @@ typedef struct {
     uint16_t **w16_layers; /* packed FP16 weight slices matching lo offsets */
     uint16_t *w16_emb;
     int use_f16c;          /* 0 = FP32 C KBLOCK, 1 = FP32 AVX2+FMA ASM GEMV, 2 = FP16 F16C ASM GEMV */
-    /* Per-layer state for B=1 decoding */
-    float **k_cache; /* [layers][max_T * kv_dim] */
-    float **v_cache; /* [layers][max_T * kv_dim] */
-    float **s_rec;   /* [layers][H * hd * hd] */
-    float **conv_hist; /* [layers][4 * d] */
+    /* Per-layer persistent state for B=1 decoding (exact match to bcir_state_bytes_at_context):
+     *   - GQA / GATED_GQA: k_cache[max_T * kv_dim], v_cache[max_T * kv_dim]
+     *   - SWA:             k_cache[min(max_T, swa_window) * kv_dim], v_cache[same] (ring buffer)
+     *   - MLA:             k_cache[max_T * mla_dc] ONLY (compressed c_kv latent), v_cache = NULL
+     *   - Recurrent:       k_cache = NULL, v_cache = NULL, s_rec[H * hd * hd], conv_hist[3 * d] */
+    float **k_cache;
+    float **v_cache;
+    float **s_rec;
+    float **conv_hist;
+    /* Shared ephemeral O(1)-depth scratch buffers (reused across layers, NOT persistent KV state) */
+    float *mla_k_blk;      /* [32 * d] chunked on-the-fly key reconstruction scratch */
+    float *mla_wuk_tmp;    /* [d * mla_dc] FP16->FP32 unpack scratch for W_uk in F16C mode */
+    float *mla_scores;     /* [H * max_T] per-step attention score scratch */
     uint32_t max_T;
+    size_t state_bytes_allocated;
 } decode_ctx;
 
 static void gemv_proj(bcir_tensor_pool *pool, int decode_mode, size_t out_r, size_t in_c,
@@ -1166,6 +1225,102 @@ static void rope_vec(float *x, uint32_t pos, uint32_t H, uint32_t hd, float base
             v[j] = a * cs - c * sn; v[j + half] = a * sn + c * cs;
         }
     }
+}
+
+static void decode_ctx_init(decode_ctx *dc, const bcir_model *m, uint32_t max_T, int pack_fp16) {
+    memset(dc, 0, sizeof(*dc));
+    dc->m = m;
+    dc->max_T = max_T;
+    dc->k_cache = (float **)calloc(m->cfg.layers, sizeof(float *));
+    dc->v_cache = (float **)calloc(m->cfg.layers, sizeof(float *));
+    dc->s_rec   = (float **)calloc(m->cfg.layers, sizeof(float *));
+    dc->conv_hist = (float **)calloc(m->cfg.layers, sizeof(float *));
+    if (pack_fp16) {
+        dc->w16_layers = (uint16_t **)calloc(m->cfg.layers, sizeof(uint16_t *));
+        dc->w16_emb = (uint16_t *)malloc((size_t)m->cfg.vocab * m->cfg.d * sizeof(uint16_t));
+        bcir_asm_avx2_f16c_pack_fp16((size_t)m->cfg.vocab * m->cfg.d, m->params + m->off_emb, dc->w16_emb);
+    }
+
+    int has_mla = 0;
+    uint32_t kv_dim = m->cfg.kv_heads * m->cfg.hd;
+    size_t st_bytes = 0u;
+    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
+        bcir_mixer_kind mk = m->lo[l].mix;
+        if (pack_fp16) {
+            size_t l0 = m->lo[l].norm1;
+            size_t l1 = (l + 1u < m->cfg.layers) ? m->lo[l + 1u].norm1 : m->off_final_n;
+            dc->w16_layers[l] = (uint16_t *)malloc((l1 - l0) * sizeof(uint16_t));
+            bcir_asm_avx2_f16c_pack_fp16(l1 - l0, m->params + l0, dc->w16_layers[l]);
+        }
+        if (mk == MIX_GQA || mk == MIX_GATED_GQA) {
+            size_t elems = (size_t)max_T * kv_dim;
+            dc->k_cache[l] = (float *)calloc(elems, 4u);
+            dc->v_cache[l] = (float *)calloc(elems, 4u);
+            st_bytes += 2u * elems * 4u;
+        } else if (mk == MIX_SWA) {
+            uint32_t w = (max_T < m->cfg.swa_window) ? max_T : m->cfg.swa_window;
+            size_t elems = (size_t)w * kv_dim;
+            dc->k_cache[l] = (float *)calloc(elems, 4u);
+            dc->v_cache[l] = (float *)calloc(elems, 4u);
+            st_bytes += 2u * elems * 4u;
+        } else if (mk == MIX_MLA) {
+            /* True MLA compressed latent cache: ONLY c_kv[max_T, mla_dc], ZERO v_cache! */
+            size_t elems = (size_t)max_T * m->cfg.mla_dc;
+            dc->k_cache[l] = (float *)calloc(elems, 4u);
+            dc->v_cache[l] = NULL;
+            st_bytes += elems * 4u;
+            has_mla = 1;
+        } else {
+            /* O(1) fixed recurrent state S[H, hd, hd] + 3*d causal conv4 prior history */
+            size_t s_elems = (size_t)m->cfg.heads * m->cfg.hd * m->cfg.hd;
+            size_t c_elems = 3u * (size_t)m->cfg.d;
+            dc->s_rec[l] = (float *)calloc(s_elems, 4u);
+            dc->conv_hist[l] = (float *)calloc(c_elems, 4u);
+            st_bytes += (s_elems + c_elems) * 4u;
+        }
+    }
+    dc->state_bytes_allocated = st_bytes;
+    if (has_mla) {
+        dc->mla_k_blk = (float *)malloc(32u * (size_t)m->cfg.d * 4u);
+        dc->mla_wuk_tmp = (float *)malloc((size_t)m->cfg.d * m->cfg.mla_dc * 4u);
+        dc->mla_scores = (float *)malloc((size_t)m->cfg.heads * max_T * 4u);
+    }
+}
+
+static void decode_ctx_reset(decode_ctx *dc) {
+    const bcir_model *m = dc->m;
+    uint32_t kv_dim = m->cfg.kv_heads * m->cfg.hd;
+    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
+        bcir_mixer_kind mk = m->lo[l].mix;
+        if (mk == MIX_GQA || mk == MIX_GATED_GQA) {
+            memset(dc->k_cache[l], 0, (size_t)dc->max_T * kv_dim * 4u);
+            memset(dc->v_cache[l], 0, (size_t)dc->max_T * kv_dim * 4u);
+        } else if (mk == MIX_SWA) {
+            uint32_t w = (dc->max_T < m->cfg.swa_window) ? dc->max_T : m->cfg.swa_window;
+            memset(dc->k_cache[l], 0, (size_t)w * kv_dim * 4u);
+            memset(dc->v_cache[l], 0, (size_t)w * kv_dim * 4u);
+        } else if (mk == MIX_MLA) {
+            memset(dc->k_cache[l], 0, (size_t)dc->max_T * m->cfg.mla_dc * 4u);
+        } else {
+            memset(dc->s_rec[l], 0, (size_t)m->cfg.heads * m->cfg.hd * m->cfg.hd * 4u);
+            memset(dc->conv_hist[l], 0, 3u * (size_t)m->cfg.d * 4u);
+        }
+    }
+}
+
+static void decode_ctx_free(decode_ctx *dc) {
+    const bcir_model *m = dc->m;
+    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
+        free(dc->k_cache[l]);
+        free(dc->v_cache[l]);
+        free(dc->s_rec[l]);
+        free(dc->conv_hist[l]);
+        if (dc->w16_layers) free(dc->w16_layers[l]);
+    }
+    free(dc->k_cache); free(dc->v_cache); free(dc->s_rec); free(dc->conv_hist);
+    free(dc->w16_layers); free(dc->w16_emb);
+    free(dc->mla_k_blk); free(dc->mla_wuk_tmp); free(dc->mla_scores);
+    memset(dc, 0, sizeof(*dc));
 }
 
 static void decode_step_1tok(decode_ctx *dc, uint32_t tok, uint32_t pos, float *logits_out) {
@@ -1203,12 +1358,15 @@ static void decode_step_1tok(decode_ctx *dc, uint32_t tok, uint32_t pos, float *
         if (mk >= MIX_GDN2) {
             float *ch = dc->conv_hist[l];
             for (uint32_t j = 0; j < d; ++j) {
-                ch[j * 4u + 3u] = ch[j * 4u + 2u];
-                ch[j * 4u + 2u] = ch[j * 4u + 1u];
-                ch[j * 4u + 1u] = ch[j * 4u + 0u];
-                ch[j * 4u + 0u] = xn[j];
                 const float *w = P + lo->canon_w + j * 4u;
-                xc[j] = w[0]*ch[j*4u+0u] + w[1]*ch[j*4u+1u] + w[2]*ch[j*4u+2u] + w[3]*ch[j*4u+3u];
+                float x0 = xn[j];
+                float h1 = ch[j * 3u + 0u];
+                float h2 = ch[j * 3u + 1u];
+                float h3 = ch[j * 3u + 2u];
+                xc[j] = w[0] * x0 + w[1] * h1 + w[2] * h2 + w[3] * h3;
+                ch[j * 3u + 2u] = h2;
+                ch[j * 3u + 1u] = h1;
+                ch[j * 3u + 0u] = x0;
             }
             xsrc = xc;
         }
@@ -1223,8 +1381,10 @@ static void decode_step_1tok(decode_ctx *dc, uint32_t tok, uint32_t pos, float *
             }
             rope_vec(q, pos, H, hd, cfg->rope_base);
             rope_vec(k, pos, H_kv, hd, cfg->rope_base);
-            memcpy(dc->k_cache[l] + (size_t)pos * kv_dim, k, kv_dim * 4u);
-            memcpy(dc->v_cache[l] + (size_t)pos * kv_dim, v, kv_dim * 4u);
+            uint32_t swa_cap = (mk == MIX_SWA && dc->max_T > cfg->swa_window) ? cfg->swa_window : dc->max_T;
+            uint32_t wslot = (mk == MIX_SWA) ? (pos % swa_cap) : pos;
+            memcpy(dc->k_cache[l] + (size_t)wslot * kv_dim, k, kv_dim * 4u);
+            memcpy(dc->v_cache[l] + (size_t)wslot * kv_dim, v, kv_dim * 4u);
 
             uint32_t s0 = (mk == MIX_SWA && pos + 1u > cfg->swa_window) ? (pos + 1u - cfg->swa_window) : 0u;
             float sc = 1.0f / sqrtf((float)hd);
@@ -1233,7 +1393,8 @@ static void decode_step_1tok(decode_ctx *dc, uint32_t tok, uint32_t pos, float *
                 const float *qh = q + h * hd;
                 float scores[2048], mx = -1e30f;
                 for (uint32_t s = s0; s <= pos; ++s) {
-                    const float *ks = dc->k_cache[l] + (size_t)s * kv_dim + kvh * hd;
+                    uint32_t rslot = (mk == MIX_SWA) ? (s % swa_cap) : s;
+                    const float *ks = dc->k_cache[l] + (size_t)rslot * kv_dim + kvh * hd;
                     float dot = 0.0f;
                     for (uint32_t j = 0; j < hd; ++j) dot += qh[j] * ks[j];
                     scores[s - s0] = dot * sc;
@@ -1245,7 +1406,8 @@ static void decode_step_1tok(decode_ctx *dc, uint32_t tok, uint32_t pos, float *
                 float *oh = ctx_o + h * hd; memset(oh, 0, hd * 4u);
                 for (uint32_t s = s0; s <= pos; ++s) {
                     float w = scores[s - s0] * inv;
-                    const float *vs = dc->v_cache[l] + (size_t)s * kv_dim + kvh * hd;
+                    uint32_t rslot = (mk == MIX_SWA) ? (s % swa_cap) : s;
+                    const float *vs = dc->v_cache[l] + (size_t)rslot * kv_dim + kvh * hd;
                     for (uint32_t j = 0; j < hd; ++j) oh[j] += w * vs[j];
                 }
             }
@@ -1255,38 +1417,73 @@ static void decode_step_1tok(decode_ctx *dc, uint32_t tok, uint32_t pos, float *
             }
             gemv_proj(m->pool, dc->use_f16c, d, d, P + lo->wo, W16(wo), ctx_o, mix_o);
         } else if (mk == MIX_MLA) {
+            /* True Compressed-Latent MLA Decode:
+             *   1. Store ONLY the compressed latent c_kv[pos, ldc] in dc->k_cache[l]
+             *      (dc->v_cache[l] == NULL), matching bcir_state_bytes_at_context byte-for-byte.
+             *   2. Reconstruct K on the fly in fixed 32-token scratch blocks via W_uk + k_norm.
+             *   3. Apply exact linear matrix absorption on V: aggregate compressed latents
+             *      c_agg_h = sum_s w[h, s] * c_kv[s], then project ONCE per head via W_uv_h. */
             uint32_t ldc = cfg->mla_dc;
             float ck_raw[512], ck[512];
             gemv_proj(m->pool, dc->use_f16c, d, d, P + lo->wq, W16(wq), xsrc, q);
             gemv_proj(m->pool, dc->use_f16c, ldc, d, P + lo->w_dkv, W16(w_dkv), xsrc, ck_raw);
             rms_vec(ck_raw, P + lo->kv_norm, ck, ldc, cfg->rms_eps);
-            gemv_proj(m->pool, dc->use_f16c, d, ldc, P + lo->w_uk, W16(w_uk), ck, k);
-            gemv_proj(m->pool, dc->use_f16c, d, ldc, P + lo->w_uv, W16(w_uv), ck, v);
             for (uint32_t h = 0; h < H; ++h) {
-                rms_vec(q + h*hd, P + lo->q_norm, q + h*hd, hd, cfg->rms_eps);
-                rms_vec(k + h*hd, P + lo->k_norm, k + h*hd, hd, cfg->rms_eps);
+                rms_vec(q + h * hd, P + lo->q_norm, q + h * hd, hd, cfg->rms_eps);
             }
-            memcpy(dc->k_cache[l] + (size_t)pos * d, k, d * 4u);
-            memcpy(dc->v_cache[l] + (size_t)pos * d, v, d * 4u);
+            memcpy(dc->k_cache[l] + (size_t)pos * ldc, ck, (size_t)ldc * 4u);
+
+            const float *w_uk_use = P + lo->w_uk;
+            if (dc->use_f16c == 2) {
+                unpack_fp16_buf((size_t)d * ldc, W16(w_uk), dc->mla_wuk_tmp);
+                w_uk_use = dc->mla_wuk_tmp;
+            }
+
+            float mx_h[64];
+            for (uint32_t h = 0; h < H; ++h) mx_h[h] = -1e30f;
             float sc = 1.0f / sqrtf((float)hd);
+
+            for (uint32_t sb = 0; sb <= pos; sb += 32u) {
+                uint32_t nb = (pos + 1u - sb < 32u) ? (pos + 1u - sb) : 32u;
+                const float *c_blk = dc->k_cache[l] + (size_t)sb * ldc;
+                if (dc->use_f16c == 0) {
+                    bcir_tensor_mm_kblock_pool(m->pool, 0, 1, nb, d, ldc, 1.0f, c_blk, w_uk_use, 0.0f, dc->mla_k_blk);
+                } else {
+                    bcir_asm_avx2_mm_kblock_pool(m->pool, 0, 1, nb, d, ldc, 1.0f, c_blk, w_uk_use, 0.0f, dc->mla_k_blk);
+                }
+                for (uint32_t r = 0; r < nb; ++r) {
+                    const float *kr = dc->mla_k_blk + (size_t)r * d;
+                    for (uint32_t h = 0; h < H; ++h) {
+                        float kh_norm[64];
+                        rms_vec(kr + h * hd, P + lo->k_norm, kh_norm, hd, cfg->rms_eps);
+                        const float *qh = q + h * hd;
+                        float dot = 0.0f;
+                        for (uint32_t j = 0; j < hd; ++j) dot += qh[j] * kh_norm[j];
+                        float sv = dot * sc;
+                        dc->mla_scores[(size_t)h * dc->max_T + (sb + r)] = sv;
+                        if (sv > mx_h[h]) mx_h[h] = sv;
+                    }
+                }
+            }
+
             for (uint32_t h = 0; h < H; ++h) {
-                const float *qh = q + h * hd;
-                float scores[2048], mx = -1e30f;
-                for (uint32_t s = 0; s <= pos; ++s) {
-                    const float *ks = dc->k_cache[l] + (size_t)s * d + h * hd;
-                    float dot = 0.0f;
-                    for (uint32_t j = 0; j < hd; ++j) dot += qh[j] * ks[j];
-                    scores[s] = dot * sc; if (scores[s] > mx) mx = scores[s];
-                }
+                float *sh = dc->mla_scores + (size_t)h * dc->max_T;
                 double sm = 0.0;
-                for (uint32_t s = 0; s <= pos; ++s) { scores[s] = expf(scores[s] - mx); sm += scores[s]; }
-                float inv = (float)(1.0 / sm);
-                float *oh = ctx_o + h * hd; memset(oh, 0, hd * 4u);
                 for (uint32_t s = 0; s <= pos; ++s) {
-                    float w = scores[s] * inv;
-                    const float *vs = dc->v_cache[l] + (size_t)s * d + h * hd;
-                    for (uint32_t j = 0; j < hd; ++j) oh[j] += w * vs[j];
+                    sh[s] = expf(sh[s] - mx_h[h]);
+                    sm += (double)sh[s];
                 }
+                float inv = (float)(1.0 / sm);
+                float c_agg[512];
+                memset(c_agg, 0, (size_t)ldc * 4u);
+                for (uint32_t s = 0; s <= pos; ++s) {
+                    float w = sh[s] * inv;
+                    const float *cs = dc->k_cache[l] + (size_t)s * ldc;
+                    for (uint32_t j = 0; j < ldc; ++j) c_agg[j] += w * cs[j];
+                }
+                const float *wuv_h = P + lo->w_uv + (size_t)h * hd * ldc;
+                const uint16_t *wuv16_h = w16 ? (W16(w_uv) + (size_t)h * hd * ldc) : NULL;
+                gemv_proj(NULL, dc->use_f16c, hd, ldc, wuv_h, wuv16_h, c_agg, ctx_o + (size_t)h * hd);
             }
             gemv_proj(m->pool, dc->use_f16c, d, d, P + lo->wg_out, W16(wg_out), xsrc, gate_o);
             for (uint32_t j = 0; j < d; ++j) ctx_o[j] *= sigm_f(gate_o[j]);
@@ -1436,25 +1633,15 @@ static void run_real_decode_bench(const bcir_model *m, const uint16_t *prompt_to
                                   double *logit_cos, char *sample_out, size_t sample_cap) {
     uint32_t max_T = (uint32_t)(n_prompt + gen_steps + 8u);
     decode_ctx dc;
-    memset(&dc, 0, sizeof(dc));
-    dc.m = m; dc.max_T = max_T;
-    dc.k_cache = (float **)calloc(m->cfg.layers, sizeof(float *));
-    dc.v_cache = (float **)calloc(m->cfg.layers, sizeof(float *));
-    dc.s_rec   = (float **)calloc(m->cfg.layers, sizeof(float *));
-    dc.conv_hist = (float **)calloc(m->cfg.layers, sizeof(float *));
-    dc.w16_layers = (uint16_t **)calloc(m->cfg.layers, sizeof(uint16_t *));
-    dc.w16_emb = (uint16_t *)malloc((size_t)m->cfg.vocab * m->cfg.d * sizeof(uint16_t));
-    bcir_asm_avx2_f16c_pack_fp16((size_t)m->cfg.vocab * m->cfg.d, m->params + m->off_emb, dc.w16_emb);
+    decode_ctx_init(&dc, m, max_T, 1);
 
-    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
-        size_t l0 = m->lo[l].norm1;
-        size_t l1 = (l + 1u < m->cfg.layers) ? m->lo[l + 1u].norm1 : m->off_final_n;
-        dc.w16_layers[l] = (uint16_t *)malloc((l1 - l0) * sizeof(uint16_t));
-        bcir_asm_avx2_f16c_pack_fp16(l1 - l0, m->params + l0, dc.w16_layers[l]);
-        dc.k_cache[l] = (float *)calloc((size_t)max_T * m->cfg.d, 4u);
-        dc.v_cache[l] = (float *)calloc((size_t)max_T * m->cfg.d, 4u);
-        dc.s_rec[l]   = (float *)calloc((size_t)m->cfg.heads * m->cfg.hd * m->cfg.hd, 4u);
-        dc.conv_hist[l] = (float *)calloc(4u * m->cfg.d, 4u);
+    /* Enforce byte-exact contract between allocated decode state and bcir_state_bytes_at_context */
+    size_t expected_state = bcir_state_bytes_at_context(&m->cfg, max_T);
+    if (dc.state_bytes_allocated != expected_state) {
+        fprintf(stderr, "FATAL: decode state mismatch (%zu allocated vs %zu reported at T=%u)\n",
+                dc.state_bytes_allocated, expected_state, max_T);
+        decode_ctx_free(&dc);
+        exit(1);
     }
 
     float *lg32 = (float *)malloc(m->cfg.vocab * 4u);
@@ -1463,6 +1650,7 @@ static void run_real_decode_bench(const bcir_model *m, const uint16_t *prompt_to
 
     /* 1. FP32 C KBLOCK decode (baseline) */
     dc.use_f16c = 0;
+    decode_ctx_reset(&dc);
     for (size_t i = 0; i < n_prompt; ++i) {
         gen_ids[i] = prompt_toks[i];
         decode_step_1tok(&dc, prompt_toks[i], (uint32_t)i, lg32);
@@ -1477,11 +1665,8 @@ static void run_real_decode_bench(const bcir_model *m, const uint16_t *prompt_to
     *fp32_c_tps = (double)gen_steps / (now_s() - t0);
 
     /* 2. Matched-precision FP32 AVX2+FMA ASM GEMV decode (pure assembly gain at 4 B/wt) */
-    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
-        memset(dc.s_rec[l], 0, (size_t)m->cfg.heads * m->cfg.hd * m->cfg.hd * 4u);
-        memset(dc.conv_hist[l], 0, 4u * m->cfg.d * 4u);
-    }
     dc.use_f16c = 1;
+    decode_ctx_reset(&dc);
     for (size_t i = 0; i < n_prompt; ++i) decode_step_1tok(&dc, prompt_toks[i], (uint32_t)i, lg32);
     t0 = now_s();
     for (uint32_t g = 0; g < gen_steps; ++g) {
@@ -1492,19 +1677,13 @@ static void run_real_decode_bench(const bcir_model *m, const uint16_t *prompt_to
     *fp32_asm_tps = (double)gen_steps / (now_s() - t0);
 
     /* Capture exact matched prompt-end logits for FP32 ASM vs FP16 F16C ASM cosine */
-    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
-        memset(dc.s_rec[l], 0, (size_t)m->cfg.heads * m->cfg.hd * m->cfg.hd * 4u);
-        memset(dc.conv_hist[l], 0, 4u * m->cfg.d * 4u);
-    }
     dc.use_f16c = 1;
+    decode_ctx_reset(&dc);
     for (size_t i = 0; i < n_prompt; ++i) decode_step_1tok(&dc, prompt_toks[i], (uint32_t)i, lg32);
 
     /* 3. FP16 F16C AVX2+FMA ASM GEMV decode (2x byte reduction + F16C SIMD) */
-    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
-        memset(dc.s_rec[l], 0, (size_t)m->cfg.heads * m->cfg.hd * m->cfg.hd * 4u);
-        memset(dc.conv_hist[l], 0, 4u * m->cfg.d * 4u);
-    }
     dc.use_f16c = 2;
+    decode_ctx_reset(&dc);
     for (size_t i = 0; i < n_prompt; ++i) decode_step_1tok(&dc, prompt_toks[i], (uint32_t)i, lg16);
 
     double dot = 0.0, n32 = 0.0, n16 = 0.0;
@@ -1544,11 +1723,30 @@ static void run_real_decode_bench(const bcir_model *m, const uint16_t *prompt_to
         }
     }
 
-    for (uint32_t l = 0; l < m->cfg.layers; ++l) {
-        free(dc.k_cache[l]); free(dc.v_cache[l]); free(dc.s_rec[l]); free(dc.conv_hist[l]); free(dc.w16_layers[l]);
+    decode_ctx_free(&dc);
+    free(lg32); free(lg16); free(gen_ids);
+}
+
+static void verify_decode_parity(const bcir_model *m, const uint32_t *seq_toks, uint32_t T,
+                                 const float *ref_logits, double *out_max_diff, int *out_state_exact) {
+    decode_ctx dc;
+    decode_ctx_init(&dc, m, T, 0);
+    *out_state_exact = (dc.state_bytes_allocated == bcir_state_bytes_at_context(&m->cfg, T));
+    dc.use_f16c = 1; /* FP32 AVX2+FMA ASM decode path */
+    decode_ctx_reset(&dc);
+    float *lg = (float *)malloc((size_t)m->cfg.vocab * 4u);
+    double max_diff = 0.0;
+    for (uint32_t t = 0; t < T; ++t) {
+        decode_step_1tok(&dc, seq_toks[t], t, lg);
+        const float *ref = ref_logits + (size_t)t * m->cfg.vocab;
+        for (uint32_t v = 0; v < m->cfg.vocab; ++v) {
+            double df = fabs((double)lg[v] - (double)ref[v]);
+            if (df > max_diff) max_diff = df;
+        }
     }
-    free(dc.k_cache); free(dc.v_cache); free(dc.s_rec); free(dc.conv_hist);
-    free(dc.w16_layers); free(dc.w16_emb); free(lg32); free(lg16); free(gen_ids);
+    *out_max_diff = max_diff;
+    free(lg);
+    decode_ctx_free(&dc);
 }
 
 /* ============================================================================
@@ -1656,7 +1854,7 @@ int main(int argc, char **argv) {
     const char *mode = "r0";
     const char *arm_str = "B0";
     const char *train_path = "", *val_gen_path = "", *val_tech_path = "";
-    const char *save_ckpt = "", *tok_json = "", *fact_toks = "";
+    const char *save_ckpt = "", *load_ckpt = "", *tok_json = "", *fact_toks = "";
     uint32_t vocab = 256, d = 128, heads = 4, kv_heads = 2, layers = 4, ff = 0, match_ff_b0 = 288;
     uint32_t batch = 8, seq_len = 128, swa_win = 64, steps = 200, seed = 101, threads = 2;
     int use_moe = 0, use_f16c = 0, eval_extrap = 0, bench_dec = 0;
@@ -1694,10 +1892,59 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--bpt-gen") == 0 && i + 1 < argc) bpt_gen = atof(argv[++i]);
         else if (strcmp(argv[i], "--bpt-tech") == 0 && i + 1 < argc) bpt_tech = atof(argv[++i]);
         else if (strcmp(argv[i], "--save-ckpt") == 0 && i + 1 < argc) save_ckpt = argv[++i];
+        else if (strcmp(argv[i], "--load-ckpt") == 0 && i + 1 < argc) load_ckpt = argv[++i];
         else if (strcmp(argv[i], "--tokenizer") == 0 && i + 1 < argc) tok_json = argv[++i];
         else if (strcmp(argv[i], "--fact-toks") == 0 && i + 1 < argc) fact_toks = argv[++i];
         else if (strcmp(argv[i], "--eval-extrap") == 0) eval_extrap = 1;
         else if (strcmp(argv[i], "--bench-decode") == 0) bench_dec = 1;
+    }
+
+    size_t psz = (threads > 1u) ? bcir_tensor_pool_size(threads) : 0u;
+    void *pmem = psz ? calloc(1u, psz) : NULL;
+    bcir_tensor_pool *pool = pmem ? bcir_tensor_pool_init(pmem, psz, threads) : NULL;
+
+    if (strcmp(mode, "eval-ckpt") == 0) {
+        if (!load_ckpt[0]) { fprintf(stderr, "--load-ckpt required for --mode eval-ckpt\n"); return 2; }
+        bcir_model me;
+        if (!bcir_model_load(&me, load_ckpt, pool)) {
+            fprintf(stderr, "failed to load checkpoint: %s\n", load_ckpt);
+            return 1;
+        }
+        double fp_top1 = 0.0, fp_top5 = 0.0, fp_nll = 0.0; int fp_n = 0;
+        if (fact_toks[0]) eval_fact_probe(&me, fact_toks, &fp_top1, &fp_top5, &fp_nll, &fp_n);
+
+        double dec_fp32_c = 0.0, dec_fp32_asm = 0.0, dec_f16c = 0.0, dec_cos = 0.0;
+        char sample_txt[2048]; sample_txt[0] = '\0';
+        if (bench_dec) {
+            size_t n_vg = 0;
+            uint16_t *vg = load_u16_shard(val_gen_path, &n_vg);
+            if (!vg) { fprintf(stderr, "val_gen_bin load error: %s\n", val_gen_path); return 1; }
+            run_real_decode_bench(&me, vg, 32u, 48u, tok_json,
+                                  &dec_fp32_c, &dec_fp32_asm, &dec_f16c, &dec_cos,
+                                  sample_txt, sizeof(sample_txt));
+            free(vg);
+        }
+
+        printf("{\n  \"mode\":\"eval-ckpt\",\"arm\":\"%s\",\"moe\":%s,\"params\":%zu,\"step\":%llu,\n",
+               bcir_arm_name(me.cfg.arm), me.cfg.use_moe ? "true" : "false",
+               me.n_params, (unsigned long long)me.step);
+        printf("  \"state_bytes_4k\":%zu,\n", bcir_state_bytes_at_context(&me.cfg, 4096u));
+        printf("  \"fact_probe\":{\"n\":%d,\"top1\":%.4f,\"top5\":%.4f,\"nll\":%.5f},\n",
+               fp_n, fp_top1, fp_top5, fp_nll);
+        printf("  \"decode\":{\"fp32_c_tok_s\":%.2f,\"fp32_asm_tok_s\":%.2f,\"f16c_tok_s\":%.2f,"
+               "\"pure_asm_speedup\":%.3f,\"f16c_vs_fp32_asm\":%.3f,\"f16c_vs_fp32_c\":%.3f,"
+               "\"logit_cosine\":%.6f,\"sample\":",
+               dec_fp32_c, dec_fp32_asm, dec_f16c,
+               dec_fp32_c > 0 ? (dec_fp32_asm / dec_fp32_c) : 0.0,
+               dec_fp32_asm > 0 ? (dec_f16c / dec_fp32_asm) : 0.0,
+               dec_fp32_c > 0 ? (dec_f16c / dec_fp32_c) : 0.0, dec_cos);
+        print_json_escaped(sample_txt);
+        printf("}\n}\n");
+
+        bcir_model_free(&me);
+        bcir_tensor_pool_stop(pool);
+        free(pmem);
+        return 0;
     }
 
     bcir_arm_id arm = bcir_arm_from_name(arm_str);
@@ -1715,10 +1962,6 @@ int main(int argc, char **argv) {
     cfg.batch = batch; cfg.seq_len = seq_len;
     cfg.use_moe = use_moe; cfg.moe_experts = moe_e; cfg.moe_topk = moe_tk; cfg.moe_d_exp = moe_de;
     cfg.use_f16c_opt = use_f16c; cfg.rms_eps = 1e-5f; cfg.rope_base = 10000.0f;
-
-    size_t psz = (threads > 1u) ? bcir_tensor_pool_size(threads) : 0u;
-    void *pmem = psz ? calloc(1u, psz) : NULL;
-    bcir_tensor_pool *pool = pmem ? bcir_tensor_pool_init(pmem, psz, threads) : NULL;
 
     bcir_model m;
     if (!bcir_model_init(&m, &cfg, seed, pool)) { fprintf(stderr, "init failed\n"); return 1; }

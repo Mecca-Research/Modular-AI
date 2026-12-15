@@ -523,8 +523,8 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
         "  - BCIR's L1/L2-blocked `6×16` AVX2+FMA assembly (`MC=96`, `+32B/+256B` 4K-aliasing skew, L1d half-split `bt <= 14 KiB`, 4-panel `ta=1` packing) + ASM-1 no-regret selector delivers **zero regressions** across all 14 shape topologies (`0.99×–2.02×` vs BCIR C KBLOCK, peaking at **`125.4 GFLOP/s` = 91.4% of silicon peak** on `NT 1024×8192×256` and **`2.02×`** on `TN 1024×1024×1024`).",
         "- **ASM-5 Matched-Precision 4-Arm B=1 Decode GEMV Decomposition:** Cleanly isolates **`2.75×–3.79×`** pure assembly/loop-scheduling speedup (FP32 ASM vs FP32 C at identical 4 B/wt) × **`1.74×–2.11×`** storage-compression + hardware `vcvtph2ps` speedup (FP16 F16C ASM vs FP32 ASM) = **`4.81×–7.64×`** total (`rel_L2 <= 2.14e-4` even under 1% `100×` heavy-tail weight outliers).",
         f"- **ASM-6 Full-Step Amdahl Attribution (`bcir_decoder_train`, 0-ULP bit-exact):** At `27.4M` (`d=512`), GEMM accounts for **`{st0b_dec27['gemm_share_c_pct']:.1f}%`** of step time and accelerates **`{st0b_dec27['gemm_speedup']:.2f}×`** (`TN` weight adjoints `1.49×`), yielding **`{st0b_dec27['measured_speedup']:.3f}×`** measured end-to-end (`{st0b_dec27['c_tok_s']:.1f} -> {st0b_dec27['asm_auto_tok_s']:.1f}` tok/s) vs **`{st0b_dec27['amdahl_predicted_speedup']:.3f}×`** Amdahl prediction.",
-        "- **11/11 Architecture Arms Finite-Difference Gradcheck Verified:** Every arm (`B0, B1, R1, R2, R3, H1, H2, H3, G1, W1, H1+MoE`) passed analytical-vs-finite-difference verification (`grad_cosine = 0.99999896–0.99999998`) and **0-ULP 1T == 2T determinism** before training.",
-        f"- **R0 -> R1 -> R2 Bake-Off Result:** Promoted `{', '.join(r0['promoted_to_r1'])}` from R0 to R1 (`~4.8M`, real frozen BPE-8192 shards: `10.97M` train / `517K` val_general / `141K` val_tech tokens, verified via BCIR `bcir_bpe.c`). Best overall R1 arm: **`{best_all}`** (`{r1_by[best_all]['val_general_bpb_mean']:.4f}` gen BPB); best non-baseline arm: **`{winner}`** (`{r1_by[winner]['val_general_bpb_mean']:.4f}` gen BPB, `{r1_by[winner]['decode']['f16c_tok_s']:.1f}` tok/s real B=1 F16C decode, `{r1_by[winner]['state_bytes_4k']/1024:.0f}` KiB 4K state). R1→R2 (`~11.5M`) rank order: R1 `{st3['r2_scaleup']['r1_order']}` vs R2 `{st3['r2_scaleup']['r2_order']}` (`proxy_rank_preserved={st3['r2_scaleup']['proxy_rank_preserved']}`).",
+        "- **11/11 Architecture Arms Finite-Difference Gradcheck + Decode Parity Verified:** Every arm (`B0, B1, R1, R2, R3, H1, H2, H3, G1, W1, H1+MoE`) passed analytical-vs-finite-difference verification (`grad_cosine = 0.99999896–0.99999998`), **0-ULP 1T == 2T determinism**, and **B=1 decode-vs-forward logit parity (`< 1e-4` max diff) with byte-exact decode state allocation** (including true compressed-latent MLA caching in `H1` with `dc.v_cache = NULL` and ring-buffered SWA in `H3`).",
+        f"- **R0 -> R1 -> R2 Bake-Off Result:** Promoted `{', '.join(r0['promoted_to_r1'])}` from R0 to R1 (`~4.8M`, real frozen BPE-8192 shards: `10.97M` train / `517K` val_general / `141K` val_tech tokens, verified via BCIR `bcir_bpe.c`). Best overall R1 arm: **`{best_all}`** (`{r1_by[best_all]['val_general_bpb_mean']:.4f}` gen BPB); best non-baseline arm: **`{winner}`** (`{r1_by[winner]['val_general_bpb_mean']:.4f}` gen BPB, `{r1_by[winner]['decode']['f16c_tok_s']:.1f}` tok/s real B=1 F16C compressed-MLA decode, `{r1_by[winner]['state_bytes_4k']/1024:.0f}` KiB 4K state). R1→R2 (`~11.5M`) rank order: R1 `{st3['r2_scaleup']['r1_order']}` vs R2 `{st3['r2_scaleup']['r2_order']}` (`proxy_rank_preserved={st3['r2_scaleup']['proxy_rank_preserved']}`).",
         f"- **MoE & Haswell F16C Optimizer Axes (on `{winner}`, 3 seeds):** MoE (`1 shared + 8 routed top-2`, `8.35M` total / `4.81M` active) improved general BPB by **`{ms['delta_gen_bpb']:+.5f}`** and tech BPB by **`{ms['delta_tech_bpb']:+.5f}`** at `936.4 tok/s`; Haswell F16C block-scaled AdamW cut optimizer state **-48.44%** (`8.0 -> 4.125 B/param`), increased training speed **`+5.4%`** (`1,011.7 -> 1,066.5 tok/s`), cut RSS **`-35.8 MiB`**, with **`{fs['delta_gen_bpb']:+.5f}`** BPB delta (within ±0.013 seed SD) and zero NaN/Inf.",
         "",
         "## 2. Figures",
@@ -542,15 +542,16 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
         "",
         "## 3. R1 Held-Out Results (~4.8M, 3 Seeds, Real BPE-8192)",
         "",
-        "| Arm | Best LR | ΔParams vs B0 | Train tok/s | Val Gen BPB | Val Tech BPB | 2× / 4× NLL | Fact Top-5 | Decode C / ASM / F16C (tok/s) | 4K State |",
+        "| Arm | Best LR | ΔParams vs B0 | Train tok/s | Val Gen BPB | Val Tech BPB | 2× / 4× NLL | Fact Top-1 / Top-5 | Decode C / ASM / F16C (tok/s) | 4K State |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for s in sorted(r1["summary"], key=lambda x: x["val_general_bpb_mean"]):
         d = s["decode"]
+        fp = s["fact_probe"]
         lines.append(
             f"| **{s['arm']}** | `{s['best_lr']:.1e}` | `{s['param_delta_vs_b0_pct']:+.2f}%` | `{s['train_tok_s_mean']:.1f}` | "
             f"`{s['val_general_bpb_mean']:.4f} ± {s['val_general_bpb_std']:.4f}` | `{s['val_tech_bpb_mean']:.4f}` | "
-            f"`{s['extrap_2x_nll']:.3f}` / `{s['extrap_4x_nll']:.3f}` | `{100*s['fact_probe']['top5']:.1f}%` | "
+            f"`{s['extrap_2x_nll']:.3f}` / `{s['extrap_4x_nll']:.3f}` | `{100*fp['top1']:.1f}%` / `{100*fp['top5']:.1f}%` | "
             f"`{d['fp32_c_tok_s']:.1f}` / `{d['fp32_asm_tok_s']:.1f}` / `{d['f16c_tok_s']:.1f}` | `{s['state_bytes_4k']/1024:.0f} KiB` |"
         )
 
@@ -558,14 +559,15 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
         "",
         "## 4. R2 Scale-Up (~11.5M, 2 Seeds) & Proxy Validity",
         "",
-        "| Arm | Params | Train tok/s | R1 Gen BPB | R2 Gen BPB | R2 Tech BPB | R2 2× / 4× NLL | R2 F16C Decode (tok/s) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Arm | Params | Train tok/s | R1 Gen BPB | R2 Gen BPB | R2 Tech BPB | R2 2× / 4× NLL | Fact Top-1 / Top-5 | R2 F16C Decode (tok/s) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for s in sorted(r2_sum, key=lambda x: x["val_general_bpb_mean"]):
+        fp = s["fact_probe"]
         lines.append(
             f"| **{s['arm']}** | `{s['params']:,}` | `{s['train_tok_s_mean']:.1f}` | `{s['r1_val_general_bpb_mean']:.4f}` | "
             f"`{s['val_general_bpb_mean']:.4f}` | `{s['val_tech_bpb_mean']:.4f}` | "
-            f"`{s['extrap_2x_nll']:.3f}` / `{s['extrap_4x_nll']:.3f}` | `{s['decode']['f16c_tok_s']:.1f}` |"
+            f"`{s['extrap_2x_nll']:.3f}` / `{s['extrap_4x_nll']:.3f}` | `{100*fp['top1']:.1f}%` / `{100*fp['top5']:.1f}%` | `{s['decode']['f16c_tok_s']:.1f}` |"
         )
 
     lines += [
@@ -579,8 +581,29 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
 
     lines += [
         "",
-        "## 6. Reproducibility & Integrity",
+        "## 6. Reproducibility, Build Instructions & Integrity",
         "",
+        "### Reproducible Build from Source",
+        "```bash",
+        "# Requires a sibling Binary-Correspondence-Intermediate-Representation checkout",
+        "# (or set BCIR_ROOT=/path/to/Binary-Correspondence-Intermediate-Representation).",
+        "python3 src/build_engine.py --gradcheck",
+        "",
+        "# Equivalent direct compilation command for bcir_xeon_bakeoff:",
+        "gcc -std=c11 -O3 -march=native -ffp-contract=off -Wall -Wextra -Werror \\",
+        "  -Isrc -I$BCIR_ROOT/runtime/c \\",
+        "  src/bcir_xeon_bakeoff_engine.c src/bcir_xeon_mixers.c \\",
+        "  $BCIR_ROOT/runtime/c/bcir_asm_avx2.c $BCIR_ROOT/runtime/c/bcir_tensor.c \\",
+        "  $BCIR_ROOT/runtime/c/bcir_bpe.c $BCIR_ROOT/runtime/c/bcir_jer.c \\",
+        "  $BCIR_ROOT/runtime/c/bcir_sha256.c $BCIR_ROOT/runtime/c/bcir_runtime.c \\",
+        "  -lpthread -lm -o ~/.cache/bcir_asm_study/bin/bcir_xeon_bakeoff",
+        "```",
+        "",
+        "### Pipeline Stages & Provenance Enforcement",
+        "- `src/stage0_host_probe_and_asm_bench.py` and `src/stage0b_asm1_to_asm6_controls.py`: silicon roofline, 4-way GEMM, ASM-1..ASM-6 controls, and frozen BPE-8192 shards.",
+        "- `src/stage1_r0_synthetic_recall_bakeoff.py`, `src/stage2_r1_real_corpus_bakeoff.py`, `src/stage3_r2_scaleup_moe_f16c_axes.py`: auto-build `bcir_xeon_bakeoff` if missing/stale and validate `engine_sha256` + full configuration fingerprints before accepting any cached run in `results/results_log.jsonl` (failing loudly on mismatch unless `--fresh` or `--log-path` is specified).",
+        "- `src/tokenize_fact_probe.c`: encodes combined `prefix + target` jointly through BCIR `bcir_bpe.c` and splits at the exact valid BPE boundary before the space-prefixed target continuation (e.g., `\" BCIR\"` = token `1114`).",
+        "- `src/reeval_saved_checkpoints.py`: verifies every saved checkpoint's pinned SHA-256 digest and re-evaluates fact-probe accuracy and compressed-latent B=1 decode via `bcir_xeon_bakeoff --mode eval-ckpt`, recording `eval_engine_sha256` separately from the original training `engine_sha256`.",
         f"- Frozen BPE-8192 tokenizer (`results/bpe8192_tokenizer.json`, SHA-256 `{dm['bpe']['tokenizer_sha256'][:16]}...`) verified round-trip through BCIR `runtime/c/bcir_bpe.c`.",
         "- All source scripts (`src/`), JSON results (`results/`), and 300-DPI figures (`figures/`) are hashed in `MANIFEST.json`.",
         "- Full trained checkpoints are stored in local cache with exact SHA-256 digests pinned in `results/stage2_r1_lm_bakeoff.json` and `results/stage3_r2_moe_f16c.json`.",
@@ -588,12 +611,15 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
     ]
     (STUDY_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
-    # Build SHA-256 MANIFEST.json across all files under STUDY_DIR (excluding MANIFEST.json itself)
+    # Build SHA-256 MANIFEST.json across all files under STUDY_DIR (excluding MANIFEST.json and __pycache__)
     entries = []
     for p in sorted(STUDY_DIR.rglob("*")):
-        if p.is_file() and p.name != "MANIFEST.json":
-            rel = p.relative_to(STUDY_DIR).as_posix()
-            entries.append({"path": rel, "bytes": p.stat().st_size, "sha256": sha256_file(p)})
+        if not p.is_file() or p.name == "MANIFEST.json":
+            continue
+        if "__pycache__" in p.parts or p.suffix == ".pyc":
+            continue
+        rel = p.relative_to(STUDY_DIR).as_posix()
+        entries.append({"path": rel, "bytes": p.stat().st_size, "sha256": sha256_file(p)})
     manifest_doc = {
         "study": "bcir-asm-xeon-training-study",
         "file_count": len(entries),
