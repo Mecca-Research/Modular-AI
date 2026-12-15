@@ -2049,6 +2049,10 @@ int main(int argc, char **argv) {
             }
         }
         double train_wall = now_s() - t0;
+        /* Capture isolated training peak RSS BEFORE checkpoint reload, 2x/4x extrapolation,
+         * fact-probe evaluation, and B=1 decode benchmarking so memory comparisons across
+         * optimizers (FP32 vs F16C) reflect training working set only! */
+        double train_rss_mib = peak_rss_mib();
 
         if (save_ckpt[0]) bcir_model_save(&m, save_ckpt);
 
@@ -2102,8 +2106,8 @@ int main(int argc, char **argv) {
                dec_fp32_c > 0 ? (dec_f16c / dec_fp32_c) : 0.0, dec_cos);
         print_json_escaped(sample_txt);
         printf("},\n");
-        printf("  \"health\":{\"max_grad_norm\":%.4f,\"final_act_rms\":%.4f,\"nan_inf\":%d,\"rss_mib\":%.1f,\"state_bytes_4k\":%zu},\n",
-               max_gn, last_rms, nan_inf, peak_rss_mib(), bcir_state_bytes_at_context(&m.cfg, 4096u));
+        printf("  \"health\":{\"max_grad_norm\":%.4f,\"final_act_rms\":%.4f,\"nan_inf\":%d,\"train_rss_mib\":%.1f,\"rss_mib\":%.1f,\"state_bytes_4k\":%zu},\n",
+               max_gn, last_rms, nan_inf, train_rss_mib, peak_rss_mib(), bcir_state_bytes_at_context(&m.cfg, 4096u));
         printf("  \"curve\":[\n");
         for (int c = 0; c < n_curve; ++c) {
             printf("    {\"step\":%u,\"tokens\":%zu,\"wall_s\":%.2f,\"tr_loss\":%.5f,\"vg_nll\":%.5f,\"vg_bpb\":%.5f,\"vt_nll\":%.5f,\"gn\":%.4f}%s\n",

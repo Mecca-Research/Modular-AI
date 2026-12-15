@@ -203,16 +203,26 @@ def build_frozen_bpe_corpus() -> dict:
             tr_tech_parts.append(doc)
             tr_tech_bytes += b
 
-    # Interleave 80% general + 20% technical deterministically in train.txt (repeat tech docs once if needed for exact 80/20)
+    # Interleave 80% general + 20% technical deterministically in train.txt
     train_docs: list[str] = []
+    included_gen_docs: list[str] = []
+    included_tech_docs: list[str] = []
+    seen_tech_idx: set[int] = set()
     gi, ti = 0, 0
     while gi < len(tr_gen_parts):
         for _ in range(4):
             if gi < len(tr_gen_parts):
-                train_docs.append(tr_gen_parts[gi])
+                doc = tr_gen_parts[gi]
+                train_docs.append(doc)
+                included_gen_docs.append(doc)
                 gi += 1
         if tr_tech_parts:
-            train_docs.append(tr_tech_parts[ti % len(tr_tech_parts)])
+            t_idx = ti % len(tr_tech_parts)
+            td = tr_tech_parts[t_idx]
+            train_docs.append(td)
+            if t_idx not in seen_tech_idx:
+                seen_tech_idx.add(t_idx)
+                included_tech_docs.append(td)
             ti += 1
 
     train_txt_path = SHARD_DIR / "train.txt"
@@ -250,23 +260,9 @@ def build_frozen_bpe_corpus() -> dict:
     ])
     bpe_stats = json.loads(out_json)
 
-    # Extract 500 deterministic closed-book factual/technical cloze prompts strictly from train_txt!
-    # Look for clean declarative sentences with " is " or " uses " or " provides " where the answer is a single clear content word.
-    prompts = []
-    seen_prefixes = set()
-    pattern = re.compile(r"([A-Z][A-Za-z0-9_\- ]{18,95}?\b(?:is|are|uses|provides|requires|measures|defines|implements)\s+(?:a\s+|an\s+|the\s+)?)([A-Za-z][A-Za-z0-9_\-]{3,20})(?=[\s,\.;:])")
-    for source_tag, pool_txt in [("bcir_tech", "".join(tr_tech_parts)), ("gpt_general", "".join(tr_gen_parts[:80]))]:
-        for m in pattern.finditer(pool_txt):
-            prefix = re.sub(r"\s+", " ", m.group(1)).strip()
-            answer = m.group(2).strip()
-            if len(prefix) < 25 or answer.lower() in {"this", "that", "with", "from", "have", "been", "were", "also", "when", "into", "more", "some", "each", "only", "both", "such"}:
-                continue
-            if prefix in seen_prefixes:
-                continue
-            seen_prefixes.add(prefix)
-            prompts.append({"source": source_tag, "prefix": prefix + " ", "target": answer})
-            if len(prompts) >= (250 if source_tag == "bcir_tech" else 500):
-                break
+    # Extract 500 deterministic closed-book factual/technical cloze prompts STRICTLY from
+    # documents actually appended to train_docs and verify verbatim inclusion in train_txt!
+    prompts = extract_fact_probes_from_included_docs(included_tech_docs, included_gen_docs, train_txt)
 
     fact_probe_path = RES_DIR / "fact_probe.json"
     fact_probe_path.write_text(json.dumps({"count": len(prompts), "prompts": prompts}, indent=2), encoding="utf-8")
@@ -280,8 +276,10 @@ def build_frozen_bpe_corpus() -> dict:
             "tech_dir": "BCIR/docs/*.md",
             "tech_docs_total": len(tech_files),
             "tech_train_docs": len(tr_tech_parts),
+            "tech_train_docs_included": len(included_tech_docs),
             "tech_val_docs": len(val_tech_parts),
             "document_level_split_zero_overlap": True,
+            "fact_probe_all_verbatim_in_train": True,
         },
         "tokenizer_path": "results/bpe8192_tokenizer.json",
         "fact_probe_path": "results/fact_probe.json",
@@ -294,6 +292,54 @@ def build_frozen_bpe_corpus() -> dict:
         "bpe": bpe_stats,
     }
     return manifest
+
+
+def extract_fact_probes_from_included_docs(
+    included_tech_docs: list[str],
+    included_gen_docs: list[str],
+    train_txt: str,
+    target_total: int = 500,
+    max_tech: int = 250,
+) -> list[dict[str, str]]:
+    """Extract deterministic single-line closed-book prompts strictly from documents included in train_txt."""
+    prompts: list[dict[str, str]] = []
+    seen_prefixes: set[str] = set()
+    pattern = re.compile(
+        r"([A-Z][A-Za-z0-9_\- ]{18,95}?\b(?:is|are|uses|provides|requires|measures|defines|implements)\s+(?:a\s+|an\s+|the\s+)?)"
+        r"([A-Za-z][A-Za-z0-9_\-]{3,20})(?=[\s,\.;:])"
+    )
+    stop = {
+        "this", "that", "with", "from", "have", "been", "were", "also",
+        "when", "into", "more", "some", "each", "only", "both", "such",
+    }
+    for source_tag, doc_list in [("bcir_tech", included_tech_docs), ("gpt_general", included_gen_docs)]:
+        n_tag = 0
+        for doc in doc_list:
+            for m in pattern.finditer(doc):
+                raw = m.group(0)
+                # Keep only single-line literal spans (no newline/tab collapse) so every prompt
+                # matches train.txt byte-for-byte with identical BPE tokenization.
+                if "\n" in raw or "\r" in raw or "\t" in raw or "  " in raw:
+                    continue
+                prefix = m.group(1)
+                answer = m.group(2)
+                if not prefix.endswith(" ") or len(prefix.strip()) < 25 or answer.lower() in stop:
+                    continue
+                if prefix in seen_prefixes:
+                    continue
+                if (prefix + answer) not in train_txt:
+                    continue
+                seen_prefixes.add(prefix)
+                prompts.append({"source": source_tag, "prefix": prefix, "target": answer})
+                n_tag += 1
+                if (source_tag == "bcir_tech" and n_tag >= max_tech) or len(prompts) >= target_total:
+                    break
+            if (source_tag == "bcir_tech" and n_tag >= max_tech) or len(prompts) >= target_total:
+                break
+    for item in prompts:
+        if (item["prefix"] + item["target"]) not in train_txt:
+            raise AssertionError(f"Extracted fact probe not verbatim in train_txt: {item}")
+    return prompts
 
 
 def main() -> None:

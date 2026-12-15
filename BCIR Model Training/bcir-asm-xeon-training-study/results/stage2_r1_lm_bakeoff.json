@@ -173,21 +173,22 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.0,
-        "nll": 8.90451
+        "nll": 8.92529
       },
       "decode": {
-        "fp32_c_tok_s": 488.76,
-        "fp32_asm_tok_s": 964.62,
-        "f16c_tok_s": 1508.11,
-        "pure_asm_speedup": 1.974,
-        "f16c_vs_fp32_asm": 1.563,
-        "f16c_vs_fp32_c": 3.086,
+        "fp32_c_tok_s": 449.65,
+        "fp32_asm_tok_s": 917.46,
+        "f16c_tok_s": 1395.05,
+        "pure_asm_speedup": 2.04,
+        "f16c_vs_fp32_asm": 1.521,
+        "f16c_vs_fp32_c": 3.103,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
       "state_bytes_4k": 25165824,
-      "rss_mib_mean": 497.1,
-      "nan_inf_total": 0
+      "rss_mib_mean": 443.1,
+      "nan_inf_total": 0,
+      "eval_inclusive_rss_mib_mean": 497.1
     },
     {
       "arm": "B1",
@@ -209,21 +210,22 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.002,
-        "nll": 8.72017
+        "nll": 8.75504
       },
       "decode": {
-        "fp32_c_tok_s": 469.9,
-        "fp32_asm_tok_s": 964.75,
-        "f16c_tok_s": 1468.49,
-        "pure_asm_speedup": 2.053,
-        "f16c_vs_fp32_asm": 1.522,
-        "f16c_vs_fp32_c": 3.125,
+        "fp32_c_tok_s": 433.51,
+        "fp32_asm_tok_s": 771.92,
+        "f16c_tok_s": 1449.73,
+        "pure_asm_speedup": 1.781,
+        "f16c_vs_fp32_asm": 1.878,
+        "f16c_vs_fp32_c": 3.344,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
       "state_bytes_4k": 25165824,
-      "rss_mib_mean": 527.6,
-      "nan_inf_total": 0
+      "rss_mib_mean": 473.4,
+      "nan_inf_total": 0,
+      "eval_inclusive_rss_mib_mean": 527.6
     },
     {
       "arm": "H2",
@@ -245,21 +247,22 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.002,
-        "nll": 8.86417
+        "nll": 8.88738
       },
       "decode": {
-        "fp32_c_tok_s": 467.35,
-        "fp32_asm_tok_s": 936.49,
-        "f16c_tok_s": 1542.74,
-        "pure_asm_speedup": 2.004,
-        "f16c_vs_fp32_asm": 1.647,
-        "f16c_vs_fp32_c": 3.301,
+        "fp32_c_tok_s": 435.75,
+        "fp32_asm_tok_s": 835.08,
+        "f16c_tok_s": 1492.37,
+        "pure_asm_speedup": 1.916,
+        "f16c_vs_fp32_asm": 1.787,
+        "f16c_vs_fp32_c": 3.425,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
       "state_bytes_4k": 6452736,
-      "rss_mib_mean": 587.3,
-      "nan_inf_total": 0
+      "rss_mib_mean": 569.2,
+      "nan_inf_total": 0,
+      "eval_inclusive_rss_mib_mean": 587.3
     },
     {
       "arm": "H1",
@@ -281,21 +284,22 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.0,
-        "nll": 8.73226
+        "nll": 8.75561
       },
       "decode": {
-        "fp32_c_tok_s": 454.17,
-        "fp32_asm_tok_s": 901.91,
-        "f16c_tok_s": 1263.3,
-        "pure_asm_speedup": 1.986,
-        "f16c_vs_fp32_asm": 1.401,
-        "f16c_vs_fp32_c": 2.782,
+        "fp32_c_tok_s": 418.33,
+        "fp32_asm_tok_s": 822.99,
+        "f16c_tok_s": 1296.04,
+        "pure_asm_speedup": 1.967,
+        "f16c_vs_fp32_asm": 1.575,
+        "f16c_vs_fp32_c": 3.098,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
       "state_bytes_4k": 3307008,
-      "rss_mib_mean": 628.1,
-      "nan_inf_total": 0
+      "rss_mib_mean": 610.0,
+      "nan_inf_total": 0,
+      "eval_inclusive_rss_mib_mean": 628.1
     },
     {
       "arm": "R3",
@@ -317,21 +321,22 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.0,
-        "nll": 8.78982
+        "nll": 8.81409
       },
       "decode": {
-        "fp32_c_tok_s": 511.76,
-        "fp32_asm_tok_s": 1128.1,
-        "f16c_tok_s": 1799.89,
-        "pure_asm_speedup": 2.204,
-        "f16c_vs_fp32_asm": 1.596,
-        "f16c_vs_fp32_c": 3.517,
+        "fp32_c_tok_s": 456.37,
+        "fp32_asm_tok_s": 969.69,
+        "f16c_tok_s": 1695.16,
+        "pure_asm_speedup": 2.125,
+        "f16c_vs_fp32_asm": 1.748,
+        "f16c_vs_fp32_c": 3.714,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
       "state_bytes_4k": 215040,
-      "rss_mib_mean": 607.2,
-      "nan_inf_total": 0
+      "rss_mib_mean": 601.1,
+      "nan_inf_total": 0,
+      "eval_inclusive_rss_mib_mean": 607.2
     },
     {
       "arm": "W1",
@@ -353,21 +358,22 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.002,
-        "nll": 8.74858
+        "nll": 8.78318
       },
       "decode": {
-        "fp32_c_tok_s": 488.4,
-        "fp32_asm_tok_s": 988.21,
-        "f16c_tok_s": 1492.1,
-        "pure_asm_speedup": 2.023,
-        "f16c_vs_fp32_asm": 1.51,
-        "f16c_vs_fp32_c": 3.055,
+        "fp32_c_tok_s": 436.63,
+        "fp32_asm_tok_s": 712.8,
+        "f16c_tok_s": 1369.05,
+        "pure_asm_speedup": 1.633,
+        "f16c_vs_fp32_asm": 1.921,
+        "f16c_vs_fp32_c": 3.135,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
       "state_bytes_4k": 215040,
-      "rss_mib_mean": 812.1,
-      "nan_inf_total": 0
+      "rss_mib_mean": 806.0,
+      "nan_inf_total": 0,
+      "eval_inclusive_rss_mib_mean": 812.1
     }
   ],
   "r1_best_non_baseline": "H1",
@@ -437,15 +443,15 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.0,
-        "nll": 8.90451
+        "nll": 8.92529
       },
       "decode": {
-        "fp32_c_tok_s": 488.76,
-        "fp32_asm_tok_s": 964.62,
-        "f16c_tok_s": 1508.11,
-        "pure_asm_speedup": 1.974,
-        "f16c_vs_fp32_asm": 1.563,
-        "f16c_vs_fp32_c": 3.086,
+        "fp32_c_tok_s": 449.65,
+        "fp32_asm_tok_s": 917.46,
+        "f16c_tok_s": 1395.05,
+        "pure_asm_speedup": 2.04,
+        "f16c_vs_fp32_asm": 1.521,
+        "f16c_vs_fp32_c": 3.103,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
@@ -563,8 +569,8 @@
       "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_B0_s101.bcirckpt",
       "checkpoint_sha256": "803fa7c78a3c00b7dfa8f44cbbe8705413bb2cee5cfc588088933a525e0ece7e",
       "checkpoint_bytes": 19280744,
-      "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-      "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+      "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+      "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
     },
     {
       "mode": "lm",
@@ -895,15 +901,15 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.002,
-        "nll": 8.72017
+        "nll": 8.75504
       },
       "decode": {
-        "fp32_c_tok_s": 469.9,
-        "fp32_asm_tok_s": 964.75,
-        "f16c_tok_s": 1468.49,
-        "pure_asm_speedup": 2.053,
-        "f16c_vs_fp32_asm": 1.522,
-        "f16c_vs_fp32_c": 3.125,
+        "fp32_c_tok_s": 433.51,
+        "fp32_asm_tok_s": 771.92,
+        "f16c_tok_s": 1449.73,
+        "pure_asm_speedup": 1.781,
+        "f16c_vs_fp32_asm": 1.878,
+        "f16c_vs_fp32_c": 3.344,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
@@ -1021,8 +1027,8 @@
       "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_B1_s101.bcirckpt",
       "checkpoint_sha256": "ad42eeed920be7aae85f7f116e91639e81abd6acc3d18e73d9e7f5a531c45196",
       "checkpoint_bytes": 19282792,
-      "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-      "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+      "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+      "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
     },
     {
       "mode": "lm",
@@ -1353,15 +1359,15 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.002,
-        "nll": 8.86417
+        "nll": 8.88738
       },
       "decode": {
-        "fp32_c_tok_s": 467.35,
-        "fp32_asm_tok_s": 936.49,
-        "f16c_tok_s": 1542.74,
-        "pure_asm_speedup": 2.004,
-        "f16c_vs_fp32_asm": 1.647,
-        "f16c_vs_fp32_c": 3.301,
+        "fp32_c_tok_s": 435.75,
+        "fp32_asm_tok_s": 835.08,
+        "f16c_tok_s": 1492.37,
+        "pure_asm_speedup": 1.916,
+        "f16c_vs_fp32_asm": 1.787,
+        "f16c_vs_fp32_c": 3.425,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
@@ -1479,8 +1485,8 @@
       "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_H2_s101.bcirckpt",
       "checkpoint_sha256": "09562a6ff49e01931c54915f83fd8ab9d2e116f7b37c2474751b7070a8777573",
       "checkpoint_bytes": 19356040,
-      "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-      "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+      "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+      "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
     },
     {
       "mode": "lm",
@@ -1811,15 +1817,15 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.0,
-        "nll": 8.73226
+        "nll": 8.75561
       },
       "decode": {
-        "fp32_c_tok_s": 454.17,
-        "fp32_asm_tok_s": 901.91,
-        "f16c_tok_s": 1263.3,
-        "pure_asm_speedup": 1.986,
-        "f16c_vs_fp32_asm": 1.401,
-        "f16c_vs_fp32_c": 2.782,
+        "fp32_c_tok_s": 418.33,
+        "fp32_asm_tok_s": 822.99,
+        "f16c_tok_s": 1296.04,
+        "pure_asm_speedup": 1.967,
+        "f16c_vs_fp32_asm": 1.575,
+        "f16c_vs_fp32_c": 3.098,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
@@ -1937,8 +1943,8 @@
       "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_H1_s101.bcirckpt",
       "checkpoint_sha256": "494618022d0a0d37d8fb025f5de4cfff04945e855bd926f4324edeaecab4e85c",
       "checkpoint_bytes": 19209416,
-      "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-      "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+      "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+      "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
     },
     {
       "mode": "lm",
@@ -2269,15 +2275,15 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.0,
-        "nll": 8.78982
+        "nll": 8.81409
       },
       "decode": {
-        "fp32_c_tok_s": 511.76,
-        "fp32_asm_tok_s": 1128.1,
-        "f16c_tok_s": 1799.89,
-        "pure_asm_speedup": 2.204,
-        "f16c_vs_fp32_asm": 1.596,
-        "f16c_vs_fp32_c": 3.517,
+        "fp32_c_tok_s": 456.37,
+        "fp32_asm_tok_s": 969.69,
+        "f16c_tok_s": 1695.16,
+        "pure_asm_speedup": 2.125,
+        "f16c_vs_fp32_asm": 1.748,
+        "f16c_vs_fp32_c": 3.714,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
@@ -2395,8 +2401,8 @@
       "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_R3_s101.bcirckpt",
       "checkpoint_sha256": "fc893783940a3117c24b31e1c7c35851d161058840e9fd4ab3cc79ed6b9dcf6d",
       "checkpoint_bytes": 19380456,
-      "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-      "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+      "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+      "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
     },
     {
       "mode": "lm",
@@ -2727,15 +2733,15 @@
         "n": 500,
         "top1": 0.0,
         "top5": 0.002,
-        "nll": 8.74858
+        "nll": 8.78318
       },
       "decode": {
-        "fp32_c_tok_s": 488.4,
-        "fp32_asm_tok_s": 988.21,
-        "f16c_tok_s": 1492.1,
-        "pure_asm_speedup": 2.023,
-        "f16c_vs_fp32_asm": 1.51,
-        "f16c_vs_fp32_c": 3.055,
+        "fp32_c_tok_s": 436.63,
+        "fp32_asm_tok_s": 712.8,
+        "f16c_tok_s": 1369.05,
+        "pure_asm_speedup": 1.633,
+        "f16c_vs_fp32_asm": 1.921,
+        "f16c_vs_fp32_c": 3.135,
         "logit_cosine": 1.0,
         "sample": "# AI War and Ethics\n\n- Source: https://chatgpt.com/c/6a4cf90a-1------------------------------------------------"
       },
@@ -2853,8 +2859,8 @@
       "checkpoint_path": "/home/antigravity/.cache/bcir_asm_study/checkpoints/r1_W1_s101.bcirckpt",
       "checkpoint_sha256": "fcdc60ac68721aa99446589aa736cb2bf88544bb989783c6abc56ee9389ba3c0",
       "checkpoint_bytes": 19417512,
-      "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-      "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+      "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+      "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
     },
     {
       "mode": "lm",
@@ -3159,6 +3165,6 @@
       "engine_sha256": "eaeee60cb5f1cd7f17beb8114b8091c22efd8216e90c6db6a41564c0c0588c78"
     }
   ],
-  "eval_engine_sha256": "926e8ee7763abef0571b10a614d387dd07b117774653faae8f8e262337c85f59",
-  "eval_fact_toks_sha256": "c0fce2e8c410e8bc22efbec6846d38a3cee8d105fd57b3c94dc0c3d89b94c7dc"
+  "eval_engine_sha256": "42b92c3182970aa94f582889e62eabc8184163d853918ac7fa12d5ee8e89c0c4",
+  "eval_fact_toks_sha256": "0e331da49038954cdaa56f74f0a05c496985f366e049cc5e9b6bac787be7823d"
 }

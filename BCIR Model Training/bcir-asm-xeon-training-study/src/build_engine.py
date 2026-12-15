@@ -227,14 +227,36 @@ def _validate_run_provenance(
         got_lr = run.get("lr")
         if got_lr is None or abs(float(got_lr) - float(expected_lr)) > 1e-9:
             errs.append(f"lr {got_lr} != {expected_lr}")
-    if expected_fingerprint is not None and "config_fingerprint" in run:
-        if run["config_fingerprint"] != expected_fingerprint:
+    if expected_fingerprint is not None:
+        got_fp = run.get("config_fingerprint")
+        if got_fp != expected_fingerprint:
             errs.append(
-                f"config_fingerprint {str(run['config_fingerprint'])[:12]!r} != {expected_fingerprint[:12]!r}"
+                f"config_fingerprint {str(got_fp)[:12]!r} != {expected_fingerprint[:12]!r}"
             )
     if run.get("stage") != stage:
         errs.append(f"stage {run.get('stage')!r} != {stage!r}")
     return errs
+
+
+def matched_train_rss_mean(runs: list[dict[str, Any]]) -> float:
+    """Return isolated training peak RSS mean (MiB), excluding post-training eval/reload inflation.
+
+    Uses `health.train_rss_mib` (captured before checkpoint reload, 2x/4x extrapolation,
+    fact-probe, and decode) when recorded on every run; for archived runs captured prior
+    to `train_rss_mib`, averages only the training-only seeds (no extrapolation/decode/reload).
+    """
+    if all("train_rss_mib" in r.get("health", {}) for r in runs):
+        vals = [float(r["health"]["train_rss_mib"]) for r in runs]
+    else:
+        train_only = [
+            float(r["health"]["rss_mib"])
+            for r in runs
+            if float(r.get("extrap_2x_nll", 0.0)) == 0.0
+            and float(r.get("decode", {}).get("f16c_tok_s", 0.0)) == 0.0
+            and "checkpoint_sha256" not in r
+        ]
+        vals = train_only if train_only else [float(r["health"]["rss_mib"]) for r in runs]
+    return round(sum(vals) / len(vals), 1)
 
 
 def load_verified_runs(

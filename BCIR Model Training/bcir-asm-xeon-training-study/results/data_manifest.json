@@ -8,7 +8,9 @@
     "tech_docs_total": 107,
     "tech_train_docs": 95,
     "tech_val_docs": 12,
-    "document_level_split_zero_overlap": true
+    "document_level_split_zero_overlap": true,
+    "tech_train_docs_included": 17,
+    "fact_probe_all_verbatim_in_train": true
   },
   "tokenizer_path": "results/bpe8192_tokenizer.json",
   "fact_probe_path": "results/fact_probe.json",

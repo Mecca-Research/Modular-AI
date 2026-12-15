@@ -20,6 +20,7 @@ from build_engine import (
     compute_config_fingerprint,
     ensure_engine_built,
     load_verified_runs,
+    matched_train_rss_mean,
     reset_stage_in_log,
     sha256_file,
 )
@@ -104,6 +105,10 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
     r1_summary_by_arm = {s["arm"]: s for s in r1["summary"]}
 
     r2_lrs = {a: round(r1_lrs[a] * 0.8, 6) for a in r2_arms}
+    win_lr = float(r1_lrs[winner])
+    r2_fp = compute_config_fingerprint("R2", expected_bin_sha, {**R2_CONFIG, "lrs": r2_lrs})
+    moe_fp = compute_config_fingerprint("MoE_Axis", expected_bin_sha, {"arm": winner, "lr": win_lr, "steps": AXIS_STEPS, "moe": True})
+    f16_fp = compute_config_fingerprint("F16C_Opt_Axis", expected_bin_sha, {"arm": winner, "lr": win_lr, "steps": AXIS_STEPS, "f16c_opt": True})
     r2_map = load_verified_runs(
         log_path,
         stage="R2",
@@ -113,6 +118,7 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
         expected_moe=False,
         expected_f16c_opt=False,
         expected_lr_by_arm=r2_lrs,
+        expected_fingerprint=r2_fp,
     )
     moe_map = load_verified_runs(
         log_path,
@@ -122,7 +128,8 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
         expected_tokens=AXIS_STEPS * 1024,
         expected_moe=True,
         expected_f16c_opt=False,
-        expected_lr_by_arm={winner: float(r1_lrs[winner])},
+        expected_lr_by_arm={winner: win_lr},
+        expected_fingerprint=moe_fp,
     )
     f16_map = load_verified_runs(
         log_path,
@@ -132,7 +139,8 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
         expected_tokens=AXIS_STEPS * 1024,
         expected_moe=False,
         expected_f16c_opt=True,
-        expected_lr_by_arm={winner: float(r1_lrs[winner])},
+        expected_lr_by_arm={winner: win_lr},
+        expected_fingerprint=f16_fp,
     )
 
     r2_runs = [r2_map[(a, s)] for a in r2_arms for s in R2_SEEDS]
@@ -164,7 +172,8 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
             "fact_probe": s0["fact_probe"],
             "decode": s0["decode"],
             "state_bytes_4k": s0["health"]["state_bytes_4k"],
-            "rss_mib_mean": round(statistics.mean([x["health"]["rss_mib"] for x in runs]), 1),
+            "rss_mib_mean": matched_train_rss_mean(runs),
+            "eval_inclusive_rss_mib_mean": round(statistics.mean([x["health"]["rss_mib"] for x in runs]), 1),
         })
 
     r1_order = sorted(r2_arms, key=lambda x: r1_summary_by_arm[x]["val_general_bpb_mean"])
@@ -172,6 +181,12 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
     proxy_rank_preserved = (r1_order == r2_order)
 
     dense_ref = r1_summary_by_arm[winner]
+    dense_r1_runs = [r for r in r1.get("runs", []) if r.get("arm") == winner]
+    dense_train_rss = matched_train_rss_mean(dense_r1_runs) if dense_r1_runs else dense_ref["rss_mib_mean"]
+    moe_train_rss = matched_train_rss_mean(moe_runs)
+    f16c_train_rss = matched_train_rss_mean(f16c_runs)
+    theo_opt_saving_mib = round((dense_ref["params"] * (8.0 - 4.125)) / (1024.0 ** 2), 2)
+
     moe_summary = {
         "base_arm": winner,
         "dense": {
@@ -183,7 +198,7 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
             "val_tech_bpb_mean": dense_ref["val_tech_bpb_mean"],
             "fact_probe": dense_ref["fact_probe"],
             "decode": dense_ref["decode"],
-            "rss_mib_mean": dense_ref["rss_mib_mean"],
+            "rss_mib_mean": dense_train_rss,
         },
         "moe_1s_8r_top2": {
             "total_params": moe_runs[0]["params"],
@@ -194,7 +209,7 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
             "val_tech_bpb_mean": round(statistics.mean([x["val_tech_bpb"] for x in moe_runs]), 5),
             "fact_probe": moe_runs[0]["fact_probe"],
             "decode": moe_runs[0]["decode"],
-            "rss_mib_mean": round(statistics.mean([x["health"]["rss_mib"] for x in moe_runs]), 1),
+            "rss_mib_mean": moe_train_rss,
         },
         "delta_gen_bpb": round(statistics.mean([x["val_general_bpb"] for x in moe_runs]) - dense_ref["val_general_bpb_mean"], 5),
         "delta_tech_bpb": round(statistics.mean([x["val_tech_bpb"] for x in moe_runs]) - dense_ref["val_tech_bpb_mean"], 5),
@@ -202,13 +217,14 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
 
     f16c_opt_summary = {
         "base_arm": winner,
+        "rss_methodology": "isolated_training_rss_before_checkpoint_reload_and_extrapolation",
         "fp32_adamw": {
             "bytes_per_param_total": 16.0,
             "bytes_per_param_opt_state": 8.0,
             "val_general_bpb_mean": dense_ref["val_general_bpb_mean"],
             "val_general_bpb_std": dense_ref["val_general_bpb_std"],
             "train_tok_s_mean": dense_ref["train_tok_s_mean"],
-            "rss_mib_mean": dense_ref["rss_mib_mean"],
+            "rss_mib_mean": dense_train_rss,
         },
         "f16c_block64_adamw": {
             "bytes_per_param_total": 12.125,
@@ -217,9 +233,11 @@ def finalize(r1: dict, expected_bin_sha: str, log_path: Path) -> None:
             "val_general_bpb_mean": round(statistics.mean([x["val_general_bpb"] for x in f16c_runs]), 5),
             "val_general_bpb_std": round(statistics.stdev([x["val_general_bpb"] for x in f16c_runs]), 5),
             "train_tok_s_mean": round(statistics.mean([x["train_tok_s"] for x in f16c_runs]), 1),
-            "rss_mib_mean": round(statistics.mean([x["health"]["rss_mib"] for x in f16c_runs]), 1),
+            "rss_mib_mean": f16c_train_rss,
             "nan_inf_total": sum(x["health"]["nan_inf"] for x in f16c_runs),
         },
+        "delta_rss_mib": round(f16c_train_rss - dense_train_rss, 1),
+        "theoretical_opt_state_saving_mib": theo_opt_saving_mib,
         "delta_gen_bpb": round(statistics.mean([x["val_general_bpb"] for x in f16c_runs]) - dense_ref["val_general_bpb_mean"], 5),
     }
 

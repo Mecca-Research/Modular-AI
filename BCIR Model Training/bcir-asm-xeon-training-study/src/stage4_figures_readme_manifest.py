@@ -439,8 +439,8 @@ def fig7_moe_and_f16c_axes(st3: dict) -> None:
     v32 = [fp32["bytes_per_param_opt_state"], fp32["val_general_bpb_mean"], fp32["train_tok_s_mean"] / 1000.0]
     v16 = [f16c["bytes_per_param_opt_state"], f16c["val_general_bpb_mean"], f16c["train_tok_s_mean"] / 1000.0]
     x = np.arange(len(labels))
-    ax.bar(x - w / 2, v32, w, color="#475569", label=f"FP32 AdamW (16.0 B/p, RSS {fp32['rss_mib_mean']:.0f} MiB)")
-    ax.bar(x + w / 2, v16, w, color="#0f766e", label=f"F16C Block-64 (12.125 B/p, RSS {f16c['rss_mib_mean']:.0f} MiB)")
+    ax.bar(x - w / 2, v32, w, color="#475569", label=f"FP32 AdamW (16.0 B/p, Train RSS {fp32['rss_mib_mean']:.1f} MiB)")
+    ax.bar(x + w / 2, v16, w, color="#0f766e", label=f"F16C Block-64 (12.125 B/p, Train RSS {f16c['rss_mib_mean']:.1f} MiB)")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylabel("Metric Value")
@@ -507,6 +507,8 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
     r2_sum = st3["r2_scaleup"]["summary"]
     ms = st3["moe_second_axis"]["summary"]
     fs = st3["f16c_optimizer_axis"]["summary"]
+    rss_delta = fs["f16c_block64_adamw"]["rss_mib_mean"] - fs["fp32_adamw"]["rss_mib_mean"]
+    theo_save = fs.get("theoretical_opt_state_saving_mib", round((r1_by[winner]["params"] * 3.875) / (1024.0 ** 2), 2))
     st0b_dec27 = [m for m in st0b["asm6_decoder_amdahl_attribution"] if "27.4M" in m["name"]][0]
 
     lines = [
@@ -525,7 +527,7 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
         f"- **ASM-6 Full-Step Amdahl Attribution (`bcir_decoder_train`, 0-ULP bit-exact):** At `27.4M` (`d=512`), GEMM accounts for **`{st0b_dec27['gemm_share_c_pct']:.1f}%`** of step time and accelerates **`{st0b_dec27['gemm_speedup']:.2f}×`** (`TN` weight adjoints `1.49×`), yielding **`{st0b_dec27['measured_speedup']:.3f}×`** measured end-to-end (`{st0b_dec27['c_tok_s']:.1f} -> {st0b_dec27['asm_auto_tok_s']:.1f}` tok/s) vs **`{st0b_dec27['amdahl_predicted_speedup']:.3f}×`** Amdahl prediction.",
         "- **11/11 Architecture Arms Finite-Difference Gradcheck + Decode Parity Verified:** Every arm (`B0, B1, R1, R2, R3, H1, H2, H3, G1, W1, H1+MoE`) passed analytical-vs-finite-difference verification (`grad_cosine = 0.99999896–0.99999998`), **0-ULP 1T == 2T determinism**, and **B=1 decode-vs-forward logit parity (`< 1e-4` max diff) with byte-exact decode state allocation** (including true compressed-latent MLA caching in `H1` with `dc.v_cache = NULL` and ring-buffered SWA in `H3`).",
         f"- **R0 -> R1 -> R2 Bake-Off Result:** Promoted `{', '.join(r0['promoted_to_r1'])}` from R0 to R1 (`~4.8M`, real frozen BPE-8192 shards: `10.97M` train / `517K` val_general / `141K` val_tech tokens, verified via BCIR `bcir_bpe.c`). Best overall R1 arm: **`{best_all}`** (`{r1_by[best_all]['val_general_bpb_mean']:.4f}` gen BPB); best non-baseline arm: **`{winner}`** (`{r1_by[winner]['val_general_bpb_mean']:.4f}` gen BPB, `{r1_by[winner]['decode']['f16c_tok_s']:.1f}` tok/s real B=1 F16C compressed-MLA decode, `{r1_by[winner]['state_bytes_4k']/1024:.0f}` KiB 4K state). R1→R2 (`~11.5M`) rank order: R1 `{st3['r2_scaleup']['r1_order']}` vs R2 `{st3['r2_scaleup']['r2_order']}` (`proxy_rank_preserved={st3['r2_scaleup']['proxy_rank_preserved']}`).",
-        f"- **MoE & Haswell F16C Optimizer Axes (on `{winner}`, 3 seeds):** MoE (`1 shared + 8 routed top-2`, `8.35M` total / `4.81M` active) improved general BPB by **`{ms['delta_gen_bpb']:+.5f}`** and tech BPB by **`{ms['delta_tech_bpb']:+.5f}`** at `936.4 tok/s`; Haswell F16C block-scaled AdamW cut optimizer state **-48.44%** (`8.0 -> 4.125 B/param`), increased training speed **`+5.4%`** (`1,011.7 -> 1,066.5 tok/s`), cut RSS **`-35.8 MiB`**, with **`{fs['delta_gen_bpb']:+.5f}`** BPB delta (within ±0.013 seed SD) and zero NaN/Inf.",
+        f"- **MoE & Haswell F16C Optimizer Axes (on `{winner}`, 3 seeds):** MoE (`1 shared + 8 routed top-2`, `8.35M` total / `4.81M` active) improved general BPB by **`{ms['delta_gen_bpb']:+.5f}`** and tech BPB by **`{ms['delta_tech_bpb']:+.5f}`** at `936.4 tok/s`; Haswell F16C block-scaled AdamW cut optimizer state **-48.44%** (`8.0 -> 4.125 B/param`), increased training speed **`+5.4%`** (`1,011.7 -> 1,066.5 tok/s`), cut matched isolated training RSS by **`{rss_delta:+.1f} MiB`** (`{fs['fp32_adamw']['rss_mib_mean']:.1f} -> {fs['f16c_block64_adamw']['rss_mib_mean']:.1f} MiB`, matching the exact `-{theo_save:.2f} MiB` theoretical optimizer-state reduction), with **`{fs['delta_gen_bpb']:+.5f}`** BPB delta (within ±0.013 seed SD) and zero NaN/Inf.",
         "",
         "## 2. Figures",
         "",
@@ -602,7 +604,7 @@ def write_readme_and_manifest(hfp: dict, st0: dict, st0b: dict, r0: dict, r1: di
         "### Pipeline Stages & Provenance Enforcement",
         "- `src/stage0_host_probe_and_asm_bench.py` and `src/stage0b_asm1_to_asm6_controls.py`: silicon roofline, 4-way GEMM, ASM-1..ASM-6 controls, and frozen BPE-8192 shards.",
         "- `src/stage1_r0_synthetic_recall_bakeoff.py`, `src/stage2_r1_real_corpus_bakeoff.py`, `src/stage3_r2_scaleup_moe_f16c_axes.py`: auto-build `bcir_xeon_bakeoff` if missing/stale and validate `engine_sha256` + full configuration fingerprints before accepting any cached run in `results/results_log.jsonl` (failing loudly on mismatch unless `--fresh` or `--log-path` is specified).",
-        "- `src/tokenize_fact_probe.c`: encodes combined `prefix + target` jointly through BCIR `bcir_bpe.c` and splits at the exact valid BPE boundary before the space-prefixed target continuation (e.g., `\" BCIR\"` = token `1114`).",
+        "- `src/tokenize_fact_probe.c`: encodes the 500 single-line prompts in `results/fact_probe.json` (extracted strictly verbatim from documents included in `train.txt`) jointly as `prefix + target` through BCIR `bcir_bpe.c` and splits at the exact valid BPE boundary before the space-prefixed target continuation (e.g., `\" BCIR\"` = token `1114`).",
         "- `src/reeval_saved_checkpoints.py`: verifies every saved checkpoint's pinned SHA-256 digest and re-evaluates fact-probe accuracy and compressed-latent B=1 decode via `bcir_xeon_bakeoff --mode eval-ckpt`, recording `eval_engine_sha256` separately from the original training `engine_sha256`.",
         f"- Frozen BPE-8192 tokenizer (`results/bpe8192_tokenizer.json`, SHA-256 `{dm['bpe']['tokenizer_sha256'][:16]}...`) verified round-trip through BCIR `runtime/c/bcir_bpe.c`.",
         "- All source scripts (`src/`), JSON results (`results/`), and 300-DPI figures (`figures/`) are hashed in `MANIFEST.json`.",

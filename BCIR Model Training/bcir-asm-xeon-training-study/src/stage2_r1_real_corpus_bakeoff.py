@@ -27,6 +27,7 @@ from build_engine import (
     ensure_engine_built,
     ensure_tokenize_fact_probe_built,
     load_verified_runs,
+    matched_train_rss_mean,
     reset_stage_in_log,
     sha256_file,
 )
@@ -180,7 +181,8 @@ def finalize(arms: list[str], existing: dict[tuple[str, int], dict],
             "fact_probe": s0["fact_probe"],
             "decode": s0["decode"],
             "state_bytes_4k": s0["health"]["state_bytes_4k"],
-            "rss_mib_mean": round(statistics.mean([x["health"]["rss_mib"] for x in runs]), 1),
+            "rss_mib_mean": matched_train_rss_mean(runs),
+            "eval_inclusive_rss_mib_mean": round(statistics.mean([x["health"]["rss_mib"] for x in runs]), 1),
             "nan_inf_total": sum(x["health"]["nan_inf"] for x in runs),
         })
 
@@ -260,7 +262,7 @@ def main() -> None:
     if args.sweep:
         prev_sha = sweep_doc.get("engine_sha256")
         if sweep_doc.get("best_lr") and (
-            (prev_sha and prev_sha != bin_sha)
+            prev_sha != bin_sha
             or sweep_doc.get("sweep_steps", SWEEP_STEPS) != SWEEP_STEPS
             or sweep_doc.get("lrs", LRS) != LRS
         ):
