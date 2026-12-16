@@ -1,0 +1,16 @@
+{
+ "checks_passed": [
+  "curated_heldout.bin: ids in range, document index consistent",
+  "curated_train.bin: ids in range, document index consistent",
+  "wiki_heldout.bin: ids in range, document index consistent",
+  "wiki_train.bin: ids in range, document index consistent",
+  "wikitext103_test.bin: ids in range, document index consistent",
+  "order_s101.u32: permutation of 5859 windows",
+  "order_s202.u32: permutation of 5859 windows",
+  "order_s303.u32: permutation of 5859 windows",
+  "Wikipedia sample shares no title with the 62 WikiText-103 test articles",
+  "Wikipedia train (562) and held-out (1) titles disjoint",
+  "curated train (623 docs) and held-out (28 docs) share no document"
+ ],
+ "missing": []
+}

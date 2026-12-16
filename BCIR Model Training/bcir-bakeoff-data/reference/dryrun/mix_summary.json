@@ -1,0 +1,33 @@
+{
+ "curated_docs": 623,
+ "curated_passes": 0.024,
+ "curated_share": 0.199889,
+ "curated_tokens": 599666,
+ "mix_seed": 20261215,
+ "orders": {
+  "101": {
+   "file": "order_s101.u32",
+   "sha256": "745cca49af27a181e12eacfec11fbc0f159022966937e652533025ff48b99281",
+   "windows": 5859
+  },
+  "202": {
+   "file": "order_s202.u32",
+   "sha256": "8e86d54f7a646f879ee2e75a686df214868b7b7b3ff935bb3a185bebb1edcaab",
+   "windows": 5859
+  },
+  "303": {
+   "file": "order_s303.u32",
+   "sha256": "ba88b859756580f66ddfd449febde45800ba0a9c3da0355ceeb6c8f315695b45",
+   "windows": 5859
+  }
+ },
+ "requested_tokens": 3000000,
+ "seq": 512,
+ "tokens": 3000000,
+ "train_mix_sha256": "18f447882967eea60e7dbb1a8a6fa10aef4706ad5ac651e3921dffd3a816aa97",
+ "wiki_docs_available": 565,
+ "wiki_exhausted_before_target": false,
+ "wiki_tokens": 2400334,
+ "wiki_tokens_available": 2802803,
+ "window_tokens": 513
+}
