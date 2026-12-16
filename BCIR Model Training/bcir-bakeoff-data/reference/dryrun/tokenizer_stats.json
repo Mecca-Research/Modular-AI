@@ -1,0 +1,20 @@
+{
+ "sample": {
+  "wiki_docs": 565,
+  "wiki_bytes": 10044651,
+  "curated_docs": 333,
+  "curated_bytes": 40055088,
+  "sample_bytes": 50100636,
+  "sha256": "74179302d037699476854c9a84bdf0cfca75acd4b1da29ac9adb751ef242657a"
+ },
+ "training": {
+  "docs": 898,
+  "sample_bytes": 50100636,
+  "words": 7163945,
+  "unique_words": 582580,
+  "merges": 7935,
+  "vocab": 8192,
+  "eot_id": 8191,
+  "last_merge_count": 318
+ }
+}
