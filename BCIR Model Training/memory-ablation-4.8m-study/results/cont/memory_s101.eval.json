@@ -1,0 +1,50 @@
+{
+ "kb": {},
+ "continuity": {
+  "passkey_T1024": {
+   "n": 200,
+   "token_acc": 0.094,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 197.172929995
+  },
+  "passkey_T2048": {
+   "n": 200,
+   "token_acc": 0.082,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 409.91516890500003
+  },
+  "passkey_T4096": {
+   "n": 200,
+   "token_acc": 0.103,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 919.0424506350001
+  },
+  "kv4_T512": {
+   "n": 200,
+   "token_acc": 0.0125,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 100.09598190000018
+  },
+  "kv8_T1024": {
+   "n": 200,
+   "token_acc": 0.010625,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 207.34187558499997
+  },
+  "value_swap_T1024": {
+   "n": 200,
+   "token_acc": 0.01,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 176.54891513500016
+  }
+ },
+ "eval_peak_rss_mb": 822.8046875,
+ "struct_db": {
+  "build_cpu_ms": 0.5948300000000462,
+  "bytes": 104527
+ },
+ "text_store": {
+  "build_cpu_ms": 17.16360700000008,
+  "bytes": 312259
+ }
+}
