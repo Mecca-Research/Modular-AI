@@ -36,6 +36,7 @@ from build_slm_engine import (
     reset_stage_in_log,
     sha256_file,
     uc_bundle_args,
+    verified_stage0_input_digests,
 )
 
 STAGE_NAME = "Stage3_R2_Scaleup_Confirm"
@@ -56,6 +57,7 @@ R2_BASE = {
     "f16c_opt": True,
     "threads": 2,
     "seeds": SEEDS,
+    "eval_extrap_all_seeds": True,
 }
 
 
@@ -207,7 +209,7 @@ def run_slm6_verifier(eng_bin: Path, arm: str, ckpt: Path, stage0: dict[str, Any
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Run Stage 3 R2 ~11.5M scale-up confirmation.")
+    ap = argparse.ArgumentParser(description="Run Stage 3 R2 ~13.0M scale-up confirmation.")
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--phase", choices=["train", "finalize", "all"], default="all")
     ap.add_argument("--arms", nargs="+", default=None)
@@ -216,12 +218,11 @@ def main() -> None:
 
     stage0 = load_stage0_meta()
     eng_bin, eng_sha = ensure_slm_engine_built(run_gradcheck=False)
+    input_digests = verified_stage0_input_digests(stage0, require_shards=True)
     lrs = load_r1_selected_lrs()
 
     r2_cfg = {
-        "uc8b_image_sha256": stage0["uc8b_receipt"]["image_sha256"],
-        "raw_tok_sha": stage0["tokenizers"]["raw_bpe_v1"]["tokenizer_sha256"],
-        "uc_tok_sha": stage0["tokenizers"]["uc8b_scalar_bpe_v2"]["tokenizer_sha256"],
+        **input_digests,
         "selected_lr": lrs,
         "steps_by_arm": {arm: steps_for_arm(arm, stage0, R2_BASE["raw_steps"]) for arm in ARMS_R2},
         **R2_BASE,
@@ -257,7 +258,7 @@ def main() -> None:
                 rec = run_r2_lm(
                     eng_bin, arm, stage0,
                     steps=st, lr=lr, seed=seed,
-                    save_ckpt=ckpt_p, eval_extrap=(seed == 101),
+                    save_ckpt=ckpt_p, eval_extrap=True,
                     curve_points=(4 if seed == 101 else 0),
                 )
                 rec["stage"] = STAGE_NAME
@@ -269,7 +270,7 @@ def main() -> None:
                 print(
                     f"   gen={rec['val_general']['bpb']:.4f}  tech={rec['val_tech']['bpb']:.4f}  "
                     f"uc={rec['val_unicode_rich']['bpb']:.4f}  dia={rec['val_diacritic']['bpb']:.4f}  "
-                    f"hom={rec['val_homoglyph']['bpb']:.4f}  "
+                    f"hom={rec['val_homoglyph']['bpb']:.4f}  ex4={rec['extrap_4x_bpb']:.4f}  "
                     f"tok/s={rec['train_tok_s']:.1f}  rawB/s={rec['train_raw_bytes_s']:.0f}  "
                     f"rss={rec['health']['train_rss_mib']:.1f}MiB  wall={rec['train_wall_s']:.1f}s",
                     flush=True,
@@ -328,6 +329,8 @@ def main() -> None:
             "aux_gc_acc": mean_sd([r["val_general"]["aux_gc_acc"] for r in runs], 4),
             "aux_wb_acc": mean_sd([r["val_general"]["aux_wb_acc"] for r in runs], 4),
             "aux_uca_acc": mean_sd([r["val_general"]["aux_uca_acc"] for r in runs], 4),
+            "extrap_2x_bpb": mean_sd([r["extrap_2x_bpb"] for r in runs], 4),
+            "extrap_4x_bpb": mean_sd([r["extrap_4x_bpb"] for r in runs], 4),
             "extrap_2x_bpb_s101": s101["extrap_2x_bpb"],
             "extrap_4x_bpb_s101": s101["extrap_4x_bpb"],
             "decode_med5": decode_med5[arm],

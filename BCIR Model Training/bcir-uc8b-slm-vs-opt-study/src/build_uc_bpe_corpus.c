@@ -434,9 +434,83 @@ static int is_raw_word_char(uint8_t c) {
 /* ============================================================================
  * UC-8b Native Normalization + UAX #29 Segmentation + Integrity Metrics
  * ============================================================================ */
+/* Decode one valid UTF-8 scalar starting at raw[pos]; returns byte length (1..4) or 0 if invalid. */
+static size_t utf8_decode_one(const uint8_t *raw, size_t len, size_t pos, uint32_t *out_cp) {
+    if (pos >= len) return 0u;
+    uint8_t b0 = raw[pos];
+    if (b0 < 0x80u) { *out_cp = b0; return 1u; }
+    if (b0 >= 0xC2u && b0 <= 0xDFu && pos + 1u < len) {
+        uint8_t b1 = raw[pos + 1u];
+        if ((b1 & 0xC0u) == 0x80u) {
+            *out_cp = ((uint32_t)(b0 & 0x1Fu) << 6) | (b1 & 0x3Fu);
+            return 2u;
+        }
+    } else if (b0 >= 0xE0u && b0 <= 0xEFu && pos + 2u < len) {
+        uint8_t b1 = raw[pos + 1u], b2 = raw[pos + 2u];
+        if ((b1 & 0xC0u) == 0x80u && (b2 & 0xC0u) == 0x80u) {
+            uint32_t cp = ((uint32_t)(b0 & 0x0Fu) << 12) | ((uint32_t)(b1 & 0x3Fu) << 6) | (b2 & 0x3Fu);
+            if (cp >= 0x800u && (cp < 0xD800u || cp > 0xDFFFu)) { *out_cp = cp; return 3u; }
+        }
+    } else if (b0 >= 0xF0u && b0 <= 0xF4u && pos + 3u < len) {
+        uint8_t b1 = raw[pos + 1u], b2 = raw[pos + 2u], b3 = raw[pos + 3u];
+        if ((b1 & 0xC0u) == 0x80u && (b2 & 0xC0u) == 0x80u && (b3 & 0xC0u) == 0x80u) {
+            uint32_t cp = ((uint32_t)(b0 & 0x07u) << 18) | ((uint32_t)(b1 & 0x3Fu) << 12) |
+                          ((uint32_t)(b2 & 0x3Fu) << 6) | (b3 & 0x3Fu);
+            if (cp >= 0x10000u && cp <= 0x10FFFFu) { *out_cp = cp; return 4u; }
+        }
+    }
+    return 0u;
+}
+
+/* True iff cutting immediately BEFORE scalar `cp` at raw[pos] cannot alter NFC+LF output:
+ *   - never splits CRLF (\r before \n),
+ *   - ccc == 0 (canonical starter),
+ *   - not Hangul medial V or trailing T Jamo (U+1160..U+11FF),
+ *   - does not appear as the second element of any UC-8b canonical composition pair. */
+static int is_nfc_safe_starter(const bcir_uc_view *uc, uint32_t cp, uint8_t prev_byte) {
+    if (cp == '\n' && prev_byte == '\r') return 0;
+    if (cp < 0x80u) return 1;
+    const uint32_t *row = bcir_uc_lookup(uc, cp);
+    if ((row[1] & 255u) != 0u) return 0;               /* non-starter combining mark */
+    if (cp >= 0x1160u && cp <= 0x11FFu) return 0;      /* Hangul V/T Jamo */
+    uint32_t n_pairs = uc->header[3];
+    for (uint32_t k = 0; k < n_pairs; ++k) {
+        if (uc->pairs[3u * k + 1u] == cp) return 0;
+    }
+    return 1;
+}
+
+/* Choose a chunk length <= max_chunk ending at a newline or NFC-safe UTF-8 scalar boundary,
+ * falling back to the rightmost complete UTF-8 scalar boundary (never mid-scalar, never < 1 scalar). */
+static size_t find_safe_nfc_chunk_end(const bcir_uc_view *uc, const uint8_t *raw, size_t rem, size_t max_chunk) {
+    if (rem <= max_chunk) return rem;
+    /* 1. Fast path: prefer backing off to a newline within the upper half of the chunk. */
+    size_t back = max_chunk;
+    while (back > 1024u && raw[back - 1u] != '\n') --back;
+    if (back > 1024u && raw[back - 1u] == '\n') return back;
+
+    /* 2. Walk backward to complete UTF-8 scalar starts looking for an NFC-safe starter. */
+    size_t cut = max_chunk;
+    while (cut > 0u && (raw[cut] & 0xC0u) == 0x80u) --cut;
+    size_t last_scalar_boundary = cut;
+    while (cut > 0u) {
+        uint32_t cp = 0u;
+        size_t slen = utf8_decode_one(raw, rem, cut, &cp);
+        if (slen > 0u && is_nfc_safe_starter(uc, cp, raw[cut - 1u])) return cut;
+        /* Step backward to the previous UTF-8 scalar start. */
+        --cut;
+        while (cut > 0u && (raw[cut] & 0xC0u) == 0x80u) --cut;
+    }
+    /* 3. Degenerate all-combining-mark chunk: never split inside a scalar. */
+    if (last_scalar_boundary > 0u) return last_scalar_boundary;
+    uint32_t cp0 = 0u;
+    size_t first_len = utf8_decode_one(raw, rem, 0u, &cp0);
+    return (first_len > 0u) ? first_len : 1u;
+}
+
 static uint8_t *uc_normalize_nfc_lf_all(const bcir_uc_view *uc, const uint8_t *raw, size_t raw_len,
                                         size_t *out_len) {
-    /* Process in <= 1 MiB UTF-8-aligned chunks via bcir_uc_apply(BCIR_UC_NFC_LF) */
+    /* Process in <= 64 KiB UTF-8 & NFC-safe starter chunks via bcir_uc_apply(BCIR_UC_NFC_LF) */
     size_t cap = raw_len + (raw_len / 4u) + 65536u;
     uint8_t *dst = (uint8_t *)malloc(cap);
     uint32_t *work = (uint32_t *)malloc(4u * 131072u * sizeof(uint32_t));
@@ -448,16 +522,7 @@ static uint8_t *uc_normalize_nfc_lf_all(const bcir_uc_view *uc, const uint8_t *r
     }
     size_t pos = 0, total = 0;
     while (pos < raw_len) {
-        size_t chunk = (raw_len - pos > 65536u) ? 65536u : (raw_len - pos);
-        if (pos + chunk < raw_len) {
-            /* Back off to a newline or ASCII boundary (never split UTF-8 or combining run!) */
-            size_t back = chunk;
-            while (back > 1024u && raw[pos + back - 1u] != '\n') --back;
-            if (raw[pos + back - 1u] == '\n') chunk = back;
-            else {
-                while (chunk > 1u && raw[pos + chunk] >= 0x80u) --chunk;
-            }
-        }
+        size_t chunk = find_safe_nfc_chunk_end(uc, raw + pos, raw_len - pos, 65536u);
         size_t n_sc = 0;
         unsigned diag = 0;
         int rc = bcir_uc_apply(uc, BCIR_UC_NFC_LF, 0u, raw + pos, chunk, work, scal, 131072u, &n_sc, &diag);
@@ -736,10 +801,16 @@ static void build_uc_feature_tables(const bcir_uc_view *uc, const uint8_t *der, 
         }
         size_t n_sc = decode_utf8_scalars(vocab[tid].data, vocab[tid].len, scalars, 128u);
         if (n_sc == 0u) {
-            /* Single fallback byte >= 0x80 */
+            /* Single fallback byte >= 0x80 OR intra-scalar partial BPE merge (1..3 bytes, e.g. E2 88) */
             f->gc = 30u; f->script = 14u; f->wb_first = 19u; f->wb_last = 19u;
             f->gb_first = 14u; f->idna_worst = 5u; f->n_scalars_bkt = 0u;
             f->flags = UC_F_NON_ASCII;
+            if (vocab[tid].len >= 1u && vocab[tid].len <= 3u) {
+                uint32_t packed = ((uint32_t)vocab[tid].len << 24);
+                for (size_t b = 0; b < vocab[tid].len; ++b)
+                    packed |= ((uint32_t)vocab[tid].data[b] << (b * 8u));
+                f->partial_utf8 = packed;
+            }
             continue;
         }
 
@@ -879,7 +950,8 @@ static void build_uc_feature_tables(const bcir_uc_view *uc, const uint8_t *der, 
     fwrite(feats, sizeof(bcir_uc_tok_feat), vocab_size, ft);
     fclose(ft);
 
-    /* Build deterministic shuffled control LUT (permute rows 4..vocab_size-1 with xorshift64*) */
+    /* Build deterministic shuffled control LUT (permute semantic rows 4..vocab_size-1 with xorshift64*,
+     * while preserving each token's true partial_utf8 spelling so live fallback runs identically!) */
     bcir_uc_tok_feat *shuf = (bcir_uc_tok_feat *)malloc(vocab_size * sizeof(bcir_uc_tok_feat));
     memcpy(shuf, feats, vocab_size * sizeof(bcir_uc_tok_feat));
     uint64_t rng = 0x51A7F00DCAFE1234ULL;
@@ -890,6 +962,9 @@ static void build_uc_feature_tables(const bcir_uc_view *uc, const uint8_t *der, 
         bcir_uc_tok_feat tmp = shuf[i];
         shuf[i] = shuf[j];
         shuf[j] = tmp;
+    }
+    for (uint32_t tid = 0; tid < vocab_size; ++tid) {
+        shuf[tid].partial_utf8 = feats[tid].partial_utf8;
     }
     hdr.shuffled = 1u;
     hdr.shuffle_seed = 0xCAFE1234u;
@@ -1180,6 +1255,26 @@ int main(int argc, char **argv) {
     }
     bcir_bpe_free(raw_bpe);
 
+    /* Self-test: verify pure non-ASCII > 64 KiB ("漢" * 30000 = 90,000 bytes, no newlines/ASCII)
+     * chunks on UTF-8 / NFC-safe scalar boundaries and round-trips byte-exact through NFC+LF! */
+    {
+        const size_t n_han = 30000u;
+        uint8_t *han_in = (uint8_t *)malloc(n_han * 3u);
+        for (size_t k = 0; k < n_han; ++k) {
+            han_in[3u * k + 0u] = 0xE6u;
+            han_in[3u * k + 1u] = 0xBCu;
+            han_in[3u * k + 2u] = 0xA2u;
+        }
+        size_t han_out_len = 0u;
+        uint8_t *han_out = uc_normalize_nfc_lf_all(&uc, han_in, n_han * 3u, &han_out_len);
+        if (!han_out || han_out_len != n_han * 3u || memcmp(han_out, han_in, n_han * 3u) != 0) {
+            fprintf(stderr, "non-ASCII chunking self-test FAILED (out_len=%zu)\n", han_out_len);
+            free(han_in); free(han_out);
+            return 1;
+        }
+        free(han_in); free(han_out);
+    }
+
     /* ========================================================================
      * 3. Train & Encode Tok-B (uc8b_scalar_bpe_v2 via BCIR UC-8b C Runtime!)
      * ======================================================================== */
@@ -1188,7 +1283,10 @@ int main(int argc, char **argv) {
     uint8_t *tr_norm = uc_normalize_nfc_lf_all(&uc, texts[0], lens[0], &tr_norm_len);
     if (!tr_norm) return 1;
     size_t tr_sample = tr_norm_len < (16u * 1024u * 1024u) ? tr_norm_len : (16u * 1024u * 1024u);
-    while (tr_sample > 1u && tr_norm[tr_sample] >= 0x80u) --tr_sample;
+    if (tr_sample < tr_norm_len) {
+        while (tr_sample > 0u && (tr_norm[tr_sample] & 0xC0u) == 0x80u) --tr_sample;
+        if (tr_sample == 0u) tr_sample = tr_norm_len;
+    }
 
     size_t n_tr_pieces = 0;
     byte_piece *tr_pieces = segment_uax29_pieces(&uc, tr_norm, tr_sample, &n_tr_pieces);

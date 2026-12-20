@@ -49,7 +49,10 @@ typedef struct {
     uint32_t skel_l1_code;     /* 24-bit deterministic hash of UTS #39 skeleton -> UCA Level-1 weights */
     uint32_t lead_cp;          /* Lead semantic code point (0 for specials/fallback) */
     uint32_t lead_conf_rep;    /* Lead UTS #39 confusable representative code point */
-    uint32_t reserved;         /* Padding / alignment to 32 bytes */
+    /* partial_utf8: bits 0..7=b0, 8..15=b1, 16..23=b2, 24..27=len (0..3).
+     * Nonzero for any incomplete UTF-8 token (raw bytes >=0x80 and partial BPE merges
+     * such as E2 88), preserved unshuffled on the shuffled LUT so live fallback matches. */
+    uint32_t partial_utf8;
 } bcir_uc_tok_feat;
 
 _Static_assert(sizeof(bcir_uc_tok_feat) == 32u, "bcir_uc_tok_feat must be exactly 32 bytes");

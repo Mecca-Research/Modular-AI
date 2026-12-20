@@ -67,8 +67,10 @@
       "pass": true
     }
   ],
+  "partial_bpe_live_resolve_checked": true,
+  "partial_bpe_live_resolve_pass": true,
   "all_pass": true,
-  "engine_sha256": "fa80bb087d383d2f945e27d620795bd64f5cbf58b1876e79983531c23d90927f",
+  "engine_sha256": "a178b90a0c1a21ced8d45f7b83e18ec8ae92845036dbf540718ab90552107bf0",
   "cflags": [
     "-std=c11",
     "-O3",

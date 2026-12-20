@@ -127,6 +127,73 @@ def load_stage0_meta() -> dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+SPLIT_NAMES = [
+    "train",
+    "val_general",
+    "val_tech",
+    "val_unicode_rich",
+    "val_diacritic",
+    "val_homoglyph",
+]
+
+
+def verified_stage0_input_digests(
+    stage0: dict[str, Any],
+    *,
+    require_shards: bool = True,
+) -> dict[str, Any]:
+    """Verify on-disk SHA-256 of UC-8b image, both LUTs, and (optionally) all 12 token shards
+    against stage0_uc8b_host_and_corpus.json so cached runs can never silently reuse stale inputs."""
+    img = UC_NATIVE_DIR / "unicode.bin"
+    expected_img = stage0["uc8b_receipt"]["image_sha256"]
+    if not img.exists():
+        raise FileNotFoundError(f"Compiled UC-8b image missing at {img}")
+    actual_img = sha256_file(img)
+    if actual_img != expected_img:
+        raise RuntimeError(f"UC-8b image SHA-256 drift on disk: {actual_img} != {expected_img}")
+
+    fl = stage0["tokenizers"]["uc8b_scalar_bpe_v2"]["feature_lut"]
+    true_lut_p = SHARD_DIR / "uc_token_features.bin"
+    shuf_lut_p = SHARD_DIR / "uc_token_features_shuffled.bin"
+    for label, p, exp in [
+        ("true_lut", true_lut_p, fl["true_sha256"]),
+        ("shuf_lut", shuf_lut_p, fl["shuffled_sha256"]),
+    ]:
+        if not p.exists():
+            raise FileNotFoundError(f"Missing {label} at {p}")
+        got = sha256_file(p)
+        if got != exp:
+            raise RuntimeError(f"{label} SHA-256 mismatch on disk ({p}): {got} != {exp}")
+
+    out: dict[str, Any] = {
+        "uc8b_image_sha256": expected_img,
+        "raw_tok_sha": stage0["tokenizers"]["raw_bpe_v1"]["tokenizer_sha256"],
+        "uc_tok_sha": stage0["tokenizers"]["uc8b_scalar_bpe_v2"]["tokenizer_sha256"],
+        "true_lut_sha256": fl["true_sha256"],
+        "shuf_lut_sha256": fl["shuffled_sha256"],
+    }
+    if require_shards:
+        raw_sh: dict[str, str] = {}
+        uc_sh: dict[str, str] = {}
+        for prefix, tok_key, dst in [
+            ("raw", "raw_bpe_v1", raw_sh),
+            ("uc", "uc8b_scalar_bpe_v2", uc_sh),
+        ]:
+            splits = stage0["tokenizers"][tok_key]["splits"]
+            for sp in SPLIT_NAMES:
+                p = SHARD_DIR / f"{prefix}_{sp}.bin"
+                exp = splits[sp]["sha256"]
+                if not p.exists():
+                    raise FileNotFoundError(f"Missing token shard {p}")
+                got = sha256_file(p)
+                if got != exp:
+                    raise RuntimeError(f"Shard {p} SHA-256 mismatch on disk: {got} != {exp}")
+                dst[sp] = got
+        out["raw_shard_sha256"] = raw_sh
+        out["uc_shard_sha256"] = uc_sh
+    return out
+
+
 def uc_bundle_args(stage0: dict[str, Any]) -> list[str]:
     img = UC_NATIVE_DIR / "unicode.bin"
     if not img.exists():
@@ -158,7 +225,10 @@ def arm_shard_and_bpt_args(arm: str, stage0: dict[str, Any]) -> tuple[list[str],
     if lut_kind == "true":
         args += ["--uc-lut", str(SHARD_DIR / "uc_token_features.bin")]
     elif lut_kind == "shuffled":
-        args += ["--uc-lut", str(SHARD_DIR / "uc_token_features_shuffled.bin")]
+        args += [
+            "--uc-lut", str(SHARD_DIR / "uc_token_features_shuffled.bin"),
+            "--true-lut", str(SHARD_DIR / "uc_token_features.bin"),
+        ]
     args += uc_bundle_args(stage0)
     return args, {
         "tokenizer": tok_key,
@@ -247,7 +317,12 @@ def ensure_slm_engine_built(
     digest = sha256_file(ENGINE_BIN)
     if run_gradcheck:
         print(f"[build_slm_engine] Running --gradcheck on {ENGINE_BIN} (SHA={digest[:16]}) ...")
-        out = subprocess.check_output([str(ENGINE_BIN), "--gradcheck"], text=True)
+        gc_cmd = [str(ENGINE_BIN), "--gradcheck"]
+        s0_path = RES_DIR / "stage0_uc8b_host_and_corpus.json"
+        if s0_path.exists() and (UC_NATIVE_DIR / "unicode.bin").exists():
+            s0 = json.loads(s0_path.read_text(encoding="utf-8"))
+            gc_cmd += uc_bundle_args(s0)
+        out = subprocess.check_output(gc_cmd, text=True)
         doc = json.loads(out)
         if not doc.get("all_pass"):
             raise RuntimeError(f"Engine --gradcheck failed:\n{out}")
@@ -258,7 +333,10 @@ def ensure_slm_engine_built(
             out_p = RES_DIR / "gradcheck_6arms.json"
             out_p.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
             print(f"[build_slm_engine] Saved {out_p}")
-        print(f"[build_slm_engine] --gradcheck PASSED ({len(doc.get('gradcheck', []))} arms, 0-ULP 1T==2T, decode parity).")
+        print(
+            f"[build_slm_engine] --gradcheck PASSED ({len(doc.get('gradcheck', []))} arms, "
+            f"partial_bpe_live_resolve={doc.get('partial_bpe_live_resolve_pass')}, 0-ULP 1T==2T, decode parity)."
+        )
     return ENGINE_BIN, digest
 
 

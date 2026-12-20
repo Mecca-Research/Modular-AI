@@ -225,9 +225,12 @@ def main() -> None:
         else:
             print(f"  {k:24s}: Native={v['native_us']:7.1f} us")
 
-    # Gather all workspace markdown documents
+    # Gather all workspace markdown documents (exclude this study's own report for post-merge determinism)
     gen_files = sorted((MODULAR_ROOT / "GPT Data").rglob("*.md"))
-    tech_files = sorted((BCIR_ROOT / "docs").rglob("*.md"))
+    tech_files = sorted(
+        p for p in (BCIR_ROOT / "docs").rglob("*.md")
+        if p.name != "BCIR_UC8B_SLM_VS_OPT_COMPARATIVE_REPORT_2026-12-20.md"
+    )
 
     # Identify top Unicode-rich documents FIRST so they are 100% disjoint from train, val_general, val_tech!
     all_scored: list[tuple[float, str, Path, str]] = []

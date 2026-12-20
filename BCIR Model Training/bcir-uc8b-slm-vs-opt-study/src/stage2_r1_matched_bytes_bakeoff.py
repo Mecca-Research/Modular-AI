@@ -39,10 +39,12 @@ from build_slm_engine import (
     reset_stage_in_log,
     sha256_file,
     uc_bundle_args,
+    verified_stage0_input_digests,
 )
 
 STAGE_SWEEP = "Stage2_R1_LR_Sweep"
 STAGE_MAIN = "Stage2_R1_Matched_Bytes"
+STAGE_TOK_ABL = "Stage2_R1_FixedLR_Tokenizer_Ablation"
 SEEDS = [101, 202, 303]
 LR_GRID = [1e-3, 2e-3, 3.5e-3]
 
@@ -156,7 +158,10 @@ def run_median5_decode(eng_bin: Path, arm: str, ckpt: Path, stage0: dict[str, An
     if lut_kind == "true":
         cmd += ["--uc-lut", str(SHARD_DIR / "uc_token_features.bin")]
     elif lut_kind == "shuffled":
-        cmd += ["--uc-lut", str(SHARD_DIR / "uc_token_features_shuffled.bin")]
+        cmd += [
+            "--uc-lut", str(SHARD_DIR / "uc_token_features_shuffled.bin"),
+            "--true-lut", str(SHARD_DIR / "uc_token_features.bin"),
+        ]
     trials = []
     for _ in range(5):
         out = subprocess.check_output(cmd, text=True)
@@ -212,21 +217,20 @@ def run_slm6_verifier(eng_bin: Path, arm: str, ckpt: Path, stage0: dict[str, Any
 def main() -> None:
     ap = argparse.ArgumentParser(description="Run Stage 2 R1 equal-raw-byte 6-arm bake-off.")
     ap.add_argument("--fresh", action="store_true")
-    ap.add_argument("--phase", choices=["sweep", "train", "finalize", "all"], default="all")
+    ap.add_argument("--phase", choices=["sweep", "train", "tok-ablation", "finalize", "all"], default="all")
     ap.add_argument("--arms", nargs="+", default=None, help="Subset of arms to run during --phase train")
     ap.add_argument("--log-path", type=Path, default=RES_DIR / "stage2_r1_runs.jsonl")
     args = ap.parse_args()
 
     stage0 = load_stage0_meta()
     eng_bin, eng_sha = ensure_slm_engine_built(run_gradcheck=False)
+    input_digests = verified_stage0_input_digests(stage0, require_shards=True)
     RES_DIR.mkdir(parents=True, exist_ok=True)
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Per-arm LR sweep
     sweep_cfg = {
-        "uc8b_image_sha256": stage0["uc8b_receipt"]["image_sha256"],
-        "raw_tok_sha": stage0["tokenizers"]["raw_bpe_v1"]["tokenizer_sha256"],
-        "uc_tok_sha": stage0["tokenizers"]["uc8b_scalar_bpe_v2"]["tokenizer_sha256"],
+        **input_digests,
         "lr_grid": LR_GRID,
         **R1_BASE,
     }
@@ -341,9 +345,77 @@ def main() -> None:
     if args.phase == "train":
         return
 
+    # 2b. Fixed-LR pure tokenizer ablation: SLM-V2-NoFeat at OPT-B1's exact LR (3 paired seeds)
+    fixed_tok_lr = float(best_lr["OPT-B1"])
+    tok_abl_cfg = {
+        **sweep_cfg,
+        "ablation_arm": "SLM-V2-NoFeat",
+        "matched_lr": fixed_tok_lr,
+        "steps": main_cfg["steps_by_arm"]["SLM-V2-NoFeat"],
+    }
+    tok_abl_fp = compute_config_fingerprint(STAGE_TOK_ABL, eng_sha, tok_abl_cfg)
+    if args.fresh and args.phase in ("tok-ablation", "all"):
+        reset_stage_in_log(args.log_path, STAGE_TOK_ABL)
+
+    tok_abl_done = load_verified_runs(
+        args.log_path,
+        stage=STAGE_TOK_ABL,
+        expected_engine_sha=eng_sha,
+        expected_fingerprint=tok_abl_fp,
+        target_keys={("SLM-V2-NoFeat", s) for s in SEEDS},
+    )
+    if args.phase in ("tok-ablation", "all"):
+        if abs(best_lr["SLM-V2-NoFeat"] - fixed_tok_lr) < 1e-12:
+            print(f"[Stage2-TokAbl] SLM-V2-NoFeat already selected matched lr={fixed_tok_lr:.4g}; reusing main runs.")
+            for s in SEEDS:
+                if ("SLM-V2-NoFeat", s) in done and ("SLM-V2-NoFeat", s) not in tok_abl_done:
+                    r = dict(done[("SLM-V2-NoFeat", s)])
+                    r["stage"] = STAGE_TOK_ABL
+                    r["config_fingerprint"] = tok_abl_fp
+                    with open(args.log_path, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(r) + "\n")
+                    tok_abl_done[("SLM-V2-NoFeat", s)] = r
+        else:
+            st = main_cfg["steps_by_arm"]["SLM-V2-NoFeat"]
+            for seed in SEEDS:
+                if ("SLM-V2-NoFeat", seed) in tok_abl_done:
+                    print(f"[Stage2-TokAbl] Reusing verified SLM-V2-NoFeat fixed_lr={fixed_tok_lr:.4g} seed={seed}")
+                    continue
+                print(
+                    f"[Stage2-TokAbl] Training SLM-V2-NoFeat seed={seed} steps={st} fixed_lr={fixed_tok_lr:.4g} ...",
+                    flush=True,
+                )
+                rec = run_lm_cmd(
+                    eng_bin, "SLM-V2-NoFeat", stage0,
+                    steps=st, lr=fixed_tok_lr, seed=seed,
+                    save_ckpt=None, eval_extrap=False, curve_points=0,
+                )
+                rec["stage"] = STAGE_TOK_ABL
+                rec["engine_sha256"] = eng_sha
+                rec["config_fingerprint"] = tok_abl_fp
+                with open(args.log_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(rec) + "\n")
+                tok_abl_done[("SLM-V2-NoFeat", seed)] = rec
+                print(
+                    f"   gen={rec['val_general']['bpb']:.4f}  tech={rec['val_tech']['bpb']:.4f}  "
+                    f"uc={rec['val_unicode_rich']['bpb']:.4f}  dia={rec['val_diacritic']['bpb']:.4f}  "
+                    f"hom={rec['val_homoglyph']['bpb']:.4f}  tok/s={rec['train_tok_s']:.1f}  wall={rec['train_wall_s']:.1f}s",
+                    flush=True,
+                )
+
+    if args.phase == "tok-ablation":
+        return
+
     missing = [(a, s) for a in ARMS_ALL for s in SEEDS if (a, s) not in done]
     if missing:
         raise RuntimeError(f"Cannot finalize Stage 2; missing runs: {missing}")
+    if abs(best_lr["SLM-V2-NoFeat"] - fixed_tok_lr) < 1e-12:
+        for s in SEEDS:
+            if ("SLM-V2-NoFeat", s) not in tok_abl_done:
+                tok_abl_done[("SLM-V2-NoFeat", s)] = done[("SLM-V2-NoFeat", s)]
+    missing_abl = [s for s in SEEDS if ("SLM-V2-NoFeat", s) not in tok_abl_done]
+    if missing_abl:
+        raise RuntimeError(f"Cannot finalize Stage 2; missing fixed-LR tokenizer ablation seeds: {missing_abl}. Run --phase tok-ablation first.")
 
     # 3. Uncontended median-of-5 real B=1 decode on all 6 seed-101 checkpoints
     decode_med5: dict[str, Any] = {}
@@ -428,6 +500,30 @@ def main() -> None:
             for sp in ["val_general", "val_tech", "val_unicode_rich", "val_diacritic", "val_homoglyph"]
         }
 
+    abl_runs = [tok_abl_done[("SLM-V2-NoFeat", s)] for s in SEEDS]
+    fixed_lr_tokenizer_ablation = {
+        "matched_lr": fixed_tok_lr,
+        "slm_v2_nofeat_summary": {
+            sp: mean_sd([r[sp]["bpb"] for r in abl_runs], 4)
+            for sp in ["val_general", "val_tech", "val_unicode_rich", "val_diacritic", "val_homoglyph"]
+        },
+        "SLM-V2-NoFeat_fixedLR_minus_OPT-B1": {
+            sp: mean_sd(
+                [tok_abl_done[("SLM-V2-NoFeat", s)][sp]["bpb"] - done[("OPT-B1", s)][sp]["bpb"] for s in SEEDS],
+                4,
+            )
+            for sp in ["val_general", "val_tech", "val_unicode_rich", "val_diacritic", "val_homoglyph"]
+        },
+        "SLM-UC_minus_SLM-V2-NoFeat_fixedLR": {
+            sp: mean_sd(
+                [done[("SLM-UC", s)][sp]["bpb"] - tok_abl_done[("SLM-V2-NoFeat", s)][sp]["bpb"] for s in SEEDS],
+                4,
+            )
+            for sp in ["val_general", "val_tech", "val_unicode_rich", "val_diacritic", "val_homoglyph"]
+        },
+        "runs": abl_runs,
+    }
+
     final = {
         "stage": STAGE_MAIN,
         "engine_sha256": eng_sha,
@@ -435,6 +531,7 @@ def main() -> None:
         "config": main_cfg,
         "summary": summary,
         "paired_comparisons_bpb": paired_comparisons,
+        "fixed_lr_tokenizer_ablation": fixed_lr_tokenizer_ablation,
         "decode_med5": decode_med5,
         "slm6_verifier": slm6_verify,
         "runs": [done[(arm, s)] for arm in ARMS_ALL for s in SEEDS],

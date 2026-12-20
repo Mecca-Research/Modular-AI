@@ -33,6 +33,7 @@ from build_slm_engine import (
     load_verified_runs,
     reset_stage_in_log,
     uc_bundle_args,
+    verified_stage0_input_digests,
 )
 
 STAGE_NAME = "Stage1_R0_Recall_And_UC_Transfer"
@@ -44,6 +45,7 @@ R0_CFG = {
     "heads": 4,
     "kv_heads": 2,
     "layers": 4,
+    "zeroshot_layers": 4,
     "match_ff": 256,
     "batch": 8,
     "seq_len": 48,
@@ -70,10 +72,9 @@ def main() -> None:
 
     stage0 = load_stage0_meta()
     eng_bin, eng_sha = ensure_slm_engine_built(run_gradcheck=False)
+    input_digests = verified_stage0_input_digests(stage0, require_shards=False)
     uc_meta = {
-        "uc8b_image_sha256": stage0["uc8b_receipt"]["image_sha256"],
-        "true_lut_sha256": stage0["tokenizers"]["uc8b_scalar_bpe_v2"]["feature_lut"]["true_sha256"],
-        "shuf_lut_sha256": stage0["tokenizers"]["uc8b_scalar_bpe_v2"]["feature_lut"]["shuffled_sha256"],
+        **input_digests,
         **R0_CFG,
     }
     fp = compute_config_fingerprint(STAGE_NAME, eng_sha, uc_meta)

@@ -139,6 +139,9 @@ typedef struct {
     bcir_uc_feat_header uc_hdr;
     bcir_uc_tok_feat *uc_lut;
     int has_uc_lut;
+    /* Optional true UC-8b LUT for SLM-7 auxiliary targets (allows SLM-UC-Shuf to hold true aux supervision fixed!) */
+    bcir_uc_tok_feat *aux_lut;
+    int has_aux_lut;
 
     uint64_t step;
     bcir_tensor_pool *pool;

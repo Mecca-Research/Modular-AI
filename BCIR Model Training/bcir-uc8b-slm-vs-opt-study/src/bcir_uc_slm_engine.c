@@ -222,50 +222,99 @@ static void compute_live_scalar_feat(uint32_t cp, const uint8_t *utf8, size_t nb
     }
 }
 
-/* Strictly causal feature resolver: O(1) LUT lookup for whole-scalar tokens;
- * for byte-fallback continuation bytes (tok in 4..259 with byte >= 0x80),
- * checks ONLY past bytes [t-3..t] to resolve a completed UTF-8 scalar live! */
-static inline const bcir_uc_tok_feat *resolve_causal_feat(
-    const slm_model *m, const uint32_t *seq_toks, uint32_t t, bcir_uc_tok_feat *scratch) {
-    uint32_t tid = seq_toks[t];
-    const bcir_uc_tok_feat *base = &m->uc_lut[tid];
-    /* Never resolve live on shuffled control (would break shuffled-control falsification!) */
-    if (!g_has_uc_view || m->uc_hdr.shuffled || base->script != 14u) return base;
-    /* tid is a raw fallback byte 4+b where b >= 0x80. Check if b is a continuation byte completing 2..4 byte UTF-8. */
-    if (tid < 4u || tid >= 260u) return base;
-    uint8_t bcur = (uint8_t)(tid - 4u);
-    if ((bcur & 0xC0u) != 0x80u) return base; /* lead byte: wait causally for final byte */
-    uint8_t buf[4];
-    for (uint32_t len = 2u; len <= 4u && len <= t + 1u; ++len) {
-        int all_raw = 1;
-        for (uint32_t k = 0; k < len; ++k) {
-            uint32_t tk = seq_toks[t + 1u - len + k];
-            if (tk < 4u || tk >= 260u) { all_raw = 0; break; }
-            buf[k] = (uint8_t)(tk - 4u);
+/* Helper: deterministically permute a live-resolved scalar onto a real non-fallback row of `lut`
+ * so `SLM-UC-Shuf` exercises the EXACT same live partial-token reconstruction path, runtime cost,
+ * and feature distribution as `SLM-UC` while removing true Unicode semantic alignment. */
+static inline void permute_live_feat_for_shuffled(
+    const bcir_uc_tok_feat *lut, uint32_t vocab, uint32_t cp, uint32_t shuf_seed,
+    uint32_t orig_partial, bcir_uc_tok_feat *out) {
+    uint64_t z = ((uint64_t)cp * 0x9E3779B97F4A7C15ULL) ^ ((uint64_t)shuf_seed * 0xBF58476D1CE4E5B9ULL);
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+    z ^= (z >> 31);
+    uint32_t start = (vocab > 260u) ? (260u + (uint32_t)(z % (uint64_t)(vocab - 260u)))
+                                    : (uint32_t)(z % (uint64_t)vocab);
+    uint32_t idx = start;
+    for (uint32_t probe = 0; probe < vocab; ++probe) {
+        if (lut[idx].partial_utf8 == 0u && lut[idx].script != 14u && lut[idx].script != 13u) {
+            *out = lut[idx];
+            out->partial_utf8 = orig_partial;
+            return;
         }
-        if (!all_raw) continue;
-        uint8_t b0 = buf[0];
+        idx++;
+        if (idx >= vocab) idx = (vocab > 260u) ? 260u : 0u;
+    }
+    *out = lut[start];
+    out->partial_utf8 = orig_partial;
+}
+
+/* Strictly causal feature resolver over any LUT:
+ *  - O(1) LUT lookup for whole-scalar tokens (partial_utf8 == 0).
+ *  - For incomplete UTF-8 tokens (raw bytes >=0x80 AND all 34 intra-scalar partial BPE merges
+ *    such as token 721 = E2 88), checks ONLY past tokens [t-3..t] to reconstruct a completed
+ *    2..4-byte UTF-8 scalar causally via `partial_utf8`!
+ *  - When `shuffled != 0`, runs the exact same live reconstruction + UC-8b lookup and maps the
+ *    resolved code point through a deterministic seeded permutation of real non-fallback LUT rows. */
+static inline const bcir_uc_tok_feat *resolve_causal_feat_from_lut(
+    const bcir_uc_tok_feat *lut, uint32_t vocab, uint32_t shuffled, uint32_t shuf_seed,
+    const uint32_t *seq_toks, uint32_t t, bcir_uc_tok_feat *scratch) {
+    uint32_t tid = seq_toks[t];
+    const bcir_uc_tok_feat *base = &lut[tid];
+    if (!g_has_uc_view) return base;
+    uint32_t pcur = base->partial_utf8;
+    uint32_t plen = (pcur >> 24) & 0xFu;
+    if (plen == 0u || plen > 3u) return base;
+    uint8_t last_b = (uint8_t)((pcur >> ((plen - 1u) * 8u)) & 0xFFu);
+    if ((last_b & 0xC0u) != 0x80u) return base; /* lead-only prefix: wait causally for final byte */
+
+    uint8_t buf[4];
+    uint32_t tot = 0u;
+    for (uint32_t back = 0u; back < 4u && back <= t; ++back) {
+        uint32_t tk = seq_toks[t - back];
+        if (tk >= vocab) break;
+        uint32_t pk = lut[tk].partial_utf8;
+        uint32_t lk = (pk >> 24) & 0xFu;
+        if (lk == 0u || lk > 3u || tot + lk > 4u) break;
+        for (uint32_t bi = lk; bi > 0u; --bi) {
+            tot++;
+            buf[4u - tot] = (uint8_t)((pk >> ((bi - 1u) * 8u)) & 0xFFu);
+        }
+        if (tot < 2u) continue;
+        const uint8_t *s = buf + (4u - tot);
+        uint8_t b0 = s[0];
         uint32_t cp = 0u, min_cp = 0u;
-        if (len == 2u && b0 >= 0xC2u && b0 <= 0xDFu) {
-            if ((buf[1] & 0xC0u) != 0x80u) continue;
-            cp = ((uint32_t)(b0 & 0x1Fu) << 6) | (buf[1] & 0x3Fu);
+        if (tot == 2u && b0 >= 0xC2u && b0 <= 0xDFu) {
+            if ((s[1] & 0xC0u) != 0x80u) continue;
+            cp = ((uint32_t)(b0 & 0x1Fu) << 6) | (s[1] & 0x3Fu);
             min_cp = 0x80u;
-        } else if (len == 3u && b0 >= 0xE0u && b0 <= 0xEFu) {
-            if ((buf[1] & 0xC0u) != 0x80u || (buf[2] & 0xC0u) != 0x80u) continue;
-            cp = ((uint32_t)(b0 & 0x0Fu) << 12) | ((uint32_t)(buf[1] & 0x3Fu) << 6) | (buf[2] & 0x3Fu);
+        } else if (tot == 3u && b0 >= 0xE0u && b0 <= 0xEFu) {
+            if ((s[1] & 0xC0u) != 0x80u || (s[2] & 0xC0u) != 0x80u) continue;
+            cp = ((uint32_t)(b0 & 0x0Fu) << 12) | ((uint32_t)(s[1] & 0x3Fu) << 6) | (s[2] & 0x3Fu);
             min_cp = 0x800u;
-        } else if (len == 4u && b0 >= 0xF0u && b0 <= 0xF4u) {
-            if ((buf[1] & 0xC0u) != 0x80u || (buf[2] & 0xC0u) != 0x80u || (buf[3] & 0xC0u) != 0x80u) continue;
-            cp = ((uint32_t)(b0 & 0x07u) << 18) | ((uint32_t)(buf[1] & 0x3Fu) << 12) |
-                 ((uint32_t)(buf[2] & 0x3Fu) << 6) | (buf[3] & 0x3Fu);
+        } else if (tot == 4u && b0 >= 0xF0u && b0 <= 0xF4u) {
+            if ((s[1] & 0xC0u) != 0x80u || (s[2] & 0xC0u) != 0x80u || (s[3] & 0xC0u) != 0x80u) continue;
+            cp = ((uint32_t)(b0 & 0x07u) << 18) | ((uint32_t)(s[1] & 0x3Fu) << 12) |
+                 ((uint32_t)(s[2] & 0x3Fu) << 6) | (s[3] & 0x3Fu);
             min_cp = 0x10000u;
-        } else continue;
+        } else {
+            continue;
+        }
         if (cp >= min_cp && cp <= 0x10FFFFu && (cp < 0xD800u || cp > 0xDFFFu)) {
-            compute_live_scalar_feat(cp, buf, len, scratch);
+            compute_live_scalar_feat(cp, s, tot, scratch);
+            scratch->partial_utf8 = pcur;
+            if (shuffled) {
+                permute_live_feat_for_shuffled(lut, vocab, cp, shuf_seed, pcur, scratch);
+            }
             return scratch;
         }
     }
     return base;
+}
+
+static inline const bcir_uc_tok_feat *resolve_causal_feat(
+    const slm_model *m, const uint32_t *seq_toks, uint32_t t, bcir_uc_tok_feat *scratch) {
+    return resolve_causal_feat_from_lut(
+        m->uc_lut, m->cfg.vocab, m->uc_hdr.shuffled, m->uc_hdr.shuffle_seed, seq_toks, t, scratch);
 }
 
 /* ============================================================================
@@ -399,6 +448,26 @@ int slm_load_uc_lut(slm_model *m, const char *path) {
     fclose(f);
     m->uc_hdr = hdr;
     m->has_uc_lut = 1;
+    return 1;
+}
+
+static int slm_load_aux_lut(slm_model *m, const char *path) {
+    if (!path || !path[0]) return 0;
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    bcir_uc_feat_header hdr;
+    if (fread(&hdr, sizeof(hdr), 1u, f) != 1u || hdr.magic != BCIR_UC_FEAT_MAGIC ||
+        hdr.vocab_size < m->cfg.vocab || hdr.shuffled != 0u) {
+        fclose(f);
+        return 0;
+    }
+    free(m->aux_lut);
+    m->aux_lut = (bcir_uc_tok_feat *)malloc((size_t)m->cfg.vocab * sizeof(bcir_uc_tok_feat));
+    if (!m->aux_lut || fread(m->aux_lut, sizeof(bcir_uc_tok_feat), m->cfg.vocab, f) != m->cfg.vocab) {
+        fclose(f); free(m->aux_lut); m->aux_lut = NULL; return 0;
+    }
+    fclose(f);
+    m->has_aux_lut = 1;
     return 1;
 }
 
@@ -627,6 +696,7 @@ void slm_model_free(slm_model *m) {
     free(m->m1); free(m->m2);
     free(m->m1_q); free(m->m1_s); free(m->m2_q); free(m->m2_s);
     free(m->uc_lut);
+    free(m->aux_lut);
     memset(m, 0, sizeof(*m));
 }
 
@@ -1066,8 +1136,17 @@ static fwd_metrics model_forward_backward(slm_model *m, act_buf *ab,
         for (size_t i = 0; i < N; ++i) {
             if (loss_mask && !loss_mask[i]) continue;
             uint32_t tgt_tok = targets[i];
-            const bcir_uc_tok_feat *tf = &m->uc_lut[tgt_tok];
-            const bcir_uc_tok_feat *cf = &ab->resolved_feats[i];
+            const bcir_uc_tok_feat *tf = NULL;
+            const bcir_uc_tok_feat *cf = NULL;
+            bcir_uc_tok_feat aux_cf_tmp;
+            if (m->has_aux_lut) {
+                uint32_t bi = (uint32_t)(i / T), ti = (uint32_t)(i % T);
+                tf = &m->aux_lut[tgt_tok];
+                cf = resolve_causal_feat_from_lut(m->aux_lut, m->cfg.vocab, 0u, 0u, tokens + (size_t)bi * T, ti, &aux_cf_tmp);
+            } else {
+                tf = &m->uc_lut[tgt_tok];
+                cf = &ab->resolved_feats[i];
+            }
             uint32_t y_gc  = tf->gc < UC_N_GC ? tf->gc : 30u;
             uint32_t y_wb  = slm_uc_same_word_causal(cf, tf) ? 0u : 1u; /* 1 = new word boundary */
             uint32_t y_uca = tf->uca_bucket < UC_N_UCA_BKT ? tf->uca_bucket : 0u;
@@ -1886,7 +1965,35 @@ static int run_gradcheck_all(const char *uc_lut_path) {
         free_acts(ab1, L); free_acts(ab2, L);
         slm_model_free(&m_1t); slm_model_free(&m_2t);
     }
-    printf("  ],\n  \"all_pass\": %s\n}\n", all_pass ? "true" : "false");
+    /* Verify partial-BPE live scalar resolution (E2 88 + 89 -> U+2209 '∉') & matched shuffled fallback! */
+    int partial_bpe_ok = 1;
+    if (g_has_uc_view) {
+        bcir_uc_tok_feat tlut[64], slut[64];
+        memset(tlut, 0, sizeof(tlut));
+        memset(slut, 0, sizeof(slut));
+        for (uint32_t i = 0; i < 64u; ++i) {
+            tlut[i].gc = (uint8_t)(i % 30u); tlut[i].script = (uint8_t)(i % 12u);
+            slut[i] = tlut[(i * 7u + 3u) % 64u];
+        }
+        /* Token 10 = partial BPE merge E2 88 (len=2); Token 11 = raw byte 89 (len=1) */
+        tlut[10].gc = 30u; tlut[10].script = 14u; tlut[10].partial_utf8 = (2u << 24) | 0xE2u | (0x88u << 8);
+        tlut[11].gc = 30u; tlut[11].script = 14u; tlut[11].partial_utf8 = (1u << 24) | 0x89u;
+        slut[10].gc = 30u; slut[10].script = 14u; slut[10].partial_utf8 = tlut[10].partial_utf8;
+        slut[11].gc = 30u; slut[11].script = 14u; slut[11].partial_utf8 = tlut[11].partial_utf8;
+        uint32_t seq[3] = { 5u, 10u, 11u };
+        bcir_uc_tok_feat sc_true, sc_shuf, sc_mid;
+        const bcir_uc_tok_feat *r_mid  = resolve_causal_feat_from_lut(tlut, 64u, 0u, 0u, seq, 1u, &sc_mid);
+        const bcir_uc_tok_feat *r_true = resolve_causal_feat_from_lut(tlut, 64u, 0u, 0u, seq, 2u, &sc_true);
+        const bcir_uc_tok_feat *r_shuf = resolve_causal_feat_from_lut(slut, 64u, 1u, 0xCAFE1234u, seq, 2u, &sc_shuf);
+        /* Causal: at t=1 (incomplete E2 88) stays fallback; at t=2 (E2 88 + 89) resolves U+2209 (Sm, Math)! */
+        if (r_mid->script != 14u || r_true->lead_cp != 0x2209u || r_true->gc != 25u ||
+            (r_true->prop_bits & (1u << 5)) == 0u || r_shuf->script == 14u) {
+            partial_bpe_ok = 0;
+            all_pass = 0;
+        }
+    }
+    printf("  ],\n  \"partial_bpe_live_resolve_checked\": %s,\n  \"partial_bpe_live_resolve_pass\": %s,\n  \"all_pass\": %s\n}\n",
+           g_has_uc_view ? "true" : "false", partial_bpe_ok ? "true" : "false", all_pass ? "true" : "false");
     bcir_tensor_pool_stop(p1); bcir_tensor_pool_stop(p2);
     free(m1); free(m2);
     return all_pass ? 0 : 1;
@@ -2409,6 +2516,12 @@ int main(int argc, char **argv) {
             fprintf(stderr, "Failed loading checkpoint %s\n", load_ckpt);
             bcir_tensor_pool_stop(pool); free(pmem); return 1;
         }
+        if (m.cfg.use_uc_aux && true_lut_path[0]) {
+            if (!slm_load_aux_lut(&m, true_lut_path)) {
+                fprintf(stderr, "Failed loading true aux LUT %s\n", true_lut_path);
+                slm_model_free(&m); bcir_tensor_pool_stop(pool); free(pmem); return 1;
+            }
+        }
         if (strcmp(mode, "verify-slm6") == 0) {
             size_t nv = 0; uint16_t *vg = load_u16_shard(vg_bin, &nv);
             int rc = run_verify_slm6(&m, vg, nv, tok_json, is_uc_v2);
@@ -2474,6 +2587,12 @@ int main(int argc, char **argv) {
         } else {
             init_synthetic_uc_lut(&m, vocab, arm == SARM_SLM_UC_SHUF);
         }
+        if (cfg.use_uc_aux && true_lut_path[0]) {
+            if (!slm_load_aux_lut(&m, true_lut_path)) {
+                fprintf(stderr, "Failed to load true aux LUT %s\n", true_lut_path);
+                return 1;
+            }
+        }
     }
 
     /* Mode: r0 (Dual Diagnostic: Associative Recall + Zero-Shot Unicode Transfer!) */
@@ -2515,18 +2634,21 @@ int main(int argc, char **argv) {
         }
         free(toks); free(tgts); free(msk); free(lg); free_acts(ab, layers);
 
-        /* 2. Zero-Shot Unicode Transfer Probe (fresh model trained ONLY on clean ASCII classes,
-         *    evaluated ZERO-SHOT on unseen Diacritic/Case, Homoglyph/Confusable, and UCD Math tokens!
+        /* 2. Zero-Shot Unicode Transfer Probe (fresh 4-layer model preserving each arm's full mixer
+         *    composition — 3 GDN-2 + 1 NoPE-MLA at layer 3 for OPT-H1 & HYBRID-H1-UC — trained ONLY
+         *    on clean ASCII classes, evaluated ZERO-SHOT on unseen Diacritic/Case, Homoglyph, & UCD Math!
          *    Every item uses 4-token framing [lead_or_space, tok_or_b1, ':', label] so live causal
          *    2-byte UTF-8 resolution on unseen Cyrillic/Greek homoglyphs & accented Latin fires at p+1!) */
         double uc_acc_clean = 0.0, uc_acc_dia = 0.0, uc_acc_hom = 0.0, uc_acc_prop = 0.0;
         if (true_lut_path[0]) {
             slm_model m_u;
             slm_model_cfg c_u = cfg;
-            c_u.vocab = 8192u; c_u.seq_len = 16u; c_u.batch = 8u; c_u.layers = 2u; c_u.ff = 128u;
+            c_u.vocab = 8192u; c_u.seq_len = 16u; c_u.batch = 8u; c_u.layers = 4u;
+            c_u.ff = slm_match_ff_for_arm(arm, c_u.d, c_u.heads, c_u.kv_heads, c_u.layers, 128u);
             slm_model_init(&m_u, &c_u, seed + 500u, pool);
             if (c_u.use_uc_feat || c_u.use_tree_mask || c_u.use_rec_comp || c_u.use_uc_aux) {
                 slm_load_uc_lut(&m_u, uc_lut_path);
+                if (c_u.use_uc_aux) slm_load_aux_lut(&m_u, true_lut_path);
             }
             slm_model tmp_m; memset(&tmp_m, 0, sizeof(tmp_m)); tmp_m.cfg.vocab = 8192u;
             slm_load_uc_lut(&tmp_m, true_lut_path);
@@ -2688,6 +2810,12 @@ int main(int argc, char **argv) {
         if (!slm_model_load(&m_eval, save_ckpt, pool, uc_lut_path)) {
             fprintf(stderr, "checkpoint reload verification failed!\n");
             return 1;
+        }
+        if (m_eval.cfg.use_uc_aux && true_lut_path[0]) {
+            if (!slm_load_aux_lut(&m_eval, true_lut_path)) {
+                fprintf(stderr, "checkpoint reload true aux LUT failed!\n");
+                return 1;
+            }
         }
         me = &m_eval;
     }
