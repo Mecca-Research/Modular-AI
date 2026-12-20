@@ -1,0 +1,31 @@
+{
+  "title": "BCIR B1 x UC-8b SLM-1 paired screen",
+  "date": "2026-12-20",
+  "template": {
+    "repository": "Mecca-Research/Binary-Correspondence-Intermediate-Representation",
+    "commit": "d7aa3a36209c58dade3b993c0570ccdf2a9d5533",
+    "tree": "6cc5085cf0d5d4f05e4d65fb1d4372ec0a0c5fbb",
+    "path": "training/tools/slm",
+    "url": "https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/tree/d7aa3a36209c58dade3b993c0570ccdf2a9d5533/training/tools/slm",
+    "pull_request": "https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/pull/853"
+  },
+  "corpus": {
+    "repository": "Mecca-Research/Binary-Correspondence-Intermediate-Representation",
+    "commit": "1b2f645b82ce7d80688c19f99cac8663624c507a",
+    "path": "docs",
+    "pinned_in": "data_manifest.json"
+  },
+  "engine": {
+    "repository": "Mecca-Research/Modular-AI",
+    "commit": "6c5218f19ad7989eeffaa4f4cfc5dcaab7c6e842",
+    "path": "BCIR Model Training/bcir-asm-xeon-training-study/src",
+    "pinned_in": [
+      "engine.json",
+      "rebuilt_engine.json"
+    ]
+  },
+  "hardware": "hardware.json",
+  "protocol": "protocol.json",
+  "order_and_seeds": "protocol.json",
+  "scope": "Nine runs and eighteen inference checkpoints. No Gemini targets or measurements."
+}
