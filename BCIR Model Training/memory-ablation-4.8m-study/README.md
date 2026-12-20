@@ -1,6 +1,6 @@
 # 4.8M memory ablation: data and results record
 
-Date: 2026-12-16/17. Host: Claude Duet cloud session, 4-vCPU Intel Xeon 6 (AVX-512, AMX), 15 GiB RAM.
+Date: 2026-12-16/17, follow-up runs 2026-12-20. Host: Claude Duet cloud session, 4-vCPU Intel Xeon 6 (AVX-512, AMX), 15 GiB RAM.
 
 This folder is the data and results record for the 4.8M memory ablation planned in the "Interface Serialization
 Model Training" notes: the same backbone with neither addition, a learned deep memory only (Titans MAG), structured
@@ -24,6 +24,9 @@ control with the same evidence budget. The code, the method and the full report 
 | `results/results.json`, `results/results.md` | main track: mean ± sd over seeds per arm and test, cost, probe table |
 | `results/cont_results.json`, `results/cont_results.md` | continuity track tables |
 | `results/evidence_hit.json` | how often each retrieval arm's evidence (k = 4) holds the answer, per test |
+| `results/followup-2026-12-20/runs_shufrec/` | struct trained with shuffled records (seed 101): train, in-order and shuffled eval records |
+| `results/followup-2026-12-20/runs_hop/` | struct trained with shuffled records and the per-hop path readout (seeds 101, 202, 303) |
+| `results/followup-2026-12-20/followup_results.{json,md}` | the follow-ups against the original struct arm (report section "Follow-up runs") |
 | `REPORT.md` | copy of the report |
 
 Checkpoints are not committed (about 20 MB each); `run_job.sh` rebuilds any run from its seed.
