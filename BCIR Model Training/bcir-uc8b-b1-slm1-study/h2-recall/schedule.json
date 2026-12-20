@@ -1,0 +1,146 @@
+[
+  {
+    "arm": "OPT-B1",
+    "depth": 4,
+    "name": "B1-ref",
+    "period": 0,
+    "seed": 101,
+    "width": 128
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 4,
+    "name": "H1-ref",
+    "period": 4,
+    "seed": 101,
+    "width": 128
+  },
+  {
+    "arm": "OPT-B1",
+    "depth": 12,
+    "name": "B1",
+    "period": 0,
+    "seed": 101,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D3M",
+    "period": 4,
+    "seed": 101,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D2M",
+    "period": 3,
+    "seed": 101,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D1M",
+    "period": 2,
+    "seed": 101,
+    "width": 64
+  },
+  {
+    "arm": "OPT-B1",
+    "depth": 12,
+    "name": "B1",
+    "period": 0,
+    "seed": 202,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D3M",
+    "period": 4,
+    "seed": 202,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D2M",
+    "period": 3,
+    "seed": 202,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D1M",
+    "period": 2,
+    "seed": 202,
+    "width": 64
+  },
+  {
+    "arm": "OPT-B1",
+    "depth": 4,
+    "name": "B1-ref",
+    "period": 0,
+    "seed": 202,
+    "width": 128
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 4,
+    "name": "H1-ref",
+    "period": 4,
+    "seed": 202,
+    "width": 128
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D2M",
+    "period": 3,
+    "seed": 303,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D1M",
+    "period": 2,
+    "seed": 303,
+    "width": 64
+  },
+  {
+    "arm": "OPT-B1",
+    "depth": 4,
+    "name": "B1-ref",
+    "period": 0,
+    "seed": 303,
+    "width": 128
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 4,
+    "name": "H1-ref",
+    "period": 4,
+    "seed": 303,
+    "width": 128
+  },
+  {
+    "arm": "OPT-B1",
+    "depth": 12,
+    "name": "B1",
+    "period": 0,
+    "seed": 303,
+    "width": 64
+  },
+  {
+    "arm": "OPT-H1",
+    "depth": 12,
+    "name": "D3M",
+    "period": 4,
+    "seed": 303,
+    "width": 64
+  }
+]

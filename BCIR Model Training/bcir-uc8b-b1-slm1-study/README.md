@@ -17,6 +17,12 @@ the frozen #243 archive to check which effects repeat and proposes
 controls for SLM-2 and later stages. It was added after these results
 were committed.
 
+The [follow-up R0 recall experiment](h2-recall/README.md) reproduces
+the four-layer B1 and H1 controls, then compares 3:1, 2:1 and 1:1
+GDN-2 to MLA schedules. Its 18 synthetic runs have a separate score,
+weight archive and next training plan. They do not enter the nine
+language-model runs below.
+
 ## Results at equal training exposure
 
 Means across three matched seeds. Each checkpoint saw 163,840 targets.
