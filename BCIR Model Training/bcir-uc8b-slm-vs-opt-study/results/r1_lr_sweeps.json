@@ -1,0 +1,199 @@
+{
+  "stage": "Stage2_R1_LR_Sweep",
+  "engine_sha256": "fa80bb087d383d2f945e27d620795bd64f5cbf58b1876e79983531c23d90927f",
+  "config_fingerprint": "453d574bc2d41939c8f5f7704f3d50e31887be7301e0c130a19962d6b557547b",
+  "config": {
+    "uc8b_image_sha256": "043430c6f58cdadec68f45e4931f415530ceb4bf2cde7659c695f4ea99f7c1fc",
+    "raw_tok_sha": "8686961b836a0e48a24b7582b8823069f5c80a86bcc7dfccab8c2873a3ee5ba3",
+    "uc_tok_sha": "ac339d1b46daa4bd98776ce41cb2d8cacbf8c620714bdc2b7f35c0a277c5c954",
+    "lr_grid": [
+      0.001,
+      0.002,
+      0.0035
+    ],
+    "vocab": 8192,
+    "d": 192,
+    "heads": 6,
+    "kv_heads": 3,
+    "layers": 8,
+    "match_ff": 512,
+    "batch": 4,
+    "seq_len": 256,
+    "raw_steps": 160,
+    "sweep_steps": 30,
+    "wd": 0.1,
+    "f16c_opt": true,
+    "threads": 2,
+    "seeds": [
+      101,
+      202,
+      303
+    ]
+  },
+  "selected_lr": {
+    "OPT-H1": 0.0035,
+    "OPT-B1": 0.002,
+    "SLM-V2-NoFeat": 0.0035,
+    "SLM-UC-Shuf": 0.002,
+    "SLM-UC": 0.002,
+    "HYBRID-H1-UC": 0.0035
+  },
+  "sweeps": {
+    "OPT-H1": [
+      {
+        "lr": 0.001,
+        "steps": 30,
+        "val_general_bpb": 3.30439,
+        "val_unicode_rich_bpb": 3.4953,
+        "train_tok_s": 1344.6,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.002,
+        "steps": 30,
+        "val_general_bpb": 2.97644,
+        "val_unicode_rich_bpb": 3.2027,
+        "train_tok_s": 1235.2,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.0035,
+        "steps": 30,
+        "val_general_bpb": 2.93159,
+        "val_unicode_rich_bpb": 3.17324,
+        "train_tok_s": 1367.3,
+        "nan_inf": 0
+      }
+    ],
+    "OPT-B1": [
+      {
+        "lr": 0.001,
+        "steps": 30,
+        "val_general_bpb": 3.1454,
+        "val_unicode_rich_bpb": 3.36198,
+        "train_tok_s": 1117.6,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.002,
+        "steps": 30,
+        "val_general_bpb": 2.97579,
+        "val_unicode_rich_bpb": 3.2202,
+        "train_tok_s": 1123.3,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.0035,
+        "steps": 30,
+        "val_general_bpb": 2.99933,
+        "val_unicode_rich_bpb": 3.24629,
+        "train_tok_s": 1131.8,
+        "nan_inf": 0
+      }
+    ],
+    "SLM-V2-NoFeat": [
+      {
+        "lr": 0.001,
+        "steps": 29,
+        "val_general_bpb": 3.13973,
+        "val_unicode_rich_bpb": 3.31237,
+        "train_tok_s": 1137.8,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.002,
+        "steps": 29,
+        "val_general_bpb": 2.99365,
+        "val_unicode_rich_bpb": 3.19287,
+        "train_tok_s": 1128.5,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.0035,
+        "steps": 29,
+        "val_general_bpb": 2.98414,
+        "val_unicode_rich_bpb": 3.19923,
+        "train_tok_s": 1131.4,
+        "nan_inf": 0
+      }
+    ],
+    "SLM-UC-Shuf": [
+      {
+        "lr": 0.001,
+        "steps": 29,
+        "val_general_bpb": 3.11383,
+        "val_unicode_rich_bpb": 3.29433,
+        "train_tok_s": 1048.7,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.002,
+        "steps": 29,
+        "val_general_bpb": 3.03024,
+        "val_unicode_rich_bpb": 3.2208,
+        "train_tok_s": 1047.2,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.0035,
+        "steps": 29,
+        "val_general_bpb": 3.09608,
+        "val_unicode_rich_bpb": 3.28062,
+        "train_tok_s": 1037.5,
+        "nan_inf": 0
+      }
+    ],
+    "SLM-UC": [
+      {
+        "lr": 0.001,
+        "steps": 29,
+        "val_general_bpb": 3.10494,
+        "val_unicode_rich_bpb": 3.28061,
+        "train_tok_s": 1071.9,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.002,
+        "steps": 29,
+        "val_general_bpb": 2.99152,
+        "val_unicode_rich_bpb": 3.19111,
+        "train_tok_s": 1008.3,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.0035,
+        "steps": 29,
+        "val_general_bpb": 3.03576,
+        "val_unicode_rich_bpb": 3.23818,
+        "train_tok_s": 1070.2,
+        "nan_inf": 0
+      }
+    ],
+    "HYBRID-H1-UC": [
+      {
+        "lr": 0.001,
+        "steps": 29,
+        "val_general_bpb": 3.25113,
+        "val_unicode_rich_bpb": 3.41456,
+        "train_tok_s": 1342.8,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.002,
+        "steps": 29,
+        "val_general_bpb": 2.99039,
+        "val_unicode_rich_bpb": 3.19064,
+        "train_tok_s": 1306.5,
+        "nan_inf": 0
+      },
+      {
+        "lr": 0.0035,
+        "steps": 29,
+        "val_general_bpb": 2.97177,
+        "val_unicode_rich_bpb": 3.17903,
+        "train_tok_s": 1316.8,
+        "nan_inf": 0
+      }
+    ]
+  }
+}
