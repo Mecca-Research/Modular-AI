@@ -1,0 +1,153 @@
+{
+ "arm": "R1",
+ "seed": 101,
+ "ff": 240,
+ "non_embed_params": 731904,
+ "non_embed_delta_vs_b0_pct": -0.88,
+ "lr": 0.0005,
+ "wd": 0.02,
+ "batch": 16,
+ "time": 256,
+ "steps": 300,
+ "fp64_guard": "off",
+ "policy": "ref",
+ "host": "vm",
+ "params": 862976,
+ "train_wall_s": 254.1,
+ "train_cpu_s": 252.6,
+ "train_tok_s": 4843.4,
+ "nonfinite_events": 0,
+ "fp64_promotions": 184934400,
+ "final_loss_last200": 3.74132,
+ "curve": [
+  {
+   "step": 50,
+   "loss": 5.289906365500884
+  },
+  {
+   "step": 100,
+   "loss": 4.071654073976703
+  },
+  {
+   "step": 150,
+   "loss": 3.8803222551343737
+  },
+  {
+   "step": 200,
+   "loss": 3.6854222036645456
+  },
+  {
+   "step": 250,
+   "loss": 3.7764558467852125
+  },
+  {
+   "step": 300,
+   "loss": 3.623068951058421
+  }
+ ],
+ "eval": {
+  "kv1_T128": {
+   "acc": 0.005,
+   "ce": 5.44414,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv1_T256": {
+   "acc": 0.002,
+   "ce": 5.44259,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv2_T128": {
+   "acc": 0.0055,
+   "ce": 5.4445,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv2_T256": {
+   "acc": 0.0065,
+   "ce": 5.4396,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv4_T128": {
+   "acc": 0.00475,
+   "ce": 5.44053,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv4_T256": {
+   "acc": 0.006,
+   "ce": 5.4401,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv8_T128": {
+   "acc": 0.0055,
+   "ce": 5.43965,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "kv8_T256": {
+   "acc": 0.00438,
+   "ce": 5.44052,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "mqar16_T256": {
+   "acc": 0.00487,
+   "ce": 5.44093,
+   "tokens": 16000,
+   "nonfinite": 0
+  },
+  "mqar32_T256": {
+   "acc": 0.00522,
+   "ce": 5.43869,
+   "tokens": 32000,
+   "nonfinite": 0
+  },
+  "mqar8_T256": {
+   "acc": 0.00375,
+   "ce": 5.43813,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "ordered_T256": {
+   "acc": 0.06809,
+   "ce": 2.7921,
+   "tokens": 127000,
+   "nonfinite": 0
+  },
+  "passkey_T256": {
+   "acc": 0.1012,
+   "ce": 2.95849,
+   "tokens": 5000,
+   "nonfinite": 0
+  },
+  "query_change_T128": {
+   "acc": 0.011,
+   "ce": 5.43665,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "query_change_T256": {
+   "acc": 0.006,
+   "ce": 5.43726,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "value_swap_T128": {
+   "acc": 0.0035,
+   "ce": 5.4423,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "value_swap_T256": {
+   "acc": 0.00475,
+   "ce": 5.43842,
+   "tokens": 4000,
+   "nonfinite": 0
+  }
+ },
+ "peak_rss_mb": 396.0
+}

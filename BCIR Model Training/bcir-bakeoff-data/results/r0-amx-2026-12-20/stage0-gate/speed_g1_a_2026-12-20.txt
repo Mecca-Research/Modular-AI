@@ -1,0 +1,9 @@
+# parity: params=8.621M W=256 L=6 H=4 KH=2 FF=704 BxT=8x512 steps=200 lr=0.001 wd=0 threads=4 guard=1 contract=0x5a seed=101 windows=9746 held=64
+init held-out CE (first batch only for dense): ext=9.063535
+step0 loss: ext=9.0635050 dense=9.0635075 diff=-2.49e-06
+  step    ext_trn    den_trn     d_trn    ext_held    den_held    d_held
+     0    9.06351    9.06351  -0.00000    9.063488    9.063456 +0.000032
+   100    9.03603    9.03596  +0.00007    9.031899    9.031913 -0.000015
+   200    9.01958    9.01958  +0.00000    9.017840    9.017859 -0.000019
+last50 train loss: ext=9.020468 dense=9.020493 diff=-0.000025
+speed (steps 1..200): ext 12306.7 tok/s (66.57 s), dense 16330.4 tok/s (50.16 s), ext/dense=0.754

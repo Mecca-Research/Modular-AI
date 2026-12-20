@@ -10,6 +10,7 @@ itself (about 4-5 GB once built) is made by one command and is never committed.
 | `reference/manifest_2026-12-15_partial.json` | SHA-256 of every file built on 2026-12-15; a rebuild's recall sets and curated corpus must match it byte for byte |
 | `reference/recall_check_2026-12-15.txt` | the recall-set checks from that build (exact oracle 100% on all 43 sets, no train/eval overlap) |
 | `reference/dryrun/` | stats from a full pipeline test with WikiText-2 standing in for Wikipedia (not training data) |
+| `results/r0-amx-2026-12-20/` | the Stage 0 gate and R0 (7 arms x 3 seeds) on BCIR's MIXER-EXT AMX engine, raw records and tables |
 
 ## What the build makes
 
@@ -104,8 +105,9 @@ Run order, from the bake-off plan:
 
 1. **Stage 0 gates.** Finite-difference gradients pass for every arm; 1 vs 4 threads give
    identical bits; the GQA arm matches `bcir_decoder_train` within 1e-3 nats after 1,000 steps
-   on the same data and runs at 90% of its speed or better. The 1,000-step GQA match has not been
-   run yet. Build the missing arms (G1 Keyed-Wedge, R3 scalar-decay, W1 DeltaProduct) with the
+   on the same data and runs at 90% of its speed or better. The 1,000-step GQA check ran on
+   stand-in data (`results/r0-amx-2026-12-20/stage0-gate/`): the loss gap sits inside the dense
+   trainer's own BF16/FP32 drift, and speed passes only with the FP64 guard off. Build the missing arms (G1 Keyed-Wedge, R3 scalar-decay, W1 DeltaProduct) with the
    same gates.
 2. **Data.** Build and check it as above.
 3. **Host record.** On the host of the day, write `lscpu`, cores, caches, RAM, compiler and the git
@@ -114,7 +116,9 @@ Run order, from the bake-off plan:
 4. **R0, synthetic recall.** About 1M parameters (d 128, 4 layers), 5M tokens from
    `recall/r0_train/r0_train_T256_s<seed>.rcl` (context 256), 10 arms x seeds 101, 202, 303,
    scored on `recall/eval/`. Keep an arm if kv1 is at least 99% and MQAR-16 is within 5 points of
-   the best attention arm (or it is 1.3x faster and within 15 points).
+   the best attention arm (or it is 1.3x faster and within 15 points). Run 2026-12-20 for the seven built
+   arms (`results/r0-amx-2026-12-20/`): no arm reached kv1 99% in one pass; only B0 and B1 learned
+   recall.
 5. **R1 learning-rate sweep.** 0.5x, 1x and 2x of 3e-4 scaled by width, 20M tokens, seed 101;
    each arm keeps its best rate.
 6. **R1, proxy LM.** About 8M parameters (d 256, 6 layers), 100M tokens of `train_mix.bin`,
