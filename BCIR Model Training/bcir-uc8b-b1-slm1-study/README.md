@@ -12,6 +12,11 @@ These short runs support a better coverage experiment before scaling up.
 [Protocol](protocol.json) · [Individual runs](by_seed.csv) ·
 [Paired estimates](summary.json) · [File checksums](SHA256SUMS)
 
+The [post-run comparison with the six-arm study](CROSS_STUDY.md) uses
+the frozen #243 archive to check which effects repeat and proposes
+controls for SLM-2 and later stages. It was added after these results
+were committed.
+
 ## Results at equal training exposure
 
 Means across three matched seeds. Each checkpoint saw 163,840 targets.
