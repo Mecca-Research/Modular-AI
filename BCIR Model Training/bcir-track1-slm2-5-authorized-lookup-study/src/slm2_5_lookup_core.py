@@ -287,6 +287,65 @@ def sharded_q15_topk_native(
     return [(row, dist) for dist, row in merged[:top_k]]
 
 
+def sharded_q8_topk_native(
+    query: array,
+    space: ShardedQ15Space,
+    *,
+    eligible_rows: tuple[int, ...] | list[int],
+    top_k: int,
+    spy: AccessSpy | None = None,
+) -> list[tuple[int, int]]:
+    """Unprotected approximate Q8 top-k via BCIR's C11 `bcir_ai_q8_rows_dot_f64` kernel."""
+    if not eligible_rows or top_k <= 0:
+        return []
+    dim = space.manifest.dim
+    gs = bcir_native.DEFAULT_GROUP_SIZE
+    if dim % gs != 0:
+        raise ValueError(f"Q8 backend requires dim={dim} divisible by group_size={gs}")
+
+    by_shard: list[list[int]] = [[] for _ in space.shards]
+    offsets: list[int] = []
+    cur = 0
+    for c in space.shard_row_counts:
+        offsets.append(cur)
+        cur += c
+    n_sh = len(space.shards)
+    for r in eligible_rows:
+        si = r // space.manifest.shard_size if space.manifest.shard_size > 0 else 0
+        if si >= n_sh or r < offsets[si] or r >= offsets[si] + space.shard_row_counts[si]:
+            si = 0
+            while si + 1 < n_sh and r >= offsets[si + 1]:
+                si += 1
+        by_shard[si].append(r - offsets[si])
+
+    inv_q15 = 1.0 / 32767.0
+    scale_d2 = 32767.0 * 32767.0
+    q_f = [float(x) * inv_q15 for x in query]
+    q_norm2 = sum(v * v for v in q_f)
+
+    merged: list[tuple[int, int]] = []
+    for si, (sh_codes, sh_rows, local_elig) in enumerate(
+        zip(space.shards, space.shard_row_counts, by_shard)
+    ):
+        if not local_elig:
+            continue
+        flat_f = [float(v) * inv_q15 for v in sh_codes]
+        qt = bcir_native.quantize_q8(flat_f, group_size=gs)
+        dots = bcir_native.q8_rows_dot(q_f, qt, rows=sh_rows)
+        if spy is not None:
+            spy.kernel_calls += 1
+            spy.code_bytes_read += len(qt.codes) + len(qt.exponent_bytes_le)
+        base = offsets[si]
+        for loc in local_elig:
+            off = loc * dim
+            row_norm2 = sum(v * v for v in flat_f[off : off + dim])
+            d2 = q_norm2 + row_norm2 - 2.0 * dots[loc]
+            dist = max(0, int(round(d2 * scale_d2)))
+            merged.append((dist, base + loc))
+    merged.sort(key=lambda pair: (pair[0], pair[1]))
+    return [(row, dist) for dist, row in merged[:top_k]]
+
+
 def fuse_two_spaces(
     backend: str,
     query_a: array,
@@ -300,10 +359,17 @@ def fuse_two_spaces(
     cascade_b: int = CASCADE_FANOUT_B,
     spy: AccessSpy | None = None,
 ) -> list[tuple[int, int]]:
-    """SLM-3 exact two-space fusion: `cascade(b)` or `sum`, bit-identical native vs reference."""
+    """SLM-3 two-space fusion: `cascade(b)` or `sum`, dispatching explicitly per backend."""
     if not eligible_rows:
         return []
-    fn = sharded_q15_topk_native if backend == "native" else sharded_q15_topk_reference
+    dispatch = {
+        "native": sharded_q15_topk_native,
+        "reference": sharded_q15_topk_reference,
+        "q8": sharded_q8_topk_native,
+    }
+    if backend not in dispatch:
+        raise ValueError(f"Unsupported fusion backend: {backend!r}")
+    fn = dispatch[backend]
 
     if fusion == "cascade":
         fan = min(cascade_b * top_k, len(eligible_rows))
@@ -546,6 +612,10 @@ def slm2_legality(
             refusals.append(f"bounds: shard row count exceeds BCIR_AI_MAX_PATTERNS={BCIR_AI_MAX_PATTERNS}")
         if backend == "q8" and sp.manifest.rows_total * sp.manifest.dim > Q8_MAX_ELEMENTS:
             refusals.append(f"bounds: q8 view elements exceed 2^26 ({Q8_MAX_ELEMENTS})")
+        if backend == "q8" and (sp.manifest.dim % bcir_native.DEFAULT_GROUP_SIZE) != 0:
+            refusals.append(
+                f"bounds: q8 backend requires dim={sp.manifest.dim} divisible by {bcir_native.DEFAULT_GROUP_SIZE}"
+            )
 
     # 9. `fanout`: two-space fusion fanout bounds
     if len(req.spaces) == 2:
@@ -931,6 +1001,8 @@ def execute_authorized_lookup(
             hits = sharded_q15_topk_native(qv, sp, eligible_rows=admitted, top_k=req.top_k, spy=spy)
         elif chosen.backend == "reference":
             hits = sharded_q15_topk_reference(qv, sp, eligible_rows=admitted, top_k=req.top_k, spy=spy)
+        elif chosen.backend == "q8":
+            hits = sharded_q8_topk_native(qv, sp, eligible_rows=admitted, top_k=req.top_k, spy=spy)
         elif chosen.backend == "both":
             h_nat = sharded_q15_topk_native(qv, sp, eligible_rows=admitted, top_k=req.top_k, spy=spy)
             h_ref = sharded_q15_topk_reference(qv, sp, eligible_rows=admitted, top_k=req.top_k, spy=spy)

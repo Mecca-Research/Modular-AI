@@ -405,6 +405,35 @@ def run_slm2_conformance(env: dict[str, Any]) -> dict[str, Any]:
     assert q8_cheaper
     assert chosen_q8.backend == "native"
 
+    # 3b. Unprotected require_exact=False with cheap q8 MUST execute real C11 Q8 backend
+    # on both single-space and two-space cascade without crashing or falling back to reference.
+    req_unprot_q8 = LookupRequest(
+        **{
+            **base_req.__dict__,
+            "protected": False,
+            "source_admission": None,
+            "live_registry_head": None,
+            "require_exact": False,
+            "want_text": False,
+        }
+    )
+    res_unprot_q8 = execute_authorized_lookup(req_unprot_q8, model=extreme_model)
+    assert res_unprot_q8.chosen.backend == "q8" and res_unprot_q8.hits and res_unprot_q8.spy.kernel_calls == 1
+    assert res_unprot_q8.hits[0][0] == green_res.hits[0][0]
+
+    req_unprot_q8_2sp = LookupRequest(
+        **{
+            **req_unprot_q8.__dict__,
+            "spaces": (space, space),
+            "queries": (qspec, qspec),
+            "fusion": "cascade",
+            "cascade_b": 2,
+        }
+    )
+    res_unprot_q8_2sp = execute_authorized_lookup(req_unprot_q8_2sp, model=extreme_model)
+    assert res_unprot_q8_2sp.chosen.backend == "q8" and res_unprot_q8_2sp.hits and res_unprot_q8_2sp.spy.kernel_calls == 2
+    assert res_unprot_q8_2sp.hits[0][0] == green_res.hits[0][0]
+
     # 4. Cool / Hot / Mem-bound legality identity + zero-axis preservation
     theta_profiles = {
         "cool": Theta.cool(),
@@ -619,6 +648,8 @@ def run_slm2_conformance(env: dict[str, Any]) -> dict[str, Any]:
             "q8_cheaper_than_native": q8_cheaper,
             "chosen": f"{chosen_q8.backend}/{chosen_q8.materialize}",
             "q8_refusals": list(q8_seek.refusals),
+            "unprotected_q8_single_executed": res_unprot_q8.chosen.backend == "q8" and res_unprot_q8.spy.kernel_calls == 1,
+            "unprotected_q8_cascade_executed": res_unprot_q8_2sp.chosen.backend == "q8" and res_unprot_q8_2sp.spy.kernel_calls == 2,
         },
         "theta_coupling": {
             "legality_identical_cool_hot_mem_bound": legality_identical_across_theta,

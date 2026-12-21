@@ -1,6 +1,6 @@
 {
   "stage": "stage1_slm2_5_conformance_and_faults",
-  "engine_sha256": "e60a113dbbc8d2f7e23fff2adda0ed0119f154eacc60bff0b09c646ab7de8371",
+  "engine_sha256": "29c80e962bf021539bcce7ce6b54ce159d4e2036519c1ba762d71af2ade67b37",
   "uc8b_generation": "g-10d1b427d12456d1",
   "uc8b_image_sha256": "043430c6f58cdadec68f45e4931f415530ceb4bf2cde7659c695f4ea99f7c1fc",
   "uc8b_records_sha256": "f3b8819b42e2265fe2dd4ae16fce8694538acdf483df394c00a7a818cf257d8a",
@@ -99,7 +99,9 @@
       "chosen": "native/seek",
       "q8_refusals": [
         "engine: protected lookup refuses q8 because bcir_ai_q8_rows_dot_f64 cannot apply the source mask up front"
-      ]
+      ],
+      "unprotected_q8_single_executed": true,
+      "unprotected_q8_cascade_executed": true
     },
     "theta_coupling": {
       "legality_identical_cool_hot_mem_bound": true,
@@ -243,8 +245,8 @@
         ],
         "sparse_eligible_count": 252,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.8,
-        "sparse_ref_ms": 10.432,
+        "sparse_native_ms": 0.695,
+        "sparse_ref_ms": 9.958,
         "dense_bit_identical": true,
         "dense_native_ms": null,
         "dense_ref_ms": null,
@@ -273,12 +275,12 @@
         ],
         "sparse_eligible_count": 253,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.733,
-        "sparse_ref_ms": 8.808,
+        "sparse_native_ms": 0.688,
+        "sparse_ref_ms": 8.812,
         "dense_bit_identical": true,
-        "dense_native_ms": 25.26,
-        "dense_ref_ms": 1907.128,
-        "dense_speedup_x": 75.5,
+        "dense_native_ms": 25.074,
+        "dense_ref_ms": 1876.308,
+        "dense_speedup_x": 74.83,
         "top3_hits": [
           {
             "row": 8908,
@@ -304,8 +306,8 @@
         ],
         "sparse_eligible_count": 254,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.839,
-        "sparse_ref_ms": 9.092,
+        "sparse_native_ms": 0.836,
+        "sparse_ref_ms": 9.123,
         "dense_bit_identical": true,
         "dense_native_ms": null,
         "dense_ref_ms": null,
@@ -336,12 +338,12 @@
         ],
         "sparse_eligible_count": 255,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.823,
-        "sparse_ref_ms": 9.133,
+        "sparse_native_ms": 0.754,
+        "sparse_ref_ms": 8.914,
         "dense_bit_identical": true,
-        "dense_native_ms": 51.301,
-        "dense_ref_ms": 3848.257,
-        "dense_speedup_x": 75.01,
+        "dense_native_ms": 50.62,
+        "dense_ref_ms": 3743.65,
+        "dense_speedup_x": 73.96,
         "top3_hits": [
           {
             "row": 8908,
@@ -425,15 +427,15 @@
     "uc8b_v2_non_ascii_tokens": 87,
     "der_latin_admitted_codepoints": 2285,
     "bcir_docs_reversible_span_audit": {
-      "norm_bytes": 5895768,
-      "supported_scalars": 5873567,
+      "norm_bytes": 5897549,
+      "supported_scalars": 5875346,
       "unsupported_scalars": 453,
       "span_count": 853,
       "reversible_byte_exact": true,
       "paragraphs_total": 8842,
       "reversible_policy_dropped_paragraphs": 0,
       "strict_drop_policy_dropped_paragraphs": 171,
-      "strict_drop_policy_dropped_bytes": 1080004,
+      "strict_drop_policy_dropped_bytes": 1080116,
       "strict_drop_policy_loss_pct": 18.37,
       "missing_by_script": {
         "Greek": 314,
@@ -468,5 +470,5 @@
     "all_pass": true
   },
   "all_pass": true,
-  "wall_s": 31.245
+  "wall_s": 30.897
 }

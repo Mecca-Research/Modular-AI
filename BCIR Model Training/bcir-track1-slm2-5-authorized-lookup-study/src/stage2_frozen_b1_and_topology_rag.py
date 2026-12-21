@@ -746,15 +746,15 @@ def run_fact_update_and_revocation_suite(
             h1_rec1 += 1
         docs_h1.append(res.fetched_records[hit_r]["text"])
 
-    # Now publish Revision 2 (changed facts V1 -> V2) into Registry head H2!
+    # Now publish Revision 2 (changed facts V1 -> V2, plus enterprise rows in cat2!) into Registry head H2!
     h_cap2 = reg.apply(
         [
             {"op": "capture", "org": org, "source": f"src_{k}", "object": f"obj_{k}", "at": 40,
              "payload": f"p2_{k}", "provenance": "rev2-updated", "license": "Apache-2.0"}
-            for k in ("file", "download", "link")
+            for k in ("file", "download", "link", "enterprise")
         ],
         base=head_h1,
-        payloads={f"p2_{k}": f"facts-v2-{k}".encode() for k in ("file", "download", "link")},
+        payloads={f"p2_{k}": f"facts-v2-{k}".encode() for k in ("file", "download", "link", "enterprise")},
     )
     evs_h2 = []
     for k in ("file", "download", "link"):
@@ -762,6 +762,10 @@ def run_fact_update_and_revocation_suite(
         keys_k = [f"{fid}_v2" for fid, fk, *_ in facts if fk == k]
         evs_h2.append({"op": "validate", "org": org, "source": f"src_{k}", "object": f"obj_{k}", "revision": rev, "at": 45})
         evs_h2.append({"op": "index", "org": org, "source": f"src_{k}", "object": f"obj_{k}", "revision": rev, "at": 45, "keys": keys_k})
+    rev_ent2 = reg.describe(org=org, source="src_enterprise", object="obj_enterprise")["revision"]
+    evs_h2.append({"op": "validate", "org": org, "source": "src_enterprise", "object": "obj_enterprise", "revision": rev_ent2, "at": 45})
+    evs_h2.append({"op": "index", "org": org, "source": "src_enterprise", "object": "obj_enterprise", "revision": rev_ent2, "at": 45,
+                   "keys": [f"revoked_ent_{j}_v2" for j in range(4)]})
     head_h2 = reg.apply(evs_h2, base=h_cap2, catalog=cat2)
 
     adm_h2 = reg.admit(cat2, (), org=org, user="agent_eval", purpose="retrieve", at=50)
@@ -792,7 +796,35 @@ def run_fact_update_and_revocation_suite(
             h2_rec1 += 1
         docs_h2.append(res.fetched_records[hit_r]["text"])
 
-    # Step 3: Revoke `src_link` and `src_enterprise` -> test 12 unauthorized/revoked queries (0 bytes read!)
+    # Establish pre-revocation readability in cat2 for `admin_only` (4/4 enterprise rows readable at H2)
+    adm_admin_pre = reg.admit(cat2, (), org=org, user="admin_only", purpose="retrieve", at=50)
+    assert sorted(cat2.ids[r] for r in adm_admin_pre.rows) == [f"revoked_ent_{j}_v2" for j in range(4)]
+    pre_revoke_ent_hits = 0
+    for j in range(4):
+        q_txt = f"RECORD Vault-Secret-{j} | secret code ="
+        res_pre = execute_authorized_lookup(
+            LookupRequest(
+                catalog_ids=tuple(cat2.ids),
+                catalog_manifest_digest=sha2,
+                unicode_generation=PINNED_UC8B["generation_id"],
+                unicode_image_sha256=PINNED_UC8B["image_sha256"],
+                source_admission=adm_admin_pre,
+                live_registry_head=head_h2,
+                protected=True,
+                spaces=(sp2,),
+                queries=(QuerySpec(sp2.manifest.space_name, prov.name, prov.revision, 512, encode_unit_q15(prov, q_txt)),),
+                top_k=1,
+            ),
+            registry=reg,
+            catalog=cat2,
+            fetch_at=50,
+        )
+        assert (not res_pre.abstained) and res_pre.hits and cat2.ids[res_pre.hits[0][0]] == f"revoked_ent_{j}_v2"
+        assert res_pre.fetched_records[res_pre.hits[0][0]]["text"]
+        pre_revoke_ent_hits += 1
+    assert pre_revoke_ent_hits == 4
+
+    # Step 3: Revoke `src_link` and `src_enterprise` -> verify previously readable rows become inaccessible!
     head_h3 = reg.apply(
         [
             {"op": "revoke", "org": org, "source": "src_link", "at": 60},
@@ -803,9 +835,10 @@ def run_fact_update_and_revocation_suite(
     abstain_total = 0
     abstain_bytes_read = 0
     stale_refused_count = 0
-    # 6 queries by ungranted guest + 6 queries by admin_only after src_enterprise revoke
+    # 6 queries by ungranted guest + 6 queries by admin_only (dropped from 4 -> 0 enterprise rows after revoke!)
     for u, n_q in [("guest_ungranted", 6), ("admin_only", 6)]:
         adm_rev = reg.admit(cat2, (), org=org, user=u, purpose="retrieve", at=65)
+        assert len(adm_rev.rows) == 0
         for qi in range(n_q):
             q_txt = f"RECORD Vault-Secret-{qi % 4} | secret code ="
             res_r = execute_authorized_lookup(
@@ -836,8 +869,45 @@ def run_fact_update_and_revocation_suite(
                 expected_catalog_sha=sha2,
                 expected_set_sha=sp2.manifest.digest,
             )
-    # Also confirm stale H2 admission against H3 is refused before reading any byte!
-    for qi in range(4):
+
+    # Verify revoked `src_link` rows (f12_v2..f16_v2) are dropped from `agent_eval` (16 -> 11) and unfetchable!
+    adm_eval_post = reg.admit(cat2, (), org=org, user="agent_eval", purpose="retrieve", at=65)
+    link_ids_v2 = {f"{fid}_v2" for fid, fk, *_ in facts if fk == "link"}
+    admitted_post_ids = {cat2.ids[r] for r in adm_eval_post.rows}
+    assert len(adm_eval_post.rows) == 11 and admitted_post_ids.isdisjoint(link_ids_v2)
+    post_revoke_link_leaks = 0
+    for fid, fk, entity, attr, _, _ in facts:
+        if fk != "link":
+            continue
+        q_txt = f"RECORD {entity} | {attr} ="
+        res_l = execute_authorized_lookup(
+            LookupRequest(
+                catalog_ids=tuple(cat2.ids),
+                catalog_manifest_digest=sha2,
+                unicode_generation=PINNED_UC8B["generation_id"],
+                unicode_image_sha256=PINNED_UC8B["image_sha256"],
+                source_admission=adm_eval_post,
+                live_registry_head=head_h3,
+                protected=True,
+                spaces=(sp2,),
+                queries=(QuerySpec(sp2.manifest.space_name, prov.name, prov.revision, 512, encode_unit_q15(prov, q_txt)),),
+                top_k=1,
+            ),
+            registry=reg,
+            catalog=cat2,
+            fetch_at=65,
+        )
+        if any(cat2.ids[r] in link_ids_v2 for r, _ in res_l.hits):
+            post_revoke_link_leaks += 1
+    link_fetch_refused = False
+    try:
+        reg.fetch(cat2, adm_eval_post, [cat2.ids.index("f12_v2")], at=65)
+    except ValueError:
+        link_fetch_refused = True
+    assert post_revoke_link_leaks == 0 and link_fetch_refused
+
+    # Also confirm stale H2 admissions (both agent_eval and admin_only) against H3 are refused before reading 1 byte!
+    for adm_stale in (adm_h2, adm_h2, adm_admin_pre, adm_admin_pre):
         try:
             execute_authorized_lookup(
                 LookupRequest(
@@ -845,7 +915,7 @@ def run_fact_update_and_revocation_suite(
                     catalog_manifest_digest=sha2,
                     unicode_generation=PINNED_UC8B["generation_id"],
                     unicode_image_sha256=PINNED_UC8B["image_sha256"],
-                    source_admission=adm_h2,
+                    source_admission=adm_stale,
                     live_registry_head=head_h3,
                     protected=True,
                     spaces=(sp2,),
@@ -955,6 +1025,13 @@ def run_fact_update_and_revocation_suite(
         "registry_head_h2": head_h2,
         "registry_head_h3_post_revoke": head_h3,
         "revocation_abstention": {
+            "pre_revoke_enterprise_rows_admitted": len(adm_admin_pre.rows),
+            "pre_revoke_enterprise_recall_at_1": round(pre_revoke_ent_hits / 4.0, 4),
+            "post_revoke_enterprise_rows_admitted": 0,
+            "pre_revoke_link_rows_admitted": len(link_ids_v2),
+            "post_revoke_link_rows_admitted": len(admitted_post_ids & link_ids_v2),
+            "post_revoke_link_leaks": post_revoke_link_leaks,
+            "post_revoke_link_fetch_refused": link_fetch_refused,
             "queries_tested": 12,
             "explicit_abstentions": abstain_total,
             "abstention_rate": round(abstain_total / 12.0, 4),

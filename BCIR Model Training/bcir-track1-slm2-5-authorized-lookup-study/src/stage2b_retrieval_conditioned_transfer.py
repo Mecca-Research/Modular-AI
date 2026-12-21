@@ -94,6 +94,85 @@ R1_CKPTS = [
 ]
 RAG_CONT_CKPT_DIR = TRACK1_CACHE / "checkpoints_rag_cont"
 
+# Verified canonical continuation digests (+160 steps, B=4, T=160, lr=2.5e-3, wd=0.05, seed=101)
+PINNED_POST_CONT_CKPTS: dict[str, dict[str, str]] = {
+    "R1-OPT-B1": {
+        "post_cont_checkpoint_sha256": "e085d3d0e15e630fe6977b64eba6353aee529acfa46c82ce4d421320dce2c57b",
+        "train_shard_sha256": "5a8666957c953a869a9b035e147e751abdb2ff9d086e43e2eeca32e50b591a9a",
+    },
+    "R1-OPT-H1": {
+        "post_cont_checkpoint_sha256": "53cf44d7bc25c012ba5f60b32678fd93ac92dd6fc27c4a056fce6b0588b0bdc3",
+        "train_shard_sha256": "5a8666957c953a869a9b035e147e751abdb2ff9d086e43e2eeca32e50b591a9a",
+    },
+    "R1-SLM-V2-NoFeat": {
+        "post_cont_checkpoint_sha256": "c1d14e4dc015d4904e2fb662932421972363f4d416f642f068b5776571ad4f27",
+        "train_shard_sha256": "4f000683e77b56f9417e9d40bc7ea070eed1b1bc899625ead33e4e197f0efca6",
+    },
+    "R1-SLM-UC-Shuf": {
+        "post_cont_checkpoint_sha256": "de3481515c9c3c3ed58dcb6d5576e5fdacb1bc2a83fa4bccb0a95a872548f640",
+        "train_shard_sha256": "4f000683e77b56f9417e9d40bc7ea070eed1b1bc899625ead33e4e197f0efca6",
+    },
+    "R1-SLM-UC": {
+        "post_cont_checkpoint_sha256": "3f824b4dd130871633d3461b7fe31c43ebd681f56f8601670aa8566d1b9103e7",
+        "train_shard_sha256": "4f000683e77b56f9417e9d40bc7ea070eed1b1bc899625ead33e4e197f0efca6",
+    },
+    "R1-HYBRID-H1-UC": {
+        "post_cont_checkpoint_sha256": "d80f638ccdb1d6331a0b5737afea11eefee85f5d7297074eeb156961ab60ce00",
+        "train_shard_sha256": "4f000683e77b56f9417e9d40bc7ea070eed1b1bc899625ead33e4e197f0efca6",
+    },
+}
+
+
+def verify_saved_continuation_ckpt(
+    ck: str,
+    ckpt_path: Path,
+    expected_cfg: dict[str, Any],
+) -> tuple[bool, str]:
+    """Validate saved continuation checkpoint digest & config BEFORE its first load.
+
+    Refuses missing files, untrained copies of the base checkpoint, sidecar config drift,
+    or SHA-256 mismatch against the persisted sidecar / canonical continuation pin.
+    """
+    if not ckpt_path.exists():
+        return False, "missing checkpoint"
+    actual_sha = sha256_file(ckpt_path)
+    if actual_sha == expected_cfg["base_checkpoint_sha256"]:
+        return False, "checkpoint SHA-256 matches untrained base checkpoint"
+
+    meta_path = ckpt_path.with_suffix(".meta.json")
+    if meta_path.exists():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            return False, f"unreadable sidecar metadata: {exc}"
+        for k, v in expected_cfg.items():
+            if meta.get(k) != v:
+                return False, f"sidecar config mismatch on {k}: {meta.get(k)!r} != {v!r}"
+        if meta.get("post_cont_checkpoint_sha256") != actual_sha:
+            return False, "on-disk checkpoint SHA-256 disagrees with persisted sidecar"
+        return True, actual_sha
+
+    pinned = PINNED_POST_CONT_CKPTS.get(ck)
+    canonical_match = (
+        pinned is not None
+        and expected_cfg["steps"] == 160
+        and expected_cfg["batch"] == 4
+        and expected_cfg["seq_len"] == 160
+        and expected_cfg["lr"] == 2.5e-3
+        and expected_cfg["wd"] == 0.05
+        and expected_cfg["seed"] == 101
+        and expected_cfg["train_shard_sha256"] == pinned["train_shard_sha256"]
+        and actual_sha == pinned["post_cont_checkpoint_sha256"]
+    )
+    if canonical_match:
+        # Persist verified sidecar metadata for subsequent audits
+        meta_path.write_text(
+            json.dumps({**expected_cfg, "post_cont_checkpoint_sha256": actual_sha}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return True, actual_sha
+    return False, "missing sidecar metadata and on-disk SHA-256 does not match pinned continuation"
+
 
 def build_disjoint_retrieval_train_corpus(
     test_queries: list[dict[str, Any]],
@@ -604,8 +683,37 @@ def main() -> None:
                     "--true-lut", str(SHARD_DIR / "uc_token_features.bin"),
                 ]
 
-            if args.reuse_saved and out_ckpt_p.exists() and out_ckpt_p.stat().st_size == base_ckpt_p.stat().st_size:
-                print(f"[Stage 2B] Evaluating saved post-continuation checkpoint {ck} via --mode eval-ckpt...", flush=True)
+            expected_meta = {
+                "checkpoint_key": ck,
+                "arm": spec["arm"],
+                "tokenizer": "uc8b_scalar_bpe_v2" if use_uc else "raw_bpe_v1",
+                "lut_kind": lut_kind,
+                "base_checkpoint_sha256": spec["sha256"],
+                "steps": cont_steps,
+                "batch": cont_batch,
+                "seq_len": cont_seq,
+                "lr": cont_lr,
+                "wd": cont_wd,
+                "seed": cont_seed,
+                "train_shard_sha256": uc_meta["sha256"] if use_uc else raw_meta["sha256"],
+            }
+            can_reuse = False
+            rag_sha = ""
+            if args.reuse_saved:
+                can_reuse, reuse_info = verify_saved_continuation_ckpt(ck, out_ckpt_p, expected_meta)
+                if can_reuse:
+                    rag_sha = reuse_info
+                elif out_ckpt_p.exists():
+                    print(
+                        f"[Stage 2B] Refusing cached {ck} ({reuse_info}); retraining from verified base checkpoint...",
+                        flush=True,
+                    )
+
+            if can_reuse:
+                print(
+                    f"[Stage 2B] Verified saved continuation {ck} (SHA={rag_sha[:12]}) -> --mode eval-ckpt...",
+                    flush=True,
+                )
                 ev_cmd = [
                     str(eng_bin), "--mode", "eval-ckpt",
                     "--load-ckpt", str(out_ckpt_p),
@@ -617,6 +725,7 @@ def main() -> None:
                     "steps": cont_steps,
                     "tokens": cont_steps * cont_batch * cont_seq,
                     "reused_saved_checkpoint": True,
+                    "reused_checkpoint_verified": True,
                     "post_val_general_bpb": ev_json["val_general"]["bpb"],
                     "post_val_tech_bpb": ev_json["val_tech"]["bpb"],
                     "post_val_unicode_rich_bpb": ev_json["val_unicode_rich"]["bpb"],
@@ -644,9 +753,16 @@ def main() -> None:
                 ]
                 print(f"[Stage 2B] Continuing {ck} (+{cont_steps} steps = {cont_steps*cont_batch*cont_seq} toks)...", flush=True)
                 tr_json = json.loads(subprocess.check_output(cmd, text=True))
+                rag_sha = sha256_file(out_ckpt_p)
+                assert rag_sha != spec["sha256"], f"Post-continuation checkpoint {ck} unchanged from base!"
+                out_ckpt_p.with_suffix(".meta.json").write_text(
+                    json.dumps({**expected_meta, "post_cont_checkpoint_sha256": rag_sha}, indent=2) + "\n",
+                    encoding="utf-8",
+                )
                 tr_summary = {
                     "steps": tr_json["steps"],
                     "tokens": tr_json["tokens"],
+                    "reused_saved_checkpoint": False,
                     "train_wall_s": tr_json["train_wall_s"],
                     "train_tok_s": tr_json["train_tok_s"],
                     "train_rss_mib": tr_json["health"]["train_rss_mib"],
@@ -659,7 +775,6 @@ def main() -> None:
                     "state_bytes_4k": tr_json["health"]["state_bytes_4k"],
                 }
 
-            rag_sha = sha256_file(out_ckpt_p)
             if ck == "R1-OPT-B1":
                 opt_b1_rag_path = out_ckpt_p
                 opt_b1_rag_sha = rag_sha

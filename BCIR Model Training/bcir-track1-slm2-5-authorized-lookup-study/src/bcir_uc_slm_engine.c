@@ -3058,10 +3058,15 @@ int main(int argc, char **argv) {
             fprintf(stderr, "Failed loading warm-start checkpoint %s\n", load_ckpt);
             bcir_tensor_pool_stop(pool); free(pmem); return 1;
         }
+        if (m.cfg.use_f16c_opt != use_f16c) {
+            fprintf(stderr,
+                    "Error: warm-start optimizer precision mismatch (ckpt use_f16c_opt=%d vs requested %d)\n",
+                    m.cfg.use_f16c_opt, use_f16c);
+            slm_model_free(&m); bcir_tensor_pool_stop(pool); free(pmem); return 1;
+        }
         m.step = 0u;
         m.cfg.batch = batch;
         m.cfg.seq_len = seq_len;
-        m.cfg.use_f16c_opt = use_f16c;
         cfg = m.cfg;
         arm = cfg.arm;
         layers = cfg.layers;
