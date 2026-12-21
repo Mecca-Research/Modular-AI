@@ -518,7 +518,9 @@ def slm2_legality(
             )
 
     # 7. `generation`: unicode generation, spaces, live source registry head, and projection must agree
-    if req.live_registry_head is not None and req.source_admission is not None:
+    if req.protected and not req.live_registry_head:
+        refusals.append("generation: protected lookup requires live_registry_head")
+    if req.live_registry_head and req.source_admission is not None:
         if req.source_admission.generation != req.live_registry_head:
             refusals.append("generation: stale source admission generation != live registry head")
     for sp in req.spaces:
@@ -779,6 +781,14 @@ for _t in (
 LOOKUP_ENVELOPE_MODULE = Module("BCIR-Unicode", LOOKUP_ENVELOPE_OID, _EXTENDED_TYPES)
 
 
+def embedding_set_commitment(spaces: tuple[ShardedQ15Space, ...]) -> str:
+    """Ordered commitment to all participating embedding spaces (single digest if 1 space,
+    canonical SHA-256 of the ordered digest list for two-space cascade/sum fusion)."""
+    if len(spaces) == 1:
+        return spaces[0].manifest.digest
+    return canonical_sha256([sp.manifest.digest for sp in spaces])
+
+
 def encode_lookup_envelope(
     req: LookupRequest,
     candidates: list[LookupCandidate],
@@ -792,7 +802,7 @@ def encode_lookup_envelope(
         "unicodeImageSha": req.unicode_image_sha256,
         "sourceRegistryHead": req.source_admission.generation if req.source_admission is not None else zero64,
         "catalogManifestSha": req.catalog_manifest_digest,
-        "embeddingSetSha": req.spaces[0].manifest.digest,
+        "embeddingSetSha": embedding_set_commitment(req.spaces),
         "policyPurpose": req.source_admission.purpose if req.source_admission is not None else "retrieve",
         "policyClock": req.source_admission.at if req.source_admission is not None else 0,
         "admittedCount": chosen.admitted_count,
@@ -882,6 +892,17 @@ def execute_authorized_lookup(
     spy = AccessSpy()
     cands = slm2_candidates(req, model=model)
     chosen = slm2_choose(cands, req.objective)  # raises PlanError BEFORE any vector/catalog read!
+
+    if req.protected:
+        if registry is None:
+            raise bcir_plan.PlanError("generation: protected lookup execution requires live registry")
+        live_head = registry.current()
+        if live_head is None or live_head != req.live_registry_head or (
+            req.source_admission is not None and req.source_admission.generation != live_head
+        ):
+            raise bcir_plan.PlanError(
+                "generation: protected admission does not match live registry.current() before search"
+            )
 
     admitted = (
         req.source_admission.rows

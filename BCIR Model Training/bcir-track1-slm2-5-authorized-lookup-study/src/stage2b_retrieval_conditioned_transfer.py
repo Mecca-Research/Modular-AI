@@ -730,6 +730,16 @@ def main() -> None:
                 flush=True,
             )
 
+        # Verify identical query-group UTF-8 byte denominators across all 6 R1 arms (raw_v1 & uc_v2)
+        arm_keys = list(results_by_arm.keys())
+        ref_2b = results_by_arm[arm_keys[0]]["rag_48q"]["conditions"]["exact_lookup"]
+        for ck in arm_keys:
+            for cond in ("no_lookup", "exact_lookup", "shuffled_lookup"):
+                c_ev = results_by_arm[ck]["rag_48q"]["conditions"][cond]
+                assert c_ev["exact_bytes"] == ref_2b["exact_bytes"], f"Stage 2B total byte mismatch on {ck}/{cond}"
+                assert c_ev["ascii"]["exact_bytes"] == ref_2b["ascii"]["exact_bytes"], f"Stage 2B ASCII byte mismatch on {ck}/{cond}"
+                assert c_ev["non_ascii"]["exact_bytes"] == ref_2b["non_ascii"]["exact_bytes"], f"Stage 2B non-ASCII byte mismatch on {ck}/{cond}"
+
         assert opt_b1_rag_path is not None and opt_b1_rag_sha is not None
         print("[Stage 2B] Running SLM-5 frozen Q8 projection on post-continuation R1-OPT-B1-RAG...", flush=True)
         slm5_post = eval_slm5_on_ckpt(eng_bin, opt_b1_rag_path, opt_b1_rag_sha, "R1-OPT-B1-RAG")

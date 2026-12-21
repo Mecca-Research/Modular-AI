@@ -213,7 +213,7 @@ def build_rag_dataset_and_catalog(tmp_dir: Path, admitted_cps: set[int]) -> dict
         ("uc_ref_19", "Gaussian Curvature", "Differential geometry note records κ = 1/R², metric tensor g_μν, and geodesic curvature Ω along curved patches.", "κ = 1/R², metric tensor g_μν, and geodesic curvature Ω"),
         ("uc_ref_20", "Root of Unity", "Cyclotomic transform note defines ζₙ = exp(2πi/n) and primitive order ωⁿ ≡ 1 (mod p) over finite fields.", "ζₙ = exp(2πi/n) and primitive order ωⁿ ≡ 1"),
         ("uc_ref_21", "Arrow Mapping", "Pipeline contract specifies DER → BER canonicalization and UTF-8 ⇒ NFC+LF streaming with reversible span tags.", "DER → BER canonicalization and UTF-8 ⇒ NFC+LF"),
-        ("uc_ref_22", "Square Root Norm", "Unit projection computes û = u / √(∑ uⱼ²) before symmetric Q15 clamping into [−32767, +32767].", "û = u / √(∑ uⱼ²) before symmetric Q15 clamping"),
+        ("uc_ref_22", "Square Root Norm", "Unit projection computes û = u / √(∑ uⱼ²) before symmetric Q15 clamping into [−32767, +32767].", "û = u / √(∑ uⱼ²) before symmetric Q15 clamping"),
         ("uc_ref_23", "Cyrillic Span Tag", "Reversible unsupported-span coverage preserves Кириллица and Москва intact while flagging non-Latin spans explicitly.", "Кириллица and Москва"),
         ("uc_ref_24", "Greek Alphabet Check", "Math symbol inventory tracks Δ, Σ, Π, Φ, Ψ, and Ω across BCIR documentation without dropping technical paragraphs.", "Δ, Σ, Π, Φ, Ψ, and Ω"),
     ]
@@ -587,9 +587,10 @@ def build_eval_windows_for_tokenizer(
                 pids = pids[-max_p:]
                 pbl = pbl[-max_p:]
                 pna = pna[-max_p:]
-            # Explicit group tag override: ensure every token of an ASCII target is tagged ASCII
-            # and non-ASCII queries' non-ASCII UTF-8 tokens carry exact `tna` from C11 tokenizer!
+            # Carry the query's group ("ascii" vs "non_ascii") explicitly so the entire target
+            # answer span is aggregated identically across raw_bpe_v1 and uc8b_scalar_bpe_v2.
             wins.append({
+                "group": queries[i]["group"],
                 "prompt_ids": pids,
                 "prompt_blens": pbl,
                 "prompt_nas": pna,
@@ -1312,6 +1313,15 @@ def main() -> None:
                 f"non-ASCII BPB: {res_conds['shuffled_lookup']['non_ascii']['exact_bpb']:.3f} -> "
                 f"{res_conds['exact_lookup']['non_ascii']['exact_bpb']:.3f})"
             )
+
+        # Verify identical query-group UTF-8 byte denominators across raw_bpe_v1 and uc8b_scalar_bpe_v2
+        ref_ex = rag_by_ckpt[ALL_CKPT_ORDER[0]]["conditions"]["exact_lookup"]
+        for ck in ALL_CKPT_ORDER:
+            for cond in ("no_lookup", "exact_lookup", "shuffled_lookup"):
+                c_ev = rag_by_ckpt[ck]["conditions"][cond]
+                assert c_ev["exact_bytes"] == ref_ex["exact_bytes"], f"Total byte mismatch on {ck}/{cond}"
+                assert c_ev["ascii"]["exact_bytes"] == ref_ex["ascii"]["exact_bytes"], f"ASCII byte mismatch on {ck}/{cond}"
+                assert c_ev["non_ascii"]["exact_bytes"] == ref_ex["non_ascii"]["exact_bytes"], f"non-ASCII byte mismatch on {ck}/{cond}"
 
         print("[Stage 2] Running 16-fact fixed-weight update (H1 -> H2) + 12-query revocation abstention...")
         fact_suite = run_fact_update_and_revocation_suite(eng_bin, tmp, ALL_CKPT_ORDER)

@@ -43,6 +43,24 @@ static double now_s(void) {
 }
 
 static double peak_rss_mib(void) {
+    /* On Linux, ru_maxrss inherits the launching parent's high-water mark across execve().
+     * /proc/self/status VmHWM is reset by the kernel on exec and reports true post-exec peak RSS. */
+    FILE *sf = fopen("/proc/self/status", "r");
+    if (sf) {
+        char line[256];
+        double hwm_mib = -1.0;
+        while (fgets(line, sizeof(line), sf)) {
+            if (strncmp(line, "VmHWM:", 6u) == 0) {
+                unsigned long kb = 0;
+                if (sscanf(line + 6, "%lu", &kb) == 1) {
+                    hwm_mib = (double)kb / 1024.0;
+                }
+                break;
+            }
+        }
+        fclose(sf);
+        if (hwm_mib >= 0.0) return hwm_mib;
+    }
     struct rusage ru;
     if (getrusage(RUSAGE_SELF, &ru) == 0) return (double)ru.ru_maxrss / 1024.0;
     return 0.0;
@@ -2437,16 +2455,17 @@ static int run_verify_slm6(const slm_model *m, const uint16_t *val_toks, size_t 
 
 /* ============================================================================
  * Mode 6: --mode eval-windows (Track 1 Frozen-Checkpoint Exact-Byte RAG Eval)
- * Binary format (`TRK1` = 0x54524B31u):
+ * Binary format (`TRK2` = 0x54524B32u):
  *   Header: [magic, n_windows, max_seq_len, flags] (4 x uint32_t)
  *   Per window:
- *     [seq_len, score_start, score_end, hidden_pos] (4 x uint32_t)
+ *     [seq_len, score_start, score_end, hidden_pos, win_group] (5 x uint32_t)
+ *       win_group: 0 = ascii query group, 1 = non_ascii query group
  *     toks[seq_len]          (uint32_t)
  *     tgts[seq_len]          (uint32_t)
  *     tgt_bytes[seq_len]     (uint8_t, exact UTF-8 byte count of target token)
- *     tgt_non_ascii[seq_len] (uint8_t, 1 if target token contains any byte >= 0x80)
- * Computes FP64 exact-byte BPB, top-1/top-5 accuracy, separate ASCII vs non-ASCII
- * subgroups, per-window first-target rank/prob, and optional FP64 hidden dump for SLM-5.
+ * Computes FP64 exact-byte BPB, top-1/top-5 accuracy, query-group ASCII vs
+ * non-ASCII subgroups (identical UTF-8 target byte denominators across
+ * tokenizers), per-window first-target rank/prob, and optional FP64 hidden dump.
  * ============================================================================ */
 static int run_eval_windows(slm_model *m, const char *win_path, const char *hidden_out_path) {
     FILE *f = fopen(win_path, "rb");
@@ -2455,8 +2474,8 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
         return 1;
     }
     uint32_t hdr[4] = {0, 0, 0, 0};
-    if (fread(hdr, sizeof(uint32_t), 4u, f) != 4u || hdr[0] != 0x54524B31u || hdr[1] == 0u || hdr[2] == 0u) {
-        fprintf(stderr, "Invalid TRK1 header in %s\n", win_path);
+    if (fread(hdr, sizeof(uint32_t), 4u, f) != 4u || hdr[0] != 0x54524B32u || hdr[1] == 0u || hdr[2] == 0u) {
+        fprintf(stderr, "Invalid TRK2 header in %s\n", win_path);
         fclose(f);
         return 1;
     }
@@ -2468,7 +2487,6 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
     uint32_t *toks = (uint32_t *)malloc((size_t)max_T * sizeof(uint32_t));
     uint32_t *tgts = (uint32_t *)malloc((size_t)max_T * sizeof(uint32_t));
     uint8_t *tbytes = (uint8_t *)malloc((size_t)max_T);
-    uint8_t *tnon = (uint8_t *)malloc((size_t)max_T);
     double *h_dump = (hidden_out_path && hidden_out_path[0])
         ? (double *)calloc((size_t)n_win * d, sizeof(double))
         : NULL;
@@ -2481,6 +2499,7 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
         uint32_t top1_hits;
         uint32_t top5_hits;
         uint32_t first_rank;
+        uint32_t win_group;
         double first_prob;
     } win_stat;
     win_stat *wstats = (win_stat *)calloc(n_win, sizeof(win_stat));
@@ -2492,20 +2511,19 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
 
     double t0 = now_s();
     for (uint32_t w = 0; w < n_win; ++w) {
-        uint32_t wh[4] = {0, 0, 0, 0};
-        if (fread(wh, sizeof(uint32_t), 4u, f) != 4u) {
+        uint32_t wh[5] = {0, 0, 0, 0, 0};
+        if (fread(wh, sizeof(uint32_t), 5u, f) != 5u) {
             fprintf(stderr, "Truncated window header %u\n", w);
             fclose(f); return 1;
         }
-        uint32_t T = wh[0], s0 = wh[1], s1 = wh[2], hpos = wh[3];
+        uint32_t T = wh[0], s0 = wh[1], s1 = wh[2], hpos = wh[3], wgroup = wh[4];
         if (T == 0u || T > max_T || s0 >= s1 || s1 > T || hpos >= T) {
             fprintf(stderr, "Invalid window bounds %u: T=%u s=[%u,%u) h=%u\n", w, T, s0, s1, hpos);
             fclose(f); return 1;
         }
         if (fread(toks, sizeof(uint32_t), T, f) != T ||
             fread(tgts, sizeof(uint32_t), T, f) != T ||
-            fread(tbytes, 1u, T, f) != T ||
-            fread(tnon, 1u, T, f) != T) {
+            fread(tbytes, 1u, T, f) != T) {
             fprintf(stderr, "Truncated window payload %u\n", w);
             fclose(f); return 1;
         }
@@ -2524,6 +2542,8 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
 
         win_stat *ws = &wstats[w];
         ws->prompt_toks = s0;
+        ws->win_group = (wgroup != 0u) ? 1u : 0u;
+        int win_is_na = (ws->win_group != 0u);
         tot_prompt += (uint64_t)s0;
         for (uint32_t t = s0; t < s1; ++t) {
             const float *row = logits + (size_t)t * V;
@@ -2541,7 +2561,6 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
             }
             uint32_t rank = higher + 1u;
             uint32_t tb = (uint32_t)tbytes[t];
-            int is_na = (tnon[t] != 0u);
 
             ws->nll_sum += nll;
             ws->exact_bytes += (uint64_t)tb;
@@ -2556,7 +2575,7 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
             tot_nll += nll; tot_bytes += (uint64_t)tb; tot_toks++;
             if (rank == 1u) tot_top1++;
             if (rank <= 5u) tot_top5++;
-            if (is_na) {
+            if (win_is_na) {
                 non_nll += nll; non_bytes += (uint64_t)tb; non_toks++;
                 if (rank == 1u) non_top1++;
                 if (rank <= 5u) non_top5++;
@@ -2618,16 +2637,17 @@ static int run_eval_windows(slm_model *m, const char *win_path, const char *hidd
         const win_stat *ws = &wstats[w];
         double wbpb = ws->exact_bytes ? (ws->nll_sum * inv_ln2) / (double)ws->exact_bytes : 0.0;
         double wnll = ws->scored_toks ? ws->nll_sum / (double)ws->scored_toks : 0.0;
-        printf("{\"w\":%u,\"prompt_toks\":%u,\"scored_toks\":%u,\"exact_bytes\":%llu,"
+        printf("{\"w\":%u,\"group\":\"%s\",\"prompt_toks\":%u,\"scored_toks\":%u,\"exact_bytes\":%llu,"
                "\"mean_nll\":%.6f,\"exact_bpb\":%.6f,\"top1_hits\":%u,\"top5_hits\":%u,"
                "\"first_rank\":%u,\"first_prob\":%.6e}%s",
-               w, ws->prompt_toks, ws->scored_toks, (unsigned long long)ws->exact_bytes,
+               w, ws->win_group ? "non_ascii" : "ascii",
+               ws->prompt_toks, ws->scored_toks, (unsigned long long)ws->exact_bytes,
                wnll, wbpb, ws->top1_hits, ws->top5_hits, ws->first_rank, ws->first_prob,
                (w + 1u < n_win) ? "," : "");
     }
     printf("]\n}\n");
 
-    free(wstats); free(h_dump); free(tnon); free(tbytes); free(tgts); free(toks);
+    free(wstats); free(h_dump); free(tbytes); free(tgts); free(toks);
     free(logits); free_acts(ab, m->cfg.layers);
     return 0;
 }
@@ -2992,11 +3012,11 @@ int main(int argc, char **argv) {
         uint16_t *vh = vh_bin[0] ? load_u16_shard(vh_bin, &nh) : NULL;
 
         act_buf *ab_e = alloc_acts(&m, m.cfg.batch, m.cfg.seq_len);
-        eval_res eg = eval_shard(&m, vg, ng, m.cfg.batch, m.cfg.seq_len, 16u, bpt_g, ab_e);
-        eval_res et = eval_shard(&m, vt, nt, m.cfg.batch, m.cfg.seq_len, 10u, bpt_t, ab_e);
-        eval_res eu = eval_shard(&m, vu, nu, m.cfg.batch, m.cfg.seq_len, 12u, bpt_u, ab_e);
-        eval_res ed = eval_shard(&m, vd, nd, m.cfg.batch, m.cfg.seq_len, 10u, bpt_d, ab_e);
-        eval_res eh = eval_shard(&m, vh, nh, m.cfg.batch, m.cfg.seq_len, 10u, bpt_h, ab_e);
+        eval_res eg = eval_shard(&m, vg, ng, m.cfg.batch, m.cfg.seq_len, 12u, bpt_g, ab_e);
+        eval_res et = eval_shard(&m, vt, nt, m.cfg.batch, m.cfg.seq_len, 8u, bpt_t, ab_e);
+        eval_res eu = eval_shard(&m, vu, nu, m.cfg.batch, m.cfg.seq_len, 8u, bpt_u, ab_e);
+        eval_res ed = eval_shard(&m, vd, nd, m.cfg.batch, m.cfg.seq_len, 8u, bpt_d, ab_e);
+        eval_res eh = eval_shard(&m, vh, nh, m.cfg.batch, m.cfg.seq_len, 8u, bpt_h, ab_e);
         free_acts(ab_e, m.cfg.layers);
 
         double dc_c = 0.0, dc_asm = 0.0, dc_f16 = 0.0, dc_cos = 0.0, uc_us = 0.0;

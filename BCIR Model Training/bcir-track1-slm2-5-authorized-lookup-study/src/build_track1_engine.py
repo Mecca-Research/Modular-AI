@@ -430,14 +430,18 @@ def eval_windows_on_ckpt_path(
             f"got {got_sha}, expected {expected_sha256}"
         )
     max_T = 0
-    packed_wins: list[tuple[int, int, int, int, list[int], list[int], list[int], list[int]]] = []
+    packed_wins: list[tuple[int, int, int, int, int, list[int], list[int], list[int]]] = []
     for w in windows:
         pids = w["prompt_ids"]
         tids = w["target_ids"]
         tblens = w["target_blens"]
-        tnas = w["target_nas"]
         if len(pids) < 1 or len(tids) < 1:
             raise ValueError("Each eval window requires >= 1 prompt token and >= 1 target token")
+        grp = w.get("group")
+        if grp is not None:
+            wgroup = 1 if grp == "non_ascii" else 0
+        else:
+            wgroup = 1 if any(w.get("target_nas", ())) else 0
         seq_in = list(pids) + list(tids[:-1])
         T = len(seq_in)
         s0 = len(pids) - 1
@@ -445,24 +449,21 @@ def eval_windows_on_ckpt_path(
         hpos = s0
         tgts = [0] * T
         tbytes = [0] * T
-        tnon = [0] * T
         for k in range(len(tids)):
             tgts[s0 + k] = tids[k]
             tbytes[s0 + k] = tblens[k]
-            tnon[s0 + k] = tnas[k]
         max_T = max(max_T, T)
-        packed_wins.append((T, s0, s1, hpos, seq_in, tgts, tbytes, tnon))
+        packed_wins.append((T, s0, s1, hpos, wgroup, seq_in, tgts, tbytes))
 
     with tempfile.TemporaryDirectory(prefix="trk1_win_") as td:
         wbin = Path(td) / "windows.bin"
         with open(wbin, "wb") as f:
-            f.write(struct.pack("<4I", 0x54524B31, len(packed_wins), max_T, 0))
-            for T, s0, s1, hpos, seq_in, tgts, tbytes, tnon in packed_wins:
-                f.write(struct.pack("<4I", T, s0, s1, hpos))
+            f.write(struct.pack("<4I", 0x54524B32, len(packed_wins), max_T, 0))
+            for T, s0, s1, hpos, wgroup, seq_in, tgts, tbytes in packed_wins:
+                f.write(struct.pack("<5I", T, s0, s1, hpos, wgroup))
                 f.write(struct.pack(f"<{T}I", *seq_in))
                 f.write(struct.pack(f"<{T}I", *tgts))
                 f.write(bytes(tbytes))
-                f.write(bytes(tnon))
 
         cmd = [
             str(eng_bin),

@@ -59,6 +59,7 @@ from slm2_5_lookup_core import (  # noqa: E402
     decode_lookup_envelope,
     der_uc,
     embed_chunks,
+    embedding_set_commitment,
     encode_lookup_envelope,
     encode_unit_q15,
     execute_authorized_lookup,
@@ -528,6 +529,65 @@ def run_slm2_conformance(env: dict[str, Any]) -> dict[str, Any]:
         stale_head_refused = "generation:" in str(exc)
     assert stale_head_refused
 
+    # 5f-bis. Protected request with live_registry_head=None or spoofed old head & want_text=False
+    # MUST refuse BEFORE vector search (`generation`)!
+    missing_head_refused = False
+    try:
+        execute_authorized_lookup(
+            LookupRequest(
+                **{
+                    **base_req.__dict__,
+                    "source_admission": adm_admin_pre,
+                    "live_registry_head": None,
+                    "want_text": False,
+                }
+            ),
+            registry=reg,
+            catalog=cat,
+            fetch_at=40,
+        )
+    except bcir_plan.PlanError as exc:
+        missing_head_refused = "generation:" in str(exc)
+    assert missing_head_refused
+
+    spoofed_old_head_refused = False
+    try:
+        execute_authorized_lookup(
+            LookupRequest(
+                **{
+                    **base_req.__dict__,
+                    "source_admission": adm_admin_pre,
+                    "live_registry_head": head_live,
+                    "want_text": False,
+                }
+            ),
+            registry=reg,
+            catalog=cat,
+            fetch_at=40,
+        )
+    except bcir_plan.PlanError as exc:
+        spoofed_old_head_refused = "generation:" in str(exc)
+    assert spoofed_old_head_refused
+
+    missing_registry_refused = False
+    try:
+        execute_authorized_lookup(
+            LookupRequest(
+                **{
+                    **base_req.__dict__,
+                    "source_admission": adm_admin_post,
+                    "live_registry_head": h_post_revoke,
+                    "want_text": False,
+                }
+            ),
+            registry=None,
+            catalog=cat,
+            fetch_at=40,
+        )
+    except bcir_plan.PlanError as exc:
+        missing_registry_refused = "generation:" in str(exc)
+    assert missing_registry_refused
+
     # 5g. Direct unauthorized row fetch via Registry.fetch must raise
     corp_row_idx = cat.ids.index("doc_corp_01")
     unauth_fetch_refused = False
@@ -542,6 +602,9 @@ def run_slm2_conformance(env: dict[str, Any]) -> dict[str, Any]:
         "post_revoke_abstained": res_admin_post.abstained,
         "post_revoke_bytes_read": res_admin_post.spy.total_bytes_read,
         "stale_admission_refused_by_generation": stale_head_refused,
+        "missing_live_head_want_text_false_refused": missing_head_refused,
+        "spoofed_old_head_want_text_false_refused": spoofed_old_head_refused,
+        "missing_registry_protected_refused": missing_registry_refused,
         "unauthorized_row_fetch_refused": unauth_fetch_refused,
     }
 
@@ -877,6 +940,81 @@ def run_slm4_der_conformance(env: dict[str, Any]) -> dict[str, Any]:
             expected_set_sha="c" * 64,
         )
     )
+    # Two-space fusion DER LookupEnvelope: must bind BOTH spaces in order
+    prov_b = embed_chunks.LexicalHashProvider(dim=256)
+    cat_texts = [cat.fetch([i])[i]["text"] for i in range(cat.rows_total)]
+    vecs_b = prov_b.encode(cat_texts)
+    space_b = ShardedQ15Space.build_from_vectors(
+        space_name="lexical_256",
+        model=prov_b.name,
+        revision=prov_b.revision,
+        vectors=vecs_b,
+        ids=tuple(cat.ids),
+        corpus_digest=cat_sha,
+        generation=PINNED_UC8B["generation_id"],
+        stored_engine_columns=("uca_key",),
+    )
+    space_b_alt = ShardedQ15Space(
+        manifest=SpaceManifest(**{**space_b.manifest.__dict__, "digest": "9" * 64}),
+        ids=space_b.ids,
+        shards=space_b.shards,
+        shard_row_counts=space_b.shard_row_counts,
+    )
+    qb = QuerySpec("lexical_256", prov_b.name, prov_b.revision, 256, encode_unit_q15(prov_b, "DER canonical encoding"))
+    req_fusion = LookupRequest(
+        catalog_ids=tuple(cat.ids),
+        catalog_manifest_digest=cat_sha,
+        unicode_generation=PINNED_UC8B["generation_id"],
+        unicode_image_sha256=PINNED_UC8B["image_sha256"],
+        source_admission=adm_a,
+        live_registry_head=head_live,
+        protected=True,
+        spaces=(space, space_b),
+        queries=(qspec, qb),
+        top_k=2,
+        fusion="cascade",
+        cascade_b=2,
+    )
+    res_fusion = execute_authorized_lookup(req_fusion, registry=reg, catalog=cat, fetch_at=45)
+    fusion_commit = embedding_set_commitment((space, space_b))
+    verify_lookup_envelope_replay(
+        res_fusion.envelope_der,
+        expected_unicode_gen=PINNED_UC8B["generation_id"],
+        expected_unicode_image_sha=PINNED_UC8B["image_sha256"],
+        expected_registry_head=head_live,
+        expected_catalog_sha=cat_sha,
+        expected_set_sha=fusion_commit,
+    )
+    tamper_cases["fusion_swapped_second_space_refused"] = expect_fail(
+        lambda: verify_lookup_envelope_replay(
+            res_fusion.envelope_der,
+            expected_unicode_gen=PINNED_UC8B["generation_id"],
+            expected_unicode_image_sha=PINNED_UC8B["image_sha256"],
+            expected_registry_head=head_live,
+            expected_catalog_sha=cat_sha,
+            expected_set_sha=embedding_set_commitment((space, space_b_alt)),
+        )
+    )
+    tamper_cases["fusion_reversed_space_order_refused"] = expect_fail(
+        lambda: verify_lookup_envelope_replay(
+            res_fusion.envelope_der,
+            expected_unicode_gen=PINNED_UC8B["generation_id"],
+            expected_unicode_image_sha=PINNED_UC8B["image_sha256"],
+            expected_registry_head=head_live,
+            expected_catalog_sha=cat_sha,
+            expected_set_sha=embedding_set_commitment((space_b, space)),
+        )
+    )
+    tamper_cases["fusion_single_first_space_pin_refused"] = expect_fail(
+        lambda: verify_lookup_envelope_replay(
+            res_fusion.envelope_der,
+            expected_unicode_gen=PINNED_UC8B["generation_id"],
+            expected_unicode_image_sha=PINNED_UC8B["image_sha256"],
+            expected_registry_head=head_live,
+            expected_catalog_sha=cat_sha,
+            expected_set_sha=space.manifest.digest,
+        )
+    )
     assert all(tamper_cases.values())
 
     return {
@@ -885,6 +1023,8 @@ def run_slm4_der_conformance(env: dict[str, Any]) -> dict[str, Any]:
         "existing_unicode_records_decoded": len(uc_recs),
         "envelope_der_bytes": len(res1.envelope_der),
         "envelope_sha256": res1.envelope_sha256,
+        "fusion_envelope_der_bytes": len(res_fusion.envelope_der),
+        "fusion_embedding_set_commitment": fusion_commit,
         "byte_identical_replay": res1.envelope_der == res2.envelope_der,
         "ber_rejected_by_strict_der": der_rejected_ber,
         "ber_canonicalized_to_exact_der": re_der == res1.envelope_der,
@@ -1137,7 +1277,7 @@ def main() -> None:
         f"cheap-illegal q8 refused\n"
         f"  SLM-3: 65535..131073 bit-identical (N=131073 speedup={slm3['boundary_tests'][-1]['dense_speedup_x']}x), "
         f"cascade(8) & sum(1024/1025) exact\n"
-        f"  SLM-4: DER {slm4['envelope_der_bytes']}B, 7/7 tamper refused, BER->DER canonicalized\n"
+        f"  SLM-4: DER {slm4['envelope_der_bytes']}B, {len(slm4['tamper_attacks_refused'])}/{len(slm4['tamper_attacks_refused'])} tamper refused, BER->DER canonicalized\n"
         f"  SLM-5: max_abs_fp64_err={slm5['max_abs_fp64_err']:.3e}, Q15={slm5['q15_exact_elements']}/{slm5['q15_total_elements']} exact\n"
         f"  Unicode reversible spans on BCIR docs ({unicode_audit['bcir_docs_reversible_span_audit']['files_scanned']} files): "
         f"reversible drop=0.0% vs strict-drop={unicode_audit['bcir_docs_reversible_span_audit']['strict_drop_policy_loss_pct']}%"

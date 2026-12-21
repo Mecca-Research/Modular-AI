@@ -140,20 +140,22 @@ def make_fig1(s1: dict[str, Any]) -> None:
             ax2.text(rect.get_x() + rect.get_width() / 2.0, h + 1.4, f"{h:.1f}k", ha="center", va="bottom", fontsize=8)
     for i in range(3):
         ax2.text(x2[i] + w2, 1.4, "0", ha="center", va="bottom", fontsize=8, fontweight="bold", color=COLORS["coral"])
-    ax2.set_ylim(0, max(comp_vals) * 1.50)
+    ax2.set_ylim(0, max(comp_vals) * 1.54)
     ax2.set_xticks(x2)
     ax2.set_xticklabels(pnames)
     ax2.set_ylabel("Coupled CostVector Axis Value (×10³)")
     ax2.set_title("SLM-2 Theta Coupling & Legality Invariance")
-    ax2.legend(loc="upper right", frameon=True, framealpha=0.92)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.6)
+    s1_slm4 = s1["slm4_der_lookup_envelope"]
+    n_tamp = len(s1_slm4["tamper_attacks_refused"])
     ax2.text(
-        0.02, 0.78,
-        "Legality: cool == hot == mem_bound (exact)\n"
+        0.02, 0.74,
+        "Legality: cool == hot == mem_bound\n"
         "6/6 isolated rules refused (0 B read)\n"
-        "Cheap illegal q8 refused under protected=True\n"
-        "SLM-4 DER (1,273 B): 7/7 tamper refused",
-        transform=ax2.transAxes, fontsize=7.5,
-        bbox={"boxstyle": "round,pad=0.33", "fc": "#F0FDF4", "ec": "#86EFAC"},
+        "Illegal q8 + missing head refused\n"
+        f"DER {s1_slm4['envelope_der_bytes']:,}B / 2-sp {s1_slm4['fusion_envelope_der_bytes']:,}B: {n_tamp}/{n_tamp} tamper",
+        transform=ax2.transAxes, fontsize=7.2,
+        bbox={"boxstyle": "round,pad=0.30", "fc": "#F0FDF4", "ec": "#86EFAC"},
     )
 
     fig.tight_layout()
@@ -196,21 +198,25 @@ def make_fig2(s1: dict[str, Any], s2a: dict[str, Any], s2b: dict[str, Any]) -> N
     ax1.set_ylabel("Corpus Byte Loss (%)")
     ax1.set_title("Reversible Unsupported-Span Coverage vs Strict Filtering")
     ax1.legend(loc="upper right", frameon=True, framealpha=0.92)
+    ms = u_bcir["missing_by_script"]
     ax1.text(
-        0.02, 0.74,
+        0.02, 0.72,
         f"BCIR docs: only {u_bcir['unsupported_scalars']} non-Latin scalars\n"
-        f"(311 Greek, 90 Math, 24 Arabic, 24 Other, 1 Emoji)\n"
-        f"triggered {u_bcir['strict_drop_policy_dropped_paragraphs']} dropped paras ({u_bcir['strict_drop_policy_dropped_bytes']/1e6:.2f} MB)!\n"
+        f"({ms.get('Greek', 0)} Greek, {ms.get('Common_Math_Symbol', 0)} Math, "
+        f"{ms.get('Arabic', 0)} Arabic, {ms.get('Other', 0)} Other, {ms.get('Emoji_Symbol', 0)} Emoji)\n"
+        f"triggered {u_bcir['strict_drop_policy_dropped_paragraphs']} dropped paras "
+        f"({u_bcir['strict_drop_policy_dropped_bytes']/1e6:.2f} MB)!\n"
         f"Reversible spans: 100% byte-exact round-trip.",
         transform=ax1.transAxes, fontsize=7.5,
         bbox={"boxstyle": "round,pad=0.33", "fc": "#FFFBEB", "ec": "#FCD34D"},
     )
 
-    # Right: Non-ASCII RAG exact-byte BPB (Stage 2A Pre vs Stage 2B Post across all 6 R1 topologies)
+    # Right: Non-ASCII query-group exact-byte BPB (Stage 2A Pre vs Stage 2B Post across all 6 R1 topologies)
     arms = ["R1-OPT-B1", "R1-OPT-H1", "R1-SLM-V2-NoFeat", "R1-SLM-UC-Shuf", "R1-SLM-UC", "R1-HYBRID-H1-UC"]
     short = ["OPT-B1\n(raw)", "OPT-H1\n(raw)", "V2-NoFeat\n(uc8b)", "UC-Shuf\n(shuf)", "SLM-UC\n(true)", "HYB-UC\n(true)"]
     pre_na = [s2a["cross_topology_rag"][a]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"] for a in arms]
     post_na = [s2b["arms"][a]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"] for a in arms]
+    na_bytes = s2b["arms"]["R1-SLM-UC"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bytes"]
 
     x2 = np.arange(len(arms))
     w2 = 0.36
@@ -221,22 +227,23 @@ def make_fig2(s1: dict[str, Any], s2a: dict[str, Any], s2b: dict[str, Any]) -> N
         label="Stage 2B: Post-Cont (+102.4K, exact_lookup)",
     )
     for rect, val in zip(bars_post, post_na):
-        ax2.text(rect.get_x() + rect.get_width() / 2.0, val + 0.18, f"{val:.2f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
-    ax2.set_ylim(0, 16.5)
+        ax2.text(rect.get_x() + rect.get_width() / 2.0, val + 0.12, f"{val:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+    top_bar = max(max(pre_na), max(post_na))
+    ax2.set_ylim(0, top_bar * 1.44)
     ax2.set_xticks(x2)
     ax2.set_xticklabels(short)
-    ax2.set_ylabel("Unseen Non-ASCII Target Exact-Byte BPB (↓ better)")
-    ax2.set_title("Unseen Non-ASCII RAG Subgroup: Causal UC-8b Feature Gain")
-    ax2.legend(loc="upper right", frameon=True, framealpha=0.92)
-    ax2.annotate(
-        "SLM-UC (7.71) beats UC-Shuf (8.09) by -0.38 BPB\n& OPT-B1 (8.37) by -0.66 BPB (causal UC-8b gain)",
-        xy=(4 + w2 / 2, post_na[4] + 0.65),
-        xytext=(0.15, 13.7),
-        fontsize=7.5,
-        fontweight="bold",
-        color=COLORS["navy"],
+    ax2.set_ylabel(f"24 Non-ASCII Queries Exact-Byte BPB ({na_bytes} B, ↓ better)")
+    ax2.set_title("Unseen Non-ASCII Query Group: Causal UC-8b Feature Gain")
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.5)
+    d_hyb_shuf = post_na[5] - post_na[3]
+    d_uc_shuf = post_na[4] - post_na[3]
+    ax2.text(
+        0.02, 0.77,
+        f"Matched {na_bytes} B denominator (raw_v1 == uc_v2)\n"
+        f"HYB-UC ({post_na[5]:.3f}) & SLM-UC ({post_na[4]:.3f}) beat\n"
+        f"UC-Shuf ({post_na[3]:.3f}) by {d_hyb_shuf:+.3f} / {d_uc_shuf:+.3f} BPB",
+        transform=ax2.transAxes, fontsize=7.4, fontweight="bold", color=COLORS["navy"],
         bbox={"boxstyle": "round,pad=0.30", "fc": "#ECFEFF", "ec": COLORS["teal"]},
-        arrowprops={"arrowstyle": "->", "lw": 1.0, "color": COLORS["teal"], "connectionstyle": "arc3,rad=-0.12"},
     )
 
     fig.tight_layout()
@@ -299,9 +306,10 @@ def make_fig3(s2a: dict[str, Any], s2b: dict[str, Any]) -> None:
     ax2.set_ylabel("Unseen 48-Query RAG Exact-Byte BPB (↓ better)")
     ax2.set_title("Stage 2B: Post-Continuation (+102.4K Disjoint Tokens, Pre-Prealign)")
     ax2.legend(loc="lower left", frameon=True, framealpha=0.92)
+    best_i = int(np.argmin(ex6))
     ax2.text(
         0.02, 0.88,
-        "Annotations = ΔBPB(exact − shuffled); HYB-UC hits lowest overall 3.999 BPB",
+        f"Annotations = ΔBPB(exact − shuffled); {lbl6[best_i]} hits lowest overall {ex6[best_i]:.3f} BPB",
         transform=ax2.transAxes, fontsize=7.6,
         bbox={"boxstyle": "round,pad=0.25", "fc": "#F8FAFC", "ec": "#CBD5E1"},
     )
@@ -530,19 +538,28 @@ def make_fig6(s2a: dict[str, Any], s2b: dict[str, Any]) -> None:
         s=78, marker="D", color=COLORS["teal"], edgecolor=COLORS["navy"], linewidth=0.8,
         label="Stage 2B: Post-Cont R1 (+102.4K)",
     )
-    # Clean non-overlapping labels for key frontier points
-    ann_map = {
-        ("2B", "R1-HYBRID-H1-UC"): (3.16, 3.999, (7.0, 3.97), "R1-HYB-UC-RAG\n(3.16 MiB, 3.999 BPB)"),
-        ("2B", "R1-OPT-H1"): (3.16, 4.092, (7.5, 4.13), "R1-OPT-H1-RAG\n(3.16 MiB, 4.092 BPB)"),
-        ("2B", "R1-SLM-UC"): (24.0, 4.041, (26.5, 4.02), "R1-SLM-UC-RAG\n(24.0 MiB, 4.041)"),
-        ("2B", "R1-OPT-B1"): (24.0, 4.039, (26.5, 4.11), "R1-OPT-B1-RAG\n(24.0 MiB, 4.039)"),
-        ("2A", "R1-HYBRID-H1-UC"): (3.16, 4.436, (7.5, 4.41), "R1-HYB-UC (2A)\n(3.16 MiB, 4.436)"),
-        ("2A", "R2-HYBRID-H1-UC"): (5.26, 4.630, (9.0, 4.65), "R2-HYB-UC (2A)\n(5.26 MiB, 4.630)"),
-        ("2A", "R2-SLM-UC"): (40.0, 4.499, (27.5, 4.55), "R2-SLM-UC (2A)\n(40.0 MiB, 4.499)"),
-    }
-    for (_, _), (px, py, (tx, ty), txt) in ann_map.items():
+    # Clean non-overlapping labels computed dynamically from verified JSONs
+    def _pt2b(k: str) -> tuple[float, float]:
+        c = s2b["arms"][k]["rag_48q"]["conditions"]["exact_lookup"]
+        return c["state_bytes_4k"] / (1024.0 * 1024.0), c["exact_bpb"]
+
+    def _pt2a(k: str) -> tuple[float, float]:
+        c = s2a["cross_topology_rag"][k]["conditions"]["exact_lookup"]
+        return c["state_bytes_4k"] / (1024.0 * 1024.0), c["exact_bpb"]
+
+    ann_specs = [
+        (*_pt2b("R1-HYBRID-H1-UC"), (7.0, 3.95), "R1-HYB-UC-RAG"),
+        (*_pt2b("R1-OPT-H1"), (7.5, 4.12), "R1-OPT-H1-RAG"),
+        (*_pt2b("R1-SLM-UC"), (26.5, 4.01), "R1-SLM-UC-RAG"),
+        (*_pt2b("R1-OPT-B1"), (26.5, 4.10), "R1-OPT-B1-RAG"),
+        (*_pt2a("R1-HYBRID-H1-UC"), (7.5, 4.40), "R1-HYB-UC (2A)"),
+        (*_pt2a("R2-HYBRID-H1-UC"), (9.0, 4.65), "R2-HYB-UC (2A)"),
+        (*_pt2a("R2-SLM-UC"), (27.5, 4.55), "R2-SLM-UC (2A)"),
+    ]
+    for px, py, (tx, ty), name in ann_specs:
         ax2.annotate(
-            txt, xy=(px, py), xytext=(tx, ty), fontsize=7.4,
+            f"{name}\n({px:.2f} MiB, {py:.3f} BPB)",
+            xy=(px, py), xytext=(tx, ty), fontsize=7.3,
             arrowprops={"arrowstyle": "->", "lw": 0.8, "color": COLORS["slate"]},
         )
     ax2.set_xlim(0, 44.5)
@@ -575,6 +592,22 @@ def write_readme(
     rev = s2a["fact_update_and_revocation"]["revocation_abstention"]
     slm5_pre = s2a["slm5_unicode_table_lookup"]
     slm5_post = s2b["slm5_post_cont_opt_b1"]
+    n_tamp = len(s1_slm4["tamper_attacks_refused"])
+    b_ms = bcir_sp["missing_by_script"]
+    b_script_str = ", ".join(
+        f"`{b_ms[k]}` {k.replace('Common_Math_Symbol', 'Math').replace('Emoji_Symbol', 'Emoji')}"
+        for k in sorted(b_ms, key=lambda x: (-b_ms[x], x))
+    )
+    na_hyb = s2b["arms"]["R1-HYBRID-H1-UC"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"]
+    na_uc = s2b["arms"]["R1-SLM-UC"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"]
+    na_shuf = s2b["arms"]["R1-SLM-UC-Shuf"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"]
+    na_v2 = s2b["arms"]["R1-SLM-V2-NoFeat"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"]
+    na_b1 = s2b["arms"]["R1-OPT-B1"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"]
+    na_h1 = s2b["arms"]["R1-OPT-H1"]["rag_48q"]["conditions"]["exact_lookup"]["non_ascii"]["exact_bpb"]
+    ref_ex = s2b["arms"]["R1-SLM-UC"]["rag_48q"]["conditions"]["exact_lookup"]
+    tot_b = ref_ex["exact_bytes"]
+    asc_b = ref_ex["ascii"]["exact_bytes"]
+    non_b = ref_ex["non_ascii"]["exact_bytes"]
 
     lines: list[str] = [
         "# BCIR Track 1 Study: Source-Authorized Priced Lookup (SLM-2..SLM-5) With Verified Unicode Fallback, Transfer Topologies, and Counterfactual Controls",
@@ -598,17 +631,17 @@ def write_readme(
         "## 2. Executive Findings (Data-Plane Pass vs Honest Model-Side Exit Gate)",
         "",
         "1. **SLM-2..SLM-5 Data Plane & Policy Enforcement — 100% PASS (Stage 1 & Stage 2A):**",
-        f"   - **SLM-2:** All 6 appended legality rules (`{', '.join(s1_slm2['appended_rules'])}`) trip in isolation with **`0` unauthorized bytes read**; `Theta.cool() == Theta.hot() == Theta.mem_bound()` legality is bit-identical; all 4 unmodeled axes (`fabric`, `sync`, `reliability`, `security`) remain strictly `0`; a synthetic 1,000× cheaper illegal `q8` plan is refused under `protected=True`.",
+        f"   - **SLM-2:** All 6 appended legality rules (`{', '.join(s1_slm2['appended_rules'])}`) trip in isolation with **`0` unauthorized bytes read**; `Theta.cool() == Theta.hot() == Theta.mem_bound()` legality is bit-identical; all 4 unmodeled axes (`fabric`, `sync`, `reliability`, `security`) remain strictly `0`; a synthetic 1,000× cheaper illegal `q8` plan is refused under `protected=True`; and protected requests missing `live_registry_head` or presenting a stale/spoofed head are refused under `generation` before any vector search even when `want_text=False`.",
         f"   - **SLM-3:** Sharded C11 `bcir_ai_q15_topk` matches exact `uint64` Python reference **100% bit-identically** across `N ∈ {{65,535, 65,536, 65,537, 131,073}}` (`1..3` shards), delivering **`{s1_slm3['boundary_tests'][1]['dense_speedup_x']:.2f}×`** (`65,536`) and **`{s1_slm3['boundary_tests'][3]['dense_speedup_x']:.2f}×`** (`131,073`) speedups on Haswell-EP, plus exact `cascade(8)` on 2 shards and `sum` at `|E|=1024` (legal) vs `|E|=1025` (native refused by `fanout`).",
-        f"   - **SLM-4:** Canonical DER `LookupEnvelope` (`{s1_slm4['envelope_der_bytes']} B`) extends `BCIR-Unicode` (`OID {s1_slm4['module_oid']}`, decoding all `{s1_slm4['existing_unicode_records_decoded']}` existing UC-8a records alongside envelopes), replays byte-identically, canonicalizes non-minimal BER→DER (Laws A1–A5), and refuses **`7/7`** tamper/pin-substitution attacks.",
+        f"   - **SLM-4:** Canonical DER `LookupEnvelope` (`{s1_slm4['envelope_der_bytes']} B` single-space; `{s1_slm4['fusion_envelope_der_bytes']} B` two-space `cascade` binding an ordered commitment to both spaces) extends `BCIR-Unicode` (`OID {s1_slm4['module_oid']}`, decoding all `{s1_slm4['existing_unicode_records_decoded']}` existing UC-8a records alongside envelopes), replays byte-identically, canonicalizes non-minimal BER→DER (Laws A1–A5), and refuses **`{n_tamp}/{n_tamp}`** tamper/pin-substitution attacks (including swapped second space and reversed space order).",
         f"   - **SLM-5:** Real frozen `R1-OPT-B1` hidden states (`d=192`) projected via C11 `bcir_ai_q8_rows_dot_f64` (`512×192`, `group_size=64`) achieve **`max_abs_fp64_err = {s1_slm5['max_abs_fp64_err']:.3e}`** and **`100%` bit-identical Q15 query codes** (`4,096/4,096` in Stage 1; `12,288/12,288` on `2,285`-record `UNICODE_TABLE`).",
         f"   - **Real `sources.Registry` RAG Authorization:** Across a 120-row BCIR Catalog (`96` live authorized + `16` enterprise restricted + `8` stale), decoupled retrieval hits **`Recall@1 = {ret['recall_at_1']*100:.1f}%`**, **`Recall@3 = {ret['recall_at_3']*100:.1f}%`**, **`MRR@3 = {ret['mrr_at_3']:.4f}`**, **`{ret['unauthorized_hits']}` unauthorized hits**, **`{rev['unauthorized_bytes_read']}` unauthorized bytes read**, **`{rev['explicit_abstentions']}/{rev['queries_tested']}` (`100%`) explicit abstentions** after revocation, and **`{rev['stale_h2_admissions_refused_by_generation']}/4`** stale-head refusals at `mean = {ret['mean_lookup_ms_per_query']:.2f} ms/query`.",
         "",
-        "2. **Reversible Unsupported-Span Coverage Beats Strict Latin Dropping (`0.0%` vs `18.38%` Corpus Loss):**",
-        f"   - Across all **{bcir_sp['files_scanned']} BCIR `docs/**/*.md` files** (`{bcir_sp['norm_bytes']:,}` NFC+LF bytes, `{bcir_sp['paragraphs_total']:,}` paragraphs), only **`{bcir_sp['unsupported_scalars']}` scalars** (`0.0077%` — `311` Greek, `90` Math, `24` Arabic, `24` Other, `1` Emoji) lie outside UC-8a's `2,285` DER Latin records, yet strict Latin-only paragraph dropping discards **`{bcir_sp['strict_drop_policy_dropped_paragraphs']}` paragraphs (`{bcir_sp['strict_drop_policy_dropped_bytes']:,}` bytes = `{bcir_sp['strict_drop_policy_loss_pct']:.2f}%`)**. On **{gpt_sp['files_scanned']} `GPT Data` `.md` files**, strict dropping loses **`{gpt_sp['strict_drop_policy_loss_pct']:.2f}%`** (`{gpt_sp['strict_drop_policy_dropped_paragraphs']}` paragraphs). BCIR's reversible unsupported-span coverage preserves **`100.00%` (`0` drops)** with byte-exact reconstruction.",
+        f"2. **Reversible Unsupported-Span Coverage Beats Strict Latin Dropping (`0.0%` vs `{bcir_sp['strict_drop_policy_loss_pct']:.2f}%` Corpus Loss):**",
+        f"   - Across **{bcir_sp['files_scanned']} BCIR `docs/**/*.md` files** (`{bcir_sp['norm_bytes']:,}` NFC+LF bytes, `{bcir_sp['paragraphs_total']:,}` paragraphs), only **`{bcir_sp['unsupported_scalars']}` scalars** (`{100.0*bcir_sp['unsupported_scalars']/max(1,bcir_sp['supported_scalars']+bcir_sp['unsupported_scalars']):.4f}%` — {b_script_str}) lie outside UC-8a's `2,285` DER Latin records, yet strict Latin-only paragraph dropping discards **`{bcir_sp['strict_drop_policy_dropped_paragraphs']}` paragraphs (`{bcir_sp['strict_drop_policy_dropped_bytes']:,}` bytes = `{bcir_sp['strict_drop_policy_loss_pct']:.2f}%`)**. On **{gpt_sp['files_scanned']} `GPT Data` `.md` files**, strict dropping loses **`{gpt_sp['strict_drop_policy_loss_pct']:.2f}%`** (`{gpt_sp['strict_drop_policy_dropped_paragraphs']}` paragraphs). BCIR's reversible unsupported-span coverage preserves **`100.00%` (`0` drops)** with byte-exact reconstruction.",
         "",
-        "3. **Causal Non-ASCII Unicode Feature Advantage Confirmed Under Matched Live Fallback (`Stage 2B`):**",
-        f"   - On the 24 unseen non-ASCII RAG targets (Latin diacritics + Greek + math) after matched `+102.4K`-token continuation, **`R1-SLM-UC` (`{s2b['arms']['R1-SLM-UC']['rag_48q']['conditions']['exact_lookup']['non_ascii']['exact_bpb']:.3f} BPB`)** and **`R1-HYBRID-H1-UC` (`{s2b['arms']['R1-HYBRID-H1-UC']['rag_48q']['conditions']['exact_lookup']['non_ascii']['exact_bpb']:.3f} BPB`, overall best `{s2b['arms']['R1-HYBRID-H1-UC']['rag_48q']['conditions']['exact_lookup']['exact_bpb']:.3f} BPB`)** outperform `R1-OPT-B1` (`{s2b['arms']['R1-OPT-B1']['rag_48q']['conditions']['exact_lookup']['non_ascii']['exact_bpb']:.3f}`), `R1-OPT-H1` (`{s2b['arms']['R1-OPT-H1']['rag_48q']['conditions']['exact_lookup']['non_ascii']['exact_bpb']:.3f}`), `R1-SLM-V2-NoFeat` (`{s2b['arms']['R1-SLM-V2-NoFeat']['rag_48q']['conditions']['exact_lookup']['non_ascii']['exact_bpb']:.3f}`), and the matched permuted live-fallback control **`R1-SLM-UC-Shuf` (`{s2b['arms']['R1-SLM-UC-Shuf']['rag_48q']['conditions']['exact_lookup']['non_ascii']['exact_bpb']:.3f} BPB`, `-0.378 BPB` causal UC-8b gain)**.",
+        "3. **Causal Non-ASCII Unicode Feature Advantage Confirmed Under Identical Query-Group Byte Denominators (`Stage 2B`):**",
+        f"   - Scoring the complete target answers of all 24 ASCII queries (`{asc_b:,} B`) and 24 non-ASCII queries (`{non_b:,} B`, total `{tot_b:,} B` verified bit-identical across both `raw_bpe_v1` and `uc8b_scalar_bpe_v2`) after matched `+102.4K`-token continuation, **`R1-HYBRID-H1-UC-RAG` (`{na_hyb:.3f} BPB` non-ASCII, `{s2b['arms']['R1-HYBRID-H1-UC']['rag_48q']['conditions']['exact_lookup']['exact_bpb']:.3f} BPB` overall best at `3.16 MiB` 4K state)** and **`R1-SLM-UC-RAG` (`{na_uc:.3f} BPB`)** outperform `R1-OPT-B1-RAG` (`{na_b1:.3f}`), `R1-OPT-H1-RAG` (`{na_h1:.3f}`), `R1-SLM-V2-NoFeat-RAG` (`{na_v2:.3f}`), and the matched permuted live-fallback control **`R1-SLM-UC-Shuf-RAG` (`{na_shuf:.3f} BPB`, `{na_hyb - na_shuf:+.3f}` / `{na_uc - na_shuf:+.3f} BPB` causal UC-8b gain)**.",
         "",
         "4. **Honest Negative Result & Mandatory Control Proof — Why Fixed-Weight Fact Flipping Has NOT Yet Passed:**",
         "   - On all 9 frozen PR #243 checkpoints (Stage 2A, `160–240` LM steps), naive `no_lookup → exact_lookup` showed an apparent `-0.055 BPB` fact gain on `R1-OPT-B1`, **which our length-matched `shuffled_lookup` and counterfactual `H1-vs-H2` controls exposed as a pure prompt-length/format artifact (`Δ(exact vs shuffled) = -0.000 BPB`, `copy_shift = -0.001 BPB`, `0–1/16` fixed-weight flips)**.",
@@ -665,11 +698,11 @@ def write_readme(
         "",
         "---",
         "",
-        "## 5. Balanced 6-Order Uncontended Latency Replay & Isolated Peak RSS",
+        "## 5. Balanced 6-Order Uncontended Latency Replay & Isolated Post-Exec Peak RSS (`VmHWM`)",
         "",
-        f"Decoupled SLM-2..4 lookup overhead across 48 queries: **`{ret['mean_lookup_ms_per_query']:.3f} ms/query`** (`{ret['mean_admit_ms']:.3f} ms` `Registry.admit` + `{ret['mean_exec_ms']:.3f} ms` SLM-2/3 Q15 + `Registry.fetch` + `{ret['mean_der_verify_ms']:.3f} ms` canonical DER verify).",
+        f"Decoupled SLM-2..4 lookup overhead across 48 queries: **`{ret['mean_lookup_ms_per_query']:.3f} ms/query`** (`{ret['mean_admit_ms']:.3f} ms` `Registry.admit` + `{ret['mean_exec_ms']:.3f} ms` SLM-2/3 Q15 + `Registry.fetch` + `{ret['mean_der_verify_ms']:.3f} ms` canonical DER verify). Peak memory is read from Linux `/proc/self/status` `VmHWM` inside each child C11 process (reset on `execve()`, avoiding inherited parent Python RSS).",
         "",
-        "| Checkpoint | `no_lookup` (ms/q) | `exact_lookup` (ms/q) | `shuffled` (ms/q) | Total End-to-End `exact` (ms/q) | Isolated Peak RSS (MiB) |",
+        "| Checkpoint | `no_lookup` (ms/q) | `exact_lookup` (ms/q) | `shuffled` (ms/q) | Total End-to-End `exact` (ms/q) | Post-Exec `VmHWM` RSS (MiB) |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for ck, lv in s2a["balanced_6_order_latency_replay"].items():
