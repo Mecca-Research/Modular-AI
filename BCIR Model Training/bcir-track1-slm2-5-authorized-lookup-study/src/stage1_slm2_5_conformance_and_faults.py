@@ -503,7 +503,55 @@ def run_slm2_conformance(env: dict[str, Any]) -> dict[str, Any]:
     # 5d. expired at t=125 (retain_for=100 -> expired at 120+)
     dec_exp = reg.decide(org=org, source="web_snap", object="obj_web", user="agent_a", purpose="retrieve", at=125)
     assert dec_exp["reason"] == "expired"
-    lifecycle["expired_web_snap"] = {"reason": dec_exp["reason"]}
+
+    # Reusing t=30 admission at t=75 (stale) or t=125 (expired) with UNCHANGED registry head
+    # and want_text=False MUST refuse BEFORE vector search (`generation`)!
+    stale_clock_refused = False
+    try:
+        execute_authorized_lookup(
+            LookupRequest(**{**base_req.__dict__, "want_text": False}),
+            registry=reg,
+            catalog=cat,
+            fetch_at=75,
+        )
+    except bcir_plan.PlanError as exc:
+        stale_clock_refused = "generation:" in str(exc)
+    assert stale_clock_refused
+
+    expired_clock_refused = False
+    try:
+        execute_authorized_lookup(
+            LookupRequest(**{**base_req.__dict__, "want_text": False}),
+            registry=reg,
+            catalog=cat,
+            fetch_at=125,
+        )
+    except bcir_plan.PlanError as exc:
+        expired_clock_refused = "generation:" in str(exc)
+    assert expired_clock_refused
+
+    forged_adm = bcir_sources.Admission(
+        adm_a.generation, adm_a.catalog, adm_a.org, adm_a.user, adm_a.purpose, adm_a.at, adm_a.terms,
+        tuple(sorted(set(adm_a.rows) | {cat.ids.index("doc_corp_01")})),
+    )
+    forged_rows_refused = False
+    try:
+        execute_authorized_lookup(
+            LookupRequest(**{**base_req.__dict__, "source_admission": forged_adm, "want_text": False}),
+            registry=reg,
+            catalog=cat,
+            fetch_at=30,
+        )
+    except bcir_plan.PlanError as exc:
+        forged_rows_refused = "generation:" in str(exc)
+    assert forged_rows_refused
+
+    lifecycle["expired_web_snap"] = {
+        "reason": dec_exp["reason"],
+        "reused_admission_stale_clock_refused": stale_clock_refused,
+        "reused_admission_expired_clock_refused": expired_clock_refused,
+        "forged_admission_rows_refused": forged_rows_refused,
+    }
 
     # 5e. purpose="train": file_docs approved, dl_rfc NOT approved -> dl_rfc excluded
     adm_train = reg.admit(cat, (), org=org, user="agent_a", purpose="train", at=30)

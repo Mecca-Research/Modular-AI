@@ -211,7 +211,10 @@
         ]
       },
       "expired_web_snap": {
-        "reason": "expired"
+        "reason": "expired",
+        "reused_admission_stale_clock_refused": true,
+        "reused_admission_expired_clock_refused": true,
+        "forged_admission_rows_refused": true
       },
       "train_purpose_unapproved_excluded": {
         "admitted_ids": [
@@ -245,8 +248,8 @@
         ],
         "sparse_eligible_count": 252,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.695,
-        "sparse_ref_ms": 9.958,
+        "sparse_native_ms": 0.925,
+        "sparse_ref_ms": 9.962,
         "dense_bit_identical": true,
         "dense_native_ms": null,
         "dense_ref_ms": null,
@@ -275,12 +278,12 @@
         ],
         "sparse_eligible_count": 253,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.688,
-        "sparse_ref_ms": 8.812,
+        "sparse_native_ms": 0.628,
+        "sparse_ref_ms": 10.0,
         "dense_bit_identical": true,
-        "dense_native_ms": 25.074,
-        "dense_ref_ms": 1876.308,
-        "dense_speedup_x": 74.83,
+        "dense_native_ms": 31.376,
+        "dense_ref_ms": 2036.797,
+        "dense_speedup_x": 64.92,
         "top3_hits": [
           {
             "row": 8908,
@@ -306,8 +309,8 @@
         ],
         "sparse_eligible_count": 254,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.836,
-        "sparse_ref_ms": 9.123,
+        "sparse_native_ms": 0.755,
+        "sparse_ref_ms": 9.834,
         "dense_bit_identical": true,
         "dense_native_ms": null,
         "dense_ref_ms": null,
@@ -338,12 +341,12 @@
         ],
         "sparse_eligible_count": 255,
         "sparse_bit_identical": true,
-        "sparse_native_ms": 0.754,
-        "sparse_ref_ms": 8.914,
+        "sparse_native_ms": 0.991,
+        "sparse_ref_ms": 9.421,
         "dense_bit_identical": true,
-        "dense_native_ms": 50.62,
-        "dense_ref_ms": 3743.65,
-        "dense_speedup_x": 73.96,
+        "dense_native_ms": 56.075,
+        "dense_ref_ms": 3898.984,
+        "dense_speedup_x": 69.53,
         "top3_hits": [
           {
             "row": 8908,
@@ -427,8 +430,8 @@
     "uc8b_v2_non_ascii_tokens": 87,
     "der_latin_admitted_codepoints": 2285,
     "bcir_docs_reversible_span_audit": {
-      "norm_bytes": 5897549,
-      "supported_scalars": 5875346,
+      "norm_bytes": 5897952,
+      "supported_scalars": 5875749,
       "unsupported_scalars": 453,
       "span_count": 853,
       "reversible_byte_exact": true,
@@ -470,5 +473,5 @@
     "all_pass": true
   },
   "all_pass": true,
-  "wall_s": 30.897
+  "wall_s": 32.417
 }

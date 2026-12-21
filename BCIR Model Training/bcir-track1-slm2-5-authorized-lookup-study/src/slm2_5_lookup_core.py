@@ -964,14 +964,36 @@ def execute_authorized_lookup(
     chosen = slm2_choose(cands, req.objective)  # raises PlanError BEFORE any vector/catalog read!
 
     if req.protected:
-        if registry is None:
-            raise bcir_plan.PlanError("generation: protected lookup execution requires live registry")
+        if registry is None or catalog is None or req.source_admission is None:
+            raise bcir_plan.PlanError(
+                "generation: protected lookup execution requires live registry, catalog, and admission"
+            )
+        adm = req.source_admission
+        at_now = fetch_at if fetch_at is not None else adm.at
+        if at_now < adm.at:
+            raise bcir_plan.PlanError(
+                "generation: protected lookup execution clock precedes source admission clock"
+            )
         live_head = registry.current()
-        if live_head is None or live_head != req.live_registry_head or (
-            req.source_admission is not None and req.source_admission.generation != live_head
-        ):
+        if live_head is None or live_head != req.live_registry_head or adm.generation != live_head:
             raise bcir_plan.PlanError(
                 "generation: protected admission does not match live registry.current() before search"
+            )
+        live_adm = registry.admit(
+            catalog,
+            adm.terms,
+            org=adm.org,
+            user=adm.user,
+            purpose=adm.purpose,
+            at=at_now,
+        )
+        if live_adm.generation != adm.generation or live_adm.catalog != adm.catalog:
+            raise bcir_plan.PlanError(
+                "generation: protected admission generation/catalog changed before search"
+            )
+        if not set(adm.rows).issubset(set(live_adm.rows)):
+            raise bcir_plan.PlanError(
+                "generation: protected admission contains stale, expired, or unauthorized rows at execution clock"
             )
 
     admitted = (

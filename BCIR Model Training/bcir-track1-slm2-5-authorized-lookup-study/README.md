@@ -20,13 +20,13 @@ Self-contained, single-binary reproducible benchmark implementing and empiricall
 
 1. **SLM-2..SLM-5 Data Plane & Policy Enforcement — 100% PASS (Stage 1 & Stage 2A):**
    - **SLM-2:** All 6 appended legality rules (`binding, space, generation, bounds, fanout, engine`) trip in isolation with **`0` unauthorized bytes read**; `Theta.cool() == Theta.hot() == Theta.mem_bound()` legality is bit-identical; all 4 unmodeled axes (`fabric`, `sync`, `reliability`, `security`) remain strictly `0`; a synthetic 1,000× cheaper illegal `q8` plan is refused under `protected=True`; and protected requests missing `live_registry_head` or presenting a stale/spoofed head are refused under `generation` before any vector search even when `want_text=False`.
-   - **SLM-3:** Sharded C11 `bcir_ai_q15_topk` matches exact `uint64` Python reference **100% bit-identically** across `N ∈ {65,535, 65,536, 65,537, 131,073}` (`1..3` shards), delivering **`74.83×`** (`65,536`) and **`73.96×`** (`131,073`) speedups on Haswell-EP, plus exact `cascade(8)` on 2 shards and `sum` at `|E|=1024` (legal) vs `|E|=1025` (native refused by `fanout`).
+   - **SLM-3:** Sharded C11 `bcir_ai_q15_topk` matches exact `uint64` Python reference **100% bit-identically** across `N ∈ {65,535, 65,536, 65,537, 131,073}` (`1..3` shards), delivering **`64.92×`** (`65,536`) and **`69.53×`** (`131,073`) speedups on Haswell-EP, plus exact `cascade(8)` on 2 shards and `sum` at `|E|=1024` (legal) vs `|E|=1025` (native refused by `fanout`).
    - **SLM-4:** Canonical DER `LookupEnvelope` (`1273 B` single-space; `1277 B` two-space `cascade` binding an ordered commitment to both spaces) extends `BCIR-Unicode` (`OID 1.3.6.1.4.1.62596.5`, decoding all `2285` existing UC-8a records alongside envelopes), replays byte-identically, canonicalizes non-minimal BER→DER (Laws A1–A5), and refuses **`10/10`** tamper/pin-substitution attacks (including swapped second space and reversed space order).
    - **SLM-5:** Real frozen `R1-OPT-B1` hidden states (`d=192`) projected via C11 `bcir_ai_q8_rows_dot_f64` (`512×192`, `group_size=64`) achieve **`max_abs_fp64_err = 0.000e+00`** and **`100%` bit-identical Q15 query codes** (`4,096/4,096` in Stage 1; `12,288/12,288` on `2,285`-record `UNICODE_TABLE`).
-   - **Real `sources.Registry` RAG Authorization:** Across a 120-row BCIR Catalog (`96` live authorized + `16` enterprise restricted + `8` stale), decoupled retrieval hits **`Recall@1 = 100.0%`**, **`Recall@3 = 100.0%`**, **`MRR@3 = 1.0000`**, **`0` unauthorized hits**, **`0` unauthorized bytes read**, **`12/12` (`100%`) explicit abstentions** after revocation, and **`4/4`** stale-head refusals at `mean = 15.14 ms/query`.
+   - **Real `sources.Registry` RAG Authorization:** Across a 120-row BCIR Catalog (`96` live authorized + `16` enterprise restricted + `8` stale), decoupled retrieval hits **`Recall@1 = 100.0%`**, **`Recall@3 = 100.0%`**, **`MRR@3 = 1.0000`**, **`0` unauthorized hits**, **`0` unauthorized bytes read**, **`12/12` (`100%`) explicit abstentions** after revocation, and **`4/4`** stale-head refusals at `mean = 17.84 ms/query`.
 
 2. **Reversible Unsupported-Span Coverage Beats Strict Latin Dropping (`0.0%` vs `18.37%` Corpus Loss):**
-   - Across **111 BCIR `docs/**/*.md` files** (`5,897,549` NFC+LF bytes, `8,842` paragraphs), only **`453` scalars** (`0.0077%` — `314` Greek, `90` Math, `24` Arabic, `24` Other, `1` Emoji) lie outside UC-8a's `2,285` DER Latin records, yet strict Latin-only paragraph dropping discards **`171` paragraphs (`1,080,116` bytes = `18.37%`)**. On **16 `GPT Data` `.md` files**, strict dropping loses **`7.46%`** (`201` paragraphs). BCIR's reversible unsupported-span coverage preserves **`100.00%` (`0` drops)** with byte-exact reconstruction.
+   - Across **111 BCIR `docs/**/*.md` files** (`5,897,952` NFC+LF bytes, `8,842` paragraphs), only **`453` scalars** (`0.0077%` — `314` Greek, `90` Math, `24` Arabic, `24` Other, `1` Emoji) lie outside UC-8a's `2,285` DER Latin records, yet strict Latin-only paragraph dropping discards **`171` paragraphs (`1,080,116` bytes = `18.37%`)**. On **16 `GPT Data` `.md` files**, strict dropping loses **`7.46%`** (`201` paragraphs). BCIR's reversible unsupported-span coverage preserves **`100.00%` (`0` drops)** with byte-exact reconstruction.
 
 3. **Causal Non-ASCII Unicode Feature Advantage Confirmed Under Identical Query-Group Byte Denominators (`Stage 2B`):**
    - Scoring the complete target answers of all 24 ASCII queries (`1,182 B`) and 24 non-ASCII queries (`890 B`, total `2,072 B` verified bit-identical across both `raw_bpe_v1` and `uc8b_scalar_bpe_v2`) after matched `+102.4K`-token continuation, **`R1-HYBRID-H1-UC-RAG` (`5.874 BPB` non-ASCII, `3.999 BPB` overall best at `3.16 MiB` 4K state)** and **`R1-SLM-UC-RAG` (`5.928 BPB`)** outperform `R1-OPT-B1-RAG` (`5.945`), `R1-OPT-H1-RAG` (`6.000`), `R1-SLM-V2-NoFeat-RAG` (`6.043`), and the matched permuted live-fallback control **`R1-SLM-UC-Shuf-RAG` (`6.032 BPB`, `-0.157` / `-0.104 BPB` causal UC-8b gain)**.
@@ -69,16 +69,16 @@ Self-contained, single-binary reproducible benchmark implementing and empiricall
 
 ## 5. Balanced 6-Order Uncontended Latency Replay & Isolated Post-Exec Peak RSS (`VmHWM`)
 
-Decoupled SLM-2..4 lookup overhead across 48 queries: **`15.143 ms/query`** (`2.448 ms` `Registry.admit` + `8.429 ms` SLM-2/3 Q15 + `Registry.fetch` + `4.266 ms` canonical DER verify). Peak memory is read from Linux `/proc/self/status` `VmHWM` inside each child C11 process (reset on `execve()`, avoiding inherited parent Python RSS).
+Decoupled SLM-2..4 lookup overhead across 48 queries: **`17.835 ms/query`** (`2.491 ms` `Registry.admit` + `11.090 ms` SLM-2/3 Q15 + `Registry.fetch` + `4.254 ms` canonical DER verify). Peak memory is read from Linux `/proc/self/status` `VmHWM` inside each child C11 process (reset on `execve()`, avoiding inherited parent Python RSS).
 
 | Checkpoint | `no_lookup` (ms/q) | `exact_lookup` (ms/q) | `shuffled` (ms/q) | Total End-to-End `exact` (ms/q) | Post-Exec `VmHWM` RSS (MiB) |
 |---|---:|---:|---:|---:|---:|
-| `R1-OPT-B1` | 15.496 | 37.778 | 38.377 | **52.92** | 76.07 |
-| `R1-OPT-H1` | 13.911 | 29.999 | 30.403 | **45.14** | 76.01 |
-| `R1-SLM-UC` | 15.738 | 38.700 | 38.211 | **53.84** | 74.70 |
-| `R1-HYBRID-H1-UC` | 14.587 | 29.894 | 31.019 | **45.04** | 74.64 |
-| `R2-SLM-UC` | 34.035 | 76.359 | 76.304 | **91.50** | 128.70 |
-| `R2-HYBRID-H1-UC` | 26.480 | 58.592 | 58.832 | **73.73** | 128.37 |
+| `R1-OPT-B1` | 17.118 | 38.732 | 38.597 | **56.57** | 76.07 |
+| `R1-OPT-H1` | 13.911 | 30.197 | 30.254 | **48.03** | 76.01 |
+| `R1-SLM-UC` | 15.823 | 39.017 | 38.343 | **56.85** | 74.70 |
+| `R1-HYBRID-H1-UC` | 13.726 | 31.126 | 30.303 | **48.96** | 74.63 |
+| `R2-SLM-UC` | 33.875 | 79.005 | 78.689 | **96.84** | 128.71 |
+| `R2-HYBRID-H1-UC` | 26.918 | 59.981 | 60.301 | **77.82** | 128.34 |
 
 ---
 

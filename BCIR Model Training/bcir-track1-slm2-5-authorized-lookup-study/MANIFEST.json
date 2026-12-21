@@ -5,13 +5,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 10983,
-      "sha256": "5a3fafff34ff44e543782d663e39fada3a983daa20e4b4981b467be3252d4e5e"
+      "bytes": 10984,
+      "sha256": "0e8a0812fc69ec81b36fa99822fd9d756a9a018a9cc3b5338fc919477f482f9d"
     },
     {
       "path": "figures/fig1_slm2_5_conformance_and_q15_sharding.png",
-      "bytes": 313322,
-      "sha256": "40046db9f21716984fd61a798a0373c7b75a0a7899751cba4609bb511ba304d1"
+      "bytes": 314513,
+      "sha256": "cae4a8caa462c4d4c9b75a656a55a60316649342df936fc5eb6c364eca53129e"
     },
     {
       "path": "figures/fig2_reversible_unicode_spans_and_nonascii_rag.png",
@@ -35,8 +35,8 @@
     },
     {
       "path": "figures/fig6_balanced_latency_and_kv_pareto.png",
-      "bytes": 372747,
-      "sha256": "70ec70b87046251cf8b2bd573fee39048ab7d11f9539f1808ce908ca12a97353"
+      "bytes": 377216,
+      "sha256": "33b013b45e7879bd1689629542997f6a0b2969945674c6b1de04634ee0ed51a4"
     },
     {
       "path": "results/raw_bpe8192_v1.json",
@@ -45,18 +45,18 @@
     },
     {
       "path": "results/stage1_slm2_5_conformance.json",
-      "bytes": 12892,
-      "sha256": "8c66549fdab53a979a7ee0d2a3d7f167efdd458872bb010c37d8b7f8d4eb0880"
+      "bytes": 13050,
+      "sha256": "0c1d9400045c6291e7bb0a36742b4112f1ae3f3dd825a9cc8a29ead3a7ac8f3b"
     },
     {
       "path": "results/stage2_track1_frozen_lookup.json",
-      "bytes": 62305,
-      "sha256": "f852eed0b68e20b97f7625d708c44b2ea9cad0aff023c122b0a5076cf2353b2a"
+      "bytes": 62313,
+      "sha256": "9016de76380b0a35875d8d9a4bcc7c303cc7edfa879eb439e0cb88c03a49a5ab"
     },
     {
       "path": "results/stage2b_track1_retrieval_transfer.json",
-      "bytes": 40742,
-      "sha256": "5edf4e235038d8671641c63f27dd2ae1cdbee824f561f77c81e338a3c0f759a7"
+      "bytes": 40745,
+      "sha256": "9bf456b3e778fead5988e14af989e1914cce92a35f166792a36ec3fd5a74a06e"
     },
     {
       "path": "results/track1_engine_gradcheck.json",
@@ -95,13 +95,13 @@
     },
     {
       "path": "src/slm2_5_lookup_core.py",
-      "bytes": 46471,
-      "sha256": "df1e431e29150f263e7fc5b00f33a9662a3a3ea4b78b6c71d9310b604bfe9ebd"
+      "bytes": 47424,
+      "sha256": "4ed9b125482a12e73a76eb7319ce1f5f2b61beb615d7d18212acff7109f6e752"
     },
     {
       "path": "src/stage1_slm2_5_conformance_and_faults.py",
-      "bytes": 56497,
-      "sha256": "2544e00f1f2b26e8301cdbdac6e40abd50be9b252f6ea799c52936f00996f6c9"
+      "bytes": 58229,
+      "sha256": "a748aec0b4f9adfdd01d0f33754fe6d218b3f2ffbf5c8a443830bd0f324bc921"
     },
     {
       "path": "src/stage2_frozen_b1_and_topology_rag.py",

@@ -91,10 +91,10 @@
               "top1_pct": 3.0651,
               "top5_pct": 10.3448
             },
-            "eval_wall_s": 0.724718,
-            "scored_tok_s": 1163.21,
-            "exact_bytes_s": 2859.04,
-            "peak_rss_mib": 46.83,
+            "eval_wall_s": 0.716821,
+            "scored_tok_s": 1176.03,
+            "exact_bytes_s": 2890.54,
+            "peak_rss_mib": 46.7,
             "state_bytes_4k": 25165824,
             "checkpoint_key": "R1-OPT-B1-RAG",
             "checkpoint_sha256": "e085d3d0e15e630fe6977b64eba6353aee529acfa46c82ce4d421320dce2c57b"
@@ -134,10 +134,10 @@
               "top1_pct": 4.2146,
               "top5_pct": 10.5364
             },
-            "eval_wall_s": 1.797343,
-            "scored_tok_s": 469.03,
-            "exact_bytes_s": 1152.81,
-            "peak_rss_mib": 76.04,
+            "eval_wall_s": 1.819913,
+            "scored_tok_s": 463.21,
+            "exact_bytes_s": 1138.52,
+            "peak_rss_mib": 76.05,
             "state_bytes_4k": 25165824,
             "checkpoint_key": "R1-OPT-B1-RAG",
             "checkpoint_sha256": "e085d3d0e15e630fe6977b64eba6353aee529acfa46c82ce4d421320dce2c57b"
@@ -177,10 +177,10 @@
               "top1_pct": 3.2567,
               "top5_pct": 11.1111
             },
-            "eval_wall_s": 2.847439,
-            "scored_tok_s": 296.06,
-            "exact_bytes_s": 727.67,
-            "peak_rss_mib": 69.68,
+            "eval_wall_s": 1.785979,
+            "scored_tok_s": 472.01,
+            "exact_bytes_s": 1160.15,
+            "peak_rss_mib": 69.72,
             "state_bytes_4k": 25165824,
             "checkpoint_key": "R1-OPT-B1-RAG",
             "checkpoint_sha256": "e085d3d0e15e630fe6977b64eba6353aee529acfa46c82ce4d421320dce2c57b"
@@ -277,10 +277,10 @@
               "top1_pct": 4.7893,
               "top5_pct": 10.9195
             },
-            "eval_wall_s": 0.667551,
-            "scored_tok_s": 1262.83,
-            "exact_bytes_s": 3103.88,
-            "peak_rss_mib": 48.47,
+            "eval_wall_s": 0.655126,
+            "scored_tok_s": 1286.78,
+            "exact_bytes_s": 3162.75,
+            "peak_rss_mib": 48.62,
             "state_bytes_4k": 3311616,
             "checkpoint_key": "R1-OPT-H1-RAG",
             "checkpoint_sha256": "53cf44d7bc25c012ba5f60b32678fd93ac92dd6fc27c4a056fce6b0588b0bdc3"
@@ -320,10 +320,10 @@
               "top1_pct": 4.9808,
               "top5_pct": 10.728
             },
-            "eval_wall_s": 1.472693,
-            "scored_tok_s": 572.42,
-            "exact_bytes_s": 1406.95,
-            "peak_rss_mib": 76.01,
+            "eval_wall_s": 1.47058,
+            "scored_tok_s": 573.24,
+            "exact_bytes_s": 1408.97,
+            "peak_rss_mib": 76.0,
             "state_bytes_4k": 3311616,
             "checkpoint_key": "R1-OPT-H1-RAG",
             "checkpoint_sha256": "53cf44d7bc25c012ba5f60b32678fd93ac92dd6fc27c4a056fce6b0588b0bdc3"
@@ -363,10 +363,10 @@
               "top1_pct": 5.364,
               "top5_pct": 10.9195
             },
-            "eval_wall_s": 1.475966,
-            "scored_tok_s": 571.15,
-            "exact_bytes_s": 1403.83,
-            "peak_rss_mib": 70.49,
+            "eval_wall_s": 1.4307,
+            "scored_tok_s": 589.22,
+            "exact_bytes_s": 1448.24,
+            "peak_rss_mib": 70.48,
             "state_bytes_4k": 3311616,
             "checkpoint_key": "R1-OPT-H1-RAG",
             "checkpoint_sha256": "53cf44d7bc25c012ba5f60b32678fd93ac92dd6fc27c4a056fce6b0588b0bdc3"
@@ -463,10 +463,10 @@
               "top1_pct": 4.9242,
               "top5_pct": 11.7424
             },
-            "eval_wall_s": 0.802918,
-            "scored_tok_s": 1057.39,
-            "exact_bytes_s": 2580.59,
-            "peak_rss_mib": 46.25,
+            "eval_wall_s": 0.711057,
+            "scored_tok_s": 1194.0,
+            "exact_bytes_s": 2913.97,
+            "peak_rss_mib": 46.27,
             "state_bytes_4k": 25165824,
             "checkpoint_key": "R1-SLM-V2-NoFeat-RAG",
             "checkpoint_sha256": "c1d14e4dc015d4904e2fb662932421972363f4d416f642f068b5776571ad4f27"
@@ -506,10 +506,10 @@
               "top1_pct": 5.1136,
               "top5_pct": 12.3106
             },
-            "eval_wall_s": 1.816819,
-            "scored_tok_s": 467.3,
-            "exact_bytes_s": 1140.45,
-            "peak_rss_mib": 74.52,
+            "eval_wall_s": 1.863013,
+            "scored_tok_s": 455.71,
+            "exact_bytes_s": 1112.18,
+            "peak_rss_mib": 74.51,
             "state_bytes_4k": 25165824,
             "checkpoint_key": "R1-SLM-V2-NoFeat-RAG",
             "checkpoint_sha256": "c1d14e4dc015d4904e2fb662932421972363f4d416f642f068b5776571ad4f27"
@@ -549,10 +549,10 @@
               "top1_pct": 4.5455,
               "top5_pct": 11.7424
             },
-            "eval_wall_s": 1.862584,
-            "scored_tok_s": 455.82,
-            "exact_bytes_s": 1112.43,
-            "peak_rss_mib": 68.88,
+            "eval_wall_s": 1.805332,
+            "scored_tok_s": 470.27,
+            "exact_bytes_s": 1147.71,
+            "peak_rss_mib": 68.91,
             "state_bytes_4k": 25165824,
             "checkpoint_key": "R1-SLM-V2-NoFeat-RAG",
             "checkpoint_sha256": "c1d14e4dc015d4904e2fb662932421972363f4d416f642f068b5776571ad4f27"
@@ -649,10 +649,10 @@
               "top1_pct": 3.2197,
               "top5_pct": 11.7424
             },
-            "eval_wall_s": 0.773145,
-            "scored_tok_s": 1098.11,
-            "exact_bytes_s": 2679.96,
-            "peak_rss_mib": 46.68,
+            "eval_wall_s": 0.777888,
+            "scored_tok_s": 1091.42,
+            "exact_bytes_s": 2663.62,
+            "peak_rss_mib": 46.65,
             "state_bytes_4k": 25166592,
             "checkpoint_key": "R1-SLM-UC-Shuf-RAG",
             "checkpoint_sha256": "de3481515c9c3c3ed58dcb6d5576e5fdacb1bc2a83fa4bccb0a95a872548f640"
@@ -692,10 +692,10 @@
               "top1_pct": 3.2197,
               "top5_pct": 11.9318
             },
-            "eval_wall_s": 1.936585,
-            "scored_tok_s": 438.4,
-            "exact_bytes_s": 1069.92,
-            "peak_rss_mib": 74.88,
+            "eval_wall_s": 2.014874,
+            "scored_tok_s": 421.37,
+            "exact_bytes_s": 1028.35,
+            "peak_rss_mib": 74.93,
             "state_bytes_4k": 25166592,
             "checkpoint_key": "R1-SLM-UC-Shuf-RAG",
             "checkpoint_sha256": "de3481515c9c3c3ed58dcb6d5576e5fdacb1bc2a83fa4bccb0a95a872548f640"
@@ -735,10 +735,10 @@
               "top1_pct": 3.2197,
               "top5_pct": 11.7424
             },
-            "eval_wall_s": 1.959641,
-            "scored_tok_s": 433.24,
-            "exact_bytes_s": 1057.34,
-            "peak_rss_mib": 69.19,
+            "eval_wall_s": 2.035747,
+            "scored_tok_s": 417.05,
+            "exact_bytes_s": 1017.81,
+            "peak_rss_mib": 69.2,
             "state_bytes_4k": 25166592,
             "checkpoint_key": "R1-SLM-UC-Shuf-RAG",
             "checkpoint_sha256": "de3481515c9c3c3ed58dcb6d5576e5fdacb1bc2a83fa4bccb0a95a872548f640"
@@ -835,10 +835,10 @@
               "top1_pct": 4.1667,
               "top5_pct": 13.2576
             },
-            "eval_wall_s": 1.045252,
-            "scored_tok_s": 812.24,
-            "exact_bytes_s": 1982.3,
-            "peak_rss_mib": 46.39,
+            "eval_wall_s": 0.762223,
+            "scored_tok_s": 1113.85,
+            "exact_bytes_s": 2718.36,
+            "peak_rss_mib": 46.26,
             "state_bytes_4k": 25166592,
             "checkpoint_key": "R1-SLM-UC-RAG",
             "checkpoint_sha256": "3f824b4dd130871633d3461b7fe31c43ebd681f56f8601670aa8566d1b9103e7"
@@ -878,10 +878,10 @@
               "top1_pct": 4.1667,
               "top5_pct": 13.6364
             },
-            "eval_wall_s": 2.178272,
-            "scored_tok_s": 389.76,
-            "exact_bytes_s": 951.21,
-            "peak_rss_mib": 74.6,
+            "eval_wall_s": 1.891805,
+            "scored_tok_s": 448.78,
+            "exact_bytes_s": 1095.25,
+            "peak_rss_mib": 74.7,
             "state_bytes_4k": 25166592,
             "checkpoint_key": "R1-SLM-UC-RAG",
             "checkpoint_sha256": "3f824b4dd130871633d3461b7fe31c43ebd681f56f8601670aa8566d1b9103e7"
@@ -921,10 +921,10 @@
               "top1_pct": 3.5985,
               "top5_pct": 13.6364
             },
-            "eval_wall_s": 2.168133,
-            "scored_tok_s": 391.58,
-            "exact_bytes_s": 955.66,
-            "peak_rss_mib": 69.04,
+            "eval_wall_s": 2.230867,
+            "scored_tok_s": 380.57,
+            "exact_bytes_s": 928.79,
+            "peak_rss_mib": 69.02,
             "state_bytes_4k": 25166592,
             "checkpoint_key": "R1-SLM-UC-RAG",
             "checkpoint_sha256": "3f824b4dd130871633d3461b7fe31c43ebd681f56f8601670aa8566d1b9103e7"
@@ -1021,10 +1021,10 @@
               "top1_pct": 6.6288,
               "top5_pct": 14.0152
             },
-            "eval_wall_s": 0.856587,
-            "scored_tok_s": 991.14,
-            "exact_bytes_s": 2418.9,
-            "peak_rss_mib": 47.99,
+            "eval_wall_s": 0.725137,
+            "scored_tok_s": 1170.81,
+            "exact_bytes_s": 2857.39,
+            "peak_rss_mib": 47.93,
             "state_bytes_4k": 3311616,
             "checkpoint_key": "R1-HYBRID-H1-UC-RAG",
             "checkpoint_sha256": "d80f638ccdb1d6331a0b5737afea11eefee85f5d7297074eeb156961ab60ce00"
@@ -1064,10 +1064,10 @@
               "top1_pct": 6.6288,
               "top5_pct": 13.8258
             },
-            "eval_wall_s": 1.716371,
-            "scored_tok_s": 494.65,
-            "exact_bytes_s": 1207.2,
-            "peak_rss_mib": 74.64,
+            "eval_wall_s": 1.475777,
+            "scored_tok_s": 575.29,
+            "exact_bytes_s": 1404.01,
+            "peak_rss_mib": 74.56,
             "state_bytes_4k": 3311616,
             "checkpoint_key": "R1-HYBRID-H1-UC-RAG",
             "checkpoint_sha256": "d80f638ccdb1d6331a0b5737afea11eefee85f5d7297074eeb156961ab60ce00"
@@ -1107,10 +1107,10 @@
               "top1_pct": 6.6288,
               "top5_pct": 14.0152
             },
-            "eval_wall_s": 1.66207,
-            "scored_tok_s": 510.81,
-            "exact_bytes_s": 1246.64,
-            "peak_rss_mib": 69.57,
+            "eval_wall_s": 1.446481,
+            "scored_tok_s": 586.94,
+            "exact_bytes_s": 1432.44,
+            "peak_rss_mib": 69.51,
             "state_bytes_4k": 3311616,
             "checkpoint_key": "R1-HYBRID-H1-UC-RAG",
             "checkpoint_sha256": "d80f638ccdb1d6331a0b5737afea11eefee85f5d7297074eeb156961ab60ce00"
@@ -1165,5 +1165,5 @@
     "recall_at_10": 0.2917,
     "gc_top1_acc": 0.8333
   },
-  "wall_s": 131.631
+  "wall_s": 123.588
 }
