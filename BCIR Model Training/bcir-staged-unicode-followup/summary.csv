@@ -1,0 +1,17 @@
+model,category,zero,task,labels,two_choice,full,next_byte_top5
+B1,True,False,skeleton,144,94,93,0
+B1,True,False,uca_l1,144,113,113,0
+B1,True,True,skeleton,144,93,89,0
+B1,True,True,uca_l1,144,101,99,0
+B1,False,False,skeleton,144,91,81,0
+B1,False,False,uca_l1,144,97,94,0
+B1,False,True,skeleton,144,97,96,0
+B1,False,True,uca_l1,144,113,113,0
+H1,True,False,skeleton,144,88,84,0
+H1,True,False,uca_l1,144,96,96,0
+H1,True,True,skeleton,144,89,87,0
+H1,True,True,uca_l1,144,101,101,0
+H1,False,False,skeleton,144,80,58,0
+H1,False,False,uca_l1,144,82,62,0
+H1,False,True,skeleton,144,86,67,0
+H1,False,True,uca_l1,144,101,90,0
