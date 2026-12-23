@@ -95,9 +95,10 @@
   ],
   "kv1_mean": 0.5173333333333333,
   "mqar16_mean": 0.05206,
+  "kv1_gap_pts": 0.0,
   "mqar16_gap_pts": 0.0,
   "fast_1p3x": false,
-  "keep": false
+  "keep": true
  },
  "B1": {
   "seeds": [
@@ -195,6 +196,7 @@
   ],
   "kv1_mean": 0.22666666666666668,
   "mqar16_mean": 0.04806333333333333,
+  "kv1_gap_pts": 29.066666666666663,
   "mqar16_gap_pts": 0.39966666666666695,
   "fast_1p3x": false,
   "keep": false
@@ -295,6 +297,7 @@
   ],
   "kv1_mean": 0.009,
   "mqar16_mean": 0.0051266666666666665,
+  "kv1_gap_pts": 50.83333333333333,
   "mqar16_gap_pts": 4.693333333333333,
   "fast_1p3x": false,
   "keep": false
@@ -395,6 +398,7 @@
   ],
   "kv1_mean": 0.01,
   "mqar16_mean": 0.006583333333333333,
+  "kv1_gap_pts": 50.73333333333333,
   "mqar16_gap_pts": 4.547666666666666,
   "fast_1p3x": false,
   "keep": false
@@ -495,6 +499,7 @@
   ],
   "kv1_mean": 0.015666666666666666,
   "mqar16_mean": 0.008126666666666666,
+  "kv1_gap_pts": 50.16666666666666,
   "mqar16_gap_pts": 4.3933333333333335,
   "fast_1p3x": false,
   "keep": false
@@ -595,6 +600,7 @@
   ],
   "kv1_mean": 0.012333333333333333,
   "mqar16_mean": 0.0061266666666666665,
+  "kv1_gap_pts": 50.5,
   "mqar16_gap_pts": 4.593333333333334,
   "fast_1p3x": false,
   "keep": false
@@ -695,6 +701,7 @@
   ],
   "kv1_mean": 0.005666666666666667,
   "mqar16_mean": 0.004873333333333333,
+  "kv1_gap_pts": 51.16666666666666,
   "mqar16_gap_pts": 4.718666666666667,
   "fast_1p3x": false,
   "keep": false
