@@ -11,6 +11,7 @@ itself (about 4-5 GB once built) is made by one command and is never committed.
 | `reference/recall_check_2026-12-15.txt` | the recall-set checks from that build (exact oracle 100% on all 43 sets, no train/eval overlap) |
 | `reference/dryrun/` | stats from a full pipeline test with WikiText-2 standing in for Wikipedia (not training data) |
 | `results/r0-amx-2026-12-20/` | the Stage 0 gate and R0 (7 arms x 3 seeds) on BCIR's MIXER-EXT AMX engine, raw records and tables |
+| `results/r1-lite-2026-12-24/` | the no-Wikipedia R1 data records (tokenizer, manifest, UC-8b rows), the Stage 0 rerun on that data, and R1-lite (5 arms, LR sweep and 3 seeds) on the AMX engine |
 
 ## What the build makes
 
