@@ -26,7 +26,10 @@ Rows fill the first 192 of `width` dimensions; the rest are zero.
 
 Shuffle control (#853): permute whole rows among tokens that have one, within groups of 256 sorted by
 training-stream frequency then id, numpy default_rng(7159). Same permutation for every seed.
-Writes uc8b_rows.f32, uc8b_shuffled_rows.f32 (vocab x width FP32 LE), uc8b_rows.json.
+Random control (added 2026-12-24 for the fixed-row check): the same tokens get rows, at the same scale,
+but every one of the 192 signs is drawn at random (numpy default_rng(20261224)), so the rows carry no
+Unicode information and no shared structure between tokens.
+Writes uc8b_rows.f32, uc8b_shuffled_rows.f32, uc8b_random_rows.f32 (vocab x width FP32 LE), uc8b_rows.json.
 """
 from __future__ import annotations
 
@@ -184,10 +187,14 @@ def main() -> None:
         g = order[i: i + 256]
         perm[g] = rng.permutation(g)
     shuffled = table[perm]
+    random_rows = np.zeros_like(table)
+    signs = np.random.default_rng(20261224).integers(0, 2, size=(len(has), 192))
+    random_rows[has, :192] = (2 * signs.astype(np.float32) - 1) * SCALE
 
     a.out.mkdir(parents=True, exist_ok=True)
     table.astype("<f4").tofile(a.out / "uc8b_rows.f32")
     shuffled.astype("<f4").tofile(a.out / "uc8b_shuffled_rows.f32")
+    random_rows.astype("<f4").tofile(a.out / "uc8b_random_rows.f32")
     np.save(a.out / "uc8b_permutation.npy", perm)
     covered = float(freq[has].sum() / freq.sum())
     rec = {
@@ -205,6 +212,7 @@ def main() -> None:
         "train_token_share_with_row": round(covered, 4),
         "rows_sha256": hashlib.sha256(table.astype("<f4").tobytes()).hexdigest(),
         "shuffled_rows_sha256": hashlib.sha256(shuffled.astype("<f4").tobytes()).hexdigest(),
+        "random_rows_sha256": hashlib.sha256(random_rows.astype("<f4").tobytes()).hexdigest(),
         "row_norm_equal": bool(np.allclose(np.linalg.norm(table, axis=1)[perm], np.linalg.norm(shuffled, axis=1))),
     }
     (a.out / "uc8b_rows.json").write_text(json.dumps(rec, indent=1) + "\n")

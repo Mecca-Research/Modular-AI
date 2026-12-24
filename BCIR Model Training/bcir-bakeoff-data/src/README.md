@@ -42,6 +42,8 @@ python3 -I src/build_uc8b_rows.py --archive BCIR_853_ARCHIVE --tokenizer tok/tok
   `tokenizer.json`), because rebuilding the generation reads unicode.org. The reduction reproduces all 5,748
   multi-scalar rows of #853's own table exactly. See the script's docstring for the two rules added for a
   byte-level tokenizer (zero rows for partial UTF-8; leading spaces dropped before the reduction).
+- **Controls.** The same script writes the frequency-matched shuffle (#853's control) and random-sign rows on
+  the same tokens at the same scale (`uc8b_random_rows.f32`, the fixed-row check).
 
 ## Layout
 
