@@ -1,0 +1,276 @@
+{
+ "kb": {
+  "onehop": {
+   "n": 400,
+   "acc": 0.01,
+   "abstain_rate": 0.045,
+   "cpu_ms_per_q": 22.679694427202723,
+   "retrieval_cpu_ms_per_q": 0.018850462499955256,
+   "lm_head_acc": 0.02,
+   "retrieval_recall": 0.0125,
+   "acc_given_hit": 0.8,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 0.8,
+   "followed_wrong_rate": 0.97,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "born_in": {
+     "n": 144,
+     "acc": 0.006944444444444444
+    },
+    "lives_in": {
+     "n": 151,
+     "acc": 0.013245033112582781
+    },
+    "works_for": {
+     "n": 105,
+     "acc": 0.009523809523809525
+    }
+   }
+  },
+  "twohop_seen": {
+   "n": 200,
+   "acc": 0.05,
+   "abstain_rate": 0.08,
+   "cpu_ms_per_q": 24.515367764673226,
+   "retrieval_cpu_ms_per_q": 0.010559715000226788,
+   "lm_head_acc": 0.05,
+   "retrieval_recall": 0.05,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 1.0,
+   "followed_wrong_rate": 0.95,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in+in_country": {
+     "n": 86,
+     "acc": 0.09302325581395349
+    },
+    "works_for+hq_in": {
+     "n": 114,
+     "acc": 0.017543859649122806
+    }
+   }
+  },
+  "twohop_unseen_entity": {
+   "n": 300,
+   "acc": 0.04666666666666667,
+   "abstain_rate": 0.05,
+   "cpu_ms_per_q": 24.67087004253999,
+   "retrieval_cpu_ms_per_q": 0.010029636666454659,
+   "lm_head_acc": 0.04666666666666667,
+   "retrieval_recall": 0.04666666666666667,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 1.0,
+   "followed_wrong_rate": 0.9533333333333334,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in+in_country": {
+     "n": 150,
+     "acc": 0.07333333333333333
+    },
+    "works_for+hq_in": {
+     "n": 150,
+     "acc": 0.02
+    }
+   }
+  },
+  "twohop_unseen_path": {
+   "n": 200,
+   "acc": 0.0,
+   "abstain_rate": 0.51,
+   "cpu_ms_per_q": 23.482323822787986,
+   "retrieval_cpu_ms_per_q": 0.008738269999426507,
+   "lm_head_acc": 0.0,
+   "retrieval_recall": 0.0,
+   "acc_given_hit": null,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": null,
+   "followed_wrong_rate": 1.0,
+   "link_acc": 1.0,
+   "path_acc": 0.005,
+   "by_path": {
+    "born_in+in_country": {
+     "n": 200,
+     "acc": 0.0
+    }
+   }
+  },
+  "changed_near": {
+   "n": 150,
+   "acc": 0.05333333333333334,
+   "abstain_rate": 0.08666666666666667,
+   "cpu_ms_per_q": 45.48037212561337,
+   "retrieval_cpu_ms_per_q": 0.031442999999740096,
+   "stale_rate": 0.02666666666666667,
+   "lm_head_acc": 0.05333333333333334,
+   "retrieval_recall": 0.05333333333333334,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 1.0,
+   "followed_wrong_rate": 0.94,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 38,
+     "acc": 0.0
+    },
+    "lives_in+in_country": {
+     "n": 38,
+     "acc": 0.13157894736842105
+    },
+    "works_for": {
+     "n": 36,
+     "acc": 0.027777777777777776
+    },
+    "works_for+hq_in": {
+     "n": 38,
+     "acc": 0.05263157894736842
+    }
+   }
+  },
+  "changed_mid": {
+   "n": 150,
+   "acc": 0.04666666666666667,
+   "abstain_rate": 0.06,
+   "cpu_ms_per_q": 269.5246642401842,
+   "retrieval_cpu_ms_per_q": 0.03582034666635536,
+   "stale_rate": 0.02666666666666667,
+   "lm_head_acc": 0.05333333333333334,
+   "retrieval_recall": 0.04666666666666667,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 1.0,
+   "followed_wrong_rate": 0.9466666666666667,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 43,
+     "acc": 0.0
+    },
+    "lives_in+in_country": {
+     "n": 43,
+     "acc": 0.13953488372093023
+    },
+    "works_for": {
+     "n": 26,
+     "acc": 0.0
+    },
+    "works_for+hq_in": {
+     "n": 38,
+     "acc": 0.02631578947368421
+    }
+   }
+  },
+  "changed_far": {
+   "n": 150,
+   "acc": 0.02,
+   "abstain_rate": 0.04,
+   "cpu_ms_per_q": 1089.3946584408015,
+   "retrieval_cpu_ms_per_q": 0.034349393333836055,
+   "stale_rate": 0.02,
+   "lm_head_acc": 0.02,
+   "retrieval_recall": 0.02,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 1.0,
+   "followed_wrong_rate": 0.9733333333333334,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 50,
+     "acc": 0.0
+    },
+    "lives_in+in_country": {
+     "n": 31,
+     "acc": 0.0967741935483871
+    },
+    "works_for": {
+     "n": 33,
+     "acc": 0.0
+    },
+    "works_for+hq_in": {
+     "n": 36,
+     "acc": 0.0
+    }
+   }
+  },
+  "abstain_unknown": {
+   "n": 300,
+   "acc": 1.0,
+   "abstain_rate": 1.0,
+   "cpu_ms_per_q": 20.027725216607653,
+   "retrieval_cpu_ms_per_q": 0.0014849733329924675,
+   "lm_head_acc": 1.0,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": null,
+   "ans_ptr_acc_given_hit": 1.0,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "born_in": {
+     "n": 57,
+     "acc": 1.0
+    },
+    "lives_in": {
+     "n": 61,
+     "acc": 1.0
+    },
+    "lives_in+in_country": {
+     "n": 56,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 59,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 67,
+     "acc": 1.0
+    }
+   }
+  },
+  "abstain_missing": {
+   "n": 60,
+   "acc": 0.15,
+   "abstain_rate": 0.15,
+   "cpu_ms_per_q": 24.623511931540257,
+   "retrieval_cpu_ms_per_q": 0.012845850000549794,
+   "lm_head_acc": 0.15,
+   "retrieval_recall": 0.15,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": 0.0,
+   "ans_ptr_acc_given_hit": 1.0,
+   "followed_wrong_rate": 0.85,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "works_for+hq_in": {
+     "n": 60,
+     "acc": 0.15
+    }
+   }
+  }
+ },
+ "lookup": "wrong",
+ "answer_readout": true,
+ "hop_readout": true,
+ "continuity": {},
+ "eval_peak_rss_mb": 1918.6796875,
+ "struct_db": {
+  "build_cpu_ms": 0.6977930000000576,
+  "bytes": 104527
+ },
+ "text_store": {
+  "build_cpu_ms": 19.16947899999988,
+  "bytes": 312259
+ }
+}

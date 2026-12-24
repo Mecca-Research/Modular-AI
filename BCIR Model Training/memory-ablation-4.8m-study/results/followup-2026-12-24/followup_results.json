@@ -1,0 +1,1998 @@
+{
+ "shuffled_records": {
+  "seeds": [
+   101,
+   202,
+   303
+  ],
+  "acc": {
+   "real": {
+    "onehop": [
+     0.6475,
+     0.7375,
+     0.685
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.7866666666666666,
+     0.7866666666666666,
+     0.8466666666666667
+    ],
+    "changed_mid": [
+     0.8,
+     0.8333333333333334,
+     0.8333333333333334
+    ],
+    "changed_far": [
+     0.76,
+     0.7666666666666667,
+     0.8066666666666666
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "real_shuffled": {
+    "onehop": [
+     0.73,
+     0.775,
+     0.7675
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.8133333333333334,
+     0.7866666666666666,
+     0.8866666666666667
+    ],
+    "changed_mid": [
+     0.82,
+     0.8533333333333334,
+     0.8733333333333333
+    ],
+    "changed_far": [
+     0.7933333333333333,
+     0.7866666666666666,
+     0.8333333333333334
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "none": {
+    "onehop": [
+     0.025,
+     0.0075
+    ],
+    "twohop_seen": [
+     0.0,
+     0.04
+    ],
+    "twohop_unseen_entity": [
+     0.0,
+     0.09333333333333334
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.02,
+     0.03333333333333333
+    ],
+    "changed_mid": [
+     0.0,
+     0.04666666666666667
+    ],
+    "changed_far": [
+     0.02666666666666667,
+     0.02
+    ],
+    "abstain_unknown": [
+     0.0,
+     0.0
+    ],
+    "abstain_missing": [
+     0.0,
+     0.0
+    ]
+   },
+   "wrong": {
+    "onehop": [
+     0.015,
+     0.0125
+    ],
+    "twohop_seen": [
+     0.05,
+     0.05
+    ],
+    "twohop_unseen_entity": [
+     0.04666666666666667,
+     0.04666666666666667
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.05333333333333334,
+     0.05333333333333334
+    ],
+    "changed_mid": [
+     0.04666666666666667,
+     0.04666666666666667
+    ],
+    "changed_far": [
+     0.02,
+     0.02666666666666667
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     0.15,
+     0.15
+    ]
+   },
+   "registry_open": {
+    "onehop": [
+     0.7375,
+     0.685
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.7866666666666666,
+     0.8466666666666667
+    ],
+    "changed_mid": [
+     0.8333333333333334,
+     0.8333333333333334
+    ],
+    "changed_far": [
+     0.7666666666666667,
+     0.8066666666666666
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0
+    ]
+   },
+   "registry_revoked": {
+    "onehop": [
+     0.535,
+     0.3575
+    ],
+    "twohop_seen": [
+     0.43,
+     0.43
+    ],
+    "twohop_unseen_entity": [
+     0.5,
+     0.5
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.8,
+     0.8533333333333334
+    ],
+    "changed_mid": [
+     0.8866666666666667,
+     0.8733333333333333
+    ],
+    "changed_far": [
+     0.8066666666666666,
+     0.7933333333333333
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0
+    ]
+   },
+   "registry_stale": {
+    "onehop": [
+     0.7375,
+     0.685
+    ],
+    "twohop_seen": [
+     0.57,
+     0.57
+    ],
+    "twohop_unseen_entity": [
+     0.5,
+     0.5
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.5333333333333333,
+     0.5933333333333334
+    ],
+    "changed_mid": [
+     0.5466666666666666,
+     0.5466666666666666
+    ],
+    "changed_far": [
+     0.56,
+     0.6
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "lm_head_acc": {},
+  "retrieval": {
+   "onehop": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     0.7375,
+     0.685
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_seen": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_unseen_entity": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_unseen_path": {
+    "recall": [
+     null,
+     0.0,
+     0.0
+    ],
+    "acc_given_hit": [
+     null,
+     null,
+     null
+    ],
+    "acc_given_miss": [
+     null,
+     0.0,
+     0.0
+    ]
+   },
+   "changed_near": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     0.7866666666666666,
+     0.8466666666666667
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "changed_mid": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     0.8333333333333334,
+     0.8333333333333334
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "changed_far": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     0.7666666666666667,
+     0.8066666666666666
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "abstain_unknown": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "abstain_missing": {
+    "recall": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     null,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "registry": {
+   "registry_open": {
+    "parity": [
+     1.0,
+     1.0
+    ],
+    "refused_items": [
+     0,
+     0
+    ],
+    "abstain_when_refused": [
+     null,
+     null
+    ],
+    "max_refused_bytes": 0
+   },
+   "registry_revoked": {
+    "parity": [
+     0.381151832460733,
+     0.381151832460733
+    ],
+    "refused_items": [
+     369,
+     369
+    ],
+    "abstain_when_refused": [
+     1.0,
+     1.0
+    ],
+    "max_refused_bytes": 0
+   },
+   "registry_stale": {
+    "parity": [
+     0.8178010471204189,
+     0.8178010471204189
+    ],
+    "refused_items": [
+     348,
+     348
+    ],
+    "abstain_when_refused": [
+     1.0,
+     1.0
+    ],
+    "max_refused_bytes": 0
+   }
+  },
+  "onehop_by_rel": {
+   "lives_in": {
+    "in_order": [
+     0.5894039735099338,
+     0.7417218543046358,
+     0.6291390728476821
+    ],
+    "shuffled": [
+     0.695364238410596,
+     0.7682119205298014,
+     0.7417218543046358
+    ]
+   },
+   "born_in": {
+    "in_order": [
+     0.4652777777777778,
+     0.6736111111111112,
+     0.5138888888888888
+    ],
+    "shuffled": [
+     0.5833333333333334,
+     0.75,
+     0.625
+    ]
+   },
+   "works_for": {
+    "in_order": [
+     0.9809523809523809,
+     0.819047619047619,
+     1.0
+    ],
+    "shuffled": [
+     0.9809523809523809,
+     0.819047619047619,
+     1.0
+    ]
+   }
+  }
+ },
+ "answer_readout": {
+  "seeds": [
+   101,
+   202,
+   303
+  ],
+  "acc": {
+   "real": {
+    "onehop": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.49,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "real_shuffled": {
+    "onehop": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.49,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "none": {
+    "onehop": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twohop_seen": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twohop_unseen_entity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_mid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_far": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "wrong": {
+    "onehop": [
+     0.0125,
+     0.0125,
+     0.0125
+    ],
+    "twohop_seen": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "twohop_unseen_entity": [
+     0.04666666666666667,
+     0.04666666666666667,
+     0.04666666666666667
+    ],
+    "twohop_unseen_path": [
+     0.05,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.05333333333333334,
+     0.05333333333333334,
+     0.05333333333333334
+    ],
+    "changed_mid": [
+     0.04666666666666667,
+     0.04666666666666667,
+     0.04666666666666667
+    ],
+    "changed_far": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     0.15,
+     0.15,
+     0.15
+    ]
+   },
+   "registry_open": {
+    "onehop": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.49,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "registry_revoked": {
+    "onehop": [
+     0.7375,
+     0.7375,
+     0.7375
+    ],
+    "twohop_seen": [
+     0.43,
+     0.43,
+     0.43
+    ],
+    "twohop_unseen_entity": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "twohop_unseen_path": [
+     0.49,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "registry_stale": {
+    "onehop": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_seen": [
+     0.57,
+     0.57,
+     0.57
+    ],
+    "twohop_unseen_entity": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.7466666666666667,
+     0.7466666666666667,
+     0.7466666666666667
+    ],
+    "changed_mid": [
+     0.7133333333333334,
+     0.7133333333333334,
+     0.7133333333333334
+    ],
+    "changed_far": [
+     0.7933333333333333,
+     0.7933333333333333,
+     0.7933333333333333
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "lm_head_acc": {
+   "onehop": [
+    0.345,
+    0.4775,
+    0.475
+   ],
+   "twohop_seen": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twohop_unseen_entity": [
+    0.9933333333333333,
+    1.0,
+    0.9966666666666667
+   ],
+   "twohop_unseen_path": [
+    0.475,
+    0.0,
+    0.005
+   ],
+   "changed_near": [
+    0.6466666666666666,
+    0.6666666666666666,
+    0.72
+   ],
+   "changed_mid": [
+    0.7,
+    0.7533333333333333,
+    0.7333333333333333
+   ],
+   "changed_far": [
+    0.62,
+    0.6866666666666666,
+    0.6333333333333333
+   ],
+   "abstain_unknown": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "abstain_missing": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "retrieval": {
+   "onehop": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_seen": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_unseen_entity": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_unseen_path": {
+    "recall": [
+     0.49,
+     0.0,
+     0.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     null,
+     null
+    ],
+    "acc_given_miss": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "changed_near": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "changed_mid": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "changed_far": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "abstain_unknown": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "abstain_missing": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "registry": {
+   "registry_open": {
+    "parity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "refused_items": [
+     0,
+     0,
+     0
+    ],
+    "abstain_when_refused": [
+     null,
+     null,
+     null
+    ],
+    "max_refused_bytes": 0
+   },
+   "registry_revoked": {
+    "parity": [
+     0.381151832460733,
+     0.381151832460733,
+     0.381151832460733
+    ],
+    "refused_items": [
+     369,
+     369,
+     453
+    ],
+    "abstain_when_refused": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "max_refused_bytes": 0
+   },
+   "registry_stale": {
+    "parity": [
+     0.7664921465968586,
+     0.8178010471204189,
+     0.8178010471204189
+    ],
+    "refused_items": [
+     446,
+     348,
+     348
+    ],
+    "abstain_when_refused": [
+     0.9977578475336323,
+     1.0,
+     1.0
+    ],
+    "max_refused_bytes": 0
+   }
+  },
+  "onehop_by_rel": {
+   "lives_in": {
+    "in_order": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "shuffled": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "born_in": {
+    "in_order": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "shuffled": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "works_for": {
+    "in_order": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "shuffled": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "answer_readout_detached": {
+  "seeds": [
+   101,
+   202,
+   303
+  ],
+  "acc": {
+   "real": {
+    "onehop": [
+     1.0,
+     0.985,
+     1.0
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     1.0,
+     0.005,
+     1.0
+    ],
+    "changed_near": [
+     1.0,
+     0.9866666666666667,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     0.9933333333333333,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     0.9933333333333333,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "real_shuffled": {
+    "onehop": [
+     0.9975,
+     0.985,
+     1.0
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     1.0,
+     0.005,
+     1.0
+    ],
+    "changed_near": [
+     0.9933333333333333,
+     0.9866666666666667,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     0.98,
+     1.0
+    ],
+    "changed_far": [
+     0.9933333333333333,
+     0.9866666666666667,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "none": {
+    "onehop": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twohop_seen": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twohop_unseen_entity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_mid": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_far": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "wrong": {
+    "onehop": [
+     0.0125,
+     0.01,
+     0.0125
+    ],
+    "twohop_seen": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "twohop_unseen_entity": [
+     0.04666666666666667,
+     0.04666666666666667,
+     0.04666666666666667
+    ],
+    "twohop_unseen_path": [
+     0.09,
+     0.0,
+     0.09
+    ],
+    "changed_near": [
+     0.05333333333333334,
+     0.05333333333333334,
+     0.05333333333333334
+    ],
+    "changed_mid": [
+     0.04666666666666667,
+     0.04666666666666667,
+     0.04666666666666667
+    ],
+    "changed_far": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     0.15,
+     0.15,
+     0.15
+    ]
+   },
+   "registry_open": {
+    "onehop": [
+     1.0,
+     0.985,
+     1.0
+    ],
+    "twohop_seen": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twohop_unseen_path": [
+     1.0,
+     0.005,
+     1.0
+    ],
+    "changed_near": [
+     1.0,
+     0.9866666666666667,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     0.9933333333333333,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     0.9933333333333333,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "registry_revoked": {
+    "onehop": [
+     0.7375,
+     0.725,
+     0.7375
+    ],
+    "twohop_seen": [
+     0.43,
+     0.43,
+     0.43
+    ],
+    "twohop_unseen_entity": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "twohop_unseen_path": [
+     1.0,
+     0.005,
+     1.0
+    ],
+    "changed_near": [
+     1.0,
+     0.98,
+     1.0
+    ],
+    "changed_mid": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "changed_far": [
+     1.0,
+     0.9866666666666667,
+     1.0
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "registry_stale": {
+    "onehop": [
+     1.0,
+     0.985,
+     1.0
+    ],
+    "twohop_seen": [
+     0.57,
+     0.57,
+     0.57
+    ],
+    "twohop_unseen_entity": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "twohop_unseen_path": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed_near": [
+     0.7466666666666667,
+     0.7333333333333333,
+     0.7466666666666667
+    ],
+    "changed_mid": [
+     0.7133333333333334,
+     0.7066666666666667,
+     0.7133333333333334
+    ],
+    "changed_far": [
+     0.7933333333333333,
+     0.7866666666666666,
+     0.7933333333333333
+    ],
+    "abstain_unknown": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "abstain_missing": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "lm_head_acc": {
+   "onehop": [
+    0.4475,
+    0.5975,
+    0.2775
+   ],
+   "twohop_seen": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twohop_unseen_entity": [
+    1.0,
+    0.9966666666666667,
+    1.0
+   ],
+   "twohop_unseen_path": [
+    1.0,
+    0.005,
+    1.0
+   ],
+   "changed_near": [
+    0.64,
+    0.7,
+    0.6066666666666667
+   ],
+   "changed_mid": [
+    0.7066666666666667,
+    0.7333333333333333,
+    0.6733333333333333
+   ],
+   "changed_far": [
+    0.6466666666666666,
+    0.72,
+    0.54
+   ],
+   "abstain_unknown": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "abstain_missing": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "retrieval": {
+   "onehop": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     0.985,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_seen": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_unseen_entity": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "twohop_unseen_path": {
+    "recall": [
+     1.0,
+     0.005,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     0.0,
+     null
+    ]
+   },
+   "changed_near": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     0.9866666666666667,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "changed_mid": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     0.9933333333333333,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "changed_far": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     0.9933333333333333,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "abstain_unknown": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   },
+   "abstain_missing": {
+    "recall": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_given_miss": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "registry": {
+   "registry_open": {
+    "parity": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "refused_items": [
+     0,
+     0,
+     0
+    ],
+    "abstain_when_refused": [
+     null,
+     null,
+     null
+    ],
+    "max_refused_bytes": 0
+   },
+   "registry_revoked": {
+    "parity": [
+     0.381151832460733,
+     0.381151832460733,
+     0.381151832460733
+    ],
+    "refused_items": [
+     369,
+     369,
+     369
+    ],
+    "abstain_when_refused": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "max_refused_bytes": 0
+   },
+   "registry_stale": {
+    "parity": [
+     0.7130890052356021,
+     0.8172774869109948,
+     0.7130890052356021
+    ],
+    "refused_items": [
+     548,
+     349,
+     548
+    ],
+    "abstain_when_refused": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "max_refused_bytes": 0
+   }
+  },
+  "onehop_by_rel": {
+   "lives_in": {
+    "in_order": [
+     1.0,
+     0.9801324503311258,
+     1.0
+    ],
+    "shuffled": [
+     1.0,
+     0.9933774834437086,
+     1.0
+    ]
+   },
+   "born_in": {
+    "in_order": [
+     1.0,
+     0.9791666666666666,
+     1.0
+    ],
+    "shuffled": [
+     0.9930555555555556,
+     0.9652777777777778,
+     1.0
+    ]
+   },
+   "works_for": {
+    "in_order": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "shuffled": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "hop_readout_rerun": {
+  "seeds": [
+   101
+  ],
+  "acc": {
+   "real": {
+    "onehop": [
+     0.3375
+    ],
+    "twohop_seen": [
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.49
+    ],
+    "changed_near": [
+     0.62
+    ],
+    "changed_mid": [
+     0.6533333333333333
+    ],
+    "changed_far": [
+     0.6
+    ],
+    "abstain_unknown": [
+     1.0
+    ],
+    "abstain_missing": [
+     1.0
+    ]
+   },
+   "real_shuffled": {
+    "onehop": [
+     0.42
+    ],
+    "twohop_seen": [
+     1.0
+    ],
+    "twohop_unseen_entity": [
+     1.0
+    ],
+    "twohop_unseen_path": [
+     0.49
+    ],
+    "changed_near": [
+     0.6333333333333333
+    ],
+    "changed_mid": [
+     0.7066666666666667
+    ],
+    "changed_far": [
+     0.6133333333333333
+    ],
+    "abstain_unknown": [
+     1.0
+    ],
+    "abstain_missing": [
+     1.0
+    ]
+   }
+  },
+  "lm_head_acc": {},
+  "retrieval": {
+   "onehop": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     0.3375
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "twohop_seen": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "twohop_unseen_entity": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "twohop_unseen_path": {
+    "recall": [
+     0.49
+    ],
+    "acc_given_hit": [
+     1.0
+    ],
+    "acc_given_miss": [
+     0.0
+    ]
+   },
+   "changed_near": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     0.62
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "changed_mid": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     0.6533333333333333
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "changed_far": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     0.6
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "abstain_unknown": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   },
+   "abstain_missing": {
+    "recall": [
+     1.0
+    ],
+    "acc_given_hit": [
+     1.0
+    ],
+    "acc_given_miss": [
+     null
+    ]
+   }
+  },
+  "registry": {},
+  "onehop_by_rel": {
+   "lives_in": {
+    "in_order": [
+     0.4900662251655629
+    ],
+    "shuffled": [
+     0.5761589403973509
+    ]
+   },
+   "born_in": {
+    "in_order": [
+     0.3819444444444444
+    ],
+    "shuffled": [
+     0.5208333333333334
+    ]
+   },
+   "works_for": {
+    "in_order": [
+     0.05714285714285714
+    ],
+    "shuffled": [
+     0.05714285714285714
+    ]
+   }
+  }
+ }
+}

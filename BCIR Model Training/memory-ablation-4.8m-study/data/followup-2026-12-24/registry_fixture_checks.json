@@ -1,0 +1,35 @@
+{
+ "admitted_read": {
+  "bytes_read": 54,
+  "reason": null,
+  "refused": false
+ },
+ "cached_admission_after_revoke": {
+  "bytes_read": 0,
+  "reason": "sources: stale admission",
+  "refused": true
+ },
+ "gate_admitted_control_read": true,
+ "gate_masks_empty": true,
+ "gate_refused_requests_read_zero_bytes": true,
+ "out_of_bounds_row": {
+  "bytes_read": 0,
+  "reason": "sources: row outside scope",
+  "refused": true
+ },
+ "revoked_rows_admitted": 0,
+ "stale_revision_read": {
+  "bytes_read": 0,
+  "reason": "sources: stale admission",
+  "refused": true
+ },
+ "stale_source_read": {
+  "bytes_read": 0,
+  "reason": "sources: row outside scope",
+  "refused": true
+ },
+ "stale_source_rows_admitted": 0,
+ "superseded_revision_rows_admitted": 0,
+ "ungranted_purpose_rows_admitted": 0,
+ "ungranted_user_rows_admitted": 0
+}
