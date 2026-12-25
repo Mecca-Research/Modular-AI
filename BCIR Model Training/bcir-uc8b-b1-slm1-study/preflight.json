@@ -1,0 +1,107 @@
+{
+  "checks": {
+    "plain": {
+      "causal": true,
+      "gradient": [
+        {
+          "analytic": -0.9758996367454529,
+          "index": 6949,
+          "numeric": -0.9760295323157919
+        },
+        {
+          "analytic": 0.2800561487674713,
+          "index": 1695819,
+          "numeric": 0.2800688942361518
+        },
+        {
+          "analytic": -0.3332378566265106,
+          "index": 4537485,
+          "numeric": -0.3332548457191109
+        }
+      ],
+      "init": [
+        "eb8333ebed8b6dba085b5b5509f7866b62bfc522312b3745678361361c3ecf26",
+        "2dfd3bb257042978d88d5c3e707265b64fc616354e166e2dc12600bfda8e818b",
+        "2dfd3bb257042978d88d5c3e707265b64fc616354e166e2dc12600bfda8e818b"
+      ],
+      "logits_sha256": "867cd901ddcfd968762e42744b0218d020afa60315f20bf29b00e50cbe793096",
+      "loss": 9.04633428340062,
+      "matches_zero": true,
+      "max_decode_abs_error": 9.5367431640625e-07,
+      "one_step": [
+        "57e19851e41b80fb8e5f6c2e2076cdb9e1f09114056506bb4ed21a7259ca870a",
+        "57b4477f2bfa0cf232bb551643913c44465cbff60a2c4acbfcae9ad41cc66210",
+        "d74d65f7eb7365ae824542780076fb262475c5487ef79ca2d7732c7ae080258c"
+      ]
+    },
+    "shuffle": {
+      "causal": true,
+      "gradient": [
+        {
+          "analytic": -0.8849353790283203,
+          "index": 6949,
+          "numeric": -0.8848731323540804
+        },
+        {
+          "analytic": 0.27770349383354187,
+          "index": 1695819,
+          "numeric": 0.27754241172406324
+        },
+        {
+          "analytic": -0.2819303274154663,
+          "index": 4537485,
+          "numeric": -0.2819254980668262
+        }
+      ],
+      "init": [
+        "eb8333ebed8b6dba085b5b5509f7866b62bfc522312b3745678361361c3ecf26",
+        "2dfd3bb257042978d88d5c3e707265b64fc616354e166e2dc12600bfda8e818b",
+        "2dfd3bb257042978d88d5c3e707265b64fc616354e166e2dc12600bfda8e818b"
+      ],
+      "logits_sha256": "3fac497f41177bbe4ea03c04fb0605a6a89e72e6b111febb6961d2c8eede5fc6",
+      "loss": 9.11811769783108,
+      "matches_zero": false,
+      "max_decode_abs_error": 9.5367431640625e-07,
+      "one_step": [
+        "951b6a8c579fcbc186dbfc4825ac4bb0f31875e3a4cd6c060d842c17822414f7",
+        "6250da31fe3b55e5568d581e3b51e2dc28e4832d2354b75f8c674c5ee4b8ab34",
+        "d6f03080a8b4128dc3326219209383fb6869b8663e090841cbf1f9e9a30c1265"
+      ]
+    },
+    "unicode": {
+      "causal": true,
+      "gradient": [
+        {
+          "analytic": -0.994276225566864,
+          "index": 6949,
+          "numeric": -0.9941332189189467
+        },
+        {
+          "analytic": 0.27909597754478455,
+          "index": 1695819,
+          "numeric": 0.27907888715983376
+        },
+        {
+          "analytic": -0.25496000051498413,
+          "index": 4537485,
+          "numeric": -0.25495092379035356
+        }
+      ],
+      "init": [
+        "eb8333ebed8b6dba085b5b5509f7866b62bfc522312b3745678361361c3ecf26",
+        "2dfd3bb257042978d88d5c3e707265b64fc616354e166e2dc12600bfda8e818b",
+        "2dfd3bb257042978d88d5c3e707265b64fc616354e166e2dc12600bfda8e818b"
+      ],
+      "logits_sha256": "af21c3cfe16354cf1d562baf43f8452203ea2fae3636579a7ca97d7338dce75b",
+      "loss": 9.155572818655688,
+      "matches_zero": false,
+      "max_decode_abs_error": 7.748603820800781e-07,
+      "one_step": [
+        "4f77ba8fe0f3fee81597940097e8268d947c1d76a0f3bee14ec926f9587fa6f8",
+        "c1dd8866b0065c98ca689af738b671858e5844554c309d4b969af8994280d964",
+        "46af03d383b54b8c2f35499ff92ee4c14bd1ec38c9e4db45bbbd78548f72b1d7"
+      ]
+    }
+  },
+  "protocol": "cf48b33132fa5510e0c05d86cdc53ba2f6b78e872688d3bd40d0108bbae45258"
+}

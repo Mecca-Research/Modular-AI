@@ -1,0 +1,215 @@
+{
+  "2": {
+    "all_pass": true,
+    "gradcheck": [
+      {
+        "arm": "OPT-H1",
+        "decode_max_diff": 3.755e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999842,
+        "max_rel_err": 0.650746,
+        "params": 47240,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "OPT-B1",
+        "decode_max_diff": 1.371e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999966,
+        "max_rel_err": 0.01939,
+        "params": 43360,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "SLM-V2-NoFeat",
+        "decode_max_diff": 2.623e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.9999999,
+        "max_rel_err": 0.058155,
+        "params": 43360,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "SLM-UC-Shuf",
+        "decode_max_diff": 8.345e-07,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999992,
+        "max_rel_err": 0.020371,
+        "params": 52004,
+        "pass": true,
+        "uc_params": 8644
+      },
+      {
+        "arm": "SLM-UC",
+        "decode_max_diff": 1.669e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999996,
+        "max_rel_err": 0.135683,
+        "params": 52004,
+        "pass": true,
+        "uc_params": 8644
+      },
+      {
+        "arm": "HYBRID-H1-UC",
+        "decode_max_diff": 1.669e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999989,
+        "max_rel_err": 0.121586,
+        "params": 53803,
+        "pass": true,
+        "uc_params": 6563
+      }
+    ]
+  },
+  "3": {
+    "all_pass": true,
+    "gradcheck": [
+      {
+        "arm": "OPT-H1",
+        "decode_max_diff": 3.934e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999986,
+        "max_rel_err": 0.201537,
+        "params": 48120,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "OPT-B1",
+        "decode_max_diff": 1.371e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999966,
+        "max_rel_err": 0.01939,
+        "params": 43360,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "SLM-V2-NoFeat",
+        "decode_max_diff": 2.623e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.9999999,
+        "max_rel_err": 0.058155,
+        "params": 43360,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "SLM-UC-Shuf",
+        "decode_max_diff": 8.345e-07,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999992,
+        "max_rel_err": 0.020371,
+        "params": 52004,
+        "pass": true,
+        "uc_params": 8644
+      },
+      {
+        "arm": "SLM-UC",
+        "decode_max_diff": 1.669e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999996,
+        "max_rel_err": 0.135683,
+        "params": 52004,
+        "pass": true,
+        "uc_params": 8644
+      },
+      {
+        "arm": "HYBRID-H1-UC",
+        "decode_max_diff": 3.308e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999801,
+        "max_rel_err": 0.191821,
+        "params": 54683,
+        "pass": true,
+        "uc_params": 6563
+      }
+    ]
+  },
+  "4": {
+    "all_pass": true,
+    "gradcheck": [
+      {
+        "arm": "OPT-H1",
+        "decode_max_diff": 7.391e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999801,
+        "max_rel_err": 0.366862,
+        "params": 48120,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "OPT-B1",
+        "decode_max_diff": 1.371e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999966,
+        "max_rel_err": 0.01939,
+        "params": 43360,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "SLM-V2-NoFeat",
+        "decode_max_diff": 2.623e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.9999999,
+        "max_rel_err": 0.058155,
+        "params": 43360,
+        "pass": true,
+        "uc_params": 0
+      },
+      {
+        "arm": "SLM-UC-Shuf",
+        "decode_max_diff": 8.345e-07,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999992,
+        "max_rel_err": 0.020371,
+        "params": 52004,
+        "pass": true,
+        "uc_params": 8644
+      },
+      {
+        "arm": "SLM-UC",
+        "decode_max_diff": 1.669e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99999996,
+        "max_rel_err": 0.135683,
+        "params": 52004,
+        "pass": true,
+        "uc_params": 8644
+      },
+      {
+        "arm": "HYBRID-H1-UC",
+        "decode_max_diff": 6.497e-06,
+        "decode_state_exact": true,
+        "det_1t_2t_diff": 0.0,
+        "grad_cosine": 0.99996371,
+        "max_rel_err": 0.33364,
+        "params": 54683,
+        "pass": true,
+        "uc_params": 6563
+      }
+    ]
+  }
+}

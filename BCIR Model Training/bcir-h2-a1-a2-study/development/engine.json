@@ -1,0 +1,153 @@
+{
+  "binary": "863e1f3c1cb5ae1d63ef05c5e088b869be9753c525ef74e21303c026496815bd",
+  "bridge": "d65cc82d1dd10558c6d8916fe8adb47ddaf524d030916de69e0d4b5ae314e23a",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "driver": "49e4d53eafee335b5d4ec848bfdb29f04dfa6834547722405bb87708fae39a7c",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-march=native",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "hardware": {
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.30"
+    },
+    "cgroup": {
+      "cpu.max": null,
+      "cpuset.cpus.effective": null,
+      "memory.max": null
+    },
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "cpu": {
+      "address sizes": "46 bits physical, 48 bits virtual",
+      "cache size": "1024 KB",
+      "cpu cores": "9",
+      "cpu family": "25",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities",
+      "microcode": "0x1000065",
+      "model": "17",
+      "model name": "AMD EPYC 9V74 80-Core Processor",
+      "siblings": "9",
+      "stepping": "1",
+      "vendor_id": "AuthenticAMD"
+    },
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gpu_devices": [],
+    "kernel": "6.18.64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "memory": {
+      "Hugepagesize": "2048 kB",
+      "MemAvailable": "9381284 kB",
+      "MemTotal": "10206448 kB",
+      "SwapTotal": "0 kB"
+    },
+    "numpy": "2.3.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "page_bytes": 4096,
+    "pool_threads": 2,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "storage_bytes": 20957446144,
+    "system": "Linux",
+    "threading": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "topology": [
+      {
+        "core id": "0",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "0"
+      },
+      {
+        "core id": "1",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "1"
+      },
+      {
+        "core id": "2",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "2"
+      },
+      {
+        "core id": "3",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "3"
+      },
+      {
+        "core id": "4",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "4"
+      },
+      {
+        "core id": "5",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "5"
+      },
+      {
+        "core id": "6",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "6"
+      },
+      {
+        "core id": "7",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "7"
+      },
+      {
+        "core id": "8",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "8"
+      }
+    ]
+  },
+  "peer": "7eb944250eb344d4aa719adbce5783c6d4c08fef",
+  "sources": {
+    "bcir_uc_slm.h": "bea21c2b5dd5e56a8603d6f5d273963f4bed28617a64f99ebeca4dbcb3ee0ad8",
+    "bcir_uc_slm_engine.c": "356fba6f5aed5d1db58256c08333a1e582ca3e96b757be61995b8dda990091a8",
+    "bcir_uc_slm_mixers.c": "d34ad30772e7a985d6a358bde0f3a3a982b108a431f88fe6f506a53bb8be9abd",
+    "bcir_uc_tok_feat.h": "750fa3497a4cc6465bf4c626bae608af1be4e5d5a8e7249938c9e8566d57a4b9"
+  },
+  "translation_unit": "10e24adaeb745e9bf7a462c1caa5645408a8a25d998124f54a21453775cab2b9",
+  "units": {
+    "bcir_asm_avx2.c": "edc9a21afae0daef83ab3e7825bedb4128075b7aa59f0a482daaf24cca94d17a",
+    "bcir_asn1.c": "b306719d14222248d44e98ebd4de17fa1a2f33fa0ae6a8bdefda405118f523f6",
+    "bcir_bpe.c": "9e0a03a584808ee3cca97363c566f47d211103a37a86960267d9102e6d611d4d",
+    "bcir_jer.c": "2ee1063be6c1e5be3c743df11ef697157595f5dead3ea83acc5b6728681c3352",
+    "bcir_runtime.c": "9357aa350c7a75a632e2306a3df6e295a7316a94f2076903403e18e4f0d168ba",
+    "bcir_sha256.c": "089a86472e2f64dad437413eeda46e09b11fd10ba1e3f7cf22051e5fe65b254c",
+    "bcir_tensor.c": "18241b181820728c34121d3f0eac79eb73bc7e4bd56690663eeffda1b025b7ec",
+    "bcir_uc_bpe.c": "952dcd14c74799a052ef3ac7662fcfdc435843e94cf5bf8848a32b1e12a8ecae",
+    "bcir_uc_catalog.c": "c4f74ede15db92402779118584ddc6560718374815873885c62a12954d10c245",
+    "bcir_uc_idna.c": "c8343c31221f796bcb3463b668b6b82a37c79ef235e56ccff1a8858e4d8ae220",
+    "bcir_uc_segment.c": "e1ad6f61bfc44f3aab7ff7b72224ad9dedfc031682c4bf27eaeae50124c7c1fb",
+    "bcir_unicode.c": "8625d4174b68fc8ac2f97220aef62fdd277f6dc7a69929364b1badbb4e379d86"
+  }
+}

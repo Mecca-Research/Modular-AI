@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "0f5fabcd8924e152a396351cb4b99823d1772eef42ab78581ea354b7f27655a4",
+  "bridge_sha256": "bc85266b091233a15dc07f0b65b1f4c93ae38c34e3e43795508d2974cbe8cf9d",
+  "compiler": "gcc",
+  "compiler_version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "external": {
+    "bcir_xeon_bakeoff.h": "d9a54488a29293a706d8adfa9ddfb418908bfd6176cc3c0f3b1e68c8537b003a",
+    "bcir_xeon_bakeoff_engine.c": "2c648f12bd82f2be115ee817aa44aa49390926b5c44988eab0a808ead68f4dee",
+    "bcir_xeon_mixers.c": "d953e964a2d04f10b61e002a14fb2aed7e4f9f6b06e5bc1089a2419d2f526455"
+  },
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-march=native",
+    "-ffp-contract=off",
+    "-fPIC",
+    "-shared",
+    "-fvisibility=hidden",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wl,--gc-sections",
+    "-ffp-contract=off",
+    "-fno-math-errno",
+    "-O3"
+  ],
+  "modular": "6c5218f19ad7989eeffaa4f4cfc5dcaab7c6e842",
+  "translation_unit": "735b2ddd40b675fad6d5657fe03f91b8518a12a73d9441ac744f1b7158c13bf5",
+  "units": {
+    "runtime/c/bcir_asm_avx2.c": "edc9a21afae0daef83ab3e7825bedb4128075b7aa59f0a482daaf24cca94d17a",
+    "runtime/c/bcir_tensor.c": "18241b181820728c34121d3f0eac79eb73bc7e4bd56690663eeffda1b025b7ec"
+  }
+}

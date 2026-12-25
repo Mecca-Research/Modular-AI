@@ -1,0 +1,53 @@
+{
+  "architecture": "B1",
+  "checkpoint": "7a20ff8543489c3bc2fdf9e370fc98ffcade26318b35398fe6f0124372e49df4",
+  "dev": 3.6144551763781685,
+  "ff": 176,
+  "initial": [
+    0,
+    "eefd621f6c1f39c1787552f9560d1da1caab063e1cf3c688bd434ad21ddf3304",
+    "beddb407cbe0ecb6c6daadf69cc3ce2b0f8fa8e907dd42305fb4c01596af4aff",
+    "beddb407cbe0ecb6c6daadf69cc3ce2b0f8fa8e907dd42305fb4c01596af4aff"
+  ],
+  "inputs": {
+    "corpus.json": "5cd446af750960a669fab47d559be25bf9ec441d82753cacf6133384a7c184ea",
+    "dev.json": "638ee33b54e6ef2afd013824a6756d0f05fcaf35864942cb10f58fb5f50e6f43",
+    "diacritic.json": "50e451b03c275cab8e7bfac63b4fca05c5dc9caf3053457fda0c0db002922f2d",
+    "engine.json": "0ccb191e02ed39940334389447fd4ac84d7dc9c7233b47fc0b7417c86d17a8e1",
+    "general.json": "2d4c5181924539444225a4421a591cccc3adeb240e8062e50626a80ad9351592",
+    "homoglyph.json": "7bc1d50b7f9bfb89da1c268bb63a5d798048cf2fe880fd4baa6792913574c2c6",
+    "raw-dev.npz": "c19202f6ceb5a94e801cb945aa9e84d1fc0bf1232e03f51ab325596e6b04c5bc",
+    "raw-diacritic.npz": "dbadd0a4487908863fd66dfe0b4d9213b2ea7734d47852df9aa8af08c109b966",
+    "raw-general.npz": "953577660422188d02ac40ab84658d1482a8cab09cee8f5e9754199fd35ac916",
+    "raw-homoglyph.npz": "19cf6674a61ac035bc232124d23c3c82b0afacaac9d10585b98d48eaa4956c19",
+    "raw-tech.npz": "90072f69846cff0269eb6f419dc75056d38b6a71403235bbd66adf11d392ff83",
+    "raw-train.npz": "ea8a7eb0632c1acc5d69fc3403b5d03eb38e0124597d2b66373be8de67d6e884",
+    "raw-unicode_rich.npz": "eac585911292c23ae090d1de35373cc989d10de3b3a39d4ecf5019890ac58572",
+    "shuffled.bin": "b2dc78172e89301979a24c74c8c3f78e51560c0dcb0a4c22f4ea16bfa6ff6a47",
+    "tech.json": "506110830989fdb62586dec8cba168e1496118eb9de835273309a4c779a2c6a8",
+    "train.json": "571914ee6d0e32d4d5946f07dfd78097b70af812096d1d3b3280bc27572e499c",
+    "true.bin": "2d6f2b179f19b1cbc7e1fe22420898818be36d33a1a9cb51000737649f45bd56",
+    "unicode_rich.json": "d551139acb737c590fb94f07f31ac9728ee15136049fa6a036f850e16cbcf255",
+    "v2-dev.npz": "fd06ab1f3507c48a96794edef86e185bc320dae03eee9b9b77a68d799fb75a92",
+    "v2-diacritic.npz": "f52efe604fce01d27169606fea3b278d8827061723fa8c7ebdde01426fe2061b",
+    "v2-general.npz": "ab67ff7102749cb4d395c11a5ad7f8470e0237dcb916d0b9f60878c7bdcbb870",
+    "v2-homoglyph.npz": "dab2d2ec345f9e2541c26466d829c0c23181862421d8a0861eca0ba35680497d",
+    "v2-tech.npz": "75412c417fd9680ebd4a51614a722ce308d4b9def6ccaf67cb4c22b4822cf69b",
+    "v2-train.npz": "e07a4a85390341716a4bf82fd82ac91c1b2e5e0157b197ff63d084c6ec51a56d",
+    "v2-unicode_rich.npz": "c59536f4f3c183ae5b627e1932b873dd70320eef7044fd29e973a6fc9d6dc140"
+  },
+  "lr": 0.0035,
+  "mixers": "QQQQ",
+  "params": 1582464,
+  "seed": 303,
+  "selected": false,
+  "test": {
+    "diacritic": 9.712649456733079,
+    "general": 4.2326556990494275,
+    "homoglyph": 9.62124309119229,
+    "tech": 4.6479634030894825,
+    "unicode_rich": 8.949530226948164
+  },
+  "tokenizer": "raw",
+  "weight_digest": "d054fd92413d093fe2a7323d57eab66238925faf7fd85fe6c8a5d5e5b02d0cfa"
+}
