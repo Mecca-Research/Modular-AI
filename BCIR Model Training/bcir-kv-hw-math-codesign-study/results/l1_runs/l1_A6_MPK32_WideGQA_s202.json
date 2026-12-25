@@ -1,0 +1,11 @@
+{
+  "track": "L1_real_lm",
+  "arm": "A6_MPK32_WideGQA", "seed": 202, "steps": 300, "tokens": 614400,
+  "non_embed_params": 4405732, "total_params": 5454308, "ff": 672,
+  "state_4k_fp32_mib": 6.097, "state_4k_f16_mib": 3.097,
+  "peak_lr": 0.003500, "final_train_loss": 6.39963, "nan_inf": 0,
+  "train_sec": 334.82, "train_tok_s": 1835.0, "vmhwm_mib": 399.49,
+  "eval_bpb": {"dev": 2.89042, "test_bcir": 2.99674, "test_gpt": 2.48073, "extrap_4x_dev": 2.83471},
+  "eval_ce": {"dev": 6.49874, "test_bcir": 6.43199, "test_gpt": 6.23909, "extrap_4x_dev": 6.49328},
+  "cached_decode_tok_s": {"fp32_T256": 470.0, "f16c_T256": 356.6, "f16c_T1024": 339.7, "f16c_T4096": 170.8}
+}

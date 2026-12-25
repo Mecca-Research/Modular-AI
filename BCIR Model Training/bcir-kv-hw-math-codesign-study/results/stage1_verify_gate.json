@@ -1,0 +1,13 @@
+{
+  "gate": "Stage 1 Analytical Gradcheck + 1T==2T Determinism + Prefill==CachedDecode",
+  "arms": [
+    {"arm": "A1_GQA_B0", "non_embed_params": 590976, "ff": 256, "gradcheck_cos": 0.99999941, "gradcheck_max_abs": 4.385e-05, "prefill_vs_decode_max_abs": 5.066e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A2_GQA_WideHead", "non_embed_params": 590976, "ff": 256, "gradcheck_cos": 0.99999686, "gradcheck_max_abs": 6.060e-05, "prefill_vs_decode_max_abs": 6.557e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A3_MLA_Absorbed", "non_embed_params": 595328, "ff": 224, "gradcheck_cos": 0.99999826, "gradcheck_max_abs": 7.919e-05, "prefill_vs_decode_max_abs": 6.855e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A4_MTLA_s2", "non_embed_params": 595848, "ff": 224, "gradcheck_cos": 0.99999846, "gradcheck_max_abs": 5.700e-05, "prefill_vs_decode_max_abs": 7.302e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A5_PyramidMLA", "non_embed_params": 595328, "ff": 224, "gradcheck_cos": 0.99999509, "gradcheck_max_abs": 4.847e-05, "prefill_vs_decode_max_abs": 8.345e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A6_MPK32_WideGQA", "non_embed_params": 583436, "ff": 224, "gradcheck_cos": 0.99999594, "gradcheck_max_abs": 4.939e-05, "prefill_vs_decode_max_abs": 4.768e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A7_CoDesign_Hybrid", "non_embed_params": 600236, "ff": 208, "gradcheck_cos": 0.99999515, "gradcheck_max_abs": 6.070e-05, "prefill_vs_decode_max_abs": 4.470e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true}
+  ],
+  "all_pass": true
+}
