@@ -81,4 +81,9 @@ gets one more point above it. Accuracies in %.
 {tables}
 ## Key-value track K1 (cache shapes)
 
+Fourteen shapes at R0 on 3 seeds (lr 5e-4), then the best three that pass the R0 keep rule plus the
+smallest-state passer at R1. At 10:02 UTC the cloud host restarted onto a Xeon @ 2.10 GHz (also AMX); a
+finished run (K1mqa seed 101) repeated bit for bit there, so accuracies are comparable across the move, but
+tok/s after that point comes from the new host.
+
 {k1t}""")

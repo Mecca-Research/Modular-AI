@@ -58,3 +58,33 @@
 2026-12-25T09:43:52Z start R0 K1mqa s303 lr0.0005
 2026-12-25T09:47:08Z end R0 K1mqa s303 lr0.0005 rc0 K1mqa s303 ff368 ne730240 loss 1.82755 tok/s 83565.1 kv1 0.434 mqar16 0.04838 wall 60.7s
 2026-12-25T09:47:09Z start R0 K1mha s303 lr0.0005
+2026-12-25T09:50:22Z end R0 K1mha s303 lr0.0005 rc0 K1mha s303 ff304 ne730240 loss 1.78061 tok/s 81691.4 kv1 0.662 mqar16 0.05425 wall 62.1s
+2026-12-25T09:50:22Z start R0 K1h8g2 s303 lr0.0005
+2026-12-25T09:54:29Z end R0 K1h8g2 s303 lr0.0005 rc0 K1h8g2 s303 ff368 ne730240 loss 1.83709 tok/s 71328.0 kv1 0.389 mqar16 0.045 wall 71.0s
+2026-12-25T09:54:30Z start R0 K1h8g1 s303 lr0.0005
+2026-12-25T10:05:51Z K1 start
+2026-12-25T10:05:52Z start R0 K1h8g1 s303 lr0.0005
+2026-12-25T10:10:41Z end R0 K1h8g1 s303 lr0.0005 rc0 K1h8g1 s303 ff384 ne738432 loss 1.85225 tok/s 65109.3 kv1 0.298 mqar16 0.04531 wall 78.1s
+2026-12-25T10:10:41Z start R0 K1h2g1 s303 lr0.0005
+2026-12-25T10:13:36Z end R0 K1h2g1 s303 lr0.0005 rc0 K1h2g1 s303 ff352 ne738432 loss 1.76844 tok/s 83389.5 kv1 0.602 mqar16 0.05425 wall 61.4s
+2026-12-25T10:13:37Z start R0 K1mla50 s303 lr0.0005
+2026-12-25T10:17:46Z end R0 K1mla50 s303 lr0.0005 rc0 K1mla50 s303 ff304 ne738688 loss 1.82717 tok/s 61817.2 kv1 0.412 mqar16 0.04819 wall 82.2s
+2026-12-25T10:17:47Z start R0 K1mla25 s303 lr0.0005
+2026-12-25T10:21:56Z end R0 K1mla25 s303 lr0.0005 rc0 K1mla25 s303 ff336 ne738560 loss 1.89827 tok/s 65094.8 kv1 0.319 mqar16 0.0445 wall 78.3s
+2026-12-25T10:21:56Z start R0 K1mlaNoPE s303 lr0.0005
+2026-12-25T10:25:55Z end R0 K1mlaNoPE s303 lr0.0005 rc0 K1mlaNoPE s303 ff336 ne746880 loss 3.51351 tok/s 70067.7 kv1 0.442 mqar16 0.04662 wall 72.7s
+2026-12-25T10:25:56Z start R0 K1mlaR8 s303 lr0.0005
+2026-12-25T10:29:57Z end R0 K1mlaR8 s303 lr0.0005 rc0 K1mlaR8 s303 ff320 ne732544 loss 3.19489 tok/s 59529.9 kv1 0.515 mqar16 0.0465 wall 85.6s
+2026-12-25T10:29:57Z start R0 K1mlaR25 s303 lr0.0005
+2026-12-25T10:34:14Z end R0 K1mlaR25 s303 lr0.0005 rc0 K1mlaR25 s303 ff320 ne742784 loss 1.86167 tok/s 60520.7 kv1 0.433 mqar16 0.04738 wall 84.1s
+2026-12-25T10:34:15Z start R0 K1m31 s303 lr0.0005
+2026-12-25T10:39:50Z end R0 K1m31 s303 lr0.0005 rc0 K1m31 s303 ff320 ne749316 loss 2.12702 tok/s 34449.7 kv1 0.393 mqar16 0.04188 wall 146.5s
+2026-12-25T10:39:51Z start R0 K1mggm s303 lr0.0005
+2026-12-25T10:44:18Z end R0 K1mggm s303 lr0.0005 rc0 K1mggm s303 ff320 ne729304 loss 1.74422 tok/s 46759.0 kv1 0.695 mqar16 0.05862 wall 108.3s
+2026-12-25T10:44:19Z start R0 K1mh11g4 s303 lr0.0005
+2026-12-25T10:48:56Z end R0 K1mh11g4 s303 lr0.0005 rc0 K1mh11g4 s303 ff304 ne737496 loss 1.73132 tok/s 47291.6 kv1 0.718 mqar16 0.06006 wall 107.1s
+2026-12-25T10:48:56Z start R0 K1mh11h8 s303 lr0.0005
+2026-12-25T10:54:18Z end R0 K1mh11h8 s303 lr0.0005 rc0 K1mh11h8 s303 ff336 ne740560 loss 1.78794 tok/s 39436.4 kv1 0.507 mqar16 0.052 wall 128.1s
+2026-12-25T10:54:18Z K1 R0 summary {"K1mqa": {"kv1": 0.4217, "mqar16": 0.0492, "state_kib": 4096, "n": 3, "keep": false}, "K1mha": {"kv1": 0.5697, "mqar16": 0.0551, "state_kib": 16384, "n": 3, "keep": true}, "K1h8g2": {"kv1": 0.3203, "mqar16": 0.0469, "state_kib": 4096, "n": 3, "keep": false}, "K1h8g1": {"kv1": 0.2573, "mqar16": 0.0453, "state_kib": 2048, "n": 3, "keep": false}, "K1h2g1": {"kv1": 0.6043, "mqar16": 0.0557, "state_kib": 8192, "n": 3, "keep": true}, "K1mla50": {"kv1": 0.437, "mqar16": 0.0453, "state_kib": 5120, "n": 3, "keep": false}, "K1mla25": {"kv1": 0.312, "mqar16": 0.0453, "state_kib": 3072, "n": 3, "keep": false}, "K1mlaNoPE": {"kv1": 0.5197, "mqar16": 0.0456, "state_kib": 4096, "n": 3, "keep": true}, "K1mlaR8": {"kv1": 0.494, "mqar16": 0.0446, "state_kib": 4352, "n": 3, "keep": true}, "K1mlaR25": {"kv1": 0.41, "mqar16": 0.0495, "state_kib": 4608, "n": 3, "keep": false}, "K1m31": {"kv1": 0.5557, "mqar16": 0.05, "state_kib": 2099, "n": 3, "keep": true}, "K1mggm": {"kv1": 0.7053, "mqar16": 0.0581, "state_kib": 4130, "n": 3, "keep": true}, "K1mh11g4": {"kv1": 0.7527, "mqar16": 0.0574, "state_kib": 8226, "n": 3, "keep": true}, "K1mh11h8": {"kv1": 0.503, "mqar16": 0.0502, "state_kib": 2084, "n": 3, "keep": true}}
+2026-12-25T10:54:18Z K1 picked for R1 ["K1mh11g4", "K1mggm", "K1h2g1", "K1mh11h8"]
+2026-12-25T10:54:18Z start R1 K1mh11g4 s101 lr0.0005
