@@ -34,6 +34,7 @@ control with the same evidence budget. The code, the method and the full report 
 | `results/followup-2026-12-24/runs_hop_rep/` | the 2026-12-20 per-hop configuration retrained on the 2026-12-24 host, seed 101 (run-to-run noise check) |
 | `results/followup-2026-12-24/unicode_join.json` | the Unicode name join alone, both policies, with its gates |
 | `results/followup-2026-12-24/followup_results.{json,md}` | every table of the 2026-12-24 follow-ups (`lookup_table.py`) |
+| `results/followup-2026-12-24/runs_*/*.log`, `*.eval.log` | console logs of the 2026-12-24 runs: training loss per logged step, then the eval summary |
 | `REPORT.md` | copy of the report |
 
 Checkpoints are not committed (about 20 MB each); `run_job.sh` rebuilds any run from its seed, and
