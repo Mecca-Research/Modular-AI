@@ -123,7 +123,7 @@ This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) pre
 
 ```bash
 # 1. Build frozen Track 1B C11 engine & run full analytical gradcheck (LM + SFT masked + SLM-5 distill)
-python3 -u "BCIR Model Training/bcir-track1b-masked-rag-and-slm5-distill-study/src/build_track1b_engine.py" --force
+python3 -u "BCIR Model Training/bcir-track1b-masked-rag-and-slm5-distill-study/src/build_track1b_engine.py" --force --save-gradcheck
 
 # 2. Stage 1B-A: Train all 11 arms (batched per arm to stay within single-command time limits) & finalize
 for arm in R1-OPT-B1 R1-OPT-H1 R1-SLM-V2-NoFeat R1-SLM-UC-Shuf R1-SLM-UC R1-HYBRID-H1-UC R1-OPT-B1-UnmaskedWin R1-HYBRID-H1-UC-UnmaskedWin; do

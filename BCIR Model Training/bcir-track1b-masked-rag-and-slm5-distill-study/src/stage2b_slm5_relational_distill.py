@@ -710,17 +710,31 @@ def main() -> None:
                     _print_method_line(mn, md)
                 continue
 
-            # Load or extract frozen hidden states + tokenized sequences (cached per ckpt_sha!)
-            hid_cache_p = DISTILL_CACHE_DIR / f"hid_{safe_lbl}_{ckpt_sha[:12]}.npz"
-            tok_cache_p = DISTILL_CACHE_DIR / f"toks_{safe_lbl}_{ckpt_sha[:12]}.json"
-            if hid_cache_p.exists() and tok_cache_p.exists():
-                z = np.load(hid_cache_p)
-                H_last_all = z["H_last_all"]
-                H_mean_all = z["H_mean_all"]
-                H_min_frozen_test = z["H_min_frozen_test"]
-                tok_seqs_all = json.loads(tok_cache_p.read_text(encoding="utf-8"))
-                print(f"  [REUSE hidden matrices {H_mean_all.shape}]")
-            else:
+            # Load or extract frozen hidden states + tokenized sequences (bound to full ckpt + engine provenance)
+            hid_cache_p = DISTILL_CACHE_DIR / f"hid_{safe_lbl}_{ckpt_sha[:12]}_{eng_sha[:12]}.npz"
+            tok_cache_p = DISTILL_CACHE_DIR / f"toks_{safe_lbl}_{ckpt_sha[:12]}_{eng_sha[:12]}.json"
+            hid_prov = {
+                "arm_label": arm_label,
+                "base_checkpoint_sha256": ckpt_sha,
+                "engine_sha256": eng_sha,
+                "tokenizer": "uc8b_scalar_bpe_v2" if use_uc_v2 else "raw_bpe_v1",
+                "lut_kind": lut_kind,
+            }
+            reused_hid = False
+            if args.reuse_saved and hid_cache_p.exists() and tok_cache_p.exists():
+                try:
+                    tok_doc = json.loads(tok_cache_p.read_text(encoding="utf-8"))
+                    if isinstance(tok_doc, dict) and tok_doc.get("provenance") == hid_prov:
+                        z = np.load(hid_cache_p)
+                        H_last_all = z["H_last_all"]
+                        H_mean_all = z["H_mean_all"]
+                        H_min_frozen_test = z["H_min_frozen_test"]
+                        tok_seqs_all = tok_doc["tok_seqs_all"]
+                        reused_hid = True
+                        print(f"  [REUSE hidden matrices {H_mean_all.shape} engine={eng_sha[:12]}]")
+                except Exception:
+                    reused_hid = False
+            if not reused_hid:
                 H_last_all, _ = extract_hidden_matrix(
                     eng_bin, ckpt_p, ckpt_sha, lut_kind=lut_kind, use_uc_v2=use_uc_v2,
                     prompts=uc_env["std_prompts"], targets=uc_env["targets_gc"], pool_hidden="last",
@@ -736,7 +750,10 @@ def main() -> None:
                     pool_hidden="mean",
                 )
                 np.savez(hid_cache_p, H_last_all=H_last_all, H_mean_all=H_mean_all, H_min_frozen_test=H_min_frozen_test)
-                tok_cache_p.write_text(json.dumps(tok_seqs_all), encoding="utf-8")
+                tok_cache_p.write_text(
+                    json.dumps({"provenance": hid_prov, "tok_seqs_all": tok_seqs_all}),
+                    encoding="utf-8",
+                )
             d_in = H_mean_all.shape[1]
 
             tr_items = [(tok_seqs_all[i], uc_env["unit_vecs"][i]) for i in train_idx]
