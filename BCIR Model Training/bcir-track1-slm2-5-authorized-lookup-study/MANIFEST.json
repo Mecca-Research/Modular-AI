@@ -1,0 +1,122 @@
+{
+  "study": "bcir-track1-slm2-5-authorized-lookup-study",
+  "engine_sha256": "29c80e962bf021539bcce7ce6b54ce159d4e2036519c1ba762d71af2ade67b37",
+  "files_count": 23,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 10984,
+      "sha256": "0e8a0812fc69ec81b36fa99822fd9d756a9a018a9cc3b5338fc919477f482f9d"
+    },
+    {
+      "path": "figures/fig1_slm2_5_conformance_and_q15_sharding.png",
+      "bytes": 314513,
+      "sha256": "cae4a8caa462c4d4c9b75a656a55a60316649342df936fc5eb6c364eca53129e"
+    },
+    {
+      "path": "figures/fig2_reversible_unicode_spans_and_nonascii_rag.png",
+      "bytes": 352589,
+      "sha256": "6a1a90800f288ad0cd76bcf7a06faba10ef9888926e120193d2c436dba77d1d6"
+    },
+    {
+      "path": "figures/fig3_cross_topology_rag_controls_pre_vs_post.png",
+      "bytes": 254782,
+      "sha256": "7e443642c12d585384d6a5297b509600022e7beba2e580a23f02540ddbe6a7a2"
+    },
+    {
+      "path": "figures/fig4_fact_update_artifact_vs_counterfactual.png",
+      "bytes": 352481,
+      "sha256": "0d0758a5239ba7deccf9370b3827a77b4cecf418fa29f509031c549f18ed69aa"
+    },
+    {
+      "path": "figures/fig5_slm5_q8_projection_and_revocation_guard.png",
+      "bytes": 366864,
+      "sha256": "2971d6fcc1b00e46efffeefcea0463d3520046fdc9a306b82d16ed936174d15f"
+    },
+    {
+      "path": "figures/fig6_balanced_latency_and_kv_pareto.png",
+      "bytes": 377216,
+      "sha256": "33b013b45e7879bd1689629542997f6a0b2969945674c6b1de04634ee0ed51a4"
+    },
+    {
+      "path": "results/raw_bpe8192_v1.json",
+      "bytes": 363764,
+      "sha256": "a957cf042c5c2f6ecc00a18d8dbacab3133e6893154d2773715a2f24492f287c"
+    },
+    {
+      "path": "results/stage1_slm2_5_conformance.json",
+      "bytes": 13050,
+      "sha256": "0c1d9400045c6291e7bb0a36742b4112f1ae3f3dd825a9cc8a29ead3a7ac8f3b"
+    },
+    {
+      "path": "results/stage2_track1_frozen_lookup.json",
+      "bytes": 62313,
+      "sha256": "9016de76380b0a35875d8d9a4bcc7c303cc7edfa879eb439e0cb88c03a49a5ab"
+    },
+    {
+      "path": "results/stage2b_track1_retrieval_transfer.json",
+      "bytes": 40745,
+      "sha256": "9bf456b3e778fead5988e14af989e1914cce92a35f166792a36ec3fd5a74a06e"
+    },
+    {
+      "path": "results/track1_engine_gradcheck.json",
+      "bytes": 1951,
+      "sha256": "3bd9e9b1bae923ebc789617cdfed54538efece0e54e17ba2b86546918cf736d5"
+    },
+    {
+      "path": "results/uc8b_bpe8192_v2.json",
+      "bytes": 177610,
+      "sha256": "4584eed38aa7d444fb4a058167dc4112ba9cfdb2f8dd02143d801b3d9df87e5f"
+    },
+    {
+      "path": "src/bcir_uc_slm.h",
+      "bytes": 8298,
+      "sha256": "b1c735e8428f871fecab36d40bf63a510e9d9d609b89cb64054f2645885e0a74"
+    },
+    {
+      "path": "src/bcir_uc_slm_engine.c",
+      "bytes": 163320,
+      "sha256": "600c36ae55417ec03ff0a789a18759d170ddb80ef5585b7552aad104a32dccf2"
+    },
+    {
+      "path": "src/bcir_uc_slm_mixers.c",
+      "bytes": 32935,
+      "sha256": "d34ad30772e7a985d6a358bde0f3a3a982b108a431f88fe6f506a53bb8be9abd"
+    },
+    {
+      "path": "src/bcir_uc_tok_feat.h",
+      "bytes": 3598,
+      "sha256": "6c6a5a129b85155a97aa8b92518397f51b1516102cf24bbd0b45bff8b8ec153c"
+    },
+    {
+      "path": "src/build_track1_engine.py",
+      "bytes": 20790,
+      "sha256": "2fed470404cc247fb71eb8c4d638c0f38338ec4cd9dc4d158ff624bf63680873"
+    },
+    {
+      "path": "src/slm2_5_lookup_core.py",
+      "bytes": 47424,
+      "sha256": "4ed9b125482a12e73a76eb7319ce1f5f2b61beb615d7d18212acff7109f6e752"
+    },
+    {
+      "path": "src/stage1_slm2_5_conformance_and_faults.py",
+      "bytes": 58229,
+      "sha256": "a748aec0b4f9adfdd01d0f33754fe6d218b3f2ffbf5c8a443830bd0f324bc921"
+    },
+    {
+      "path": "src/stage2_frozen_b1_and_topology_rag.py",
+      "bytes": 70495,
+      "sha256": "2d0aa6ad066daece781fdc961dd3a23ab17316566f29da4815f5291d42e1f715"
+    },
+    {
+      "path": "src/stage2b_retrieval_conditioned_transfer.py",
+      "bytes": 40802,
+      "sha256": "f3c672a53d5a8d04b9ea1c90cf06835697d44a8d63ca247a6d2bc3ebad761cbf"
+    },
+    {
+      "path": "src/stage3_figures_readme_manifest.py",
+      "bytes": 44654,
+      "sha256": "034913ddefb474d5d39fba9cddb30265cdbca532b3d3b820be41364bfceb93d2"
+    }
+  ]
+}
