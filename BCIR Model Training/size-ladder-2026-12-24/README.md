@@ -18,5 +18,6 @@ come from `recall_gen train 256 TOKENS SEED` (R1: 20M tokens per seed). The lang
 no-Wikipedia R1-lite data, rebuilt with `build_r1_nowiki.py` and checked against its manifest (all 26
 files match by SHA-256).
 
-Status: stage 1 is finished (verdict in `stage1_verdict.md`, tables in `stage1_results.md`); K1 is running on
-the same 4-vCPU Xeon with AMX, and `k1_results.md` fills in as its runs land.
+Status: stage 1 and K1 are finished (verdicts in `stage1_verdict.md` and `k1_verdict.md`, tables in
+`stage1_results.md` and `k1_results.md`). Stage 2, the three-way mix MGWG against B0, MH11 and WG11 at 13.3M, is
+running from `scripts/stage2.py`, and `stage2_results.md` fills in as its runs land.

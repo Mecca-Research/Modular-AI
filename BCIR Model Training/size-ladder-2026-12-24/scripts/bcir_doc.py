@@ -15,12 +15,14 @@ s2 = Path("/home/claude/ladder/stage2")
 s2t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(s2)], capture_output=True,
                      text=True).stdout if s2.exists() and (any(s2.glob("R*/lr*/*.json")) or any(s2.glob("L*/*.json"))) \
     else "Queued: it starts when K1 ends.\n"
+kp = Path("/home/claude/ladder/pub/k1_verdict.md")
+k1v = kp.read_text() if kp.exists() else ""
 vp = Path("/home/claude/ladder/pub/stage1_verdict.md")
 verdict = vp.read_text() if vp.exists() else ""
 out.write_text(f"""# Size ladder for BCIR architectures: the wedge head ported, and stage 1 (2026-12-24)
 
-Status at {stamp}: stage 1 is finished ({done} runs) and K1 (key-value shapes) is running; the K1 tables are
-regenerated as runs land. Everything here is experimental and changes no earlier result.
+Status at {stamp}: stage 1 and K1 (key-value shapes) are finished, and stage 2 (the three-way mix at 13.3M) is
+running; its tables are regenerated as runs land. Everything here is experimental and changes no earlier result.
 
 ## Question
 
@@ -90,6 +92,7 @@ smallest-state passer at R1. At 10:02 UTC the cloud host restarted onto a Xeon @
 finished run (K1mqa seed 101) repeated bit for bit there, so accuracies are comparable across the move, but
 tok/s after that point comes from the new host.
 
+{k1v}
 {k1t}
 ## Stage 2: the three-way mix at 13.3M (asked for 2026-12-25)
 

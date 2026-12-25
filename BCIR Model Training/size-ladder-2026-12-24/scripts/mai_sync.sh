@@ -4,7 +4,7 @@ set -e
 D="/home/claude/modular-ai/BCIR Model Training/size-ladder-2026-12-24"
 mkdir -p "$D/scripts" "$D/probes" "$D/runs"
 cp /home/claude/ladder/pub/size-ladder-plan-2026-12-24.md /home/claude/ladder/pub/kv-test-plan-2026-12-24.md "$D/"
-[ -f /home/claude/ladder/pub/stage1_verdict.md ] && cp /home/claude/ladder/pub/stage1_verdict.md "$D/"
+for v in stage1_verdict k1_verdict stage2_verdict; do [ -f /home/claude/ladder/pub/$v.md ] && cp /home/claude/ladder/pub/$v.md "$D/"; done; true
 cp /home/claude/ladder/scripts/*.py /home/claude/ladder/scripts/*.sh /home/claude/ladder/fdscan.c "$D/scripts/"
 cp /home/claude/ladder/probe1.jsonl /home/claude/ladder/probe2.jsonl /home/claude/ladder/probe4.jsonl /home/claude/ladder/probe3.txt \
    /home/claude/ladder/kv_probe.jsonl /home/claude/ladder/budget_core.json /mnt/project-files/modular-ai/size-ladder-2026-12-24/host.txt "$D/probes/"
