@@ -1,0 +1,16 @@
+#!/bin/bash
+# Copy the size-ladder study (plans, scripts, probes, runs without weights) into the Modular-AI clone.
+set -e
+D="/home/claude/modular-ai/BCIR Model Training/size-ladder-2026-12-24"
+mkdir -p "$D/scripts" "$D/probes" "$D/runs"
+cp /home/claude/ladder/pub/size-ladder-plan-2026-12-24.md /home/claude/ladder/pub/kv-test-plan-2026-12-24.md "$D/"
+cp /home/claude/ladder/scripts/*.py /home/claude/ladder/scripts/*.sh /home/claude/ladder/fdscan.c "$D/scripts/"
+cp /home/claude/ladder/probe1.jsonl /home/claude/ladder/probe2.jsonl /home/claude/ladder/probe4.jsonl /home/claude/ladder/probe3.txt \
+   /home/claude/ladder/kv_probe.jsonl /home/claude/ladder/budget_core.json /mnt/project-files/modular-ai/size-ladder-2026-12-24/host.txt "$D/probes/"
+for sub in stage1 k1; do
+  [ -d /home/claude/ladder/$sub ] || continue
+  (cd /home/claude/ladder/$sub && find . -type f \( -name '*.json' -o -name '*.log' \) ! -name '*.weights' -print0 | \
+     while IFS= read -r -d '' f; do mkdir -p "$D/runs/$sub/$(dirname "$f")"; cp "$f" "$D/runs/$sub/$f"; done)
+done
+python3 /home/claude/ladder/scripts/aggregate.py /home/claude/ladder/stage1 > "$D/stage1_results.md"
+[ -d /home/claude/ladder/k1 ] && ls /home/claude/ladder/k1/R* >/dev/null 2>&1 && python3 /home/claude/ladder/scripts/aggregate.py /home/claude/ladder/k1 > "$D/k1_results.md" || true
