@@ -11,6 +11,10 @@ k1t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py"
 log = Path("/home/claude/ladder/stage1/queue.log").read_text().splitlines()
 done = sum(1 for l in log if " end " in l)
 stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+s2 = Path("/home/claude/ladder/stage2")
+s2t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(s2)], capture_output=True,
+                     text=True).stdout if s2.exists() and (any(s2.glob("R*/lr*/*.json")) or any(s2.glob("L*/*.json"))) \
+    else "Queued: it starts when K1 ends.\n"
 vp = Path("/home/claude/ladder/pub/stage1_verdict.md")
 verdict = vp.read_text() if vp.exists() else ""
 out.write_text(f"""# Size ladder for BCIR architectures: the wedge head ported, and stage 1 (2026-12-24)
@@ -86,4 +90,17 @@ smallest-state passer at R1. At 10:02 UTC the cloud host restarted onto a Xeon @
 finished run (K1mqa seed 101) repeated bit for bit there, so accuracies are comparable across the move, but
 tok/s after that point comes from the new host.
 
-{k1t}""")
+{k1t}
+## Stage 2: the three-way mix at 13.3M (asked for 2026-12-25)
+
+Stage 1 pointed to a split of work: GQA for long-range lookup, the wedge head for language and multi-key
+structure, MPK slots for exact binding. MGWG tests that split as one model: MPK, GQA, wedge, GQA tiled over
+8 layers (2 MPK, 4 GQA, 2 wedge), so half its layers are GQA as in MH11 and WG11. It runs against B0, MH11
+and WG11 at R2 (recall, 60M tokens) and L2 (language, d 384, 8 layers, 13.3M non-embedding, 60M tokens,
+about 2.5 passes of the curated mix with each later pass in a fresh seeded order), every arm's MLP matched
+to B0's count within 0.5%. Two learning rates per arm on seed 101 (the stage 1 best and half of it; for
+MGWG, MH11's and WG11's bests), one more above if the best is the top point, then seeds 202 and 303. Runs
+checkpoint every 20 minutes and a resumed run repeats the uninterrupted one bit for bit, so a container
+restart costs at most that much. A2 is left out of L2 to save host time.
+
+{s2t}""")

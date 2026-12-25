@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate stage-1 (and K1) runs into markdown tables: recall rungs (R*) and the language rung (L1)."""
+"""Aggregate stage-1 (and K1) runs into markdown tables: recall rungs (R*) and the language rungs (L*)."""
 import glob, json, math, os, sys
 from collections import defaultdict
 from pathlib import Path
@@ -31,13 +31,12 @@ for rung in sorted(p.name for p in ROOT.glob("R*")):
         cells = [fmt(ms([r["eval"][t]["acc"] for r in rs if t in r["eval"]])) for t in TASKS]
         out.append(f"| {arm} | {lr} | {seeds} | {rs[0]['non_embed_params']:,} | {fmt(ms([r['final_loss_last200'] for r in rs]), False, 3)} | "
                    + " | ".join(cells) + f" | {fmt(ms([r['train_tok_s'] for r in rs]), False, 0)} |")
-# language rung
-L = ROOT / "L1"
-if L.exists():
+# language rungs
+for L in sorted(p for p in ROOT.glob("L*") if p.is_dir()):
     rows = defaultdict(list)
     for js in glob.glob(str(L / "*.json")):
         r = json.load(open(js)); rows[(r["arm"], r["lr"])].append(r)
-    out.append("\n### L1 (test BPB at the end; dev BPB chose the rate)\n")
+    out.append(f"\n### {L.name} (test BPB at the end; dev BPB chose the rate)\n")
     out.append("| arm | lr | seeds | non-emb | dev BPB | test BPB | test BCIR docs | test GPT Data | tok/s | 4K state MiB |")
     out.append("|---|---|---|---:|---:|---:|---:|---:|---:|---:|")
     for (arm, lr), rs in sorted(rows.items()):
