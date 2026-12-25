@@ -1,0 +1,22 @@
+== g
+pat=g rope=1 params=3.30M  logits: max|d|=1.418e-02 mean|d|=2.308e-03 (mean|ref|=2.534e-01)  loss0 ref=5.659565 amx=5.659454 d=-1.11e-04  grad: cos=0.999966 relL2=8.213e-03
+  train 300 steps rc=0/0: loss first ref=5.6596 amx=5.6595; last-10% mean ref=2.4118 amx=2.4176 (d=+0.0058); max|d| 2nd half=0.0599; held-out CE ref=2.4691 amx=2.4685 (d=-0.0005) bits/byte ref=3.5621 amx=3.5613; tok/s ref=7166 amx=22964 (x3.20)
+    step    0 loss ref=5.6596 amx=5.6595
+== m
+pat=m rope=1 params=3.25M  logits: max|d|=1.943e-02 mean|d|=2.755e-03 (mean|ref|=2.525e-01)  loss0 ref=5.580997 amx=5.580802 d=-1.94e-04  grad: cos=0.999936 relL2=1.132e-02
+  train 300 steps rc=0/0: loss first ref=5.5810 amx=5.5808; last-10% mean ref=2.5159 amx=2.5016 (d=-0.0143); max|d| 2nd half=0.0877; held-out CE ref=2.5715 amx=2.5560 (d=-0.0156) bits/byte ref=3.7099 amx=3.6875; tok/s ref=5941 amx=22259 (x3.75)
+    step    0 loss ref=5.5810 amx=5.5808
+== 2
+pat=2 rope=1 params=3.69M  logits: max|d|=4.962e-01 mean|d|=6.436e-03 (mean|ref|=2.550e-01)  loss0 ref=5.591585 amx=5.591936 d=3.51e-04  grad: cos=0.940157 relL2=3.821e-01
+  train 300 steps rc=0/0: loss first ref=5.5916 amx=5.5919; last-10% mean ref=1.9685 amx=1.9872 (d=+0.0187); max|d| 2nd half=0.1040; held-out CE ref=2.0779 amx=2.0865 (d=+0.0085) bits/byte ref=2.9978 amx=3.0101; tok/s ref=3429 amx=9446 (x2.76)
+    step    0 loss ref=5.5916 amx=5.5919
+== k
+pat=k rope=1 params=3.43M  logits: max|d|=8.617e-01 mean|d|=6.141e-03 (mean|ref|=2.566e-01)  loss0 ref=5.607230 amx=5.607308 d=7.87e-05  grad: cos=0.994626 relL2=1.036e-01
+  train 300 steps rc=0/0: loss first ref=5.6072 amx=5.6073; last-10% mean ref=2.1047 amx=2.0943 (d=-0.0104); max|d| 2nd half=0.0669; held-out CE ref=2.1961 amx=2.1834 (d=-0.0127) bits/byte ref=3.1683 amx=3.1499; tok/s ref=3516 amx=9312 (x2.65)
+    step    0 loss ref=5.6072 amx=5.6073
+== 222m
+pat=222m rope=1 params=3.58M  logits: max|d|=3.263e-01 mean|d|=5.058e-03 (mean|ref|=2.545e-01)  loss0 ref=5.632458 amx=5.632534 d=7.62e-05  grad: cos=0.867112 relL2=6.735e-01
+  train 300 steps rc=0/0: loss first ref=5.6325 amx=5.6325; last-10% mean ref=1.9879 amx=2.0231 (d=+0.0352); max|d| 2nd half=0.0824; held-out CE ref=2.0924 amx=2.1343 (d=+0.0419) bits/byte ref=3.0187 amx=3.0791; tok/s ref=3779 amx=10299 (x2.73)
+    step    0 loss ref=5.6325 amx=5.6325
+threads pat=g 1T vs 4T: rc=0/0 weights_identical=1 losses_identical=1 loss_last=3.571453
+threads pat=222m 1T vs 4T: rc=0/0 weights_identical=1 losses_identical=1 loss_last=3.159406

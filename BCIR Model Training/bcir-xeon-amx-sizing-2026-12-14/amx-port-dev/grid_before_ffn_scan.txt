@@ -1,0 +1,44 @@
+OLD_default params=7.36M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=g gemm=0 guard=1 thr=4 online=0 rc=0  0.699 s/step  2929.5 tok/s  mem=0.43 GiB  loss0=9.0560 lossN=9.0629 create=0.2s
+OLD_best    params=7.36M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=g gemm=1 guard=0 thr=4 online=0 rc=0  0.342 s/step  5995.6 tok/s  mem=0.59 GiB  loss0=9.0559 lossN=9.0628 create=0.3s
+AMX_guard1  params=7.36M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=g gemm=2 guard=1 thr=4 online=0 rc=0  0.187 s/step  10972.9 tok/s  mem=0.59 GiB  loss0=9.0558 lossN=9.0628 create=0.2s
+AMX_guard0  params=7.36M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=g gemm=2 guard=0 thr=4 online=0 rc=0  0.178 s/step  11518.0 tok/s  mem=0.59 GiB  loss0=9.0559 lossN=9.0628 create=0.3s
+OLD_default params=7.31M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=m gemm=0 guard=1 thr=4 online=0 rc=0  0.798 s/step  2566.6 tok/s  mem=0.45 GiB  loss0=9.0634 lossN=9.0567 create=0.2s
+OLD_best    params=7.31M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=m gemm=1 guard=0 thr=4 online=0 rc=0  0.705 s/step  2904.4 tok/s  mem=0.61 GiB  loss0=9.0636 lossN=9.0568 create=0.3s
+AMX_guard1  params=7.31M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=m gemm=2 guard=1 thr=4 online=0 rc=0  0.217 s/step  9445.5 tok/s  mem=0.63 GiB  loss0=9.0635 lossN=9.0567 create=0.3s
+AMX_guard0  params=7.31M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=m gemm=2 guard=0 thr=4 online=0 rc=0  0.186 s/step  11014.3 tok/s  mem=0.63 GiB  loss0=9.0636 lossN=9.0569 create=0.3s
+OLD_default params=7.76M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=2 gemm=0 guard=1 thr=4 online=0 rc=0  0.830 s/step  2466.4 tok/s  mem=0.59 GiB  loss0=9.0714 lossN=9.0731 create=0.3s
+OLD_best    params=7.76M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=2 gemm=1 guard=0 thr=4 online=0 rc=0  0.736 s/step  2781.8 tok/s  mem=0.74 GiB  loss0=9.0712 lossN=9.0730 create=0.3s
+AMX_guard1  params=7.76M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=2 gemm=2 guard=1 thr=4 online=0 rc=0  0.321 s/step  6384.6 tok/s  mem=0.75 GiB  loss0=9.0713 lossN=9.0732 create=0.3s
+AMX_guard0  params=7.76M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=2 gemm=2 guard=0 thr=4 online=0 rc=0  0.297 s/step  6891.2 tok/s  mem=0.75 GiB  loss0=9.0712 lossN=9.0728 create=0.3s
+OLD_default params=7.50M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=k gemm=0 guard=1 thr=4 online=0 rc=0  0.879 s/step  2329.5 tok/s  mem=0.55 GiB  loss0=9.0716 lossN=9.0562 create=0.3s
+OLD_best    params=7.50M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=k gemm=1 guard=0 thr=4 online=0 rc=0  0.860 s/step  2381.9 tok/s  mem=0.70 GiB  loss0=9.0716 lossN=9.0557 create=0.3s
+AMX_guard1  params=7.50M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=k gemm=2 guard=1 thr=4 online=0 rc=0  0.315 s/step  6497.0 tok/s  mem=0.71 GiB  loss0=9.0716 lossN=9.0561 create=0.3s
+AMX_guard0  params=7.50M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=k gemm=2 guard=0 thr=4 online=0 rc=0  0.245 s/step  8362.8 tok/s  mem=0.71 GiB  loss0=9.0716 lossN=9.0556 create=0.3s
+OLD_default params=7.64M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=222m gemm=0 guard=1 thr=4 online=0 rc=0  0.827 s/step  2475.3 tok/s  mem=0.59 GiB  loss0=9.0553 lossN=9.0609 create=0.3s
+OLD_best    params=7.64M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=222m gemm=1 guard=0 thr=4 online=0 rc=0  0.754 s/step  2716.9 tok/s  mem=0.74 GiB  loss0=9.0552 lossN=9.0611 create=0.3s
+AMX_guard1  params=7.64M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=222m gemm=2 guard=1 thr=4 online=0 rc=0  0.289 s/step  7078.0 tok/s  mem=0.77 GiB  loss0=9.0553 lossN=9.0612 create=0.4s
+AMX_guard0  params=7.64M w=256 L=4 H=4/4 ff=688 BxT=8x256 pat=222m gemm=2 guard=0 thr=4 online=0 rc=0  0.270 s/step  7588.1 tok/s  mem=0.77 GiB  loss0=9.0553 lossN=9.0613 create=0.3s
+DENSE_fp32  params=7.36M width=256 L=4 ff=688 B*T=2048 contract=0xc T=4 rc=0 steps=4  0.253 s/step  8089.2 tok/s  6N-GFLOP/s=357.2  mem=0.46 GiB  loss=9.011
+DENSE_amx   params=7.36M width=256 L=4 ff=688 B*T=2048 contract=0x5a T=4 rc=0 steps=4  0.124 s/step  16474.2 tok/s  6N-GFLOP/s=727.4  mem=0.49 GiB  loss=9.011
+OLD_default params=33.69M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=g gemm=0 guard=1 thr=4 online=0 rc=0  2.376 s/step  862.0 tok/s  mem=1.34 GiB  loss0=9.0965 lossN=9.1224 create=0.7s
+OLD_best    params=33.69M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=g gemm=1 guard=0 thr=4 online=0 rc=0  0.712 s/step  2877.2 tok/s  mem=1.50 GiB  loss0=9.0964 lossN=9.1226 create=0.7s
+AMX_guard1  params=33.69M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=g gemm=2 guard=1 thr=4 online=0 rc=0  0.556 s/step  3682.1 tok/s  mem=1.50 GiB  loss0=9.0963 lossN=9.1226 create=0.7s
+AMX_guard0  params=33.69M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=g gemm=2 guard=0 thr=4 online=0 rc=0  0.443 s/step  4620.9 tok/s  mem=1.50 GiB  loss0=9.0964 lossN=9.1226 create=0.7s
+OLD_default params=33.24M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=m gemm=0 guard=1 thr=4 online=0 rc=0  2.978 s/step  687.8 tok/s  mem=1.39 GiB  loss0=9.1250 lossN=9.1115 create=0.7s
+OLD_best    params=33.24M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=m gemm=1 guard=0 thr=4 online=0 rc=0  2.409 s/step  850.1 tok/s  mem=1.55 GiB  loss0=9.1250 lossN=9.1114 create=0.7s
+AMX_guard1  params=33.24M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=m gemm=2 guard=1 thr=4 online=0 rc=0  0.635 s/step  3223.4 tok/s  mem=1.58 GiB  loss0=9.1252 lossN=9.1117 create=0.8s
+AMX_guard0  params=33.24M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=m gemm=2 guard=0 thr=4 online=0 rc=0  0.496 s/step  4126.6 tok/s  mem=1.58 GiB  loss0=9.1251 lossN=9.1116 create=0.8s
+OLD_default params=35.28M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=2 gemm=0 guard=1 thr=4 online=0 rc=0  2.994 s/step  684.0 tok/s  mem=1.80 GiB  loss0=9.1130 lossN=9.1030 create=0.8s
+OLD_best    params=35.28M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=2 gemm=1 guard=0 thr=4 online=0 rc=0  2.220 s/step  922.4 tok/s  mem=1.96 GiB  loss0=9.1126 lossN=9.1036 create=0.9s
+AMX_guard1  params=35.28M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=2 gemm=2 guard=1 thr=4 online=0 rc=0  1.019 s/step  2009.4 tok/s  mem=1.97 GiB  loss0=9.1127 lossN=9.1048 create=0.9s
+AMX_guard0  params=35.28M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=2 gemm=2 guard=0 thr=4 online=0 rc=0  0.922 s/step  2221.7 tok/s  mem=1.97 GiB  loss0=9.1127 lossN=9.1035 create=0.9s
+OLD_default params=34.26M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=k gemm=0 guard=1 thr=4 online=0 rc=0  2.758 s/step  742.7 tok/s  mem=1.65 GiB  loss0=9.1169 lossN=9.1112 create=0.8s
+OLD_best    params=34.26M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=k gemm=1 guard=0 thr=4 online=0 rc=0  2.120 s/step  966.1 tok/s  mem=1.80 GiB  loss0=9.1168 lossN=9.1084 create=0.9s
+AMX_guard1  params=34.26M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=k gemm=2 guard=1 thr=4 online=0 rc=0  0.993 s/step  2061.5 tok/s  mem=1.81 GiB  loss0=9.1169 lossN=9.1110 create=0.8s
+AMX_guard0  params=34.26M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=k gemm=2 guard=0 thr=4 online=0 rc=0  0.785 s/step  2609.4 tok/s  mem=1.81 GiB  loss0=9.1168 lossN=9.1079 create=0.8s
+OLD_default params=34.77M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=222m gemm=0 guard=1 thr=4 online=0 rc=0  3.007 s/step  681.2 tok/s  mem=1.76 GiB  loss0=9.1083 lossN=9.1194 create=0.8s
+OLD_best    params=34.77M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=222m gemm=1 guard=0 thr=4 online=0 rc=0  2.423 s/step  845.4 tok/s  mem=1.92 GiB  loss0=9.1083 lossN=9.1187 create=0.9s
+AMX_guard1  params=34.77M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=222m gemm=2 guard=1 thr=4 online=0 rc=0  1.003 s/step  2041.8 tok/s  mem=1.97 GiB  loss0=9.1083 lossN=9.1182 create=0.9s
+AMX_guard0  params=34.77M w=512 L=8 H=8/8 ff=1376 BxT=8x256 pat=222m gemm=2 guard=0 thr=4 online=0 rc=0  0.903 s/step  2268.5 tok/s  mem=1.97 GiB  loss0=9.1083 lossN=9.1178 create=0.9s
+DENSE_fp32  params=33.69M width=512 L=8 ff=1376 B*T=2048 contract=0xc T=4 rc=0 steps=4  1.273 s/step  1609.3 tok/s  6N-GFLOP/s=325.3  mem=1.40 GiB  loss=9.011
+DENSE_amx   params=33.69M width=512 L=8 ff=1376 B*T=2048 contract=0x5a T=4 rc=0 steps=4  0.326 s/step  6285.9 tok/s  6N-GFLOP/s=1270.8  mem=1.39 GiB  loss=9.011
