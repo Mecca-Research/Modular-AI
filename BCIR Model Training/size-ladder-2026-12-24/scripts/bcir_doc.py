@@ -55,7 +55,8 @@ existing check still passes under GCC 13 and Clang 18, C11 and C23.
   (wedge, GQA alternating), WG11a (attention first), W4 (all wedge), and the K1 key-value shapes.
 - `tools/models/bakeoff_r1/r1_run.py` (from #858): the R1-lite language rung (4.4M non-embedding,
   BPE-8192 curated no-Wikipedia mix, 20M tokens) with MH11 and WG11, MLP matched to B0's count. B0 seed 101
-  reproduces its 2026-12-24 record (dev BPB 1.42722 against 1.4272).
+  reproduces its 2026-12-24 record (dev BPB 1.42722 against 1.4272), so the L1 table reuses B0 seeds 202 and 303
+  from that record (#858, same data hashes) instead of rerunning them.
 - Larger recall streams come from `recall_gen train 256 TOKENS SEED` (Modular-AI `bcir-bakeoff-data/src`).
 
 ## Plan
