@@ -1494,8 +1494,12 @@ def main() -> None:
                 fact_wins=fact_env["fact_wins"][tok_tag],
                 ood_wins=fact_env["ood_wins"][tok_tag],
             )
+            sft_val5_raw = eval_ckpt_5splits(
+                eng_bin, ck3b_p, saved_sha,
+                use_uc_v2=bspec["use_uc_v2"], lut_kind=bspec["lut_kind"], threads=2,
+            )
             val5 = {
-                k: tr_3b[k] for k in ("val_general", "val_tech", "val_unicode_rich", "val_diacritic", "val_homoglyph")
+                k: sft_val5_raw[k] for k in ("val_general", "val_tech", "val_unicode_rich", "val_diacritic", "val_homoglyph")
             }
             base_val5 = frozen_base_results[bk]["val_5splits"]
             val_deltas = {
