@@ -23,6 +23,16 @@ RLR = {"B0": [0.00025, 0.0005], "MH11": [0.00025, 0.0005], "WG11": [0.0005, 0.00
 LLR = {"B0": [0.001, 0.002], "MH11": [0.001, 0.002], "WG11": [0.002, 0.004], "MGWG": [0.002, 0.004]}
 
 
+HOLD = HERE / "hold"  # another driver (a6.py) holds the host while this file exists
+
+
+def wait_turn():
+    """Start a run only when no other driver holds the host and no other run is training."""
+    while HOLD.exists() or subprocess.run(["pgrep", "-f", "bakeoff_r[01]/r[01]_run.py"],
+                                          capture_output=True).returncode == 0:
+        time.sleep(30)
+
+
 def log(msg):
     line = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + " " + msg
     print(line, flush=True); OUT.mkdir(parents=True, exist_ok=True)
@@ -44,6 +54,8 @@ def recall(arm, seed, lr):
     d = OUT / "R2" / f"lr{lr}"; d.mkdir(parents=True, exist_ok=True)
     js = d / f"{arm}_s{seed}.json"
     if not js.exists():
+        wait_turn()
+    if not js.exists():
         log(f"start R2 {arm} s{seed} lr{lr}")
         r = subprocess.run([sys.executable, f"{ROOT}/tools/models/bakeoff_r0/r0_run.py", "--arm", arm,
                             "--seed", str(seed), "--lr", str(lr), "--rung", "R2", "--data", str(HERE / "data/bake"),
@@ -59,6 +71,8 @@ def lm(arm, seed, lr):
     d = OUT / "L2"; d.mkdir(parents=True, exist_ok=True)
     name = f"{arm}_s{seed}_lr{lr:g}"
     js = d / f"{name}.json"
+    if not js.exists():
+        wait_turn()
     if not js.exists():
         log(f"start L2 {arm} s{seed} lr{lr}")
         r = subprocess.run([sys.executable, f"{ROOT}/tools/models/bakeoff_r1/r1_run.py", "--arm", arm,

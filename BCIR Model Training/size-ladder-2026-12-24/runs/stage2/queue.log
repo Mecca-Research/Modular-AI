@@ -2,3 +2,5 @@
 2026-12-25T15:56:46Z start R2 MGWG s101 lr0.0005
 2026-12-25T17:49:48Z end R2 MGWG s101 lr0.0005 rc0 MGWG s101 ff992 ne13213988 loss 0.50803 tok/s 10119.7 kv1 1.0 mqar16 0.58225 wall 5944.9s
 2026-12-25T17:49:48Z start R2 MGWG s101 lr0.001
+2026-12-25T19:30:03Z stage2 start
+2026-12-25T19:45:40Z end R2 MGWG s101 lr0.001 rc0 (driver restarted for A6 while this run trained; numbers from its JSON) loss 0.49716 kv1 1.0 mqar16 0.562

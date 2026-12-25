@@ -15,6 +15,12 @@ s2 = Path("/home/claude/ladder/stage2")
 s2t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(s2)], capture_output=True,
                      text=True).stdout if s2.exists() and (any(s2.glob("R*/lr*/*.json")) or any(s2.glob("L*/*.json"))) \
     else "Queued: it starts when K1 ends.\n"
+a6d = Path("/home/claude/ladder/a6")
+a6t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(a6d)], capture_output=True,
+                     text=True).stdout if a6d.exists() and (any(a6d.glob("R*/lr*/*.json")) or any(a6d.glob("L*/*.json"))) \
+    else "Queued.\n"
+a6p = Path("/home/claude/ladder/pub/a6_verdict.md")
+a6v = a6p.read_text() if a6p.exists() else ""
 kp = Path("/home/claude/ladder/pub/k1_verdict.md")
 k1v = kp.read_text() if kp.exists() else ""
 vp = Path("/home/claude/ladder/pub/stage1_verdict.md")
@@ -106,4 +112,15 @@ MGWG, MH11's and WG11's bests), one more above if the best is the top point, the
 checkpoint every 20 minutes and a resumed run repeats the uninterrupted one bit for bit, so a container
 restart costs at most that much. A2 is left out of L2 to save host time.
 
-{s2t}""")
+{s2t}
+## A6: MPK with 32 slots beside one-group attention (asked for 2026-12-25)
+
+A6 is our reading of an arm from a Gemini run, A6_MPK32_WideGQA, whose exact shape was not shared: MPK with
+32 slots alternating with GQA that keeps one key-value group, the MLP widened to B0's non-embedding count.
+Its 4K decode memory here is 6.19 MiB, 25.8% of B0's 24.0 MiB, which is the -74.2% the Gemini run reported,
+so the cache shape matches. It runs at 4.4M on recall (R1, lr 5e-4, 3 seeds) and language (L1, two rates
+on seed 101 then 3 seeds) beside K1's pick, K1mh11h8 (8 heads, 2 groups, 6.10 MiB). B0 and MH11 rows come
+from stage 1. This engine has no cached-decode path, so decode speed is not measured here.
+
+{a6v}
+{a6t}""")
