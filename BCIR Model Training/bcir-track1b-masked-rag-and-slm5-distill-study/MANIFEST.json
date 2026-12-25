@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 15735,
-      "sha256": "646077301c4cccd78a6f532ef2bcb249755b54151723db3d4feafd8b4f33e477"
+      "bytes": 16386,
+      "sha256": "5c08695d3ca395ada2b16913b8b703904dceaa6bcdd29a1282373d74e378b134"
     },
     {
       "path": "figures/fig1_masked_sft_rag_and_fact_flips.png",
@@ -25,18 +25,18 @@
     },
     {
       "path": "figures/fig4_slm5_relational_gram_ablation.png",
-      "bytes": 504261,
-      "sha256": "741db0d0f27df9b1f8fbcb7732e86983efef983a0516582a31b700f88930b494"
+      "bytes": 499384,
+      "sha256": "6baef64f138eabe35dc2e8006e6e70df1d0ca35d841b1a8ca94ddfe1256bcca9"
     },
     {
       "path": "figures/fig5_slm5_bcir_floor_and_minimal_paraphrase.png",
-      "bytes": 449479,
-      "sha256": "639b0bb37f143523741100e1b564192307f0e3f757a9be124ca37f493552f6ea"
+      "bytes": 447277,
+      "sha256": "bcf4a6bec016c6027c4e17d79fb823117da01d74686db371098c6bed7a64f903"
     },
     {
       "path": "figures/fig6_track1b_prealign_readiness_matrix.png",
-      "bytes": 567450,
-      "sha256": "5a845f1b99537aee67b085db47b3c221bb556299d59b489c8c440d148b89842a"
+      "bytes": 575296,
+      "sha256": "aad74e2fab2d38f4f251f50daa4fc8242e329f08b749fef412586a31549a48f0"
     },
     {
       "path": "results/raw_bpe8192_v1.json",
@@ -50,8 +50,8 @@
     },
     {
       "path": "results/stage2b_slm5_relational_distill.json",
-      "bytes": 122243,
-      "sha256": "c5adc2f63f0fd80b25c43fac928538219611088ddd613c274f56ed3ac8d0a92a"
+      "bytes": 125443,
+      "sha256": "453f4dacdf71acb0133b9514073d5505ee757d1026974ee2cc9f314d10decf45"
     },
     {
       "path": "results/track1b_engine_gradcheck.json",
@@ -95,18 +95,18 @@
     },
     {
       "path": "src/stage1b_masked_rag_sft.py",
-      "bytes": 85933,
-      "sha256": "3fefecfe4cb430d0a54dff70ac0a6d4f11347467b1f7919928e36f2af459c297"
+      "bytes": 86915,
+      "sha256": "c47e62b2bfadd7a1f2c3422c1f9f7488971572bf26db7791c6507ccb71092fe6"
     },
     {
       "path": "src/stage2b_slm5_relational_distill.py",
-      "bytes": 46932,
-      "sha256": "dcc1800bba2115276a45fbd5393d4a9c00c548fb36d3bdcd088cd32333d9069d"
+      "bytes": 49014,
+      "sha256": "d9f51176f34352dba7b0381ae20bae12c95d9c40720af627a0977366fb441219"
     },
     {
       "path": "src/stage3b_figures_readme_manifest.py",
-      "bytes": 48899,
-      "sha256": "014b4a09ab4d58e80080ecee96587d4fbdeee92af9874cb19a24998c70180074"
+      "bytes": 54306,
+      "sha256": "1fbcdeabbed711fb9d15ae4754e5319395511872a2096ab00513e2cb2ee50fb4"
     },
     {
       "path": "src/track1_eval_suites.py",

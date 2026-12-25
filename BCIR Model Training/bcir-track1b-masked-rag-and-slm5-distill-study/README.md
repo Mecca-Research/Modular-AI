@@ -3,7 +3,7 @@
 This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) prerequisites identified by Track 1 before staged UCD pre-alignment:
 
 1. **Stage 1B-A (`SLM_ROADMAP.md` §5 phase 3):** 2-phase answer-span-masked retrieval-augmented SFT on complete, zero-truncation `(SRC, Q, A)` windows backed by real SLM-2..4 authorized lookups and `318` verified canonical DER `LookupEnvelope`s (`0` leaked evaluation items), across all 6 `R1` (`~5.4M`, `L=4`) arms, 2 matched `UnmaskedWin` controls on identical `(toks, tgts)` tensors, and all 3 `R2` (`~13.0M`, `L=8`) arms.
-2. **Stage 1B-B (`SLM_ROADMAP.md` §2.5 & §6, SLM-5):** Relational-Gram distillation of `T_q^s` (`BCIRQ8`, `512 × 192`, `group_size = 64`) over all `2285` DER `UNICODE_TABLE` records (stratified `1828 / 228 / 229` split embedding the exact `24` Track 1 held-out characters), directly audited against BCIR's `relational_gram_loss` and `relational_reference_loss` (`bcir/hosted/training/providers.py`), quantized via `bcir_native.quantize_q8`, and replayed end-to-end through C11 `bcir_ai_q8_rows_dot_f64` + canonical DER `LookupEnvelope` verification with zero `torch` imports on the lookup path.
+2. **Stage 1B-B (`SLM_ROADMAP.md` §2.5 & §6, SLM-5):** Relational-Gram distillation of `T_q^s` (`BCIRQ8`, `512 × 192`, `group_size = 64`) over all `2285` DER `UNICODE_TABLE` records (per-category stratified `1828 / 228 / 229` split embedding the exact `24` Track 1 held-out characters), directly audited against BCIR's `relational_gram_loss` and `relational_reference_loss` (`bcir/hosted/training/providers.py`), quantized via `bcir_native.quantize_q8`, and replayed end-to-end through C11 `bcir_ai_q8_rows_dot_f64` + canonical DER `LookupEnvelope` verification with zero `torch` imports on the lookup path.
 
 ## 1. Frozen Toolchain & Verification Pins
 
@@ -44,7 +44,7 @@ This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) pre
    - `R1-OPT-B1`: `-0.168` vs. `-0.123` BPB (`+36.2%` stronger counterfactual RAG gain).
    - `R1-HYBRID-H1-UC`: `-0.095` vs. `-0.043` BPB (`2.21x` stronger counterfactual RAG gain).
 2. **Negative `ΔBPB(exact − shuffled)` achieved on BOTH ASCII (`1,182 B`) and non-ASCII (`890 B`) across `10 / 11` arms**, led by `R1-SLM-V2-NoFeat` (`-0.230` overall, `-0.440` non-ASCII) while `R1-HYBRID-H1-UC` and `R1-SLM-UC` reach the highest exact-lookup next-token top-1 (`12.5%` and `11.8%`).
-3. **Full GQA outperforms 3:1 GDN-2 + NoPE-MLA hybrids by `1.6x–2.4x` in counterfactual `ΔBPB`** at both `R1` (`L=4`) and `R2` (`L=8`), while hybrids retain **`7.6x` smaller 4K context state** (`3.16 MiB` vs `24.00 MiB` at `R1`; `5.26 MiB` vs `40.00 MiB` at `R2`) and **`1.27x–1.34x` lower median query latency**.
+3. **Full GQA outperforms matched 3:1 GDN-2 + NoPE-MLA hybrids in counterfactual `ΔBPB` at both scales:** at `R1` (`L=4`), `R1-SLM-UC` vs. `R1-HYBRID-H1-UC` is `1.63x` (`-0.154` vs. `-0.095`), `R1-OPT-B1` vs. `R1-OPT-H1` is `2.00x` (`-0.168` vs. `-0.084`), and `R1-SLM-V2-NoFeat` vs. `R1-HYBRID-H1-UC` is `2.43x`; at `R2` (`L=8`, lower 31K masked-token budget), `R2-SLM-UC` vs. `R2-HYBRID-H1-UC` is `4.65x` (`-0.0186` vs. `-0.0040`). Meanwhile, hybrids retain **`7.60x` smaller 4K context state** (`3.16 MiB` vs `24.00 MiB` at `R1`; `5.26 MiB` vs `40.00 MiB` at `R2`) and **`1.27x–1.34x` lower median exact-lookup query latency**.
 4. **Honest pre-`prealign` gate hold on fixed-weight `Fact16` flips:** Across all 11 arms (and 8 mechanistic calibration pilots including 1-hop MQAR and 2-chunk selective copy), uncalibrated `Fact16` flips remain `0/16` (calibrated up to `3/16`, `h1_v1_top1` up to `19.7%`). Consequently, **`fact16_ge_12_of_16_met = False`**, and Track 1B holds staged `prealign` until deeper LM pre-training crosses the content-based 2-layer induction-head phase transition.
 
 ![Masked vs Unmasked & R1 vs R2 Scaling](figures/fig2_masked_vs_unmasked_and_r1_vs_r2_induction.png)
@@ -66,54 +66,55 @@ This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) pre
 
 ## 3. Stage 1B-B: SLM-5 Relational-Gram Distillation (`UNICODE_TABLE`, 2,285 DER Records)
 
-- **BCIR orthogonal reference floors:** `val_228 = 0.211575`, `test_229 = 0.213656`
-- **Direct `LexicalHashProvider` oracle (`test_229`):** standard prompt R@1 = `99.56%`, unseen minimal paraphrase R@1 = `51.09%`
+- **Per-category stratified split (`split_sha256`):** `0bdfcdc0ddb7cfebdd15839834ced7081e21e6cf4dd30d326852045a31beff2a` (`1828 / 228 / 229` across all General Categories, embedding the exact `24` Track 1 held-out characters)
+- **BCIR orthogonal reference floors:** `val_228 = 0.209190`, `test_229 = 0.211484`
+- **Direct `LexicalHashProvider` oracle (`test_229`):** standard prompt R@1 = `99.13%`, unseen minimal paraphrase R@1 = `51.53%`
 
 ![SLM-5 Relational-Gram Ablation Ladder](figures/fig4_slm5_relational_gram_ablation.png)
 ![BCIR Floor, Collapse Cure & Minimal-Paraphrase Stress Test](figures/fig5_slm5_bcir_floor_and_minimal_paraphrase.png)
 
 | Arm | Method | `test_229` Gram Loss (vs Ref) | Pearson `r` | `mean(\|off\|)` (Guard `<0.95`) | R@1 | R@5 | **R@10** | **GC Top-1** | T1-24 R@5 | Min-Para GC |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| `R1-OPT-B1` | `track1_ridge48_last` | 0.22292 (1.04x) | 0.092 | 0.913 (PASS) | 0.4% | 2.2% | **2.6%** | **28.4%** | 0.0% | — |
-| `R1-OPT-B1` | `frozen_ridge1828_last` | 0.19568 (0.92x) | 0.423 | 0.887 (PASS) | 2.2% | 7.4% | **12.2%** | **60.3%** | 8.3% | — |
-| `R1-OPT-B1` | `frozen_ridge1828_mean` | 0.17488 (0.82x) | 0.456 | 0.862 (PASS) | 1.3% | 5.7% | **8.3%** | **73.8%** | 12.5% | 22.7% |
-| `R1-OPT-B1` | `frozen_pure_relgram_unaligned` | 0.08198 (0.38x) | 0.234 | 0.631 (PASS) | 0.0% | 0.0% | **0.4%** | **19.7%** | 0.0% | — |
-| `R1-OPT-B1` | `frozen_pure_relgram_procrustes` | 0.08203 (0.38x) | 0.234 | 0.631 (PASS) | 0.0% | 1.8% | **6.1%** | **40.2%** | 4.2% | 17.5% |
-| `R1-OPT-B1` | `frozen_relgram_xgram_nce` | 0.04290 (0.20x) | 0.439 | 0.573 (PASS) | 1.3% | 9.2% | **16.2%** | **69.9%** | 20.8% | 20.5% |
-| `R1-OPT-B1` | `joint_pure_relgram_procrustes` | 0.02233 (0.10x) | 0.665 | 0.505 (PASS) | 0.9% | 6.6% | **11.3%** | **73.4%** | 12.5% | 19.7% |
-| `R1-OPT-B1` | `joint_relgram_xgram_nce` | 0.01541 (0.07x) | 0.729 | 0.490 (PASS) | 1.8% | 10.0% | **14.4%** | **83.4%** | 4.2% | 27.5% |
-| `R1-SLM-UC` | `track1_ridge48_last` | 0.27217 (1.27x) | 0.047 | 0.966 (**FAIL**) | 0.0% | 0.0% | **0.9%** | **21.4%** | 0.0% | — |
-| `R1-SLM-UC` | `frozen_ridge1828_last` | 0.23610 (1.10x) | 0.265 | 0.930 (PASS) | 0.9% | 2.2% | **4.4%** | **41.9%** | 4.2% | — |
-| `R1-SLM-UC` | `frozen_ridge1828_mean` | 0.18016 (0.84x) | 0.539 | 0.868 (PASS) | 0.9% | 3.9% | **7.0%** | **63.8%** | 4.2% | 3.1% |
-| `R1-SLM-UC` | `frozen_pure_relgram_unaligned` | 0.09278 (0.43x) | 0.313 | 0.632 (PASS) | 0.0% | 0.4% | **0.4%** | **23.6%** | 0.0% | — |
-| `R1-SLM-UC` | `frozen_pure_relgram_procrustes` | 0.09269 (0.43x) | 0.314 | 0.630 (PASS) | 0.0% | 1.8% | **3.5%** | **39.7%** | 0.0% | 8.3% |
-| `R1-SLM-UC` | `frozen_relgram_xgram_nce` | 0.05335 (0.25x) | 0.492 | 0.543 (PASS) | 0.0% | 4.8% | **13.1%** | **63.3%** | 0.0% | 11.3% |
-| `R1-SLM-UC` | `joint_pure_relgram_procrustes` | 0.02104 (0.10x) | 0.695 | 0.496 (PASS) | 0.0% | 4.8% | **9.6%** | **75.5%** | 4.2% | 10.9% |
-| `R1-SLM-UC` | `joint_relgram_xgram_nce` | 0.01621 (0.08x) | 0.758 | 0.494 (PASS) | 1.8% | 5.2% | **7.4%** | **81.7%** | 4.2% | 29.3% |
-| `R1-HYBRID-H1-UC` | `track1_ridge48_last` | 0.22044 (1.03x) | 0.070 | 0.897 (PASS) | 0.4% | 1.3% | **1.3%** | **25.3%** | 0.0% | — |
-| `R1-HYBRID-H1-UC` | `frozen_ridge1828_last` | 0.17375 (0.81x) | 0.418 | 0.859 (PASS) | 2.6% | 8.3% | **13.5%** | **61.1%** | 4.2% | — |
-| `R1-HYBRID-H1-UC` | `frozen_ridge1828_mean` | 0.16721 (0.78x) | 0.551 | 0.853 (PASS) | 1.8% | 5.2% | **10.9%** | **74.7%** | 4.2% | 21.8% |
-| `R1-HYBRID-H1-UC` | `frozen_pure_relgram_unaligned` | 0.07254 (0.34x) | 0.347 | 0.595 (PASS) | 0.0% | 0.4% | **0.4%** | **15.3%** | 0.0% | — |
-| `R1-HYBRID-H1-UC` | `frozen_pure_relgram_procrustes` | 0.07253 (0.34x) | 0.347 | 0.596 (PASS) | 0.4% | 2.6% | **5.2%** | **46.3%** | 0.0% | 19.2% |
-| `R1-HYBRID-H1-UC` | `frozen_relgram_xgram_nce` | 0.05244 (0.25x) | 0.519 | 0.584 (PASS) | 1.8% | 8.3% | **15.3%** | **74.2%** | 8.3% | 23.1% |
-| `R1-HYBRID-H1-UC` | `joint_pure_relgram_procrustes` | 0.02447 (0.11x) | 0.698 | 0.503 (PASS) | 0.9% | 4.4% | **10.0%** | **78.2%** | 4.2% | 12.7% |
-| `R1-HYBRID-H1-UC` | `joint_relgram_xgram_nce` | 0.01664 (0.08x) | 0.753 | 0.495 (PASS) | 2.2% | 7.0% | **14.0%** | **82.5%** | 0.0% | 35.4% |
-| `R1-SLM-UC-SFT` | `track1_ridge48_last` | 0.10118 (0.47x) | 0.125 | 0.691 (PASS) | 1.3% | 2.6% | **3.9%** | **26.2%** | 0.0% | — |
-| `R1-SLM-UC-SFT` | `frozen_ridge1828_last` | 0.13096 (0.61x) | 0.556 | 0.802 (PASS) | 0.0% | 7.0% | **13.5%** | **71.2%** | 8.3% | — |
-| `R1-SLM-UC-SFT` | `frozen_ridge1828_mean` | 0.11386 (0.53x) | 0.690 | 0.782 (PASS) | 4.4% | 12.7% | **23.1%** | **84.3%** | 25.0% | 43.7% |
-| `R1-SLM-UC-SFT` | `joint_relgram_xgram_nce` | 0.00820 (0.04x) | 0.818 | 0.474 (PASS) | 6.1% | 24.0% | **40.2%** | **90.0%** | 33.3% | 55.9% |
-| `R1-HYBRID-H1-UC-SFT` | `track1_ridge48_last` | 0.15233 (0.71x) | 0.055 | 0.818 (PASS) | 2.2% | 4.4% | **5.7%** | **28.4%** | 0.0% | — |
-| `R1-HYBRID-H1-UC-SFT` | `frozen_ridge1828_last` | 0.11217 (0.53x) | 0.495 | 0.773 (PASS) | 7.0% | 21.4% | **34.1%** | **75.1%** | 33.3% | — |
-| `R1-HYBRID-H1-UC-SFT` | `frozen_ridge1828_mean` | 0.10629 (0.50x) | 0.682 | 0.769 (PASS) | 4.4% | 21.4% | **30.1%** | **84.7%** | 33.3% | 25.3% |
-| `R1-HYBRID-H1-UC-SFT` | `joint_relgram_xgram_nce` | 0.00828 (0.04x) | 0.811 | 0.479 (PASS) | 6.1% | 20.1% | **38.0%** | **88.6%** | 20.8% | 31.4% |
+| `R1-OPT-B1` | `track1_ridge48_last` | 0.22322 (1.06x) | -0.003 | 0.912 (PASS) | 0.4% | 0.9% | **2.2%** | **22.3%** | 0.0% | — |
+| `R1-OPT-B1` | `frozen_ridge1828_last` | 0.19566 (0.93x) | 0.317 | 0.886 (PASS) | 3.1% | 10.5% | **14.8%** | **63.8%** | 8.3% | — |
+| `R1-OPT-B1` | `frozen_ridge1828_mean` | 0.17480 (0.83x) | 0.400 | 0.861 (PASS) | 0.4% | 3.9% | **7.9%** | **70.7%** | 4.2% | 20.1% |
+| `R1-OPT-B1` | `frozen_pure_relgram_unaligned` | 0.08402 (0.40x) | 0.150 | 0.595 (PASS) | 0.0% | 0.0% | **0.0%** | **14.4%** | 0.0% | — |
+| `R1-OPT-B1` | `frozen_pure_relgram_procrustes` | 0.08407 (0.40x) | 0.150 | 0.596 (PASS) | 0.4% | 2.2% | **3.9%** | **35.4%** | 0.0% | 12.2% |
+| `R1-OPT-B1` | `frozen_relgram_xgram_nce` | 0.04378 (0.21x) | 0.357 | 0.549 (PASS) | 0.9% | 7.0% | **10.9%** | **65.1%** | 12.5% | 17.0% |
+| `R1-OPT-B1` | `joint_pure_relgram_procrustes` | 0.02315 (0.11x) | 0.615 | 0.496 (PASS) | 0.4% | 3.9% | **7.0%** | **70.7%** | 8.3% | 18.3% |
+| `R1-OPT-B1` | `joint_relgram_xgram_nce` | 0.01461 (0.07x) | 0.709 | 0.493 (PASS) | 0.9% | 4.4% | **9.6%** | **82.5%** | 4.2% | 44.1% |
+| `R1-SLM-UC` | `track1_ridge48_last` | 0.27231 (1.29x) | 0.058 | 0.967 (**FAIL**) | 0.0% | 0.0% | **0.9%** | **16.6%** | 0.0% | — |
+| `R1-SLM-UC` | `frozen_ridge1828_last` | 0.23502 (1.11x) | 0.319 | 0.930 (PASS) | 0.4% | 1.3% | **2.6%** | **43.7%** | 0.0% | — |
+| `R1-SLM-UC` | `frozen_ridge1828_mean` | 0.17139 (0.81x) | 0.515 | 0.856 (PASS) | 0.9% | 4.8% | **6.1%** | **70.7%** | 4.2% | 3.1% |
+| `R1-SLM-UC` | `frozen_pure_relgram_unaligned` | 0.08403 (0.40x) | 0.298 | 0.585 (PASS) | 0.0% | 0.0% | **0.0%** | **29.3%** | 0.0% | — |
+| `R1-SLM-UC` | `frozen_pure_relgram_procrustes` | 0.08406 (0.40x) | 0.299 | 0.584 (PASS) | 0.4% | 1.8% | **3.9%** | **49.3%** | 0.0% | 7.4% |
+| `R1-SLM-UC` | `frozen_relgram_xgram_nce` | 0.05390 (0.25x) | 0.444 | 0.554 (PASS) | 0.0% | 4.4% | **10.0%** | **59.8%** | 4.2% | 10.9% |
+| `R1-SLM-UC` | `joint_pure_relgram_procrustes` | 0.02204 (0.10x) | 0.643 | 0.490 (PASS) | 0.0% | 2.6% | **7.0%** | **75.5%** | 0.0% | 7.4% |
+| `R1-SLM-UC` | `joint_relgram_xgram_nce` | 0.01745 (0.08x) | 0.719 | 0.487 (PASS) | 1.3% | 2.6% | **7.4%** | **83.8%** | 4.2% | 43.7% |
+| `R1-HYBRID-H1-UC` | `track1_ridge48_last` | 0.21961 (1.04x) | 0.015 | 0.895 (PASS) | 0.0% | 0.0% | **0.4%** | **16.6%** | 0.0% | — |
+| `R1-HYBRID-H1-UC` | `frozen_ridge1828_last` | 0.17224 (0.81x) | 0.388 | 0.857 (PASS) | 1.8% | 9.6% | **15.3%** | **60.7%** | 4.2% | — |
+| `R1-HYBRID-H1-UC` | `frozen_ridge1828_mean` | 0.16096 (0.76x) | 0.515 | 0.844 (PASS) | 0.9% | 6.1% | **10.5%** | **72.9%** | 0.0% | 27.5% |
+| `R1-HYBRID-H1-UC` | `frozen_pure_relgram_unaligned` | 0.07224 (0.34x) | 0.297 | 0.553 (PASS) | 0.0% | 0.0% | **0.4%** | **16.6%** | 0.0% | — |
+| `R1-HYBRID-H1-UC` | `frozen_pure_relgram_procrustes` | 0.07223 (0.34x) | 0.297 | 0.551 (PASS) | 0.9% | 2.2% | **3.9%** | **45.0%** | 0.0% | 28.8% |
+| `R1-HYBRID-H1-UC` | `frozen_relgram_xgram_nce` | 0.04463 (0.21x) | 0.472 | 0.531 (PASS) | 1.8% | 6.6% | **9.6%** | **71.6%** | 8.3% | 31.0% |
+| `R1-HYBRID-H1-UC` | `joint_pure_relgram_procrustes` | 0.02438 (0.12x) | 0.638 | 0.486 (PASS) | 0.4% | 4.4% | **8.3%** | **69.0%** | 0.0% | 5.7% |
+| `R1-HYBRID-H1-UC` | `joint_relgram_xgram_nce` | 0.01476 (0.07x) | 0.726 | 0.476 (PASS) | 1.3% | 5.7% | **13.5%** | **86.0%** | 4.2% | 35.8% |
+| `R1-SLM-UC-SFT` | `track1_ridge48_last` | 0.10174 (0.48x) | 0.141 | 0.709 (PASS) | 0.4% | 0.9% | **2.2%** | **18.3%** | 0.0% | — |
+| `R1-SLM-UC-SFT` | `frozen_ridge1828_last` | 0.13095 (0.62x) | 0.564 | 0.803 (PASS) | 0.9% | 7.0% | **14.8%** | **73.8%** | 12.5% | — |
+| `R1-SLM-UC-SFT` | `frozen_ridge1828_mean` | 0.11090 (0.52x) | 0.636 | 0.775 (PASS) | 2.6% | 14.4% | **24.0%** | **86.5%** | 16.7% | 36.2% |
+| `R1-SLM-UC-SFT` | `joint_relgram_xgram_nce` | 0.00938 (0.04x) | 0.748 | 0.467 (PASS) | 4.4% | 17.5% | **31.0%** | **92.1%** | 16.7% | 66.4% |
+| `R1-HYBRID-H1-UC-SFT` | `track1_ridge48_last` | 0.16180 (0.77x) | 0.095 | 0.837 (PASS) | 0.4% | 1.3% | **2.6%** | **21.0%** | 0.0% | — |
+| `R1-HYBRID-H1-UC-SFT` | `frozen_ridge1828_last` | 0.11250 (0.53x) | 0.564 | 0.777 (PASS) | 3.9% | 18.3% | **31.4%** | **75.5%** | 29.2% | — |
+| `R1-HYBRID-H1-UC-SFT` | `frozen_ridge1828_mean` | 0.10504 (0.50x) | 0.646 | 0.765 (PASS) | 4.4% | 16.2% | **28.4%** | **86.5%** | 25.0% | 34.9% |
+| `R1-HYBRID-H1-UC-SFT` | `joint_relgram_xgram_nce` | 0.00815 (0.04x) | 0.777 | 0.475 (PASS) | 3.5% | 22.3% | **38.4%** | **90.4%** | 29.2% | 40.6% |
 
 ### Key Scientific Discoveries (Stage 1B-B)
 
-1. **Track 1 Ridge-48 failed BCIR's relational floor on all 3 base arms** (`1.03x–1.27x` orthogonal reference floor), and on `R1-SLM-UC` failed BCIR's collapse guard (`mean(|off_diag|) = 0.966 >= 0.95`).
-2. **Empirical proof of `O(D)` rotational invariance + train-only orthogonal Procrustes `Q*`:** Across all 3 base arms, applying train-only `Q*` (`W <- Q*^T W`) to `frozen_pure_relgram_unaligned` preserves `relational_gram_loss` and `mean(|off_diag|)` to within `0.0001` Q8 rounding while rescuing held-out `R@10` by `8.8x–15.3x` and `GC Top-1` by `1.7x–3.0x`.
-3. **Major Stage 1B-A × Stage 1B-B synergy:** Answer-span-masked retrieval SFT de-collapsed the backbone hidden representations (`R1-SLM-UC` `track1_ridge48` `off_diag: 0.966 -> 0.691`), enabling joint `RelGram + CrossGram + InfoNCE` to reach:
-   - **`R1-SLM-UC-SFT`:** `gram = 0.00820` (`0.04x` ref, **`33.2x` below Track 1**), `r = 0.818`, `off = 0.474`, **`R@1 = 6.1%`**, **`R@5 = 24.0%`**, **`R@10 = 40.2%`** (`44.7x` Track 1), **`GC = 90.0%`**, **`T1-24 R@5 = 33.3%`**, and unseen minimal-paraphrase **`GC = 55.9%`**.
-   - **`R1-HYBRID-H1-UC-SFT`:** `gram = 0.00828` (`0.04x` ref), `r = 0.811`, `off = 0.479`, **`R@1 = 6.1%`**, **`R@10 = 38.0%`**, **`GC = 88.6%`**, at `7.6x` smaller 4K context state.
+1. **Track 1 Ridge-48 failed BCIR's relational floor on all 3 base arms** (`1.04x–1.29x` orthogonal reference floor), and on `R1-SLM-UC` failed BCIR's collapse guard (`mean(|off_diag|) = 0.967 >= 0.95`).
+2. **Empirical proof of `O(D)` rotational invariance + train-only orthogonal Procrustes `Q*`:** Across all 3 base arms, applying train-only `Q*` (`W <- Q*^T W`) to `frozen_pure_relgram_unaligned` preserves `relational_gram_loss` to within `0.00004` Q8 rounding while rescuing held-out `R@10` from `0.0%–0.4%` to `3.9%` and `GC Top-1` from `14.4%–29.3%` to `35.4%–49.3%`.
+3. **Major Stage 1B-A × Stage 1B-B synergy:** Answer-span-masked retrieval SFT de-collapsed the backbone hidden representations (`R1-SLM-UC` `track1_ridge48` `off_diag: 0.967 -> 0.709`), enabling joint `RelGram + CrossGram + InfoNCE` to reach:
+   - **`R1-SLM-UC-SFT`:** `gram = 0.00938` (`0.04x` ref, **`29.0x` below Track 1**), `r = 0.748`, `off = 0.467`, **`R@1 = 4.4%`**, **`R@5 = 17.5%`**, **`R@10 = 31.0%`** (35.6x Track 1), **`GC = 92.1%`**, **`T1-24 R@5 = 16.7%`**, and unseen minimal-paraphrase **`GC = 66.4%`**.
+   - **`R1-HYBRID-H1-UC-SFT`:** `gram = 0.00815` (`0.04x` ref), `r = 0.777`, `off = 0.475`, **`R@1 = 3.5%`**, **`R@5 = 22.3%`**, **`R@10 = 38.4%`**, **`GC = 90.4%`**, **`T1-24 R@5 = 29.2%`**, and unseen minimal-paraphrase **`GC = 40.6%`**, at `7.60x` smaller 4K context state.
 
 ![Track 1B Executive Pre-Prealign Readiness Matrix](figures/fig6_track1b_prealign_readiness_matrix.png)
 

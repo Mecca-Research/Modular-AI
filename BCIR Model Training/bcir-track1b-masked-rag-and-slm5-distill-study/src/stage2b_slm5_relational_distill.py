@@ -160,42 +160,77 @@ def build_unicode_table_and_splits() -> dict[str, Any]:
     track1_test24 = picked[48:72]
     assert len(track1_cal48) == 48 and len(track1_test24) == 24 and set(track1_cal48).isdisjoint(track1_test24)
 
-    # Stratified 80% / 10% / 10% split (1,828 train / 228 val / 229 test) with track1_test24 pinned in test!
+    # True per-category stratified 80% / 10% / 10% split (1,828 train / 228 val / 229 test)
+    # accounting for the 24 pinned Track 1 test records inside their respective General Categories.
     pinned_test = set(track1_test24)
-    by_gc: dict[str, list[int]] = {}
+    total_by_gc: dict[Any, int] = {}
+    pinned_by_gc: dict[Any, list[int]] = {}
+    rem_by_gc: dict[Any, list[int]] = {}
     for i, r in enumerate(recs):
+        gc_val = r["generalCategory"]
+        total_by_gc[gc_val] = total_by_gc.get(gc_val, 0) + 1
+        pinned_by_gc.setdefault(gc_val, [])
+        rem_by_gc.setdefault(gc_val, [])
         if i in pinned_test:
-            continue
-        by_gc.setdefault(r["generalCategory"], []).append(i)
+            pinned_by_gc[gc_val].append(i)
+        else:
+            rem_by_gc[gc_val].append(i)
 
-    # Deterministic per-category shuffle, then round-robin distribute into test (need 205 more), val (228), train (1828)
+    cats = sorted(total_by_gc.keys())
     rng = np.random.default_rng(20261222)
-    ordered_rem: list[int] = []
-    for gc in sorted(by_gc.keys()):
-        arr = list(by_gc[gc])
-        rng.shuffle(arr)
-        ordered_rem.extend(arr)
+    for gc_val in cats:
+        rng.shuffle(rem_by_gc[gc_val])
 
-    # Interleave deterministically across categories via stride so every split has matching GC proportions
+    n_total = len(recs)  # 2285
+    target_test = 229
+    target_val = 228
+
+    # 1. Allocate per-category test quotas (Hamilton largest-remainder, lower-bounded by pinned_by_gc)
+    ideal_test = {g: total_by_gc[g] * target_test / n_total for g in cats}
+    q_test = {
+        g: max(len(pinned_by_gc[g]), min(total_by_gc[g], int(ideal_test[g])))
+        for g in cats
+    }
+    while sum(q_test.values()) < target_test:
+        cands = [g for g in cats if q_test[g] < total_by_gc[g]]
+        best_g = max(cands, key=lambda g: (ideal_test[g] - q_test[g], -cats.index(g)))
+        q_test[best_g] += 1
+    while sum(q_test.values()) > target_test:
+        cands = [g for g in cats if q_test[g] > len(pinned_by_gc[g])]
+        drop_g = min(cands, key=lambda g: (ideal_test[g] - q_test[g], cats.index(g)))
+        q_test[drop_g] -= 1
+
+    # 2. Allocate per-category val quotas from remaining non-test capacity
+    cap_val = {g: total_by_gc[g] - q_test[g] for g in cats}
+    ideal_val = {g: total_by_gc[g] * target_val / n_total for g in cats}
+    q_val = {g: min(cap_val[g], int(ideal_val[g])) for g in cats}
+    while sum(q_val.values()) < target_val:
+        cands = [g for g in cats if q_val[g] < cap_val[g]]
+        best_g = max(cands, key=lambda g: (ideal_val[g] - q_val[g], -cats.index(g)))
+        q_val[best_g] += 1
+    while sum(q_val.values()) > target_val:
+        cands = [g for g in cats if q_val[g] > 0]
+        drop_g = min(cands, key=lambda g: (ideal_val[g] - q_val[g], cats.index(g)))
+        q_val[drop_g] -= 1
+
     test_extra: list[int] = []
     val_idx: list[int] = []
     train_idx: list[int] = []
-    need_test_extra = 229 - len(track1_test24)  # 205
-    need_val = 228
-    # Stride every 10 items: slot 0 -> test_extra (until 205), slot 5 -> val (until 228), rest -> train
-    for k, idx in enumerate(ordered_rem):
-        rem_slot = k % 10
-        if rem_slot == 0 and len(test_extra) < need_test_extra:
-            test_extra.append(idx)
-        elif rem_slot == 5 and len(val_idx) < need_val:
-            val_idx.append(idx)
-        else:
-            train_idx.append(idx)
-    # Top up if stride stopped a few short
-    while len(test_extra) < need_test_extra:
-        test_extra.append(train_idx.pop())
-    while len(val_idx) < need_val:
-        val_idx.append(train_idx.pop())
+    per_category_split: dict[str, dict[str, int]] = {}
+    for g in cats:
+        extra_t = q_test[g] - len(pinned_by_gc[g])
+        v_cnt = q_val[g]
+        arr = rem_by_gc[g]
+        test_extra.extend(arr[:extra_t])
+        val_idx.extend(arr[extra_t : extra_t + v_cnt])
+        train_idx.extend(arr[extra_t + v_cnt :])
+        per_category_split[str(g)] = {
+            "total": total_by_gc[g],
+            "train": len(arr) - extra_t - v_cnt,
+            "val": v_cnt,
+            "test": q_test[g],
+            "pinned_test24": len(pinned_by_gc[g]),
+        }
 
     test_idx = sorted(list(track1_test24) + test_extra)
     val_idx = sorted(val_idx)
@@ -207,6 +242,10 @@ def build_unicode_table_and_splits() -> dict[str, Any]:
     assert set(val_idx).isdisjoint(test_idx)
     assert len(set(train_idx) | set(val_idx) | set(test_idx)) == 2285
     assert set(track1_test24).issubset(test_idx)
+
+    split_sha256 = hashlib.sha256(
+        json.dumps({"train": train_idx, "val": val_idx, "test": test_idx}, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
     # Precompute exact BCIR relational targets & orthogonal reference floors on val_228 and test_229!
     val_targets = relational_embedding_targets([unit_vecs[i] for i in val_idx])
@@ -231,6 +270,8 @@ def build_unicode_table_and_splits() -> dict[str, Any]:
         "train_idx": train_idx,
         "val_idx": val_idx,
         "test_idx": test_idx,
+        "split_sha256": split_sha256,
+        "per_category_split": per_category_split,
         "val_targets": val_targets,
         "val_ref_loss": val_ref_loss,
         "test_targets": test_targets,
@@ -653,10 +694,12 @@ def main() -> None:
             safe_lbl = arm_label.lower().replace("-", "_")
             print(f"\n[Stage 1B-B] === Arm: {arm_label} (methods={args.methods}, uc_v2={use_uc_v2}, lut={lut_kind}) ===")
 
+            split_sha = uc_env["split_sha256"]
             base_cfg = {
                 "arm_label": arm_label,
                 "base_checkpoint_sha256": ckpt_sha,
                 "engine_sha256": eng_sha,
+                "split_sha256": split_sha,
                 "steps_frozen": args.steps_frozen,
                 "steps_joint": args.steps_joint,
                 "batch": args.batch,
@@ -710,13 +753,14 @@ def main() -> None:
                     _print_method_line(mn, md)
                 continue
 
-            # Load or extract frozen hidden states + tokenized sequences (bound to full ckpt + engine provenance)
-            hid_cache_p = DISTILL_CACHE_DIR / f"hid_{safe_lbl}_{ckpt_sha[:12]}_{eng_sha[:12]}.npz"
-            tok_cache_p = DISTILL_CACHE_DIR / f"toks_{safe_lbl}_{ckpt_sha[:12]}_{eng_sha[:12]}.json"
+            # Load or extract frozen hidden states + tokenized sequences (bound to full ckpt + engine + split provenance)
+            hid_cache_p = DISTILL_CACHE_DIR / f"hid_{safe_lbl}_{ckpt_sha[:12]}_{eng_sha[:12]}_{split_sha[:12]}.npz"
+            tok_cache_p = DISTILL_CACHE_DIR / f"toks_{safe_lbl}_{ckpt_sha[:12]}_{eng_sha[:12]}_{split_sha[:12]}.json"
             hid_prov = {
                 "arm_label": arm_label,
                 "base_checkpoint_sha256": ckpt_sha,
                 "engine_sha256": eng_sha,
+                "split_sha256": split_sha,
                 "tokenizer": "uc8b_scalar_bpe_v2" if use_uc_v2 else "raw_bpe_v1",
                 "lut_kind": lut_kind,
             }
@@ -975,6 +1019,9 @@ def main() -> None:
             "test_count": len(test_idx),
             "track1_embedded_test24_count": len(uc_env["track1_test24"]),
             "strictly_disjoint": True,
+            "per_category_stratified": True,
+            "split_sha256": uc_env["split_sha256"],
+            "per_category_split": uc_env["per_category_split"],
             "val_228_orthogonal_reference_loss": round(uc_env["val_ref_loss"], 6),
             "test_229_orthogonal_reference_loss": round(uc_env["test_ref_loss"], 6),
         },

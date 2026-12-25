@@ -519,6 +519,16 @@ def make_fig6(gc: dict[str, Any], s1: dict[str, Any], s2: dict[str, Any]) -> Non
     pct_b1 = (b1_m / b1_u - 1.0) * 100.0
     mult_hyb = hyb_m / hyb_u
 
+    sft_uc_t1 = s2["arms"]["R1-SLM-UC"]["methods"]["track1_ridge48_last"]
+    sft_uc_t1_r10 = sft_uc_t1["test_229_retrieval"]["recall_at_10"]
+    sft_uc_r10_cmp = (
+        f"{sft_uc_slm5['test_229_retrieval']['recall_at_10'] / sft_uc_t1_r10:.1f}x T1"
+        if sft_uc_t1_r10 > 0.0
+        else "up from 0.0% T1"
+    )
+    max_f16_top1 = max(v["eval"]["fact_16_h1_h2"]["h1_v1_top1_pct"] for v in sft.values())
+    n_evals = sum(len(a["methods"]) for a in s2["arms"].values())
+
     rows = [
         ("C11 Engine & Gradcheck (SFT + SLM-5)", "PASS",
          f"SHA={gc['engine_sha256'][:12]} | 6/6 arms + SFT cos>=0.9999998 + SLM-5 cos>=0.999987 | 1T==2T 0.0 diff"),
@@ -529,15 +539,15 @@ def make_fig6(gc: dict[str, Any], s1: dict[str, Any], s2: dict[str, Any]) -> Non
         ("Stage 1B-A: Answer-Span Masking Causality", "PASS",
          f"R1-OPT-B1 {b1_m:+.3f} vs {b1_u:+.3f} (+{pct_b1:.1f}%) | R1-HYBRID-H1-UC {hyb_m:+.3f} vs {hyb_u:+.3f} ({mult_hyb:.2f}x) on matched windows"),
         ("Stage 1B-A: Fact16 Fixed-Weight Flips >= 12/16", "HOLD",
-         f"Best uncalibrated {gs['best_fact_uncalibrated_flips']}/16 (cal {gs['best_fact_calibrated_flips']}/16, top1 19.7%) -> prealign remains gated"),
+         f"Best uncalibrated {gs['best_fact_uncalibrated_flips']}/16 (cal {gs['best_fact_calibrated_flips']}/16, top1 {max_f16_top1:.1f}%) -> prealign remains gated"),
         ("Stage 1B-B: Beats BCIR Orthogonal Floor", "PASS",
-         f"R1-SLM-UC-SFT {sft_uc_slm5['test_229_gram_audit']['relational_gram_loss']:.5f} (0.04x ref) | R1-HYB-SFT {sft_hyb_slm5['test_229_gram_audit']['relational_gram_loss']:.5f} (0.04x ref)"),
+         f"R1-SLM-UC-SFT {sft_uc_slm5['test_229_gram_audit']['relational_gram_loss']:.5f} ({sft_uc_slm5['test_229_gram_audit']['loss_over_reference_ratio']:.2f}x ref) | R1-HYB-SFT {sft_hyb_slm5['test_229_gram_audit']['relational_gram_loss']:.5f} ({sft_hyb_slm5['test_229_gram_audit']['loss_over_reference_ratio']:.2f}x ref)"),
         ("Stage 1B-B: Collapse Guard & Pearson r", "PASS",
-         f"Cured Track 1 off=0.966 FAIL -> {sft_uc_slm5['test_229_gram_audit']['mean_abs_off_diag']:.3f} (<0.95) | Pearson r={sft_uc_slm5['test_229_gram_audit']['off_diag_pearson_r']:.3f}"),
+         f"Cured Track 1 off={sft_uc_t1['test_229_gram_audit']['mean_abs_off_diag']:.3f} FAIL -> {sft_uc_slm5['test_229_gram_audit']['mean_abs_off_diag']:.3f} (<0.95) | Pearson r={sft_uc_slm5['test_229_gram_audit']['off_diag_pearson_r']:.3f}"),
         ("Stage 1B-B: Held-Out Lookup & Synergy", "PASS",
-         f"R1-SLM-UC-SFT R@10={sft_uc_slm5['test_229_retrieval']['recall_at_10']*100:.1f}% (44.7x T1), GC={sft_uc_slm5['test_229_retrieval']['gc_top1_acc']*100:.1f}%, minGC={sft_uc_slm5['unseen_minimal_paraphrase_229']['gc_top1_acc']*100:.1f}%"),
+         f"R1-HYB-SFT R@10={sft_hyb_slm5['test_229_retrieval']['recall_at_10']*100:.1f}%, GC={sft_hyb_slm5['test_229_retrieval']['gc_top1_acc']*100:.1f}% | R1-SLM-UC-SFT R@10={sft_uc_slm5['test_229_retrieval']['recall_at_10']*100:.1f}% ({sft_uc_r10_cmp}), GC={sft_uc_slm5['test_229_retrieval']['gc_top1_acc']*100:.1f}%, minGC={sft_uc_slm5['unseen_minimal_paraphrase_229']['gc_top1_acc']*100:.1f}%"),
         ("SLM-5 C11 Q8/Q15 Exactness & DER Replay", "PASS",
-         "All 32 evals: 0.0 FP64 err | 117,248/117,248 Q15 exact | 229/229 DER replay | 0 torch imports"),
+         f"All {n_evals} evals: 0.0 FP64 err | 117,248/117,248 Q15 exact | 229/229 DER replay | 0 torch imports"),
         ("Overall Pre-Prealign Gate Verdict", "PARTIAL",
          "SLM-5 READY; RAG SFT causally validated; HOLD staged prealign until deeper pre-training unlocks >=12/16 flips"),
     ]
@@ -642,15 +652,58 @@ def write_readme(gc: dict[str, Any], s1: dict[str, Any], s2: dict[str, Any]) -> 
     r1_b1_u = sft["R1-OPT-B1-UnmaskedWin"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
     r1_h = sft["R1-HYBRID-H1-UC"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
     r1_h_u = sft["R1-HYBRID-H1-UC-UnmaskedWin"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
+    r1_opt_h = sft["R1-OPT-H1"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
+    r1_uc = sft["R1-SLM-UC"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
+    r1_v2 = sft["R1-SLM-V2-NoFeat"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
+    r2_uc = sft["R2-SLM-UC"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
+    r2_h = sft["R2-HYBRID-H1-UC"]["eval"]["rag_48q"]["deltas"]["exact_vs_shuffled_bpb"]
+
+    r1_uc_vs_hyb = r1_uc / r1_h
+    r1_opt_vs_hyb = r1_b1 / r1_opt_h
+    r1_v2_vs_hyb = r1_v2 / r1_h
+    r2_uc_vs_hyb = r2_uc / r2_h
+    r1_kv_ratio = sft["R1-SLM-UC"]["phase3b"]["health"]["state_bytes_4k"] / sft["R1-HYBRID-H1-UC"]["phase3b"]["health"]["state_bytes_4k"]
+    r2_kv_ratio = sft["R2-SLM-UC"]["phase3b"]["health"]["state_bytes_4k"] / sft["R2-HYBRID-H1-UC"]["phase3b"]["health"]["state_bytes_4k"]
+    r1_lat_ratio = lat["R1-SLM-UC"]["exact_lookup"]["median_ms_per_query"] / lat["R1-HYBRID-H1-UC"]["exact_lookup"]["median_ms_per_query"]
+    r2_lat_ratio = lat["R2-SLM-UC"]["exact_lookup"]["median_ms_per_query"] / lat["R2-HYBRID-H1-UC"]["exact_lookup"]["median_ms_per_query"]
+
     slm_uc_sft_j = s2["arms"]["R1-SLM-UC-SFT"]["methods"]["joint_relgram_xgram_nce"]
     hyb_uc_sft_j = s2["arms"]["R1-HYBRID-H1-UC-SFT"]["methods"]["joint_relgram_xgram_nce"]
+    base3 = ("R1-OPT-B1", "R1-SLM-UC", "R1-HYBRID-H1-UC")
+    t1_ratios = [s2["arms"][a]["methods"]["track1_ridge48_last"]["test_229_gram_audit"]["loss_over_reference_ratio"] for a in base3]
+    uc_t1 = s2["arms"]["R1-SLM-UC"]["methods"]["track1_ridge48_last"]
+    uc_sft_t1 = s2["arms"]["R1-SLM-UC-SFT"]["methods"]["track1_ridge48_last"]
+    proc_g_diffs = [
+        abs(
+            s2["arms"][a]["methods"]["frozen_pure_relgram_procrustes"]["test_229_gram_audit"]["relational_gram_loss"]
+            - s2["arms"][a]["methods"]["frozen_pure_relgram_unaligned"]["test_229_gram_audit"]["relational_gram_loss"]
+        )
+        for a in base3
+    ]
+    proc_un_r10 = [s2["arms"][a]["methods"]["frozen_pure_relgram_unaligned"]["test_229_retrieval"]["recall_at_10"] * 100.0 for a in base3]
+    proc_pr_r10 = [s2["arms"][a]["methods"]["frozen_pure_relgram_procrustes"]["test_229_retrieval"]["recall_at_10"] * 100.0 for a in base3]
+    proc_un_gc = [s2["arms"][a]["methods"]["frozen_pure_relgram_unaligned"]["test_229_retrieval"]["gc_top1_acc"] * 100.0 for a in base3]
+    proc_pr_gc = [s2["arms"][a]["methods"]["frozen_pure_relgram_procrustes"]["test_229_retrieval"]["gc_top1_acc"] * 100.0 for a in base3]
+    uc_sft_gram_red = (
+        uc_t1["test_229_gram_audit"]["relational_gram_loss"]
+        / max(1e-9, slm_uc_sft_j["test_229_gram_audit"]["relational_gram_loss"])
+    )
+    uc_t1_r10 = uc_t1["test_229_retrieval"]["recall_at_10"]
+    uc_sft_r10_cmp = (
+        f"{slm_uc_sft_j['test_229_retrieval']['recall_at_10'] / uc_t1_r10:.1f}x Track 1"
+        if uc_t1_r10 > 0.0
+        else "up from 0.0% Track 1"
+    )
+
+    kv_rng = f"{r1_kv_ratio:.2f}x" if f"{r1_kv_ratio:.2f}" == f"{r2_kv_ratio:.2f}" else f"{min(r1_kv_ratio, r2_kv_ratio):.2f}x–{max(r1_kv_ratio, r2_kv_ratio):.2f}x"
+    pr_r10_rng = f"{min(proc_pr_r10):.1f}%" if f"{min(proc_pr_r10):.1f}" == f"{max(proc_pr_r10):.1f}" else f"{min(proc_pr_r10):.1f}%–{max(proc_pr_r10):.1f}%"
 
     md = f"""# BCIR Track 1B: Answer-Span-Masked Retrieval SFT & SLM-5 Relational-Gram Distillation (Strictly Pre-`prealign`)
 
 This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) prerequisites identified by Track 1 before staged UCD pre-alignment:
 
 1. **Stage 1B-A (`SLM_ROADMAP.md` §5 phase 3):** 2-phase answer-span-masked retrieval-augmented SFT on complete, zero-truncation `(SRC, Q, A)` windows backed by real SLM-2..4 authorized lookups and `{s1['sft_dataset_audit']['train_der_envelopes_verified']}` verified canonical DER `LookupEnvelope`s (`0` leaked evaluation items), across all 6 `R1` (`~5.4M`, `L=4`) arms, 2 matched `UnmaskedWin` controls on identical `(toks, tgts)` tensors, and all 3 `R2` (`~13.0M`, `L=8`) arms.
-2. **Stage 1B-B (`SLM_ROADMAP.md` §2.5 & §6, SLM-5):** Relational-Gram distillation of `T_q^s` (`BCIRQ8`, `512 × 192`, `group_size = 64`) over all `{s2['unicode_table_records']}` DER `UNICODE_TABLE` records (stratified `{s2['splits']['train_count']} / {s2['splits']['val_count']} / {s2['splits']['test_count']}` split embedding the exact `{s2['splits']['track1_embedded_test24_count']}` Track 1 held-out characters), directly audited against BCIR's `relational_gram_loss` and `relational_reference_loss` (`bcir/hosted/training/providers.py`), quantized via `bcir_native.quantize_q8`, and replayed end-to-end through C11 `bcir_ai_q8_rows_dot_f64` + canonical DER `LookupEnvelope` verification with zero `torch` imports on the lookup path.
+2. **Stage 1B-B (`SLM_ROADMAP.md` §2.5 & §6, SLM-5):** Relational-Gram distillation of `T_q^s` (`BCIRQ8`, `512 × 192`, `group_size = 64`) over all `{s2['unicode_table_records']}` DER `UNICODE_TABLE` records (per-category stratified `{s2['splits']['train_count']} / {s2['splits']['val_count']} / {s2['splits']['test_count']}` split embedding the exact `{s2['splits']['track1_embedded_test24_count']}` Track 1 held-out characters), directly audited against BCIR's `relational_gram_loss` and `relational_reference_loss` (`bcir/hosted/training/providers.py`), quantized via `bcir_native.quantize_q8`, and replayed end-to-end through C11 `bcir_ai_q8_rows_dot_f64` + canonical DER `LookupEnvelope` verification with zero `torch` imports on the lookup path.
 
 ## 1. Frozen Toolchain & Verification Pins
 
@@ -680,8 +733,8 @@ This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) pre
 1. **Answer-span masking causally beats matched unmasked complete windows on identical `(toks, tgts)` arrays:**
    - `R1-OPT-B1`: `{r1_b1:+.3f}` vs. `{r1_b1_u:+.3f}` BPB (`+{(r1_b1 / r1_b1_u - 1.0) * 100:.1f}%` stronger counterfactual RAG gain).
    - `R1-HYBRID-H1-UC`: `{r1_h:+.3f}` vs. `{r1_h_u:+.3f}` BPB (`{r1_h / r1_h_u:.2f}x` stronger counterfactual RAG gain).
-2. **Negative `ΔBPB(exact − shuffled)` achieved on BOTH ASCII (`1,182 B`) and non-ASCII (`890 B`) across `{len(gs['arms_with_negative_rag_both_groups'])} / 11` arms**, led by `R1-SLM-V2-NoFeat` (`{sft['R1-SLM-V2-NoFeat']['eval']['rag_48q']['deltas']['exact_vs_shuffled_bpb']:+.3f}` overall, `{sft['R1-SLM-V2-NoFeat']['eval']['rag_48q']['deltas']['non_ascii_exact_vs_shuffled_bpb']:+.3f}` non-ASCII) while `R1-HYBRID-H1-UC` and `R1-SLM-UC` reach the highest exact-lookup next-token top-1 (`{sft['R1-HYBRID-H1-UC']['eval']['rag_48q']['conditions']['exact_lookup']['top1_pct']:.1f}%` and `{sft['R1-SLM-UC']['eval']['rag_48q']['conditions']['exact_lookup']['top1_pct']:.1f}%`).
-3. **Full GQA outperforms 3:1 GDN-2 + NoPE-MLA hybrids by `1.6x–2.4x` in counterfactual `ΔBPB`** at both `R1` (`L=4`) and `R2` (`L=8`), while hybrids retain **`7.6x` smaller 4K context state** (`3.16 MiB` vs `24.00 MiB` at `R1`; `5.26 MiB` vs `40.00 MiB` at `R2`) and **`1.27x–1.34x` lower median query latency**.
+2. **Negative `ΔBPB(exact − shuffled)` achieved on BOTH ASCII (`1,182 B`) and non-ASCII (`890 B`) across `{len(gs['arms_with_negative_rag_both_groups'])} / 11` arms**, led by `R1-SLM-V2-NoFeat` (`{r1_v2:+.3f}` overall, `{sft['R1-SLM-V2-NoFeat']['eval']['rag_48q']['deltas']['non_ascii_exact_vs_shuffled_bpb']:+.3f}` non-ASCII) while `R1-HYBRID-H1-UC` and `R1-SLM-UC` reach the highest exact-lookup next-token top-1 (`{sft['R1-HYBRID-H1-UC']['eval']['rag_48q']['conditions']['exact_lookup']['top1_pct']:.1f}%` and `{sft['R1-SLM-UC']['eval']['rag_48q']['conditions']['exact_lookup']['top1_pct']:.1f}%`).
+3. **Full GQA outperforms matched 3:1 GDN-2 + NoPE-MLA hybrids in counterfactual `ΔBPB` at both scales:** at `R1` (`L=4`), `R1-SLM-UC` vs. `R1-HYBRID-H1-UC` is `{r1_uc_vs_hyb:.2f}x` (`{r1_uc:+.3f}` vs. `{r1_h:+.3f}`), `R1-OPT-B1` vs. `R1-OPT-H1` is `{r1_opt_vs_hyb:.2f}x` (`{r1_b1:+.3f}` vs. `{r1_opt_h:+.3f}`), and `R1-SLM-V2-NoFeat` vs. `R1-HYBRID-H1-UC` is `{r1_v2_vs_hyb:.2f}x`; at `R2` (`L=8`, lower 31K masked-token budget), `R2-SLM-UC` vs. `R2-HYBRID-H1-UC` is `{r2_uc_vs_hyb:.2f}x` (`{r2_uc:+.4f}` vs. `{r2_h:+.4f}`). Meanwhile, hybrids retain **`{kv_rng}` smaller 4K context state** (`3.16 MiB` vs `24.00 MiB` at `R1`; `5.26 MiB` vs `40.00 MiB` at `R2`) and **`{min(r1_lat_ratio, r2_lat_ratio):.2f}x–{max(r1_lat_ratio, r2_lat_ratio):.2f}x` lower median exact-lookup query latency**.
 4. **Honest pre-`prealign` gate hold on fixed-weight `Fact16` flips:** Across all 11 arms (and 8 mechanistic calibration pilots including 1-hop MQAR and 2-chunk selective copy), uncalibrated `Fact16` flips remain `{gs['best_fact_uncalibrated_flips']}/16` (calibrated up to `{gs['best_fact_calibrated_flips']}/16`, `h1_v1_top1` up to `{max(v['eval']['fact_16_h1_h2']['h1_v1_top1_pct'] for v in sft.values()):.1f}%`). Consequently, **`fact16_ge_12_of_16_met = {gs['fact16_ge_12_of_16_met']}`**, and Track 1B holds staged `prealign` until deeper LM pre-training crosses the content-based 2-layer induction-head phase transition.
 
 ![Masked vs Unmasked & R1 vs R2 Scaling](figures/fig2_masked_vs_unmasked_and_r1_vs_r2_induction.png)
@@ -698,6 +751,7 @@ This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) pre
 
 ## 3. Stage 1B-B: SLM-5 Relational-Gram Distillation (`UNICODE_TABLE`, 2,285 DER Records)
 
+- **Per-category stratified split (`split_sha256`):** `{s2['splits'].get('split_sha256', 'n/a')}` (`{s2['splits']['train_count']} / {s2['splits']['val_count']} / {s2['splits']['test_count']}` across all General Categories, embedding the exact `{s2['splits']['track1_embedded_test24_count']}` Track 1 held-out characters)
 - **BCIR orthogonal reference floors:** `val_228 = {ref_val:.6f}`, `test_229 = {ref_test:.6f}`
 - **Direct `LexicalHashProvider` oracle (`test_229`):** standard prompt R@1 = `{lex['test_229_std_prompt_recall_at_1']*100:.2f}%`, unseen minimal paraphrase R@1 = `{lex['test_229_min_prompt_recall_at_1']*100:.2f}%`
 
@@ -710,11 +764,11 @@ This study executes the two strictly pre-`prealign` (`include_aux_loss = 0`) pre
 
 ### Key Scientific Discoveries (Stage 1B-B)
 
-1. **Track 1 Ridge-48 failed BCIR's relational floor on all 3 base arms** (`1.03x–1.27x` orthogonal reference floor), and on `R1-SLM-UC` failed BCIR's collapse guard (`mean(|off_diag|) = 0.966 >= 0.95`).
-2. **Empirical proof of `O(D)` rotational invariance + train-only orthogonal Procrustes `Q*`:** Across all 3 base arms, applying train-only `Q*` (`W <- Q*^T W`) to `frozen_pure_relgram_unaligned` preserves `relational_gram_loss` and `mean(|off_diag|)` to within `0.0001` Q8 rounding while rescuing held-out `R@10` by `8.8x–15.3x` and `GC Top-1` by `1.7x–3.0x`.
-3. **Major Stage 1B-A × Stage 1B-B synergy:** Answer-span-masked retrieval SFT de-collapsed the backbone hidden representations (`R1-SLM-UC` `track1_ridge48` `off_diag: 0.966 -> 0.691`), enabling joint `RelGram + CrossGram + InfoNCE` to reach:
-   - **`R1-SLM-UC-SFT`:** `gram = {slm_uc_sft_j['test_229_gram_audit']['relational_gram_loss']:.5f}` (`0.04x` ref, **`33.2x` below Track 1**), `r = {slm_uc_sft_j['test_229_gram_audit']['off_diag_pearson_r']:.3f}`, `off = {slm_uc_sft_j['test_229_gram_audit']['mean_abs_off_diag']:.3f}`, **`R@1 = {slm_uc_sft_j['test_229_retrieval']['recall_at_1']*100:.1f}%`**, **`R@5 = {slm_uc_sft_j['test_229_retrieval']['recall_at_5']*100:.1f}%`**, **`R@10 = {slm_uc_sft_j['test_229_retrieval']['recall_at_10']*100:.1f}%`** (`44.7x` Track 1), **`GC = {slm_uc_sft_j['test_229_retrieval']['gc_top1_acc']*100:.1f}%`**, **`T1-24 R@5 = {slm_uc_sft_j['track1_24_subset_retrieval']['recall_at_5']*100:.1f}%`**, and unseen minimal-paraphrase **`GC = {slm_uc_sft_j['unseen_minimal_paraphrase_229']['gc_top1_acc']*100:.1f}%`**.
-   - **`R1-HYBRID-H1-UC-SFT`:** `gram = {hyb_uc_sft_j['test_229_gram_audit']['relational_gram_loss']:.5f}` (`0.04x` ref), `r = {hyb_uc_sft_j['test_229_gram_audit']['off_diag_pearson_r']:.3f}`, `off = {hyb_uc_sft_j['test_229_gram_audit']['mean_abs_off_diag']:.3f}`, **`R@1 = {hyb_uc_sft_j['test_229_retrieval']['recall_at_1']*100:.1f}%`**, **`R@10 = {hyb_uc_sft_j['test_229_retrieval']['recall_at_10']*100:.1f}%`**, **`GC = {hyb_uc_sft_j['test_229_retrieval']['gc_top1_acc']*100:.1f}%`**, at `7.6x` smaller 4K context state.
+1. **Track 1 Ridge-48 failed BCIR's relational floor on all 3 base arms** (`{min(t1_ratios):.2f}x–{max(t1_ratios):.2f}x` orthogonal reference floor), and on `R1-SLM-UC` failed BCIR's collapse guard (`mean(|off_diag|) = {uc_t1['test_229_gram_audit']['mean_abs_off_diag']:.3f} >= 0.95`).
+2. **Empirical proof of `O(D)` rotational invariance + train-only orthogonal Procrustes `Q*`:** Across all 3 base arms, applying train-only `Q*` (`W <- Q*^T W`) to `frozen_pure_relgram_unaligned` preserves `relational_gram_loss` to within `{max(proc_g_diffs):.5f}` Q8 rounding while rescuing held-out `R@10` from `{min(proc_un_r10):.1f}%–{max(proc_un_r10):.1f}%` to `{pr_r10_rng}` and `GC Top-1` from `{min(proc_un_gc):.1f}%–{max(proc_un_gc):.1f}%` to `{min(proc_pr_gc):.1f}%–{max(proc_pr_gc):.1f}%`.
+3. **Major Stage 1B-A × Stage 1B-B synergy:** Answer-span-masked retrieval SFT de-collapsed the backbone hidden representations (`R1-SLM-UC` `track1_ridge48` `off_diag: {uc_t1['test_229_gram_audit']['mean_abs_off_diag']:.3f} -> {uc_sft_t1['test_229_gram_audit']['mean_abs_off_diag']:.3f}`), enabling joint `RelGram + CrossGram + InfoNCE` to reach:
+   - **`R1-SLM-UC-SFT`:** `gram = {slm_uc_sft_j['test_229_gram_audit']['relational_gram_loss']:.5f}` (`{slm_uc_sft_j['test_229_gram_audit']['loss_over_reference_ratio']:.2f}x` ref, **`{uc_sft_gram_red:.1f}x` below Track 1**), `r = {slm_uc_sft_j['test_229_gram_audit']['off_diag_pearson_r']:.3f}`, `off = {slm_uc_sft_j['test_229_gram_audit']['mean_abs_off_diag']:.3f}`, **`R@1 = {slm_uc_sft_j['test_229_retrieval']['recall_at_1']*100:.1f}%`**, **`R@5 = {slm_uc_sft_j['test_229_retrieval']['recall_at_5']*100:.1f}%`**, **`R@10 = {slm_uc_sft_j['test_229_retrieval']['recall_at_10']*100:.1f}%`** ({uc_sft_r10_cmp}), **`GC = {slm_uc_sft_j['test_229_retrieval']['gc_top1_acc']*100:.1f}%`**, **`T1-24 R@5 = {slm_uc_sft_j['track1_24_subset_retrieval']['recall_at_5']*100:.1f}%`**, and unseen minimal-paraphrase **`GC = {slm_uc_sft_j['unseen_minimal_paraphrase_229']['gc_top1_acc']*100:.1f}%`**.
+   - **`R1-HYBRID-H1-UC-SFT`:** `gram = {hyb_uc_sft_j['test_229_gram_audit']['relational_gram_loss']:.5f}` (`{hyb_uc_sft_j['test_229_gram_audit']['loss_over_reference_ratio']:.2f}x` ref), `r = {hyb_uc_sft_j['test_229_gram_audit']['off_diag_pearson_r']:.3f}`, `off = {hyb_uc_sft_j['test_229_gram_audit']['mean_abs_off_diag']:.3f}`, **`R@1 = {hyb_uc_sft_j['test_229_retrieval']['recall_at_1']*100:.1f}%`**, **`R@5 = {hyb_uc_sft_j['test_229_retrieval']['recall_at_5']*100:.1f}%`**, **`R@10 = {hyb_uc_sft_j['test_229_retrieval']['recall_at_10']*100:.1f}%`**, **`GC = {hyb_uc_sft_j['test_229_retrieval']['gc_top1_acc']*100:.1f}%`**, **`T1-24 R@5 = {hyb_uc_sft_j['track1_24_subset_retrieval']['recall_at_5']*100:.1f}%`**, and unseen minimal-paraphrase **`GC = {hyb_uc_sft_j['unseen_minimal_paraphrase_229']['gc_top1_acc']*100:.1f}%`**, at `{r1_kv_ratio:.2f}x` smaller 4K context state.
 
 ![Track 1B Executive Pre-Prealign Readiness Matrix](figures/fig6_track1b_prealign_readiness_matrix.png)
 

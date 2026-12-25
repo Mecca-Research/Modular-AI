@@ -56,6 +56,7 @@ from build_track1b_engine import (  # noqa: E402
     ensure_track1_engine_built,
     eval_ckpt_5splits,
     eval_windows_on_ckpt_path,
+    get_val_shard_args,
     resolve_bcir_root,
     run_sft_windows_on_ckpt,
     sha256_file,
@@ -1237,12 +1238,28 @@ def main() -> None:
 
         rag_wins_by_tok: dict[str, Any] = {}
         fact_env: dict[str, Any] = {}
+        eval_digest_by_tok: dict[str, str] = {}
         if not args.skip_eval:
             for tt in need_toks:
                 rag_wins_by_tok[tt] = build_eval_windows_for_tokenizer(
                     eng_bin, rag_env["queries"], rag_trace, use_uc_v2=(tt == "uc_v2")
                 )
             fact_env = build_fact_and_ood_eval_windows(eng_bin, tmp)
+            for tt in need_toks:
+                h = hashlib.sha256()
+                h.update(json.dumps({
+                    "rag_wins": rag_wins_by_tok[tt],
+                    "fact_wins": fact_env["fact_wins"][tt],
+                    "ood_wins": fact_env["ood_wins"][tt],
+                }, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+                val_args = get_val_shard_args(tt == "uc_v2")
+                for a_tok in val_args:
+                    p_cand = Path(a_tok)
+                    if p_cand.is_file():
+                        h.update(f"{p_cand.name}:{sha256_file(p_cand)}".encode("utf-8"))
+                    else:
+                        h.update(a_tok.encode("utf-8"))
+                eval_digest_by_tok[tt] = h.hexdigest()
 
         # 1. Evaluate (or reuse SHA-verified cache for) frozen PR #243 base checkpoints
         frozen_base_results: dict[str, Any] = {}
@@ -1253,7 +1270,12 @@ def main() -> None:
                 bp, bspec = verify_checkpoint_before_eval(bk)
                 tok_tag = "uc_v2" if bspec["use_uc_v2"] else "raw_v1"
                 b_cache_p = SFT_CKPT_DIR / f"base_eval_{bk.lower().replace('-', '_')}.json"
-                b_cfg = {"base_key": bk, "base_sha256": bspec["sha256"], "engine_sha256": eng_sha}
+                b_cfg = {
+                    "base_key": bk,
+                    "base_sha256": bspec["sha256"],
+                    "engine_sha256": eng_sha,
+                    "eval_windows_sha256": eval_digest_by_tok[tok_tag],
+                }
                 ev_all: dict[str, Any] | None = None
                 if args.reuse_saved and b_cache_p.exists():
                     try:
