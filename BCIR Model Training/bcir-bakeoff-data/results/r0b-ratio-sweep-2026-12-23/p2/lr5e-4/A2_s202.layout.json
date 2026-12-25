@@ -1,0 +1,170 @@
+[
+{
+"name": "embed",
+"offset": 0,
+"rows": 512,
+"cols": 128,
+"layer": -1,
+"region": 0
+},
+{
+"name": "L0.norm1",
+"offset": 65536,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wq",
+"offset": 65664,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wk",
+"offset": 82048,
+"rows": 64,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wv",
+"offset": 90240,
+"rows": 64,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wo",
+"offset": 98432,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.norm2",
+"offset": 114816,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wgate",
+"offset": 114944,
+"rows": 832,
+"cols": 128,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wup",
+"offset": 221440,
+"rows": 832,
+"cols": 128,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wdown",
+"offset": 327936,
+"rows": 128,
+"cols": 832,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L1.norm1",
+"offset": 434432,
+"rows": 1,
+"cols": 128,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wq",
+"offset": 434560,
+"rows": 128,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wk",
+"offset": 450944,
+"rows": 64,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wv",
+"offset": 459136,
+"rows": 64,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wo",
+"offset": 467328,
+"rows": 128,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.norm2",
+"offset": 483712,
+"rows": 1,
+"cols": 128,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wgate",
+"offset": 483840,
+"rows": 832,
+"cols": 128,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wup",
+"offset": 590336,
+"rows": 832,
+"cols": 128,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wdown",
+"offset": 696832,
+"rows": 128,
+"cols": 832,
+"layer": 1,
+"region": 2
+},
+{
+"name": "final_norm",
+"offset": 803328,
+"rows": 1,
+"cols": 128,
+"layer": -1,
+"region": 0
+},
+{
+"name": "lm_head",
+"offset": 803456,
+"rows": 512,
+"cols": 128,
+"layer": -1,
+"region": 0
+}
+]

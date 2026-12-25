@@ -1,0 +1,14 @@
+B0 s101 ff352 ne738432 loss 4.2563 tok/s 58669.4 kv1 None mqar16 None wall 8.6s
+B1 s101 ff352 ne740752 loss 4.2685 tok/s 44302.8 kv1 None mqar16 None wall 11.3s
+B1q s101 ff352 ne738688 loss 4.25326 tok/s 53288.8 kv1 None mqar16 None wall 9.5s
+B1g s101 ff352 ne740496 loss 4.27033 tok/s 49154.1 kv1 None mqar16 None wall 10.2s
+A2 s101 ff832 ne737920 loss 4.26355 tok/s 78684.0 kv1 None mqar16 None wall 6.5s
+H2 s101 ff272 ne741744 loss 4.38579 tok/s 23300.9 kv1 None mqar16 None wall 21.3s
+H2r21 s101 ff120 ne741656 loss 4.36109 tok/s 17781.0 kv1 None mqar16 None wall 27.9s
+H2r11 s101 ff304 ne749520 loss 4.33921 tok/s 29207.6 kv1 None mqar16 None wall 17.0s
+H1r11 s101 ff288 ne741504 loss 4.30907 tok/s 14315.5 kv1 None mqar16 None wall 34.7s
+H2n s101 ff272 ne739680 loss 4.36744 tok/s 22493.0 kv1 None mqar16 None wall 22.1s
+H2nr21 s101 ff120 ne738560 loss 4.34035 tok/s 18770.7 kv1 None mqar16 None wall 26.4s
+H2nr11 s101 ff304 ne747456 loss 4.32548 tok/s 28424.9 kv1 None mqar16 None wall 17.5s
+{'A2': 78684.0, 'B0': 58669.4, 'B1': 44302.8, 'B1g': 49154.1, 'B1q': 53288.8, 'H1r11': 14315.5, 'H2': 23300.9, 'H2n': 22493.0, 'H2nr11': 28424.9, 'H2nr21': 18770.7, 'H2r11': 29207.6, 'H2r21': 17781.0}
+DONE

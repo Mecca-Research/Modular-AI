@@ -1,0 +1,75 @@
+{
+ "arm": "B1q",
+ "seed": 101,
+ "ff": 352,
+ "non_embed_params": 738688,
+ "non_embed_delta_vs_b0_pct": 0.03,
+ "lr": 0.0005,
+ "wd": 0.02,
+ "batch": 16,
+ "time": 256,
+ "steps": 120,
+ "fp64_guard": "off",
+ "policy": "amx",
+ "host": "vm",
+ "params": 869760,
+ "train_wall_s": 9.5,
+ "train_cpu_s": 33.7,
+ "train_tok_s": 53288.8,
+ "nonfinite_events": 0,
+ "fp64_promotions": 0,
+ "final_loss_last200": 4.25326,
+ "curve": [
+  {
+   "step": 50,
+   "loss": 4.964904204644661
+  },
+  {
+   "step": 100,
+   "loss": 3.9972572692610644
+  },
+  {
+   "step": 120,
+   "loss": 3.7976322414316543
+  }
+ ],
+ "eval": {
+  "kv1_T128": {
+   "acc": 0.007,
+   "ce": 5.55224,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv2_T128": {
+   "acc": 0.006,
+   "ce": 5.54802,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv4_T128": {
+   "acc": 0.00475,
+   "ce": 5.5596,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv8_T128": {
+   "acc": 0.00588,
+   "ce": 5.56314,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "query_change_T128": {
+   "acc": 0.004,
+   "ce": 5.54398,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "value_swap_T128": {
+   "acc": 0.00275,
+   "ce": 5.55791,
+   "tokens": 4000,
+   "nonfinite": 0
+  }
+ },
+ "peak_rss_mb": 360.8
+}
