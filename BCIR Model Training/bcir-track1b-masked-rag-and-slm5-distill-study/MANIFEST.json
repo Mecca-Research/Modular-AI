@@ -1,0 +1,117 @@
+{
+  "study": "bcir-track1b-masked-rag-and-slm5-distill-study",
+  "engine_sha256": "4bd71625668af9130ea1c7f3bf7e9c2baf56b3373281fc51de792edea2a74426",
+  "file_count": 22,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 15718,
+      "sha256": "4cde7f185343dd7cee330fa023e879b641b1812d9f858a01d504e79d1bce6033"
+    },
+    {
+      "path": "figures/fig1_masked_sft_rag_and_fact_flips.png",
+      "bytes": 576163,
+      "sha256": "5bde41af3fed8bc5c49686aa9201c8b2482c2af5f170b03dc9b7130f6ae24a3e"
+    },
+    {
+      "path": "figures/fig2_masked_vs_unmasked_and_r1_vs_r2_induction.png",
+      "bytes": 579156,
+      "sha256": "20990859f35be8816d131909768db5bb9678c42a30e01c6357ac53318ec9e71f"
+    },
+    {
+      "path": "figures/fig3_rag_gain_vs_lm_retention_and_latency.png",
+      "bytes": 481380,
+      "sha256": "939c4e12bdb98afdad455cdc54f344ceae989a0130f464f9ec2071de18ec9f48"
+    },
+    {
+      "path": "figures/fig4_slm5_relational_gram_ablation.png",
+      "bytes": 504261,
+      "sha256": "741db0d0f27df9b1f8fbcb7732e86983efef983a0516582a31b700f88930b494"
+    },
+    {
+      "path": "figures/fig5_slm5_bcir_floor_and_minimal_paraphrase.png",
+      "bytes": 449479,
+      "sha256": "639b0bb37f143523741100e1b564192307f0e3f757a9be124ca37f493552f6ea"
+    },
+    {
+      "path": "figures/fig6_track1b_prealign_readiness_matrix.png",
+      "bytes": 567450,
+      "sha256": "5a845f1b99537aee67b085db47b3c221bb556299d59b489c8c440d148b89842a"
+    },
+    {
+      "path": "results/raw_bpe8192_v1.json",
+      "bytes": 363764,
+      "sha256": "a957cf042c5c2f6ecc00a18d8dbacab3133e6893154d2773715a2f24492f287c"
+    },
+    {
+      "path": "results/stage1b_masked_rag_sft.json",
+      "bytes": 193165,
+      "sha256": "13242fc51338b80007e469c5cd287b0df45edf59b3490afa85987e0c7312f48b"
+    },
+    {
+      "path": "results/stage2b_slm5_relational_distill.json",
+      "bytes": 122243,
+      "sha256": "c5adc2f63f0fd80b25c43fac928538219611088ddd613c274f56ed3ac8d0a92a"
+    },
+    {
+      "path": "results/track1b_engine_gradcheck.json",
+      "bytes": 2576,
+      "sha256": "0da74bb2fe87b96d040369de32c8198a8e374d7c6551dd8763e01c39b01397a3"
+    },
+    {
+      "path": "results/uc8b_bpe8192_v2.json",
+      "bytes": 177610,
+      "sha256": "4584eed38aa7d444fb4a058167dc4112ba9cfdb2f8dd02143d801b3d9df87e5f"
+    },
+    {
+      "path": "src/bcir_uc_slm.h",
+      "bytes": 8298,
+      "sha256": "b1c735e8428f871fecab36d40bf63a510e9d9d609b89cb64054f2645885e0a74"
+    },
+    {
+      "path": "src/bcir_uc_slm_engine.c",
+      "bytes": 210780,
+      "sha256": "6f40a5a25023d3cbe64011dd75dfad89b55e14211e5cabe8f3fc5af0d8673acf"
+    },
+    {
+      "path": "src/bcir_uc_slm_mixers.c",
+      "bytes": 32935,
+      "sha256": "d34ad30772e7a985d6a358bde0f3a3a982b108a431f88fe6f506a53bb8be9abd"
+    },
+    {
+      "path": "src/bcir_uc_tok_feat.h",
+      "bytes": 3598,
+      "sha256": "6c6a5a129b85155a97aa8b92518397f51b1516102cf24bbd0b45bff8b8ec153c"
+    },
+    {
+      "path": "src/build_track1b_engine.py",
+      "bytes": 29816,
+      "sha256": "3bf6012f9e7b59e8fb4d66c475ce25c124d5cf3b88b5a8bae1d4dc22d3434c9b"
+    },
+    {
+      "path": "src/slm2_5_lookup_core.py",
+      "bytes": 47425,
+      "sha256": "4e2d588b161c92524c9297c2979b8a4879436eb35551bc2a31a54aaa4cc07e2a"
+    },
+    {
+      "path": "src/stage1b_masked_rag_sft.py",
+      "bytes": 85933,
+      "sha256": "3fefecfe4cb430d0a54dff70ac0a6d4f11347467b1f7919928e36f2af459c297"
+    },
+    {
+      "path": "src/stage2b_slm5_relational_distill.py",
+      "bytes": 46073,
+      "sha256": "c8e877f47147b25db02badd47c268790abae302e11eb35aa249a68ed701c9164"
+    },
+    {
+      "path": "src/stage3b_figures_readme_manifest.py",
+      "bytes": 48882,
+      "sha256": "7dd2e7fa81809b56cfc43f4e84806929655f8a41e7c7580a39e7eb160fe2587d"
+    },
+    {
+      "path": "src/track1_eval_suites.py",
+      "bytes": 70496,
+      "sha256": "6afb87eebc90ca3f9b85ad579287f94f6dd81d9e14e3dcf3d7abb56b529d46dc"
+    }
+  ]
+}
