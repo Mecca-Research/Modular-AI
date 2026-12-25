@@ -11,10 +11,12 @@ k1t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py"
 log = Path("/home/claude/ladder/stage1/queue.log").read_text().splitlines()
 done = sum(1 for l in log if " end " in l)
 stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+vp = Path("/home/claude/ladder/pub/stage1_verdict.md")
+verdict = vp.read_text() if vp.exists() else ""
 out.write_text(f"""# Size ladder for BCIR architectures: the wedge head ported, and stage 1 (2026-12-24)
 
-Status at {stamp}: stage 1 is running ({done} runs finished); this page's result tables are regenerated as
-runs land. Everything here is experimental and changes no earlier result.
+Status at {stamp}: stage 1 is finished ({done} runs) and K1 (key-value shapes) is running; the K1 tables are
+regenerated as runs land. Everything here is experimental and changes no earlier result.
 
 ## Question
 
@@ -69,7 +71,8 @@ Full plans (rungs, budgets, decision rules, other platforms) are in Modular-AI
 Decision rule: the threshold is supported if WG11's gap to B0 shrinks across rungs by more than seed noise
 (about 0.015 BPB, or 5 recall points), rejected if it stays flat.
 
-## Stage 1 results so far
+{verdict}
+## Stage 1 results
 
 Host: 4-vCPU Xeon @ 2.30 GHz with AVX-512 and AMX, 15 GiB, AMX policy, FP64 guard off, 4 threads. Recall
 rates are swept on seed 101 by final loss, language rates by dev BPB; a sweep whose best is its top point

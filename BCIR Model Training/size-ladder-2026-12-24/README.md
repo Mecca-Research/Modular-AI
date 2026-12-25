@@ -18,5 +18,5 @@ come from `recall_gen train 256 TOKENS SEED` (R1: 20M tokens per seed). The lang
 no-Wikipedia R1-lite data, rebuilt with `build_r1_nowiki.py` and checked against its manifest (all 26
 files match by SHA-256).
 
-Status: stage 1 is running on a 4-vCPU Xeon with AMX; K1 starts when it ends. Nothing here is final until
-the tables say every seed has run.
+Status: stage 1 is finished (verdict in `stage1_verdict.md`, tables in `stage1_results.md`); K1 is running on
+the same 4-vCPU Xeon with AMX, and `k1_results.md` fills in as its runs land.
