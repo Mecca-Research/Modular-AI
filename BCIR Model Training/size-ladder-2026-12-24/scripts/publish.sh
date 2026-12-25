@@ -1,0 +1,14 @@
+#!/bin/bash
+# Refresh both draft PRs with the runs that have landed (BCIR page tables; Modular-AI records).
+set -e
+B=/home/claude/binary-correspondence-intermediate-representation
+python3 /home/claude/ladder/scripts/bcir_doc.py "$B/docs/research/BCIR_SIZE_LADDER_2026-12-24.md"
+cd "$B"; if ! git diff --quiet; then git add docs/research/BCIR_SIZE_LADDER_2026-12-24.md
+  git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "docs: size ladder, results as of $(date -u +%H:%M) UTC
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; git push -q origin claude/wedge-mixer-size-ladder; echo bcir pushed; fi
+bash /home/claude/ladder/scripts/mai_sync.sh
+cd /home/claude/modular-ai; git add "BCIR Model Training/size-ladder-2026-12-24"
+if ! git diff --cached --quiet; then git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "Size ladder: runs as of $(date -u +%H:%M) UTC
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; git push -q origin claude/size-ladder-kv-plan; echo mai pushed; fi
