@@ -1,0 +1,98 @@
+{
+  "101": {
+    "kv": {
+      "mean_loss_weight": 0.042644978682937845,
+      "sequences": 2056,
+      "targets": 7728
+    },
+    "mqar": {
+      "mean_loss_weight": 0.2794553767739618,
+      "sequences": 3611,
+      "targets": 55212
+    },
+    "order": {
+      "mean_loss_weight": 0.6237584576560943,
+      "sequences": 2097,
+      "targets": 154511
+    },
+    "passkey": {
+      "mean_loss_weight": 0.02860463579618027,
+      "sequences": 1048,
+      "targets": 5240
+    },
+    "query_change": {
+      "mean_loss_weight": 0.0029698576241982957,
+      "sequences": 552,
+      "targets": 552
+    },
+    "value_swap": {
+      "mean_loss_weight": 0.022566693466626864,
+      "sequences": 1036,
+      "targets": 4144
+    }
+  },
+  "202": {
+    "kv": {
+      "mean_loss_weight": 0.04467828263612561,
+      "sequences": 2174,
+      "targets": 8143
+    },
+    "mqar": {
+      "mean_loss_weight": 0.2691561727655294,
+      "sequences": 3504,
+      "targets": 52488
+    },
+    "order": {
+      "mean_loss_weight": 0.63186602161935,
+      "sequences": 2111,
+      "targets": 154337
+    },
+    "passkey": {
+      "mean_loss_weight": 0.029264504297815325,
+      "sequences": 1063,
+      "targets": 5315
+    },
+    "query_change": {
+      "mean_loss_weight": 0.0029962776148969787,
+      "sequences": 521,
+      "targets": 521
+    },
+    "value_swap": {
+      "mean_loss_weight": 0.02203874106628246,
+      "sequences": 1027,
+      "targets": 4108
+    }
+  },
+  "303": {
+    "kv": {
+      "mean_loss_weight": 0.04324537457204612,
+      "sequences": 2076,
+      "targets": 7770
+    },
+    "mqar": {
+      "mean_loss_weight": 0.2757553554059745,
+      "sequences": 3575,
+      "targets": 53444
+    },
+    "order": {
+      "mean_loss_weight": 0.625257817337554,
+      "sequences": 2110,
+      "targets": 157410
+    },
+    "passkey": {
+      "mean_loss_weight": 0.03003934580779163,
+      "sequences": 1087,
+      "targets": 5435
+    },
+    "query_change": {
+      "mean_loss_weight": 0.0029352330200133675,
+      "sequences": 538,
+      "targets": 538
+    },
+    "value_swap": {
+      "mean_loss_weight": 0.022766873856620354,
+      "sequences": 1014,
+      "targets": 4056
+    }
+  }
+}
