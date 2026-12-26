@@ -1,0 +1,474 @@
+[
+{
+"name": "embed",
+"offset": 0,
+"rows": 512,
+"cols": 128,
+"layer": -1,
+"region": 0
+},
+{
+"name": "L0.norm1",
+"offset": 65536,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wq",
+"offset": 65664,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wk",
+"offset": 82048,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wv",
+"offset": 98432,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wa1",
+"offset": 114816,
+"rows": 32,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wa2",
+"offset": 118912,
+"rows": 128,
+"cols": 32,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.ba_chan",
+"offset": 123008,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.we1",
+"offset": 123136,
+"rows": 32,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.we2",
+"offset": 127232,
+"rows": 128,
+"cols": 32,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.be_chan",
+"offset": 131328,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.ww1",
+"offset": 131456,
+"rows": 32,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.ww2",
+"offset": 135552,
+"rows": 128,
+"cols": 32,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.bw_chan",
+"offset": 139648,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.o_norm",
+"offset": 139776,
+"rows": 1,
+"cols": 32,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wo",
+"offset": 139808,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.norm2",
+"offset": 156192,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wgate",
+"offset": 156320,
+"rows": 304,
+"cols": 128,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wup",
+"offset": 195232,
+"rows": 304,
+"cols": 128,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wdown",
+"offset": 234144,
+"rows": 128,
+"cols": 304,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L1.norm1",
+"offset": 273056,
+"rows": 1,
+"cols": 128,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wq",
+"offset": 273184,
+"rows": 128,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wk",
+"offset": 289568,
+"rows": 64,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wv",
+"offset": 297760,
+"rows": 64,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wo",
+"offset": 305952,
+"rows": 128,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.norm2",
+"offset": 322336,
+"rows": 1,
+"cols": 128,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wgate",
+"offset": 322464,
+"rows": 304,
+"cols": 128,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wup",
+"offset": 361376,
+"rows": 304,
+"cols": 128,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wdown",
+"offset": 400288,
+"rows": 128,
+"cols": 304,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L2.norm1",
+"offset": 439200,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wq",
+"offset": 439328,
+"rows": 128,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wk",
+"offset": 455712,
+"rows": 128,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wv",
+"offset": 472096,
+"rows": 128,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wa1",
+"offset": 488480,
+"rows": 32,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wa2",
+"offset": 492576,
+"rows": 128,
+"cols": 32,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.ba_chan",
+"offset": 496672,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.we1",
+"offset": 496800,
+"rows": 32,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.we2",
+"offset": 500896,
+"rows": 128,
+"cols": 32,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.be_chan",
+"offset": 504992,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.ww1",
+"offset": 505120,
+"rows": 32,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.ww2",
+"offset": 509216,
+"rows": 128,
+"cols": 32,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.bw_chan",
+"offset": 513312,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.o_norm",
+"offset": 513440,
+"rows": 1,
+"cols": 32,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wo",
+"offset": 513472,
+"rows": 128,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.norm2",
+"offset": 529856,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wgate",
+"offset": 529984,
+"rows": 304,
+"cols": 128,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L2.wup",
+"offset": 568896,
+"rows": 304,
+"cols": 128,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L2.wdown",
+"offset": 607808,
+"rows": 128,
+"cols": 304,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L3.norm1",
+"offset": 646720,
+"rows": 1,
+"cols": 128,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wq",
+"offset": 646848,
+"rows": 128,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wk",
+"offset": 663232,
+"rows": 64,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wv",
+"offset": 671424,
+"rows": 64,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wo",
+"offset": 679616,
+"rows": 128,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.norm2",
+"offset": 696000,
+"rows": 1,
+"cols": 128,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wgate",
+"offset": 696128,
+"rows": 304,
+"cols": 128,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L3.wup",
+"offset": 735040,
+"rows": 304,
+"cols": 128,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L3.wdown",
+"offset": 773952,
+"rows": 128,
+"cols": 304,
+"layer": 3,
+"region": 2
+},
+{
+"name": "final_norm",
+"offset": 812864,
+"rows": 1,
+"cols": 128,
+"layer": -1,
+"region": 0
+},
+{
+"name": "lm_head",
+"offset": 812992,
+"rows": 512,
+"cols": 128,
+"layer": -1,
+"region": 0
+}
+]
