@@ -1,6 +1,6 @@
 # Research digest: index
 
-> Published 2026-12-25 as written on 2026-12-16. It was written for the repository owner, so "you" means them. Statuses (open PRs, branches, figures) are as of BCIR 1d579eb5 (2026-12-14) and Modular-AI 6c5218f (2026-12-15) and have moved since. `gpt-data-index.md` and `gpt-data-files.csv` are in `Notes/gpt-data-index/`; the "earlier notes in project files under modular-ai/" are now published under `BCIR Model Training/` (the Xeon AMX sizing folder, the bake-off results, plans and reviews).
+> Published 2026-12-26 as written on 2026-12-16. It was written for the repository owner, so "you" means them. Statuses (open PRs, branches, figures) are as of BCIR 1d579eb5 (2026-12-14) and Modular-AI 6c5218f (2026-12-15) and have moved since. `gpt-data-index.md` and `gpt-data-files.csv` are in `Notes/gpt-data-index/`; the "earlier notes in project files under modular-ai/" are now published under `BCIR Model Training/` (the Xeon AMX sizing folder, the bake-off results, plans and reviews).
 
 Built 2026-12-16 from your GPT Data archive, your repos and your older claude.ai project, scoped and weighted by your message of 2026-12-16. Later sessions should start here, then open the realm file they need.
 
