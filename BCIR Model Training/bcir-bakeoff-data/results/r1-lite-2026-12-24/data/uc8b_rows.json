@@ -1,0 +1,26 @@
+{
+ "protocol": "BCIR #853 feature_table + shuffle, ported (see module docstring)",
+ "generation": "g-10d1b427d12456d1",
+ "archive_sha256": {
+  "data.npz": "2cc754388188378cf5db161163fae31c786a7cfa5be4bd0699aa21d37532471b",
+  "tokenizer.json": "23b115780b31055a86b015b6f15f4de6a49c1070f9a6e03ebd84a1db25ee1e63"
+ },
+ "scalars_recovered": 2285,
+ "undecoded_codes": {},
+ "vocab": 8192,
+ "width": 256,
+ "scale": 0.006,
+ "token_status": {
+  "rows": 7964,
+  "partial_utf8": 194,
+  "outside_inventory": 33,
+  "special": 1,
+  "nonascii_rows": 98
+ },
+ "single_scalar_tokens_checked_against_853": 158,
+ "train_token_share_with_row": 0.9898,
+ "rows_sha256": "f675c5207a57e860c57632efbc9f9376ebcd646927733f90aa55196ae6388331",
+ "shuffled_rows_sha256": "ad3e637d2156dfd14b6c04d22b7375a0dd94555968745b4b4c3289067a1c0b27",
+ "random_rows_sha256": "f57fde20afe403d221919af76c3b3da8d1baa0c251ef59b64c0e758a58f1f77f",
+ "row_norm_equal": true
+}

@@ -18,6 +18,33 @@ Needs gcc, Python 3.10+, numpy, pyarrow, git, curl. GitHub for the two repos (pi
 free disk while the Wikipedia stage runs (one parquet file at a time), 4 GB RAM.
 `MIX_TOKENS` sets the training stream length (default 500M, enough for R3; R1 needs 100M, R2 200M).
 
+## No-Wikipedia R1 data (2026-12-24)
+
+For hosts that cannot reach huggingface.co, two scripts build R1-lite's data from the curated corpus alone
+(no network beyond GitHub; minutes on 4 cores). Records: `results/r1-lite-2026-12-24/`.
+
+```
+bpe_train curated/curated_train.txt 8192 tok/tokenizer.json        # BPE-8192 on curated train only
+python3 -I src/build_r1_nowiki.py --curated curated --tokenizer tok/tokenizer.json \
+    --encoder encode_shards --out r1                                  # splits, shards, stream, orders
+python3 -I src/build_uc8b_rows.py --archive BCIR_853_ARCHIVE --tokenizer tok/tokenizer.json \
+    --stream r1/train_nowiki.bin --out r1/uc8b                        # UC-8b fixed input rows
+```
+
+- **Split by document first.** The 28 curated held-out documents are cut into a frozen dev set and a locked
+  test set (within each source, documents alternate in SHA-256 order of `r1-nowiki-v1|source|path`); training
+  documents never move. Dev chooses learning rates; test is read only for the final runs.
+- **Training stream.** Every training document once, in a fixed splitmix64 order (seed 20261224), each ending in
+  the end-of-text id: 24,244,226 tokens, 47,352 windows of 512. A 20M-token run reads no window twice.
+- **`token_bytes.u16`** gives each id's byte length, for raw-byte bits per byte.
+- **UC-8b rows.** BCIR #853's feature table (UC-8b generation `g-10d1b427d12456d1`) ported to this tokenizer.
+  The per-scalar codes come from #853's archive (Modular-AI `bcir-uc8b-b1-slm1-study`, `data.npz` and
+  `tokenizer.json`), because rebuilding the generation reads unicode.org. The reduction reproduces all 5,748
+  multi-scalar rows of #853's own table exactly. See the script's docstring for the two rules added for a
+  byte-level tokenizer (zero rows for partial UTF-8; leading spaces dropped before the reduction).
+- **Controls.** The same script writes the frequency-matched shuffle (#853's control) and random-sign rows on
+  the same tokens at the same scale (`uc8b_random_rows.f32`, the fixed-row check).
+
 ## Layout
 
 | Path | What |

@@ -1,0 +1,393 @@
+{
+ "built": "2026-12-24",
+ "what": "no-Wikipedia R1 mix: curated BCIR docs + GPT Data, BPE-8192 fitted on curated train only",
+ "stream_seed": 20261224,
+ "seq": 512,
+ "train_docs": 623,
+ "stream_tokens": 24244226,
+ "windows": 47352,
+ "seeds": [
+  101,
+  202,
+  303
+ ],
+ "eot_id": 8191,
+ "heldout_split": [
+  {
+   "path": "docs/kernel/BCIR_HAM_MEMORY_FABRIC.md",
+   "source": "bcir_docs",
+   "bytes": 19480,
+   "split": "test"
+  },
+  {
+   "path": "docs/kernel/BCIR_STREAMPACK_ABI.md",
+   "source": "bcir_docs",
+   "bytes": 15625,
+   "split": "dev"
+  },
+  {
+   "path": "docs/machine-learning/BCIR_PYTHON_NATIVE_BOUNDARY_AUDIT.md",
+   "source": "bcir_docs",
+   "bytes": 12819,
+   "split": "dev"
+  },
+  {
+   "path": "docs/research/BCIR_ADVANCED_TECHNIQUE_TRIAGE.md",
+   "source": "bcir_docs",
+   "bytes": 13903,
+   "split": "dev"
+  },
+  {
+   "path": "docs/research/BCIR_FP_400M_PRECISION_AND_APPROXIMATION_REPORT_2026-12-01.md",
+   "source": "bcir_docs",
+   "bytes": 26686,
+   "split": "dev"
+  },
+  {
+   "path": "docs/research/BCIR_GEMPLUS_TMSAO_AUDIT_2026-10-06.md",
+   "source": "bcir_docs",
+   "bytes": 48636,
+   "split": "test"
+  },
+  {
+   "path": "training/SLM_ROADMAP.md",
+   "source": "bcir_docs",
+   "bytes": 68875,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/01-syntax/README.md",
+   "source": "bcir_docs",
+   "bytes": 1133,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/04-memory/README.md",
+   "source": "bcir_docs",
+   "bytes": 1030,
+   "split": "dev"
+  },
+  {
+   "path": "training/llvm/07-optimization/10-lto-bolt-experiment-matrix.md",
+   "source": "bcir_docs",
+   "bytes": 5086,
+   "split": "dev"
+  },
+  {
+   "path": "training/llvm/13-advanced-ir/01-common-intrinsics.md",
+   "source": "bcir_docs",
+   "bytes": 9224,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/17-new-pass-manager/README.md",
+   "source": "bcir_docs",
+   "bytes": 5732,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/25-ml-dialects/04-host-and-device.md",
+   "source": "bcir_docs",
+   "bytes": 5953,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/exercises/001-add.prompt.md",
+   "source": "bcir_docs",
+   "bytes": 399,
+   "split": "dev"
+  },
+  {
+   "path": "training/llvm/exercises/010-vertex-edge-attribute-lowering.prompt.md",
+   "source": "bcir_docs",
+   "bytes": 1550,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/exercises/041-interpret-static-binary-evidence.prompt.md",
+   "source": "bcir_docs",
+   "bytes": 1080,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/exercises/README.md",
+   "source": "bcir_docs",
+   "bytes": 16673,
+   "split": "test"
+  },
+  {
+   "path": "training/llvm/exercises/templates/review-adversarial-ir.prompt.md",
+   "source": "bcir_docs",
+   "bytes": 2223,
+   "split": "dev"
+  },
+  {
+   "path": "training/llvm/quickref/README.md",
+   "source": "bcir_docs",
+   "bytes": 1107,
+   "split": "dev"
+  },
+  {
+   "path": "training/systems/README.md",
+   "source": "bcir_docs",
+   "bytes": 1824,
+   "split": "dev"
+  },
+  {
+   "path": "GPT Data/2001-Deep-Dive.md",
+   "source": "gpt_data",
+   "bytes": 1174965,
+   "split": "dev"
+  },
+  {
+   "path": "GPT Data/Aeon-Ship-Awakening.md",
+   "source": "gpt_data",
+   "bytes": 228847,
+   "split": "test"
+  },
+  {
+   "path": "GPT Data/Fantasy Team Warfare.md",
+   "source": "gpt_data",
+   "bytes": 21304,
+   "split": "dev"
+  },
+  {
+   "path": "GPT Data/Flowchart-Mania.md",
+   "source": "gpt_data",
+   "bytes": 715644,
+   "split": "test"
+  },
+  {
+   "path": "GPT Data/Food Poisoning Awareness.md",
+   "source": "gpt_data",
+   "bytes": 152609,
+   "split": "test"
+  },
+  {
+   "path": "GPT Data/Long-Time-No-See.md",
+   "source": "gpt_data",
+   "bytes": 664787,
+   "split": "dev"
+  },
+  {
+   "path": "GPT Data/Re-Train3.5.md",
+   "source": "gpt_data",
+   "bytes": 33424,
+   "split": "dev"
+  },
+  {
+   "path": "GPT Data/The-Golden-Chickens-Legacy.md",
+   "source": "gpt_data",
+   "bytes": 371365,
+   "split": "test"
+  }
+ ],
+ "encode": {
+  "train": {
+   "docs": 623,
+   "tokens": 24244226,
+   "text_bytes": 101320263,
+   "bytes_per_token": 4.1793,
+   "longest_doc_tokens": 987217,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  },
+  "dev": {
+   "docs": 14,
+   "tokens": 470762,
+   "text_bytes": 1975182,
+   "bytes_per_token": 4.1958,
+   "longest_doc_tokens": 297704,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  },
+  "dev_bcir_docs": {
+   "docs": 10,
+   "tokens": 26570,
+   "text_bytes": 80702,
+   "bytes_per_token": 3.0385,
+   "longest_doc_tokens": 11276,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  },
+  "dev_gpt_data": {
+   "docs": 4,
+   "tokens": 444192,
+   "text_bytes": 1894480,
+   "bytes_per_token": 4.265,
+   "longest_doc_tokens": 297704,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  },
+  "test": {
+   "docs": 14,
+   "tokens": 460926,
+   "text_bytes": 1646801,
+   "bytes_per_token": 3.5729,
+   "longest_doc_tokens": 212259,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  },
+  "test_bcir_docs": {
+   "docs": 10,
+   "tokens": 52763,
+   "text_bytes": 178336,
+   "bytes_per_token": 3.3806,
+   "longest_doc_tokens": 21048,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  },
+  "test_gpt_data": {
+   "docs": 4,
+   "tokens": 408163,
+   "text_bytes": 1468465,
+   "bytes_per_token": 3.5978,
+   "longest_doc_tokens": 212259,
+   "eot_id": 8191,
+   "roundtrip": "ok"
+  }
+ },
+ "shard_stats": {
+  "train": {
+   "tokens": 24244226,
+   "bytes": 101320263,
+   "bytes_per_token": 4.1792
+  },
+  "dev": {
+   "tokens": 470762,
+   "bytes": 1975182,
+   "bytes_per_token": 4.1957
+  },
+  "dev_bcir_docs": {
+   "tokens": 26570,
+   "bytes": 80702,
+   "bytes_per_token": 3.0373
+  },
+  "dev_gpt_data": {
+   "tokens": 444192,
+   "bytes": 1894480,
+   "bytes_per_token": 4.265
+  },
+  "test": {
+   "tokens": 460926,
+   "bytes": 1646801,
+   "bytes_per_token": 3.5728
+  },
+  "test_bcir_docs": {
+   "tokens": 52763,
+   "bytes": 178336,
+   "bytes_per_token": 3.3799
+  },
+  "test_gpt_data": {
+   "tokens": 408163,
+   "bytes": 1468465,
+   "bytes_per_token": 3.5977
+  }
+ },
+ "files": {
+  "order_s101.u32": {
+   "bytes": 189408,
+   "sha256": "1d11cfb27a256cad6e1c5a703bd46ed65047e1880061ff656bf11106fe4f6eca"
+  },
+  "order_s202.u32": {
+   "bytes": 189408,
+   "sha256": "638a47d1c68e2919cfd1d2607e064ccd563df4b637f78c9faf5ca4360a6c9cb9"
+  },
+  "order_s303.u32": {
+   "bytes": 189408,
+   "sha256": "614769af86908eeff4042b163ee4d6c39de04a3c79515bc04e39562ddd52387f"
+  },
+  "shards/dev.bin": {
+   "bytes": 941524,
+   "sha256": "d69d27c8cfd4b9a18e7c75066de295f2cc9eabe1073d6b18d072b8cb38da6e3c"
+  },
+  "shards/dev.idx": {
+   "bytes": 120,
+   "sha256": "50d14237f9a82ba4d8ead7eb16ba0196cbfea950aa4780b01c01ee53a6001a66"
+  },
+  "shards/dev_bcir_docs.bin": {
+   "bytes": 53140,
+   "sha256": "4675c33cfbd293b2364ca00ec08606abe4e8465f3cf7e159e8fd184c76797b38"
+  },
+  "shards/dev_bcir_docs.idx": {
+   "bytes": 88,
+   "sha256": "7fab800e36b161c4661857a938ee9ca52999b408c12ee230a41d12515e8fe5e3"
+  },
+  "shards/dev_gpt_data.bin": {
+   "bytes": 888384,
+   "sha256": "fee5e523cf0ea5504a4ccb6e495862c2b31d790f8544072185fe2bde4b345abe"
+  },
+  "shards/dev_gpt_data.idx": {
+   "bytes": 40,
+   "sha256": "2628cebcde6b65157991465dde67523f7032013ca3a057b5bcca853c6e367be4"
+  },
+  "shards/test.bin": {
+   "bytes": 921852,
+   "sha256": "f9b7e1e1f0ae00ca42dd085c6ca0a87f3221d247b3e13fcc7961f2707c0628d6"
+  },
+  "shards/test.idx": {
+   "bytes": 120,
+   "sha256": "a1fc8b0846d3ede727885ff4d779e986bec2effa2846ce45c763e68730741de6"
+  },
+  "shards/test_bcir_docs.bin": {
+   "bytes": 105526,
+   "sha256": "4f4cb345d8804e086a31ea3d4e794b80188a55a689b70e0a7609625bdbf7456b"
+  },
+  "shards/test_bcir_docs.idx": {
+   "bytes": 88,
+   "sha256": "7140061b047266e88ed7a056d24a0e2298162ffcba26db087f50ed888660f707"
+  },
+  "shards/test_gpt_data.bin": {
+   "bytes": 816326,
+   "sha256": "ff1c13f879dc6ebc819775b89a1228e4407fed41d58ad2f471114881ff3415dd"
+  },
+  "shards/test_gpt_data.idx": {
+   "bytes": 40,
+   "sha256": "91401dcd752c015007bacbfc06574fb2beab6ee97a8273ef799f0e9b83c4a013"
+  },
+  "shards/train.bin": {
+   "bytes": 48488452,
+   "sha256": "196e5ce02a56bd8770c1f0bbfd95232eaf6567f5732708acdb144bcb1d36325f"
+  },
+  "shards/train.idx": {
+   "bytes": 4992,
+   "sha256": "c020d0dc93553825799dddbfffac6d8b3d4f860dbe64ed68b5838d79aac8f19d"
+  },
+  "text/dev.txt": {
+   "bytes": 1975195,
+   "sha256": "506fbff70742db6093b6eb974c68915816a2a99b48072e6de3a4d3835415ea57"
+  },
+  "text/dev_bcir_docs.txt": {
+   "bytes": 80711,
+   "sha256": "d28b8dfe3bcda489aebdb1a38ad0817fb3c44a075eec10c13a75f51821e9bfe7"
+  },
+  "text/dev_gpt_data.txt": {
+   "bytes": 1894483,
+   "sha256": "3dc76ddbf5f886bf28b139b9908153a66c1efa9fd9697bccdcbd01a70a17e34a"
+  },
+  "text/test.txt": {
+   "bytes": 1646814,
+   "sha256": "3802ed94b20aa103d7839955881152178a904789ad647ab842d2c4660eb85245"
+  },
+  "text/test_bcir_docs.txt": {
+   "bytes": 178345,
+   "sha256": "6e3d69532b67fcedeb734b31452c4f070c57af70d65c8a99eba749e16b0645ca"
+  },
+  "text/test_gpt_data.txt": {
+   "bytes": 1468468,
+   "sha256": "bef291675a8552ea9413ec81788d75b98d3aca5e83fed284ca7c825d1dc821ae"
+  },
+  "token_bytes.u16": {
+   "bytes": 16384,
+   "sha256": "f411ba877d0feadb1c9cf083ac2041bd94aa96b23de045cdd04020cd8a1f77c1"
+  },
+  "train_nowiki.bin": {
+   "bytes": 48488452,
+   "sha256": "055811be893b7ed4fd55c5407694be488ba5c2b63c5449a2514bcd45262e57ee"
+  },
+  "tokenizer.json (input)": {
+   "bytes": 361231,
+   "sha256": "9faac2b5e5a5c91b160dd0146bd8a977f5855765683793324785de4a08033389"
+  }
+ }
+}
