@@ -1,0 +1,14 @@
+{
+  "gate": "Stage 1 Analytical Gradcheck + 1T==2T Determinism + Prefill==CachedDecode",
+  "dht_radix2_check": {"oracle_max_err": 1.589e-07, "involutory_max_err": 2.980e-07, "pass": true},
+  "arms": [
+    {"arm": "A6_MPK32_WideGQA", "non_embed_params": 583436, "ff": 224, "n_probes": 96, "gradcheck_cos": 0.99999594, "gradcheck_max_abs": 4.939e-05, "prefill_vs_decode_max_abs": 4.768e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A6W_IsoKV", "non_embed_params": 597830, "ff": 224, "n_probes": 96, "gradcheck_cos": 0.99999862, "gradcheck_max_abs": 6.138e-05, "prefill_vs_decode_max_abs": 5.960e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A6W_Triad", "non_embed_params": 594060, "ff": 208, "n_probes": 96, "gradcheck_cos": 0.99999798, "gradcheck_max_abs": 3.831e-05, "prefill_vs_decode_max_abs": 5.364e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A6W_CSD_Semigroup", "non_embed_params": 595084, "ff": 208, "n_probes": 160, "gradcheck_cos": 0.99999355, "gradcheck_max_abs": 3.485e-05, "prefill_vs_decode_max_abs": 4.768e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A6W_Poisson_Kernel", "non_embed_params": 594062, "ff": 208, "n_probes": 98, "gradcheck_cos": 0.99999920, "gradcheck_max_abs": 4.514e-05, "prefill_vs_decode_max_abs": 5.662e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true},
+    {"arm": "A6W_Hartley_Poisson", "non_embed_params": 591884, "ff": 240, "n_probes": 112, "gradcheck_cos": 0.99999257, "gradcheck_max_abs": 4.345e-05, "prefill_vs_decode_max_abs": 4.172e-07, "det_1t2t_bit_diff": 0, "det_1t2t_max_abs": 0.000e+00, "pass": true}
+  ],
+  "bsde_step_check": {"det_1t2t_bit_diff": 0, "mean_kalman_gain": 0.27070, "pass": true},
+  "all_pass": true
+}

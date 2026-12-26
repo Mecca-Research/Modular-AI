@@ -1,0 +1,110 @@
+{
+  "granularity": "causal_per_token_online",
+  "n_windows": 16,
+  "T": 256,
+  "parity_check_a1_64w_bpb": 2.78621,
+  "modes": [
+    "FP32",
+    "Q4_Plain",
+    "Q4_FWHT",
+    "Q4_DHT",
+    "Q2_Plain",
+    "Q2_FWHT",
+    "Q2_DHT",
+    "Q2_DHT_Sink4_Win64"
+  ],
+  "models": {
+    "A1_GQA_B0_s101": {
+      "ckpt": "l1_A1_GQA_B0_s101.kvckpt",
+      "bpb": {
+        "FP32": 2.789534,
+        "Q4_Plain": 2.789718,
+        "Q4_FWHT": 2.790054,
+        "Q4_DHT": 2.789779,
+        "Q2_Plain": 2.796824,
+        "Q2_FWHT": 2.794013,
+        "Q2_DHT": 2.79484,
+        "Q2_DHT_Sink4_Win64": 2.794631
+      },
+      "delta_bpb_vs_fp32": {
+        "FP32": 0.0,
+        "Q4_Plain": 0.000184,
+        "Q4_FWHT": 0.00052,
+        "Q4_DHT": 0.000245,
+        "Q2_Plain": 0.00729,
+        "Q2_FWHT": 0.004479,
+        "Q2_DHT": 0.005306,
+        "Q2_DHT_Sink4_Win64": 0.005097
+      }
+    },
+    "A6_MPK32_WideGQA_s101": {
+      "ckpt": "l1_A6_MPK32_WideGQA_s101.kvckpt",
+      "bpb": {
+        "FP32": 2.876169,
+        "Q4_Plain": 2.876205,
+        "Q4_FWHT": 2.876246,
+        "Q4_DHT": 2.876224,
+        "Q2_Plain": 2.875898,
+        "Q2_FWHT": 2.876215,
+        "Q2_DHT": 2.87591,
+        "Q2_DHT_Sink4_Win64": 2.875687
+      },
+      "delta_bpb_vs_fp32": {
+        "FP32": 0.0,
+        "Q4_Plain": 3.6e-05,
+        "Q4_FWHT": 7.7e-05,
+        "Q4_DHT": 5.5e-05,
+        "Q2_Plain": -0.000271,
+        "Q2_FWHT": 4.6e-05,
+        "Q2_DHT": -0.000259,
+        "Q2_DHT_Sink4_Win64": -0.000482
+      }
+    },
+    "A6W_Triad_s101": {
+      "ckpt": "l1_A6W_Triad_s101.kvckpt",
+      "bpb": {
+        "FP32": 2.813127,
+        "Q4_Plain": 2.813121,
+        "Q4_FWHT": 2.813133,
+        "Q4_DHT": 2.813114,
+        "Q2_Plain": 2.813034,
+        "Q2_FWHT": 2.813372,
+        "Q2_DHT": 2.813089,
+        "Q2_DHT_Sink4_Win64": 2.813022
+      },
+      "delta_bpb_vs_fp32": {
+        "FP32": 0.0,
+        "Q4_Plain": -6e-06,
+        "Q4_FWHT": 6e-06,
+        "Q4_DHT": -1.4e-05,
+        "Q2_Plain": -9.3e-05,
+        "Q2_FWHT": 0.000245,
+        "Q2_DHT": -3.8e-05,
+        "Q2_DHT_Sink4_Win64": -0.000105
+      }
+    },
+    "A6W_Poisson_Kernel_s101": {
+      "ckpt": "l1_A6W_Poisson_Kernel_s101.kvckpt",
+      "bpb": {
+        "FP32": 2.821259,
+        "Q4_Plain": 2.821275,
+        "Q4_FWHT": 2.821239,
+        "Q4_DHT": 2.821238,
+        "Q2_Plain": 2.82116,
+        "Q2_FWHT": 2.821292,
+        "Q2_DHT": 2.821222,
+        "Q2_DHT_Sink4_Win64": 2.821131
+      },
+      "delta_bpb_vs_fp32": {
+        "FP32": 0.0,
+        "Q4_Plain": 1.6e-05,
+        "Q4_FWHT": -2e-05,
+        "Q4_DHT": -2.1e-05,
+        "Q2_Plain": -9.9e-05,
+        "Q2_FWHT": 3.3e-05,
+        "Q2_DHT": -3.7e-05,
+        "Q2_DHT_Sink4_Win64": -0.000128
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "track": "R0_recall",
+  "arm": "A6W_Hartley_Poisson", "seed": 101, "steps": 650, "tokens": 2662400,
+  "non_embed_params": 739340, "total_params": 804876, "ff": 336,
+  "state_4k_fp32_kib": 2081.50, "state_4k_f16_kib": 1057.50,
+  "peak_lr": 0.000500, "final_train_loss": 3.66928, "nan_inf": 0,
+  "train_sec": 323.46, "train_tok_s": 8230.9, "vmhwm_mib": 210.44,
+  "cached_decode_tok_s": {"fp32_T256": 4193.5, "f16c_T256": 3690.5, "f16c_T1024": 3325.9, "f16c_T4096": 874.0},
+  "eval_acc_pct": {
+    "kv1_T256": 3.12,
+    "kv2_T256": 4.69,
+    "kv4_T256": 2.73,
+    "mqar8_T256": 3.32,
+    "mqar16_T256": 3.12,
+    "value_swap_T256": 2.73,
+    "query_change_T256": 0.00,
+    "ordered_T256": 7.41,
+    "passkey_T256": 9.69,
+    "kv1_T1024": 6.25,
+    "kv4_T1024": 3.12,
+    "passkey_T1024": 8.75,
+    "ordered_T1024": 7.19
+  }
+}
