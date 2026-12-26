@@ -1,6 +1,6 @@
 # 4.8M memory ablation: data and results record
 
-Date: 2026-12-16/17, follow-up runs 2026-12-20. Host: Claude Duet cloud session, 4-vCPU Intel Xeon 6 (AVX-512, AMX), 15 GiB RAM.
+Date: 2026-12-16/17, follow-up runs 2026-12-20 and 2026-12-24. Host: Claude Duet cloud session, 4-vCPU Intel Xeon 6 (AVX-512, AMX), 15 GiB RAM.
 
 This folder is the data and results record for the 4.8M memory ablation planned in the "Interface Serialization
 Model Training" notes: the same backbone with neither addition, a learned deep memory only (Titans MAG), structured
@@ -27,9 +27,24 @@ control with the same evidence budget. The code, the method and the full report 
 | `results/followup-2026-12-20/runs_shufrec/` | struct trained with shuffled records (seed 101): train, in-order and shuffled eval records |
 | `results/followup-2026-12-20/runs_hop/` | struct trained with shuffled records and the per-hop path readout (seeds 101, 202, 303) |
 | `results/followup-2026-12-20/followup_results.{json,md}` | the follow-ups against the original struct arm (report section "Follow-up runs") |
+| `data/followup-2026-12-24/` | the 2026-12-24 fixtures: registry catalog rows with their sources, the registry generations of the open and revoked fixtures, the registry refusal checks, the wrong-entity lookup map, the certified Unicode name split, `MANIFEST.sha256` |
+| `results/followup-2026-12-24/runs_shufrec/` | struct trained with shuffled records, seeds 202 and 303 (seed 101 is in the 2026-12-20 folder), with every lookup control |
+| `results/followup-2026-12-24/runs_ans/` | shuffled records + per-hop path readout + relation-matched answer readout, seeds 101, 202, 303, every lookup control, Unicode names, unseen-path predictions |
+| `results/followup-2026-12-24/runs_ans_detach/` | as `runs_ans`, the answer readout's loss kept off the backbone |
+| `results/followup-2026-12-24/runs_hop_rep/` | the 2026-12-20 per-hop configuration retrained on the 2026-12-24 host, seed 101 (run-to-run noise check) |
+| `results/followup-2026-12-24/unicode_join.json` | the Unicode name join alone, both policies, with its gates |
+| `results/followup-2026-12-24/followup_results.{json,md}` | every table of the 2026-12-24 follow-ups (`lookup_table.py`) |
+| `results/followup-2026-12-24/runs_*/*.log`, `*.eval.log` | console logs of the 2026-12-24 runs: training loss per logged step, then the eval summary |
 | `REPORT.md` | copy of the report |
 
-Checkpoints are not committed (about 20 MB each); `run_job.sh` rebuilds any run from its seed.
+Checkpoints are not committed (about 20 MB each); `run_job.sh` rebuilds any run from its seed, and
+`run_followup.sh KIND SEED` any 2026-12-24 run.
+
+File name suffixes in the 2026-12-24 run folders: `.eval.json` real lookup, records in join order (with the
+continuity sets); `.shuf.eval.json` records shuffled at test time; `.lk_none`, `.lk_wrong` the no-lookup and
+wrong-entity controls; `.lk_registry_{open,revoked,stale}` the registry-bound store under each fixture. The
+fixtures rebuild byte for byte with `python export_followup_data.py --out DIR` (BCIR, `tools/models/memory_ablation/`);
+`sha256sum -c MANIFEST.sha256` checks them.
 
 ## Recall data
 
