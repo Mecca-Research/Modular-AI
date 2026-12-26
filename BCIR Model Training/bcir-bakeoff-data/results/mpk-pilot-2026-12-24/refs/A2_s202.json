@@ -1,0 +1,343 @@
+{
+ "arm": "A2",
+ "seed": 202,
+ "ff": 832,
+ "non_embed_params": 737920,
+ "non_embed_delta_vs_b0_pct": -0.07,
+ "lr": 0.0005,
+ "wd": 0.02,
+ "batch": 16,
+ "time": 256,
+ "steps": 1220,
+ "fp64_guard": "off",
+ "policy": "amx",
+ "host": "vm",
+ "params": 868992,
+ "train_wall_s": 109.3,
+ "train_cpu_s": 210.8,
+ "train_tok_s": 46279.5,
+ "nonfinite_events": 0,
+ "fp64_promotions": 0,
+ "final_loss_last200": 1.80792,
+ "curve": [
+  {
+   "step": 50,
+   "loss": 5.229942271571681
+  },
+  {
+   "step": 100,
+   "loss": 3.732753286457283
+  },
+  {
+   "step": 150,
+   "loss": 3.7030380089113
+  },
+  {
+   "step": 200,
+   "loss": 3.6101143336397796
+  },
+  {
+   "step": 250,
+   "loss": 2.934699536665873
+  },
+  {
+   "step": 300,
+   "loss": 2.08665792949539
+  },
+  {
+   "step": 350,
+   "loss": 1.8484266136389267
+  },
+  {
+   "step": 400,
+   "loss": 1.817148376196056
+  },
+  {
+   "step": 450,
+   "loss": 1.8480748538795249
+  },
+  {
+   "step": 500,
+   "loss": 1.8793790156265013
+  },
+  {
+   "step": 550,
+   "loss": 1.8403172198273077
+  },
+  {
+   "step": 600,
+   "loss": 1.881596762932221
+  },
+  {
+   "step": 650,
+   "loss": 1.6759699676591058
+  },
+  {
+   "step": 700,
+   "loss": 1.6119872049014885
+  },
+  {
+   "step": 750,
+   "loss": 2.1290914679680575
+  },
+  {
+   "step": 800,
+   "loss": 1.6076248619241746
+  },
+  {
+   "step": 850,
+   "loss": 1.8997830774263915
+  },
+  {
+   "step": 900,
+   "loss": 1.5018227684210863
+  },
+  {
+   "step": 950,
+   "loss": 1.838219141280564
+  },
+  {
+   "step": 1000,
+   "loss": 1.9344483704592232
+  },
+  {
+   "step": 1050,
+   "loss": 1.5459449532986278
+  },
+  {
+   "step": 1100,
+   "loss": 1.7376378136714872
+  },
+  {
+   "step": 1150,
+   "loss": 1.688025118434932
+  },
+  {
+   "step": 1200,
+   "loss": 1.973749510477346
+  },
+  {
+   "step": 1220,
+   "loss": 1.8322767562647226
+  }
+ ],
+ "eval": {
+  "kv1_T1024": {
+   "acc": 0.351,
+   "ce": 4.38896,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv1_T128": {
+   "acc": 0.68,
+   "ce": 3.28222,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv1_T256": {
+   "acc": 0.678,
+   "ce": 3.34333,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv1_T512": {
+   "acc": 0.689,
+   "ce": 3.43904,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "kv2_T1024": {
+   "acc": 0.2425,
+   "ce": 4.56022,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv2_T128": {
+   "acc": 0.3555,
+   "ce": 3.96705,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv2_T256": {
+   "acc": 0.366,
+   "ce": 3.93518,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv2_T512": {
+   "acc": 0.3595,
+   "ce": 4.00445,
+   "tokens": 2000,
+   "nonfinite": 0
+  },
+  "kv4_T1024": {
+   "acc": 0.13775,
+   "ce": 4.79409,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv4_T128": {
+   "acc": 0.1955,
+   "ce": 4.43662,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv4_T256": {
+   "acc": 0.19075,
+   "ce": 4.42259,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv4_T512": {
+   "acc": 0.1915,
+   "ce": 4.44792,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "kv8_T1024": {
+   "acc": 0.07537,
+   "ce": 4.99659,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "kv8_T128": {
+   "acc": 0.10362,
+   "ce": 4.77553,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "kv8_T256": {
+   "acc": 0.10375,
+   "ce": 4.76364,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "kv8_T512": {
+   "acc": 0.10212,
+   "ce": 4.79467,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "mqar16_T256": {
+   "acc": 0.05287,
+   "ce": 5.0481,
+   "tokens": 16000,
+   "nonfinite": 0
+  },
+  "mqar16_T512": {
+   "acc": 0.05206,
+   "ce": 5.04151,
+   "tokens": 16000,
+   "nonfinite": 0
+  },
+  "mqar32_T256": {
+   "acc": 0.03041,
+   "ce": 5.22229,
+   "tokens": 32000,
+   "nonfinite": 0
+  },
+  "mqar32_T512": {
+   "acc": 0.02809,
+   "ce": 5.22127,
+   "tokens": 32000,
+   "nonfinite": 0
+  },
+  "mqar8_T256": {
+   "acc": 0.09875,
+   "ce": 4.8008,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "mqar8_T512": {
+   "acc": 0.10013,
+   "ce": 4.79469,
+   "tokens": 8000,
+   "nonfinite": 0
+  },
+  "ordered_T1024": {
+   "acc": 0.06386,
+   "ce": 8.28796,
+   "tokens": 511000,
+   "nonfinite": 0
+  },
+  "ordered_T256": {
+   "acc": 0.99999,
+   "ce": 0.00095,
+   "tokens": 127000,
+   "nonfinite": 0
+  },
+  "ordered_T512": {
+   "acc": 0.06285,
+   "ce": 8.42176,
+   "tokens": 255000,
+   "nonfinite": 0
+  },
+  "passkey_T1024": {
+   "acc": 0.1664,
+   "ce": 2.45052,
+   "tokens": 5000,
+   "nonfinite": 0
+  },
+  "passkey_T256": {
+   "acc": 0.2492,
+   "ce": 2.12556,
+   "tokens": 5000,
+   "nonfinite": 0
+  },
+  "passkey_T512": {
+   "acc": 0.2304,
+   "ce": 2.17997,
+   "tokens": 5000,
+   "nonfinite": 0
+  },
+  "query_change_T1024": {
+   "acc": 0.123,
+   "ce": 4.79797,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "query_change_T128": {
+   "acc": 0.192,
+   "ce": 4.47262,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "query_change_T256": {
+   "acc": 0.189,
+   "ce": 4.39738,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "query_change_T512": {
+   "acc": 0.179,
+   "ce": 4.45812,
+   "tokens": 1000,
+   "nonfinite": 0
+  },
+  "value_swap_T1024": {
+   "acc": 0.07025,
+   "ce": 5.24044,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "value_swap_T128": {
+   "acc": 0.1025,
+   "ce": 4.97796,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "value_swap_T256": {
+   "acc": 0.1035,
+   "ce": 4.98612,
+   "tokens": 4000,
+   "nonfinite": 0
+  },
+  "value_swap_T512": {
+   "acc": 0.10075,
+   "ce": 5.04298,
+   "tokens": 4000,
+   "nonfinite": 0
+  }
+ },
+ "peak_rss_mb": 825.1
+}

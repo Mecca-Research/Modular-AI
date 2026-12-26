@@ -1,0 +1,45 @@
+2026-12-24T08:34:49Z start MH11 s101 chain-uniform load 2.09
+Traceback (most recent call last):
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 291, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 222, in main
+    m.set_tensor_lr_mult(idx, 0.0)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/binary-correspondence-intermediate-representation/bcir/hosted/models/mixer_ext.py", line 707, in set_tensor_lr_mult
+    raise ValueError(f"bcir_ext_set_tensor_lr_mult failed with status {rc}")
+ValueError: bcir_ext_set_tensor_lr_mult failed with status 1
+2026-12-24T08:34:50Z start M4 s101 chain-uniform load 2.09
+Traceback (most recent call last):
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 291, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 222, in main
+    m.set_tensor_lr_mult(idx, 0.0)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/binary-correspondence-intermediate-representation/bcir/hosted/models/mixer_ext.py", line 707, in set_tensor_lr_mult
+    raise ValueError(f"bcir_ext_set_tensor_lr_mult failed with status {rc}")
+ValueError: bcir_ext_set_tensor_lr_mult failed with status 1
+2026-12-24T08:34:52Z start MH11 s202 chain-uniform load 2.09
+Traceback (most recent call last):
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 291, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 222, in main
+    m.set_tensor_lr_mult(idx, 0.0)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/binary-correspondence-intermediate-representation/bcir/hosted/models/mixer_ext.py", line 707, in set_tensor_lr_mult
+    raise ValueError(f"bcir_ext_set_tensor_lr_mult failed with status {rc}")
+ValueError: bcir_ext_set_tensor_lr_mult failed with status 1
+2026-12-24T08:34:53Z start MH11 s303 chain-uniform load 2.09
+Traceback (most recent call last):
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 291, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/binary-correspondence-intermediate-representation/tools/models/bakeoff_r0/r0_run.py", line 222, in main
+    m.set_tensor_lr_mult(idx, 0.0)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/binary-correspondence-intermediate-representation/bcir/hosted/models/mixer_ext.py", line 707, in set_tensor_lr_mult
+    raise ValueError(f"bcir_ext_set_tensor_lr_mult failed with status {rc}")
+ValueError: bcir_ext_set_tensor_lr_mult failed with status 1
+2026-12-24T08:34:54Z DONE
