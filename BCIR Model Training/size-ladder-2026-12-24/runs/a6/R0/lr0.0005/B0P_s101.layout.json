@@ -1,0 +1,346 @@
+[
+{
+"name": "embed",
+"offset": 0,
+"rows": 512,
+"cols": 128,
+"layer": -1,
+"region": 0
+},
+{
+"name": "L0.norm1",
+"offset": 65536,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wq",
+"offset": 65664,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wk",
+"offset": 82048,
+"rows": 64,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wv",
+"offset": 90240,
+"rows": 64,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.pk_rho",
+"offset": 98432,
+"rows": 1,
+"cols": 4,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wo",
+"offset": 98436,
+"rows": 128,
+"cols": 128,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.norm2",
+"offset": 114820,
+"rows": 1,
+"cols": 128,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wgate",
+"offset": 114948,
+"rows": 352,
+"cols": 128,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wup",
+"offset": 160004,
+"rows": 352,
+"cols": 128,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wdown",
+"offset": 205060,
+"rows": 128,
+"cols": 352,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L1.norm1",
+"offset": 250116,
+"rows": 1,
+"cols": 128,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wq",
+"offset": 250244,
+"rows": 128,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wk",
+"offset": 266628,
+"rows": 64,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wv",
+"offset": 274820,
+"rows": 64,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.pk_rho",
+"offset": 283012,
+"rows": 1,
+"cols": 4,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wo",
+"offset": 283016,
+"rows": 128,
+"cols": 128,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.norm2",
+"offset": 299400,
+"rows": 1,
+"cols": 128,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wgate",
+"offset": 299528,
+"rows": 352,
+"cols": 128,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wup",
+"offset": 344584,
+"rows": 352,
+"cols": 128,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wdown",
+"offset": 389640,
+"rows": 128,
+"cols": 352,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L2.norm1",
+"offset": 434696,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wq",
+"offset": 434824,
+"rows": 128,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wk",
+"offset": 451208,
+"rows": 64,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wv",
+"offset": 459400,
+"rows": 64,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.pk_rho",
+"offset": 467592,
+"rows": 1,
+"cols": 4,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wo",
+"offset": 467596,
+"rows": 128,
+"cols": 128,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.norm2",
+"offset": 483980,
+"rows": 1,
+"cols": 128,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wgate",
+"offset": 484108,
+"rows": 352,
+"cols": 128,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L2.wup",
+"offset": 529164,
+"rows": 352,
+"cols": 128,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L2.wdown",
+"offset": 574220,
+"rows": 128,
+"cols": 352,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L3.norm1",
+"offset": 619276,
+"rows": 1,
+"cols": 128,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wq",
+"offset": 619404,
+"rows": 128,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wk",
+"offset": 635788,
+"rows": 64,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wv",
+"offset": 643980,
+"rows": 64,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.pk_rho",
+"offset": 652172,
+"rows": 1,
+"cols": 4,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wo",
+"offset": 652176,
+"rows": 128,
+"cols": 128,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.norm2",
+"offset": 668560,
+"rows": 1,
+"cols": 128,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wgate",
+"offset": 668688,
+"rows": 352,
+"cols": 128,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L3.wup",
+"offset": 713744,
+"rows": 352,
+"cols": 128,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L3.wdown",
+"offset": 758800,
+"rows": 128,
+"cols": 352,
+"layer": 3,
+"region": 2
+},
+{
+"name": "final_norm",
+"offset": 803856,
+"rows": 1,
+"cols": 128,
+"layer": -1,
+"region": 0
+},
+{
+"name": "lm_head",
+"offset": 803984,
+"rows": 512,
+"cols": 128,
+"layer": -1,
+"region": 0
+}
+]

@@ -1,0 +1,506 @@
+[
+{
+"name": "embed",
+"offset": 0,
+"rows": 512,
+"cols": 256,
+"layer": -1,
+"region": 0
+},
+{
+"name": "L0.norm1",
+"offset": 131072,
+"rows": 1,
+"cols": 256,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wedge_z",
+"offset": 131328,
+"rows": 22,
+"cols": 256,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wedge_p",
+"offset": 136960,
+"rows": 256,
+"cols": 231,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wedge_c",
+"offset": 196096,
+"rows": 256,
+"cols": 22,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wedge_a",
+"offset": 201728,
+"rows": 256,
+"cols": 256,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wedge_b",
+"offset": 267264,
+"rows": 256,
+"cols": 256,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.wo",
+"offset": 332800,
+"rows": 256,
+"cols": 256,
+"layer": 0,
+"region": 1
+},
+{
+"name": "L0.norm2",
+"offset": 398336,
+"rows": 1,
+"cols": 256,
+"layer": 0,
+"region": 0
+},
+{
+"name": "L0.wgate",
+"offset": 398592,
+"rows": 656,
+"cols": 256,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wup",
+"offset": 566528,
+"rows": 656,
+"cols": 256,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L0.wdown",
+"offset": 734464,
+"rows": 256,
+"cols": 656,
+"layer": 0,
+"region": 2
+},
+{
+"name": "L1.norm1",
+"offset": 902400,
+"rows": 1,
+"cols": 256,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wq",
+"offset": 902656,
+"rows": 256,
+"cols": 256,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wk",
+"offset": 968192,
+"rows": 128,
+"cols": 256,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wv",
+"offset": 1000960,
+"rows": 128,
+"cols": 256,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.wo",
+"offset": 1033728,
+"rows": 256,
+"cols": 256,
+"layer": 1,
+"region": 1
+},
+{
+"name": "L1.norm2",
+"offset": 1099264,
+"rows": 1,
+"cols": 256,
+"layer": 1,
+"region": 0
+},
+{
+"name": "L1.wgate",
+"offset": 1099520,
+"rows": 656,
+"cols": 256,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wup",
+"offset": 1267456,
+"rows": 656,
+"cols": 256,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L1.wdown",
+"offset": 1435392,
+"rows": 256,
+"cols": 656,
+"layer": 1,
+"region": 2
+},
+{
+"name": "L2.norm1",
+"offset": 1603328,
+"rows": 1,
+"cols": 256,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wedge_z",
+"offset": 1603584,
+"rows": 22,
+"cols": 256,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wedge_p",
+"offset": 1609216,
+"rows": 256,
+"cols": 231,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wedge_c",
+"offset": 1668352,
+"rows": 256,
+"cols": 22,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wedge_a",
+"offset": 1673984,
+"rows": 256,
+"cols": 256,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wedge_b",
+"offset": 1739520,
+"rows": 256,
+"cols": 256,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.wo",
+"offset": 1805056,
+"rows": 256,
+"cols": 256,
+"layer": 2,
+"region": 1
+},
+{
+"name": "L2.norm2",
+"offset": 1870592,
+"rows": 1,
+"cols": 256,
+"layer": 2,
+"region": 0
+},
+{
+"name": "L2.wgate",
+"offset": 1870848,
+"rows": 656,
+"cols": 256,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L2.wup",
+"offset": 2038784,
+"rows": 656,
+"cols": 256,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L2.wdown",
+"offset": 2206720,
+"rows": 256,
+"cols": 656,
+"layer": 2,
+"region": 2
+},
+{
+"name": "L3.norm1",
+"offset": 2374656,
+"rows": 1,
+"cols": 256,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wq",
+"offset": 2374912,
+"rows": 256,
+"cols": 256,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wk",
+"offset": 2440448,
+"rows": 128,
+"cols": 256,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wv",
+"offset": 2473216,
+"rows": 128,
+"cols": 256,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.wo",
+"offset": 2505984,
+"rows": 256,
+"cols": 256,
+"layer": 3,
+"region": 1
+},
+{
+"name": "L3.norm2",
+"offset": 2571520,
+"rows": 1,
+"cols": 256,
+"layer": 3,
+"region": 0
+},
+{
+"name": "L3.wgate",
+"offset": 2571776,
+"rows": 656,
+"cols": 256,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L3.wup",
+"offset": 2739712,
+"rows": 656,
+"cols": 256,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L3.wdown",
+"offset": 2907648,
+"rows": 256,
+"cols": 656,
+"layer": 3,
+"region": 2
+},
+{
+"name": "L4.norm1",
+"offset": 3075584,
+"rows": 1,
+"cols": 256,
+"layer": 4,
+"region": 0
+},
+{
+"name": "L4.wedge_z",
+"offset": 3075840,
+"rows": 22,
+"cols": 256,
+"layer": 4,
+"region": 1
+},
+{
+"name": "L4.wedge_p",
+"offset": 3081472,
+"rows": 256,
+"cols": 231,
+"layer": 4,
+"region": 1
+},
+{
+"name": "L4.wedge_c",
+"offset": 3140608,
+"rows": 256,
+"cols": 22,
+"layer": 4,
+"region": 1
+},
+{
+"name": "L4.wedge_a",
+"offset": 3146240,
+"rows": 256,
+"cols": 256,
+"layer": 4,
+"region": 1
+},
+{
+"name": "L4.wedge_b",
+"offset": 3211776,
+"rows": 256,
+"cols": 256,
+"layer": 4,
+"region": 1
+},
+{
+"name": "L4.wo",
+"offset": 3277312,
+"rows": 256,
+"cols": 256,
+"layer": 4,
+"region": 1
+},
+{
+"name": "L4.norm2",
+"offset": 3342848,
+"rows": 1,
+"cols": 256,
+"layer": 4,
+"region": 0
+},
+{
+"name": "L4.wgate",
+"offset": 3343104,
+"rows": 656,
+"cols": 256,
+"layer": 4,
+"region": 2
+},
+{
+"name": "L4.wup",
+"offset": 3511040,
+"rows": 656,
+"cols": 256,
+"layer": 4,
+"region": 2
+},
+{
+"name": "L4.wdown",
+"offset": 3678976,
+"rows": 256,
+"cols": 656,
+"layer": 4,
+"region": 2
+},
+{
+"name": "L5.norm1",
+"offset": 3846912,
+"rows": 1,
+"cols": 256,
+"layer": 5,
+"region": 0
+},
+{
+"name": "L5.wq",
+"offset": 3847168,
+"rows": 256,
+"cols": 256,
+"layer": 5,
+"region": 1
+},
+{
+"name": "L5.wk",
+"offset": 3912704,
+"rows": 128,
+"cols": 256,
+"layer": 5,
+"region": 1
+},
+{
+"name": "L5.wv",
+"offset": 3945472,
+"rows": 128,
+"cols": 256,
+"layer": 5,
+"region": 1
+},
+{
+"name": "L5.wo",
+"offset": 3978240,
+"rows": 256,
+"cols": 256,
+"layer": 5,
+"region": 1
+},
+{
+"name": "L5.norm2",
+"offset": 4043776,
+"rows": 1,
+"cols": 256,
+"layer": 5,
+"region": 0
+},
+{
+"name": "L5.wgate",
+"offset": 4044032,
+"rows": 656,
+"cols": 256,
+"layer": 5,
+"region": 2
+},
+{
+"name": "L5.wup",
+"offset": 4211968,
+"rows": 656,
+"cols": 256,
+"layer": 5,
+"region": 2
+},
+{
+"name": "L5.wdown",
+"offset": 4379904,
+"rows": 256,
+"cols": 656,
+"layer": 5,
+"region": 2
+},
+{
+"name": "final_norm",
+"offset": 4547840,
+"rows": 1,
+"cols": 256,
+"layer": -1,
+"region": 0
+},
+{
+"name": "lm_head",
+"offset": 4548096,
+"rows": 512,
+"cols": 256,
+"layer": -1,
+"region": 0
+}
+]

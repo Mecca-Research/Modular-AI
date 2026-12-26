@@ -1,0 +1,130 @@
+[
+ {
+  "rung": "L1",
+  "arm": "B0",
+  "pattern": "GGGGGG",
+  "kv": 2,
+  "ff": 704,
+  "S": 16,
+  "weight_mib": 24.875,
+  "state_mib": 24.0,
+  "tok_s": 276.7,
+  "tok_s_all": [
+   263.5,
+   276.7,
+   295.3
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "A6",
+  "pattern": "MGMGMG",
+  "kv": 1,
+  "ff": 672,
+  "S": 32,
+  "weight_mib": 24.688,
+  "state_mib": 6.094,
+  "tok_s": 561.0,
+  "tok_s_all": [
+   581.8,
+   561.0,
+   528.3
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "MH11",
+  "pattern": "MGMGMG",
+  "kv": 2,
+  "ff": 656,
+  "S": 16,
+  "weight_mib": 24.781,
+  "state_mib": 12.047,
+  "tok_s": 512.9,
+  "tok_s_all": [
+   512.9,
+   546.4,
+   376.2
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "MGWG",
+  "pattern": "MGWGMG",
+  "kv": 2,
+  "ff": 656,
+  "S": 16,
+  "weight_mib": 24.8,
+  "state_mib": 12.031,
+  "tok_s": 553.1,
+  "tok_s_all": [
+   550.1,
+   553.1,
+   555.7
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "A6WT",
+  "pattern": "MWGMWG",
+  "kv": 1,
+  "ff": 656,
+  "S": 32,
+  "weight_mib": 24.818,
+  "state_mib": 4.063,
+  "tok_s": 723.0,
+  "tok_s_all": [
+   707.1,
+   729.6,
+   723.0
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "A6WP",
+  "pattern": "MWPMWP",
+  "kv": 1,
+  "ff": 656,
+  "S": 32,
+  "weight_mib": 24.818,
+  "state_mib": 4.063,
+  "tok_s": 738.1,
+  "tok_s_all": [
+   738.1,
+   734.6,
+   738.3
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "A6P",
+  "pattern": "MPMPMP",
+  "kv": 1,
+  "ff": 672,
+  "S": 32,
+  "weight_mib": 24.688,
+  "state_mib": 6.094,
+  "tok_s": 616.9,
+  "tok_s_all": [
+   641.8,
+   615.0,
+   616.9
+  ]
+ },
+ {
+  "rung": "L1",
+  "arm": "B0P",
+  "pattern": "PPPPPP",
+  "kv": 2,
+  "ff": 704,
+  "S": 16,
+  "weight_mib": 24.875,
+  "state_mib": 24.0,
+  "tok_s": 290.0,
+  "tok_s_all": [
+   288.7,
+   290.0,
+   298.4
+  ]
+ }
+]
