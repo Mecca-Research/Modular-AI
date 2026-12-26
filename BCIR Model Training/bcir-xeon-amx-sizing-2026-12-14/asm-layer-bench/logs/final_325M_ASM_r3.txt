@@ -1,0 +1,23 @@
+SwiGLU block  n=2048 d=1024 f=2816  threads=4 reps=20  kc=32 tm=512 tn=256
+    pack_a       6144 elements  bit-exact
+    pack_b       6144 elements  bit-exact
+    packbt       6144 elements  bit-exact
+    pack_t       6144 elements  bit-exact
+  C bf16 instance: 13 (8 = AMX)
+  check ASM against C-trainer:
+    gate      5767168 elements  bit-exact
+    up        5767168 elements  bit-exact
+    hidA      5767168 elements  bit-exact
+    hidB      5767168 elements  bit-exact
+    y         2097152 elements  bit-exact
+    dgA       5767168 elements  bit-exact
+    dgT       5767168 elements  bit-exact
+    duA       5767168 elements  bit-exact
+    duT       5767168 elements  bit-exact
+    dX        2097152 elements  bit-exact
+    dWg       2883584 elements  bit-exact
+    dWu       2883584 elements  bit-exact
+    dWd       2883584 elements  bit-exact
+  verdict: ASM output is bit-identical to BCIR's C on every output
+  ASM          fwd  14.541 ms (  2437 GF/s, p10-p90 13.709-15.719)  bwd  25.627 ms (  2765 GF/s, p10-p90 25.215-26.511)  weight packs 2.746 ms
+  ASM stages (mean ms, GF/s): pack X 0.75  gate+up+silu 9.83 (2404)  down 4.00 (2951) | pack dy 0.63  dh+vjp & dWd 10.33 (2287)  dX+dWg+dWu 14.77 (3199)

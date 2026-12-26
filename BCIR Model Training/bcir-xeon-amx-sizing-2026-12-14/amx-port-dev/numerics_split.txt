@@ -1,0 +1,12 @@
+== 222m mode 2
+pat=222m rope=1 params=3.58M  logits: max|d|=3.361e-03 mean|d|=6.083e-04 (mean|ref|=2.545e-01)  loss0 ref=5.632458 amx=5.632454 d=-4.27e-06  grad: cos=0.999998 relL2=2.110e-03
+  train 300 steps rc=0/0: loss first ref=5.6325 amx=5.6325; last-10% mean ref=1.9879 amx=2.0082 (d=+0.0203); max|d| 2nd half=0.0622; held-out CE ref=2.0924 amx=2.1155 (d=+0.0231) bits/byte ref=3.0187 amx=3.0521; tok/s ref=3303 amx=7207 (x2.18)
+== 222m mode 3
+pat=222m rope=1 params=3.58M  logits: max|d|=3.257e-01 mean|d|=5.016e-03 (mean|ref|=2.545e-01)  loss0 ref=5.632458 amx=5.632529 d=7.07e-05  grad: cos=0.866920 relL2=6.747e-01
+  train 300 steps rc=0/0: loss first ref=5.6325 amx=5.6325; last-10% mean ref=1.9879 amx=2.0105 (d=+0.0226); max|d| 2nd half=0.0850; held-out CE ref=2.0924 amx=2.1149 (d=+0.0225) bits/byte ref=3.0187 amx=3.0511; tok/s ref=3492 amx=3945 (x1.13)
+== 2 mode 2
+pat=2 rope=1 params=3.69M  logits: max|d|=3.951e-03 mean|d|=6.010e-04 (mean|ref|=2.550e-01)  loss0 ref=5.591585 amx=5.591578 d=-7.51e-06  grad: cos=0.999999 relL2=1.582e-03
+  train 300 steps rc=0/0: loss first ref=5.5916 amx=5.5916; last-10% mean ref=1.9685 amx=1.9752 (d=+0.0067); max|d| 2nd half=0.0620; held-out CE ref=2.0779 amx=2.0839 (d=+0.0059) bits/byte ref=2.9978 amx=3.0064; tok/s ref=3043 amx=6613 (x2.17)
+== 2 mode 3
+pat=2 rope=1 params=3.69M  logits: max|d|=4.971e-01 mean|d|=6.402e-03 (mean|ref|=2.550e-01)  loss0 ref=5.591585 amx=5.591932 d=3.47e-04  grad: cos=0.940568 relL2=3.812e-01
+  train 300 steps rc=0/0: loss first ref=5.5916 amx=5.5919; last-10% mean ref=1.9685 amx=1.9977 (d=+0.0291); max|d| 2nd half=0.1827; held-out CE ref=2.0779 amx=2.1105 (d=+0.0326) bits/byte ref=2.9978 amx=3.0448; tok/s ref=3158 amx=3838 (x1.22)

@@ -1,0 +1,7 @@
+d=1024 f=2816 n=2048; BCIR bcir_tensor_mm_bf16_pool, 4 threads, GFLOP/s (packs each call)
+  gate+up  X Wgu^T  (n x 2f x d)        6.05 ms    3905 GF/s
+  down     H Wd^T   (n x d x f)         3.40 ms    3479 GF/s
+  dh       dY Wd    (n x f x d)         4.09 ms    2885 GF/s
+  dWd      dY^T H   (d x f x n)         3.49 ms    3381 GF/s
+  dX part  dG Wg    (n x d x f)         3.61 ms    3270 GF/s
+  dWg      dG^T X   (f x d x n)         4.36 ms    2707 GF/s

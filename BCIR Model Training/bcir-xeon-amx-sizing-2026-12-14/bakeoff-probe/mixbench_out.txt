@@ -1,0 +1,12 @@
+pattern=g ffn=dense d=256 L=6 total=9.13M active_k2=9.13M T=512 thr=2  857.8 tok/s  597 ms/step  rss=179 MiB loss=9.062
+pattern=m ffn=dense d=256 L=6 total=8.74M active_k2=8.74M T=512 thr=2  672.0 tok/s  762 ms/step  rss=166 MiB loss=9.076
+pattern=gggm ffn=dense d=256 L=6 total=9.07M active_k2=9.07M T=512 thr=2  814.2 tok/s  629 ms/step  rss=178 MiB loss=9.057
+pattern=i ffn=dense d=256 L=6 total=8.94M active_k2=8.94M T=512 thr=2  1618.3 tok/s  316 ms/step  rss=147 MiB loss=9.022
+pattern=gggm ffn=moe d=256 L=6 total=15.42M active_k2=10.67M T=512 thr=2  277.1 tok/s  1848 ms/step  rss=232 MiB loss=9.082
+pattern=gggm ffn=dense d=256 L=6 total=9.07M active_k2=9.07M T=512 thr=1  674.3 tok/s  759 ms/step  rss=178 MiB loss=9.057
+pattern=gggm ffn=dense d=256 L=6 total=9.07M active_k2=9.07M T=512 thr=4  896.5 tok/s  571 ms/step  rss=179 MiB loss=9.057
+pattern=g ffn=dense d=512 L=8 total=34.21M active_k2=34.21M T=512 thr=2  265.8 tok/s  1927 ms/step  rss=451 MiB loss=9.101
+pattern=m ffn=dense d=512 L=8 total=32.64M active_k2=32.64M T=512 thr=2  219.9 tok/s  2328 ms/step  rss=419 MiB loss=9.147
+pattern=gggm ffn=dense d=512 L=8 total=33.82M active_k2=33.82M T=512 thr=2  267.4 tok/s  1915 ms/step  rss=448 MiB loss=9.089
+pattern=gggm ffn=dense d=256 L=6 total=9.07M active_k2=9.07M T=2048 thr=2  521.3 tok/s  3929 ms/step  rss=732 MiB loss=9.060
+pattern=m ffn=dense d=256 L=6 total=8.74M active_k2=8.74M T=2048 thr=2  196.0 tok/s  10449 ms/step  rss=729 MiB loss=9.058

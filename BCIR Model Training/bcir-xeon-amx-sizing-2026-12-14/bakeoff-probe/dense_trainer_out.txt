@@ -1,0 +1,11 @@
+params=7.36M width=256 L=4 ff=688 B*T=2048 contract=0x5a T=4 rc=0 steps=12  0.130 s/step  15729.2 tok/s  6N-GFLOP/s=694.5  mem=0.49 GiB  loss=9.011
+params=16.91M width=384 L=6 ff=1024 B*T=2048 contract=0x5a T=4 rc=0 steps=8  0.212 s/step  9664.6 tok/s  6N-GFLOP/s=980.8  mem=0.85 GiB  loss=9.011
+params=33.69M width=512 L=8 ff=1376 B*T=2048 contract=0x5a T=4 rc=0 steps=6  0.376 s/step  5451.3 tok/s  6N-GFLOP/s=1102.1  mem=1.39 GiB  loss=9.011
+params=60.06M width=640 L=10 ff=1728 B*T=2048 contract=0x5a T=4 rc=0 steps=4  0.666 s/step  3074.1 tok/s  6N-GFLOP/s=1107.8  mem=2.16 GiB  loss=9.011
+params=97.54M width=768 L=12 ff=2048 B*T=2048 contract=0x5a T=4 rc=0 steps=3  0.934 s/step  2191.7 tok/s  6N-GFLOP/s=1282.6  mem=3.16 GiB  loss=9.011
+params=7.36M width=256 L=4 ff=688 B*T=2048 contract=0xc T=4 rc=0 steps=12  0.312 s/step  6568.3 tok/s  6N-GFLOP/s=290.0  mem=0.46 GiB  loss=9.011
+params=16.91M width=384 L=6 ff=1024 B*T=2048 contract=0xc T=4 rc=0 steps=8  0.656 s/step  3122.4 tok/s  6N-GFLOP/s=316.9  mem=0.84 GiB  loss=9.011
+params=33.69M width=512 L=8 ff=1376 B*T=2048 contract=0xc T=4 rc=0 steps=6  1.254 s/step  1633.0 tok/s  6N-GFLOP/s=330.1  mem=1.40 GiB  loss=9.011
+params=60.06M width=640 L=10 ff=1728 B*T=2048 contract=0xc T=4 rc=0 steps=4  2.243 s/step  913.2 tok/s  6N-GFLOP/s=329.1  mem=2.18 GiB  loss=9.011
+params=97.54M width=768 L=12 ff=2048 B*T=2048 contract=0xc T=4 rc=0 steps=3  4.799 s/step  426.8 tok/s  6N-GFLOP/s=249.7  mem=3.20 GiB  loss=9.011
+params=33.69M width=512 L=8 ff=1376 B*T=4096 contract=0x5a T=4 rc=0 steps=4  1.086 s/step  3771.6 tok/s  6N-GFLOP/s=762.5  mem=3.03 GiB  loss=9.011
