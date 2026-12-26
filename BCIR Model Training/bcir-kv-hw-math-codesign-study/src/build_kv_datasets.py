@@ -21,10 +21,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-BCIR_ROOT = Path("/home/antigravity/Mecca-Research/Binary-Correspondence-Intermediate-Representation")
-MODAI_ROOT = Path("/home/antigravity/Mecca-Research/Modular-AI")
+BCIR_ROOT = Path(os.getenv("BCIR_ROOT", Path(__file__).resolve().parents[4] / "Binary-Correspondence-Intermediate-Representation"))
+MODAI_ROOT = Path(__file__).resolve().parents[3]
 BAKEOFF_SRC = MODAI_ROOT / "BCIR Model Training" / "bcir-bakeoff-data" / "src"
-WORK_DIR = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/kv_study_work")
+WORK_DIR = Path(os.getenv("BCIR_KV_WORK", Path.home() / "kv_study_work"))
 BIN_DIR = WORK_DIR / "bin"
 DATA_DIR = WORK_DIR / "data"
 RESULTS_DIR = MODAI_ROOT / "BCIR Model Training" / "bcir-kv-hw-math-codesign-study" / "results"
@@ -92,7 +92,8 @@ def build_recall_sets(recall_bin: Path) -> dict[str, dict]:
         ("kv1_T1024",         "kv",           1024,  64, 999001, 1),
         ("kv4_T1024",         "kv",           1024,  64, 999001, 4),
         ("passkey_T1024",     "passkey",      1024,  64, 999001, 0),
-        ("ordered_T1024",     "ordered",      1024,  64, 999001, 127),
+        ("fixed127_T1024",    "ordered",      1024,  64, 999001, 127),
+        ("ordered_T1024",     "ordered",      1024,  64, 999001, 511),
     ]
     for name, task, T, n, seed, param in eval_specs:
         outp = edir / f"{name}.rcl"
@@ -111,7 +112,7 @@ def collect_docs(root: Path, glob_pat: str, max_bytes: int) -> list[tuple[str, b
     paths = sorted(p for p in root.rglob(glob_pat) if p.is_file())
     total = 0
     for p in paths:
-        rel = str(p.relative_to(root))
+        rel = p.relative_to(root).as_posix()
         raw = p.read_bytes().replace(b"\x00", b" ")
         if len(raw) < 256:
             continue
@@ -137,6 +138,8 @@ def split_docs(docs: list[tuple[str, bytes]]) -> tuple[list[bytes], list[bytes],
         dev.append(train.pop())
     if not test and len(train) > 4:
         test.append(train.pop())
+    if not train or not dev or not test:
+        raise ValueError("Need three nonempty disjoint splits per corpus")
     return train, dev, test
 
 
@@ -192,6 +195,17 @@ def build_real_text_corpus(bpe_bin: Path, enc_bin: Path) -> dict[str, dict]:
     bcir_docs = collect_docs(BCIR_ROOT / "docs", "*.md", 16 * 1024 * 1024)
     gpt_docs = collect_docs(MODAI_ROOT / "GPT Data", "*.md", 24 * 1024 * 1024)
 
+    # Assign exact duplicates once, including copies across corpus roots.
+    seen = set()
+    def unique(docs):
+        for rel, data in docs:
+            digest = hashlib.sha256(data).digest()
+            if digest not in seen:
+                seen.add(digest)
+                yield rel, data
+
+    bcir_docs = list(unique(bcir_docs))
+    gpt_docs = list(unique(gpt_docs))
     b_tr, b_dev, b_te = split_docs(bcir_docs)
     g_tr, g_dev, g_te = split_docs(gpt_docs)
 
@@ -222,7 +236,8 @@ def build_real_text_corpus(bpe_bin: Path, enc_bin: Path) -> dict[str, dict]:
     # Compute exact per-token UTF-8 byte lengths & verify sum matches raw UTF-8 bytes!
     tok_lens = extract_token_byte_lens(tok_json, VOCAB)
     tok_lens_path = cdir / "tok_byte_lens.u8"
-    assert all(0 <= x <= 255 for x in tok_lens), "token byte length exceeds uint8"
+    if len(tok_lens) != VOCAB or not all(0 <= x <= 255 for x in tok_lens):
+        raise ValueError("invalid token length table")
     tok_lens_path.write_bytes(bytes(tok_lens))
 
     # Cross-check exact sum of token byte lengths against raw UTF-8 bytes on dev/test splits!
@@ -230,6 +245,11 @@ def build_real_text_corpus(bpe_bin: Path, enc_bin: Path) -> dict[str, dict]:
         "vocab": VOCAB,
         "bcir_docs_count": len(bcir_docs),
         "gpt_docs_count": len(gpt_docs),
+        "document_sha256": {
+            name: [hashlib.sha256(doc).hexdigest() for doc in docs]
+            for name, docs in zip(("train", "dev", "test_bcir", "test_gpt"),
+                                  (train_docs, dev_docs, test_bcir_docs, test_gpt_docs))
+        },
         "splits": {},
         "tokenizer_sha256": sha256_file(tok_json),
         "tok_byte_lens_sha256": sha256_file(tok_lens_path),

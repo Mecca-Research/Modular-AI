@@ -1,8 +1,6 @@
 # BCIR KV-Cache Hardware × Math Co-Design Study & Haswell-EP Macro-Assembly Registry (2026-12-25)
 
-Complete reproducible experiment archive for the BCIR KV-cache hardware programming + mathematical modeling co-design study on the **2-core Intel Xeon Haswell-EP @ 2.30 GHz / 7.8 GiB RAM** host.
-
-> **Data provenance:** Every number, ratio, parity residual, and table below is dynamically generated from [`results/*.json`](results/) by [`src/stage4_figures_readme_manifest.py`](src/stage4_figures_readme_manifest.py). Wall timings are labeled `[wall, indicative]`; model accuracies and exact UTF-8 BPB are `[measured]`; SHA-256 hashes, parameter counts, and `1T == 2T` 0-bit determinism checks are `[exact]`.
+> **[Read the Codex review and corrections](REVIEW.md) before interpreting these archived measurements.** The results below use the original runners. Ordered T1024 copied 127 symbols. Cached decode reused 32 positions. Low-bit quality used whole-window statistics. The tiered timing used one thread. Corrected runners require fresh measurements.
 
 ## 1. Hardware Envelope (`HAM-D0` on 2-Core Xeon Haswell-EP)
 

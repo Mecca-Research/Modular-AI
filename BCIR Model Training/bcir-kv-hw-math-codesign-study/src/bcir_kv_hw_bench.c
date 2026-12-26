@@ -55,11 +55,13 @@ static inline double now_sec(void) {
     return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
 }
 
+static int cpus[2];
+
 static void pin_core(int core) {
     cpu_set_t set;
     CPU_ZERO(&set);
-    CPU_SET(core, &set);
-    (void)sched_setaffinity(0, sizeof(set), &set);
+    CPU_SET(cpus[core], &set);
+    if (sched_setaffinity(0, sizeof(set), &set)) { perror("CPU affinity"); exit(1); }
 }
 
 static uint64_t splitmix64(uint64_t *x) {
@@ -130,8 +132,8 @@ static size_t read_vmhwm_kb(void) {
  * PART 0A: Haswell-EP Dual-Capacity Tier Probe (HAM-D0)
  * ============================================================================ */
 
-static volatile float g_sink_f = 0.0f;
-static volatile uint64_t g_sink_u64 = 0;
+static _Thread_local volatile float g_sink_f = 0.0f;
+static _Thread_local volatile uint64_t g_sink_u64 = 0;
 
 __attribute__((noinline, optimize("no-tree-vectorize")))
 static float stream_read_scalar(const float *p, size_t n) {
@@ -274,7 +276,7 @@ static double bench_stream_2t(int mode, float *b0, float *b1, size_t bytes_per_t
         mt_stream_arg_t a0 = {0, mode, b0, n, iters, &bar, 0.0};
         mt_stream_arg_t a1 = {1, mode, b1, n, iters, &bar, 0.0};
         pthread_t th;
-        pthread_create(&th, NULL, mt_stream_worker, &a1);
+        if (pthread_create(&th, NULL, mt_stream_worker, &a1)) exit(1);
         mt_stream_worker(&a0);
         pthread_join(th, NULL);
         double dt = (a0.elapsed > a1.elapsed) ? a0.elapsed : a1.elapsed;
@@ -420,7 +422,7 @@ static double bench_peak(int mode, int nthr, size_t iters) {
             a[t].bar = &bar; a[t].elapsed = 0.0; a[t].ops_done = 0.0;
         }
         pthread_t th;
-        if (nthr == 2) pthread_create(&th, NULL, peak_worker, &a[1]);
+        if (nthr == 2) if (pthread_create(&th, NULL, peak_worker, &a[1])) exit(1);
         peak_worker(&a[0]);
         if (nthr == 2) pthread_join(th, NULL);
         double dt = (nthr == 2 && a[1].elapsed > a[0].elapsed) ? a[1].elapsed : a[0].elapsed;
@@ -1387,8 +1389,8 @@ static void kern_tiered_popcnt_coldq8(const float *q_full_exact, const float *q_
                                       const float *w_uv, int T, int top_pages,
                                       float *out, int *hits_checked_out) {
     /* Sinks [0..4) + Window [T-256..T) stay exact FP32 in L2.
-     * Middle [4..T-256) grouped in 16-token pages; 1 POPCNT64 per page landmark! */
-    enum { SINK = 4, WIN = 256, PGSZ = 16 };
+     * Align sink page to landmarks. Middle [16..T-256) grouped in 16-token pages; 1 POPCNT64 per page landmark! */
+    enum { SINK = 16, WIN = 256, PGSZ = 16 };
     mla_partial_t st_hot, st_cold;
     for (int h = 0; h < K5_H; h++) {
         st_hot.m[h] = -1e30f; st_hot.l[h] = 0.0f;
@@ -1403,7 +1405,8 @@ static void kern_tiered_popcnt_coldq8(const float *q_full_exact, const float *q_
         return;
     }
     /* Hot L2 pass: sinks + recent window */
-    mla_l1pinned_tile_exec(q_full_exact, ck_fp32, SINK, K5_H, &st_hot);
+    for (int i = 0; i < SINK; i += 8)
+        mla_l1pinned_tile_exec(q_full_exact, ck_fp32 + (size_t)i * K5_DMLA, 8, K5_H, &st_hot);
     for (int tb = T - WIN; tb < T; tb += 8) {
         int n = (tb + 8 <= T) ? 8 : (T - tb);
         mla_l1pinned_tile_exec(q_full_exact, ck_fp32 + (size_t)tb * K5_DMLA, n, K5_H, &st_hot);
@@ -1419,7 +1422,7 @@ static void kern_tiered_popcnt_coldq8(const float *q_full_exact, const float *q_
     memset(hist, 0, sizeof(hist));
     uint8_t *dists = (uint8_t *)malloc((size_t)npages);
     for (int p = 0; p < npages; p++) {
-        int d = __builtin_popcountll(simhash[p] ^ q_hash);
+        int d = __builtin_popcountll(simhash[p + SINK / PGSZ] ^ q_hash);
         dists[p] = (uint8_t)d;
         hist[d]++;
     }
@@ -1430,9 +1433,11 @@ static void kern_tiered_popcnt_coldq8(const float *q_full_exact, const float *q_
     }
     /* Stream surviving contiguous 16-token Q8 pages! */
     float tile[8 * K5_DMLA] __attribute__((aligned(64)));
+    int ties = keep;
+    for (int d = 0; d < thresh; d++) ties -= hist[d];
     int kept = 0;
     for (int p = 0; p < npages && kept < keep; p++) {
-        if ((int)dists[p] > thresh) continue;
+        if (dists[p] > thresh || (dists[p] == thresh && ties-- <= 0)) continue;
         kept++;
         int pt0 = mid_start + p * PGSZ;
         for (int sub = 0; sub < PGSZ; sub += 8) {
@@ -1456,6 +1461,10 @@ static void kern_tiered_popcnt_coldq8(const float *q_full_exact, const float *q_
     /* Re-scale cold latent before merging with exact hot latent! */
     float o_lat[K5_H * K5_DC] __attribute__((aligned(64)));
     for (int h = 0; h < K5_H; h++) {
+        /* The affine key offset cancels within cold pages, but changes
+           the relative normalization of cold and unquantized hot logits. */
+        for (int c = 0; c < K5_DC; c++)
+            st_cold.m[h] += q_full_exact[(size_t)h * K5_DMLA + c] * cz[c];
         float mx = (st_hot.m[h] > st_cold.m[h]) ? st_hot.m[h] : st_cold.m[h];
         float ah = expf(st_hot.m[h] - mx), ac = (st_cold.l[h] > 0.0f) ? expf(st_cold.m[h] - mx) : 0.0f;
         float ltot = st_hot.l[h] * ah + st_cold.l[h] * ac;
@@ -1802,6 +1811,12 @@ int main(int argc, char **argv) {
     FILE *fp = out_path ? fopen(out_path, "w") : stdout;
     if (!fp) { perror("fopen"); return 1; }
 
+    cpu_set_t allowed;
+    if (sched_getaffinity(0, sizeof(allowed), &allowed)) return 1;
+    int count = 0;
+    for (int i = 0; i < CPU_SETSIZE && count < 2; i++)
+        if (CPU_ISSET(i, &allowed)) cpus[count++] = i;
+    if (count < 2) { fprintf(stderr, "Two CPUs required\n"); return 1; }
     pin_core(0);
     fprintf(fp, "{\n");
 
@@ -1812,6 +1827,7 @@ int main(int argc, char **argv) {
     double pop_1t = bench_peak(2, 1, 2000u);
     double pop_2t = bench_peak(2, 2, 2000u);
 
+    fprintf(fp, "  \"target_profile\": \"Haswell-EP assumptions, timings on local CPU IDs %d,%d\",\n", cpus[0], cpus[1]);
     fprintf(fp, "  \"host_envelope\": {\n");
     fprintf(fp, "    \"isa\": \"x86-64 Haswell-EP AVX2+FMA3+F16C+POPCNT+PCLMULQDQ\",\n");
     fprintf(fp, "    \"cores\": 2,\n");
@@ -2207,7 +2223,7 @@ int main(int argc, char **argv) {
                         t_pre += now_sec() - tp0;
                     }
                     pthread_t th;
-                    pthread_create(&th, NULL, k5_worker, &a1);
+                    if (pthread_create(&th, NULL, k5_worker, &a1)) exit(1);
                     k5_worker(&a0);
                     pthread_join(th, NULL);
                     double dt = (a0.elapsed > a1.elapsed) ? a0.elapsed : a1.elapsed;
@@ -2226,9 +2242,10 @@ int main(int argc, char **argv) {
             }
             double med_us = median_d(samples_us, 5);
             double layer_kb = ((double)bytes_per_tok[kid] * (double)T) / 1024.0;
-            /* Effective KV traffic read from cache/DRAM (for Tiered, exact read bytes!) */
+            if (kid == 16) layer_kb = (272.0 * 1152 + (T - 272) * 320.5) / 1024.0;
+            /* Modeled KV payload bytes (excludes metadata and extra passes) */
             double read_bytes = (kid == 16)
-                ? (double)(260 * 1152 + (T / 16) * 8 + (hits_chk > 260 ? (hits_chk - 260) * 320 : 0))
+                ? (double)(272 * 1152 + ((T - 272) / 16) * 8 + (hits_chk > 272 ? (hits_chk - 272) * 320 : 0))
                 : ((kid == 8) ? (double)K5_H * (double)bytes_per_tok[kid] * (double)T
                               : (double)bytes_per_tok[kid] * (double)T);
             double eff_gbs = read_bytes / (med_us * 1e3);
@@ -2236,10 +2253,10 @@ int main(int argc, char **argv) {
             double ms_24l = (med_us * 24.0) / 1000.0;
             if (!first_row) fprintf(fp, ",\n");
             first_row = 0;
-            fprintf(fp, "      {\"T\": %d, \"kernel\": \"%s\", \"bytes_per_tok\": %d, "
-                        "\"layer_kv_kib\": %.2f, \"us_per_layer_2t\": %.2f, "
+            fprintf(fp, "      {\"T\": %d, \"kernel\": \"%s\", \"bytes_per_tok\": %.6f, "
+                        "\"layer_kv_kib\": %.2f, \"threads\": %d, \"us_per_layer\": %.2f, "
                         "\"eff_bw_gbs\": %.2f, \"kv_only_24l_ms\": %.3f}",
-                    T, knames[kid], bytes_per_tok[kid], layer_kb, med_us, eff_gbs, ms_24l);
+                    T, knames[kid], layer_kb * 1024.0 / T, layer_kb, kid == 16 ? 1 : 2, med_us, eff_gbs, ms_24l);
         }
     }
     fprintf(fp, "\n    ]\n  },\n");
@@ -2318,7 +2335,7 @@ int main(int argc, char **argv) {
     fprintf(fp, "  ],\n");
 
     fprintf(fp, "  \"process_vmhwm_kib\": %zu\n}\n", read_vmhwm_kb());
-    if (out_path) fclose(fp);
+    if (ferror(fp) || (out_path ? fclose(fp) : fflush(fp))) return 1;
 
     free(q_gqa); free(k_tm); free(v_tm); free(k_hm); free(v_hm);
     free(k_f16); free(v_f16); free(k_q8); free(v_q8); free(k_q4); free(v_q4);

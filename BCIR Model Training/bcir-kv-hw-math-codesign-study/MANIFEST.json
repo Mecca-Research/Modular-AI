@@ -1,12 +1,17 @@
 {
   "study": "bcir-kv-hw-math-codesign-study",
   "date": "2026-12-25",
-  "file_count": 44,
+  "file_count": 46,
   "files": [
     {
       "path": "README.md",
-      "bytes": 12033,
-      "sha256": "3303cfa5c1991e85cec4f2e296047e338a09351af58f708c77039da0a822b945"
+      "bytes": 11771,
+      "sha256": "80bad8158b7822d07dfb3b965eaa574c3a96c2a2226979f6a77a85af137fbdeb"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 4851,
+      "sha256": "296fe38b433a10af18b492aaff672faa7e30c326c938bd5f610b341cd4585f3a"
     },
     {
       "path": "figures/fig1_haswell_ham_dual_envelope.png",
@@ -185,8 +190,8 @@
     },
     {
       "path": "src/bcir_kv_codesign_engine.c",
-      "bytes": 97027,
-      "sha256": "31f9958d486a6b71c985d5d5a0820ab7badc96dd919a3bb832ffff2773f50f4f"
+      "bytes": 98181,
+      "sha256": "3afeff7ffbf94141b6ea6854694d0181fea404220149ee907901f03d56e82101"
     },
     {
       "path": "src/bcir_kv_codesign_engine.h",
@@ -195,33 +200,38 @@
     },
     {
       "path": "src/bcir_kv_hw_bench.c",
-      "bytes": 117557,
-      "sha256": "b928a9bbd690fb1c3e07f6131c40c9de8861b6aee1e56b7ad1548d687574ae95"
+      "bytes": 118737,
+      "sha256": "36b1f889003be2640058f2cf11f00fd7ae772e1f056eeb506a6abcd01cb16b62"
     },
     {
       "path": "src/bcir_kv_train_cli.c",
-      "bytes": 31064,
-      "sha256": "c1967c945cfe107d0a20447ed7f56aae6754bf87702e8d940bd1b3f4f1a72b45"
+      "bytes": 33449,
+      "sha256": "6a5b6f59a050c4b4ded0afe7b1976fe5d96eb183b844a34103b2e2eede7393fa"
     },
     {
       "path": "src/build_kv_datasets.py",
-      "bytes": 11590,
-      "sha256": "bd983877c99c60d40bfb36eb97faad358158dcc52ca94ee763b823201abb009d"
+      "bytes": 12406,
+      "sha256": "15e380231b2c946cc3692ade3397a40e5d18bd84000a478ff5b79617b9d74c60"
     },
     {
       "path": "src/export_haswell_registry_schema.py",
-      "bytes": 4635,
-      "sha256": "47a4e824a859638c6528af9937883eab2d9a0a51073b1231c86e3930bf764865"
+      "bytes": 4642,
+      "sha256": "5151b16f10e4dae7f2adf7426c39b0f2d504e564f382da6a5481008355940d3a"
     },
     {
       "path": "src/stage3_posthoc_kv_and_transmla.py",
-      "bytes": 59370,
-      "sha256": "26ab3c6c8a7548a707a62d9245bfe89c0b81218b6f40205a62427ada9bbacfa4"
+      "bytes": 62009,
+      "sha256": "fff48b8b010a9672bc20413c6f1786373389583036c130cee90cdc90dbe1c3ff"
     },
     {
       "path": "src/stage4_figures_readme_manifest.py",
-      "bytes": 44333,
-      "sha256": "771ecc487612b8cfe564c370b894321a62965dac6f78202ab1dfacd56e85874f"
+      "bytes": 45130,
+      "sha256": "c28ebeb798b2027761d8c690d0ab59f59f846486322f8a2db1e5b79d875a5ed7"
+    },
+    {
+      "path": "src/test_review.py",
+      "bytes": 3973,
+      "sha256": "822eef56ee2388cf1caa82056ef6e27231ba11dc067acf6027f286b39435a229"
     }
   ]
 }

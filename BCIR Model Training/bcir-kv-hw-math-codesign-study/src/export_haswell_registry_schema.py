@@ -12,13 +12,8 @@ from pathlib import Path
 
 STUDY_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = STUDY_DIR / "results"
-WORK_LIB = Path(
-    os.environ.get(
-        "BCIR_ASM_LIB",
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-        "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/kv_study_work/bin/libbcir_asm_avx2.so",
-    )
-)
+WORK_LIB = Path(os.getenv("BCIR_ASM_LIB", Path(os.getenv(
+    "BCIR_KV_WORK", Path.home() / "kv_study_work")) / "bin/libbcir_asm_avx2.so"))
 
 
 class BcirAsmKernelDesc(ctypes.Structure):
@@ -78,8 +73,10 @@ def main() -> None:
         kid += 1
 
     # Verify negative and OOB return NULL
-    assert not lib.bcir_asm_avx2_kernel_desc(-1)
-    assert not lib.bcir_asm_avx2_kernel_desc(kid)
+    if lib.bcir_asm_avx2_kernel_desc(-1):
+        raise RuntimeError("registry accepted out-of-range kernel")
+    if lib.bcir_asm_avx2_kernel_desc(kid):
+        raise RuntimeError("registry accepted out-of-range kernel")
 
     payload = {
         "schema": "bcir.haswell-ep.asm-registry/1",

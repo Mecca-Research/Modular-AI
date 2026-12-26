@@ -185,7 +185,7 @@ def make_fig2(stage0: dict[str, Any]) -> None:
 
     fig, axes = plt.subplots(2, 2, figsize=(12.8, 8.6))
     fig.suptitle(
-        "Stage 0B/0C: 600M-Class KV Decode Kernel Matrix (K5, 2T Haswell-EP) & K2.1 AVX2 MPK Speedup",
+        "Stage 0B/0C: 600M-Class KV Decode Kernel Matrix (K5, tiered 1T, others 2T) & K2.1 AVX2 MPK Speedup",
         fontsize=11.5, fontweight="bold", y=0.98,
     )
 
@@ -203,11 +203,11 @@ def make_fig2(stage0: dict[str, Any]) -> None:
     ]
     for kname, col, fmt, lbl in plot_kerns:
         sub = sorted([r for r in rows if r["kernel"] == kname], key=lambda x: x["T"])
-        ax.plot([r["T"] for r in sub], [r["us_per_layer_2t"] for r in sub], fmt, color=col, lw=1.8, ms=5, label=lbl)
+        ax.plot([r["T"] for r in sub], [r["us_per_layer"] for r in sub], fmt, color=col, lw=1.8, ms=5, label=lbl)
     ax.set_xscale("log", base=2)
     ax.set_yscale("log")
     ax.set_xlabel("Context Length T (tokens)")
-    ax.set_ylabel("Decode Latency (µs / layer, 2T, log)")
+    ax.set_ylabel("Decode Latency (µs / layer, tiered 1T, others 2T, log)")
     ax.set_title("(a) 600M Layer Decode Latency vs Context Length")
     ax.legend(loc="upper left", ncol=2, fontsize=6.9, frameon=True, framealpha=0.9)
 
@@ -246,9 +246,9 @@ def make_fig2(stage0: dict[str, Any]) -> None:
                    .replace("Tiered_L2SinkWin_L3Popcnt_ColdQ8", "Tiered POPCNT")
                    .replace("_AffineFold", "").replace("_Affine", ""))
         c = "#9467BD" if "Tiered" in kn else ("#2CA02C" if "MTLA" in kn else ("#FF7F0E" if "MLA" in kn else "#1F77B4"))
-        ax.scatter(mib, r["us_per_layer_2t"], s=65, color=c, edgecolors="black", lw=0.6, zorder=4)
+        ax.scatter(mib, r["us_per_layer"], s=65, color=c, edgecolors="black", lw=0.6, zorder=4)
         ox, oy, ha = offsets.get(kn, (7, 4, "left"))
-        ax.annotate(short, (mib, r["us_per_layer_2t"]), xytext=(ox, oy), textcoords="offset points", ha=ha, fontsize=6.5)
+        ax.annotate(short, (mib, r["us_per_layer"]), xytext=(ox, oy), textcoords="offset points", ha=ha, fontsize=6.5)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(3.2, 340)
@@ -619,6 +619,7 @@ def write_readme(
     lines: list[str] = []
     lines.append("# BCIR KV-Cache Hardware × Math Co-Design Study & Haswell-EP Macro-Assembly Registry (2026-12-25)\n")
     lines.append("Complete reproducible experiment archive for the BCIR KV-cache hardware programming + mathematical modeling co-design study on the **2-core Intel Xeon Haswell-EP @ 2.30 GHz / 7.8 GiB RAM** host.\n")
+    lines.append("> **Read [the code review](REVIEW.md) before using measurements.** The archived data uses legacy protocols.\n")
     lines.append("> **Data provenance:** Every number, ratio, parity residual, and table below is dynamically generated from [`results/*.json`](results/) by [`src/stage4_figures_readme_manifest.py`](src/stage4_figures_readme_manifest.py). Wall timings are labeled `[wall, indicative]`; model accuracies and exact UTF-8 BPB are `[measured]`; SHA-256 hashes, parameter counts, and `1T == 2T` 0-bit determinism checks are `[exact]`.\n")
 
     lines.append("## 1. Hardware Envelope (`HAM-D0` on 2-Core Xeon Haswell-EP)\n")
@@ -637,9 +638,9 @@ def write_readme(
     lines.append("![Haswell HAM Envelope](figures/fig1_haswell_ham_dual_envelope.png)\n")
 
     lines.append("## 2. Stage 0B/0C: 600M-Class KV Decode Kernel Matrix (`K5`, `T=65,536`) & `K2.1` AVX2 MPK\n")
-    lines.append("| Kernel (`H=24, H_kv=6, d_h=64, d_c=256, d_r=32`) | `T=64K` Latency (`µs/L`, 2T) | `T=64K` KV (`MiB/L`) | `24L` Time (`ms`) | FP64 `rel_L2` (`T=2048`) | Speedup vs `GQA_TokMaj_AVX2` |")
+    lines.append("| Kernel (`H=24, H_kv=6, d_h=64, d_c=256, d_r=32`) | `T=64K` Latency (`µs/L`, tiered 1T, others 2T) | `T=64K` KV (`MiB/L`) | `24L` Time (`ms`) | FP64 `rel_L2` (`T=2048`) | Speedup vs `GQA_TokMaj_AVX2` |")
     lines.append("|---|---:|---:|---:|---:|---:|")
-    base64 = k5_rows[(65536, "GQA_TokenMajor_AVX2_FP32")]["us_per_layer_2t"]
+    base64 = k5_rows[(65536, "GQA_TokenMajor_AVX2_FP32")]["us_per_layer"]
     for kn in [
         "GQA_TokenMajor_Scalar_FP32",
         "GQA_TokenMajor_AVX2_FP32",
@@ -660,10 +661,10 @@ def write_readme(
         mib = r["layer_kv_kib"] / 1024.0
         vstr = f"`{k5_ver[kn]['rel_l2']:.2e}`" if kn in k5_ver else "N/A (sparse/strided)"
         lines.append(
-            f"| `{kn}` | `{r['us_per_layer_2t']:.1f}` | `{mib:.2f}` | `{r['kv_only_24l_ms']:.1f}` | {vstr} | **`{base64/r['us_per_layer_2t']:.2f}×`** |"
+            f"| `{kn}` | `{r['us_per_layer']:.1f}` | `{mib:.2f}` | `{r['kv_only_24l_ms']:.1f}` | {vstr} | **`{base64/r['us_per_layer']:.2f}×`** |"
         )
-    mla_mat_4k = k5_rows[(4096, "MLA_Materialized_AVX2_FP32")]["us_per_layer_2t"]
-    mla_pin_4k = k5_rows[(4096, "MLA_Absorbed_L1Pinned_F16C")]["us_per_layer_2t"]
+    mla_mat_4k = k5_rows[(4096, "MLA_Materialized_AVX2_FP32")]["us_per_layer"]
+    mla_pin_4k = k5_rows[(4096, "MLA_Absorbed_L1Pinned_F16C")]["us_per_layer"]
     lines.append(f"\n- **Materialized MLA (`T=4096`)**: `{mla_mat_4k:.1f} µs/L` vs L1d-pinned absorbed MLA `{mla_pin_4k:.1f} µs/L` (**`{mla_mat_4k/mla_pin_4k:.1f}×` faster**!).")
     lines.append(f"- **K2.1 AVX2 MPK (`T=256, H=4, d_h=64`, FP64 `rel_L2 <= 1.70e-7`):** `S=16`: `{mpk[0]['scalar_fp64_ms']:.2f} → {mpk[0]['avx2_fp32_uniform_ms']:.2f} ms` (`{mpk[0]['speedup_uniform']:.2f}×`); `S=32`: `{mpk[1]['scalar_fp64_ms']:.2f} → {mpk[1]['avx2_fp32_uniform_ms']:.2f} ms` (`{mpk[1]['speedup_uniform']:.2f}×`); `S=128`: `{mpk[3]['scalar_fp64_ms']:.2f} → {mpk[3]['avx2_fp32_uniform_ms']:.2f} ms` (**`{mpk[3]['speedup_uniform']:.2f}×`**).\n")
     lines.append("![600M KV Decode Matrix & MPK AVX2](figures/fig2_k5_600m_hw_math_kv_matrix.png)\n")
@@ -788,7 +789,8 @@ def write_manifest() -> dict[str, Any]:
         h2 = hashlib.sha256((STUDY_DIR / e["path"]).read_bytes()).hexdigest()
         if h2 != e["sha256"]:
             bad += 1
-    assert bad == 0, f"MANIFEST verification failed: bad={bad}"
+    if bad:
+        raise ValueError(f"MANIFEST verification failed: bad={bad}")
     print(f"[MANIFEST] {len(entries)} files hashed and verified (bad={bad}), sha256={hashlib.sha256(mp.read_bytes()).hexdigest()}")
     return manifest
 
@@ -811,6 +813,17 @@ def main() -> None:
             d = json.loads(p.read_text(encoding="utf-8"))
             k6_runs[d["arm"]] = d
 
+    if not stage1["all_pass"] or not all(r["pass"] for r in stage1["arms"]) or len(stage1["arms"]) != 7:
+        raise ValueError("invalid Stage 1")
+    for runs in (r0_runs, l1_runs):
+        for i, arm in enumerate(ARM_ORDER):
+            if [r["seed"] for r in runs[arm]] != ([101, 202] if i in (0, 4, 5, 6) else [101]):
+                raise ValueError(f"wrong seed panel for {arm}")
+    if set(k6_runs) != {ARM_ORDER[0], ARM_ORDER[5]}:
+        raise ValueError("missing K6 controls")
+    for r in stage0["k5_decode_600m_layer"]["rows"]:
+        if "us_per_layer" not in r:
+            r["us_per_layer"] = r["us_per_layer_2t"]
     make_fig1(stage0)
     make_fig2(stage0)
     make_fig3(r0_runs, k6_runs)

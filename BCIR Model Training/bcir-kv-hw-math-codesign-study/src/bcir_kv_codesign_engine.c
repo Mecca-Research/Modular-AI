@@ -435,7 +435,7 @@ int kv_model_init(kv_model *m, const kv_model_cfg *cfg, uint32_t seed, bcir_tens
 
     m->params = (float *)calloc(m->n_params, sizeof(float));
     m->grads  = (float *)calloc(m->n_params, sizeof(float));
-    if (!m->params || !m->grads) return -1;
+    if (!m->params || !m->grads) { kv_model_free(m); return -1; }
 
     if (cfg->use_f16c_opt) {
         size_t nb = bcir_asm_f16c_blocks(m->n_params);
@@ -448,6 +448,9 @@ int kv_model_init(kv_model *m, const kv_model_cfg *cfg, uint32_t seed, bcir_tens
         m->m2 = (float *)calloc(m->n_params, sizeof(float));
     }
 
+    if (cfg->use_f16c_opt ? (!m->m1_q || !m->m2_q || !m->m1_s || !m->m2_s) : (!m->m1 || !m->m2)) {
+        kv_model_free(m); return -1;
+    }
     uint64_t rng = 0xBC10998877665544ULL ^ ((uint64_t)seed * 0x9E3779B97F4A7C15ULL);
     float d_std = 1.0f / sqrtf((float)cfg->d);
     float res_std = d_std / sqrtf(2.0f * (float)cfg->layers);
@@ -555,10 +558,24 @@ int kv_model_load(kv_model *m, const char *path, bcir_tensor_pool *pool) {
     if (fread(magic, 1, 8, f) != 8 || memcmp(magic, "BCIRKV01", 8) != 0) { fclose(f); return -1; }
     if (fread(&cfg, sizeof(kv_model_cfg), 1, f) != 1) { fclose(f); return -1; }
     if (fread(&np, sizeof(uint64_t), 1, f) != 1 || fread(&st, sizeof(uint64_t), 1, f) != 1) { fclose(f); return -1; }
+    /* Only the two training geometries are serialized by this CLI. Rebuild
+       derived fields before trusting layer counts or fixed scratch extents. */
+    int recall = cfg.vocab == 512 && cfg.d == 128 && cfg.layers == 4 && cfg.seq_len == 256;
+    int lm = cfg.vocab == 4096 && cfg.d == 256 && cfg.layers == 6 &&
+             cfg.seq_len >= 2 && cfg.seq_len <= 1024 && cfg.batch * (uint64_t)cfg.seq_len <= 16384;
+    if ((!recall && !lm) || (unsigned)cfg.arm >= KV_ARM_COUNT || !cfg.batch || cfg.batch > 64) {
+        fclose(f); return -1;
+    }
+    kv_model_cfg canon = kv_build_cfg(cfg.arm, cfg.vocab, cfg.d, cfg.layers,
+                                      recall ? 352 : 704, cfg.batch, cfg.seq_len, 1);
+    if (memcmp(&cfg, &canon, sizeof(cfg))) { fclose(f); return -1; }
     if (kv_model_init(m, &cfg, 1, pool) != 0) { fclose(f); return -1; }
     if (np != m->n_params || fread(m->params, sizeof(float), m->n_params, f) != m->n_params) {
         kv_model_free(m); fclose(f); return -1;
     }
+    if (fgetc(f) != EOF || ferror(f)) { kv_model_free(m); fclose(f); return -1; }
+    for (size_t i = 0; i < m->n_params; i++)
+        if (!isfinite(m->params[i])) { kv_model_free(m); fclose(f); return -1; }
     m->step = st;
     fclose(f);
     return 0;
