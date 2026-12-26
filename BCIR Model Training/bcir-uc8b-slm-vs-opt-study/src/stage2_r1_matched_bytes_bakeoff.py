@@ -38,6 +38,7 @@ from build_slm_engine import (
     matched_train_rss_mean,
     reset_stage_in_log,
     sha256_file,
+    verify_checkpoint_matches_record,
     uc_bundle_args,
     verified_stage0_input_digests,
 )
@@ -422,8 +423,11 @@ def main() -> None:
     slm6_verify: dict[str, Any] = {}
     for arm in ARMS_ALL:
         ckpt_p = CKPT_DIR / f"r1_{arm.lower().replace('-', '_')}_s101.bcirckpt"
+        ckpt_sha = verify_checkpoint_matches_record(ckpt_p, done[(arm, 101)], f"Stage2 {arm} seed=101")
         print(f"[Stage2-Decode] Median-of-5 real B=1 decode for {arm} ...", flush=True)
         dres = run_median5_decode(eng_bin, arm, ckpt_p, stage0)
+        if dres["checkpoint_sha256"] != ckpt_sha:
+            raise RuntimeError(f"Stage2 {arm}: checkpoint changed during decode evaluation")
         decode_med5[arm] = dres
         print(
             f"   FP32-C={dres['fp32_c_tok_s_med']:.2f}  FP32-ASM={dres['fp32_asm_tok_s_med']:.2f}  "
@@ -433,6 +437,8 @@ def main() -> None:
         )
         print(f"[Stage2-SLM6] UC-8b constrained decode verifier for {arm} ...", flush=True)
         vres = run_slm6_verifier(eng_bin, arm, ckpt_p, stage0)
+        if vres["checkpoint_sha256"] != ckpt_sha:
+            raise RuntimeError(f"Stage2 {arm}: checkpoint changed during SLM-6 verification")
         slm6_verify[arm] = vres
         print(
             f"   greedy={vres['greedy_valid_pct']:.1f}% -> SLM-6={vres['slm6_verified_valid_pct']:.1f}% "

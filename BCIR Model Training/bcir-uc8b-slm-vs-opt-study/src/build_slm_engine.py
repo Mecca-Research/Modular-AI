@@ -113,6 +113,27 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def verify_checkpoint_matches_record(ckpt_p: Path, rec: dict[str, Any], label: str) -> str:
+    """Refuse to evaluate a checkpoint that is not the one its cached training record produced.
+
+    Finalization combines the verified training/BPB record with decode and verifier results
+    measured on the checkpoint file; if the file was replaced (for example by another run
+    sharing the checkpoint directory) the report would describe two different models.
+    """
+    expected = rec.get("checkpoint_sha256")
+    if not expected:
+        raise RuntimeError(f"{label}: cached training record has no checkpoint_sha256; retrain with --fresh")
+    if not ckpt_p.exists():
+        raise FileNotFoundError(f"{label}: checkpoint missing at {ckpt_p}")
+    got = sha256_file(ckpt_p)
+    if got != expected:
+        raise RuntimeError(
+            f"{label}: checkpoint {ckpt_p} SHA-256 {got} != training record {expected}; "
+            "it was replaced after training, so retrain this arm before finalizing"
+        )
+    return expected
+
+
 def _needs_rebuild(out_bin: Path, inputs: list[Path], force: bool) -> bool:
     if force or not out_bin.exists():
         return True
