@@ -13,9 +13,25 @@ from pathlib import Path
 
 ROOT = "/home/claude/binary-correspondence-intermediate-representation"
 HERE = Path("/home/claude/ladder"); LIB = HERE / "build2/bcir_mixer_ext.so"
+LIB_PK = HERE / "build3/bcir_mixer_ext.so"  # adds the Poisson mixer; the other kinds are unchanged
+PK_ARMS = {"A6WP", "A6P", "B0P"}
+
+
+def lib_for(arm):
+    return LIB_PK if arm in PK_ARMS else LIB
+
 OUT = HERE / "a6"; PF = Path("/mnt/project-files/modular-ai/size-ladder-2026-12-24/a6")
 CK = HERE / "ckpt_a6"; LOG = OUT / "queue.log"; HOLD = HERE / "hold"
 ENV = {**os.environ, "BCIR_ROOT": ROOT}
+
+
+HOLD_LOOKUP = HERE / "hold_lookup"  # the second-lookup driver goes first while this file exists
+
+
+def wait_turn():
+    while HOLD_LOOKUP.exists() or subprocess.run(["pgrep", "-f", "bakeoff_r[01]/r[01]_run.py"],
+                                                 capture_output=True).returncode == 0:
+        time.sleep(20)
 
 
 def log(msg):
@@ -35,18 +51,20 @@ def copy_out(files, sub):
         if f.exists(): shutil.copy(f, pd / f.name)
 
 
-def recall(arm, seed, lr):
-    d = OUT / "R1" / f"lr{lr}"; d.mkdir(parents=True, exist_ok=True)
+def recall(arm, seed, lr, rung="R1"):
+    d = OUT / rung / f"lr{lr}"; d.mkdir(parents=True, exist_ok=True)
     js = d / f"{arm}_s{seed}.json"
     if not js.exists():
-        log(f"start R1 {arm} s{seed} lr{lr}")
+        wait_turn()
+    if not js.exists():
+        log(f"start {rung} {arm} s{seed} lr{lr}")
         r = subprocess.run([sys.executable, f"{ROOT}/tools/models/bakeoff_r0/r0_run.py", "--arm", arm,
-                            "--seed", str(seed), "--lr", str(lr), "--rung", "R1", "--data", str(HERE / "data/bake"),
-                            "--lib", str(LIB), "--out", str(d), "--ckpt-dir", str(CK / "R1" / f"lr{lr}")],
+                            "--seed", str(seed), "--lr", str(lr), "--rung", rung, "--data", str(HERE / "data/bake"),
+                            "--lib", str(lib_for(arm)), "--out", str(d), "--ckpt-dir", str(CK / rung / f"lr{lr}")],
                            capture_output=True, text=True, env=ENV)
         with open(d / f"{arm}_s{seed}.log", "a") as f: f.write(r.stdout + r.stderr)
-        log(f"end R1 {arm} s{seed} lr{lr} rc{r.returncode} {last_line(r)}")
-    copy_out((js, d / f"{arm}_s{seed}.log", d / f"{arm}_s{seed}.layout.json"), f"R1/lr{lr}")
+        log(f"end {rung} {arm} s{seed} lr{lr} rc{r.returncode} {last_line(r)}")
+    copy_out((js, d / f"{arm}_s{seed}.log", d / f"{arm}_s{seed}.layout.json"), f"{rung}/lr{lr}")
     return json.loads(js.read_text()) if js.exists() else None
 
 
@@ -55,10 +73,12 @@ def lm(arm, seed, lr):
     name = f"{arm}_s{seed}_lr{lr:g}"
     js = d / f"{name}.json"
     if not js.exists():
+        wait_turn()
+    if not js.exists():
         log(f"start L1 {arm} s{seed} lr{lr}")
         r = subprocess.run([sys.executable, f"{ROOT}/tools/models/bakeoff_r1/r1_run.py", "--arm", arm,
                             "--seed", str(seed), "--lr", str(lr), "--rung", "L1",
-                            "--data", str(HERE / "data/nowiki"), "--lib", str(LIB), "--out", str(d),
+                            "--data", str(HERE / "data/nowiki"), "--lib", str(lib_for(arm)), "--out", str(d),
                             "--ckpt-dir", str(CK / "L1")],
                            capture_output=True, text=True, env=ENV)
         with open(d / f"{name}.log", "a") as f: f.write(r.stdout + r.stderr)
@@ -81,15 +101,33 @@ if __name__ == "__main__":
     HOLD.write_text("a6\n")
     try:
         while subprocess.run(["pgrep", "-f", "bakeoff_r[01]/r[01]_run.py"], capture_output=True).returncode == 0:
-            time.sleep(30)  # let the stage 2 run in flight finish first
+            time.sleep(30)  # let the run in flight finish first
         log("a6 start")
+        # R0 first (cheap): the Triad and the Poisson arms beside the second-lookup study (asked 2026-12-26)
+        for arm in ("A6WT", "A6WP", "A6P", "B0P"):
+            for seed in (101, 202, 303):
+                recall(arm, seed, 0.0005, "R0")
         for seed in (101, 202, 303):
             recall("A6", seed, 0.0005)
-        chosen = {f"L1/{arm}": sweep(arm, [0.001, 0.002]) for arm in ("A6", "K1mh11h8")}
-        log("chosen " + json.dumps(chosen)); (PF / "chosen.json").write_text(json.dumps(chosen, indent=1))
-        for arm in ("A6", "K1mh11h8"):
+        chosen = {"L1/A6": sweep("A6", [0.001, 0.002])}
+        for seed in (202, 303):  # A6's verdict first
+            lm("A6", seed, chosen["L1/A6"])
+        # the Triad and its Poisson twin at 4.4M: recall at R1, then language at L1
+        for arm in ("A6WT", "A6WP"):
+            for seed in (101, 202, 303):
+                recall(arm, seed, 0.0005)
+        # second-lookup follow-up: the one-attention arms that held A6's recall at 0.8M, at 6 layers
+        for arm in ("MWMG", "M31"):
+            for seed in (101, 202, 303):
+                recall(arm, seed, 0.0005)
+        for arm in ("A6WT", "A6WP", "MWMG"):
+            chosen[f"L1/{arm}"] = sweep(arm, [0.002, 0.004])
             for seed in (202, 303):
                 lm(arm, seed, chosen[f"L1/{arm}"])
+        chosen["L1/K1mh11h8"] = sweep("K1mh11h8", [0.001, 0.002])
+        for seed in (202, 303):
+            lm("K1mh11h8", seed, chosen["L1/K1mh11h8"])
+        log("chosen " + json.dumps(chosen)); (PF / "chosen.json").write_text(json.dumps(chosen, indent=1))
         log("a6 done")
     finally:
         if (OUT / "queue.log").exists() and "a6 done" in (OUT / "queue.log").read_text():

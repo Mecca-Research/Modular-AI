@@ -19,6 +19,17 @@ a6d = Path("/home/claude/ladder/a6")
 a6t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(a6d)], capture_output=True,
                      text=True).stdout if a6d.exists() and (any(a6d.glob("R*/lr*/*.json")) or any(a6d.glob("L*/*.json"))) \
     else "Queued.\n"
+lkd = Path("/home/claude/ladder/lookup")
+lkt = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(lkd)], capture_output=True,
+                     text=True).stdout if lkd.exists() and any(lkd.glob("R*/lr*/*.json")) else "Queued.\n"
+lkp = Path("/home/claude/ladder/pub/lookup_verdict.md")
+lkv = lkp.read_text() if lkp.exists() else ""
+import json as _json
+_db = Path("/home/claude/ladder/decode_bench_triad_poisson.json")
+dbt = ""
+if _db.exists():
+    dbt = "| arm | layers | key-value groups | 4K decode state MiB (FP32) | tok/s, 4K, one thread |\n|---|---|---:|---:|---:|\n" + "".join(
+        f"| {r['arm']} | {r['pattern']} | {r['kv']} | {r['state_mib']:.2f} | {r['tok_s']:.0f} |\n" for r in _json.loads(_db.read_text()))
 a6p = Path("/home/claude/ladder/pub/a6_verdict.md")
 a6v = a6p.read_text() if a6p.exists() else ""
 kp = Path("/home/claude/ladder/pub/k1_verdict.md")
@@ -27,8 +38,9 @@ vp = Path("/home/claude/ladder/pub/stage1_verdict.md")
 verdict = vp.read_text() if vp.exists() else ""
 out.write_text(f"""# Size ladder for BCIR architectures: the wedge head ported, and stage 1 (2026-12-24)
 
-Status at {stamp}: stage 1 and K1 (key-value shapes) are finished, and stage 2 (the three-way mix at 13.3M) is
-running; its tables are regenerated as runs land. Everything here is experimental and changes no earlier result.
+Status at {stamp}: stage 1 and K1 (key-value shapes) are finished. The second-lookup study has its first
+answer at 0.8M. A6, the Triad and the Poisson-kernel arms are running at 0.8M and 4.4M, and stage 2 (the
+three-way mix at 13.3M) resumes after them. Tables are regenerated as runs land. Everything here is experimental and changes no earlier result.
 
 ## Question
 
@@ -120,7 +132,46 @@ A6 is our reading of an arm from a Gemini run, A6_MPK32_WideGQA, whose exact sha
 Its 4K decode memory here is 6.19 MiB, 25.8% of B0's 24.0 MiB, which is the -74.2% the Gemini run reported,
 so the cache shape matches. It runs at 4.4M on recall (R1, lr 5e-4, 3 seeds) and language (L1, two rates
 on seed 101 then 3 seeds) beside K1's pick, K1mh11h8 (8 heads, 2 groups, 6.10 MiB). B0 and MH11 rows come
-from stage 1. This engine has no cached-decode path, so decode speed is not measured here.
+from stage 1. This engine has no cached-decode path; the reference decode timer in the next two sections gives ratios between arms.
 
 {a6v}
-{a6t}""")
+{a6t}
+## The cheapest second lookup (asked for 2026-12-26)
+
+Stage 1 and A6 keep two attention layers in four (R0) or three in six (R1). The question is which cheaper
+layer can stand in for one of them and keep the two-hop lookup. Candidates at R0 (0.8M, 4 layers, lr 5e-4,
+3 seeds; one attention layer each unless named): M31 (three MPK, then attention), MWMG (MPK, wedge, MPK,
+attention), W31 (three wedge, then attention), the same three with Canon-A short convolutions on every
+mixer input (M31c, MWMGc, W31c), and MSMG (MPK, attention over the last 32 tokens, MPK, attention). A6 and
+MGWG are the two-attention references. Arms that hold A6's recall go on to R1 (6 layers) and L1 language.
+
+StreamPack, BCIR's execution-plan artifact, today drives only the native GQA decoder trainer, not this
+mixer engine, so the decode costs below come from a reference timer: one FP32 decode step at 4K context on
+one thread with each arm's real shapes and random weights, run while training shared the host. Treat them
+as ratios between arms, not as a measured deployment speed.
+
+{lkv}
+{lkt}
+## Triad and Poisson-kernel attention, from the other platform's report (asked for 2026-12-26)
+
+Ported from the layer orders and formula in that platform's 2026-12-25 report (its code is not published):
+
+- A6WT, the Triad: MPK32, wedge, MPK32, attention at 4 layers; MPK32, wedge, attention, twice, at 6. Each
+  attention layer keeps one key-value group of 64, which is what that report's 2.06 MiB cache implies
+  (its text says 2 groups of 128, which would be 4 times the cache). Our wedge is our own global
+  Grassmann/Pluecker head (rank 22, 231 coordinates), not that report's version with offsets 1, 2, 4, 8.
+- A6WP: the Triad with Poisson-kernel attention in place of softmax. The new engine mixer (kind 8) puts
+  unit queries and keys on a ball of learned radius r = 0.99 sigmoid(theta) per head, weights each cached
+  token by (1 - r^2) / (1 + r^2 - 2 r cos)^2 and normalizes the row (our reading). It computes
+  (u_min / u)^2, so it takes no exp. The radius starts at 0.89 (our choice; the report gives none).
+  Gradients agree with central differences and runs match across thread counts.
+- A6P (A6 with Poisson attention) and B0P (B0 with every layer Poisson) test the kernel on its own.
+- The report's CSD semigroup arm is not ported: it scored 0.026 BPB behind the Triad there, and its gain
+  was word order in a one-attention arm, where our two-attention arms already score 100%.
+
+A Poisson training step costs about 1.6 times an A6 step here, because softmax attention runs on the
+engine's tuned AMX path and Poisson on a plain vector kernel.
+
+{dbt}
+The R0, R1 and L1 rows for these arms are in the A6 tables above.
+""")

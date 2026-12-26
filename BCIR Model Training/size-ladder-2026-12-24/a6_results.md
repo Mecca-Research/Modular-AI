@@ -1,4 +1,9 @@
 
+### R0
+
+| arm | lr | seeds | non-emb | final loss | kv1_T256 | kv2_T256 | kv4_T256 | mqar16_T256 | value_swap_T256 | query_change_T256 | ordered_T256 | passkey_T256 | kv1_T1024 | ordered_T1024 | passkey_T1024 | tok/s |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+
 ### R1
 
 | arm | lr | seeds | non-emb | final loss | kv1_T256 | kv2_T256 | kv4_T256 | mqar16_T256 | value_swap_T256 | query_change_T256 | ordered_T256 | passkey_T256 | kv1_T1024 | ordered_T1024 | passkey_T1024 | tok/s |
@@ -9,3 +14,7 @@
 
 | arm | lr | seeds | non-emb | dev BPB | test BPB | test BCIR docs | test GPT Data | tok/s | 4K state MiB |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| A6 | 0.001 | 101 | 4,418,020 | 1.4690 | 1.8982 | 1.9519 | 1.8921 | 8643 | 6.193 |
+| A6 | 0.002 | 101 | 4,418,020 | 1.4582 | 1.8936 | 1.9398 | 1.8884 | 8597 | 6.193 |
+| A6 | 0.004 | 101 | 4,418,020 | 1.4637 | 1.8985 | 1.9378 | 1.8940 | 8659 | 6.193 |
+| K1mh11h8 | 0.001 | 101 | 4,402,600 | 1.4697 | 1.9057 | 1.9544 | 1.9001 | 9297 | 6.1 |
