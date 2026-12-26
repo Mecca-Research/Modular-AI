@@ -107,15 +107,25 @@ if __name__ == "__main__":
         for arm in ("A6WT", "A6WP", "A6P", "B0P"):
             for seed in (101, 202, 303):
                 recall(arm, seed, 0.0005, "R0")
+        # Poisson attention learns ordering later than softmax at 5e-4 (two of three A6WP seeds had not
+        # by the end): try twice the rate at R0 and carry the better rate to R1 (ordering first, then kv1)
+        for seed in (101, 202, 303):
+            recall("A6WP", seed, 0.001, "R0")
+        def r0score(lr):
+            rs = [json.loads((OUT / "R0" / f"lr{lr}" / f"A6WP_s{s}.json").read_text()) for s in (101, 202, 303)]
+            return (min(r["eval"]["ordered_T256"]["acc"] for r in rs), sum(r["eval"]["kv1_T256"]["acc"] for r in rs))
+        lr_pk = 0.001 if r0score(0.001) > r0score(0.0005) else 0.0005
+        log(f"A6WP R1 rate {lr_pk}")
         for seed in (101, 202, 303):
             recall("A6", seed, 0.0005)
         chosen = {"L1/A6": sweep("A6", [0.001, 0.002])}
         for seed in (202, 303):  # A6's verdict first
             lm("A6", seed, chosen["L1/A6"])
         # the Triad and its Poisson twin at 4.4M: recall at R1, then language at L1
-        for arm in ("A6WT", "A6WP"):
-            for seed in (101, 202, 303):
-                recall(arm, seed, 0.0005)
+        for seed in (101, 202, 303):
+            recall("A6WT", seed, 0.0005)
+        for seed in (101, 202, 303):
+            recall("A6WP", seed, lr_pk)
         # second-lookup follow-up: the one-attention arms that held A6's recall at 0.8M, at 6 layers
         for arm in ("MWMG", "M31"):
             for seed in (101, 202, 303):
