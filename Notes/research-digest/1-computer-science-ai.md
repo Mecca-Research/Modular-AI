@@ -1,6 +1,6 @@
 # 1. Computer Science / AI (core realm): BCIR now, K_BCIR and the training line
 
-Part of the research digest, built 2026-12-16. See index.md. Precursors (Binary Mathematics, BDI, Chimera) are in 1b-bcir-precursors.md.
+Part of the research digest, built 2026-12-16. See README.md. Precursors (Binary Mathematics, BDI, Chimera) are in 1b-bcir-precursors.md.
 
 
 **Sources**

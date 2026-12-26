@@ -1,6 +1,6 @@
 # 5. Side work: geopolitics, infrastructure, history and fiction
 
-Part of the research digest, built 2026-12-16. See index.md.
+Part of the research digest, built 2026-12-16. See README.md.
 
 "conv-start" is the date encoded in the ChatGPT conversation ID (inferred). "Captured" is the archive date. Files marked new arrived on 2026-12-13. Framing is described, not judged.
 

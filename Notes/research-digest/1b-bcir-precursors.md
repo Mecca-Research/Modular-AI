@@ -1,6 +1,6 @@
 # 1b. Computer Science / AI: Binary Mathematics, BDI, Chimera and the earlier AI lineage (precursor timeline)
 
-Part of the research digest, built 2026-12-16. See index.md. You treat Binary Mathematics as part of BCIR, and BDI and Chimera as precursors kept for reference.
+Part of the research digest, built 2026-12-16. See README.md. You treat Binary Mathematics as part of BCIR, and BDI and Chimera as precursors kept for reference.
 
 Dating method: ChatGPT conversation IDs of the new format begin with a hex Unix timestamp, so the first 8 hex digits give the **conversation start date**. For example, `68e48bb6…` is 2025-10-07. Older UUID-style IDs (most 2024 custom-GPT chats) cannot be dated this way. For those I use in-text dates and git dates. The "captured" dates in gpt-data-files.csv are 2026 export dates, not conversation dates. A long thread can run weeks past its start date.
 

@@ -1,6 +1,6 @@
 # 4. Secondary: chip development (Dragon Egg and its successor) and materials for next-generation hardware
 
-Part of the research digest, built 2026-12-16. See index.md.
+Part of the research digest, built 2026-12-16. See README.md.
 
 Status per the user: secondary to BCIR, biology and UTC. Dates come from in-text dates, capture dates, or the conversation start date encoded in the ChatGPT conversation ID (marked "conv-start", inferred).
 

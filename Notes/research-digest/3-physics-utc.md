@@ -1,6 +1,6 @@
 # 3. Physics through UTC (core realm): state-space primitives, feedback loops, Axiom Mathematics, CMF and CUTCMF
 
-Part of the research digest, built 2026-12-16. See index.md.
+Part of the research digest, built 2026-12-16. See README.md.
 
 
 **Hierarchy, as the user set it (timeline note, Dec 2026):** the CURRENT layer is the latest work on state-space primitives and feedback-loop mechanisms. CUTCMF is SUPERSEDED. Axiom Mathematics is the evolution of the CMF work, and its modelling power is still used in the K_BCIR algorithm optimizations. CMF stands for **Complexity Modular Formula**, used about 550 times across the transcripts. CUTCMF stands for **Comprehensive Unifying Theory of Complexity Modular Formula** (2024 dump "UTC + CUTCMF", line 1280).

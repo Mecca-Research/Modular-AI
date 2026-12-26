@@ -1,6 +1,6 @@
 # 2. Biology (core realm): StemCellSimulator, indole scaffolds, bioactive nutrients, integrative neural enhancement
 
-Part of the research digest, built 2026-12-16. See index.md.
+Part of the research digest, built 2026-12-16. See README.md.
 
 Scope: the four lines the user named — (1) StemCellSimulator and its expansion to multi-order
 chemical reactions in integrated cellular pathway modelling, (2) indole ring research and
