@@ -22,6 +22,8 @@ a6t = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py"
 lkd = Path("/home/claude/ladder/lookup")
 lkt = subprocess.run([sys.executable, "/home/claude/ladder/scripts/aggregate.py", str(lkd)], capture_output=True,
                      text=True).stdout if lkd.exists() and any(lkd.glob("R*/lr*/*.json")) else "Queued.\n"
+tpp = Path("/home/claude/ladder/pub/triad_poisson_r0.md")
+tpv = tpp.read_text() if tpp.exists() else ""
 lkp = Path("/home/claude/ladder/pub/lookup_verdict.md")
 lkv = lkp.read_text() if lkp.exists() else ""
 import json as _json
@@ -172,6 +174,7 @@ Ported from the layer orders and formula in that platform's 2026-12-25 report (i
 A Poisson training step costs about 1.6 times an A6 step here, because softmax attention runs on the
 engine's tuned AMX path and Poisson on a plain vector kernel.
 
+{tpv}
 {dbt}
 The R0, R1 and L1 rows for these arms are in the A6 tables above.
 """)
