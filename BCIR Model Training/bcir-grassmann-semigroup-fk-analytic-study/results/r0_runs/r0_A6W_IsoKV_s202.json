@@ -1,0 +1,24 @@
+{
+  "track": "R0_recall",
+  "arm": "A6W_IsoKV", "seed": 202, "steps": 650, "tokens": 2662400,
+  "non_embed_params": 745286, "total_params": 810822, "ff": 320,
+  "state_4k_fp32_kib": 4112.68, "state_4k_f16_kib": 2064.68,
+  "peak_lr": 0.000500, "final_train_loss": 1.98200, "nan_inf": 0,
+  "train_sec": 280.88, "train_tok_s": 9478.9, "vmhwm_mib": 211.94,
+  "cached_decode_tok_s": {"fp32_T256": 3988.7, "f16c_T256": 3969.0, "f16c_T1024": 2336.0, "f16c_T4096": 613.4},
+  "eval_acc_pct": {
+    "kv1_T256": 70.31,
+    "kv2_T256": 37.50,
+    "kv4_T256": 16.41,
+    "mqar8_T256": 8.98,
+    "mqar16_T256": 5.57,
+    "value_swap_T256": 9.38,
+    "query_change_T256": 0.00,
+    "ordered_T256": 99.98,
+    "passkey_T256": 8.44,
+    "kv1_T1024": 12.50,
+    "kv4_T1024": 10.94,
+    "passkey_T1024": 3.75,
+    "ordered_T1024": 100.00
+  }
+}

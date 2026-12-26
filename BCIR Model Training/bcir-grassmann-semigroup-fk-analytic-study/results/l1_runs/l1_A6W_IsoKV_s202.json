@@ -1,0 +1,12 @@
+{
+  "track": "L1_real_lm", "optimizer": "F16C_AdamW", "batch": 8,
+  "arm": "A6W_IsoKV", "seed": 202, "steps": 300, "tokens": 614400,
+  "non_embed_params": 4401304, "total_params": 5449880, "ff": 672,
+  "state_4k_fp32_mib": 6.065, "state_4k_f16_mib": 3.065,
+  "peak_lr": 0.003500, "final_train_loss": 6.27674, "nan_inf": 0,
+  "train_sec": 321.06, "train_tok_s": 1913.7, "vmhwm_mib": 398.03,
+  "eval_bpb": {"dev": 2.84396, "test_bcir": 2.95278, "test_gpt": 2.43628, "extrap_4x_dev": 2.77586},
+  "eval_ce": {"dev": 6.39428, "test_bcir": 6.33764, "test_gpt": 6.12732, "extrap_4x_dev": 6.35848},
+  "cached_decode_tok_s": {"fp32_T256": 616.4, "f16c_T256": 606.7, "f16c_T1024": 490.9, "f16c_T4096": 186.9},
+  "loss_curve": [{"step": 1, "loss": 8.38238}, {"step": 25, "loss": 7.54560}, {"step": 50, "loss": 7.37971}, {"step": 75, "loss": 7.33880}, {"step": 100, "loss": 7.20021}, {"step": 125, "loss": 6.80726}, {"step": 150, "loss": 6.87819}, {"step": 175, "loss": 6.77672}, {"step": 200, "loss": 6.49273}, {"step": 225, "loss": 6.31146}, {"step": 250, "loss": 6.25886}, {"step": 275, "loss": 6.31324}, {"step": 300, "loss": 6.12717}]
+}

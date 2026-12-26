@@ -1,0 +1,38 @@
+{
+  "suite": "BCIR Advanced Mathematical Foundations M1..M5 (Haswell-EP C11+AVX2+FP64)",
+  "M1_c0_semigroup_trotter_kato": {
+    "spectral_radius": 0.9500, "lumer_phillips_mu2_csd": -0.051293,
+    "non_normal_peak_op_norm": 2051909775.1413, "non_normal_peak_t": 64,
+    "bcir_csd_peak_op_norm": 1.000000, "commutator_norm": 1.49731, "cayley_ortho_err": 9.639e-16,
+    "trotter_order_slopes": {"lie_trotter": 1.000, "strang": 2.000, "cayley_strang": 2.000},
+    "transient_curve": [{"t": 0, "non_normal_norm": 1.00000, "csd_norm": 1.000000, "lp_bound": 1.000000}, {"t": 1, "non_normal_norm": 2.70609, "csd_norm": 0.950000, "lp_bound": 0.950000}, {"t": 2, "non_normal_norm": 7.29880, "csd_norm": 0.902500, "lp_bound": 0.902500}, {"t": 4, "non_normal_norm": 52.25677, "csd_norm": 0.814506, "lp_bound": 0.814506}, {"t": 6, "non_normal_norm": 360.42929, "csd_norm": 0.735092, "lp_bound": 0.735092}, {"t": 8, "non_normal_norm": 2301.05716, "csd_norm": 0.663420, "lp_bound": 0.663420}, {"t": 12, "non_normal_norm": 53213.47707, "csd_norm": 0.540360, "lp_bound": 0.540360}, {"t": 16, "non_normal_norm": 504833.67660, "csd_norm": 0.440127, "lp_bound": 0.440127}, {"t": 20, "non_normal_norm": 2611148.37569, "csd_norm": 0.358486, "lp_bound": 0.358486}, {"t": 28, "non_normal_norm": 25392936.31665, "csd_norm": 0.237827, "lp_bound": 0.237827}, {"t": 36, "non_normal_norm": 117231876.40694, "csd_norm": 0.157779, "lp_bound": 0.157779}, {"t": 48, "non_normal_norm": 554607820.93776, "csd_norm": 0.085258, "lp_bound": 0.085258}, {"t": 64, "non_normal_norm": 2051909775.14133, "csd_norm": 0.037524, "lp_bound": 0.037524}],
+    "splitting_convergence": [{"n": 1, "lie_trotter_rel_err": 2.0024e-01, "strang_rel_err": 9.5890e-02, "cayley_strang_rel_err": 2.3224e-01}, {"n": 2, "lie_trotter_rel_err": 9.0507e-02, "strang_rel_err": 2.0560e-02, "cayley_strang_rel_err": 7.6789e-02}, {"n": 4, "lie_trotter_rel_err": 4.4467e-02, "strang_rel_err": 5.0038e-03, "cayley_strang_rel_err": 2.1037e-02}, {"n": 8, "lie_trotter_rel_err": 2.2148e-02, "strang_rel_err": 1.2432e-03, "cayley_strang_rel_err": 5.3918e-03}, {"n": 16, "lie_trotter_rel_err": 1.1065e-02, "strang_rel_err": 3.1031e-04, "cayley_strang_rel_err": 1.3566e-03}, {"n": 32, "lie_trotter_rel_err": 5.5316e-03, "strang_rel_err": 7.7549e-05, "cayley_strang_rel_err": 3.3968e-04}, {"n": 64, "lie_trotter_rel_err": 2.7658e-03, "strang_rel_err": 1.9385e-05, "cayley_strang_rel_err": 8.4955e-05}, {"n": 128, "lie_trotter_rel_err": 1.3829e-03, "strang_rel_err": 4.8462e-06, "cayley_strang_rel_err": 2.1241e-05}]
+  },
+  "M2_feynman_kac_and_sifk_theorem": {
+    "feynman_kac_riccati_exact": 0.46900552,
+    "feynman_kac_mc": [{"N": 1024, "estimate": 0.46354349, "abs_err": 5.4620e-03}, {"N": 4096, "estimate": 0.46921526, "abs_err": 2.0975e-04}, {"N": 16384, "estimate": 0.46790010, "abs_err": 1.1054e-03}, {"N": 65536, "estimate": 0.46948874, "abs_err": 4.8323e-04}],
+    "sifk_int4_gradient_theorem": {
+      "dim": 32, "q_step": 0.140, "sigma": 0.080, "trials": 32768,
+      "rel_bias": {"STE": 0.12096, "BEL_FK": 0.03329, "SIFK_Hybrid": 0.01337},
+      "trace_variance": {"STE": 0.02503, "BEL_FK": 233.93601, "SIFK_Hybrid": 26.62139},
+      "sifk_vs_bel_variance_reduction_x": 8.79,
+      "qat_300step_final_int4_loss": {"STE": 0.78942, "BEL_FK": 0.54669, "SIFK_Hybrid": 0.33971}
+    }
+  },
+  "M3_bsde_adjoint_filter_synth": {
+    "dim": 64, "kappa": 100.0, "steps": 400,
+    "final_loss": {"SGD_Mom": 1.440464, "AdamW": 0.886732, "Kalman_BSDE": 0.604077},
+    "auto_kalman_gain": {"clean_coords": 0.03583, "noisy_coords": 0.02767, "ratio": 1.29},
+    "curve": [{"step": 0, "sgd": 86.02351, "adamw": 86.02351, "bsde": 86.02351}, {"step": 20, "sgd": 11.90107, "adamw": 14.15749, "bsde": 18.83758}, {"step": 40, "sgd": 4.39049, "adamw": 2.04936, "bsde": 3.11744}, {"step": 60, "sgd": 2.61251, "adamw": 0.71081, "bsde": 0.98804}, {"step": 80, "sgd": 1.70464, "adamw": 0.43850, "bsde": 0.41900}, {"step": 100, "sgd": 2.01052, "adamw": 0.95806, "bsde": 0.48137}, {"step": 120, "sgd": 1.64498, "adamw": 0.86856, "bsde": 0.85042}, {"step": 140, "sgd": 1.65611, "adamw": 0.92805, "bsde": 0.75487}, {"step": 160, "sgd": 1.58986, "adamw": 0.94235, "bsde": 0.65671}, {"step": 180, "sgd": 1.13017, "adamw": 0.75945, "bsde": 0.56398}, {"step": 200, "sgd": 1.69642, "adamw": 1.12442, "bsde": 0.89941}, {"step": 220, "sgd": 1.70706, "adamw": 1.02802, "bsde": 0.61265}, {"step": 240, "sgd": 1.11256, "adamw": 0.78968, "bsde": 0.50365}, {"step": 260, "sgd": 1.22228, "adamw": 0.87903, "bsde": 0.74342}, {"step": 280, "sgd": 1.10620, "adamw": 0.74754, "bsde": 0.65023}, {"step": 300, "sgd": 0.68339, "adamw": 0.44441, "bsde": 0.48682}, {"step": 320, "sgd": 0.96112, "adamw": 0.77156, "bsde": 0.45853}, {"step": 340, "sgd": 1.12854, "adamw": 0.74069, "bsde": 0.44972}, {"step": 360, "sgd": 1.38229, "adamw": 0.83880, "bsde": 0.33246}, {"step": 380, "sgd": 0.86641, "adamw": 0.60240, "bsde": 0.48617}, {"step": 400, "sgd": 1.44046, "adamw": 0.88673, "bsde": 0.60408}]
+  },
+  "M4_cauchy_contour_and_nachbin": {
+    "quadrature_convergence": [{"M": 4, "inv_sqrt_naive_err": 3.7192e+00, "inv_sqrt_conformal_err": 6.1998e-02, "exp_rel_err": 2.9758e-01}, {"M": 8, "inv_sqrt_naive_err": 1.5991e+00, "inv_sqrt_conformal_err": 4.6766e-03, "exp_rel_err": 4.9637e-03}, {"M": 12, "inv_sqrt_naive_err": 9.2241e-01, "inv_sqrt_conformal_err": 3.7275e-04, "exp_rel_err": 3.2157e-04}, {"M": 16, "inv_sqrt_naive_err": 6.0023e-01, "inv_sqrt_conformal_err": 2.9123e-05, "exp_rel_err": 2.6024e-05}, {"M": 24, "inv_sqrt_naive_err": 3.0178e-01, "inv_sqrt_conformal_err": 6.8371e-08, "exp_rel_err": 1.7496e-07}, {"M": 32, "inv_sqrt_naive_err": 1.7019e-01, "inv_sqrt_conformal_err": 4.6942e-10, "exp_rel_err": 1.1851e-09}, {"M": 48, "inv_sqrt_naive_err": 6.2943e-02, "inv_sqrt_conformal_err": 9.2873e-15, "exp_rel_err": 5.3884e-14}],
+    "nachbin_verifier": [{"fn": "BCIR_CSD_exp", "tau_exact": 0.81394, "tau_estimated": 0.81394, "pole_radius_est": 7.4279, "max_envelope_ratio_at_r3": 0.99985}, {"fn": "Cosine_oscillator", "tau_exact": 1.50000, "tau_estimated": 1.50000, "pole_radius_est": 4.0306, "max_envelope_ratio_at_r3": 0.50006}, {"fn": "Unstable_exp_2.5", "tau_exact": 2.50000, "tau_estimated": 2.50000, "pole_radius_est": 2.4183, "max_envelope_ratio_at_r3": 1.00000}, {"fn": "Meromorphic_pole_R2", "tau_exact": -1.00000, "tau_estimated": 3.02293, "pole_radius_est": 2.0000, "max_envelope_ratio_at_r3": -1.00000}]
+  },
+  "M5_hartley_and_poisson_transforms": {
+    "poisson_semigroup_max_err": 2.0817e-17,
+    "poisson_hartley_diag_max_err": 6.8279e-15,
+    "transform_bench_ns": [{"N": 64, "fwht_ns": 451.3, "dht_ns": 426.7, "cfft_ns": 1217.8, "dht_vs_cfft_speedup": 2.854}, {"N": 128, "fwht_ns": 1207.4, "dht_ns": 983.1, "cfft_ns": 2648.5, "dht_vs_cfft_speedup": 2.694}, {"N": 256, "fwht_ns": 2854.4, "dht_ns": 2124.5, "cfft_ns": 5807.6, "dht_vs_cfft_speedup": 2.734}, {"N": 512, "fwht_ns": 6073.0, "dht_ns": 4694.6, "cfft_ns": 12621.6, "dht_vs_cfft_speedup": 2.689}],
+    "decode_scan_us": [{"T": 256, "softmax_gqa_us": 40.72, "poisson_gqa_us": 6.10, "poisson_speedup": 6.671}, {"T": 1024, "softmax_gqa_us": 163.00, "poisson_gqa_us": 28.16, "poisson_speedup": 5.788}, {"T": 4096, "softmax_gqa_us": 668.36, "poisson_gqa_us": 108.98, "poisson_speedup": 6.133}]
+  }
+}
