@@ -1,11 +1,11 @@
 {
   "study": "bcir-grassmann-semigroup-fk-analytic-study",
-  "file_count": 33,
+  "file_count": 34,
   "files": [
     {
       "path": "README.md",
-      "bytes": 8243,
-      "sha256": "2db908f16b90cd6bc531812fd48a6aaa280638ba6f3e2f22eb42cc70873f7e1b"
+      "bytes": 9143,
+      "sha256": "2c52de1e36bb5ca14579f8b1c6e823a6e2794152f45c63d51437ba6fb74cc37d"
     },
     {
       "path": "figures/fig1_grassmann_a6w_vs_a6_l1_r0.png",
@@ -29,8 +29,8 @@
     },
     {
       "path": "figures/fig5_hartley_poisson_and_q4_rotation.png",
-      "bytes": 303002,
-      "sha256": "3b186c10eaadea1d9557b0e7cfa16c1d8f024221e6bd7f703ed7394c541009bd"
+      "bytes": 348181,
+      "sha256": "a2de3eb9dad2e3ddde1f1c52e996f05b84e2fbdb7ac80dacda70b094da012a1c"
     },
     {
       "path": "figures/fig6_stage1_verify_and_4x_extrap.png",
@@ -123,6 +123,11 @@
       "sha256": "51cda131347235d09e27bb97eaa1a260fbff82e3ca6419786b02662a3bec3fd8"
     },
     {
+      "path": "results/stage0_m5_decode_scan_recheck.json",
+      "bytes": 1566,
+      "sha256": "fa682b111c77ebf34e835a06329c568d11f3cdcd87f0e44c66709ae7d5564a7e"
+    },
+    {
       "path": "results/stage0_math_foundations_m1_m5.json",
       "bytes": 7259,
       "sha256": "e98d46809240a9b0c322dbedba27bcd117ac8b04e978999e1c65bd6ce9d13508"
@@ -134,18 +139,18 @@
     },
     {
       "path": "results/stage3_q4_dht_vs_fwht.json",
-      "bytes": 2726,
-      "sha256": "448785c553f22ae97b6e8b8c285761aa81d59ea801bfbb5f8ac8f90b719cdc1b"
+      "bytes": 3460,
+      "sha256": "f04e662af979ebd0e429fb36728af7a55cf09808ce36a8f70c8c8038c0516383"
     },
     {
       "path": "src/bcir_adv_math_bench.c",
-      "bytes": 56108,
-      "sha256": "514862f6fb1384361e69bc11adc0231bfc4ce1f61a5c8c34a1d6573f1f19a24f"
+      "bytes": 56926,
+      "sha256": "9485d69c665936c5f352ccaea6dc059d8a6df7c4d8b1809970a3f26d26f088a6"
     },
     {
       "path": "src/bcir_adv_math_engine.c",
-      "bytes": 134062,
-      "sha256": "e83d4de77241b9e606ced9c2d2aca151e9e30b1d111fa2a231728f863c619353"
+      "bytes": 134712,
+      "sha256": "1fd166987f19e0f3c9c30e0408243f0074b4f567d01b941cc4aa45581b9ca4f0"
     },
     {
       "path": "src/bcir_adv_math_engine.h",
@@ -159,13 +164,13 @@
     },
     {
       "path": "src/stage3_q4_dht_vs_fwht.py",
-      "bytes": 20554,
-      "sha256": "379ede6a310c2e0f9ae464490482e5caf99db2659aac5a5d07440ab54444ec0b"
+      "bytes": 27071,
+      "sha256": "7afc0cbc3d6d67fd13d088a2468a2a204e1aaa7b0d58fe741e17096e9a1d5a69"
     },
     {
       "path": "src/stage4_figures_readme_manifest.py",
-      "bytes": 34036,
-      "sha256": "006d1e3a504d09b59f8a73190638b80665df3a6311f728791c4ba2b6c076ce7b"
+      "bytes": 37578,
+      "sha256": "4b9597a6bcbe2cc31c4bedcd854ed5dc4d303dc5d826fe4a516e34ce21670260"
     }
   ]
 }

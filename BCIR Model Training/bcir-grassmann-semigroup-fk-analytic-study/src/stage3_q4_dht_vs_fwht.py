@@ -10,12 +10,25 @@ BPE-4096 UTF-8 BPB under:
   - Q4_Plain (4-bit per-channel uniform affine, unrotated)
   - Q4_FWHT (4-bit Walsh-Hadamard rotation)
   - Q4_DHT (4-bit Real-to-Real Involutory Discrete Hartley Transform rotation)
-  - Q4_DHT_Sink4_Win64 (4-bit Hartley cold KV + FP16 4 sinks + 64-token hot window)
+  - Q2_DHT_Sink4_Win64 (2-bit Hartley cold KV + FP16 4 sinks + 64-token hot window,
+    applied per query position: for query i, key/value j is read as FP16 when j < 4
+    or i - j < 64, and as Q2-DHT otherwise, exactly as an online cache would hold it)
+
+Before any quantization comparison, every target's Python FP32 evaluator is checked
+against the C11 engine's own 64-window dev BPB (recorded by the training run); the
+measured values are written to the output JSON and the run aborts if any differs by
+more than --parity-tol.
+
+Paths default to this script's own checkout (results/ next to src/); the checkpoint
+and corpus work directories are given with --kv-work / --adv-work (or the
+BCIR_KV_WORK / BCIR_ADV_WORK environment variables).
 """
 from __future__ import annotations
 
+import argparse
 import ctypes
 import json
+import os
 import math
 import struct
 from pathlib import Path
@@ -23,18 +36,21 @@ from typing import Any
 
 import numpy as np
 
-MODAI_ROOT = Path("/home/antigravity/Mecca-Research/Modular-AI")
-STUDY_DIR = MODAI_ROOT / "BCIR Model Training" / "bcir-grassmann-semigroup-fk-analytic-study"
+STUDY_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = STUDY_DIR / "results"
-KV_WORK = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/kv_study_work")
-ADV_WORK = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/adv_math_work")
-CORPUS_DIR = KV_WORK / "data" / "corpus"
+# Work directories holding the trained .kvckpt checkpoints and BPE-4096 corpus shards
+# (not committed). Override with --kv-work / --adv-work or these environment variables.
+KV_WORK = Path(os.environ.get("BCIR_KV_WORK", str(STUDY_DIR / "work" / "kv_study_work")))
+ADV_WORK = Path(os.environ.get("BCIR_ADV_WORK", str(STUDY_DIR / "work" / "adv_math_work")))
+
+SINK_TOKENS = 4
+HOT_WINDOW = 64
 
 # Optional BCIR Haswell AVX2+FMA assembly GEMM accelerator
 _BCIR_LIB = None
 _BCIR_POOL = None
 _BCIR_POOL_BUF = None
-_SO_PATH = KV_WORK / "bin" / "libbcir_asm_avx2.so"
+_SO_PATH = Path(os.environ.get("BCIR_ASM_SO", str(KV_WORK / "bin" / "libbcir_asm_avx2.so")))
 if _SO_PATH.exists():
     _BCIR_LIB = ctypes.CDLL(str(_SO_PATH))
     _BCIR_LIB.bcir_tensor_pool_size.argtypes = [ctypes.c_uint]
@@ -246,17 +262,9 @@ def quant_kv_matrix(x: np.ndarray, mode: str) -> np.ndarray:
     bits = 2 if mode.startswith("Q2_") else 4
     qmax = float((1 << bits) - 1)
     if mode.endswith("_Sink4_Win64"):
-        y = x.astype(np.float16).astype(np.float32)
-        if T > 68:
-            cold = x[4:T - 64]
-            H = dht_matrix(D)
-            rot = cold @ H
-            mn = rot.min(axis=-1, keepdims=True)
-            mx = rot.max(axis=-1, keepdims=True)
-            sc = np.maximum((mx - mn) / qmax, 1e-8)
-            q = np.clip(np.round((rot - mn) / sc), 0.0, qmax)
-            y[4:T - 64] = ((mn + q * sc).astype(np.float32)) @ H
-        return y
+        raise ValueError(
+            f"{mode} depends on the query position; use split_hot_cold() and "
+            "hot_window_mask() instead of a single per-matrix representation")
     H = None
     if "_FWHT" in mode:
         H = fwht_matrix(D)
@@ -271,11 +279,35 @@ def quant_kv_matrix(x: np.ndarray, mode: str) -> np.ndarray:
     return (rec @ H) if H is not None else rec
 
 
+def hot_window_mask(T: int) -> np.ndarray:
+    """[T, T] bool: True where query i reads key/value j at full (FP16) precision.
+
+    An online sink + sliding-window cache keeps the first SINK_TOKENS tokens and the
+    HOT_WINDOW most recent tokens (i - j < HOT_WINDOW) in FP16; older tokens have aged
+    out into the quantized cold store. Entries with j > i are masked causally anyway.
+    """
+    i = np.arange(T)[:, None]
+    j = np.arange(T)[None, :]
+    return (j < SINK_TOKENS) | ((i - j) < HOT_WINDOW)
+
+
+def split_hot_cold(x: np.ndarray, kv_mode: str) -> tuple[np.ndarray, np.ndarray]:
+    """For a *_Sink4_Win64 mode, the FP16 (hot) and quantized (cold) form of every token.
+
+    Quantization is per token, so each token's cold form does not depend on any other
+    token; which form a query reads is decided per (query, key) by hot_window_mask().
+    """
+    base = kv_mode[: -len("_Sink4_Win64")]
+    return quant_kv_matrix(x, "FP16"), quant_kv_matrix(x, base)
+
+
 def forward_one_window(ck: AdvKVCheckpoint, in_ids: np.ndarray, kv_mode: str) -> np.ndarray:
     T = len(in_ids)
     d, H, HKV, hd = ck.d, ck.heads, ck.kv_heads, ck.hd
     x = ck.emb[in_ids].copy()
     mask_triu = np.triu(np.ones((T, T), dtype=bool), k=1)
+    windowed = kv_mode.endswith("_Sink4_Win64")
+    hot = hot_window_mask(T) if windowed else None
 
     for w in ck.layer_w:
         xn = rmsnorm(x, w["norm1"], ck.rms_eps)
@@ -284,21 +316,36 @@ def forward_one_window(ck: AdvKVCheckpoint, in_ids: np.ndarray, kv_mode: str) ->
             q = rope_apply_np(mm_nt(xn, w["wq"]).reshape(T, H, hd), ck.rope_base)
             k = rope_apply_np(mm_nt(xn, w["wk"]).reshape(T, HKV, hd), ck.rope_base)
             v = mm_nt(xn, w["wv"]).reshape(T, HKV, hd)
-            for g in range(HKV):
-                k[:, g, :] = quant_kv_matrix(k[:, g, :], kv_mode)
-                v[:, g, :] = quant_kv_matrix(v[:, g, :], kv_mode)
+            if windowed:
+                k_hot, k_cold = np.empty_like(k), np.empty_like(k)
+                v_hot, v_cold = np.empty_like(v), np.empty_like(v)
+                for g in range(HKV):
+                    k_hot[:, g, :], k_cold[:, g, :] = split_hot_cold(k[:, g, :], kv_mode)
+                    v_hot[:, g, :], v_cold[:, g, :] = split_hot_cold(v[:, g, :], kv_mode)
+            else:
+                for g in range(HKV):
+                    k[:, g, :] = quant_kv_matrix(k[:, g, :], kv_mode)
+                    v[:, g, :] = quant_kv_matrix(v[:, g, :], kv_mode)
             grp = H // HKV
             ctx = np.empty((T, H, hd), dtype=np.float32)
             inv_s = 1.0 / math.sqrt(hd)
             for h in range(H):
                 g = h // grp
-                sc = (q[:, h, :] @ k[:, g, :].T) * inv_s
+                if windowed:
+                    sc = np.where(hot, q[:, h, :] @ k_hot[:, g, :].T,
+                                  q[:, h, :] @ k_cold[:, g, :].T) * inv_s
+                else:
+                    sc = (q[:, h, :] @ k[:, g, :].T) * inv_s
                 sc[mask_triu] = -1e30
                 sc -= sc.max(axis=-1, keepdims=True)
                 pr = np.exp(sc)
                 pr[mask_triu] = 0.0
                 pr /= pr.sum(axis=-1, keepdims=True)
-                ctx[:, h, :] = pr @ v[:, g, :]
+                if windowed:
+                    ctx[:, h, :] = (np.where(hot, pr, 0.0) @ v_hot[:, g, :]
+                                    + np.where(hot, 0.0, pr) @ v_cold[:, g, :])
+                else:
+                    ctx[:, h, :] = pr @ v[:, g, :]
             out = mm_nt(ctx.reshape(T, d), w["wo"])
         elif mix == KV_MIX_POISSON_GQA:
             q = rope_apply_np(mm_nt(xn, w["wq"]).reshape(T, H, hd), ck.rope_base)
@@ -306,21 +353,35 @@ def forward_one_window(ck: AdvKVCheckpoint, in_ids: np.ndarray, kv_mode: str) ->
             v = mm_nt(xn, w["wv"]).reshape(T, HKV, hd)
             q = (q / np.sqrt(np.sum(q.astype(np.float64) ** 2, axis=-1, keepdims=True) + 1e-6)).astype(np.float32)
             k = (k / np.sqrt(np.sum(k.astype(np.float64) ** 2, axis=-1, keepdims=True) + 1e-6)).astype(np.float32)
-            for g in range(HKV):
-                k[:, g, :] = quant_kv_matrix(k[:, g, :], kv_mode)
-                v[:, g, :] = quant_kv_matrix(v[:, g, :], kv_mode)
+            if windowed:
+                k_hot, k_cold = np.empty_like(k), np.empty_like(k)
+                v_hot, v_cold = np.empty_like(v), np.empty_like(v)
+                for g in range(HKV):
+                    k_hot[:, g, :], k_cold[:, g, :] = split_hot_cold(k[:, g, :], kv_mode)
+                    v_hot[:, g, :], v_cold[:, g, :] = split_hot_cold(v[:, g, :], kv_mode)
+            else:
+                for g in range(HKV):
+                    k[:, g, :] = quant_kv_matrix(k[:, g, :], kv_mode)
+                    v[:, g, :] = quant_kv_matrix(v[:, g, :], kv_mode)
             grp = H // HKV
             ctx = np.empty((T, H, hd), dtype=np.float32)
             for h in range(H):
                 g = h // grp
                 rh = float(0.05 + 0.935 * sigmoid_np(np.array(w["poisson_rho"][h], dtype=np.float64)))
-                c_mat = q[:, h, :] @ k[:, g, :].T
+                if windowed:
+                    c_mat = np.where(hot, q[:, h, :] @ k_hot[:, g, :].T, q[:, h, :] @ k_cold[:, g, :].T)
+                else:
+                    c_mat = q[:, h, :] @ k[:, g, :].T
                 den = np.maximum((1.0 + rh * rh) - (2.0 * rh) * c_mat, 1e-6)
                 s = ((1.0 - rh) ** 2) / den
                 u = (s * s) * (s * s)
                 u[mask_triu] = 0.0
                 pr = (u / u.sum(axis=-1, keepdims=True)).astype(np.float32)
-                ctx[:, h, :] = pr @ v[:, g, :]
+                if windowed:
+                    ctx[:, h, :] = (np.where(hot, pr, 0.0) @ v_hot[:, g, :]
+                                    + np.where(hot, 0.0, pr) @ v_cold[:, g, :])
+                else:
+                    ctx[:, h, :] = pr @ v[:, g, :]
             out = mm_nt(ctx.reshape(T, d), w["wo"])
         elif mix == KV_MIX_MPK32:
             S = ck.mpk_slots
@@ -408,39 +469,102 @@ def eval_bpb(ck: AdvKVCheckpoint, dev_toks: np.ndarray, tok_blens: np.ndarray,
     return (sum_nll / math.log(2.0)) / sum_bytes
 
 
+def c11_ref_dev_bpb(name: str, ref_json: Path | None) -> float:
+    """The C11 engine's own 64-window dev BPB for a checkpoint, from its training record."""
+    if ref_json is not None:
+        rec = json.loads(ref_json.read_text(encoding="utf-8"))
+        rec = rec.get("l1", {}).get(name, rec)
+        return float(rec["eval_bpb"]["dev"])
+    base = json.loads((RES_DIR / "baseline_pr257_paired.json").read_text(encoding="utf-8"))
+    if name in base.get("l1", {}):
+        return float(base["l1"][name]["eval_bpb"]["dev"])
+    rec = json.loads((RES_DIR / "l1_runs" / f"l1_{name}.json").read_text(encoding="utf-8"))
+    return float(rec["eval_bpb"]["dev"])
+
+
+def parse_args() -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--kv-work", type=Path, default=None, help="PR #257 work dir (ckpts/, data/corpus/)")
+    ap.add_argument("--adv-work", type=Path, default=None, help="this study's work dir (ckpts/)")
+    ap.add_argument("--corpus-dir", type=Path, default=None, help="default: KV_WORK/data/corpus")
+    ap.add_argument("--out", type=Path, default=RES_DIR / "stage3_q4_dht_vs_fwht.json")
+    ap.add_argument("--target", nargs=3, action="append", metavar=("NAME", "CKPT", "REF_JSON"),
+                    help="evaluate this checkpoint instead of the default four; REF_JSON holds "
+                         "the C11 run record whose eval_bpb.dev is the parity reference")
+    ap.add_argument("--n-windows", type=int, default=16)
+    ap.add_argument("--parity-windows", type=int, default=64)
+    ap.add_argument("--parity-tol", type=float, default=1e-4)
+    return ap.parse_args()
+
+
 def main() -> None:
-    dev_toks = np.fromfile(CORPUS_DIR / "dev.bin", dtype=np.uint16)
-    tok_blens = np.fromfile(CORPUS_DIR / "tok_byte_lens.u8", dtype=np.uint8)
+    args = parse_args()
+    kv_work = args.kv_work or KV_WORK
+    adv_work = args.adv_work or ADV_WORK
+    corpus_dir = args.corpus_dir or (kv_work / "data" / "corpus")
+    dev_toks = np.fromfile(corpus_dir / "dev.bin", dtype=np.uint16)
+    tok_blens = np.fromfile(corpus_dir / "tok_byte_lens.u8", dtype=np.uint8)
     modes = [
         "FP32", "Q4_Plain", "Q4_FWHT", "Q4_DHT",
         "Q2_Plain", "Q2_FWHT", "Q2_DHT", "Q2_DHT_Sink4_Win64",
     ]
 
-    targets = [
-        ("A1_GQA_B0_s101",          KV_WORK / "ckpts" / "l1_A1_GQA_B0_s101.kvckpt"),
-        ("A6_MPK32_WideGQA_s101",   KV_WORK / "ckpts" / "l1_A6_MPK32_WideGQA_s101.kvckpt"),
-        ("A6W_Triad_s101",          ADV_WORK / "ckpts" / "l1_A6W_Triad_s101.kvckpt"),
-        ("A6W_Poisson_Kernel_s101", ADV_WORK / "ckpts" / "l1_A6W_Poisson_Kernel_s101.kvckpt"),
-    ]
+    if args.target:
+        targets = [(n, Path(c), Path(r)) for n, c, r in args.target]
+    else:
+        targets = [
+            ("A1_GQA_B0_s101",          kv_work / "ckpts" / "l1_A1_GQA_B0_s101.kvckpt", None),
+            ("A6_MPK32_WideGQA_s101",   kv_work / "ckpts" / "l1_A6_MPK32_WideGQA_s101.kvckpt", None),
+            ("A6W_Triad_s101",          adv_work / "ckpts" / "l1_A6W_Triad_s101.kvckpt", None),
+            ("A6W_Poisson_Kernel_s101", adv_work / "ckpts" / "l1_A6W_Poisson_Kernel_s101.kvckpt", None),
+        ]
+    T = 256
     out: dict[str, Any] = {
         "granularity": "causal_per_token_online",
-        "n_windows": 16,
-        "T": 256,
-        "parity_check_a1_64w_bpb": 2.78621,
+        "hot_window_policy": {
+            "applies_to": "Q2_DHT_Sink4_Win64",
+            "sink_tokens": SINK_TOKENS,
+            "hot_window": HOT_WINDOW,
+            "rule": "per query position i: key/value j is FP16 if j < sink_tokens or i - j < hot_window, else Q2-DHT",
+        },
+        "n_windows": args.n_windows,
+        "T": T,
+        "fp32_parity_vs_c11": {"n_windows": args.parity_windows, "tol_bpb": args.parity_tol, "models": {}},
         "modes": modes,
         "models": {},
     }
-    for name, cpath in targets:
+    loaded: list[tuple[str, Path, AdvKVCheckpoint]] = []
+    # 1. FP32 parity against the C11 engine, for every target, before any quantization run.
+    for name, cpath, ref_json in targets:
         if not cpath.exists():
             print(f"[SKIP] missing {cpath}")
             continue
         ck = AdvKVCheckpoint(cpath)
+        ref = c11_ref_dev_bpb(name, ref_json)
+        py = eval_bpb(ck, dev_toks, tok_blens, "FP32", n_windows=args.parity_windows, T=T)
+        diff = abs(py - ref)
+        ok = diff <= args.parity_tol
+        out["fp32_parity_vs_c11"]["models"][name] = {
+            "python_fp32_dev_bpb": round(py, 6),
+            "c11_dev_bpb": ref,
+            "abs_diff": float(f"{diff:.3e}"),
+            "pass": bool(ok),
+        }
+        print(f"  [PARITY {name:<24}] python={py:.6f} c11={ref:.6f} |diff|={diff:.2e} -> {'PASS' if ok else 'FAIL'}")
+        if not ok:
+            raise SystemExit(f"FP32 parity failed for {name}: |{py:.6f} - {ref:.6f}| = {diff:.2e} > {args.parity_tol:g}")
+        loaded.append((name, cpath, ck))
+    if not loaded:
+        raise SystemExit("no checkpoints found; pass --kv-work/--adv-work or --target")
+
+    # 2. Quantization / rotation comparisons.
+    for name, cpath, ck in loaded:
         row: dict[str, Any] = {"ckpt": cpath.name, "bpb": {}, "delta_bpb_vs_fp32": {}}
-        fp32_bpb = eval_bpb(ck, dev_toks, tok_blens, "FP32", n_windows=16, T=256)
+        fp32_bpb = eval_bpb(ck, dev_toks, tok_blens, "FP32", n_windows=args.n_windows, T=T)
         row["bpb"]["FP32"] = round(fp32_bpb, 6)
         row["delta_bpb_vs_fp32"]["FP32"] = 0.0
         for m in modes[1:]:
-            b = eval_bpb(ck, dev_toks, tok_blens, m, n_windows=16, T=256)
+            b = eval_bpb(ck, dev_toks, tok_blens, m, n_windows=args.n_windows, T=T)
             row["bpb"][m] = round(b, 6)
             row["delta_bpb_vs_fp32"][m] = round(b - fp32_bpb, 6)
         out["models"][name] = row
@@ -449,9 +573,9 @@ def main() -> None:
               f"Q4: Plain={d['Q4_Plain']:+.4f} FWHT={d['Q4_FWHT']:+.4f} DHT={d['Q4_DHT']:+.4f} | "
               f"Q2: Plain={d['Q2_Plain']:+.4f} FWHT={d['Q2_FWHT']:+.4f} DHT={d['Q2_DHT']:+.4f} DHT_SW={d['Q2_DHT_Sink4_Win64']:+.4f}")
 
-    out_path = RES_DIR / "stage3_q4_dht_vs_fwht.json"
-    out_path.write_text(json.dumps(out, indent=2) + "\n")
-    print(f"Wrote {out_path}")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(out, indent=2) + "\n")
+    print(f"Wrote {args.out}")
 
 
 if __name__ == "__main__":

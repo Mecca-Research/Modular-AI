@@ -15,10 +15,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-STUDY_DIR = Path("/home/antigravity/Mecca-Research/Modular-AI/BCIR Model Training/bcir-grassmann-semigroup-fk-analytic-study")
+# Resolve the study directory from this checked-out script (src/ sits inside it), so the
+# archive regenerates from any checkout. Override with --study-dir.
+STUDY_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = STUDY_DIR / "results"
 FIG_DIR = STUDY_DIR / "figures"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def set_study_dir(path: Path) -> None:
+    global STUDY_DIR, RES_DIR, FIG_DIR
+    STUDY_DIR = path.resolve()
+    RES_DIR = STUDY_DIR / "results"
+    FIG_DIR = STUDY_DIR / "figures"
 
 plt.rcParams.update({
     "font.size": 9.5,
@@ -73,6 +81,8 @@ def collect_data() -> dict[str, Any]:
     s1 = load_json(RES_DIR / "stage1_verify_gate.json")
     base = load_json(RES_DIR / "baseline_pr257_paired.json")
     s3 = load_json(RES_DIR / "stage3_q4_dht_vs_fwht.json")
+    recheck_p = RES_DIR / "stage0_m5_decode_scan_recheck.json"
+    m5_recheck = load_json(recheck_p) if recheck_p.exists() else None
 
     r0_by_arm: dict[str, list[dict[str, Any]]] = {}
     for k, v in base["r0"].items():
@@ -94,7 +104,7 @@ def collect_data() -> dict[str, Any]:
 
     r0_agg = {arm: agg_runs(rs) for arm, rs in r0_by_arm.items()}
     l1_agg = {arm: agg_runs(rs) for arm, rs in l1_by_arm.items()}
-    return {"s0": s0, "s1": s1, "s3": s3, "r0": r0_agg, "l1": l1_agg, "b4": b4_runs}
+    return {"s0": s0, "s1": s1, "s3": s3, "r0": r0_agg, "l1": l1_agg, "b4": b4_runs, "m5_recheck": m5_recheck}
 
 
 def make_fig1(data: dict[str, Any]) -> None:
@@ -306,6 +316,19 @@ def make_fig4(data: dict[str, Any]) -> None:
     plt.close(fig)
 
 
+def decode_scan_rows(data: dict[str, Any]) -> tuple[list[dict[str, Any]], bool]:
+    """Decode-scan rows for the README/figure: the post-sink-fix re-measurement when present."""
+    rc = data.get("m5_recheck")
+    if rc is not None:
+        return rc["post_fix"], True
+    return data["s0"]["M5_hartley_and_poisson_transforms"]["decode_scan_us"], False
+
+
+def sink_window_is_prefix(s3: dict[str, Any]) -> bool:
+    pol = s3.get("hot_window_policy", {})
+    return str(pol.get("status", "")).startswith("superseded")
+
+
 def make_fig5(data: dict[str, Any]) -> None:
     m5 = data["s0"]["M5_hartley_and_poisson_transforms"]
     s3 = data["s3"]
@@ -325,19 +348,20 @@ def make_fig5(data: dict[str, Any]) -> None:
     ax1.legend(loc="upper left", framealpha=0.92)
 
     # (b) Zero-expf Poisson vs Softmax Inner Decode Scan
-    ds = m5["decode_scan_us"]
+    ds, rechecked = decode_scan_rows(data)
     ts = [f"T={r['T']}" for r in ds]
     x2 = np.arange(len(ts))
     w2 = 0.34
     b_s = ax2.bar(x2 - w2 / 2, [r["softmax_gqa_us"] for r in ds], width=w2, color="#2563EB", edgecolor="black", label="Online Softmax-GQA")
     b_p = ax2.bar(x2 + w2 / 2, [r["poisson_gqa_us"] for r in ds], width=w2, color="#0891B2", edgecolor="black", label="Zero-expf Poisson-GQA")
     for i, r in enumerate(ds):
-        ax2.text(i, max(r["softmax_gqa_us"], r["poisson_gqa_us"]) + 18,
+        ax2.text(i, max(r["softmax_gqa_us"], r["poisson_gqa_us"]) * 1.03,
                  f"{r['poisson_speedup']:.2f}x", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#0E7490")
     ax2.set_xticks(x2); ax2.set_xticklabels(ts)
     ax2.set_ylabel("Decode Attention Scan Latency (us / token)")
     ax2.set_ylim(0, max(r["softmax_gqa_us"] for r in ds) * 1.18)
-    ax2.set_title("(b) Haswell-EP 4K Scan: Poisson vs Softmax")
+    ax2.set_title("(b) Decode Scan: Poisson vs Softmax (all outputs consumed)" if rechecked
+                  else "(b) Haswell-EP 4K Scan: Poisson vs Softmax")
     ax2.legend(loc="upper left", framealpha=0.92)
 
     # (c) Stage 3 Real Trained Checkpoint Causal Per-Token Q2 Rotation (Plain vs FWHT vs Hartley DHT)
@@ -345,7 +369,9 @@ def make_fig5(data: dict[str, Any]) -> None:
     m_names = list(models.keys())
     modes = ["Q2_Plain", "Q2_FWHT", "Q2_DHT", "Q2_DHT_Sink4_Win64"]
     m_cols = {"Q2_Plain": "#DC2626", "Q2_FWHT": "#2563EB", "Q2_DHT": "#059669", "Q2_DHT_Sink4_Win64": "#7C3AED"}
-    m_lbls = {"Q2_Plain": "Q2 Plain", "Q2_FWHT": "Q2 FWHT", "Q2_DHT": "Q2 Hartley DHT", "Q2_DHT_Sink4_Win64": "Q2 DHT+Sink4/W64"}
+    m_lbls = {"Q2_Plain": "Q2 Plain", "Q2_FWHT": "Q2 FWHT", "Q2_DHT": "Q2 Hartley DHT",
+              "Q2_DHT_Sink4_Win64": ("Q2 DHT+Sink4/W64 (static, pre-fix)" if sink_window_is_prefix(s3)
+                                     else "Q2 DHT+Sink4/W64")}
     x3 = np.arange(len(m_names))
     w3 = 0.19
     for mi, md in enumerate(modes):
@@ -537,13 +563,28 @@ def build_readme(data: dict[str, Any]) -> str:
 
     lines.append("### 3.4 `M5` & Stage 3: Real-to-Real Hartley Transform (`DHT`), Poisson Semigroup & Causal Per-Token Q4/Q2 Rotation")
     tb256 = [r for r in m5["transform_bench_ns"] if r["N"] == 256][0]
-    ds4k = [r for r in m5["decode_scan_us"] if r["T"] == 4096][0]
+    ds_rows, rechecked = decode_scan_rows(data)
+    ds4k = [r for r in ds_rows if r["T"] == 4096][0]
     lines.append(f"- **Haswell-EP `N=256` Transform Speed:** `DHT = {tb256['dht_ns']:.0f} ns` vs `FWHT = {tb256['fwht_ns']:.0f} ns` vs `Complex FFT = {tb256['cfft_ns']:.0f} ns` (**`{tb256['dht_vs_cfft_speedup']:.2f}x` faster than Complex FFT**).")
     lines.append(f"- **Exact Poisson Semigroup & Hartley Diagonalization (`N=128`, FP64):** `||P_{{r1}}*P_{{r2}} - P_{{r1*r2}}||_inf = {m5['poisson_semigroup_max_err']:.2e}`, Hartley diagonalization error `{m5['poisson_hartley_diag_max_err']:.2e}`.")
-    lines.append(f"- **Isolated 4K Decode Inner Scan:** `Softmax-GQA = {ds4k['softmax_gqa_us']:.1f} us` vs **Zero-`expf` Poisson-GQA = `{ds4k['poisson_gqa_us']:.1f} us`** (**`{ds4k['poisson_speedup']:.2f}x` faster**).")
-    lines.append(f"- **Stage 3 Causal Online Per-Token KV Rotation** (64-window FP32 parity vs C11 verified at `{s3['parity_check_a1_64w_bpb']:.5f}` vs `2.78620`, `1e-5` BPB):")
+    if rechecked:
+        rc = data["m5_recheck"]
+        pre4k = [r for r in rc["pre_fix"] if r["T"] == 4096][0]
+        orig4k = [r for r in m5["decode_scan_us"] if r["T"] == 4096][0]
+        lines.append(f"- **Isolated 4K Decode Inner Scan (re-measured with every head and channel consumed):** `Softmax-GQA = {ds4k['softmax_gqa_us']:.1f} us` vs **Zero-`expf` Poisson-GQA = `{ds4k['poisson_gqa_us']:.1f} us`** (**`{ds4k['poisson_speedup']:.2f}x` faster**), on {rc['host']['cpu']} ({rc['statistic']}).")
+        lines.append(f"  - The original Haswell-EP run reported `{orig4k['poisson_speedup']:.2f}x` (`{orig4k['softmax_gqa_us']:.1f}` vs `{orig4k['poisson_gqa_us']:.1f} us`), but its benchmark only consumed `acc[0][0]`, so most of the Poisson loop could be optimized away; the same pre-fix build on the re-measurement host gives `{pre4k['poisson_speedup']:.2f}x`. See `results/stage0_m5_decode_scan_recheck.json`.")
+    else:
+        lines.append(f"- **Isolated 4K Decode Inner Scan:** `Softmax-GQA = {ds4k['softmax_gqa_us']:.1f} us` vs **Zero-`expf` Poisson-GQA = `{ds4k['poisson_gqa_us']:.1f} us`** (**`{ds4k['poisson_speedup']:.2f}x` faster**).")
+    par = s3.get("fp32_parity_vs_c11", {})
+    if par.get("models"):
+        worst = max(v["abs_diff"] for v in par["models"].values())
+        lines.append(f"- **Stage 3 Causal Online Per-Token KV Rotation** ({par['n_windows']}-window FP32 parity vs C11 measured for all {len(par['models'])} checkpoints, max abs diff `{worst:.1e}` BPB, tolerance `{par['tol_bpb']:g}`):")
+    else:
+        lines.append("- **Stage 3 Causal Online Per-Token KV Rotation** (FP32 parity vs the C11 engine **not yet measured**: the committed results come from a script that recorded a fixed value; rerun `src/stage3_q4_dht_vs_fwht.py`, which now measures and enforces it):")
+    prefix_sw = sink_window_is_prefix(s3)
+    sw_hdr = "ΔQ2 DHT+Sink4/W64 (static, pre-fix)" if prefix_sw else "ΔQ2 DHT+Sink4/W64"
     lines.append("")
-    lines.append("| Real Trained Checkpoint | FP32 BPB | ΔQ4 Plain | ΔQ4 FWHT | ΔQ4 DHT | ΔQ2 Plain | ΔQ2 FWHT | ΔQ2 Hartley DHT | ΔQ2 DHT+Sink4/W64 |")
+    lines.append(f"| Real Trained Checkpoint | FP32 BPB | ΔQ4 Plain | ΔQ4 FWHT | ΔQ4 DHT | ΔQ2 Plain | ΔQ2 FWHT | ΔQ2 Hartley DHT | {sw_hdr} |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for mname, row in s3["models"].items():
         d = row["delta_bpb_vs_fp32"]
@@ -551,6 +592,9 @@ def build_readme(data: dict[str, Any]) -> str:
             f"| `{mname}` | {row['bpb']['FP32']:.4f} | {d['Q4_Plain']:+.4f} | {d['Q4_FWHT']:+.4f} | {d['Q4_DHT']:+.4f} | "
             f"{d['Q2_Plain']:+.4f} | {d['Q2_FWHT']:+.4f} | **{d['Q2_DHT']:+.4f}** | **{d['Q2_DHT_Sink4_Win64']:+.4f}** |"
         )
+    lines.append("")
+    if prefix_sw:
+        lines.append("The `Sink4/W64` column was measured with a static end-of-window partition (tokens 4 to T-65 read as Q2 by every query, including queries for which they are still inside the 64-token hot window), not the online per-query policy; the script now applies the window per query position, and this column should be replaced by a rerun on the study checkpoints.")
     lines.append("")
     lines.append("![Hartley DHT, Zero-expf Poisson Scan, and Stage 3 Real Checkpoint Q2 Rotation](figures/fig5_hartley_poisson_and_q4_rotation.png)")
     return "\n".join(lines) + "\n"
@@ -587,6 +631,14 @@ def write_manifest() -> str:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description="Regenerate figures, README.md and MANIFEST.json")
+    ap.add_argument("--study-dir", type=Path, default=None,
+                    help="study directory (default: the directory containing this script's src/)")
+    args = ap.parse_args()
+    if args.study_dir is not None:
+        set_study_dir(args.study_dir)
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     data = collect_data()
     make_fig1(data)
     make_fig2(data)

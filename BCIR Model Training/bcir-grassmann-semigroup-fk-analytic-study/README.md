@@ -85,14 +85,17 @@
 ### 3.4 `M5` & Stage 3: Real-to-Real Hartley Transform (`DHT`), Poisson Semigroup & Causal Per-Token Q4/Q2 Rotation
 - **Haswell-EP `N=256` Transform Speed:** `DHT = 2124 ns` vs `FWHT = 2854 ns` vs `Complex FFT = 5808 ns` (**`2.73x` faster than Complex FFT**).
 - **Exact Poisson Semigroup & Hartley Diagonalization (`N=128`, FP64):** `||P_{r1}*P_{r2} - P_{r1*r2}||_inf = 2.08e-17`, Hartley diagonalization error `6.83e-15`.
-- **Isolated 4K Decode Inner Scan:** `Softmax-GQA = 668.4 us` vs **Zero-`expf` Poisson-GQA = `109.0 us`** (**`6.13x` faster**).
-- **Stage 3 Causal Online Per-Token KV Rotation** (64-window FP32 parity vs C11 verified at `2.78621` vs `2.78620`, `1e-5` BPB):
+- **Isolated 4K Decode Inner Scan (re-measured with every head and channel consumed):** `Softmax-GQA = 282.9 us` vs **Zero-`expf` Poisson-GQA = `88.3 us`** (**`3.21x` faster**), on Intel(R) Xeon(R) Processor @ 2.10GHz (median of 3 full bench runs).
+  - The original Haswell-EP run reported `6.13x` (`668.4` vs `109.0 us`), but its benchmark only consumed `acc[0][0]`, so most of the Poisson loop could be optimized away; the same pre-fix build on the re-measurement host gives `8.37x`. See `results/stage0_m5_decode_scan_recheck.json`.
+- **Stage 3 Causal Online Per-Token KV Rotation** (FP32 parity vs the C11 engine **not yet measured**: the committed results come from a script that recorded a fixed value; rerun `src/stage3_q4_dht_vs_fwht.py`, which now measures and enforces it):
 
-| Real Trained Checkpoint | FP32 BPB | ΔQ4 Plain | ΔQ4 FWHT | ΔQ4 DHT | ΔQ2 Plain | ΔQ2 FWHT | ΔQ2 Hartley DHT | ΔQ2 DHT+Sink4/W64 |
+| Real Trained Checkpoint | FP32 BPB | ΔQ4 Plain | ΔQ4 FWHT | ΔQ4 DHT | ΔQ2 Plain | ΔQ2 FWHT | ΔQ2 Hartley DHT | ΔQ2 DHT+Sink4/W64 (static, pre-fix) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `A1_GQA_B0_s101` | 2.7895 | +0.0002 | +0.0005 | +0.0002 | +0.0073 | +0.0045 | **+0.0053** | **+0.0051** |
 | `A6_MPK32_WideGQA_s101` | 2.8762 | +0.0000 | +0.0001 | +0.0001 | -0.0003 | +0.0000 | **-0.0003** | **-0.0005** |
 | `A6W_Triad_s101` | 2.8131 | -0.0000 | +0.0000 | -0.0000 | -0.0001 | +0.0002 | **-0.0000** | **-0.0001** |
 | `A6W_Poisson_Kernel_s101` | 2.8213 | +0.0000 | -0.0000 | -0.0000 | -0.0001 | +0.0000 | **-0.0000** | **-0.0001** |
+
+The `Sink4/W64` column was measured with a static end-of-window partition (tokens 4 to T-65 read as Q2 by every query, including queries for which they are still inside the 64-token hot window), not the online per-query policy; the script now applies the window per query position, and this column should be replaced by a rerun on the study checkpoints.
 
 ![Hartley DHT, Zero-expf Poisson Scan, and Stage 3 Real Checkpoint Q2 Rotation](figures/fig5_hartley_poisson_and_q4_rotation.png)

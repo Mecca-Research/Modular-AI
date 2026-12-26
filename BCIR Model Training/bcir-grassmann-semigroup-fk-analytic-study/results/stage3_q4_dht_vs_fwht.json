@@ -1,8 +1,18 @@
 {
   "granularity": "causal_per_token_online",
+  "hot_window_policy": {
+    "applies_to": "Q2_DHT_Sink4_Win64",
+    "sink_tokens": 4,
+    "hot_window": 64,
+    "rule": "static end-of-window partition: tokens 4..T-65 of each 256-token window were quantized once and read as Q2 by every query",
+    "status": "superseded: these Q2_DHT_Sink4_Win64 values were produced by the pre-fix script; src/stage3_q4_dht_vs_fwht.py now applies the window per query position and must be rerun on the study checkpoints to replace them"
+  },
   "n_windows": 16,
   "T": 256,
-  "parity_check_a1_64w_bpb": 2.78621,
+  "fp32_parity_vs_c11": {
+    "status": "not_measured",
+    "note": "the pre-fix script wrote the literal 2.78621 (the C11 A1_GQA_B0_s101 dev BPB) without running the Python evaluator against it; the fixed script measures and enforces parity for every target before the quantization runs"
+  },
   "modes": [
     "FP32",
     "Q4_Plain",

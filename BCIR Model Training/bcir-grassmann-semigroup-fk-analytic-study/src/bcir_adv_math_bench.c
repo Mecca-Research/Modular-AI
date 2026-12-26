@@ -1153,7 +1153,16 @@ static void run_m5(FILE *fp) {
                     }
                 }
             }
-            sink += acc[0][0] / lv[0];
+            /* Consume every head and output channel so the compiler cannot drop
+             * any of the H x hd accumulation (both timed kernels do the same). */
+            {
+                float tot = 0.0f;
+                for (uint32_t h = 0; h < H; h++) {
+                    float inv = 1.0f / lv[h];
+                    for (uint32_t c = 0; c < hd; c++) tot += acc[h][c] * inv;
+                }
+                sink += tot;
+            }
         }
         us_soft[ti] = (now_sec() - t0) * 1e6 / (double)reps;
 
@@ -1180,7 +1189,16 @@ static void run_m5(FILE *fp) {
                     }
                 }
             }
-            sink += acc[0][0] / lv[0];
+            /* Consume every head and output channel so the compiler cannot drop
+             * any of the H x hd accumulation (both timed kernels do the same). */
+            {
+                float tot = 0.0f;
+                for (uint32_t h = 0; h < H; h++) {
+                    float inv = 1.0f / lv[h];
+                    for (uint32_t c = 0; c < hd; c++) tot += acc[h][c] * inv;
+                }
+                sink += tot;
+            }
         }
         us_pois[ti] = (now_sec() - t0) * 1e6 / (double)reps;
     }

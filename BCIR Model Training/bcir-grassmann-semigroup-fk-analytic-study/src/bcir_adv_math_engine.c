@@ -2023,8 +2023,8 @@ typedef struct {
     size_t V;
     float inv_sc;
     int do_backward;
-    double loss_b[64];
-    uint64_t ok_b[64];
+    double *loss_b;   /* [B] per-batch-row loss, sized by the caller */
+    uint64_t *ok_b;   /* [B] per-batch-row argmax hits, sized by the caller */
 } kv_ce_ctx_t;
 
 static void kv_ce_task(void *vctx, size_t task) {
@@ -2175,8 +2175,17 @@ double kv_forward_backward(kv_model *m, kv_train_ws *ws,
         memset(&ce_ctx, 0, sizeof(ce_ctx));
         ce_ctx.logits = ws->logits; ce_ctx.tg_ids = tg_ids; ce_ctx.dlogits = dlogits;
         ce_ctx.T = T; ce_ctx.V = V; ce_ctx.inv_sc = inv_sc; ce_ctx.do_backward = do_backward;
+        /* One reduction slot per batch row: B is caller-controlled (train_lm --batch),
+         * so the buffers are sized from it instead of a fixed 64-entry array. */
+        ce_ctx.loss_b = (double *)calloc(B ? B : 1u, sizeof(double));
+        ce_ctx.ok_b = (uint64_t *)calloc(B ? B : 1u, sizeof(uint64_t));
+        if (!ce_ctx.loss_b || !ce_ctx.ok_b) {
+            fprintf(stderr, "kv_forward_backward: out of memory for %u CE reduction slots\n", (unsigned)B);
+            abort();
+        }
         bcir_tensor_pool_run(m->pool, kv_ce_task, &ce_ctx, B);
         for (uint32_t b = 0; b < B; b++) { total_loss += ce_ctx.loss_b[b]; n_ok += ce_ctx.ok_b[b]; }
+        free(ce_ctx.loss_b); free(ce_ctx.ok_b);
     }
     if (n_scored_out) *n_scored_out = n_sc;
     if (n_correct_out) *n_correct_out = n_ok;
