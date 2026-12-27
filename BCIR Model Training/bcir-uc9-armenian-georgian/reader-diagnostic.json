@@ -1,0 +1,122 @@
+{
+  "acceptances": {
+    "exact": {
+      "observed": 220,
+      "zero_both": 224,
+      "zero_relation_subject": 224,
+      "zero_subject_relation": 224
+    },
+    "reversed": {
+      "observed": 0,
+      "zero_both": 0,
+      "zero_relation_subject": 0,
+      "zero_subject_relation": 0
+    },
+    "shuffled": {
+      "observed": 0,
+      "zero_both": 0,
+      "zero_relation_subject": 0,
+      "zero_subject_relation": 0
+    },
+    "wrong_relation": {
+      "observed": 0,
+      "zero_both": 0,
+      "zero_relation_subject": 0,
+      "zero_subject_relation": 0
+    }
+  },
+  "misses_or_changed_decisions": [
+    {
+      "arm": "exact",
+      "case": 6,
+      "epoch": 0,
+      "features": [
+        1.0,
+        0.15789473684210525,
+        0.15789473684210525,
+        1.0
+      ],
+      "panel": "Armenian",
+      "query": [
+        "վանաձոր06",
+        "նավահանգիստ"
+      ],
+      "scores": {
+        "observed": 0.23515437543392181,
+        "zero_both": 0.9973888993263245,
+        "zero_relation_subject": 0.6232836842536926,
+        "zero_subject_relation": 0.9881540536880493
+      }
+    },
+    {
+      "arm": "exact",
+      "case": 7,
+      "epoch": 0,
+      "features": [
+        1.0,
+        0.15789473684210525,
+        0.15789473684210525,
+        1.0
+      ],
+      "panel": "Armenian",
+      "query": [
+        "վանաձոր07",
+        "նավահանգիստ"
+      ],
+      "scores": {
+        "observed": 0.23515437543392181,
+        "zero_both": 0.9973888993263245,
+        "zero_relation_subject": 0.6232836842536926,
+        "zero_subject_relation": 0.9881540536880493
+      }
+    },
+    {
+      "arm": "exact",
+      "case": 6,
+      "epoch": 1,
+      "features": [
+        1.0,
+        0.15789473684210525,
+        0.15789473684210525,
+        1.0
+      ],
+      "panel": "Armenian",
+      "query": [
+        "վանաձոր06",
+        "նավահանգիստ"
+      ],
+      "scores": {
+        "observed": 0.23515437543392181,
+        "zero_both": 0.9973888993263245,
+        "zero_relation_subject": 0.6232836842536926,
+        "zero_subject_relation": 0.9881540536880493
+      }
+    },
+    {
+      "arm": "exact",
+      "case": 7,
+      "epoch": 1,
+      "features": [
+        1.0,
+        0.15789473684210525,
+        0.15789473684210525,
+        1.0
+      ],
+      "panel": "Armenian",
+      "query": [
+        "վանաձոր07",
+        "նավահանգիստ"
+      ],
+      "scores": {
+        "observed": 0.23515437543392181,
+        "zero_both": 0.9973888993263245,
+        "zero_relation_subject": 0.6232836842536926,
+        "zero_subject_relation": 0.9881540536880493
+      }
+    }
+  ],
+  "profile": "latin-v5",
+  "rows_per_arm": 224,
+  "threshold": 0.5,
+  "weights": "2b8dc07f8862ebecd49e4c231fc14b7b9efe5b4f1c4a6431d4f20cb11a11c51f"
+}
