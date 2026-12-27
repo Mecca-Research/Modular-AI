@@ -69,7 +69,29 @@ Every single trained model checkpoint (`48` total `.amixckpt` files, `575.8 MiB`
 
 | Arm | 4K F16 State | BCIR F16C `T=4096` | BCIR FP32 `T=4096` | PyTorch FP32 `T=4096` | PyTorch BF16 `T=4096` | **Speedup vs PT-FP32** | **Speedup vs PT-BF16** | `rel_L2` (FP32 / F16C) | Top-1 Match |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `B0_GQA` | `12.00 MiB` | **`267.7 tok/s`** | `62.8` | `125.2` | `77.4` | **`2.14×`** | **`3.46×`** | `0.00e+00` / `5.00e-05` | `True` |
-| `WG11_WedgeGQA` | `6.00 MiB` | **`464.2 tok/s`** | `112.4` | `173.9` | `106.1` | **`2.67×`** | **`4.38×`** | `0.00e+00` / `6.00e-05` | `True` |
-| `MWMG_Hybrid` | `1.09 MiB` | **`687.6 tok/s`** | `261.7` | `174.3` | `133.6` | **`3.94×`** | **`5.15×`** | `0.00e+00` / `5.00e-05` | `True` |
-| `Triad_GW_UniSLM` | `2.06 MiB` | **`428.1 tok/s`** | `162.7` | `146.1` | `119.0` | **`2.93×`** | **`3.60×`** | `0.00e+00` / `5.00e-05` | `True` |
+| `B0_GQA` | `12.00 MiB` | **`267.7 tok/s`** | `62.8` | `125.2` | `77.4` | **`2.14×`** | **`3.46×`** | `<5e-6` / `5.00e-05` | `True` |
+| `WG11_WedgeGQA` | `6.00 MiB` | **`464.2 tok/s`** | `112.4` | `173.9` | `106.1` | **`2.67×`** | **`4.38×`** | `<5e-6` / `6.00e-05` | `True` |
+| `MWMG_Hybrid` | `1.09 MiB` | **`687.6 tok/s`** | `261.7` | `174.3` | `133.6` | **`3.94×`** | **`5.15×`** | `<5e-6` / `5.00e-05` | `True` |
+| `Triad_GW_UniSLM` | `2.06 MiB` | **`428.1 tok/s`** | `162.7` | `146.1` | `119.0` | **`2.93×`** | **`3.60×`** | `<5e-6` / `5.00e-05` | `True` |
+
+## 5. Track 1A Addendum — PyTorch 2.16 Eager vs `torch.compile(backend="inductor")` Same-Session Cold-Cache Ablation (`L1 B=8, T=256, V=4096, 2T`)
+
+Main Track 1A/1B/1C/2/3 baselines ran PyTorch 2.16 in **eager mode** (`AdamW(fused=True)`, oneAPI MKL `2026.2`, oneDNN `3.14.1` SDPA). This same-session cold-cache (`TORCHINDUCTOR_FORCE_DISABLE_CACHES=1`, 5 timed steps per arm) ablation measures `torch.compile(backend="inductor")` (`results/track1a_torch_compile_ablation.json`):
+
+| Arm | BCIR AVX2 (`ms`) | BCIR F16C-Opt (`ms`) | PT-Eager (`ms`) | PT-Inductor (`ms`) | Compile Mode | Cold Warmup (`s`) | BCIR vs Eager | **BCIR vs Inductor (F16C-Opt)** | Break-Even Steps |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| `B0_GQA` | `994.6` | `896.4` | `979.1` | `851.2` | `inductor_full` | `32.2` | `0.98×` | **`0.86×`** (`0.95×`) | `225` |
+| `WG11_WedgeGQA` | `923.6` | `904.2` | `1033.2` | `811.1` | `inductor_full` | `45.5` | `1.12×` | **`0.88×`** (`0.90×`) | `405` |
+| `MWMG_Hybrid` | `997.4` | `949.0` | `2679.2` | `1999.9` | `inductor_mpk_graph_break` | `48.9` | `2.69×` | **`2.01×`** (`2.11×`) | Never (BCIR faster) |
+| `Triad_GW_UniSLM` | `902.4` | `944.7` | `1747.0` | `1554.1` | `inductor_mpk_graph_break` | `46.4` | `1.94×` | **`1.72×`** (`1.65×`) | Never (BCIR faster) |
+
+- On full-graph non-recurrent arms (`B0_GQA`, `WG11_WedgeGQA`), Inductor fuses RMSNorm/SwiGLU/Wedge tensor ops and delegates `2048×768` FFN GEMMs to MKL, edging BCIR by `5%–14%` steady-state after `32.2–45.5 s` cold compilation (`225–405` steps to amortize; `489–712` steps vs BCIR F16C-Opt).
+- On sequential MPK arms (`MWMG_Hybrid`, `Triad_GW_UniSLM`), full-graph Inductor unrolls the 256-step Python recurrence and hung `>39 min` consuming `>4.5 GiB` RAM without finishing a single step. With `@torch._dynamo.disable` on `mpk_scan`, Inductor compiles in `46.4–48.9 s`, yet **BCIR AVX2 (`KERN_14`) remains `2.01×–2.11×` faster on `MWMG_Hybrid` and `1.65×–1.72×` faster on `Triad_GW_UniSLM`**.
+
+## 6. Forensic Parity Audit — `WG11_WedgeGQA` R0 `s202` (`98.9%` BCIR vs `5.8%` PyTorch)
+
+Verified in `results/wg11_s202_forensic_parity.json` (`ff = 304`, `800,640` params, `900` steps):
+
+- **Zero bug in PyTorch wedge twin (init, norm, forward, or backward):** Exact shared `w0` copied from BCIR; `0` bit diffs between BCIR `1T` and `2T` over 10 live steps; evaluating PyTorch on BCIR's exact weights at steps `0, 50, 53, 54, 100, 199` yields per-step gradient `rel_L2 = 4.5e-7 .. 9.5e-6` (`s=0: 8.48e-7`, `s=53: 9.53e-6`, `s=54: 9.92e-7`, `s=199: 6.33e-7`); `L0` wedge `min_nrm2(t>=1) = 1.33` (no `1e-12` clamp singularity).
+- **Exact root cause (chaotic saddle bifurcation at steps 52–54):** Weights match to `w_rel <= 1.86e-6` through step 51, then cross a sharp curvature ridge (`s=52: g_rel = 2.65e-4`; `s=54: grad norm spikes to 6.49 / 7.22`), splitting trajectories across a sharp step-900 `ordered_T64` grokking cliff.
+- **Causal control inside BCIR itself:** Injecting `1e-6` Gaussian noise into `w0` (FP32 GEMM rounding magnitude) inside the exact same BCIR binary collapses BCIR `s202` from `98.9%` down to `5.8%` (seed 777) and `5.82%` (seed 778), matching PyTorch's `5.8%` (`pt+1e-6`: `5.8%` / `5.8%`).

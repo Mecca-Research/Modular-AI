@@ -2,7 +2,7 @@
   "study": "bcir-avx2-mixer-unicode-slm-vs-pytorch-study",
   "checkpoint_folder": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27",
   "checkpoint_count": 48,
-  "file_count": 27,
+  "file_count": 29,
   "files": [
     {
       "file": "ARCHITECTURES.md",
@@ -11,13 +11,13 @@
     },
     {
       "file": "FULL_MODEL_RUNS.md",
-      "bytes": 11405,
-      "sha256": "2bed0f8e297c513c8aa80725fb03a9733911e89fe1c195a71224eb9e20ed1e44"
+      "bytes": 14631,
+      "sha256": "afe828531eab6159b731ab16a81baadce11f052fdf2618adabd92f09c308918d"
     },
     {
       "file": "README.md",
-      "bytes": 4464,
-      "sha256": "0d859b8fd73ddae0bdb84ea53b96a07b65518639f92645b0b05e4460360a2989"
+      "bytes": 5417,
+      "sha256": "5bbee7f153b50d19ad22d3fa5056772c9150e4379dd836b209f6363fb99ac4d5"
     },
     {
       "file": "figures/fig1_microkernel_roofline_and_step_speed.png",
@@ -65,6 +65,11 @@
       "sha256": "b53c684f7d38df737193bf388e82aeb0ca96699211ae96abcb8ced3fe984ebaa"
     },
     {
+      "file": "results/track1a_torch_compile_ablation.json",
+      "bytes": 3726,
+      "sha256": "b56611efd08f151672bc1663e8cf46d81b197eb70a35d94c61f3b17ad43b8e04"
+    },
+    {
       "file": "results/track1b_l1_training.json",
       "bytes": 24274,
       "sha256": "6552bc000021918db105ae5449d2f3e0d01115c3b85624bc04bca5faee1e910e"
@@ -85,14 +90,19 @@
       "sha256": "472e61a95d269e05a2eaef4d36be81d66977094be6d0e63d0290d0e8f8c197c4"
     },
     {
+      "file": "results/wg11_s202_forensic_parity.json",
+      "bytes": 1905,
+      "sha256": "21d0fcef80c2a2ab99859f306b12a72ba0364fbf4116055e9c4843dede55acf4"
+    },
+    {
       "file": "src/amix_py.py",
       "bytes": 17203,
       "sha256": "96a9425d5c7f9ccfe22029658f2bfdd76869cb4173fa06b0865b62753b22ca74"
     },
     {
       "file": "src/archive_to_modular_ai.py",
-      "bytes": 29187,
-      "sha256": "a432861efa5e2c4286e0cf8c3d6cfcb2b47035949a0c124ab29ca971c06d34d2"
+      "bytes": 34389,
+      "sha256": "7d1f39c13e1ec3bc536198406e79d045aadc9355dd8d1341dbe0e745c6b418db"
     },
     {
       "file": "src/bcir_avx2_mixer_engine.c",
