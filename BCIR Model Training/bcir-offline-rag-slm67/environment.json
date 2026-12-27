@@ -1,0 +1,23 @@
+{
+  "system": "Debian GNU/Linux 13 (trixie)",
+  "kernel": "Linux 6.18.64 x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "family": 25,
+  "model": 17,
+  "stepping": 1,
+  "reported_MHz": 2596.152,
+  "reported_cache_KiB": 1024,
+  "visible_vcpus": 9,
+  "affinity": "0-8",
+  "visible_ram_KiB": 10206448,
+  "python": "3.12.16",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.3.5",
+  "safetensors": "0.8.0",
+  "torch_threads": 1,
+  "OMP_NUM_THREADS": 1,
+  "OPENBLAS_NUM_THREADS": 1,
+  "device": "cpu",
+  "system_scope": "Cloud guest. Physical placement, cache hierarchy and host load are not exposed. No GPU was used.",
+  "rss_scope": "transfer.json reports peak ru_maxrss in KiB across generation, training, retrieval and scoring. Wall times are indicative observations."
+}
