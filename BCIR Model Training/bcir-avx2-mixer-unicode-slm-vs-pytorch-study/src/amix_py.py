@@ -8,6 +8,8 @@ import numpy as np
 AMIX_GQA = 0
 AMIX_MPK = 1
 AMIX_WEDGE = 2
+AMIX_WEDGE_ONORM = 3
+AMIX_WEDGE_GNORM = 4
 AMIX_MAX_LAYERS = 64
 
 
@@ -189,7 +191,7 @@ def load_lib(so_path: str | Path) -> ctypes.CDLL:
     return lib
 
 
-MIXER_MAP = {"gqa": AMIX_GQA, "mpk": AMIX_MPK, "wedge": AMIX_WEDGE}
+MIXER_MAP = {"gqa": AMIX_GQA, "mpk": AMIX_MPK, "wedge": AMIX_WEDGE, "wedge_onorm": AMIX_WEDGE_ONORM, "wedge_gnorm": AMIX_WEDGE_GNORM}
 
 
 def make_spec(

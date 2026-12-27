@@ -1,6 +1,6 @@
-# Full Model Runs Catalog — All 48 Trained Runs + Roofline, Decode & SLM Gates
+# Full Model Runs Catalog — All 72 Archived Trained Checkpoints + Roofline, Decode, Stage 4 & SLM Gates
 
-Every single trained model checkpoint (`48` total `.amixckpt` files, `575.8 MiB`) is archived under `../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/` with SHA-256 verification in `CHECKPOINTS_MANIFEST.json`.
+Every single trained model checkpoint (`72` total `.amixckpt` files, `692.2 MiB`) is archived under `../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/` with SHA-256 verification in `CHECKPOINTS_MANIFEST.json`.
 
 ## 1. Track 1B — All 20 Matched Multi-Seed L1 Real-Text Training Runs (`6L, D=256, B=8, T=256, 120 steps = 245,760 tok, lr=2e-3`)
 
@@ -109,4 +109,25 @@ Verified in `results/wg11_s202_forensic_parity.json`, `results/wg11_s202_pytorch
 | `BCIR_AVX2` | `lr2e-3_warmup30_clip1.0_1800s` | `101` | `1800` | `30` | `1.0` | `2e-03` | `5.09` (`@1641`) | `48.92%` | `10.16%` | `9.69%` |
 | `BCIR_AVX2` | `lr2e-3_warmup30_clip1.0_1800s` | `202` | `1800` | `30` | `1.0` | `2e-03` | `29.51` (`@1579`) | `88.99%` | `13.28%` | `11.88%` |
 
-- **Warmup / clipping stabilization takeaway:** Because the baseline already used `clip = 1.0`, extending warmup to `150` steps (at `clip = 1.0` or `0.5`) or raising LR to `3e-3` (`warmup = 90`) did **not** make 900-step `WG11` cross reliably: longer warmup shifted the gradient spike later (`steps 136–391`) and reduced early cumulative LR so both seeds remained at `5.8%–9.3%` at 900 steps. Only `clip = 0.5 + warmup = 150` capped the severe `16–30` gradient spikes (`max_gn <= 5.84`, whereas `clip = 1.0` still suffered a `29.51` spike at step `1579` in the 1,800-step BCIR `s202` run). Adding a post-wedge `RMSNorm` (`o_norm`, matching `MPK`) alongside `clip = 0.5` is the next architectural fix to test.
+- **Warmup / clipping stabilization takeaway:** Because the baseline already used `clip = 1.0`, extending warmup to `150` steps (at `clip = 1.0` or `0.5`) or raising LR to `3e-3` (`warmup = 90`) did **not** make 900-step `WG11` cross reliably: longer warmup shifted the gradient spike later (`steps 136–391`) and reduced early cumulative LR so both seeds remained at `5.8%–9.3%` at 900 steps. Only `clip = 0.5 + warmup = 150` capped the severe `16–30` gradient spikes (`max_gn <= 5.84`, whereas `clip = 1.0` still suffered a `29.51` spike at step `1579` in the 1,800-step BCIR `s202` run).
+
+## 7. Stage 4 — `WG11_oNorm` vs `WG11_gNorm`, `KERN_16` Subnormal Fix & WSD Iso-Wall-Clock Scoreboard (`<= 266.91 s`)
+
+Archived in `results/wg11_onorm_diagnostic.json`, `results/wg11_onorm_3seed_900s.json`, `results/wg11_onorm_wsd_isotime_scoreboard.json`, and `figures/fig6_wg11_onorm_wsd_isotime.png`:
+
+- **Spike & `min(||raw||)` diagnostic (`WG11_oNorm` post-gate, `s202`, `1,800` steps cosine, `wu=30, lr=2e-3, clip=0.5`):** Stage 0A parity PASS (`0` 1T/2T bit diffs, `fwd = 7.44e-7`, `grad = 4.86e-7`). Post-gate `o_norm` cut the step `45..65` spike `4.9×` (`1.47` vs `6.49–7.22`) and `1550..1600` spike `4.2×` (`6.97` vs `29.51`); `min(||raw||)` (`t >= 1`) remained bounded (`L0 >= 1.65`, `L2 >= 0.62`), ruling out a `1/||raw||` zero-pole. However, normalizing *after* the convex gate made the residual stream scale-invariant to `||g||`, letting `rms(g)` drift `2.8 → 14.3` and driving `a_pre` to `[-568.9, +394.2]` (`58.6%–72.1%` hard gate saturation and `max_gn = 71.62` in WSD `1,800s`).
+- **Production `KERN_16` / `bcir_exp256_neg` Haswell-EP Subnormal Fix (`3.00×` late-training speedup):** Trained GQA layers sharpened `score - lse` to `-303.9` (`57,296` entries `< -87.3` per step). Because `bcir_exp256_neg` clamped to `-87.0f` (`1.65e-38`), multiplying by `1/sqrt(dh)` in Flash GQA backward created millions of float32 subnormals (`150`-cycle Haswell denormal assists), stalling `loss_bwd` from `84.4 ms` to `237.66 ms`. Masking `x <= -60.0f` (`exp(-60) = 8.76e-27`) to exact `0.0f` in `runtime/c/bcir_asm_avx2.c` cut `WSD_1800s_s202` `loss_bwd` **`237.66 → 79.24 ms` (`3.00×` faster)** with flat `~82–90 ms/step` through `2,700` steps.
+- **Pre-Gate `WG11_gNorm` (`RMSNorm(g)` before `W_b` and convex gate, `AMIX_WEDGE_GNORM = 4`):** Passed Stage 0A parity (`0` 1T/2T bit diffs, `fwd = 7.77e-7`, `grad = 6.21e-7`) and 100-step R0 `1T == 2T` determinism (`0` weight/logit bit diffs). Keeps both gate inputs unit-RMS, eliminates gate saturation, and with WSD (`wu=30, lr=3.0e-3, wd=0.02, clip=0.5`) achieves **`3/3` (`100.0%`) `ordered_T64` reliability** across `s101, s202, s303` inside `<= 260 s` (step `2,400`: `223.2–259.9 s`).
+- **Honest L1 Real-Text Split (`120` steps, `s101`):** Post-gate **`WG11_oNorm`** sets a **new study-best `2.6213 BPB`** (`-0.0335 BPB` vs `WG11_WedgeGQA` `2.6548`, `max_gn = 13.08`, `0` 1T/2T bit diffs), whereas `WG11_gNorm` hits `2.7824 BPB` (`max_gn = 463.58`) due to `g[t=0] = 0` inside `RMSNorm(g)` (`1/sqrt(1e-5) = 316.2×` Jacobian at `t=0`). Masking `g_norm` for `t >= 1` combines both wins.
+
+| Run / Comparator | Engine | Seeds | Steps | Wall (`s`) | `tok/s` | Peak RSS (`MiB`) | `ord@64` | `kv1@64` | `kv2@64` | `pk@64` | `kv1@256` (4×) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `WG11_Base` (`900s` cos) | BCIR AVX2 | `101/202/303` | `900` | `80.7–87.9` | `10,480–11,422` | **`130.5`** | `49.8 / 98.9 / 100.0%` | `3.1%` | `2.9%` | `9.4%` | `—` |
+| `WG11_Base` (`900s` cos) | PyTorch 2.16 | `101/202/303` | `900` | `124.7–143.5` | `6,422–7,392` | `500.7` | `5.8 / 5.8 / 100.0%` | `2.6%` | `2.5%` | `10.6%` | `—` |
+| `WG11_Base` (`2×` cos) | PyTorch 2.16 | `202` | `1800` | `266.91` | `6,906` | `~510` | `99.47%` (`CE 0.579`) | `7.81%` | `~2%` | `10.16%` | `—` |
+| `WG11_gNorm` WSD (`@228.1s`) | PyTorch 2.16 | `202` | `900` | `228.1` | `4,362` | `522.0` | `5.8%` | `3.9%` | `3.5%` | `8.3%` | `—` |
+| `WG11_gNorm` WSD (`1800s`) | PyTorch 2.16 | `202` | `1800` | `422.6` (`+156s` over) | `4,362` | `522.0` | `100.0%` | `13.3%` | `9.0%` | `20.5%` | `8.6%` |
+| `WG11_gNorm` WSD (`1800s`) | BCIR AVX2 | `202` | `1800` | **`173.8`** (**`2.43×`**) | **`10,603`** | **`150.8`** | `12.5%` (early cool) | `12.5%` | `9.4%` | `17.8%` | `10.9%` |
+| **`WG11_gNorm` WSD (`2600s` iso-time)** | **BCIR AVX2** | **`202`** | **`2600`** | **`243.1`** (`<=266.9`) | **`10,951`** | **`157.1`** (**`3.32×`**) | **`100.0%`** (`CE 0.00086`) | **`26.6%`** | **`19.5%`** | **`23.1%`** | **`26.6%`** |
+| **`WG11_gNorm` WSD (`@2400s` iso-time)** | **BCIR AVX2** | **`101/202/303`** | **`2400`** | **`223.2–259.9`** | **`9,364–10,951`** | **`157.1`** | **`100.0 / 100.0 / 100.0%`** | **`16.4%`** (`19.5/22.7/7.0`) | `—` | **`13.8%`** (`9.7/23.4/8.4`) | `—` |
+| **`WG11_gNorm` WSD (`2600s` 3-seed)** | **BCIR AVX2** | **`101/202/303`** | **`2600`** | `243.1–284.3` (`268.6` avg) | `9,364–10,951` | **`157.1`** | **`100.0 / 100.0 / 100.0%`** | **`19.3%`** (`22.7/26.6/8.6`) | **`13.7%`** | **`13.4%`** (`8.3/23.1/8.8`) | **`19.0%`** |

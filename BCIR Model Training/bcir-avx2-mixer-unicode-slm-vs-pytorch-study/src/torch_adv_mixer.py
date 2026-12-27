@@ -207,13 +207,18 @@ class TorchAdvMixer(nn.Module):
         y = rms_norm(y.float(), self.w(f"L{l}.o_norm"), self.eps)
         return y.reshape(B, T, H * dh).to(n1.dtype)
 
-    def _wedge(self, l: int, n1: torch.Tensor) -> torch.Tensor:
+    def _wedge(self, l: int, n1: torch.Tensor, norm_mode: str = "none") -> torch.Tensor:
         z = F.linear(n1, self.w(f"L{l}.wedge_z"))
         p, c = wedge_head(z.float(), self.rec_dtype)
         p, c = p.to(n1.dtype), c.to(n1.dtype)
         g = F.linear(p, self.w(f"L{l}.wedge_p")) + F.linear(c, self.w(f"L{l}.wedge_c"))
+        if norm_mode == "pre_gate":
+            g = rms_norm(g.float(), self.w(f"L{l}.o_norm"), self.eps).to(n1.dtype)
         al = torch.sigmoid(F.linear(n1, self.w(f"L{l}.wedge_a")) + F.linear(g, self.w(f"L{l}.wedge_b")))
-        return al * n1 + (1.0 - al) * g
+        y = al * n1 + (1.0 - al) * g
+        if norm_mode == "post_gate":
+            y = rms_norm(y.float(), self.w(f"L{l}.o_norm"), self.eps).to(n1.dtype)
+        return y
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         B, T = tokens.shape
@@ -228,7 +233,11 @@ class TorchAdvMixer(nn.Module):
             elif kind == "mpk":
                 ctx = self._mpk(l, n1, B, T)
             elif kind == "wedge":
-                ctx = self._wedge(l, n1)
+                ctx = self._wedge(l, n1, norm_mode="none")
+            elif kind == "wedge_onorm":
+                ctx = self._wedge(l, n1, norm_mode="post_gate")
+            elif kind == "wedge_gnorm":
+                ctx = self._wedge(l, n1, norm_mode="pre_gate")
             else:
                 raise ValueError(kind)
             x = x + F.linear(ctx, self.w(f"L{l}.wo"))
@@ -289,12 +298,14 @@ class TorchAdvMixer(nn.Module):
                 lc["alpha"] = torch.full((self.H, self.S), 1.0 / self.S, dtype=torch.float64)
                 lc["M"] = torch.zeros((self.H, self.S, self.dh), dtype=torch.float64)
                 lc["P"] = lc["P0"].view(self.H, 1).expand(self.H, self.S).clone()
-            elif kind == "wedge":
+            elif kind in ("wedge", "wedge_onorm", "wedge_gnorm"):
                 lc["wedge_z"] = self.w(f"L{l}.wedge_z").detach().to(dtype)
                 lc["wedge_p"] = self.w(f"L{l}.wedge_p").detach().to(dtype)
                 lc["wedge_c"] = self.w(f"L{l}.wedge_c").detach().to(dtype)
                 lc["wedge_a"] = self.w(f"L{l}.wedge_a").detach().to(dtype)
                 lc["wedge_b"] = self.w(f"L{l}.wedge_b").detach().to(dtype)
+                if kind in ("wedge_onorm", "wedge_gnorm"):
+                    lc["o_norm"] = self.w(f"L{l}.o_norm").detach().float()
                 lc["psum"] = torch.zeros((self.R,), dtype=torch.float64)
             cache["layers"].append(lc)
         return cache
@@ -347,7 +358,7 @@ class TorchAdvMixer(nn.Module):
                 wq = torch.softmax(torch.einsum("hc,hjc->hj", q, lc["U"]) * sc_mpk, dim=-1)
                 y_raw = torch.einsum("hj,hjc->hc", wq, lc["M"]).float()
                 ctx = rms_norm(y_raw, lc["o_norm"], self.eps).reshape(1, self.D).to(dt)
-            elif kind == "wedge":
+            elif kind in ("wedge", "wedge_onorm", "wedge_gnorm"):
                 z = F.linear(n1, lc["wedge_z"]).squeeze(0)
                 zd = z.double()
                 v = (lc["psum"] / math.sqrt(pos)).float() if pos > 0 else torch.zeros_like(z)
@@ -363,8 +374,12 @@ class TorchAdvMixer(nn.Module):
                 Pm = Pm - Pm.T
                 c = (qv.double() @ Pm.double()).float()
                 g = F.linear(p.to(dt).unsqueeze(0), lc["wedge_p"]) + F.linear(c.to(dt).unsqueeze(0), lc["wedge_c"])
+                if kind == "wedge_gnorm":
+                    g = rms_norm(g.float(), lc["o_norm"], self.eps).to(dt)
                 al = torch.sigmoid(F.linear(n1, lc["wedge_a"]) + F.linear(g, lc["wedge_b"]))
                 ctx = al * n1 + (1.0 - al) * g
+                if kind == "wedge_onorm":
+                    ctx = rms_norm(ctx.float(), lc["o_norm"], self.eps).to(dt)
             x = x + F.linear(ctx, lc["wo"])
             n2 = rms_norm(x.float(), lc["norm2"], self.eps).to(dt)
             h = F.silu(F.linear(n2, lc["wgate"])) * F.linear(n2, lc["wup"])

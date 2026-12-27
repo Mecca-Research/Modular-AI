@@ -214,6 +214,7 @@ static void wedge_gate_fwd(size_t n, const float *n1, const float *g, const floa
     for (i = 0u; i < n; ++i) {
         float x = a_pre[i];
         float s = (x >= 0.0f) ? (1.0f / (1.0f + expf(-x))) : (expf(x) / (1.0f + expf(x)));
+        if (s < 1e-30f) s = 0.0f;
         a_sig_out[i] = s;
         ctx_out[i] = s * n1[i] + (1.0f - s) * g[i];
     }
@@ -224,10 +225,17 @@ static void wedge_gate_bwd(size_t n, const float *n1, const float *g, const floa
     size_t i;
     for (i = 0u; i < n; ++i) {
         float s = a_sig[i];
+        float oms = 1.0f - s;
         float d = dctx[i];
-        dn1_out[i] = d * s;
-        dg_out[i] = d * (1.0f - s);
-        da_pre_out[i] = d * (n1[i] - g[i]) * s * (1.0f - s);
+        float dn1 = d * s;
+        float dg = d * oms;
+        float da = d * (n1[i] - g[i]) * s * oms;
+        if (dn1 > -1e-30f && dn1 < 1e-30f) dn1 = 0.0f;
+        if (dg > -1e-30f && dg < 1e-30f) dg = 0.0f;
+        if (da > -1e-30f && da < 1e-30f) da = 0.0f;
+        dn1_out[i] = dn1;
+        dg_out[i] = dg;
+        da_pre_out[i] = da;
     }
 }
 
@@ -309,12 +317,15 @@ amix_model *amix_create(const amix_spec *spec) {
             snprintf(nm, sizeof(nm), "L%zu.mpk_p0", l); lo->mpk_p0 = reg_tensor(m, nm, 1u, H, (int)l, 0, 1);
             snprintf(nm, sizeof(nm), "L%zu.mpk_br", l); lo->mpk_br = reg_tensor(m, nm, 1u, H, (int)l, 0, 1);
             snprintf(nm, sizeof(nm), "L%zu.o_norm", l); lo->o_norm = reg_tensor(m, nm, 1u, dh, (int)l, 0, 1);
-        } else if (kind == AMIX_WEDGE) {
+        } else if (kind == AMIX_WEDGE || kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) {
             snprintf(nm, sizeof(nm), "L%zu.wedge_z", l); lo->wedge_z = reg_tensor(m, nm, R, D, (int)l, 1, 0);
             snprintf(nm, sizeof(nm), "L%zu.wedge_p", l); lo->wedge_p = reg_tensor(m, nm, D, P, (int)l, 1, 0);
             snprintf(nm, sizeof(nm), "L%zu.wedge_c", l); lo->wedge_c = reg_tensor(m, nm, D, R, (int)l, 1, 0);
             snprintf(nm, sizeof(nm), "L%zu.wedge_a", l); lo->wedge_a = reg_tensor(m, nm, D, D, (int)l, 1, 0);
             snprintf(nm, sizeof(nm), "L%zu.wedge_b", l); lo->wedge_b = reg_tensor(m, nm, D, D, (int)l, 1, 0);
+            if (kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) {
+                snprintf(nm, sizeof(nm), "L%zu.o_norm", l); lo->o_norm = reg_tensor(m, nm, 1u, D, (int)l, 0, 1);
+            }
         }
         snprintf(nm, sizeof(nm), "L%zu.wo", l);    lo->wo    = reg_tensor(m, nm, D, D, (int)l, 1, 0);
         snprintf(nm, sizeof(nm), "L%zu.norm2", l); lo->norm2 = reg_tensor(m, nm, 1u, D, (int)l, 0, 1);
@@ -405,7 +416,7 @@ amix_model *amix_create(const amix_spec *spec) {
     /* 6. Activation cache & backward scratch */
     size_t BT = (size_t)m->spec.batch * (size_t)m->spec.time;
     m->acts = (amix_layer_acts *)calloc(L, sizeof(amix_layer_acts));
-    int has_mpk = 0, has_wedge = 0;
+    int has_mpk = 0, has_wedge = 0, has_wedge_onorm = 0;
     for (l = 0u; l < L; ++l) {
         amix_layer_acts *a = &m->acts[l];
         a->x_in = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
@@ -429,7 +440,7 @@ amix_model *amix_create(const amix_spec *spec) {
             a->v = (float *)xcalloc(BT * H * dh, sizeof(float), &m->workspace_bytes);
             a->rpre = (float *)xcalloc(BT * H, sizeof(float), &m->workspace_bytes);
             a->y_raw = (float *)xcalloc(BT * H * dh, sizeof(float), &m->workspace_bytes);
-        } else if (kind == AMIX_WEDGE) {
+        } else if (kind == AMIX_WEDGE || kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) {
             has_wedge = 1;
             a->wz = (float *)xcalloc(BT * R, sizeof(float), &m->workspace_bytes);
             a->wv = (float *)xcalloc(BT * R, sizeof(float), &m->workspace_bytes);
@@ -437,6 +448,10 @@ amix_model *amix_create(const amix_spec *spec) {
             a->wc = (float *)xcalloc(BT * R, sizeof(float), &m->workspace_bytes);
             a->wg = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
             a->wa_sig = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
+            if (kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) {
+                has_wedge_onorm = 1;
+                a->y_raw = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
+            }
         }
     }
     m->x_pre_final = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
@@ -455,9 +470,11 @@ amix_model *amix_create(const amix_spec *spec) {
     m->dk_buf = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
     m->dv_buf = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
     m->rms_inv_ws = (float *)xcalloc(BT * H, sizeof(float), &m->workspace_bytes);
+    if (has_mpk || has_wedge_onorm) {
+        m->dyraw_buf = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
+    }
     if (has_mpk) {
         m->drpre_buf = (float *)xcalloc(BT * H, sizeof(float), &m->workspace_bytes);
-        m->dyraw_buf = (float *)xcalloc(BT * D, sizeof(float), &m->workspace_bytes);
         m->mpk_ws_doubles = bcir_asm_avx2_mpk_scan_ws_doubles(m->spec.batch, maxT, H, S, dh);
         m->mpk_ws = (double *)xcalloc(m->mpk_ws_doubles, sizeof(double), &m->workspace_bytes);
     }
@@ -608,14 +625,24 @@ static int amix_forward_internal(amix_model *m, const uint32_t *tokens, uint32_t
                                             W + lo->mpk_qn, W + lo->mpk_p0, W + lo->mpk_br,
                                             a->y_raw, m->mpk_ws);
             bcir_asm_avx2_rmsnorm_fwd_pool(m->pool, BT * H, dh, eps, a->y_raw, W + lo->o_norm, a->ctx);
-        } else if (lo->kind == AMIX_WEDGE) {
+        } else if (lo->kind == AMIX_WEDGE || lo->kind == AMIX_WEDGE_ONORM || lo->kind == AMIX_WEDGE_GNORM) {
             amix_mm(m, 0, 1, BT, R, D, 1.0f, a->n1, W + lo->wedge_z, 0.0f, a->wz);
             bcir_asm_avx2_wedge_fwd_pool(m->pool, B, T, R, a->wz, a->wv, a->wp, a->wc);
             amix_mm(m, 0, 1, BT, D, P, 1.0f, a->wp, W + lo->wedge_p, 0.0f, a->wg);
             amix_mm(m, 0, 1, BT, D, R, 1.0f, a->wc, W + lo->wedge_c, 1.0f, a->wg);
+            const float *g_in = a->wg;
+            if (lo->kind == AMIX_WEDGE_GNORM) {
+                bcir_asm_avx2_rmsnorm_fwd_pool(m->pool, BT, D, eps, a->wg, W + lo->o_norm, a->y_raw);
+                g_in = a->y_raw;
+            }
             amix_mm(m, 0, 1, BT, D, D, 1.0f, a->n1, W + lo->wedge_a, 0.0f, m->dapre_buf);
-            amix_mm(m, 0, 1, BT, D, D, 1.0f, a->wg, W + lo->wedge_b, 1.0f, m->dapre_buf);
-            wedge_gate_fwd(BT * D, a->n1, a->wg, m->dapre_buf, a->wa_sig, a->ctx);
+            amix_mm(m, 0, 1, BT, D, D, 1.0f, g_in, W + lo->wedge_b, 1.0f, m->dapre_buf);
+            if (lo->kind == AMIX_WEDGE_ONORM) {
+                wedge_gate_fwd(BT * D, a->n1, g_in, m->dapre_buf, a->wa_sig, a->y_raw);
+                bcir_asm_avx2_rmsnorm_fwd_pool(m->pool, BT, D, eps, a->y_raw, W + lo->o_norm, a->ctx);
+            } else {
+                wedge_gate_fwd(BT * D, a->n1, g_in, m->dapre_buf, a->wa_sig, a->ctx);
+            }
         }
 
         memcpy(a->x_mid, a->x_in, BT * D * sizeof(float));
@@ -725,13 +752,32 @@ int amix_loss_backward(amix_model *m, const uint32_t *tokens, const uint32_t *ta
             amix_mm(m, 0, 0, BT, D, H * dh, 1.0f, m->dk_buf, W + lo->wk, 1.0f, m->dn1);
             amix_mm(m, 0, 0, BT, D, H * dh, 1.0f, m->dv_buf, W + lo->wv, 1.0f, m->dn1);
             amix_mm(m, 0, 0, BT, D, H, 1.0f, m->drpre_buf, W + lo->mpk_wr, 1.0f, m->dn1);
-        } else if (lo->kind == AMIX_WEDGE) {
-            wedge_gate_bwd(BT * D, a->n1, a->wg, a->wa_sig, m->dctx,
-                           m->dn1, m->dg_buf, m->dapre_buf);
-            amix_mm(m, 1, 0, D, D, BT, 1.0f, m->dapre_buf, a->n1, 1.0f, G + lo->wedge_a);
-            amix_mm(m, 1, 0, D, D, BT, 1.0f, m->dapre_buf, a->wg, 1.0f, G + lo->wedge_b);
-            amix_mm(m, 0, 0, BT, D, D, 1.0f, m->dapre_buf, W + lo->wedge_a, 1.0f, m->dn1);
-            amix_mm(m, 0, 0, BT, D, D, 1.0f, m->dapre_buf, W + lo->wedge_b, 1.0f, m->dg_buf);
+        } else if (lo->kind == AMIX_WEDGE || lo->kind == AMIX_WEDGE_ONORM || lo->kind == AMIX_WEDGE_GNORM) {
+            if (lo->kind == AMIX_WEDGE_GNORM) {
+                wedge_gate_bwd(BT * D, a->n1, a->y_raw, a->wa_sig, m->dctx,
+                               m->dn1, m->dyraw_buf, m->dapre_buf);
+                amix_mm(m, 1, 0, D, D, BT, 1.0f, m->dapre_buf, a->n1, 1.0f, G + lo->wedge_a);
+                amix_mm(m, 1, 0, D, D, BT, 1.0f, m->dapre_buf, a->y_raw, 1.0f, G + lo->wedge_b);
+                amix_mm(m, 0, 0, BT, D, D, 1.0f, m->dapre_buf, W + lo->wedge_a, 1.0f, m->dn1);
+                amix_mm(m, 0, 0, BT, D, D, 1.0f, m->dapre_buf, W + lo->wedge_b, 1.0f, m->dyraw_buf);
+                bcir_asm_avx2_rmsnorm_bwd_pool(m->pool, BT, D, eps, a->wg, W + lo->o_norm,
+                                               m->dyraw_buf, m->dg_buf, G + lo->o_norm, m->rms_inv_ws,
+                                               BCIR_TENSOR_RMSB_FIRST);
+            } else {
+                const float *d_gated = m->dctx;
+                if (lo->kind == AMIX_WEDGE_ONORM) {
+                    bcir_asm_avx2_rmsnorm_bwd_pool(m->pool, BT, D, eps, a->y_raw, W + lo->o_norm,
+                                                   m->dctx, m->dyraw_buf, G + lo->o_norm, m->rms_inv_ws,
+                                                   BCIR_TENSOR_RMSB_FIRST);
+                    d_gated = m->dyraw_buf;
+                }
+                wedge_gate_bwd(BT * D, a->n1, a->wg, a->wa_sig, d_gated,
+                               m->dn1, m->dg_buf, m->dapre_buf);
+                amix_mm(m, 1, 0, D, D, BT, 1.0f, m->dapre_buf, a->n1, 1.0f, G + lo->wedge_a);
+                amix_mm(m, 1, 0, D, D, BT, 1.0f, m->dapre_buf, a->wg, 1.0f, G + lo->wedge_b);
+                amix_mm(m, 0, 0, BT, D, D, 1.0f, m->dapre_buf, W + lo->wedge_a, 1.0f, m->dn1);
+                amix_mm(m, 0, 0, BT, D, D, 1.0f, m->dapre_buf, W + lo->wedge_b, 1.0f, m->dg_buf);
+            }
             amix_mm(m, 1, 0, D, P, BT, 1.0f, m->dg_buf, a->wp, 1.0f, G + lo->wedge_p);
             amix_mm(m, 1, 0, D, R, BT, 1.0f, m->dg_buf, a->wc, 1.0f, G + lo->wedge_c);
             amix_mm(m, 0, 0, BT, P, D, 1.0f, m->dg_buf, W + lo->wedge_p, 0.0f, m->dp_buf);
@@ -1080,7 +1126,7 @@ amix_decode_state *amix_decode_create(amix_model *m, uint32_t max_ctx, int use_f
                 dl->mpk_Q[h] = qv > 30.0 ? qv : log1p(exp(qv));
                 dl->mpk_P0[h] = pv > 30.0 ? pv : log1p(exp(pv));
             }
-        } else if (lo->kind == AMIX_WEDGE) {
+        } else if (lo->kind == AMIX_WEDGE || lo->kind == AMIX_WEDGE_ONORM || lo->kind == AMIX_WEDGE_GNORM) {
             if (ds->use_f16c) {
                 dl->wz16 = pack_w16(W + lo->wedge_z, R * D);
                 dl->wp16 = pack_w16(W + lo->wedge_p, D * P);
@@ -1131,7 +1177,7 @@ void amix_decode_reset(amix_decode_state *ds) {
                     dl->mpk_P[h * S + s] = dl->mpk_P0[h];
                 }
             }
-        } else if (dl->kind == AMIX_WEDGE) {
+        } else if (dl->kind == AMIX_WEDGE || dl->kind == AMIX_WEDGE_ONORM || dl->kind == AMIX_WEDGE_GNORM) {
             memset(dl->wedge_psum, 0, R * sizeof(double));
         }
     }
@@ -1306,7 +1352,7 @@ int amix_decode_step(amix_decode_state *ds, uint32_t token, float *logits_out) {
                 for (size_t c = 0u; c < dh; ++c) y_raw[c] = (float)yv[c];
                 rms_1row(dh, eps, y_raw, W + lo->o_norm, ds->ctx + h * dh);
             }
-        } else if (lo->kind == AMIX_WEDGE) {
+        } else if (lo->kind == AMIX_WEDGE || lo->kind == AMIX_WEDGE_ONORM || lo->kind == AMIX_WEDGE_GNORM) {
             dec_gemv(ds, R, D, W + lo->wedge_z, dl->wz16, ds->n1, ds->wz);
             double inv_sq = (pos > 0u) ? (1.0 / sqrt((double)pos)) : 0.0;
             double v_d[64], qv[64], raw[2016], c_d[64];
@@ -1346,12 +1392,25 @@ int amix_decode_step(amix_decode_state *ds, uint32_t token, float *logits_out) {
             dec_gemv(ds, D, P, W + lo->wedge_p, dl->wp16, ds->wp, ds->wg);
             dec_gemv(ds, D, R, W + lo->wedge_c, dl->wc16, ds->wc, ds->x_tmp);
             for (size_t c = 0u; c < D; ++c) ds->wg[c] += ds->x_tmp[c];
+            if (lo->kind == AMIX_WEDGE_GNORM) {
+                rms_1row(D, eps, ds->wg, W + lo->o_norm, ds->x_tmp);
+                memcpy(ds->wg, ds->x_tmp, D * sizeof(float));
+            }
             dec_gemv(ds, D, D, W + lo->wedge_a, dl->wa16, ds->n1, ds->wa);
             dec_gemv(ds, D, D, W + lo->wedge_b, dl->wb16, ds->wg, ds->x_tmp);
-            for (size_t c = 0u; c < D; ++c) {
-                float ap = ds->wa[c] + ds->x_tmp[c];
-                float al = (ap >= 0.0f) ? (1.0f / (1.0f + expf(-ap))) : (expf(ap) / (1.0f + expf(ap)));
-                ds->ctx[c] = al * ds->n1[c] + (1.0f - al) * ds->wg[c];
+            if (lo->kind == AMIX_WEDGE_ONORM) {
+                for (size_t c = 0u; c < D; ++c) {
+                    float ap = ds->wa[c] + ds->x_tmp[c];
+                    float al = (ap >= 0.0f) ? (1.0f / (1.0f + expf(-ap))) : (expf(ap) / (1.0f + expf(ap)));
+                    ds->x_tmp[c] = al * ds->n1[c] + (1.0f - al) * ds->wg[c];
+                }
+                rms_1row(D, eps, ds->x_tmp, W + lo->o_norm, ds->ctx);
+            } else {
+                for (size_t c = 0u; c < D; ++c) {
+                    float ap = ds->wa[c] + ds->x_tmp[c];
+                    float al = (ap >= 0.0f) ? (1.0f / (1.0f + expf(-ap))) : (expf(ap) / (1.0f + expf(ap)));
+                    ds->ctx[c] = al * ds->n1[c] + (1.0f - al) * ds->wg[c];
+                }
             }
         }
 

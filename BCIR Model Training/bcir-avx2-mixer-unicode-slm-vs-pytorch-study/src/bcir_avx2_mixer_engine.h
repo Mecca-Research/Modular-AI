@@ -28,9 +28,11 @@ extern "C" {
 #define AMIX_MAX_LAYERS 64u
 
 enum {
-    AMIX_GQA   = 0,
-    AMIX_MPK   = 1,
-    AMIX_WEDGE = 2
+    AMIX_GQA         = 0,
+    AMIX_MPK         = 1,
+    AMIX_WEDGE       = 2,
+    AMIX_WEDGE_ONORM = 3,
+    AMIX_WEDGE_GNORM = 4
 };
 
 typedef struct amix_spec {

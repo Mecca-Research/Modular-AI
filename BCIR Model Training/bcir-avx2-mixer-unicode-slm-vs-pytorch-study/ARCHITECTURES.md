@@ -21,6 +21,8 @@ All architectures execute bit-matched forward, exact analytical backward, `mup_v
 | `WG11_WedgeGQA` | `WEDGE → GQA → WEDGE → GQA` | `2` | `304` | `800,640` | `2.000 MiB` | `4.000 MiB` |
 | `MWMG_Hybrid` | `MPK → WEDGE → MPK → GQA` | `1` | `304` | `797,272` | `0.500 MiB` | `1.000 MiB` |
 | `Triad_GW_R0` | `MPK → GQA → WEDGE → GQA` | `1` | `320` | `793,644` | `1.000 MiB` | `2.000 MiB` |
+| `WG11_oNorm` | `WEDGE_ONORM → GQA → WEDGE_ONORM → GQA` | `2` | `304` | `800,896` | `1.000 MiB` | `2.000 MiB` |
+| `WG11_gNorm` | `WEDGE_GNORM → GQA → WEDGE_GNORM → GQA` | `2` | `304` | `800,896` | `1.000 MiB` | `2.000 MiB` |
 
 ## 3. Track 3B — SLM-7 Staged UC-8b Relational Transfer Architectures (`4L, D=128, H=4, HKV=1, ff=256`)
 

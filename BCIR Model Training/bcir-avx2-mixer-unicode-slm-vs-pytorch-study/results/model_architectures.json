@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 15,
   "architectures": [
     {
       "id": "L1_B0_GQA",
@@ -380,6 +380,78 @@
         "KERN_14",
         "KERN_15",
         "KERN_16"
+      ]
+    },
+    {
+      "id": "R0_WG11_oNorm",
+      "track": "R0_Recall_T64_ExtrapT256",
+      "arm": "WG11_oNorm",
+      "layers": 4,
+      "width": 128,
+      "heads": 4,
+      "kvheads": 2,
+      "head_dim": 32,
+      "ff": 304,
+      "vocab": 512,
+      "tied_embeddings": true,
+      "layer_mixers": [
+        "wedge_onorm",
+        "gqa",
+        "wedge_onorm",
+        "gqa"
+      ],
+      "mpk_states": 0,
+      "wedge_rank": 22,
+      "unicode_feat_dim": 0,
+      "unicode_feat_gate": 0.0,
+      "optimizer": "Exact FP32/FP64 mup_v1 AdamW (Cosine & WSD)",
+      "total_params": 800896,
+      "state_4k_f16_mib": 1.0,
+      "state_4k_fp32_mib": 2.0,
+      "notes": "Post-gate RMSNorm(a*n1+(1-a)*g) on Wedge layers (+256 params); sets L1 2.6213 BPB record",
+      "kernels_used": [
+        "KERN_0",
+        "KERN_2/3",
+        "KERN_4",
+        "KERN_13",
+        "KERN_15",
+        "KERN_16 (subnormal-free exp256)"
+      ]
+    },
+    {
+      "id": "R0_WG11_gNorm",
+      "track": "R0_Recall_T64_ExtrapT256",
+      "arm": "WG11_gNorm",
+      "layers": 4,
+      "width": 128,
+      "heads": 4,
+      "kvheads": 2,
+      "head_dim": 32,
+      "ff": 304,
+      "vocab": 512,
+      "tied_embeddings": true,
+      "layer_mixers": [
+        "wedge_gnorm",
+        "gqa",
+        "wedge_gnorm",
+        "gqa"
+      ],
+      "mpk_states": 0,
+      "wedge_rank": 22,
+      "unicode_feat_dim": 0,
+      "unicode_feat_gate": 0.0,
+      "optimizer": "Exact FP32/FP64 mup_v1 AdamW (Cosine & WSD)",
+      "total_params": 800896,
+      "state_4k_f16_mib": 1.0,
+      "state_4k_fp32_mib": 2.0,
+      "notes": "Pre-gate RMSNorm(g) on Wedge layers (+256 params); eliminates gate saturation & unlocks 100% 3-seed R0 WSD",
+      "kernels_used": [
+        "KERN_0",
+        "KERN_2/3",
+        "KERN_4",
+        "KERN_13",
+        "KERN_15",
+        "KERN_16 (subnormal-free exp256)"
       ]
     },
     {
