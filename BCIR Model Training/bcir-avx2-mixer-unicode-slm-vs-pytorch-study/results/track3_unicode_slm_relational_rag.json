@@ -1,0 +1,543 @@
+{
+  "track3a_native_unicode": {
+    "sample_utf8_bytes": 18495,
+    "n_graphemes": 16081,
+    "n_words": 6270,
+    "nfc_exact_parity_vs_unicodedata": true,
+    "uax29_exact_parity_vs_python": true,
+    "nfc_native_c11_us": 1096.3,
+    "nfc_native_mb_s": 16.9,
+    "nfc_python_unicodedata_us": 746.5,
+    "nfc_python_uax15_ref_us": 6912.8,
+    "nfc_speedup_vs_unicodedata": 0.68,
+    "nfc_speedup_vs_py_uax15": 6.3,
+    "uax29_grapheme_native_c11_us": 8384.6,
+    "uax29_grapheme_mb_s": 2.2,
+    "uax29_grapheme_python_us": 40206.0,
+    "uax29_grapheme_speedup": 4.8,
+    "uax29_word_native_c11_us": 3456.5,
+    "uax29_word_mb_s": 5.4,
+    "uax29_word_python_us": 60104.3,
+    "uax29_word_speedup": 17.4
+  },
+  "track3b_staged_transfer": {
+    "vocab_size": 518,
+    "prealign_triples": 276,
+    "runs": [
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "BCIR_AVX2",
+        "mode": "UC8b_Staged_True",
+        "seed": 101,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 3.126,
+        "train_tok_s": 9827.1,
+        "final_loss": 0.00047,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 13,
+            "total": 26,
+            "acc_pct": 50.0
+          },
+          "homoglyph_unseen": {
+            "correct": 17,
+            "total": 20,
+            "acc_pct": 85.0
+          },
+          "fresh_skel_48": {
+            "correct": 37,
+            "total": 48,
+            "acc_pct": 77.08
+          },
+          "fresh_uca_48": {
+            "correct": 22,
+            "total": 48,
+            "acc_pct": 45.83
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s101.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "PyTorch_2.16_FP32",
+        "mode": "UC8b_Staged_True",
+        "seed": 101,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 11.762,
+        "train_tok_s": 2611.9,
+        "final_loss": 0.00063,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 16,
+            "total": 26,
+            "acc_pct": 61.54
+          },
+          "homoglyph_unseen": {
+            "correct": 19,
+            "total": 20,
+            "acc_pct": 95.0
+          },
+          "fresh_skel_48": {
+            "correct": 40,
+            "total": 48,
+            "acc_pct": 83.33
+          },
+          "fresh_uca_48": {
+            "correct": 26,
+            "total": 48,
+            "acc_pct": 54.17
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_True_s101.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "BCIR_AVX2",
+        "mode": "UC8b_Staged_Shuffled",
+        "seed": 101,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 4.336,
+        "train_tok_s": 7085.3,
+        "final_loss": 0.18989,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 14,
+            "total": 26,
+            "acc_pct": 53.85
+          },
+          "homoglyph_unseen": {
+            "correct": 9,
+            "total": 20,
+            "acc_pct": 45.0
+          },
+          "fresh_skel_48": {
+            "correct": 19,
+            "total": 48,
+            "acc_pct": 39.58
+          },
+          "fresh_uca_48": {
+            "correct": 32,
+            "total": 48,
+            "acc_pct": 66.67
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_Shuffled_s101.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "PyTorch_2.16_FP32",
+        "mode": "UC8b_Staged_Shuffled",
+        "seed": 101,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 10.457,
+        "train_tok_s": 2937.6,
+        "final_loss": 0.00078,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 14,
+            "total": 26,
+            "acc_pct": 53.85
+          },
+          "homoglyph_unseen": {
+            "correct": 9,
+            "total": 20,
+            "acc_pct": 45.0
+          },
+          "fresh_skel_48": {
+            "correct": 19,
+            "total": 48,
+            "acc_pct": 39.58
+          },
+          "fresh_uca_48": {
+            "correct": 27,
+            "total": 48,
+            "acc_pct": 56.25
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_Shuffled_s101.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "BCIR_AVX2",
+        "mode": "No_Unicode_Off",
+        "seed": 101,
+        "vocab": 518,
+        "n_params": 762412,
+        "wall_s": 2.902,
+        "train_tok_s": 10586.3,
+        "final_loss": 0.13172,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 9,
+            "total": 26,
+            "acc_pct": 34.62
+          },
+          "homoglyph_unseen": {
+            "correct": 6,
+            "total": 20,
+            "acc_pct": 30.0
+          },
+          "fresh_skel_48": {
+            "correct": 24,
+            "total": 48,
+            "acc_pct": 50.0
+          },
+          "fresh_uca_48": {
+            "correct": 25,
+            "total": 48,
+            "acc_pct": 52.08
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_No_Unicode_Off_s101.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "PyTorch_2.16_FP32",
+        "mode": "No_Unicode_Off",
+        "seed": 101,
+        "vocab": 518,
+        "n_params": 762412,
+        "wall_s": 10.336,
+        "train_tok_s": 2972.2,
+        "final_loss": 0.24485,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 13,
+            "total": 26,
+            "acc_pct": 50.0
+          },
+          "homoglyph_unseen": {
+            "correct": 10,
+            "total": 20,
+            "acc_pct": 50.0
+          },
+          "fresh_skel_48": {
+            "correct": 26,
+            "total": 48,
+            "acc_pct": 54.17
+          },
+          "fresh_uca_48": {
+            "correct": 24,
+            "total": 48,
+            "acc_pct": 50.0
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_No_Unicode_Off_s101.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "BCIR_AVX2",
+        "mode": "UC8b_Staged_True",
+        "seed": 202,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 3.135,
+        "train_tok_s": 9799.1,
+        "final_loss": 0.00047,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 17,
+            "total": 26,
+            "acc_pct": 65.38
+          },
+          "homoglyph_unseen": {
+            "correct": 19,
+            "total": 20,
+            "acc_pct": 95.0
+          },
+          "fresh_skel_48": {
+            "correct": 41,
+            "total": 48,
+            "acc_pct": 85.42
+          },
+          "fresh_uca_48": {
+            "correct": 25,
+            "total": 48,
+            "acc_pct": 52.08
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s202.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "PyTorch_2.16_FP32",
+        "mode": "UC8b_Staged_True",
+        "seed": 202,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 10.112,
+        "train_tok_s": 3037.9,
+        "final_loss": 0.00047,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 17,
+            "total": 26,
+            "acc_pct": 65.38
+          },
+          "homoglyph_unseen": {
+            "correct": 19,
+            "total": 20,
+            "acc_pct": 95.0
+          },
+          "fresh_skel_48": {
+            "correct": 41,
+            "total": 48,
+            "acc_pct": 85.42
+          },
+          "fresh_uca_48": {
+            "correct": 25,
+            "total": 48,
+            "acc_pct": 52.08
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_True_s202.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "BCIR_AVX2",
+        "mode": "UC8b_Staged_Shuffled",
+        "seed": 202,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 3.095,
+        "train_tok_s": 9926.5,
+        "final_loss": 0.00195,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 12,
+            "total": 26,
+            "acc_pct": 46.15
+          },
+          "homoglyph_unseen": {
+            "correct": 6,
+            "total": 20,
+            "acc_pct": 30.0
+          },
+          "fresh_skel_48": {
+            "correct": 23,
+            "total": 48,
+            "acc_pct": 47.92
+          },
+          "fresh_uca_48": {
+            "correct": 23,
+            "total": 48,
+            "acc_pct": 47.92
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_Shuffled_s202.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "PyTorch_2.16_FP32",
+        "mode": "UC8b_Staged_Shuffled",
+        "seed": 202,
+        "vocab": 518,
+        "n_params": 782380,
+        "wall_s": 10.106,
+        "train_tok_s": 3039.9,
+        "final_loss": 0.00138,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 12,
+            "total": 26,
+            "acc_pct": 46.15
+          },
+          "homoglyph_unseen": {
+            "correct": 6,
+            "total": 20,
+            "acc_pct": 30.0
+          },
+          "fresh_skel_48": {
+            "correct": 26,
+            "total": 48,
+            "acc_pct": 54.17
+          },
+          "fresh_uca_48": {
+            "correct": 24,
+            "total": 48,
+            "acc_pct": 50.0
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_Shuffled_s202.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "BCIR_AVX2",
+        "mode": "No_Unicode_Off",
+        "seed": 202,
+        "vocab": 518,
+        "n_params": 762412,
+        "wall_s": 2.852,
+        "train_tok_s": 10771.6,
+        "final_loss": 0.00094,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 11,
+            "total": 26,
+            "acc_pct": 42.31
+          },
+          "homoglyph_unseen": {
+            "correct": 11,
+            "total": 20,
+            "acc_pct": 55.0
+          },
+          "fresh_skel_48": {
+            "correct": 30,
+            "total": 48,
+            "acc_pct": 62.5
+          },
+          "fresh_uca_48": {
+            "correct": 29,
+            "total": 48,
+            "acc_pct": 60.42
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_No_Unicode_Off_s202.amixckpt"
+      },
+      {
+        "track": "SLM7_UC8b_Transfer",
+        "engine": "PyTorch_2.16_FP32",
+        "mode": "No_Unicode_Off",
+        "seed": 202,
+        "vocab": 518,
+        "n_params": 762412,
+        "wall_s": 10.158,
+        "train_tok_s": 3024.3,
+        "final_loss": 0.00871,
+        "eval": {
+          "clean_ascii": {
+            "correct": 42,
+            "total": 42,
+            "acc_pct": 100.0
+          },
+          "diacritic_unseen": {
+            "correct": 12,
+            "total": 26,
+            "acc_pct": 46.15
+          },
+          "homoglyph_unseen": {
+            "correct": 10,
+            "total": 20,
+            "acc_pct": 50.0
+          },
+          "fresh_skel_48": {
+            "correct": 25,
+            "total": 48,
+            "acc_pct": 52.08
+          },
+          "fresh_uca_48": {
+            "correct": 26,
+            "total": 48,
+            "acc_pct": 54.17
+          }
+        },
+        "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_No_Unicode_Off_s202.amixckpt"
+      }
+    ]
+  },
+  "track3c_q15_relational_rag": {
+    "reversed_field_32": {
+      "bcir_kern17_role_top1": 32,
+      "pytorch_bag_top1": 0,
+      "total": 32
+    },
+    "fixed_weight_switches": {
+      "latin_ok": 16,
+      "latin_total": 16,
+      "greek_ok": 16,
+      "greek_total": 16,
+      "parametric_only_expected": 0
+    },
+    "authority_premask_gate": {
+      "leaks": 0,
+      "denied_probes": 160
+    },
+    "homoglyph_confusable_gate": {
+      "false_joins": 0,
+      "spoof_probes": 1200
+    },
+    "sharded_latency": [
+      {
+        "n_patterns": 4096,
+        "dim": 64,
+        "top_k": 8,
+        "exact_0bit_vs_int64": true,
+        "bcir_kern17_us": 87.1,
+        "pytorch_fp32_us": 245.4,
+        "speedup_vs_pytorch": 2.82,
+        "storage_q15_kib": 512.0,
+        "storage_fp32_kib": 1024.0
+      },
+      {
+        "n_patterns": 16384,
+        "dim": 64,
+        "top_k": 8,
+        "exact_0bit_vs_int64": true,
+        "bcir_kern17_us": 373.5,
+        "pytorch_fp32_us": 954.1,
+        "speedup_vs_pytorch": 2.55,
+        "storage_q15_kib": 2048.0,
+        "storage_fp32_kib": 4096.0
+      }
+    ]
+  }
+}
