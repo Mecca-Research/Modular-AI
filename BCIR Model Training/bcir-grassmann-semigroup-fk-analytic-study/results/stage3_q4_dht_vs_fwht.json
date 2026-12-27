@@ -4,14 +4,39 @@
     "applies_to": "Q2_DHT_Sink4_Win64",
     "sink_tokens": 4,
     "hot_window": 64,
-    "rule": "static end-of-window partition: tokens 4..T-65 of each 256-token window were quantized once and read as Q2 by every query",
-    "status": "superseded: these Q2_DHT_Sink4_Win64 values were produced by the pre-fix script; src/stage3_q4_dht_vs_fwht.py now applies the window per query position and must be rerun on the study checkpoints to replace them"
+    "rule": "per query position i: key/value j is FP16 if j < sink_tokens or i - j < hot_window, else Q2-DHT"
   },
   "n_windows": 16,
   "T": 256,
   "fp32_parity_vs_c11": {
-    "status": "not_measured",
-    "note": "the pre-fix script wrote the literal 2.78621 (the C11 A1_GQA_B0_s101 dev BPB) without running the Python evaluator against it; the fixed script measures and enforces parity for every target before the quantization runs"
+    "n_windows": 64,
+    "tol_bpb": 0.0001,
+    "models": {
+      "A1_GQA_B0_s101": {
+        "python_fp32_dev_bpb": 2.786207,
+        "c11_dev_bpb": 2.78621,
+        "abs_diff": 3.256e-06,
+        "pass": true
+      },
+      "A6_MPK32_WideGQA_s101": {
+        "python_fp32_dev_bpb": 2.881527,
+        "c11_dev_bpb": 2.88153,
+        "abs_diff": 3.225e-06,
+        "pass": true
+      },
+      "A6W_Triad_s101": {
+        "python_fp32_dev_bpb": 2.811053,
+        "c11_dev_bpb": 2.81105,
+        "abs_diff": 2.878e-06,
+        "pass": true
+      },
+      "A6W_Poisson_Kernel_s101": {
+        "python_fp32_dev_bpb": 2.816492,
+        "c11_dev_bpb": 2.81649,
+        "abs_diff": 2.399e-06,
+        "pass": true
+      }
+    }
   },
   "modes": [
     "FP32",
@@ -34,7 +59,7 @@
         "Q2_Plain": 2.796824,
         "Q2_FWHT": 2.794013,
         "Q2_DHT": 2.79484,
-        "Q2_DHT_Sink4_Win64": 2.794631
+        "Q2_DHT_Sink4_Win64": 2.791592
       },
       "delta_bpb_vs_fp32": {
         "FP32": 0.0,
@@ -44,7 +69,7 @@
         "Q2_Plain": 0.00729,
         "Q2_FWHT": 0.004479,
         "Q2_DHT": 0.005306,
-        "Q2_DHT_Sink4_Win64": 0.005097
+        "Q2_DHT_Sink4_Win64": 0.002058
       }
     },
     "A6_MPK32_WideGQA_s101": {
@@ -57,7 +82,7 @@
         "Q2_Plain": 2.875898,
         "Q2_FWHT": 2.876215,
         "Q2_DHT": 2.87591,
-        "Q2_DHT_Sink4_Win64": 2.875687
+        "Q2_DHT_Sink4_Win64": 2.876025
       },
       "delta_bpb_vs_fp32": {
         "FP32": 0.0,
@@ -67,7 +92,7 @@
         "Q2_Plain": -0.000271,
         "Q2_FWHT": 4.6e-05,
         "Q2_DHT": -0.000259,
-        "Q2_DHT_Sink4_Win64": -0.000482
+        "Q2_DHT_Sink4_Win64": -0.000144
       }
     },
     "A6W_Triad_s101": {
@@ -80,7 +105,7 @@
         "Q2_Plain": 2.813034,
         "Q2_FWHT": 2.813372,
         "Q2_DHT": 2.813089,
-        "Q2_DHT_Sink4_Win64": 2.813022
+        "Q2_DHT_Sink4_Win64": 2.813095
       },
       "delta_bpb_vs_fp32": {
         "FP32": 0.0,
@@ -90,7 +115,7 @@
         "Q2_Plain": -9.3e-05,
         "Q2_FWHT": 0.000245,
         "Q2_DHT": -3.8e-05,
-        "Q2_DHT_Sink4_Win64": -0.000105
+        "Q2_DHT_Sink4_Win64": -3.3e-05
       }
     },
     "A6W_Poisson_Kernel_s101": {
@@ -103,7 +128,7 @@
         "Q2_Plain": 2.82116,
         "Q2_FWHT": 2.821292,
         "Q2_DHT": 2.821222,
-        "Q2_DHT_Sink4_Win64": 2.821131
+        "Q2_DHT_Sink4_Win64": 2.82127
       },
       "delta_bpb_vs_fp32": {
         "FP32": 0.0,
@@ -113,7 +138,7 @@
         "Q2_Plain": -9.9e-05,
         "Q2_FWHT": 3.3e-05,
         "Q2_DHT": -3.7e-05,
-        "Q2_DHT_Sink4_Win64": -0.000128
+        "Q2_DHT_Sink4_Win64": 1.1e-05
       }
     }
   }

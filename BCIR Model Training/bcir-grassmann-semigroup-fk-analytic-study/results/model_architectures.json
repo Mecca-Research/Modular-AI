@@ -1,0 +1,830 @@
+{
+  "schema": "bcir.model-architectures-catalog/1",
+  "architectures": [
+    {
+      "arm": "A1_GQA_B0",
+      "study": "PR #257 (KV Co-Design Baseline)",
+      "family": "Pure GQA Transformer",
+      "r0_layers": [
+        "GQA",
+        "GQA",
+        "GQA",
+        "GQA"
+      ],
+      "l1_layers": [
+        "GQA",
+        "GQA",
+        "GQA",
+        "GQA",
+        "GQA",
+        "GQA"
+      ],
+      "r0_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 32
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 64
+      },
+      "extra": "Standard RoPE (base=10000), SwiGLU FFN, Pre-RMSNorm FP64 (Rule P3)",
+      "r0_measured": {
+        "ff": 352,
+        "non_embed_params": 738432,
+        "total_params": 803968,
+        "state_4k_f16_kib": 4096.0,
+        "state_4k_fp32_kib": 8192.0
+      },
+      "l1_measured": {
+        "ff": 704,
+        "non_embed_params": 4427008,
+        "total_params": 5475584,
+        "state_4k_f16_mib": 12.0,
+        "state_4k_fp32_mib": 24.0
+      }
+    },
+    {
+      "arm": "A2_GQA_WideHead",
+      "study": "PR #257 (KV Co-Design)",
+      "family": "Wide-Head MQA/GQA",
+      "r0_layers": [
+        "WideGQA",
+        "WideGQA",
+        "WideGQA",
+        "WideGQA"
+      ],
+      "l1_layers": [
+        "WideGQA",
+        "WideGQA",
+        "WideGQA",
+        "WideGQA",
+        "WideGQA",
+        "WideGQA"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64
+      },
+      "extra": "Single KV head (HKV=1, hd=64) halves L1 KV cache vs A1 while widening R0 head dim 2x (iso-KV at R0)",
+      "r0_measured": {
+        "ff": 352,
+        "non_embed_params": 738432,
+        "total_params": 803968,
+        "state_4k_f16_kib": 4096.0,
+        "state_4k_fp32_kib": 8192.0
+      },
+      "l1_measured": {
+        "ff": 752,
+        "non_embed_params": 4451584,
+        "total_params": 5500160,
+        "state_4k_f16_mib": 6.0,
+        "state_4k_fp32_mib": 12.0
+      }
+    },
+    {
+      "arm": "A3_MLA_Absorbed",
+      "study": "PR #257 (KV Co-Design)",
+      "family": "Absorbed Multi-Head Latent Attention",
+      "r0_layers": [
+        "MLA_Abs",
+        "MLA_Abs",
+        "MLA_Abs",
+        "MLA_Abs"
+      ],
+      "l1_layers": [
+        "MLA_Abs",
+        "MLA_Abs",
+        "MLA_Abs",
+        "MLA_Abs",
+        "MLA_Abs",
+        "MLA_Abs"
+      ],
+      "r0_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 32,
+        "dc": 64,
+        "dr": 8
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 64,
+        "dc": 128,
+        "dr": 16
+      },
+      "extra": "Uniform latent KV compression (dc=d/2) + decoupled RoPE key (dr=max(8, hd/4)), L1d-pinned absorbed decode",
+      "r0_measured": {
+        "ff": 320,
+        "non_embed_params": 742784,
+        "total_params": 808320,
+        "state_4k_f16_kib": 2304.0,
+        "state_4k_fp32_kib": 4608.0
+      },
+      "l1_measured": {
+        "ff": 640,
+        "non_embed_params": 4452352,
+        "total_params": 5500928,
+        "state_4k_f16_mib": 6.75,
+        "state_4k_fp32_mib": 13.5
+      }
+    },
+    {
+      "arm": "A4_MTLA_s2",
+      "study": "PR #257 (KV Co-Design)",
+      "family": "Multi-Token Stride-2 Latent Attention",
+      "r0_layers": [
+        "MTLA_s2",
+        "MTLA_s2",
+        "MTLA_s2",
+        "MTLA_s2"
+      ],
+      "l1_layers": [
+        "MTLA_s2",
+        "MTLA_s2",
+        "MTLA_s2",
+        "MTLA_s2",
+        "MTLA_s2",
+        "MTLA_s2"
+      ],
+      "r0_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 32,
+        "dc": 64,
+        "dr": 8,
+        "stride": 2
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 64,
+        "dc": 128,
+        "dr": 16,
+        "stride": 2
+      },
+      "extra": "Merges consecutive token pairs into 1/2 latent slots via learned gating w0",
+      "r0_measured": {
+        "ff": 320,
+        "non_embed_params": 743304,
+        "total_params": 808840,
+        "state_4k_f16_kib": 1152.0,
+        "state_4k_fp32_kib": 2304.0
+      },
+      "l1_measured": {
+        "ff": 640,
+        "non_embed_params": 4453900,
+        "total_params": 5502476,
+        "state_4k_f16_mib": 3.375,
+        "state_4k_fp32_mib": 6.75
+      }
+    },
+    {
+      "arm": "A5_PyramidMLA",
+      "study": "PR #257 (KV Co-Design)",
+      "family": "Pyramid-Rank Absorbed MLA",
+      "r0_layers": [
+        "MLA(dc=88)",
+        "MLA(dc=72)",
+        "MLA(dc=56)",
+        "MLA(dc=40)"
+      ],
+      "l1_layers": [
+        "MLA(184)",
+        "MLA(160)",
+        "MLA(144)",
+        "MLA(112)",
+        "MLA(96)",
+        "MLA(72)"
+      ],
+      "r0_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 32,
+        "dc_pyr": [
+          88,
+          72,
+          56,
+          40
+        ],
+        "dr": 8
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 64,
+        "dc_pyr": [
+          184,
+          160,
+          144,
+          112,
+          96,
+          72
+        ],
+        "dr": 16
+      },
+      "extra": "Funnel latent rank across depth (mean dc=d/2), higher capacity in early layers",
+      "r0_measured": {
+        "ff": 320,
+        "non_embed_params": 742784,
+        "total_params": 808320,
+        "state_4k_f16_kib": 2304.0,
+        "state_4k_fp32_kib": 4608.0
+      },
+      "l1_measured": {
+        "ff": 640,
+        "non_embed_params": 4452352,
+        "total_params": 5500928,
+        "state_4k_f16_mib": 6.75,
+        "state_4k_fp32_mib": 13.5
+      }
+    },
+    {
+      "arm": "A6_MPK32_WideGQA",
+      "study": "PR #257 (KV Co-Design)",
+      "family": "Kalman-Memory + WideGQA Hybrid",
+      "r0_layers": [
+        "MPK32",
+        "WideGQA",
+        "MPK32",
+        "WideGQA"
+      ],
+      "l1_layers": [
+        "MPK32",
+        "WideGQA",
+        "MPK32",
+        "WideGQA",
+        "MPK32",
+        "WideGQA"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32
+      },
+      "extra": "Alternating O(1)-state 32-slot FP64-belief Kalman memory (KERN_11) + WideGQA",
+      "r0_measured": {
+        "ff": 320,
+        "non_embed_params": 730892,
+        "total_params": 796428,
+        "state_4k_f16_kib": 2081.0,
+        "state_4k_fp32_kib": 4129.0
+      },
+      "l1_measured": {
+        "ff": 672,
+        "non_embed_params": 4405732,
+        "total_params": 5454308,
+        "state_4k_f16_mib": 3.097,
+        "state_4k_fp32_mib": 6.097
+      }
+    },
+    {
+      "arm": "A7_CoDesign_Hybrid",
+      "study": "PR #257 (KV Co-Design)",
+      "family": "MPK32 + Absorbed MLA Hybrid",
+      "r0_layers": [
+        "MPK32",
+        "MLA_Abs",
+        "MPK32",
+        "MLA_Abs"
+      ],
+      "l1_layers": [
+        "MPK32",
+        "MLA_Abs",
+        "MPK32",
+        "MLA_Abs",
+        "MPK32",
+        "MLA_Abs"
+      ],
+      "r0_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 32,
+        "dc": 64,
+        "dr": 8,
+        "mpk_slots": 32
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 2,
+        "hd": 64,
+        "dc": 128,
+        "dr": 16,
+        "mpk_slots": 32
+      },
+      "extra": "Alternating O(1) MPK32 + Absorbed MLA (KERN_9/10); 68.8% R0 KV1-1K extrapolation",
+      "r0_measured": {
+        "ff": 304,
+        "non_embed_params": 747692,
+        "total_params": 813228,
+        "state_4k_f16_kib": 1169.18,
+        "state_4k_fp32_kib": 2321.18
+      },
+      "l1_measured": {
+        "ff": 624,
+        "non_embed_params": 4438552,
+        "total_params": 5487128,
+        "state_4k_f16_mib": 3.44,
+        "state_4k_fp32_mib": 6.815
+      }
+    },
+    {
+      "arm": "A6W_IsoKV",
+      "study": "PR #258 (Grassmannian A6W)",
+      "family": "Iso-KV Grassmannian Wedge + A6 Hybrid",
+      "r0_layers": [
+        "MPK32",
+        "WideGQA",
+        "GrassmannWedge(R=22)",
+        "WideGQA"
+      ],
+      "l1_layers": [
+        "MPK32",
+        "WideGQA",
+        "GrassmannWedge(R=22)",
+        "WideGQA",
+        "MPK32",
+        "WideGQA"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "bivectors": 231
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "bivectors": 231
+      },
+      "extra": "Iso-KV vs A6; preserves >=2 WideGQA layers at 4L (beats A6 across kv2/kv4/mqar8/mqar16/kv1_1024)",
+      "r0_measured": {
+        "ff": 320,
+        "non_embed_params": 745286,
+        "total_params": 810822,
+        "state_4k_f16_kib": 2064.68,
+        "state_4k_fp32_kib": 4112.68
+      },
+      "l1_measured": {
+        "ff": 672,
+        "non_embed_params": 4401304,
+        "total_params": 5449880,
+        "state_4k_f16_mib": 3.065,
+        "state_4k_fp32_mib": 6.065
+      }
+    },
+    {
+      "arm": "A6W_Triad",
+      "study": "PR #258 (Grassmannian A6W)",
+      "family": "Balanced 3-Way Triad (New L1 Overall #1)",
+      "r0_layers": [
+        "MPK32",
+        "GrassmannWedge(R=22)",
+        "MPK32",
+        "WideGQA"
+      ],
+      "l1_layers": [
+        "MPK32",
+        "GrassmannWedge(R=22)",
+        "WideGQA",
+        "MPK32",
+        "GrassmannWedge(R=22)",
+        "WideGQA"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "bivectors": 231
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "bivectors": 231
+      },
+      "extra": "Repeating [MPK32, GrassmannWedge, WideGQA] triad; 2.065 MiB 4K F16 (-82.8% vs A1), 0.377 MiB Q2_DHT (31.8x vs A1 F16)",
+      "r0_measured": {
+        "ff": 304,
+        "non_embed_params": 741516,
+        "total_params": 807052,
+        "state_4k_f16_kib": 1057.18,
+        "state_4k_fp32_kib": 2081.18
+      },
+      "l1_measured": {
+        "ff": 656,
+        "non_embed_params": 4430744,
+        "total_params": 5479320,
+        "state_4k_f16_mib": 2.065,
+        "state_4k_fp32_mib": 4.065
+      }
+    },
+    {
+      "arm": "A6W_CSD_Semigroup",
+      "study": "PR #258 (C0-Semigroup / Trotter-Kato)",
+      "family": "BCIR-CSD Lumer-Phillips Contractive Triad",
+      "r0_layers": [
+        "MPK32+CSD",
+        "Wedge+CSD",
+        "MPK32+CSD",
+        "WideGQA+CSD"
+      ],
+      "l1_layers": [
+        "MPK32+CSD",
+        "Wedge+CSD",
+        "WideGQA+CSD",
+        "MPK32+CSD",
+        "Wedge+CSD",
+        "WideGQA+CSD"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "csd_pairs": 64
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "csd_pairs": 128
+      },
+      "extra": "Cayley-Strang C0-semigroup A=B+C (B<=-mu0*I, C=-C^T) on every residual block; ||S(dt)||_2 <= 1 certified",
+      "r0_measured": {
+        "ff": 304,
+        "non_embed_params": 742540,
+        "total_params": 808076,
+        "state_4k_f16_kib": 1057.18,
+        "state_4k_fp32_kib": 2081.18
+      },
+      "l1_measured": {
+        "ff": 656,
+        "non_embed_params": 4433816,
+        "total_params": 5482392,
+        "state_4k_f16_mib": 2.065,
+        "state_4k_fp32_mib": 4.065
+      }
+    },
+    {
+      "arm": "A6W_Poisson_Kernel",
+      "study": "PR #258 (Zero-expf Spherical-Ball Poisson)",
+      "family": "Zero-expf Harmonic Poisson Attention Triad",
+      "r0_layers": [
+        "MPK32",
+        "GrassmannWedge(R=22)",
+        "MPK32",
+        "PoissonGQA(p=4)"
+      ],
+      "l1_layers": [
+        "MPK32",
+        "GrassmannWedge(R=22)",
+        "PoissonGQA(p=4)",
+        "MPK32",
+        "GrassmannWedge(R=22)",
+        "PoissonGQA(p=4)"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "poisson_p": 4
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "poisson_p": 4
+      },
+      "extra": "Zero-expf B^8 harmonic Poisson kernel P_r(q,k) proportional to ((1-r)^2 / (1+r^2-2r<q,k>))^4; 266.2 tok/s 4K decode (2.54x vs A1)",
+      "r0_measured": {
+        "ff": 304,
+        "non_embed_params": 741518,
+        "total_params": 807054,
+        "state_4k_f16_kib": 1057.18,
+        "state_4k_fp32_kib": 2081.18
+      },
+      "l1_measured": {
+        "ff": 656,
+        "non_embed_params": 4430752,
+        "total_params": 5479328,
+        "state_4k_f16_mib": 2.065,
+        "state_4k_fp32_mib": 4.065
+      }
+    },
+    {
+      "arm": "A6W_Hartley_Poisson",
+      "study": "PR #258 (Real-to-Real Hartley DHT + Cauchy-Poisson)",
+      "family": "Spectral Hartley-Poisson Semigroup Triad",
+      "r0_layers": [
+        "MPK32",
+        "HartleyPoisson(DHT)",
+        "MPK32",
+        "WideGQA"
+      ],
+      "l1_layers": [
+        "MPK32",
+        "HartleyPoisson(DHT)",
+        "WideGQA",
+        "MPK32",
+        "HartleyPoisson(DHT)",
+        "WideGQA"
+      ],
+      "r0_heads": {
+        "H": 2,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "dht_len": 128
+      },
+      "l1_heads": {
+        "H": 4,
+        "HKV": 1,
+        "hd": 64,
+        "mpk_slots": 32,
+        "dht_len": 256
+      },
+      "extra": "Replaces GrassmannWedge (l%3==1) with involutory real-to-real Bracewell DHT + causal Cauchy-Poisson filter (1 KiB state/layer); best s101 test_bcir=2.9343 BPB",
+      "r0_measured": {
+        "ff": 336,
+        "non_embed_params": 739340,
+        "total_params": 804876,
+        "state_4k_f16_kib": 1057.5,
+        "state_4k_fp32_kib": 2081.5
+      },
+      "l1_measured": {
+        "ff": 720,
+        "non_embed_params": 4454808,
+        "total_params": 5503384,
+        "state_4k_f16_mib": 2.066,
+        "state_4k_fp32_mib": 4.066
+      }
+    }
+  ],
+  "haswell_registry": {
+    "schema": "bcir.haswell-ep.asm-registry/1",
+    "source_header": "runtime/c/bcir_asm_avx2.h",
+    "source_impl": "runtime/c/bcir_asm_avx2.c",
+    "host_cap_mask": 7,
+    "host_cap_hex": "0x7",
+    "host_caps": [
+      "BCIR_ASM_CAP_AVX2_FMA",
+      "BCIR_ASM_CAP_F16C",
+      "BCIR_ASM_CAP_POPCNT"
+    ],
+    "kernel_count": 13,
+    "capability_bits": {
+      "BCIR_ASM_CAP_AVX2_FMA": 1,
+      "BCIR_ASM_CAP_F16C": 2,
+      "BCIR_ASM_CAP_POPCNT": 4
+    },
+    "dispatch_policies": {
+      "BCIR_ASM_DISPATCH_C_KBLOCK": 0,
+      "BCIR_ASM_DISPATCH_ASM_KBLOCK": 1
+    },
+    "ir_registry_bindings": {
+      "opcodes_0_to_17": "bcir/model/opcodes.py::Opcode (0=NOP .. 15=T_MACC, 16=GEM_DISPATCH, 17=PROV_NOTE)",
+      "lanes_0_to_5": "bcir/model/lanes.py::Lane (0=U, 1=UX, 2=T, 3=GGG, 4=A, 5=H)",
+      "stride_classes_0_to_5": "bcir/model/lanes.py::StrideClass (0=SCALAR, 1=UNIT, 2=STRIDED, 3=CACHELINE, 4=TILE, 5=RANDOM)",
+      "domains_0_to_5": "bcir/model/lanes.py::Domain (0=RAM, 1=VRAM, 2=NVM, 3=MMIO, 4=CXL, 5=HBM)",
+      "mem_tiers_0_to_6": "mlir/include/BCIR/BCIRAttrs.td::BCIR_MemTier (0=l1, 1=l2, 2=l3, 3=dram, 4=hbm, 5=cxl, 6=ssd)",
+      "streampack_dispatch_0_to_1": "runtime/c/bcir_streampack.h::bcir_dispatch (0=CORE, 1=PIM)",
+      "streampack_versions": "BSPK v1..v4 (64B cache-line header, v4 per-RID generation vector R11)",
+      "runtime_status_0_to_26": "runtime/c/bcir_runtime.h::bcir_status (0=BCIR_OK .. 26=BCIR_ERR_INFEASIBLE)",
+      "asm_edges": "docs/languages/CFRONT_GUIDE.md (ASM1 c.asm:/c.asm.volatile:, ASM2 c.portio.*, ASM3/ASM3b barriers)"
+    },
+    "kernels": [
+      {
+        "id": 0,
+        "name": "sgemm_6x16_kblock",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 16,
+        "lsd_uops": 45,
+        "align_bytes": 32,
+        "l1d_bytes": 20480,
+        "contract": "0-ULP vs bcir_tensor_mm_kblock_pool; 0-bit 1T==NT"
+      },
+      {
+        "id": 1,
+        "name": "sgemm_6x16_fused",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 16,
+        "lsd_uops": 45,
+        "align_bytes": 32,
+        "l1d_bytes": 22528,
+        "contract": "0-ULP vs bcir_tensor_mm_fused_pool; 0-bit 1T==NT"
+      },
+      {
+        "id": 2,
+        "name": "swiglu_v2",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 14,
+        "lsd_uops": 0,
+        "align_bytes": 32,
+        "l1d_bytes": 4096,
+        "contract": "0-ULP vs bcir_tensor_silu_mul_v2_pool; 0-bit 1T==NT"
+      },
+      {
+        "id": 3,
+        "name": "swiglu_fused_proj",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 16,
+        "lsd_uops": 45,
+        "align_bytes": 32,
+        "l1d_bytes": 24576,
+        "contract": "0-ULP vs dual KBLOCK + silu_mul_v2; 0-bit 1T==NT"
+      },
+      {
+        "id": 4,
+        "name": "rmsnorm_fp64",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 10,
+        "lsd_uops": 0,
+        "align_bytes": 32,
+        "l1d_bytes": 4096,
+        "contract": "FP64 sum-of-squares (Rule P3); 0-bit 1T==NT"
+      },
+      {
+        "id": 5,
+        "name": "f16c_adamw_blk64",
+        "req_caps_mask": 3,
+        "req_caps_hex": "0x3",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA",
+          "BCIR_ASM_CAP_F16C"
+        ],
+        "host_supported": true,
+        "ymm_live": 14,
+        "lsd_uops": 0,
+        "align_bytes": 64,
+        "l1d_bytes": 8192,
+        "contract": "64-elem FP32 block scale, FLT_MIN floor; 0-bit 1T==NT"
+      },
+      {
+        "id": 6,
+        "name": "fp32_gemv_4row",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 12,
+        "lsd_uops": 24,
+        "align_bytes": 64,
+        "l1d_bytes": 8192,
+        "contract": "rel_L2<1e-5 vs FP64; 64B chunks; 0-bit 1T==NT"
+      },
+      {
+        "id": 7,
+        "name": "f16c_gemv_4row",
+        "req_caps_mask": 3,
+        "req_caps_hex": "0x3",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA",
+          "BCIR_ASM_CAP_F16C"
+        ],
+        "host_supported": true,
+        "ymm_live": 12,
+        "lsd_uops": 28,
+        "align_bytes": 64,
+        "l1d_bytes": 8192,
+        "contract": "rel_L2<2e-3 vs FP64; 64B chunks; 0-bit 1T==NT"
+      },
+      {
+        "id": 8,
+        "name": "gqa_hm_f16c_decode",
+        "req_caps_mask": 3,
+        "req_caps_hex": "0x3",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA",
+          "BCIR_ASM_CAP_F16C"
+        ],
+        "host_supported": true,
+        "ymm_live": 12,
+        "lsd_uops": 0,
+        "align_bytes": 64,
+        "l1d_bytes": 16384,
+        "contract": "head-major group-shared F16C online softmax; 0-bit 1T==NT"
+      },
+      {
+        "id": 9,
+        "name": "mla_l1pin_f16c_decode",
+        "req_caps_mask": 3,
+        "req_caps_hex": "0x3",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA",
+          "BCIR_ASM_CAP_F16C"
+        ],
+        "host_supported": true,
+        "ymm_live": 14,
+        "lsd_uops": 0,
+        "align_bytes": 64,
+        "l1d_bytes": 24576,
+        "contract": "L1d-pinned loop-inverted absorbed MLA F16C; 0-bit 1T==NT"
+      },
+      {
+        "id": 10,
+        "name": "mla_l1pin_q8_decode",
+        "req_caps_mask": 3,
+        "req_caps_hex": "0x3",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA",
+          "BCIR_ASM_CAP_F16C"
+        ],
+        "host_supported": true,
+        "ymm_live": 14,
+        "lsd_uops": 0,
+        "align_bytes": 64,
+        "l1d_bytes": 24576,
+        "contract": "L1d-pinned absorbed MLA Q8 affine-folded (RAPID Eq.6); 0-bit 1T==NT"
+      },
+      {
+        "id": 11,
+        "name": "mpk_kalman_step_f32",
+        "req_caps_mask": 1,
+        "req_caps_hex": "0x1",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_AVX2_FMA"
+        ],
+        "host_supported": true,
+        "ymm_live": 10,
+        "lsd_uops": 0,
+        "align_bytes": 32,
+        "l1d_bytes": 16896,
+        "contract": "FP64 belief/gain + AVX2 slot update (rel_L2<2e-6 vs FP64)"
+      },
+      {
+        "id": 12,
+        "name": "hashevict_popcnt64",
+        "req_caps_mask": 4,
+        "req_caps_hex": "0x4",
+        "req_caps_names": [
+          "BCIR_ASM_CAP_POPCNT"
+        ],
+        "host_supported": true,
+        "ymm_live": 0,
+        "lsd_uops": 8,
+        "align_bytes": 64,
+        "l1d_bytes": 16384,
+        "contract": "exact 0-diff 64-bit Hamming similarity vs portable SWAR"
+      }
+    ]
+  }
+}
