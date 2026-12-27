@@ -1,0 +1,235 @@
+{
+  "schema": "bcir.haswell-ep.asm-registry/1",
+  "source_header": "runtime/c/bcir_asm_avx2.h",
+  "source_impl": "runtime/c/bcir_asm_avx2.c",
+  "host_cap_mask": 7,
+  "host_cap_hex": "0x7",
+  "host_caps": [
+    "BCIR_ASM_CAP_AVX2_FMA",
+    "BCIR_ASM_CAP_F16C",
+    "BCIR_ASM_CAP_POPCNT"
+  ],
+  "kernel_count": 13,
+  "capability_bits": {
+    "BCIR_ASM_CAP_AVX2_FMA": 1,
+    "BCIR_ASM_CAP_F16C": 2,
+    "BCIR_ASM_CAP_POPCNT": 4
+  },
+  "dispatch_policies": {
+    "BCIR_ASM_DISPATCH_C_KBLOCK": 0,
+    "BCIR_ASM_DISPATCH_ASM_KBLOCK": 1
+  },
+  "ir_registry_bindings": {
+    "opcodes_0_to_17": "bcir/model/opcodes.py::Opcode (0=NOP .. 15=T_MACC, 16=GEM_DISPATCH, 17=PROV_NOTE)",
+    "lanes_0_to_5": "bcir/model/lanes.py::Lane (0=U, 1=UX, 2=T, 3=GGG, 4=A, 5=H)",
+    "stride_classes_0_to_5": "bcir/model/lanes.py::StrideClass (0=SCALAR, 1=UNIT, 2=STRIDED, 3=CACHELINE, 4=TILE, 5=RANDOM)",
+    "domains_0_to_5": "bcir/model/lanes.py::Domain (0=RAM, 1=VRAM, 2=NVM, 3=MMIO, 4=CXL, 5=HBM)",
+    "mem_tiers_0_to_6": "mlir/include/BCIR/BCIRAttrs.td::BCIR_MemTier (0=l1, 1=l2, 2=l3, 3=dram, 4=hbm, 5=cxl, 6=ssd)",
+    "streampack_dispatch_0_to_1": "runtime/c/bcir_streampack.h::bcir_dispatch (0=CORE, 1=PIM)",
+    "streampack_versions": "BSPK v1..v4 (64B cache-line header, v4 per-RID generation vector R11)",
+    "runtime_status_0_to_26": "runtime/c/bcir_runtime.h::bcir_status (0=BCIR_OK .. 26=BCIR_ERR_INFEASIBLE)",
+    "asm_edges": "docs/languages/CFRONT_GUIDE.md (ASM1 c.asm:/c.asm.volatile:, ASM2 c.portio.*, ASM3/ASM3b barriers)"
+  },
+  "kernels": [
+    {
+      "id": 0,
+      "name": "sgemm_6x16_kblock",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 16,
+      "lsd_uops": 45,
+      "align_bytes": 32,
+      "l1d_bytes": 20480,
+      "contract": "0-ULP vs bcir_tensor_mm_kblock_pool; 0-bit 1T==NT"
+    },
+    {
+      "id": 1,
+      "name": "sgemm_6x16_fused",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 16,
+      "lsd_uops": 45,
+      "align_bytes": 32,
+      "l1d_bytes": 22528,
+      "contract": "0-ULP vs bcir_tensor_mm_fused_pool; 0-bit 1T==NT"
+    },
+    {
+      "id": 2,
+      "name": "swiglu_v2",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 14,
+      "lsd_uops": 0,
+      "align_bytes": 32,
+      "l1d_bytes": 4096,
+      "contract": "0-ULP vs bcir_tensor_silu_mul_v2_pool; 0-bit 1T==NT"
+    },
+    {
+      "id": 3,
+      "name": "swiglu_fused_proj",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 16,
+      "lsd_uops": 45,
+      "align_bytes": 32,
+      "l1d_bytes": 24576,
+      "contract": "0-ULP vs dual KBLOCK + silu_mul_v2; 0-bit 1T==NT"
+    },
+    {
+      "id": 4,
+      "name": "rmsnorm_fp64",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 10,
+      "lsd_uops": 0,
+      "align_bytes": 32,
+      "l1d_bytes": 4096,
+      "contract": "FP64 sum-of-squares (Rule P3); 0-bit 1T==NT"
+    },
+    {
+      "id": 5,
+      "name": "f16c_adamw_blk64",
+      "req_caps_mask": 3,
+      "req_caps_hex": "0x3",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA",
+        "BCIR_ASM_CAP_F16C"
+      ],
+      "host_supported": true,
+      "ymm_live": 14,
+      "lsd_uops": 0,
+      "align_bytes": 64,
+      "l1d_bytes": 8192,
+      "contract": "64-elem FP32 block scale, FLT_MIN floor; 0-bit 1T==NT"
+    },
+    {
+      "id": 6,
+      "name": "fp32_gemv_4row",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 12,
+      "lsd_uops": 24,
+      "align_bytes": 64,
+      "l1d_bytes": 8192,
+      "contract": "rel_L2<1e-5 vs FP64; 64B chunks; 0-bit 1T==NT"
+    },
+    {
+      "id": 7,
+      "name": "f16c_gemv_4row",
+      "req_caps_mask": 3,
+      "req_caps_hex": "0x3",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA",
+        "BCIR_ASM_CAP_F16C"
+      ],
+      "host_supported": true,
+      "ymm_live": 12,
+      "lsd_uops": 28,
+      "align_bytes": 64,
+      "l1d_bytes": 8192,
+      "contract": "rel_L2<2e-3 vs FP64; 64B chunks; 0-bit 1T==NT"
+    },
+    {
+      "id": 8,
+      "name": "gqa_hm_f16c_decode",
+      "req_caps_mask": 3,
+      "req_caps_hex": "0x3",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA",
+        "BCIR_ASM_CAP_F16C"
+      ],
+      "host_supported": true,
+      "ymm_live": 12,
+      "lsd_uops": 0,
+      "align_bytes": 64,
+      "l1d_bytes": 16384,
+      "contract": "head-major group-shared F16C online softmax; 0-bit 1T==NT"
+    },
+    {
+      "id": 9,
+      "name": "mla_l1pin_f16c_decode",
+      "req_caps_mask": 3,
+      "req_caps_hex": "0x3",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA",
+        "BCIR_ASM_CAP_F16C"
+      ],
+      "host_supported": true,
+      "ymm_live": 14,
+      "lsd_uops": 0,
+      "align_bytes": 64,
+      "l1d_bytes": 24576,
+      "contract": "L1d-pinned loop-inverted absorbed MLA F16C; 0-bit 1T==NT"
+    },
+    {
+      "id": 10,
+      "name": "mla_l1pin_q8_decode",
+      "req_caps_mask": 3,
+      "req_caps_hex": "0x3",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA",
+        "BCIR_ASM_CAP_F16C"
+      ],
+      "host_supported": true,
+      "ymm_live": 14,
+      "lsd_uops": 0,
+      "align_bytes": 64,
+      "l1d_bytes": 24576,
+      "contract": "L1d-pinned absorbed MLA Q8 affine-folded (RAPID Eq.6); 0-bit 1T==NT"
+    },
+    {
+      "id": 11,
+      "name": "mpk_kalman_step_f32",
+      "req_caps_mask": 1,
+      "req_caps_hex": "0x1",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_AVX2_FMA"
+      ],
+      "host_supported": true,
+      "ymm_live": 10,
+      "lsd_uops": 0,
+      "align_bytes": 32,
+      "l1d_bytes": 16896,
+      "contract": "FP64 belief/gain + AVX2 slot update (rel_L2<2e-6 vs FP64)"
+    },
+    {
+      "id": 12,
+      "name": "hashevict_popcnt64",
+      "req_caps_mask": 4,
+      "req_caps_hex": "0x4",
+      "req_caps_names": [
+        "BCIR_ASM_CAP_POPCNT"
+      ],
+      "host_supported": true,
+      "ymm_live": 0,
+      "lsd_uops": 8,
+      "align_bytes": 64,
+      "l1d_bytes": 16384,
+      "contract": "exact 0-diff 64-bit Hamming similarity vs portable SWAR"
+    }
+  ]
+}

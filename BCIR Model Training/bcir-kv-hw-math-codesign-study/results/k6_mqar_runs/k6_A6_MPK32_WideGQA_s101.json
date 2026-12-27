@@ -1,0 +1,24 @@
+{
+  "track": "R0_recall",
+  "arm": "A6_MPK32_WideGQA", "seed": 101, "steps": 350, "tokens": 1433600,
+  "non_embed_params": 730892, "total_params": 796428, "ff": 320,
+  "state_4k_fp32_kib": 4129.00, "state_4k_f16_kib": 2081.00,
+  "peak_lr": 0.000500, "final_train_loss": 4.78244, "nan_inf": 0,
+  "train_sec": 177.70, "train_tok_s": 8067.4, "vmhwm_mib": 199.50,
+  "cached_decode_tok_s": {"fp32_T256": 3577.6, "f16c_T256": 3831.0, "f16c_T1024": 2187.0, "f16c_T4096": 555.8},
+  "eval_acc_pct": {
+    "kv1_T256": 17.19,
+    "kv2_T256": 26.56,
+    "kv4_T256": 21.88,
+    "mqar8_T256": 10.74,
+    "mqar16_T256": 4.39,
+    "value_swap_T256": 9.38,
+    "query_change_T256": 0.00,
+    "ordered_T256": 1.25,
+    "passkey_T256": 0.00,
+    "kv1_T1024": 0.00,
+    "kv4_T1024": 9.38,
+    "passkey_T1024": 0.00,
+    "ordered_T1024": 1.08
+  }
+}

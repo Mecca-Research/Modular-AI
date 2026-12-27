@@ -1,0 +1,11 @@
+{
+  "track": "L1_real_lm",
+  "arm": "A1_GQA_B0", "seed": 202, "steps": 300, "tokens": 614400,
+  "non_embed_params": 4427008, "total_params": 5475584, "ff": 704,
+  "state_4k_fp32_mib": 24.000, "state_4k_f16_mib": 12.000,
+  "peak_lr": 0.003500, "final_train_loss": 6.56355, "nan_inf": 0,
+  "train_sec": 318.56, "train_tok_s": 1928.7, "vmhwm_mib": 412.46,
+  "eval_bpb": {"dev": 2.93934, "test_bcir": 3.07655, "test_gpt": 2.55843, "extrap_4x_dev": 2.88355},
+  "eval_ce": {"dev": 6.60874, "test_bcir": 6.60328, "test_gpt": 6.43452, "extrap_4x_dev": 6.60517},
+  "cached_decode_tok_s": {"fp32_T256": 388.7, "f16c_T256": 379.5, "f16c_T1024": 241.2, "f16c_T4096": 102.8}
+}

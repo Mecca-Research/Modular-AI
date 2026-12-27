@@ -1,0 +1,105 @@
+{
+  "recall_files": {
+    "recall/r0_train_T256_s101.rcl": {
+      "bytes": 16050064,
+      "sha256": "4a79e5223c28a361fa7c1a74e9bfcc00b03f0c0a82366c4196af13d7155db758"
+    },
+    "recall/r0_train_T256_s202.rcl": {
+      "bytes": 16050064,
+      "sha256": "bbdba4ca0fceb8b3a86e49dc2ed29d1dbb995842b2a43d4efaba69ae06076454"
+    },
+    "recall/r0_train_T256_s303.rcl": {
+      "bytes": 16050064,
+      "sha256": "d5fe0b5764e66fcb2427cd60775cc24454d9a613de0a10af91e3d40ba836c00f"
+    },
+    "recall/eval/kv1_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "107e20e9f244d39b380cb07f24453bbefdf51b50c423d3f645300ebe377fa86d"
+    },
+    "recall/eval/kv2_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "17ceb0374ab60d6bd425df041f39d5e8cefa59ea5cfb38d065b6350b5f2709c8"
+    },
+    "recall/eval/kv4_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "1f557adc872a3d6c76ee9b1f2de9a586ff9984e1fa3fa389e1056e7a5899157e"
+    },
+    "recall/eval/mqar8_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "007081cd0efd7759db210e34197db7c1b7b69d57d393c11297fe02a41ade2329"
+    },
+    "recall/eval/mqar16_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "a0fad82d84b3e0138f2066250bedb9dab3ce61edc16ee8ea56de6b3e7499432d"
+    },
+    "recall/eval/value_swap_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "0d2e4ce5b0238605903a0d80eb5d3a6e80d2e64fe69ceb3052d2c0cb9564c94d"
+    },
+    "recall/eval/query_change_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "fbb03f9b771126ee7eb388b5577d426cf5f1281a32fb4998502ccfe4932ca9e9"
+    },
+    "recall/eval/ordered_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "9e9ff88a32ebb0be28a569efb26427e362a8d0cbe0d2a4c01171cafd0d7d43dc"
+    },
+    "recall/eval/passkey_T256.rcl": {
+      "bytes": 164416,
+      "sha256": "83e7735b8f6594c497cb261193254531cf14759dc48d6ff7a017d37b0c828c4e"
+    },
+    "recall/eval/kv1_T1024.rcl": {
+      "bytes": 328000,
+      "sha256": "7dcc1d7bde17a4006795f3790209f4ac6106aa4f52635675a60bce4b81cadbcd"
+    },
+    "recall/eval/kv4_T1024.rcl": {
+      "bytes": 328000,
+      "sha256": "aefb023fc58a4452302b31163cb74594ccbf2a6fb7c25bc726ce223f8986d041"
+    },
+    "recall/eval/passkey_T1024.rcl": {
+      "bytes": 328000,
+      "sha256": "06caad6f4bacd44615d30c8426dfeee7032aaff931c57a4af974f67ff5a9874e"
+    },
+    "recall/eval/ordered_T1024.rcl": {
+      "bytes": 328000,
+      "sha256": "3aa41abcece55c7f4e394f7a72addf909ab5c354b02af1e957b761a8a92871ca"
+    },
+    "recall/k6_mqar8_T256_s101.rcl": {
+      "bytes": 7704064,
+      "sha256": "3c09b46ac8e6dacd8372c7f97a930af5d7bf29f502b8045c0ce9068278528525"
+    }
+  },
+  "corpus": {
+    "vocab": 4096,
+    "bcir_docs_count": 111,
+    "gpt_docs_count": 57,
+    "splits": {
+      "train": {
+        "tokens": 6842691,
+        "utf8_bytes": 22972972,
+        "bytes_per_token": 3.3573,
+        "sha256": "2fae96b66ebf19cfc34b21d72ee1d037512300e35d5ed18aa8f7ced2a1d49e90"
+      },
+      "dev": {
+        "tokens": 686786,
+        "utf8_bytes": 2220638,
+        "bytes_per_token": 3.2334,
+        "sha256": "80441c377a95bf44bff909c6ce9f64e6f2ca76978daf5aeebae0b6ffa1dedd63"
+      },
+      "test_bcir": {
+        "tokens": 114335,
+        "utf8_bytes": 353664,
+        "bytes_per_token": 3.0932,
+        "sha256": "fe4dc8e5275d32303db98cfd8ff7a8be88806b188e1bcc737bdc8ccae24e7941"
+      },
+      "test_gpt": {
+        "tokens": 1514805,
+        "utf8_bytes": 5429091,
+        "bytes_per_token": 3.584,
+        "sha256": "a130aecd013e85abdb9afe9b80da1ff2271042f7c3ff6c535327d57f8d6cdf47"
+      }
+    },
+    "tokenizer_sha256": "d526a5d42bee3a8c6b31efd6bfe04b757725977f0d10d40be8afae8cca40b8cc",
+    "tok_byte_lens_sha256": "d25ce48d5905eaea96995dcd964481c717b3d038c15c5dabd96cf4d2c6b0e639"
+  }
+}
