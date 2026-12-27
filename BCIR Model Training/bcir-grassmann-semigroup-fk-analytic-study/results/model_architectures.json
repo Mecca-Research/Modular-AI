@@ -296,17 +296,17 @@
     {
       "arm": "A7_CoDesign_Hybrid",
       "study": "PR #257 (KV Co-Design)",
-      "family": "MPK32 + Absorbed MLA Hybrid",
+      "family": "MPK32 + GrassmannWedge + Absorbed MLA Hybrid",
       "r0_layers": [
         "MPK32",
         "MLA_Abs",
-        "MPK32",
+        "GrassmannWedge(R=22)",
         "MLA_Abs"
       ],
       "l1_layers": [
         "MPK32",
         "MLA_Abs",
-        "MPK32",
+        "GrassmannWedge(R=22)",
         "MLA_Abs",
         "MPK32",
         "MLA_Abs"
@@ -317,7 +317,9 @@
         "hd": 32,
         "dc": 64,
         "dr": 8,
-        "mpk_slots": 32
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "bivectors": 231
       },
       "l1_heads": {
         "H": 4,
@@ -325,9 +327,11 @@
         "hd": 64,
         "dc": 128,
         "dr": 16,
-        "mpk_slots": 32
+        "mpk_slots": 32,
+        "wedge_rank": 22,
+        "bivectors": 231
       },
-      "extra": "Alternating O(1) MPK32 + Absorbed MLA (KERN_9/10); 68.8% R0 KV1-1K extrapolation",
+      "extra": "O(1) MPK32 + GrassmannWedge (R=22) + Absorbed MLA (KERN_9/10); 68.8% R0 KV1-1K extrapolation",
       "r0_measured": {
         "ff": 304,
         "non_embed_params": 747692,
@@ -400,8 +404,8 @@
       "r0_layers": [
         "MPK32",
         "GrassmannWedge(R=22)",
-        "MPK32",
-        "WideGQA"
+        "WideGQA",
+        "MPK32"
       ],
       "l1_layers": [
         "MPK32",
@@ -427,7 +431,7 @@
         "wedge_rank": 22,
         "bivectors": 231
       },
-      "extra": "Repeating [MPK32, GrassmannWedge, WideGQA] triad; 2.065 MiB 4K F16 (-82.8% vs A1), 0.377 MiB Q2_DHT (31.8x vs A1 F16)",
+      "extra": "Repeating [MPK32, GrassmannWedge, WideGQA] triad (l%3); 2.065 MiB 4K F16 (-82.8% vs A1), 0.377 MiB Q2_DHT (31.8x vs A1 F16)",
       "r0_measured": {
         "ff": 304,
         "non_embed_params": 741516,
@@ -450,8 +454,8 @@
       "r0_layers": [
         "MPK32+CSD",
         "Wedge+CSD",
-        "MPK32+CSD",
-        "WideGQA+CSD"
+        "WideGQA+CSD",
+        "MPK32+CSD"
       ],
       "l1_layers": [
         "MPK32+CSD",
@@ -477,7 +481,7 @@
         "wedge_rank": 22,
         "csd_pairs": 128
       },
-      "extra": "Cayley-Strang C0-semigroup A=B+C (B<=-mu0*I, C=-C^T) on every residual block; ||S(dt)||_2 <= 1 certified",
+      "extra": "Cayley-Strang C0-semigroup A=B+C (B<=-mu0*I, C=-C^T) on every residual block (l%3 triad); ||S(dt)||_2 <= 1 certified",
       "r0_measured": {
         "ff": 304,
         "non_embed_params": 742540,
@@ -500,8 +504,8 @@
       "r0_layers": [
         "MPK32",
         "GrassmannWedge(R=22)",
-        "MPK32",
-        "PoissonGQA(p=4)"
+        "PoissonGQA(p=4)",
+        "MPK32"
       ],
       "l1_layers": [
         "MPK32",
@@ -527,7 +531,7 @@
         "wedge_rank": 22,
         "poisson_p": 4
       },
-      "extra": "Zero-expf B^8 harmonic Poisson kernel P_r(q,k) proportional to ((1-r)^2 / (1+r^2-2r<q,k>))^4; 266.2 tok/s 4K decode (2.54x vs A1)",
+      "extra": "Zero-expf B^8 harmonic Poisson kernel P_r(q,k) proportional to ((1-r)^2 / (1+r^2-2r<q,k>))^4 (l%3 triad); 266.2 tok/s 4K decode (2.54x vs A1)",
       "r0_measured": {
         "ff": 304,
         "non_embed_params": 741518,
@@ -550,8 +554,8 @@
       "r0_layers": [
         "MPK32",
         "HartleyPoisson(DHT)",
-        "MPK32",
-        "WideGQA"
+        "WideGQA",
+        "MPK32"
       ],
       "l1_layers": [
         "MPK32",

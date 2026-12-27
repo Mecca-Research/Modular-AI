@@ -1,16 +1,16 @@
 {
+  "schema": "bcir.study-manifest/1",
   "study": "bcir-grassmann-semigroup-fk-analytic-study",
-  "file_count": 39,
   "files": [
     {
       "path": "ARCHITECTURES.md",
-      "bytes": 11405,
-      "sha256": "7e7ecb5acb191d6c2ebdf820878bfcc5575cd9c51b45238f8add024b9fca11ad"
+      "bytes": 11528,
+      "sha256": "241116b2172232a617e35c5c5e6b5c86269924ecb724a402e0dc9854fdba70f6"
     },
     {
       "path": "FULL_MODEL_RUNS.md",
-      "bytes": 10146,
-      "sha256": "9a415c1da79bb1ff9c75e1a909941346baf8e9189bb29ae1dc364af684fa2b1d"
+      "bytes": 10645,
+      "sha256": "5f305286a92c55d93c66bb473503d24557004243cb2d34e2ea786ae435cb9417"
     },
     {
       "path": "README.md",
@@ -104,8 +104,8 @@
     },
     {
       "path": "results/model_architectures.json",
-      "bytes": 21245,
-      "sha256": "02a1a5f187c2e763d4e151ea753db86a588729637ec61af4172ed6d7c8472586"
+      "bytes": 21438,
+      "sha256": "4889aa50282d410664818d7582cab52a2b8153d13f3d985e709a8cdec14f5842"
     },
     {
       "path": "results/r0_runs/r0_A6W_CSD_Semigroup_s101.json",
@@ -184,8 +184,8 @@
     },
     {
       "path": "src/export_architectures_and_full_runs.py",
-      "bytes": 25092,
-      "sha256": "d08245ce27d3f3240f33259d61f53b2c3077eafc20f36f36149c29d76039983b"
+      "bytes": 25785,
+      "sha256": "fb51883e915b5a672a81a349123b9a6c2327391007a2aa93f4c39f327ca049cc"
     },
     {
       "path": "src/stage3_q4_dht_vs_fwht.py",

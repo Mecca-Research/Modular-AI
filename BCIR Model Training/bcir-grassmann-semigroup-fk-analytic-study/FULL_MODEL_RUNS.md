@@ -62,4 +62,7 @@ Every individual model training run, seed, hyperparameter setting, evaluation sc
 
 ## 4. Reloading Archived Checkpoints
 
-All 40 trained `.kvckpt` weight files are stored under `BCIR Model Training/checkpoints-2026-12/` (`grassmann-semigroup-fk-2026-12-25/` and `kv-hw-math-codesign-2026-12-25/`) and can be loaded directly by `src/stage3_q4_dht_vs_fwht.py` and `src/bcir_adv_math_engine.c::kv_load_checkpoint` without retraining.
+All 40 trained `.kvckpt` weight files are stored under `BCIR Model Training/checkpoints-2026-12/` and can be reloaded without retraining:
+- **Python (all 40 checkpoints):** `src/stage3_q4_dht_vs_fwht.py::load_kvckpt` automatically detects both the 112-byte PR #257 `kv_model_cfg` header and the 116-byte PR #258 `kv_model_cfg` header (`use_csd_semigroup`).
+- **Native C11 (`kv-hw-math-codesign-2026-12-25/`, 24 PR #257 baseline checkpoints, 112-byte header):** `BCIR Model Training/bcir-kv-hw-math-codesign-study/src/bcir_kv_codesign_engine.c::kv_model_load` (and `stage3_posthoc_kv_and_transmla.py`).
+- **Native C11 (`grassmann-semigroup-fk-2026-12-25/`, 16 PR #258 checkpoints, 116-byte header):** `BCIR Model Training/bcir-grassmann-semigroup-fk-analytic-study/src/bcir_adv_math_engine.c::kv_model_load`.
