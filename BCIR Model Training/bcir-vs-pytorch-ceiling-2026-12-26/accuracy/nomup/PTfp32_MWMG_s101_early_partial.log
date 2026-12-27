@@ -1,0 +1,5 @@
+/home/claude/cmp/src/pt_train.py:170: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  lv = float(loss)
+PTfp32_MWMG_s101_lr0.002 step 122/1220 loss 7.40327 dev-slice 3.02619 t 542s (4444 ms/step)
+PTfp32_MWMG_s101_lr0.002 step 244/1220 loss 6.72035 dev-slice 2.81445 t 1085s (4446 ms/step)

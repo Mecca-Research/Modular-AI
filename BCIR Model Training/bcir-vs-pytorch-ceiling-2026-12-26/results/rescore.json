@@ -1,0 +1,4035 @@
+{
+ "scorer": "MIXER-EXT FP32 policy, batch 8, T 512",
+ "l1": [
+  {
+   "stack": "BCIR native GEM/StreamPack",
+   "arm": "B0",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/NATIVE_B0_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.82141,
+    "bcir_docs": 2.60817,
+    "gpt_data": 1.79091
+   },
+   "test": {
+    "pooled": 2.25421,
+    "bcir_docs": 2.3467,
+    "gpt_data": 2.24373
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.82142,
+     "bcir_docs": 2.60818,
+     "gpt_data": 1.79092
+    },
+    "test": {
+     "pooled": 2.25423,
+     "bcir_docs": 2.34671,
+     "gpt_data": 2.24375
+    }
+   }
+  },
+  {
+   "stack": "BCIR native GEM/StreamPack",
+   "arm": "B0",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/NATIVE_B0_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.83812,
+    "bcir_docs": 2.62718,
+    "gpt_data": 1.80753
+   },
+   "test": {
+    "pooled": 2.26864,
+    "bcir_docs": 2.37684,
+    "gpt_data": 2.25638
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.83813,
+     "bcir_docs": 2.62718,
+     "gpt_data": 1.80754
+    },
+    "test": {
+     "pooled": 2.26862,
+     "bcir_docs": 2.37686,
+     "gpt_data": 2.25636
+    }
+   }
+  },
+  {
+   "stack": "BCIR native GEM/StreamPack",
+   "arm": "B0",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/NATIVE_B0_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.83213,
+    "bcir_docs": 2.60869,
+    "gpt_data": 1.80203
+   },
+   "test": {
+    "pooled": 2.27335,
+    "bcir_docs": 2.37073,
+    "gpt_data": 2.26231
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.83215,
+     "bcir_docs": 2.60869,
+     "gpt_data": 1.80205
+    },
+    "test": {
+     "pooled": 2.27334,
+     "bcir_docs": 2.37073,
+     "gpt_data": 2.26231
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "B0",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/PTbf16_B0_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.81815,
+    "bcir_docs": 2.59894,
+    "gpt_data": 1.78789
+   },
+   "test": {
+    "pooled": 2.24936,
+    "bcir_docs": 2.3434,
+    "gpt_data": 2.2387
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.81816,
+     "bcir_docs": 2.59896,
+     "gpt_data": 1.78789
+    },
+    "test": {
+     "pooled": 2.24938,
+     "bcir_docs": 2.3434,
+     "gpt_data": 2.23873
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "B0",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/PTbf16_B0_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.81805,
+    "bcir_docs": 2.59717,
+    "gpt_data": 1.78785
+   },
+   "test": {
+    "pooled": 2.25299,
+    "bcir_docs": 2.35328,
+    "gpt_data": 2.24162
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.81806,
+     "bcir_docs": 2.59717,
+     "gpt_data": 1.78786
+    },
+    "test": {
+     "pooled": 2.25298,
+     "bcir_docs": 2.35327,
+     "gpt_data": 2.24161
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "B0",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/PTbf16_B0_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.83102,
+    "bcir_docs": 2.61328,
+    "gpt_data": 1.80069
+   },
+   "test": {
+    "pooled": 2.2738,
+    "bcir_docs": 2.37041,
+    "gpt_data": 2.26285
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.83102,
+     "bcir_docs": 2.61332,
+     "gpt_data": 1.8007
+    },
+    "test": {
+     "pooled": 2.27381,
+     "bcir_docs": 2.37041,
+     "gpt_data": 2.26286
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/PTbf16_MWMG_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80581,
+    "bcir_docs": 2.5877,
+    "gpt_data": 1.77551
+   },
+   "test": {
+    "pooled": 2.23424,
+    "bcir_docs": 2.33072,
+    "gpt_data": 2.2233
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.80581,
+     "bcir_docs": 2.58774,
+     "gpt_data": 1.7755
+    },
+    "test": {
+     "pooled": 2.23422,
+     "bcir_docs": 2.33075,
+     "gpt_data": 2.22328
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/PTbf16_MWMG_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80165,
+    "bcir_docs": 2.57917,
+    "gpt_data": 1.77151
+   },
+   "test": {
+    "pooled": 2.23473,
+    "bcir_docs": 2.34083,
+    "gpt_data": 2.22271
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.80168,
+     "bcir_docs": 2.57919,
+     "gpt_data": 1.77154
+    },
+    "test": {
+     "pooled": 2.23474,
+     "bcir_docs": 2.34086,
+     "gpt_data": 2.22271
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/PTbf16_MWMG_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.78901,
+    "bcir_docs": 2.55313,
+    "gpt_data": 1.75939
+   },
+   "test": {
+    "pooled": 2.22932,
+    "bcir_docs": 2.32925,
+    "gpt_data": 2.21799
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.78901,
+     "bcir_docs": 2.55308,
+     "gpt_data": 1.75939
+    },
+    "test": {
+     "pooled": 2.22935,
+     "bcir_docs": 2.32925,
+     "gpt_data": 2.21802
+    }
+   }
+  },
+  {
+   "stack": "PyTorch fp32",
+   "arm": "B0",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/PTfp32_B0_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.82214,
+    "bcir_docs": 2.60664,
+    "gpt_data": 1.79173
+   },
+   "test": {
+    "pooled": 2.25122,
+    "bcir_docs": 2.34375,
+    "gpt_data": 2.24074
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.82213,
+     "bcir_docs": 2.60664,
+     "gpt_data": 1.79172
+    },
+    "test": {
+     "pooled": 2.25122,
+     "bcir_docs": 2.34376,
+     "gpt_data": 2.24074
+    }
+   }
+  },
+  {
+   "stack": "PyTorch fp32",
+   "arm": "B0",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/PTfp32_B0_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.82972,
+    "bcir_docs": 2.60822,
+    "gpt_data": 1.79954
+   },
+   "test": {
+    "pooled": 2.25701,
+    "bcir_docs": 2.36412,
+    "gpt_data": 2.24488
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.82972,
+     "bcir_docs": 2.60824,
+     "gpt_data": 1.79955
+    },
+    "test": {
+     "pooled": 2.25701,
+     "bcir_docs": 2.3641,
+     "gpt_data": 2.24487
+    }
+   }
+  },
+  {
+   "stack": "PyTorch fp32",
+   "arm": "B0",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/PTfp32_B0_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.82474,
+    "bcir_docs": 2.60545,
+    "gpt_data": 1.79448
+   },
+   "test": {
+    "pooled": 2.26165,
+    "bcir_docs": 2.36465,
+    "gpt_data": 2.24997
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.82475,
+     "bcir_docs": 2.60547,
+     "gpt_data": 1.79448
+    },
+    "test": {
+     "pooled": 2.26167,
+     "bcir_docs": 2.36466,
+     "gpt_data": 2.25
+    }
+   }
+  },
+  {
+   "stack": "PyTorch fp32",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/PTfp32_MWMG_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80719,
+    "bcir_docs": 2.58842,
+    "gpt_data": 1.77691
+   },
+   "test": {
+    "pooled": 2.23919,
+    "bcir_docs": 2.33435,
+    "gpt_data": 2.2284
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.8072,
+     "bcir_docs": 2.58843,
+     "gpt_data": 1.77692
+    },
+    "test": {
+     "pooled": 2.23921,
+     "bcir_docs": 2.33435,
+     "gpt_data": 2.22843
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "B0",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/ext/B0_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.77092,
+    "bcir_docs": 2.55463,
+    "gpt_data": 1.74054
+   },
+   "test": {
+    "pooled": 2.20257,
+    "bcir_docs": 2.29637,
+    "gpt_data": 2.19194
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.77092,
+     "bcir_docs": 2.55462,
+     "gpt_data": 1.74055
+    },
+    "test": {
+     "pooled": 2.2026,
+     "bcir_docs": 2.29636,
+     "gpt_data": 2.19197
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "B0",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/ext/B0_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.7878,
+    "bcir_docs": 2.55932,
+    "gpt_data": 1.7579
+   },
+   "test": {
+    "pooled": 2.21845,
+    "bcir_docs": 2.31518,
+    "gpt_data": 2.20749
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.78781,
+     "bcir_docs": 2.55934,
+     "gpt_data": 1.7579
+    },
+    "test": {
+     "pooled": 2.21847,
+     "bcir_docs": 2.31522,
+     "gpt_data": 2.20751
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "B0",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/ext/B0_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.76739,
+    "bcir_docs": 2.53522,
+    "gpt_data": 1.73763
+   },
+   "test": {
+    "pooled": 2.21625,
+    "bcir_docs": 2.30075,
+    "gpt_data": 2.20668
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.7674,
+     "bcir_docs": 2.53519,
+     "gpt_data": 1.73764
+    },
+    "test": {
+     "pooled": 2.21627,
+     "bcir_docs": 2.30075,
+     "gpt_data": 2.20669
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/ext/MWMG_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80653,
+    "bcir_docs": 2.58792,
+    "gpt_data": 1.77625
+   },
+   "test": {
+    "pooled": 2.23448,
+    "bcir_docs": 2.33326,
+    "gpt_data": 2.22329
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.80654,
+     "bcir_docs": 2.58792,
+     "gpt_data": 1.77625
+    },
+    "test": {
+     "pooled": 2.23448,
+     "bcir_docs": 2.33324,
+     "gpt_data": 2.22328
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/ext/MWMG_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80599,
+    "bcir_docs": 2.58342,
+    "gpt_data": 1.77586
+   },
+   "test": {
+    "pooled": 2.24125,
+    "bcir_docs": 2.34544,
+    "gpt_data": 2.22944
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.80601,
+     "bcir_docs": 2.58341,
+     "gpt_data": 1.77588
+    },
+    "test": {
+     "pooled": 2.24125,
+     "bcir_docs": 2.34545,
+     "gpt_data": 2.22944
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/ext/MWMG_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.79272,
+    "bcir_docs": 2.56028,
+    "gpt_data": 1.76297
+   },
+   "test": {
+    "pooled": 2.23141,
+    "bcir_docs": 2.33379,
+    "gpt_data": 2.21981
+   },
+   "amx_policy": {
+    "dev": {
+     "pooled": 1.79272,
+     "bcir_docs": 2.56027,
+     "gpt_data": 1.76297
+    },
+    "test": {
+     "pooled": 2.2314,
+     "bcir_docs": 2.33378,
+     "gpt_data": 2.2198
+    }
+   }
+  }
+ ],
+ "l1_test_summary": {
+  "BCIR MIXER-EXT | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.20257,
+    2.21845,
+    2.21625
+   ],
+   "mean": 2.21242,
+   "sd": 0.0086
+  },
+  "BCIR MIXER-EXT | MWMG": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.23448,
+    2.24125,
+    2.23141
+   ],
+   "mean": 2.23571,
+   "sd": 0.00503
+  },
+  "BCIR native GEM/StreamPack | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.25421,
+    2.26864,
+    2.27335
+   ],
+   "mean": 2.2654,
+   "sd": 0.00997
+  },
+  "PyTorch bf16 | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.24936,
+    2.25299,
+    2.2738
+   ],
+   "mean": 2.25872,
+   "sd": 0.01319
+  },
+  "PyTorch bf16 | MWMG": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.23424,
+    2.23473,
+    2.22932
+   ],
+   "mean": 2.23276,
+   "sd": 0.00299
+  },
+  "PyTorch fp32 | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.25122,
+    2.25701,
+    2.26165
+   ],
+   "mean": 2.25663,
+   "sd": 0.00523
+  },
+  "PyTorch fp32 | MWMG": {
+   "n": 1,
+   "seeds": [
+    101
+   ],
+   "values": [
+    2.23919
+   ],
+   "mean": 2.23919,
+   "sd": null
+  }
+ },
+ "l1_dev_summary": {
+  "BCIR MIXER-EXT | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.77092,
+    1.7878,
+    1.76739
+   ],
+   "mean": 1.77537,
+   "sd": 0.01091
+  },
+  "BCIR MIXER-EXT | MWMG": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.80653,
+    1.80599,
+    1.79272
+   ],
+   "mean": 1.80175,
+   "sd": 0.00782
+  },
+  "BCIR native GEM/StreamPack | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.82141,
+    1.83812,
+    1.83213
+   ],
+   "mean": 1.83055,
+   "sd": 0.00847
+  },
+  "PyTorch bf16 | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.81815,
+    1.81805,
+    1.83102
+   ],
+   "mean": 1.82241,
+   "sd": 0.00746
+  },
+  "PyTorch bf16 | MWMG": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.80581,
+    1.80165,
+    1.78901
+   ],
+   "mean": 1.79882,
+   "sd": 0.00875
+  },
+  "PyTorch fp32 | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.82214,
+    1.82972,
+    1.82474
+   ],
+   "mean": 1.82553,
+   "sd": 0.00385
+  },
+  "PyTorch fp32 | MWMG": {
+   "n": 1,
+   "seeds": [
+    101
+   ],
+   "values": [
+    1.80719
+   ],
+   "mean": 1.80719,
+   "sd": null
+  }
+ },
+ "r0": [
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/r0ext/MWMG_s101.weights",
+   "eval": {
+    "kv1_T1024": {
+     "amx": 0.009,
+     "fp32": 0.009
+    },
+    "kv1_T128": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv1_T256": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv1_T512": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv2_T1024": {
+     "amx": 0.0075,
+     "fp32": 0.0075
+    },
+    "kv2_T128": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv2_T256": {
+     "amx": 0.0055,
+     "fp32": 0.0055
+    },
+    "kv2_T512": {
+     "amx": 0.0065,
+     "fp32": 0.0065
+    },
+    "kv4_T1024": {
+     "amx": 0.00425,
+     "fp32": 0.00425
+    },
+    "kv4_T128": {
+     "amx": 0.00425,
+     "fp32": 0.00425
+    },
+    "kv4_T256": {
+     "amx": 0.003,
+     "fp32": 0.003
+    },
+    "kv4_T512": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv8_T1024": {
+     "amx": 0.00375,
+     "fp32": 0.00375
+    },
+    "kv8_T128": {
+     "amx": 0.00413,
+     "fp32": 0.00413
+    },
+    "kv8_T256": {
+     "amx": 0.00438,
+     "fp32": 0.00438
+    },
+    "kv8_T512": {
+     "amx": 0.00413,
+     "fp32": 0.00413
+    },
+    "mqar16_T256": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "mqar16_T512": {
+     "amx": 0.00481,
+     "fp32": 0.00481
+    },
+    "mqar32_T256": {
+     "amx": 0.00397,
+     "fp32": 0.00397
+    },
+    "mqar32_T512": {
+     "amx": 0.00459,
+     "fp32": 0.00459
+    },
+    "mqar8_T256": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "mqar8_T512": {
+     "amx": 0.00363,
+     "fp32": 0.00363
+    },
+    "ordered_T1024": {
+     "amx": 0.06179,
+     "fp32": 0.06179
+    },
+    "ordered_T256": {
+     "amx": 0.06252,
+     "fp32": 0.06252
+    },
+    "ordered_T512": {
+     "amx": 0.06172,
+     "fp32": 0.06172
+    },
+    "passkey_T1024": {
+     "amx": 0.0984,
+     "fp32": 0.0984
+    },
+    "passkey_T256": {
+     "amx": 0.1024,
+     "fp32": 0.1024
+    },
+    "passkey_T512": {
+     "amx": 0.0974,
+     "fp32": 0.0974
+    },
+    "query_change_T1024": {
+     "amx": 0.002,
+     "fp32": 0.002
+    },
+    "query_change_T128": {
+     "amx": 0.0,
+     "fp32": 0.0
+    },
+    "query_change_T256": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "query_change_T512": {
+     "amx": 0.008,
+     "fp32": 0.008
+    },
+    "value_swap_T1024": {
+     "amx": 0.00425,
+     "fp32": 0.00425
+    },
+    "value_swap_T128": {
+     "amx": 0.00425,
+     "fp32": 0.00425
+    },
+    "value_swap_T256": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "value_swap_T512": {
+     "amx": 0.005,
+     "fp32": 0.005
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/r0ext/MWMG_s202.weights",
+   "eval": {
+    "kv1_T1024": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv1_T128": {
+     "amx": 0.012,
+     "fp32": 0.012
+    },
+    "kv1_T256": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "kv1_T512": {
+     "amx": 0.009,
+     "fp32": 0.009
+    },
+    "kv2_T1024": {
+     "amx": 0.007,
+     "fp32": 0.007
+    },
+    "kv2_T128": {
+     "amx": 0.003,
+     "fp32": 0.0035
+    },
+    "kv2_T256": {
+     "amx": 0.0075,
+     "fp32": 0.0075
+    },
+    "kv2_T512": {
+     "amx": 0.0045,
+     "fp32": 0.0045
+    },
+    "kv4_T1024": {
+     "amx": 0.00325,
+     "fp32": 0.00325
+    },
+    "kv4_T128": {
+     "amx": 0.0055,
+     "fp32": 0.0055
+    },
+    "kv4_T256": {
+     "amx": 0.00725,
+     "fp32": 0.00725
+    },
+    "kv4_T512": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "kv8_T1024": {
+     "amx": 0.00363,
+     "fp32": 0.00375
+    },
+    "kv8_T128": {
+     "amx": 0.00575,
+     "fp32": 0.00575
+    },
+    "kv8_T256": {
+     "amx": 0.00625,
+     "fp32": 0.00625
+    },
+    "kv8_T512": {
+     "amx": 0.00425,
+     "fp32": 0.00425
+    },
+    "mqar16_T256": {
+     "amx": 0.00513,
+     "fp32": 0.00513
+    },
+    "mqar16_T512": {
+     "amx": 0.00406,
+     "fp32": 0.004
+    },
+    "mqar32_T256": {
+     "amx": 0.00478,
+     "fp32": 0.00472
+    },
+    "mqar32_T512": {
+     "amx": 0.00469,
+     "fp32": 0.00469
+    },
+    "mqar8_T256": {
+     "amx": 0.00487,
+     "fp32": 0.00487
+    },
+    "mqar8_T512": {
+     "amx": 0.00537,
+     "fp32": 0.00537
+    },
+    "ordered_T1024": {
+     "amx": 0.06261,
+     "fp32": 0.06264
+    },
+    "ordered_T256": {
+     "amx": 0.0638,
+     "fp32": 0.06387
+    },
+    "ordered_T512": {
+     "amx": 0.06205,
+     "fp32": 0.06196
+    },
+    "passkey_T1024": {
+     "amx": 0.0984,
+     "fp32": 0.0984
+    },
+    "passkey_T256": {
+     "amx": 0.1012,
+     "fp32": 0.101
+    },
+    "passkey_T512": {
+     "amx": 0.1058,
+     "fp32": 0.1058
+    },
+    "query_change_T1024": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "query_change_T128": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "query_change_T256": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "query_change_T512": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "value_swap_T1024": {
+     "amx": 0.00375,
+     "fp32": 0.00375
+    },
+    "value_swap_T128": {
+     "amx": 0.00475,
+     "fp32": 0.00475
+    },
+    "value_swap_T256": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "value_swap_T512": {
+     "amx": 0.004,
+     "fp32": 0.004
+    }
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/r0ext/MWMG_s303.weights",
+   "eval": {
+    "kv1_T1024": {
+     "amx": 0.009,
+     "fp32": 0.009
+    },
+    "kv1_T128": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv1_T256": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv1_T512": {
+     "amx": 0.01,
+     "fp32": 0.01
+    },
+    "kv2_T1024": {
+     "amx": 0.012,
+     "fp32": 0.012
+    },
+    "kv2_T128": {
+     "amx": 0.011,
+     "fp32": 0.011
+    },
+    "kv2_T256": {
+     "amx": 0.01,
+     "fp32": 0.0095
+    },
+    "kv2_T512": {
+     "amx": 0.006,
+     "fp32": 0.0065
+    },
+    "kv4_T1024": {
+     "amx": 0.009,
+     "fp32": 0.009
+    },
+    "kv4_T128": {
+     "amx": 0.0075,
+     "fp32": 0.0075
+    },
+    "kv4_T256": {
+     "amx": 0.00975,
+     "fp32": 0.00975
+    },
+    "kv4_T512": {
+     "amx": 0.0065,
+     "fp32": 0.006
+    },
+    "kv8_T1024": {
+     "amx": 0.00637,
+     "fp32": 0.00637
+    },
+    "kv8_T128": {
+     "amx": 0.00713,
+     "fp32": 0.00713
+    },
+    "kv8_T256": {
+     "amx": 0.00975,
+     "fp32": 0.00962
+    },
+    "kv8_T512": {
+     "amx": 0.00588,
+     "fp32": 0.006
+    },
+    "mqar16_T256": {
+     "amx": 0.00562,
+     "fp32": 0.00562
+    },
+    "mqar16_T512": {
+     "amx": 0.00619,
+     "fp32": 0.00631
+    },
+    "mqar32_T256": {
+     "amx": 0.00566,
+     "fp32": 0.00572
+    },
+    "mqar32_T512": {
+     "amx": 0.00525,
+     "fp32": 0.00522
+    },
+    "mqar8_T256": {
+     "amx": 0.00513,
+     "fp32": 0.00525
+    },
+    "mqar8_T512": {
+     "amx": 0.00575,
+     "fp32": 0.006
+    },
+    "ordered_T1024": {
+     "amx": 0.06191,
+     "fp32": 0.0619
+    },
+    "ordered_T256": {
+     "amx": 0.06246,
+     "fp32": 0.06244
+    },
+    "ordered_T512": {
+     "amx": 0.06168,
+     "fp32": 0.06168
+    },
+    "passkey_T1024": {
+     "amx": 0.0992,
+     "fp32": 0.0994
+    },
+    "passkey_T256": {
+     "amx": 0.099,
+     "fp32": 0.099
+    },
+    "passkey_T512": {
+     "amx": 0.1004,
+     "fp32": 0.1004
+    },
+    "query_change_T1024": {
+     "amx": 0.007,
+     "fp32": 0.007
+    },
+    "query_change_T128": {
+     "amx": 0.01,
+     "fp32": 0.01
+    },
+    "query_change_T256": {
+     "amx": 0.012,
+     "fp32": 0.012
+    },
+    "query_change_T512": {
+     "amx": 0.008,
+     "fp32": 0.008
+    },
+    "value_swap_T1024": {
+     "amx": 0.0055,
+     "fp32": 0.0055
+    },
+    "value_swap_T128": {
+     "amx": 0.00775,
+     "fp32": 0.007
+    },
+    "value_swap_T256": {
+     "amx": 0.00775,
+     "fp32": 0.00775
+    },
+    "value_swap_T512": {
+     "amx": 0.00725,
+     "fp32": 0.00725
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/home/claude/cmp/runs/acc/r0pt/PTbf16_R0_MWMG_s101.weights",
+   "eval": {
+    "kv1_T1024": {
+     "amx": 0.013,
+     "fp32": 0.013
+    },
+    "kv1_T128": {
+     "amx": 0.01,
+     "fp32": 0.009
+    },
+    "kv1_T256": {
+     "amx": 0.01,
+     "fp32": 0.009
+    },
+    "kv1_T512": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv2_T1024": {
+     "amx": 0.0135,
+     "fp32": 0.014
+    },
+    "kv2_T128": {
+     "amx": 0.007,
+     "fp32": 0.007
+    },
+    "kv2_T256": {
+     "amx": 0.0085,
+     "fp32": 0.0085
+    },
+    "kv2_T512": {
+     "amx": 0.0105,
+     "fp32": 0.0105
+    },
+    "kv4_T1024": {
+     "amx": 0.01075,
+     "fp32": 0.011
+    },
+    "kv4_T128": {
+     "amx": 0.0075,
+     "fp32": 0.0075
+    },
+    "kv4_T256": {
+     "amx": 0.0045,
+     "fp32": 0.00475
+    },
+    "kv4_T512": {
+     "amx": 0.009,
+     "fp32": 0.00925
+    },
+    "kv8_T1024": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv8_T128": {
+     "amx": 0.0075,
+     "fp32": 0.00762
+    },
+    "kv8_T256": {
+     "amx": 0.00688,
+     "fp32": 0.00688
+    },
+    "kv8_T512": {
+     "amx": 0.0065,
+     "fp32": 0.00662
+    },
+    "mqar16_T256": {
+     "amx": 0.00637,
+     "fp32": 0.00625
+    },
+    "mqar16_T512": {
+     "amx": 0.00675,
+     "fp32": 0.00675
+    },
+    "mqar32_T256": {
+     "amx": 0.00503,
+     "fp32": 0.00503
+    },
+    "mqar32_T512": {
+     "amx": 0.00503,
+     "fp32": 0.00509
+    },
+    "mqar8_T256": {
+     "amx": 0.00637,
+     "fp32": 0.0065
+    },
+    "mqar8_T512": {
+     "amx": 0.00675,
+     "fp32": 0.007
+    },
+    "ordered_T1024": {
+     "amx": 0.06179,
+     "fp32": 0.06179
+    },
+    "ordered_T256": {
+     "amx": 0.06252,
+     "fp32": 0.06252
+    },
+    "ordered_T512": {
+     "amx": 0.06172,
+     "fp32": 0.06172
+    },
+    "passkey_T1024": {
+     "amx": 0.1068,
+     "fp32": 0.1066
+    },
+    "passkey_T256": {
+     "amx": 0.1082,
+     "fp32": 0.1078
+    },
+    "passkey_T512": {
+     "amx": 0.0952,
+     "fp32": 0.0948
+    },
+    "query_change_T1024": {
+     "amx": 0.007,
+     "fp32": 0.007
+    },
+    "query_change_T128": {
+     "amx": 0.006,
+     "fp32": 0.007
+    },
+    "query_change_T256": {
+     "amx": 0.008,
+     "fp32": 0.008
+    },
+    "query_change_T512": {
+     "amx": 0.013,
+     "fp32": 0.013
+    },
+    "value_swap_T1024": {
+     "amx": 0.00525,
+     "fp32": 0.0055
+    },
+    "value_swap_T128": {
+     "amx": 0.0065,
+     "fp32": 0.0065
+    },
+    "value_swap_T256": {
+     "amx": 0.00525,
+     "fp32": 0.0055
+    },
+    "value_swap_T512": {
+     "amx": 0.0075,
+     "fp32": 0.0075
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 202,
+   "file": "/home/claude/cmp/runs/acc/r0pt/PTbf16_R0_MWMG_s202.weights",
+   "eval": {
+    "kv1_T1024": {
+     "amx": 0.003,
+     "fp32": 0.003
+    },
+    "kv1_T128": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv1_T256": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv1_T512": {
+     "amx": 0.002,
+     "fp32": 0.002
+    },
+    "kv2_T1024": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "kv2_T128": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "kv2_T256": {
+     "amx": 0.0065,
+     "fp32": 0.0065
+    },
+    "kv2_T512": {
+     "amx": 0.0035,
+     "fp32": 0.0035
+    },
+    "kv4_T1024": {
+     "amx": 0.00475,
+     "fp32": 0.00475
+    },
+    "kv4_T128": {
+     "amx": 0.00325,
+     "fp32": 0.00325
+    },
+    "kv4_T256": {
+     "amx": 0.00575,
+     "fp32": 0.00575
+    },
+    "kv4_T512": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv8_T1024": {
+     "amx": 0.00438,
+     "fp32": 0.00438
+    },
+    "kv8_T128": {
+     "amx": 0.00475,
+     "fp32": 0.00475
+    },
+    "kv8_T256": {
+     "amx": 0.00537,
+     "fp32": 0.00525
+    },
+    "kv8_T512": {
+     "amx": 0.00475,
+     "fp32": 0.00462
+    },
+    "mqar16_T256": {
+     "amx": 0.00525,
+     "fp32": 0.00525
+    },
+    "mqar16_T512": {
+     "amx": 0.00469,
+     "fp32": 0.00475
+    },
+    "mqar32_T256": {
+     "amx": 0.00459,
+     "fp32": 0.00459
+    },
+    "mqar32_T512": {
+     "amx": 0.00513,
+     "fp32": 0.00513
+    },
+    "mqar8_T256": {
+     "amx": 0.00487,
+     "fp32": 0.00487
+    },
+    "mqar8_T512": {
+     "amx": 0.0065,
+     "fp32": 0.0065
+    },
+    "ordered_T1024": {
+     "amx": 0.06217,
+     "fp32": 0.06221
+    },
+    "ordered_T256": {
+     "amx": 0.06328,
+     "fp32": 0.06324
+    },
+    "ordered_T512": {
+     "amx": 0.06258,
+     "fp32": 0.06254
+    },
+    "passkey_T1024": {
+     "amx": 0.0972,
+     "fp32": 0.0972
+    },
+    "passkey_T256": {
+     "amx": 0.1018,
+     "fp32": 0.1018
+    },
+    "passkey_T512": {
+     "amx": 0.0972,
+     "fp32": 0.0972
+    },
+    "query_change_T1024": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "query_change_T128": {
+     "amx": 0.002,
+     "fp32": 0.002
+    },
+    "query_change_T256": {
+     "amx": 0.008,
+     "fp32": 0.007
+    },
+    "query_change_T512": {
+     "amx": 0.003,
+     "fp32": 0.003
+    },
+    "value_swap_T1024": {
+     "amx": 0.00575,
+     "fp32": 0.00575
+    },
+    "value_swap_T128": {
+     "amx": 0.0045,
+     "fp32": 0.0045
+    },
+    "value_swap_T256": {
+     "amx": 0.00475,
+     "fp32": 0.00475
+    },
+    "value_swap_T512": {
+     "amx": 0.004,
+     "fp32": 0.004
+    }
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 303,
+   "file": "/home/claude/cmp/runs/acc/r0pt/PTbf16_R0_MWMG_s303.weights",
+   "eval": {
+    "kv1_T1024": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv1_T128": {
+     "amx": 0.007,
+     "fp32": 0.007
+    },
+    "kv1_T256": {
+     "amx": 0.002,
+     "fp32": 0.002
+    },
+    "kv1_T512": {
+     "amx": 0.007,
+     "fp32": 0.007
+    },
+    "kv2_T1024": {
+     "amx": 0.0065,
+     "fp32": 0.0065
+    },
+    "kv2_T128": {
+     "amx": 0.004,
+     "fp32": 0.004
+    },
+    "kv2_T256": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "kv2_T512": {
+     "amx": 0.0045,
+     "fp32": 0.0045
+    },
+    "kv4_T1024": {
+     "amx": 0.0045,
+     "fp32": 0.0045
+    },
+    "kv4_T128": {
+     "amx": 0.00425,
+     "fp32": 0.00425
+    },
+    "kv4_T256": {
+     "amx": 0.0035,
+     "fp32": 0.0035
+    },
+    "kv4_T512": {
+     "amx": 0.00325,
+     "fp32": 0.00325
+    },
+    "kv8_T1024": {
+     "amx": 0.00475,
+     "fp32": 0.00475
+    },
+    "kv8_T128": {
+     "amx": 0.00513,
+     "fp32": 0.00513
+    },
+    "kv8_T256": {
+     "amx": 0.0045,
+     "fp32": 0.0045
+    },
+    "kv8_T512": {
+     "amx": 0.0055,
+     "fp32": 0.0055
+    },
+    "mqar16_T256": {
+     "amx": 0.00444,
+     "fp32": 0.00444
+    },
+    "mqar16_T512": {
+     "amx": 0.00469,
+     "fp32": 0.00469
+    },
+    "mqar32_T256": {
+     "amx": 0.00441,
+     "fp32": 0.00441
+    },
+    "mqar32_T512": {
+     "amx": 0.00384,
+     "fp32": 0.00384
+    },
+    "mqar8_T256": {
+     "amx": 0.00363,
+     "fp32": 0.00363
+    },
+    "mqar8_T512": {
+     "amx": 0.00575,
+     "fp32": 0.00575
+    },
+    "ordered_T1024": {
+     "amx": 0.06217,
+     "fp32": 0.06215
+    },
+    "ordered_T256": {
+     "amx": 0.13088,
+     "fp32": 0.1309
+    },
+    "ordered_T512": {
+     "amx": 0.0621,
+     "fp32": 0.06206
+    },
+    "passkey_T1024": {
+     "amx": 0.0994,
+     "fp32": 0.0994
+    },
+    "passkey_T256": {
+     "amx": 0.099,
+     "fp32": 0.0992
+    },
+    "passkey_T512": {
+     "amx": 0.1004,
+     "fp32": 0.1004
+    },
+    "query_change_T1024": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "query_change_T128": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "query_change_T256": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "query_change_T512": {
+     "amx": 0.006,
+     "fp32": 0.006
+    },
+    "value_swap_T1024": {
+     "amx": 0.005,
+     "fp32": 0.005
+    },
+    "value_swap_T128": {
+     "amx": 0.0035,
+     "fp32": 0.0035
+    },
+    "value_swap_T256": {
+     "amx": 0.00375,
+     "fp32": 0.00375
+    },
+    "value_swap_T512": {
+     "amx": 0.0055,
+     "fp32": 0.0055
+    }
+   }
+  }
+ ],
+ "r0_summary": {
+  "kv1_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.009,
+      0.006,
+      0.009
+     ],
+     "mean": 0.008,
+     "sd": 0.00173
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.013,
+      0.003,
+      0.004
+     ],
+     "mean": 0.00667,
+     "sd": 0.00551
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.009,
+      0.006,
+      0.009
+     ],
+     "mean": 0.008,
+     "sd": 0.00173
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.013,
+      0.003,
+      0.004
+     ],
+     "mean": 0.00667,
+     "sd": 0.00551
+    }
+   }
+  },
+  "kv1_T128": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.012,
+      0.006
+     ],
+     "mean": 0.00733,
+     "sd": 0.00416
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.01,
+      0.004,
+      0.007
+     ],
+     "mean": 0.007,
+     "sd": 0.003
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.012,
+      0.006
+     ],
+     "mean": 0.00733,
+     "sd": 0.00416
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.009,
+      0.004,
+      0.007
+     ],
+     "mean": 0.00667,
+     "sd": 0.00252
+    }
+   }
+  },
+  "kv1_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.005,
+      0.006
+     ],
+     "mean": 0.00567,
+     "sd": 0.00058
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.01,
+      0.004,
+      0.002
+     ],
+     "mean": 0.00533,
+     "sd": 0.00416
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.005,
+      0.006
+     ],
+     "mean": 0.00567,
+     "sd": 0.00058
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.009,
+      0.004,
+      0.002
+     ],
+     "mean": 0.005,
+     "sd": 0.00361
+    }
+   }
+  },
+  "kv1_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.009,
+      0.01
+     ],
+     "mean": 0.00767,
+     "sd": 0.00321
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.002,
+      0.007
+     ],
+     "mean": 0.005,
+     "sd": 0.00265
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.009,
+      0.01
+     ],
+     "mean": 0.00767,
+     "sd": 0.00321
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.002,
+      0.007
+     ],
+     "mean": 0.005,
+     "sd": 0.00265
+    }
+   }
+  },
+  "kv2_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.007,
+      0.012
+     ],
+     "mean": 0.00883,
+     "sd": 0.00275
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0135,
+      0.006,
+      0.0065
+     ],
+     "mean": 0.00867,
+     "sd": 0.00419
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.007,
+      0.012
+     ],
+     "mean": 0.00883,
+     "sd": 0.00275
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.014,
+      0.006,
+      0.0065
+     ],
+     "mean": 0.00883,
+     "sd": 0.00448
+    }
+   }
+  },
+  "kv2_T128": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.003,
+      0.011
+     ],
+     "mean": 0.006,
+     "sd": 0.00436
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.007,
+      0.005,
+      0.004
+     ],
+     "mean": 0.00533,
+     "sd": 0.00153
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.0035,
+      0.011
+     ],
+     "mean": 0.00617,
+     "sd": 0.00419
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.007,
+      0.005,
+      0.004
+     ],
+     "mean": 0.00533,
+     "sd": 0.00153
+    }
+   }
+  },
+  "kv2_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0055,
+      0.0075,
+      0.01
+     ],
+     "mean": 0.00767,
+     "sd": 0.00225
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0085,
+      0.0065,
+      0.005
+     ],
+     "mean": 0.00667,
+     "sd": 0.00176
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0055,
+      0.0075,
+      0.0095
+     ],
+     "mean": 0.0075,
+     "sd": 0.002
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0085,
+      0.0065,
+      0.005
+     ],
+     "mean": 0.00667,
+     "sd": 0.00176
+    }
+   }
+  },
+  "kv2_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0065,
+      0.0045,
+      0.006
+     ],
+     "mean": 0.00567,
+     "sd": 0.00104
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0105,
+      0.0035,
+      0.0045
+     ],
+     "mean": 0.00617,
+     "sd": 0.00379
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0065,
+      0.0045,
+      0.0065
+     ],
+     "mean": 0.00583,
+     "sd": 0.00115
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0105,
+      0.0035,
+      0.0045
+     ],
+     "mean": 0.00617,
+     "sd": 0.00379
+    }
+   }
+  },
+  "kv4_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.00325,
+      0.009
+     ],
+     "mean": 0.0055,
+     "sd": 0.00307
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.01075,
+      0.00475,
+      0.0045
+     ],
+     "mean": 0.00667,
+     "sd": 0.00354
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.00325,
+      0.009
+     ],
+     "mean": 0.0055,
+     "sd": 0.00307
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.011,
+      0.00475,
+      0.0045
+     ],
+     "mean": 0.00675,
+     "sd": 0.00368
+    }
+   }
+  },
+  "kv4_T128": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.0055,
+      0.0075
+     ],
+     "mean": 0.00575,
+     "sd": 0.00164
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.00325,
+      0.00425
+     ],
+     "mean": 0.005,
+     "sd": 0.00222
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.0055,
+      0.0075
+     ],
+     "mean": 0.00575,
+     "sd": 0.00164
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.00325,
+      0.00425
+     ],
+     "mean": 0.005,
+     "sd": 0.00222
+    }
+   }
+  },
+  "kv4_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.003,
+      0.00725,
+      0.00975
+     ],
+     "mean": 0.00667,
+     "sd": 0.00341
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0045,
+      0.00575,
+      0.0035
+     ],
+     "mean": 0.00458,
+     "sd": 0.00113
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.003,
+      0.00725,
+      0.00975
+     ],
+     "mean": 0.00667,
+     "sd": 0.00341
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00475,
+      0.00575,
+      0.0035
+     ],
+     "mean": 0.00467,
+     "sd": 0.00113
+    }
+   }
+  },
+  "kv4_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.005,
+      0.0065
+     ],
+     "mean": 0.00583,
+     "sd": 0.00076
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.009,
+      0.004,
+      0.00325
+     ],
+     "mean": 0.00542,
+     "sd": 0.00313
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.005,
+      0.006
+     ],
+     "mean": 0.00567,
+     "sd": 0.00058
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00925,
+      0.004,
+      0.00325
+     ],
+     "mean": 0.0055,
+     "sd": 0.00327
+    }
+   }
+  },
+  "kv8_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00375,
+      0.00363,
+      0.00637
+     ],
+     "mean": 0.00458,
+     "sd": 0.00155
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.00438,
+      0.00475
+     ],
+     "mean": 0.00504,
+     "sd": 0.00085
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00375,
+      0.00375,
+      0.00637
+     ],
+     "mean": 0.00462,
+     "sd": 0.00151
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.00438,
+      0.00475
+     ],
+     "mean": 0.00504,
+     "sd": 0.00085
+    }
+   }
+  },
+  "kv8_T128": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00413,
+      0.00575,
+      0.00713
+     ],
+     "mean": 0.00567,
+     "sd": 0.0015
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.00475,
+      0.00513
+     ],
+     "mean": 0.00579,
+     "sd": 0.00149
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00413,
+      0.00575,
+      0.00713
+     ],
+     "mean": 0.00567,
+     "sd": 0.0015
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00762,
+      0.00475,
+      0.00513
+     ],
+     "mean": 0.00583,
+     "sd": 0.00156
+    }
+   }
+  },
+  "kv8_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00438,
+      0.00625,
+      0.00975
+     ],
+     "mean": 0.00679,
+     "sd": 0.00273
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00688,
+      0.00537,
+      0.0045
+     ],
+     "mean": 0.00558,
+     "sd": 0.0012
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00438,
+      0.00625,
+      0.00962
+     ],
+     "mean": 0.00675,
+     "sd": 0.00266
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00688,
+      0.00525,
+      0.0045
+     ],
+     "mean": 0.00554,
+     "sd": 0.00122
+    }
+   }
+  },
+  "kv8_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00413,
+      0.00425,
+      0.00588
+     ],
+     "mean": 0.00475,
+     "sd": 0.00098
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0065,
+      0.00475,
+      0.0055
+     ],
+     "mean": 0.00558,
+     "sd": 0.00088
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00413,
+      0.00425,
+      0.006
+     ],
+     "mean": 0.00479,
+     "sd": 0.00105
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00662,
+      0.00462,
+      0.0055
+     ],
+     "mean": 0.00558,
+     "sd": 0.001
+    }
+   }
+  },
+  "mqar16_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.00513,
+      0.00562
+     ],
+     "mean": 0.00525,
+     "sd": 0.00033
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00637,
+      0.00525,
+      0.00444
+     ],
+     "mean": 0.00535,
+     "sd": 0.00097
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.00513,
+      0.00562
+     ],
+     "mean": 0.00525,
+     "sd": 0.00033
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00625,
+      0.00525,
+      0.00444
+     ],
+     "mean": 0.00531,
+     "sd": 0.00091
+    }
+   }
+  },
+  "mqar16_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00481,
+      0.00406,
+      0.00619
+     ],
+     "mean": 0.00502,
+     "sd": 0.00108
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00675,
+      0.00469,
+      0.00469
+     ],
+     "mean": 0.00538,
+     "sd": 0.00119
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00481,
+      0.004,
+      0.00631
+     ],
+     "mean": 0.00504,
+     "sd": 0.00117
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00675,
+      0.00475,
+      0.00469
+     ],
+     "mean": 0.0054,
+     "sd": 0.00117
+    }
+   }
+  },
+  "mqar32_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00397,
+      0.00478,
+      0.00566
+     ],
+     "mean": 0.0048,
+     "sd": 0.00085
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00503,
+      0.00459,
+      0.00441
+     ],
+     "mean": 0.00468,
+     "sd": 0.00032
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00397,
+      0.00472,
+      0.00572
+     ],
+     "mean": 0.0048,
+     "sd": 0.00088
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00503,
+      0.00459,
+      0.00441
+     ],
+     "mean": 0.00468,
+     "sd": 0.00032
+    }
+   }
+  },
+  "mqar32_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00459,
+      0.00469,
+      0.00525
+     ],
+     "mean": 0.00484,
+     "sd": 0.00036
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00503,
+      0.00513,
+      0.00384
+     ],
+     "mean": 0.00467,
+     "sd": 0.00072
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00459,
+      0.00469,
+      0.00522
+     ],
+     "mean": 0.00483,
+     "sd": 0.00034
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00509,
+      0.00513,
+      0.00384
+     ],
+     "mean": 0.00469,
+     "sd": 0.00073
+    }
+   }
+  },
+  "mqar8_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.00487,
+      0.00513
+     ],
+     "mean": 0.00467,
+     "sd": 0.00059
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00637,
+      0.00487,
+      0.00363
+     ],
+     "mean": 0.00496,
+     "sd": 0.00137
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.004,
+      0.00487,
+      0.00525
+     ],
+     "mean": 0.00471,
+     "sd": 0.00064
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0065,
+      0.00487,
+      0.00363
+     ],
+     "mean": 0.005,
+     "sd": 0.00144
+    }
+   }
+  },
+  "mqar8_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00363,
+      0.00537,
+      0.00575
+     ],
+     "mean": 0.00492,
+     "sd": 0.00113
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00675,
+      0.0065,
+      0.00575
+     ],
+     "mean": 0.00633,
+     "sd": 0.00052
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00363,
+      0.00537,
+      0.006
+     ],
+     "mean": 0.005,
+     "sd": 0.00123
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.007,
+      0.0065,
+      0.00575
+     ],
+     "mean": 0.00642,
+     "sd": 0.00063
+    }
+   }
+  },
+  "ordered_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06179,
+      0.06261,
+      0.06191
+     ],
+     "mean": 0.0621,
+     "sd": 0.00044
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06179,
+      0.06217,
+      0.06217
+     ],
+     "mean": 0.06204,
+     "sd": 0.00022
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06179,
+      0.06264,
+      0.0619
+     ],
+     "mean": 0.06211,
+     "sd": 0.00046
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06179,
+      0.06221,
+      0.06215
+     ],
+     "mean": 0.06205,
+     "sd": 0.00023
+    }
+   }
+  },
+  "ordered_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06252,
+      0.0638,
+      0.06246
+     ],
+     "mean": 0.06293,
+     "sd": 0.00076
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06252,
+      0.06328,
+      0.13088
+     ],
+     "mean": 0.08556,
+     "sd": 0.03925
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06252,
+      0.06387,
+      0.06244
+     ],
+     "mean": 0.06294,
+     "sd": 0.0008
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06252,
+      0.06324,
+      0.1309
+     ],
+     "mean": 0.08555,
+     "sd": 0.03927
+    }
+   }
+  },
+  "ordered_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06172,
+      0.06205,
+      0.06168
+     ],
+     "mean": 0.06182,
+     "sd": 0.0002
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06172,
+      0.06258,
+      0.0621
+     ],
+     "mean": 0.06213,
+     "sd": 0.00043
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06172,
+      0.06196,
+      0.06168
+     ],
+     "mean": 0.06179,
+     "sd": 0.00015
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.06172,
+      0.06254,
+      0.06206
+     ],
+     "mean": 0.06211,
+     "sd": 0.00041
+    }
+   }
+  },
+  "passkey_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0984,
+      0.0984,
+      0.0992
+     ],
+     "mean": 0.09867,
+     "sd": 0.00046
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.1068,
+      0.0972,
+      0.0994
+     ],
+     "mean": 0.10113,
+     "sd": 0.00503
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0984,
+      0.0984,
+      0.0994
+     ],
+     "mean": 0.09873,
+     "sd": 0.00058
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.1066,
+      0.0972,
+      0.0994
+     ],
+     "mean": 0.10107,
+     "sd": 0.00492
+    }
+   }
+  },
+  "passkey_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.1024,
+      0.1012,
+      0.099
+     ],
+     "mean": 0.10087,
+     "sd": 0.00172
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.1082,
+      0.1018,
+      0.099
+     ],
+     "mean": 0.103,
+     "sd": 0.00472
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.1024,
+      0.101,
+      0.099
+     ],
+     "mean": 0.1008,
+     "sd": 0.00171
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.1078,
+      0.1018,
+      0.0992
+     ],
+     "mean": 0.10293,
+     "sd": 0.00441
+    }
+   }
+  },
+  "passkey_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0974,
+      0.1058,
+      0.1004
+     ],
+     "mean": 0.1012,
+     "sd": 0.00426
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0952,
+      0.0972,
+      0.1004
+     ],
+     "mean": 0.0976,
+     "sd": 0.00262
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0974,
+      0.1058,
+      0.1004
+     ],
+     "mean": 0.1012,
+     "sd": 0.00426
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0948,
+      0.0972,
+      0.1004
+     ],
+     "mean": 0.09747,
+     "sd": 0.00281
+    }
+   }
+  },
+  "query_change_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.002,
+      0.004,
+      0.007
+     ],
+     "mean": 0.00433,
+     "sd": 0.00252
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.007,
+      0.005,
+      0.005
+     ],
+     "mean": 0.00567,
+     "sd": 0.00115
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.002,
+      0.004,
+      0.007
+     ],
+     "mean": 0.00433,
+     "sd": 0.00252
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.007,
+      0.005,
+      0.005
+     ],
+     "mean": 0.00567,
+     "sd": 0.00115
+    }
+   }
+  },
+  "query_change_T128": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0,
+      0.006,
+      0.01
+     ],
+     "mean": 0.00533,
+     "sd": 0.00503
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.006,
+      0.002,
+      0.005
+     ],
+     "mean": 0.00433,
+     "sd": 0.00208
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0,
+      0.006,
+      0.01
+     ],
+     "mean": 0.00533,
+     "sd": 0.00503
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.007,
+      0.002,
+      0.005
+     ],
+     "mean": 0.00467,
+     "sd": 0.00252
+    }
+   }
+  },
+  "query_change_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.004,
+      0.012
+     ],
+     "mean": 0.007,
+     "sd": 0.00436
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.008,
+      0.008,
+      0.005
+     ],
+     "mean": 0.007,
+     "sd": 0.00173
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.004,
+      0.012
+     ],
+     "mean": 0.007,
+     "sd": 0.00436
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.008,
+      0.007,
+      0.005
+     ],
+     "mean": 0.00667,
+     "sd": 0.00153
+    }
+   }
+  },
+  "query_change_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.008,
+      0.005,
+      0.008
+     ],
+     "mean": 0.007,
+     "sd": 0.00173
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.013,
+      0.003,
+      0.006
+     ],
+     "mean": 0.00733,
+     "sd": 0.00513
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.008,
+      0.005,
+      0.008
+     ],
+     "mean": 0.007,
+     "sd": 0.00173
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.013,
+      0.003,
+      0.006
+     ],
+     "mean": 0.00733,
+     "sd": 0.00513
+    }
+   }
+  },
+  "value_swap_T1024": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.00375,
+      0.0055
+     ],
+     "mean": 0.0045,
+     "sd": 0.0009
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00525,
+      0.00575,
+      0.005
+     ],
+     "mean": 0.00533,
+     "sd": 0.00038
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.00375,
+      0.0055
+     ],
+     "mean": 0.0045,
+     "sd": 0.0009
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0055,
+      0.00575,
+      0.005
+     ],
+     "mean": 0.00542,
+     "sd": 0.00038
+    }
+   }
+  },
+  "value_swap_T128": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.00475,
+      0.00775
+     ],
+     "mean": 0.00558,
+     "sd": 0.00189
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0065,
+      0.0045,
+      0.0035
+     ],
+     "mean": 0.00483,
+     "sd": 0.00153
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00425,
+      0.00475,
+      0.007
+     ],
+     "mean": 0.00533,
+     "sd": 0.00146
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0065,
+      0.0045,
+      0.0035
+     ],
+     "mean": 0.00483,
+     "sd": 0.00153
+    }
+   }
+  },
+  "value_swap_T256": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.004,
+      0.00775
+     ],
+     "mean": 0.00558,
+     "sd": 0.00194
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.00525,
+      0.00475,
+      0.00375
+     ],
+     "mean": 0.00458,
+     "sd": 0.00076
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.004,
+      0.00775
+     ],
+     "mean": 0.00558,
+     "sd": 0.00194
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0055,
+      0.00475,
+      0.00375
+     ],
+     "mean": 0.00467,
+     "sd": 0.00088
+    }
+   }
+  },
+  "value_swap_T512": {
+   "amx": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.004,
+      0.00725
+     ],
+     "mean": 0.00542,
+     "sd": 0.00166
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.004,
+      0.0055
+     ],
+     "mean": 0.00567,
+     "sd": 0.00176
+    }
+   },
+   "fp32": {
+    "BCIR MIXER-EXT | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.005,
+      0.004,
+      0.00725
+     ],
+     "mean": 0.00542,
+     "sd": 0.00166
+    },
+    "PyTorch bf16 | MWMG": {
+     "n": 3,
+     "seeds": [
+      101,
+      202,
+      303
+     ],
+     "values": [
+      0.0075,
+      0.004,
+      0.0055
+     ],
+     "mean": 0.00567,
+     "sd": 0.00176
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "BCIR native B0 (GEM/StreamPack, AMX)": {
+  "model": "B0",
+  "rounds": 3,
+  "step_ms_per_round": [
+   507.8,
+   418.0,
+   360.1
+  ],
+  "step_ms_median": 418.0,
+  "spread_pct": 35.3,
+  "tok_s": 9799,
+  "achieved_tflops": 0.431,
+  "pct_of_amx_bf16_peak": 3.35,
+  "pct_of_avx512_fp32_peak": 48.1,
+  "lower_bound_ms_at_amx_peak": 13.99
+ },
+ "BCIR MIXER-EXT B0 (AMX)": {
+  "model": "B0",
+  "rounds": 3,
+  "step_ms_per_round": [
+   409.7,
+   427.0,
+   418.4
+  ],
+  "step_ms_median": 418.4,
+  "spread_pct": 4.1,
+  "tok_s": 9790,
+  "achieved_tflops": 0.431,
+  "pct_of_amx_bf16_peak": 3.34,
+  "pct_of_avx512_fp32_peak": 48.1,
+  "lower_bound_ms_at_amx_peak": 13.99
+ },
+ "PyTorch B0 fp32 (MKL)": {
+  "model": "B0",
+  "rounds": 3,
+  "step_ms_per_round": [
+   793.0,
+   1057.0,
+   1016.7
+  ],
+  "step_ms_median": 1016.7,
+  "spread_pct": 26.0,
+  "tok_s": 4029,
+  "achieved_tflops": 0.177,
+  "pct_of_amx_bf16_peak": 1.38,
+  "pct_of_avx512_fp32_peak": 19.8,
+  "lower_bound_ms_at_amx_peak": 13.99
+ },
+ "PyTorch B0 bf16 autocast (oneDNN AMX)": {
+  "model": "B0",
+  "rounds": 3,
+  "step_ms_per_round": [
+   450.7,
+   659.9,
+   589.0
+  ],
+  "step_ms_median": 589.0,
+  "spread_pct": 35.5,
+  "tok_s": 6954,
+  "achieved_tflops": 0.306,
+  "pct_of_amx_bf16_peak": 2.37,
+  "pct_of_avx512_fp32_peak": 34.2,
+  "lower_bound_ms_at_amx_peak": 13.99
+ },
+ "BCIR MIXER-EXT MWMG (AMX)": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   496.6,
+   537.0,
+   520.9
+  ],
+  "step_ms_median": 520.9,
+  "spread_pct": 7.7,
+  "tok_s": 7864,
+  "achieved_tflops": 0.317,
+  "pct_of_amx_bf16_peak": 2.46,
+  "pct_of_avx512_fp32_peak": 35.3,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "BCIR MIXER-EXT MWMG, -march=graniterapids": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   525.8,
+   466.9,
+   425.9
+  ],
+  "step_ms_median": 466.9,
+  "spread_pct": 21.4,
+  "tok_s": 8772,
+  "achieved_tflops": 0.353,
+  "pct_of_amx_bf16_peak": 2.74,
+  "pct_of_avx512_fp32_peak": 39.4,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "PyTorch MWMG fp32": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   2407.7,
+   2595.7,
+   2457.9
+  ],
+  "step_ms_median": 2457.9,
+  "spread_pct": 7.6,
+  "tok_s": 1666,
+  "achieved_tflops": 0.067,
+  "pct_of_amx_bf16_peak": 0.52,
+  "pct_of_avx512_fp32_peak": 7.5,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "PyTorch MWMG bf16 autocast": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   1858.5,
+   2356.9,
+   2247.8
+  ],
+  "step_ms_median": 2247.8,
+  "spread_pct": 22.2,
+  "tok_s": 1822,
+  "achieved_tflops": 0.073,
+  "pct_of_amx_bf16_peak": 0.57,
+  "pct_of_avx512_fp32_peak": 8.2,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "PyTorch MWMG bf16, FP32 recurrences": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   2058.3,
+   2336.1,
+   2088.6
+  ],
+  "step_ms_median": 2088.6,
+  "spread_pct": 13.3,
+  "tok_s": 1961,
+  "achieved_tflops": 0.079,
+  "pct_of_amx_bf16_peak": 0.61,
+  "pct_of_avx512_fp32_peak": 8.8,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "_neighbour_probe_1thread_fma_gflops": {
+  "min": 148.7,
+  "median": 222.0,
+  "max": 224.8,
+  "n": 27
+ },
+ "_work_gflop_per_step": {
+  "B0": 180.2,
+  "MWMG": 164.9
+ }
+}

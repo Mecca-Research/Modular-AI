@@ -1,0 +1,115 @@
+{
+ "samples": 14818,
+ "functions": [
+  {
+   "name": "bf16_amx_blocks (bcir_mixer_ext.so)",
+   "samples": 3617,
+   "share": 0.24409501957079227
+  },
+  {
+   "name": "bfne_pack_a (bcir_mixer_ext.so)",
+   "samples": 2247,
+   "share": 0.15163989742205425
+  },
+  {
+   "name": "? (libm.so.6)",
+   "samples": 1949,
+   "share": 0.13152922121743826
+  },
+  {
+   "name": "expf64@@GLIBC_2.27 (libm.so.6)",
+   "samples": 1149,
+   "share": 0.07754082872182481
+  },
+  {
+   "name": "bfne_pack_b (bcir_mixer_ext.so)",
+   "samples": 1060,
+   "share": 0.07153462005668781
+  },
+  {
+   "name": "ce_worker (bcir_mixer_ext.so)",
+   "samples": 1030,
+   "share": 0.06951005533810231
+  },
+  {
+   "name": "swiglu2_avx512 (bcir_mixer_ext.so)",
+   "samples": 395,
+   "share": 0.026656768794709136
+  },
+  {
+   "name": "? (libc.so.6)",
+   "samples": 302,
+   "share": 0.020380618167094074
+  },
+  {
+   "name": "opt_fp32_worker (bcir_mixer_ext.so)",
+   "samples": 269,
+   "share": 0.01815359697665002
+  },
+  {
+   "name": "? (bcir_mixer_ext.so)",
+   "samples": 250,
+   "share": 0.016871372654879202
+  },
+  {
+   "name": "rmsb_cols_task (bcir_mixer_ext.so)",
+   "samples": 238,
+   "share": 0.016061546767445
+  },
+  {
+   "name": "silu2mul_avx512 (bcir_mixer_ext.so)",
+   "samples": 223,
+   "share": 0.015049264408152248
+  },
+  {
+   "name": "scan_range_v (bcir_mixer_ext.so)",
+   "samples": 185,
+   "share": 0.012484815764610609
+  },
+  {
+   "name": "att512_expsum (bcir_mixer_ext.so)",
+   "samples": 177,
+   "share": 0.011944931839654475
+  },
+  {
+   "name": "opt_norm_worker (bcir_mixer_ext.so)",
+   "samples": 171,
+   "share": 0.011540018895937374
+  },
+  {
+   "name": "att512_dot (bcir_mixer_ext.so)",
+   "samples": 167,
+   "share": 0.011270076933459307
+  },
+  {
+   "name": "sched_yield@@GLIBC_2.2.5 (libc.so.6)",
+   "samples": 166,
+   "share": 0.011202591442839789
+  },
+  {
+   "name": "rms16_stats (bcir_mixer_ext.so)",
+   "samples": 154,
+   "share": 0.010392765555405588
+  },
+  {
+   "name": "att16_future512 (bcir_mixer_ext.so)",
+   "samples": 151,
+   "share": 0.010190309083547037
+  },
+  {
+   "name": "rmsb_rows_task (bcir_mixer_ext.so)",
+   "samples": 93,
+   "share": 0.006276150627615063
+  },
+  {
+   "name": "att16_copy512 (bcir_mixer_ext.so)",
+   "samples": 85,
+   "share": 0.005736266702658929
+  },
+  {
+   "name": "rms_task (bcir_mixer_ext.so)",
+   "samples": 85,
+   "share": 0.005736266702658929
+  }
+ ]
+}

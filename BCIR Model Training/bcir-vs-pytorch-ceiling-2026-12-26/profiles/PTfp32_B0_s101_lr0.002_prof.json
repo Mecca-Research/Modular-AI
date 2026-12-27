@@ -1,0 +1,36 @@
+{
+ "stack": "pytorch",
+ "torch": "2.16.0+cu132",
+ "prec": "fp32",
+ "rec_dtype": "float64",
+ "compile": false,
+ "arm": "B0",
+ "seed": 101,
+ "lr": 0.002,
+ "wd": 0.1,
+ "wd_all": false,
+ "ff": 704,
+ "layers": [
+  "gqa",
+  "gqa",
+  "gqa",
+  "gqa",
+  "gqa",
+  "gqa"
+ ],
+ "params": 8621312,
+ "batch": 8,
+ "time": 512,
+ "steps": 4882,
+ "tokens": 19996672,
+ "threads": 4,
+ "host": "vm",
+ "onednn": true,
+ "cpu_capability": "AVX512",
+ "profiled_step_ms": [
+  898.479865999434,
+  892.0643069996004,
+  961.7817600001217,
+  968.9871510008743
+ ]
+}

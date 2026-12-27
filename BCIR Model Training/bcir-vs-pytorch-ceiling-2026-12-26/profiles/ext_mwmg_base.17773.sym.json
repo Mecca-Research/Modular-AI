@@ -1,0 +1,665 @@
+{
+ "samples": 15291,
+ "functions": [
+  {
+   "name": "bf16_amx_blocks (bcir_mixer_ext.so)",
+   "samples": 2620,
+   "share": 0.17134261984173696
+  },
+  {
+   "name": "mpk_bwd_worker (bcir_mixer_ext.so)",
+   "samples": 2449,
+   "share": 0.16015957098947092
+  },
+  {
+   "name": "? (libm.so.6)",
+   "samples": 1745,
+   "share": 0.11411941665031718
+  },
+  {
+   "name": "bfne_pack_a (bcir_mixer_ext.so)",
+   "samples": 1515,
+   "share": 0.09907788895428683
+  },
+  {
+   "name": "expf64@@GLIBC_2.27 (libm.so.6)",
+   "samples": 1145,
+   "share": 0.07488064874762933
+  },
+  {
+   "name": "mpk_fwd_worker (bcir_mixer_ext.so)",
+   "samples": 1072,
+   "share": 0.0701065986528023
+  },
+  {
+   "name": "ce_worker (bcir_mixer_ext.so)",
+   "samples": 871,
+   "share": 0.05696161140540187
+  },
+  {
+   "name": "? (libc.so.6)",
+   "samples": 497,
+   "share": 0.03250277941272644
+  },
+  {
+   "name": "bfne_pack_b (bcir_mixer_ext.so)",
+   "samples": 490,
+   "share": 0.03204499378719508
+  },
+  {
+   "name": "swiglu2_avx512 (bcir_mixer_ext.so)",
+   "samples": 293,
+   "share": 0.01916159832581257
+  },
+  {
+   "name": "? (bcir_mixer_ext.so)",
+   "samples": 270,
+   "share": 0.017657445556209534
+  },
+  {
+   "name": "rmsb_cols_task (bcir_mixer_ext.so)",
+   "samples": 224,
+   "share": 0.014649140017003466
+  },
+  {
+   "name": "opt_fp32_worker (bcir_mixer_ext.so)",
+   "samples": 213,
+   "share": 0.013929762605454189
+  },
+  {
+   "name": "rms16_stats (bcir_mixer_ext.so)",
+   "samples": 198,
+   "share": 0.012948793407886992
+  },
+  {
+   "name": "opt_norm_worker (bcir_mixer_ext.so)",
+   "samples": 156,
+   "share": 0.010202079654698843
+  },
+  {
+   "name": "wedge_bwd_worker (bcir_mixer_ext.so)",
+   "samples": 154,
+   "share": 0.010071283761689883
+  },
+  {
+   "name": "rmsb_rows_task (bcir_mixer_ext.so)",
+   "samples": 143,
+   "share": 0.009351906350140606
+  },
+  {
+   "name": "silu2mul_avx512 (bcir_mixer_ext.so)",
+   "samples": 142,
+   "share": 0.009286508403636125
+  },
+  {
+   "name": "sched_yield@@GLIBC_2.2.5 (libc.so.6)",
+   "samples": 140,
+   "share": 0.009155712510627167
+  },
+  {
+   "name": "scan_range_v (bcir_mixer_ext.so)",
+   "samples": 133,
+   "share": 0.008697926885095807
+  },
+  {
+   "name": "fill_normal_c11 (bcir_mixer_ext.so)",
+   "samples": 118,
+   "share": 0.007716957687528611
+  },
+  {
+   "name": "rms_task (bcir_mixer_ext.so)",
+   "samples": 117,
+   "share": 0.007651559741024131
+  },
+  {
+   "name": "pool_tasks (bcir_mixer_ext.so)",
+   "samples": 85,
+   "share": 0.00555882545288078
+  },
+  {
+   "name": "wedge_gate_bwd_worker (bcir_mixer_ext.so)",
+   "samples": 54,
+   "share": 0.003531489111241907
+  },
+  {
+   "name": "ew_task (bcir_mixer_ext.so)",
+   "samples": 49,
+   "share": 0.0032044993787195084
+  },
+  {
+   "name": "wedge_add_worker (bcir_mixer_ext.so)",
+   "samples": 45,
+   "share": 0.002942907592701589
+  },
+  {
+   "name": "wedge_fwd_worker (bcir_mixer_ext.so)",
+   "samples": 44,
+   "share": 0.0028775096461971096
+  },
+  {
+   "name": "wedge_gate_fwd_worker (bcir_mixer_ext.so)",
+   "samples": 36,
+   "share": 0.002354326074161271
+  },
+  {
+   "name": "? (python3.13)",
+   "samples": 25,
+   "share": 0.001634948662611994
+  },
+  {
+   "name": "att16_future512 (bcir_mixer_ext.so)",
+   "samples": 25,
+   "share": 0.001634948662611994
+  }
+ ],
+ "hot_instructions": {
+  "bf16_amx_blocks (bcir_mixer_ext.so)": [
+   {
+    "addr": "0x43bf9",
+    "samples": 522,
+    "ins": "add    %rdx,%rsi"
+   },
+   {
+    "addr": "0x43c02",
+    "samples": 385,
+    "ins": "tdpbf16ps %tmm6,%tmm4,%tmm0"
+   },
+   {
+    "addr": "0x43bde",
+    "samples": 320,
+    "ins": "lea    (%rcx,%rsi,1),%rdi"
+   },
+   {
+    "addr": "0x43be8",
+    "samples": 281,
+    "ins": "mov    0xb8(%rsp),%rdi"
+   },
+   {
+    "addr": "0x43c0c",
+    "samples": 188,
+    "ins": "tdpbf16ps %tmm6,%tmm5,%tmm2"
+   },
+   {
+    "addr": "0x43760",
+    "samples": 161,
+    "ins": "lea    0x40(%rcx),%rax"
+   },
+   {
+    "addr": "0x43c16",
+    "samples": 137,
+    "ins": "inc    %rax"
+   },
+   {
+    "addr": "0x43c07",
+    "samples": 115,
+    "ins": "tdpbf16ps %tmm7,%tmm4,%tmm1"
+   },
+   {
+    "addr": "0x43c9b",
+    "samples": 109,
+    "ins": "jmp    43c60 <bf16_amx_blocks+0x740>"
+   },
+   {
+    "addr": "0x43c11",
+    "samples": 96,
+    "ins": "tdpbf16ps %tmm7,%tmm5,%tmm3"
+   },
+   {
+    "addr": "0x438d0",
+    "samples": 33,
+    "ins": "mov    %rax,0xb8(%rsp)"
+   },
+   {
+    "addr": "0x43995",
+    "samples": 25,
+    "ins": "lea    0x40(%rdx),%rax"
+   },
+   {
+    "addr": "0x43780",
+    "samples": 22,
+    "ins": "mov    0x48(%rsp),%r8"
+   },
+   {
+    "addr": "0x43779",
+    "samples": 18,
+    "ins": "tilestored %tmm3,0x40(%rax,%r14,1)"
+   },
+   {
+    "addr": "0x439ae",
+    "samples": 16,
+    "ins": "tileloadd 0x40(%rax,%rcx,1),%tmm3"
+   },
+   {
+    "addr": "0x43c7b",
+    "samples": 14,
+    "ins": "mov    %esi,%r10d"
+   },
+   {
+    "addr": "0x439b5",
+    "samples": 13,
+    "ins": "mov    0xd8(%rdi),%rax"
+   },
+   {
+    "addr": "0x4376a",
+    "samples": 12,
+    "ins": "mov    0x78(%rsp),%rax"
+   },
+   {
+    "addr": "0x43c60",
+    "samples": 10,
+    "ins": "inc    %rdi"
+   },
+   {
+    "addr": "0x4399f",
+    "samples": 10,
+    "ins": "mov    0x78(%rsp),%rax"
+   },
+   {
+    "addr": "0x43c3d",
+    "samples": 10,
+    "ins": "add    %rdi,%r8"
+   },
+   {
+    "addr": "0x43c92",
+    "samples": 8,
+    "ins": "lea    (%r9,%r11,4),%r11"
+   },
+   {
+    "addr": "0x438b2",
+    "samples": 8,
+    "ins": "sub    %rax,%rsi"
+   },
+   {
+    "addr": "0x43925",
+    "samples": 8,
+    "ins": "mov    0x118(%rsp),%rcx"
+   },
+   {
+    "addr": "0x43c63",
+    "samples": 7,
+    "ins": "add    $0x10,%rsi"
+   }
+  ],
+  "mpk_bwd_worker (bcir_mixer_ext.so)": [
+   {
+    "addr": "0xa465b",
+    "samples": 90,
+    "ins": "mulsd  %xmm6,%xmm7"
+   },
+   {
+    "addr": "0xa3bbf",
+    "samples": 86,
+    "ins": "add    $0x2,%rdx"
+   },
+   {
+    "addr": "0xa4a32",
+    "samples": 82,
+    "ins": "mulpd  %xmm1,%xmm2"
+   },
+   {
+    "addr": "0xa466b",
+    "samples": 79,
+    "ins": "movsd  (%rcx,%rdi,8),%xmm5"
+   },
+   {
+    "addr": "0xa3ba9",
+    "samples": 54,
+    "ins": "xorps  %xmm1,%xmm1"
+   },
+   {
+    "addr": "0xa4640",
+    "samples": 49,
+    "ins": "movss  (%rax,%rdi,4),%xmm5"
+   },
+   {
+    "addr": "0xa3bb3",
+    "samples": 46,
+    "ins": "cvtss2sd %xmm4,%xmm7"
+   },
+   {
+    "addr": "0xa3b9d",
+    "samples": 46,
+    "ins": "cvtss2sd %xmm3,%xmm3"
+   },
+   {
+    "addr": "0xa4a19",
+    "samples": 45,
+    "ins": "mulpd  %xmm1,%xmm2"
+   },
+   {
+    "addr": "0xa4657",
+    "samples": 45,
+    "ins": "addsd  %xmm5,%xmm3"
+   },
+   {
+    "addr": "0xa3b87",
+    "samples": 44,
+    "ins": "movss  0x4(%r13,%rdx,4),%xmm2"
+   },
+   {
+    "addr": "0xa4199",
+    "samples": 42,
+    "ins": "movsd  (%rsi,%rdx,8),%xmm2"
+   },
+   {
+    "addr": "0xa4649",
+    "samples": 41,
+    "ins": "subsd  (%rdx,%rdi,8),%xmm5"
+   },
+   {
+    "addr": "0xa41ac",
+    "samples": 40,
+    "ins": "addsd  -0x8(%rdi,%rdx,8),%xmm1"
+   },
+   {
+    "addr": "0xa4195",
+    "samples": 39,
+    "ins": "cvtss2sd %xmm1,%xmm1"
+   },
+   {
+    "addr": "0xa3771",
+    "samples": 36,
+    "ins": "cvtps2pd 0x8(%rcx,%rsi,4),%xmm6"
+   },
+   {
+    "addr": "0xa41a2",
+    "samples": 36,
+    "ins": "mulsd  (%r11,%rcx,8),%xmm1"
+   },
+   {
+    "addr": "0xa4653",
+    "samples": 35,
+    "ins": "mulsd  %xmm7,%xmm5"
+   },
+   {
+    "addr": "0xa4679",
+    "samples": 32,
+    "ins": "inc    %rdi"
+   },
+   {
+    "addr": "0xa464e",
+    "samples": 32,
+    "ins": "movsd  (%rcx,%rdi,8),%xmm7"
+   },
+   {
+    "addr": "0xa4a27",
+    "samples": 32,
+    "ins": "movupd %xmm3,(%r12,%r8,8)"
+   },
+   {
+    "addr": "0xa4427",
+    "samples": 32,
+    "ins": "movupd %xmm3,(%r12,%rsi,8)"
+   },
+   {
+    "addr": "0xa41cf",
+    "samples": 31,
+    "ins": "mulsd  (%r11,%rcx,8),%xmm1"
+   },
+   {
+    "addr": "0xa4595",
+    "samples": 28,
+    "ins": "addsd  %xmm4,%xmm5"
+   },
+   {
+    "addr": "0xa49b1",
+    "samples": 27,
+    "ins": "mov    0x288(%rsp),%rdi"
+   }
+  ],
+  "? (libm.so.6)": [
+   {
+    "addr": "0x79c0c",
+    "samples": 294,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79be2",
+    "samples": 262,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79c1f",
+    "samples": 260,
+    "ins": "?"
+   },
+   {
+    "addr": "0x10400",
+    "samples": 232,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bb2",
+    "samples": 195,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79b7c",
+    "samples": 184,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79c11",
+    "samples": 105,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79c08",
+    "samples": 74,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bee",
+    "samples": 15,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7dcb2",
+    "samples": 14,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7dc8a",
+    "samples": 11,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7dc56",
+    "samples": 11,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bd2",
+    "samples": 9,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bc3",
+    "samples": 8,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79c03",
+    "samples": 7,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7dcd1",
+    "samples": 6,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bfa",
+    "samples": 5,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79b9a",
+    "samples": 4,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7dccd",
+    "samples": 4,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7b1f5",
+    "samples": 3,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bd9",
+    "samples": 3,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7b097",
+    "samples": 3,
+    "ins": "?"
+   },
+   {
+    "addr": "0x7b09c",
+    "samples": 2,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79bae",
+    "samples": 2,
+    "ins": "?"
+   },
+   {
+    "addr": "0x79b91",
+    "samples": 2,
+    "ins": "?"
+   }
+  ],
+  "bfne_pack_a (bcir_mixer_ext.so)": [
+   {
+    "addr": "0x416fd",
+    "samples": 331,
+    "ins": "vmovaps %zmm5,0x840(%rsp,%r10,1)"
+   },
+   {
+    "addr": "0x41722",
+    "samples": 269,
+    "ins": "jmp    416c0 <bfne_pack_a+0x1d0>"
+   },
+   {
+    "addr": "0x41ed2",
+    "samples": 228,
+    "ins": "jmp    41e10 <bfne_pack_a+0x920>"
+   },
+   {
+    "addr": "0x421b0",
+    "samples": 185,
+    "ins": "jmp    420f0 <bfne_pack_a+0xc00>"
+   },
+   {
+    "addr": "0x420fc",
+    "samples": 116,
+    "ins": "vcvtne2ps2bf16 %zmm4,%zmm3,%zmm3"
+   },
+   {
+    "addr": "0x41e1d",
+    "samples": 111,
+    "ins": "vcvtne2ps2bf16 %zmm4,%zmm3,%zmm3"
+   },
+   {
+    "addr": "0x41e23",
+    "samples": 25,
+    "ins": "mov    0x78(%rdi),%rax"
+   },
+   {
+    "addr": "0x42102",
+    "samples": 23,
+    "ins": "mov    0x78(%rdi),%rax"
+   },
+   {
+    "addr": "0x41c9d",
+    "samples": 18,
+    "ins": "add    $0x40,%rdx"
+   },
+   {
+    "addr": "0x41c96",
+    "samples": 17,
+    "ins": "vmovups %zmm4,(%rcx,%rdx,1)"
+   },
+   {
+    "addr": "0x41ccd",
+    "samples": 8,
+    "ins": "jp     41cd5 <bfne_pack_a+0x7e5>"
+   },
+   {
+    "addr": "0x41e6a",
+    "samples": 7,
+    "ins": "add    %r10d,%ecx"
+   },
+   {
+    "addr": "0x41ec0",
+    "samples": 6,
+    "ins": "je     41e10 <bfne_pack_a+0x920>"
+   },
+   {
+    "addr": "0x416e6",
+    "samples": 5,
+    "ins": "mov    0x30(%rdi),%rbx"
+   },
+   {
+    "addr": "0x42164",
+    "samples": 5,
+    "ins": "cmp    0x8(%rdi),%r14"
+   },
+   {
+    "addr": "0x416d0",
+    "samples": 4,
+    "ins": "cmp    $0x800,%r10"
+   },
+   {
+    "addr": "0x42145",
+    "samples": 4,
+    "ins": "lea    (%rcx,%r8,1),%rsi"
+   },
+   {
+    "addr": "0x41c18",
+    "samples": 4,
+    "ins": "vmovapd %zmm10,0x580(%rsp)"
+   },
+   {
+    "addr": "0x41ea0",
+    "samples": 4,
+    "ins": "cmp    $0x10,%rbx"
+   },
+   {
+    "addr": "0x4193b",
+    "samples": 3,
+    "ins": "vshuff64x2 $0xdd,%zmm13,%zmm9,%zmm9"
+   },
+   {
+    "addr": "0x4218e",
+    "samples": 3,
+    "ins": "mov    0x30(%rdi),%rax"
+   },
+   {
+    "addr": "0x4210d",
+    "samples": 3,
+    "ins": "inc    %r11"
+   },
+   {
+    "addr": "0x416f6",
+    "samples": 3,
+    "ins": "vmovups (%rbx,%rsi,4),%zmm5{%k1}{z}"
+   },
+   {
+    "addr": "0x41eb4",
+    "samples": 3,
+    "ins": "imul   %r12,%rax"
+   },
+   {
+    "addr": "0x41eb8",
+    "samples": 3,
+    "ins": "add    0x28(%rdi),%rax"
+   }
+  ]
+ }
+}
