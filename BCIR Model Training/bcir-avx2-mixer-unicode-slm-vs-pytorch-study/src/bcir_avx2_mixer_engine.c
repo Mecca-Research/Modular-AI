@@ -261,12 +261,37 @@ static void *xcalloc(size_t n, size_t sz, size_t *track) {
     return p;
 }
 
+#define AMIX_MAX_MPK_STATES  64u
+#define AMIX_MAX_HEAD_DIM   128u
+#define AMIX_MAX_WEDGE_RANK  64u
+#define AMIX_MAX_WEDGE_PAIRS ((AMIX_MAX_WEDGE_RANK * (AMIX_MAX_WEDGE_RANK - 1u)) / 2u)
+
+static int amix_validate_dims(const amix_spec *sp) {
+    if (sp == NULL || sp->vocab == 0u || sp->width == 0u ||
+        sp->heads == 0u || sp->kvheads == 0u || sp->layers == 0u ||
+        sp->layers > AMIX_MAX_LAYERS || sp->ff == 0u ||
+        (sp->width % sp->heads) != 0u || (sp->heads % sp->kvheads) != 0u) {
+        return 0;
+    }
+    size_t dh = sp->width / sp->heads;
+    if (dh == 0u || dh > AMIX_MAX_HEAD_DIM) return 0;
+    size_t S = (sp->mpk_states == 0u) ? 16u : (size_t)sp->mpk_states;
+    size_t R = (sp->wedge_rank == 0u) ? 22u : (size_t)sp->wedge_rank;
+    for (size_t l = 0u; l < sp->layers; ++l) {
+        uint32_t kind = sp->layer_mixer[l];
+        if (kind > AMIX_WEDGE_GNORM) return 0;
+        if (kind == AMIX_GQA && (dh % 2u) != 0u) return 0;
+        if (kind == AMIX_MPK && (S == 0u || S > AMIX_MAX_MPK_STATES)) return 0;
+        if ((kind == AMIX_WEDGE || kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) &&
+            (R < 2u || R > AMIX_MAX_WEDGE_RANK)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 amix_model *amix_create(const amix_spec *spec) {
-    if (spec == NULL || spec->vocab == 0u || spec->width == 0u ||
-        spec->heads == 0u || spec->kvheads == 0u || spec->layers == 0u ||
-        spec->layers > AMIX_MAX_LAYERS || spec->ff == 0u ||
-        spec->batch == 0u || spec->time == 0u ||
-        (spec->width % spec->heads) != 0u || (spec->heads % spec->kvheads) != 0u) {
+    if (!amix_validate_dims(spec) || spec->batch == 0u || spec->time == 0u) {
         return NULL;
     }
     amix_model *m = (amix_model *)calloc(1u, sizeof(amix_model));
@@ -1039,7 +1064,7 @@ static inline void dec_gemv(amix_decode_state *ds, size_t out_r, size_t in_c,
 }
 
 amix_decode_state *amix_decode_create(amix_model *m, uint32_t max_ctx, int use_f16c) {
-    if (!m || max_ctx == 0u) return NULL;
+    if (!m || max_ctx == 0u || !amix_validate_dims(&m->spec)) return NULL;
     amix_decode_state *ds = (amix_decode_state *)calloc(1u, sizeof(amix_decode_state));
     if (!ds) return NULL;
     ds->m = m;
@@ -1308,7 +1333,7 @@ int amix_decode_step(amix_decode_state *ds, uint32_t token, float *logits_out) {
                 double rv = (double)ds->rpre[h] + (double)W[lo->mpk_br + h];
                 double Rval = (rv > 30.0 ? rv : log1p(exp(rv))) + 1e-4;
                 double Qval = dl->mpk_Q[h];
-                double pi[64], phi[64], wq[64], K[64];
+                double pi[AMIX_MAX_MPK_STATES], phi[AMIX_MAX_MPK_STATES], wq[AMIX_MAX_MPK_STATES], K[AMIX_MAX_MPK_STATES];
                 for (size_t j = 0u; j < S; ++j) {
                     double s = 0.0;
                     for (size_t i = 0u; i < S; ++i) s += alp[i] * Ah[i * S + j];
@@ -1321,14 +1346,18 @@ int amix_decode_step(amix_decode_state *ds, uint32_t token, float *logits_out) {
                     phi[j] = pk * sc;
                     wq[j] = pq * sc;
                 }
-                double mx = phi[0], qmx = wq[0];
+                double lp[AMIX_MAX_MPK_STATES];
+                for (size_t j = 0u; j < S; ++j) {
+                    lp[j] = (pi[j] > 0.0) ? (log(pi[j]) + phi[j]) : -1e300;
+                }
+                double mx = lp[0], qmx = wq[0];
                 for (size_t j = 1u; j < S; ++j) {
-                    if (phi[j] > mx) mx = phi[j];
+                    if (lp[j] > mx) mx = lp[j];
                     if (wq[j] > qmx) qmx = wq[j];
                 }
                 double za = 0.0, zq = 0.0;
                 for (size_t j = 0u; j < S; ++j) {
-                    alp[j] = pi[j] * exp(phi[j] - mx); za += alp[j];
+                    alp[j] = exp(lp[j] - mx); za += alp[j];
                     wq[j] = exp(wq[j] - qmx); zq += wq[j];
                 }
                 for (size_t j = 0u; j < S; ++j) {
@@ -1338,8 +1367,8 @@ int amix_decode_step(amix_decode_state *ds, uint32_t token, float *logits_out) {
                     K[j] = num / (num + Rval);
                     Ph[j] = (1.0 - K[j]) * Pb;
                 }
-                float y_raw[128];
-                double yv[128];
+                float y_raw[AMIX_MAX_HEAD_DIM];
+                double yv[AMIX_MAX_HEAD_DIM];
                 memset(yv, 0, dh * sizeof(double));
                 for (size_t j = 0u; j < S; ++j) {
                     double kj = K[j], wqj = wq[j];
@@ -1355,7 +1384,8 @@ int amix_decode_step(amix_decode_state *ds, uint32_t token, float *logits_out) {
         } else if (lo->kind == AMIX_WEDGE || lo->kind == AMIX_WEDGE_ONORM || lo->kind == AMIX_WEDGE_GNORM) {
             dec_gemv(ds, R, D, W + lo->wedge_z, dl->wz16, ds->n1, ds->wz);
             double inv_sq = (pos > 0u) ? (1.0 / sqrt((double)pos)) : 0.0;
-            double v_d[64], qv[64], raw[2016], c_d[64];
+            double v_d[AMIX_MAX_WEDGE_RANK], qv[AMIX_MAX_WEDGE_RANK];
+            double raw[AMIX_MAX_WEDGE_PAIRS], c_d[AMIX_MAX_WEDGE_RANK];
             double zn2 = 0.0;
             for (size_t i = 0u; i < R; ++i) {
                 float vf = (float)(dl->wedge_psum[i] * inv_sq);
@@ -1462,6 +1492,33 @@ int amix_save_checkpoint(const amix_model *m, const char *path) {
     return (ok1 == 1u && ok2 == m->n_params) ? 0 : -3;
 }
 
+static int amix_specs_compatible_for_load(const amix_spec *ckpt, const amix_spec *dst) {
+    if (ckpt->vocab != dst->vocab ||
+        ckpt->width != dst->width ||
+        ckpt->heads != dst->heads ||
+        ckpt->kvheads != dst->kvheads ||
+        ckpt->layers != dst->layers ||
+        ckpt->ff != dst->ff ||
+        ckpt->tied != dst->tied ||
+        ckpt->feat_dim != dst->feat_dim ||
+        fabs(ckpt->rms_eps - dst->rms_eps) > 1e-12) {
+        return 0;
+    }
+    if (ckpt->layers > AMIX_MAX_LAYERS) return 0;
+    int has_gqa = 0, has_mpk = 0, has_wedge = 0;
+    for (size_t l = 0u; l < dst->layers; ++l) {
+        if (ckpt->layer_mixer[l] != dst->layer_mixer[l]) return 0;
+        uint32_t kind = dst->layer_mixer[l];
+        if (kind == AMIX_GQA) has_gqa = 1;
+        if (kind == AMIX_MPK) has_mpk = 1;
+        if (kind == AMIX_WEDGE || kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) has_wedge = 1;
+    }
+    if (has_gqa && fabs(ckpt->rope_base - dst->rope_base) > 1e-9) return 0;
+    if (has_mpk && ckpt->mpk_states != dst->mpk_states) return 0;
+    if (has_wedge && ckpt->wedge_rank != dst->wedge_rank) return 0;
+    return 1;
+}
+
 int amix_load_checkpoint(amix_model *m, const char *path) {
     if (!m || !path) return -1;
     FILE *fp = fopen(path, "rb");
@@ -1469,9 +1526,14 @@ int amix_load_checkpoint(amix_model *m, const char *path) {
     amix_ckpt_hdr hdr;
     if (fread(&hdr, sizeof(hdr), 1u, fp) != 1u ||
         memcmp(hdr.magic, "AMIXCKP1", 8u) != 0 ||
+        hdr.version != 1u ||
         hdr.n_params != (uint64_t)m->n_params) {
         fclose(fp);
         return -3;
+    }
+    if (!amix_specs_compatible_for_load(&hdr.spec, &m->spec)) {
+        fclose(fp);
+        return -5;
     }
     size_t ok = fread(m->weights, sizeof(float), m->n_params, fp);
     fclose(fp);

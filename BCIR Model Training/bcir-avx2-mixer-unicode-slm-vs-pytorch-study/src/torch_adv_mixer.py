@@ -113,6 +113,7 @@ class TorchAdvMixer(nn.Module):
         self.V, self.D, self.H, self.HKV, self.FF = vocab, width, heads, kvheads, ff
         self.dh = width // heads
         self.S, self.R = mpk_states, wedge_rank
+        self.rope_base = float(rope_base)
         self.eps = rms_eps
         self.feat_dim = feat_dim
         self.feat_gate = feat_gate
@@ -123,7 +124,7 @@ class TorchAdvMixer(nn.Module):
             shape = (t["rows"], t["cols"]) if t["rows"] > 1 else (t["cols"],)
             self.params[t["name"].replace(".", "__")] = nn.Parameter(torch.zeros(shape, dtype=torch.float32))
 
-        cos, sin = rope_tables(max_t, self.dh, rope_base)
+        cos, sin = rope_tables(max_t, self.dh, self.rope_base)
         self.register_buffer("cos", cos, persistent=False)
         self.register_buffer("sin", sin, persistent=False)
         self.register_buffer("vocab_feats", None, persistent=False)
@@ -251,7 +252,7 @@ class TorchAdvMixer(nn.Module):
     # ---- True Cached B=1 Autoregressive Decode (for Track 2 comparison) ----
     @torch.no_grad()
     def init_decode_cache(self, max_ctx: int, dtype: torch.dtype = torch.float32) -> dict:
-        cos, sin = rope_tables(max_ctx, self.dh, 10000.0)
+        cos, sin = rope_tables(max_ctx, self.dh, self.rope_base)
         lm_w = self.w("lm_head") if "lm_head" in self.params else self.w("embed")
         cache: dict = {
             "pos": 0,

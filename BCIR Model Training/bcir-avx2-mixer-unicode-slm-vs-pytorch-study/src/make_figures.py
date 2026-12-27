@@ -323,9 +323,10 @@ def fig5_unicode_slm_and_q15_rag():
     ax2.set_xlim(0.8, max(kvals) * 2.8)
     for b, v in zip(bars, kvals):
         ax2.text(v * 1.12, b.get_y() + b.get_height() / 2, f"{v:.1f}x", va="center", fontweight="bold")
+    rf = r3c["reversed_field_64"]
     box_txt = (
         f"SLM-3/4/5 Safety & Relational Gates:\n"
-        f"• Reversed-Field Top-1: {r3c['reversed_field_32']['bcir_kern17_role_top1']}/32 (Bag: {r3c['reversed_field_32']['pytorch_bag_top1']}/32)\n"
+        f"• Directional Top-1 (same tie): {rf['bcir_kern17_role_top1']}/64 vs Bag {rf['pytorch_bag_top1']}/64 | Strict Margin: {rf['bcir_kern17_strict_margin']}/64 vs {rf['pytorch_bag_strict_margin']}/64\n"
         f"• Fixed-Wt Fact Switches: {r3c['fixed_weight_switches']['latin_ok']}/16 Latin, {r3c['fixed_weight_switches']['greek_ok']}/16 Greek\n"
         f"• Auth Pre-Mask Leaks: {r3c['authority_premask_gate']['leaks']}/160 | Homoglyph False Joins: {r3c['homoglyph_confusable_gate']['false_joins']}/1200"
     )

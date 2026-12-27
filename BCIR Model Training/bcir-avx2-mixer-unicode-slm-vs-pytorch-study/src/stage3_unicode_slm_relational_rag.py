@@ -413,7 +413,10 @@ def run_track3c_q15_relational_rag(lib) -> dict:
             vec += np.where(bits > 0, 1.0, -1.0)
         return vec / (np.linalg.norm(vec) + 1e-12)
 
-    # 1. Reversed-Field 32-Fact Stress Test (with swapped subject/object distractors!)
+    # 1. Reversed-Field 64-Query Directional Stress Test (32 forward + 32 swapped distractors)
+    #    Both baselines are evaluated over the full 64-record candidate store using the EXACT SAME
+    #    full-candidate Top-1 retrieval + stable lowest-index tie-breaking policy; strict-margin
+    #    separation from the swapped pair is reported separately for both baselines.
     entities = [f"node_{i:02d}" for i in range(64)]
     relations = ["routes_to", "depends_on", "certifies", "emits_for"]
     facts = []
@@ -429,23 +432,31 @@ def run_track3c_q15_relational_rag(lib) -> dict:
     matches = (BcirAsmQ15Match * 4)()
     mc = ctypes.c_size_t(0)
 
-    kern17_rev_top1 = 0
-    bag_rev_top1 = 0
-    for i in range(32):
-        s, r, o, _ = facts[2 * i]
+    kern17_dir_top1 = 0
+    bag_dir_top1 = 0
+    kern17_strict_margin = 0
+    bag_strict_margin = 0
+    for qidx, (s, r, o, _) in enumerate(facts):
+        swap_idx = qidx ^ 1
         q_role = encode_role_q15(s, r, "")
         assert lib.bcir_asm_avx2_q15_topk(
             q_role.ctypes.data_as(i16p), pats_role.ctypes.data_as(i16p), elig_all.ctypes.data_as(u8p),
             len(facts), DIM, 4, matches, 4, ctypes.byref(mc),
         ) == 0
-        if matches[0].index == 2 * i:
-            kern17_rev_top1 += 1
-        # Bag-of-features dense baseline queried with (s, r, "") ties/confuses reversed (o, r, s)
+        if matches[0].index == qidx:
+            kern17_dir_top1 += 1
+        d2_role_true = int(np.sum((pats_role[qidx].astype(np.int64) - q_role.astype(np.int64)) ** 2))
+        d2_role_swap = int(np.sum((pats_role[swap_idx].astype(np.int64) - q_role.astype(np.int64)) ** 2))
+        if d2_role_true < d2_role_swap:
+            kern17_strict_margin += 1
+
+        # Same full-candidate Top-1 retrieval + stable lowest-index tie-breaking (torch.argmin)
         q_bag = torch.from_numpy(encode_bag_fp32(s, r, "")).unsqueeze(0)
-        d2 = (pats_bag - q_bag).pow(2).sum(-1)
-        # Reversed distractor has exact same distance on (s, r) tokens; break tie adversarially or check strict margin
-        if float(d2[2 * i]) + 1e-5 < float(d2[2 * i + 1]):
-            bag_rev_top1 += 1
+        d2_bag = (pats_bag - q_bag).pow(2).sum(-1)
+        if int(torch.argmin(d2_bag).item()) == qidx:
+            bag_dir_top1 += 1
+        if float(d2_bag[qidx]) + 1e-5 < float(d2_bag[swap_idx]):
+            bag_strict_margin += 1
 
     # 2. Fixed-Weight Live Fact Switches (16 Latin + 16 Greek — ZERO neural weight changes!)
     latin_facts = [(f"ent_lat_{i}", "capital_of", f"city_A_{i}", f"city_B_{i}") for i in range(16)]
@@ -547,12 +558,20 @@ def run_track3c_q15_relational_rag(lib) -> dict:
         print(f"  KERN_17 N={NP:5d} D={DIM}: BCIR={t_bcir_us:6.1f} us | PyTorch FP32={t_pt_us:7.1f} us | BCIR {t_pt_us/t_bcir_us:.2f}x faster (0-bit exact={exact_0bit}, 2x less RAM)")
 
     print(
-        f"  Relational checks: Reversed-Field Top-1 = {kern17_rev_top1}/32 (vs bag {bag_rev_top1}/32) | "
+        f"  Relational checks: Directional Top-1 (same lowest-idx tie policy) = {kern17_dir_top1}/64 vs bag {bag_dir_top1}/64 | "
+        f"Strict-Margin Discrimination = {kern17_strict_margin}/64 vs bag {bag_strict_margin}/64 | "
         f"Fixed-Weight Switches: Latin={lat_sw_ok}/16, Greek={grk_sw_ok}/16 | "
         f"Auth Leaks={auth_leaks}/160 | Homoglyph False Joins={hom_false_joins}/1200"
     )
     return {
-        "reversed_field_32": {"bcir_kern17_role_top1": kern17_rev_top1, "pytorch_bag_top1": bag_rev_top1, "total": 32},
+        "reversed_field_64": {
+            "bcir_kern17_role_top1": kern17_dir_top1,
+            "pytorch_bag_top1": bag_dir_top1,
+            "bcir_kern17_strict_margin": kern17_strict_margin,
+            "pytorch_bag_strict_margin": bag_strict_margin,
+            "tie_policy": "full_candidate_lowest_index",
+            "total": 64,
+        },
         "fixed_weight_switches": {"latin_ok": lat_sw_ok, "latin_total": 16, "greek_ok": grk_sw_ok, "greek_total": 16, "parametric_only_expected": 0},
         "authority_premask_gate": {"leaks": auth_leaks, "denied_probes": 160},
         "homoglyph_confusable_gate": {"false_joins": hom_false_joins, "spoof_probes": 1200},

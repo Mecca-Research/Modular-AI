@@ -52,18 +52,18 @@ Every single trained model checkpoint (`72` total `.amixckpt` files, `692.2 MiB`
 
 | Run ID | Engine | Mode | Seed | Wall (s) | Train tok/s | Clean ASCII | Unseen Diacritics | **Homoglyphs** | **Fresh-48 Skel** | Fresh-48 UCA | Checkpoint SHA-256 (12c) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `SLM7_BCIR_AVX2_UC8b_Staged_True_s101` | `BCIR_AVX2` | `UC8b_Staged_True` | `101` | `3.13` | `9827.1` | `100.0%` | `50.0%` | **`85.0%`** | **`77.1%`** | `45.8%` | `5e9e63a99800` |
-| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s101` | `PyTorch_2.16_FP32` | `UC8b_Staged_True` | `101` | `11.76` | `2611.9` | `100.0%` | `61.5%` | **`95.0%`** | **`83.3%`** | `54.2%` | `78c61756db7f` |
-| `SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s101` | `BCIR_AVX2` | `UC8b_Staged_Shuffled` | `101` | `4.34` | `7085.3` | `100.0%` | `53.9%` | **`45.0%`** | **`39.6%`** | `66.7%` | `754decc1f4c8` |
-| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s101` | `PyTorch_2.16_FP32` | `UC8b_Staged_Shuffled` | `101` | `10.46` | `2937.6` | `100.0%` | `53.9%` | **`45.0%`** | **`39.6%`** | `56.2%` | `07df2d91b0ed` |
-| `SLM7_BCIR_AVX2_No_Unicode_Off_s101` | `BCIR_AVX2` | `No_Unicode_Off` | `101` | `2.90` | `10586.3` | `100.0%` | `34.6%` | **`30.0%`** | **`50.0%`** | `52.1%` | `42f80486e6cd` |
-| `SLM7_PyTorch_2.16_FP32_No_Unicode_Off_s101` | `PyTorch_2.16_FP32` | `No_Unicode_Off` | `101` | `10.34` | `2972.2` | `100.0%` | `50.0%` | **`50.0%`** | **`54.2%`** | `50.0%` | `dcf2c9f1729b` |
-| `SLM7_BCIR_AVX2_UC8b_Staged_True_s202` | `BCIR_AVX2` | `UC8b_Staged_True` | `202` | `3.13` | `9799.1` | `100.0%` | `65.4%` | **`95.0%`** | **`85.4%`** | `52.1%` | `ac8310f6f545` |
-| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s202` | `PyTorch_2.16_FP32` | `UC8b_Staged_True` | `202` | `10.11` | `3037.9` | `100.0%` | `65.4%` | **`95.0%`** | **`85.4%`** | `52.1%` | `ad0eb31f5297` |
-| `SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s202` | `BCIR_AVX2` | `UC8b_Staged_Shuffled` | `202` | `3.10` | `9926.5` | `100.0%` | `46.1%` | **`30.0%`** | **`47.9%`** | `47.9%` | `d5de94455a2a` |
-| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s202` | `PyTorch_2.16_FP32` | `UC8b_Staged_Shuffled` | `202` | `10.11` | `3039.9` | `100.0%` | `46.1%` | **`30.0%`** | **`54.2%`** | `50.0%` | `5e73a712b3e2` |
-| `SLM7_BCIR_AVX2_No_Unicode_Off_s202` | `BCIR_AVX2` | `No_Unicode_Off` | `202` | `2.85` | `10771.6` | `100.0%` | `42.3%` | **`55.0%`** | **`62.5%`** | `60.4%` | `39b7f588d0c1` |
-| `SLM7_PyTorch_2.16_FP32_No_Unicode_Off_s202` | `PyTorch_2.16_FP32` | `No_Unicode_Off` | `202` | `10.16` | `3024.3` | `100.0%` | `46.1%` | **`50.0%`** | **`52.1%`** | `54.2%` | `ad3e8f5ed070` |
+| `SLM7_BCIR_AVX2_UC8b_Staged_True_s101` | `BCIR_AVX2` | `UC8b_Staged_True` | `101` | `3.30` | `9300.7` | `100.0%` | `50.0%` | **`80.0%`** | **`83.3%`** | `54.2%` | `b468575e2c60` |
+| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s101` | `PyTorch_2.16_FP32` | `UC8b_Staged_True` | `101` | `11.35` | `2707.2` | `97.6%` | `50.0%` | **`75.0%`** | **`81.2%`** | `54.2%` | `7a9c6841af09` |
+| `SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s101` | `BCIR_AVX2` | `UC8b_Staged_Shuffled` | `101` | `3.20` | `9602.6` | `100.0%` | `57.7%` | **`40.0%`** | **`50.0%`** | `62.5%` | `49c275cbc4b3` |
+| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s101` | `PyTorch_2.16_FP32` | `UC8b_Staged_Shuffled` | `101` | `10.09` | `3044.0` | `100.0%` | `53.9%` | **`55.0%`** | **`43.8%`** | `58.3%` | `b6b516d13c79` |
+| `SLM7_BCIR_AVX2_No_Unicode_Off_s101` | `BCIR_AVX2` | `No_Unicode_Off` | `101` | `3.25` | `9447.3` | `100.0%` | `34.6%` | **`30.0%`** | **`50.0%`** | `52.1%` | `42f80486e6cd` |
+| `SLM7_PyTorch_2.16_FP32_No_Unicode_Off_s101` | `PyTorch_2.16_FP32` | `No_Unicode_Off` | `101` | `10.94` | `2808.3` | `100.0%` | `50.0%` | **`50.0%`** | **`54.2%`** | `50.0%` | `dcf2c9f1729b` |
+| `SLM7_BCIR_AVX2_UC8b_Staged_True_s202` | `BCIR_AVX2` | `UC8b_Staged_True` | `202` | `3.55` | `8660.8` | `100.0%` | `61.5%` | **`90.0%`** | **`87.5%`** | `52.1%` | `c1617441e854` |
+| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s202` | `PyTorch_2.16_FP32` | `UC8b_Staged_True` | `202` | `11.47` | `2677.5` | `100.0%` | `57.7%` | **`80.0%`** | **`83.3%`** | `52.1%` | `370da7d553cd` |
+| `SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s202` | `BCIR_AVX2` | `UC8b_Staged_Shuffled` | `202` | `3.61` | `8500.9` | `100.0%` | `53.9%` | **`30.0%`** | **`60.4%`** | `56.2%` | `db864df4571b` |
+| `SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s202` | `PyTorch_2.16_FP32` | `UC8b_Staged_Shuffled` | `202` | `11.28` | `2723.3` | `100.0%` | `53.9%` | **`35.0%`** | **`52.1%`** | `52.1%` | `e4a4c556b5cc` |
+| `SLM7_BCIR_AVX2_No_Unicode_Off_s202` | `BCIR_AVX2` | `No_Unicode_Off` | `202` | `3.31` | `9279.3` | `100.0%` | `42.3%` | **`55.0%`** | **`62.5%`** | `60.4%` | `39b7f588d0c1` |
+| `SLM7_PyTorch_2.16_FP32_No_Unicode_Off_s202` | `PyTorch_2.16_FP32` | `No_Unicode_Off` | `202` | `13.07` | `2350.9` | `100.0%` | `46.1%` | **`50.0%`** | **`52.1%`** | `54.2%` | `ad3e8f5ed070` |
 
 ## 4. Track 2 — Cached `B=1` Autoregressive Decode on Trained L1 Checkpoints (`T = 256, 1024, 4096`)
 

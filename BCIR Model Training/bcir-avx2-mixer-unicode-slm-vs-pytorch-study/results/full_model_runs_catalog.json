@@ -1617,9 +1617,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 3.126,
-      "train_tok_s": 9827.1,
-      "primary_metric": "hom=85.0%, fresh_sk=77.1%",
+      "wall_s": 3.303,
+      "train_tok_s": 9300.7,
+      "primary_metric": "hom=80.0%, fresh_sk=83.3%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -1632,53 +1632,9 @@
           "acc_pct": 50.0
         },
         "homoglyph_unseen": {
-          "correct": 17,
-          "total": 20,
-          "acc_pct": 85.0
-        },
-        "fresh_skel_48": {
-          "correct": 37,
-          "total": 48,
-          "acc_pct": 77.08
-        },
-        "fresh_uca_48": {
-          "correct": 22,
-          "total": 48,
-          "acc_pct": 45.83
-        }
-      },
-      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s101.amixckpt",
-      "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "5e9e63a9980047b7be5ba709fd121a04976db2d4e13cb9a9cafc66fb1b78280d"
-    },
-    {
-      "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s101",
-      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
-      "engine": "PyTorch_2.16_FP32",
-      "arm": "UC8b_Staged_True",
-      "seed": 101,
-      "n_params": 782380,
-      "steps": 120,
-      "tokens": 30720,
-      "lr": 0.002,
-      "wall_s": 11.762,
-      "train_tok_s": 2611.9,
-      "primary_metric": "hom=95.0%, fresh_sk=83.3%",
-      "eval": {
-        "clean_ascii": {
-          "correct": 42,
-          "total": 42,
-          "acc_pct": 100.0
-        },
-        "diacritic_unseen": {
           "correct": 16,
-          "total": 26,
-          "acc_pct": 61.54
-        },
-        "homoglyph_unseen": {
-          "correct": 19,
           "total": 20,
-          "acc_pct": 95.0
+          "acc_pct": 80.0
         },
         "fresh_skel_48": {
           "correct": 40,
@@ -1691,9 +1647,53 @@
           "acc_pct": 54.17
         }
       },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s101.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "b468575e2c60446e6c74d0c5f5b4d86767fe75c28227abc0a7939e03d69b4389"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "UC8b_Staged_True",
+      "seed": 101,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 11.348,
+      "train_tok_s": 2707.2,
+      "primary_metric": "hom=75.0%, fresh_sk=81.2%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 41,
+          "total": 42,
+          "acc_pct": 97.62
+        },
+        "diacritic_unseen": {
+          "correct": 13,
+          "total": 26,
+          "acc_pct": 50.0
+        },
+        "homoglyph_unseen": {
+          "correct": 15,
+          "total": 20,
+          "acc_pct": 75.0
+        },
+        "fresh_skel_48": {
+          "correct": 39,
+          "total": 48,
+          "acc_pct": 81.25
+        },
+        "fresh_uca_48": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17
+        }
+      },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_True_s101.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "78c61756db7f9f745f9d02b202cbe098b926ed00bd9d378424077b1b766b7976"
+      "checkpoint_sha256": "7a9c6841af0965c398a15d14a442dcb561b262bfb965e99e718ae022e9bbab8e"
     },
     {
       "run_id": "SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s101",
@@ -1705,9 +1705,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 4.336,
-      "train_tok_s": 7085.3,
-      "primary_metric": "hom=45.0%, fresh_sk=39.6%",
+      "wall_s": 3.199,
+      "train_tok_s": 9602.6,
+      "primary_metric": "hom=40.0%, fresh_sk=50.0%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -1715,29 +1715,29 @@
           "acc_pct": 100.0
         },
         "diacritic_unseen": {
-          "correct": 14,
+          "correct": 15,
           "total": 26,
-          "acc_pct": 53.85
+          "acc_pct": 57.69
         },
         "homoglyph_unseen": {
-          "correct": 9,
+          "correct": 8,
           "total": 20,
-          "acc_pct": 45.0
+          "acc_pct": 40.0
         },
         "fresh_skel_48": {
-          "correct": 19,
+          "correct": 24,
           "total": 48,
-          "acc_pct": 39.58
+          "acc_pct": 50.0
         },
         "fresh_uca_48": {
-          "correct": 32,
+          "correct": 30,
           "total": 48,
-          "acc_pct": 66.67
+          "acc_pct": 62.5
         }
       },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_Shuffled_s101.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "754decc1f4c83194ceb41e1e22bbad4d5ebcc3b784ad0beb5c5fc2918c7625ea"
+      "checkpoint_sha256": "49c275cbc4b350859ac963372829960a5c7f7bab87e591bf8dba47b4c225a58b"
     },
     {
       "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s101",
@@ -1749,9 +1749,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 10.457,
-      "train_tok_s": 2937.6,
-      "primary_metric": "hom=45.0%, fresh_sk=39.6%",
+      "wall_s": 10.092,
+      "train_tok_s": 3044.0,
+      "primary_metric": "hom=55.0%, fresh_sk=43.8%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -1764,24 +1764,24 @@
           "acc_pct": 53.85
         },
         "homoglyph_unseen": {
-          "correct": 9,
+          "correct": 11,
           "total": 20,
-          "acc_pct": 45.0
+          "acc_pct": 55.0
         },
         "fresh_skel_48": {
-          "correct": 19,
+          "correct": 21,
           "total": 48,
-          "acc_pct": 39.58
+          "acc_pct": 43.75
         },
         "fresh_uca_48": {
-          "correct": 27,
+          "correct": 28,
           "total": 48,
-          "acc_pct": 56.25
+          "acc_pct": 58.33
         }
       },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_Shuffled_s101.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "07df2d91b0ed6f24966e06b703b11578bf4007f6521c982ec72ee8efecee72a6"
+      "checkpoint_sha256": "b6b516d13c79ba293ff4f187abd49b51e32cea2ce351d2528fff8d01adc4fba4"
     },
     {
       "run_id": "SLM7_BCIR_AVX2_No_Unicode_Off_s101",
@@ -1793,8 +1793,8 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 2.902,
-      "train_tok_s": 10586.3,
+      "wall_s": 3.252,
+      "train_tok_s": 9447.3,
       "primary_metric": "hom=30.0%, fresh_sk=50.0%",
       "eval": {
         "clean_ascii": {
@@ -1837,8 +1837,8 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 10.336,
-      "train_tok_s": 2972.2,
+      "wall_s": 10.939,
+      "train_tok_s": 2808.3,
       "primary_metric": "hom=50.0%, fresh_sk=54.2%",
       "eval": {
         "clean_ascii": {
@@ -1881,9 +1881,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 3.135,
-      "train_tok_s": 9799.1,
-      "primary_metric": "hom=95.0%, fresh_sk=85.4%",
+      "wall_s": 3.547,
+      "train_tok_s": 8660.8,
+      "primary_metric": "hom=90.0%, fresh_sk=87.5%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -1891,19 +1891,19 @@
           "acc_pct": 100.0
         },
         "diacritic_unseen": {
-          "correct": 17,
+          "correct": 16,
           "total": 26,
-          "acc_pct": 65.38
+          "acc_pct": 61.54
         },
         "homoglyph_unseen": {
-          "correct": 19,
+          "correct": 18,
           "total": 20,
-          "acc_pct": 95.0
+          "acc_pct": 90.0
         },
         "fresh_skel_48": {
-          "correct": 41,
+          "correct": 42,
           "total": 48,
-          "acc_pct": 85.42
+          "acc_pct": 87.5
         },
         "fresh_uca_48": {
           "correct": 25,
@@ -1913,7 +1913,7 @@
       },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s202.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "ac8310f6f5455ab9ae92c118d37ea8d97fb871ff6c67ee9f3abb325f9d1981e1"
+      "checkpoint_sha256": "c1617441e8541a9e07d89810bc278ba6751a6dd8102fb2034ce66bf83c62d48c"
     },
     {
       "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s202",
@@ -1925,9 +1925,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 10.112,
-      "train_tok_s": 3037.9,
-      "primary_metric": "hom=95.0%, fresh_sk=85.4%",
+      "wall_s": 11.473,
+      "train_tok_s": 2677.5,
+      "primary_metric": "hom=80.0%, fresh_sk=83.3%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -1935,19 +1935,19 @@
           "acc_pct": 100.0
         },
         "diacritic_unseen": {
-          "correct": 17,
+          "correct": 15,
           "total": 26,
-          "acc_pct": 65.38
+          "acc_pct": 57.69
         },
         "homoglyph_unseen": {
-          "correct": 19,
+          "correct": 16,
           "total": 20,
-          "acc_pct": 95.0
+          "acc_pct": 80.0
         },
         "fresh_skel_48": {
-          "correct": 41,
+          "correct": 40,
           "total": 48,
-          "acc_pct": 85.42
+          "acc_pct": 83.33
         },
         "fresh_uca_48": {
           "correct": 25,
@@ -1957,7 +1957,7 @@
       },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_True_s202.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "ad0eb31f52973071b8bd9dc1c33f49cb2318a4967e95f23cfaa6cd0a70c49802"
+      "checkpoint_sha256": "370da7d553cd9f28b8bcc79f3fb99074d42a14badda87109925320175ec25570"
     },
     {
       "run_id": "SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s202",
@@ -1969,9 +1969,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 3.095,
-      "train_tok_s": 9926.5,
-      "primary_metric": "hom=30.0%, fresh_sk=47.9%",
+      "wall_s": 3.614,
+      "train_tok_s": 8500.9,
+      "primary_metric": "hom=30.0%, fresh_sk=60.4%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -1979,9 +1979,9 @@
           "acc_pct": 100.0
         },
         "diacritic_unseen": {
-          "correct": 12,
+          "correct": 14,
           "total": 26,
-          "acc_pct": 46.15
+          "acc_pct": 53.85
         },
         "homoglyph_unseen": {
           "correct": 6,
@@ -1989,19 +1989,19 @@
           "acc_pct": 30.0
         },
         "fresh_skel_48": {
-          "correct": 23,
+          "correct": 29,
           "total": 48,
-          "acc_pct": 47.92
+          "acc_pct": 60.42
         },
         "fresh_uca_48": {
-          "correct": 23,
+          "correct": 27,
           "total": 48,
-          "acc_pct": 47.92
+          "acc_pct": 56.25
         }
       },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_Shuffled_s202.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "d5de94455a2af7496cbd2ff3ffa9b37ab5b1280d73310da4b72c0164fb64807f"
+      "checkpoint_sha256": "db864df4571b3a41c0945b2e3f85edcd7f86f8e9c0d24dce98b429a1d268068f"
     },
     {
       "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s202",
@@ -2013,9 +2013,9 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 10.106,
-      "train_tok_s": 3039.9,
-      "primary_metric": "hom=30.0%, fresh_sk=54.2%",
+      "wall_s": 11.281,
+      "train_tok_s": 2723.3,
+      "primary_metric": "hom=35.0%, fresh_sk=52.1%",
       "eval": {
         "clean_ascii": {
           "correct": 42,
@@ -2023,29 +2023,29 @@
           "acc_pct": 100.0
         },
         "diacritic_unseen": {
-          "correct": 12,
+          "correct": 14,
           "total": 26,
-          "acc_pct": 46.15
+          "acc_pct": 53.85
         },
         "homoglyph_unseen": {
-          "correct": 6,
+          "correct": 7,
           "total": 20,
-          "acc_pct": 30.0
+          "acc_pct": 35.0
         },
         "fresh_skel_48": {
-          "correct": 26,
+          "correct": 25,
           "total": 48,
-          "acc_pct": 54.17
+          "acc_pct": 52.08
         },
         "fresh_uca_48": {
-          "correct": 24,
+          "correct": 25,
           "total": 48,
-          "acc_pct": 50.0
+          "acc_pct": 52.08
         }
       },
       "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_Shuffled_s202.amixckpt",
       "checkpoint_bytes": 3129896,
-      "checkpoint_sha256": "5e73a712b3e2ee15bcbe98a1e522fd214832b64251b44eb164d3341feb73f63c"
+      "checkpoint_sha256": "e4a4c556b5cc180f4e44ceaa9a279494895981ebd0f235c8af6c482f2bfe3797"
     },
     {
       "run_id": "SLM7_BCIR_AVX2_No_Unicode_Off_s202",
@@ -2057,8 +2057,8 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 2.852,
-      "train_tok_s": 10771.6,
+      "wall_s": 3.311,
+      "train_tok_s": 9279.3,
       "primary_metric": "hom=55.0%, fresh_sk=62.5%",
       "eval": {
         "clean_ascii": {
@@ -2101,8 +2101,8 @@
       "steps": 120,
       "tokens": 30720,
       "lr": 0.002,
-      "wall_s": 10.158,
-      "train_tok_s": 3024.3,
+      "wall_s": 13.068,
+      "train_tok_s": 2350.9,
       "primary_metric": "hom=50.0%, fresh_sk=52.1%",
       "eval": {
         "clean_ascii": {

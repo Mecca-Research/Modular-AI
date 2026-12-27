@@ -107,7 +107,26 @@ def load_rcl(path: Path) -> tuple[np.ndarray, np.ndarray, int, int]:
     return inp, tgt, vocab, T
 
 
-def run_track1a_speed(lib, uc8b_feats: np.ndarray, geom_filter: str = "") -> dict:
+def _cached_run_matches(path: Path, expected: dict) -> dict | None:
+    if not path.exists():
+        return None
+    try:
+        rec = json.loads(path.read_text())
+    except Exception:
+        return None
+    for k, v in expected.items():
+        if k not in rec:
+            return None
+        rv = rec[k]
+        if isinstance(v, float):
+            if not isinstance(rv, (int, float)) or abs(float(rv) - v) > 1e-12 * max(1.0, abs(v)):
+                return None
+        elif rv != v:
+            return None
+    return rec
+
+
+def run_track1a_speed(lib, uc8b_feats: np.ndarray, geom_filter: str = "", arm_filter: set[str] | None = None) -> dict:
     print("\n=== TRACK 1A: ISOLATED TRAINING STEP SPEED (BCIR AVX2 vs PyTorch 2.16) ===")
     torch.set_num_threads(2)
     run_dir = WORK / "results/runs_1a"
@@ -136,20 +155,23 @@ def run_track1a_speed(lib, uc8b_feats: np.ndarray, geom_filter: str = "") -> dic
         lrs = np.full(4, 1e-3, dtype=np.float64)
         feats_v = uc8b_feats if V == 4096 else np.tile(uc8b_feats, (2, 1))[:V].copy()
         for aname, mixers, kvh, fdim, fgate in arms_spec:
+            ff, n_p = matched_ff(lib, target_p, mixers, V, D, H, kvh, fdim)
             cpath = run_dir / f"{gname}_{aname}.json"
-            if cpath.exists():
-                row = json.loads(cpath.read_text())
-                rows.append(row)
+            cached = _cached_run_matches(
+                cpath,
+                {"arm": aname, "ff": ff, "n_params": n_p, "bf16_warmed": True},
+            )
+            if cached is not None:
+                rows.append(cached)
                 if run_this_geom:
                     print(
-                        f"    [cached] {aname:16s} ({row['n_params']/1e6:.2f}M) | BCIR={row['bcir_avx2_ms']:6.1f}ms ({row['bcir_avx2_tok_s']:7.0f} tok/s) | "
-                        f"PT-FP32={row['pt_fp32_rec64_ms']:7.1f}ms ({row['speedup_vs_pt_fp32_rec64']:.2f}x) | "
-                        f"PT-BF16={row['pt_bf16_rec64_ms']:7.1f}ms ({row['speedup_vs_pt_bf16_rec64']:.2f}x)"
+                        f"    [cached] {aname:16s} ({cached['n_params']/1e6:.2f}M) | BCIR={cached['bcir_avx2_ms']:6.1f}ms ({cached['bcir_avx2_tok_s']:7.0f} tok/s) | "
+                        f"PT-FP32={cached['pt_fp32_rec64_ms']:7.1f}ms ({cached['speedup_vs_pt_fp32_rec64']:.2f}x) | "
+                        f"PT-BF16={cached['pt_bf16_rec64_ms']:7.1f}ms ({cached['speedup_vs_pt_bf16_rec64']:.2f}x)"
                     )
                 continue
-            if not run_this_geom:
+            if not run_this_geom or (arm_filter is not None and aname not in arm_filter):
                 continue
-            ff, n_p = matched_ff(lib, target_p, mixers, V, D, H, kvh, fdim)
             # 1. BCIR AVX2 (FP32 AdamW)
             sp_b = make_spec(mixers=mixers, vocab=V, width=D, heads=H, kvheads=kvh, ff=ff,
                              batch=B, time=T, feat_dim=fdim, feat_gate=fgate, mm_mode=1, use_f16c_adamw=0, threads=2, seed=101)
@@ -173,7 +195,7 @@ def run_track1a_speed(lib, uc8b_feats: np.ndarray, geom_filter: str = "") -> dic
                 _, sms16, _ = mf.train_steps(tk, tg, lrs, wd=0.1, clip=1.0)
             bcir_f16_ms = float(np.median(sms16[1:]))
 
-            # 3. PyTorch 2.16 FP32 (rec64 exact match & rec32) + BF16 autocast
+            # 3. PyTorch 2.16 FP32 (rec64 exact match & rec32) + warmed BF16 autocast
             pt_times = {}
             for tag, use_bf16, rec_dt in [
                 ("pt_fp32_rec64", False, torch.float64),
@@ -190,8 +212,8 @@ def run_track1a_speed(lib, uc8b_feats: np.ndarray, geom_filter: str = "") -> dic
                 Y = torch.from_numpy(tg.astype(np.int64))
                 ts = []
                 if use_bf16:
-                    n_it = 1
-                    warm = 0
+                    n_it = 3
+                    warm = 1
                 else:
                     n_it = 3 if T == 512 else 4
                     warm = 1
@@ -213,6 +235,7 @@ def run_track1a_speed(lib, uc8b_feats: np.ndarray, geom_filter: str = "") -> dic
             tok_per_step = B * T
             row = {
                 "arm": aname, "ff": ff, "n_params": n_p,
+                "bf16_warmed": True, "bf16_n_it": 3, "bf16_warm": 1,
                 "bcir_avx2_ms": round(bcir_ms, 2),
                 "bcir_avx2_tok_s": round(tok_per_step / (bcir_ms / 1000.0), 1),
                 "bcir_f16c_opt_ms": round(bcir_f16_ms, 2),
@@ -297,12 +320,27 @@ def run_track1b_l1_training(
                 batch=B, time=T, feat_dim=fdim, feat_gate=fgate,
                 mup_d_base=128, mm_mode=1, use_f16c_adamw=f16opt, threads=2, seed=seed,
             )
-            b_json = run_dir / f"L1_BCIR_{aname}_s{seed}.json"
+            b_json = run_dir / f"L1_BCIR_{aname}_s{seed}_st{STEPS}.json"
+            if STEPS == 120 and not b_json.exists() and (run_dir / f"L1_BCIR_{aname}_s{seed}.json").exists():
+                b_json = run_dir / f"L1_BCIR_{aname}_s{seed}.json"
+            b_expected = {
+                "track": "L1", "engine": "BCIR_AVX2" if not f16opt else "BCIR_AVX2_F16C_OPT",
+                "arm": aname, "seed": seed, "mixers": mixers, "kvheads": kvh,
+                "ff": ff, "n_params": n_p, "feat_dim": fdim, "feat_gate": fgate,
+                "steps": STEPS, "tokens": STEPS * B * T, "lr": LR,
+            }
+            b_cached = _cached_run_matches(b_json, b_expected)
+            if b_cached is not None and (
+                b_cached.get("warmup", WARMUP) != WARMUP
+                or abs(float(b_cached.get("wd", 0.1)) - 0.1) > 1e-12
+                or abs(float(b_cached.get("clip", 1.0)) - 1.0) > 1e-12
+            ):
+                b_cached = None
             need_bcir = (
                 (seed_filter is None or seed in seed_filter)
                 and (arm_filter is None or aname in arm_filter)
                 and (engine_filter is None or "bcir" in engine_filter)
-                and not b_json.exists()
+                and b_cached is None
             )
             if need_bcir:
                 with AmixModel(lib, sp) as mb:
@@ -320,7 +358,8 @@ def run_track1b_l1_training(
                     "track": "L1", "engine": "BCIR_AVX2" if not f16opt else "BCIR_AVX2_F16C_OPT",
                     "arm": aname, "seed": seed, "mixers": mixers, "kvheads": kvh,
                     "ff": ff, "n_params": n_p, "feat_dim": fdim, "feat_gate": fgate,
-                    "steps": STEPS, "tokens": STEPS * B * T, "lr": LR,
+                    "steps": STEPS, "warmup": WARMUP, "tokens": STEPS * B * T,
+                    "lr": LR, "wd": 0.1, "clip": 1.0, "schedule": "cosine",
                     "wall_s": round(wall_s, 2),
                     "median_step_ms": round(float(np.median(step_ms[5:])), 2),
                     "train_tok_s": round((STEPS * B * T) / wall_s, 1),
@@ -331,21 +370,37 @@ def run_track1b_l1_training(
                     "eval": ev, "checkpoint": str(ck_path),
                 }
                 b_json.write_text(json.dumps(b_rec, indent=2) + "\n")
+                b_cached = b_rec
                 print(
                     f"  [L1 BCIR] {aname:18s} s{seed} | {b_rec['train_tok_s']:7.0f} tok/s ({wall_s:5.1f}s) | "
                     f"dev={ev['dev']['bpb']:.4f} bcir={ev['test_bcir']['bpb']:.4f} gpt={ev['test_gpt']['bpb']:.4f} "
                     f"pool={ev['test_pooled_bpb']:.4f} BPB"
                 )
-            if b_json.exists():
-                runs.append(json.loads(b_json.read_text()))
+            if b_cached is not None:
+                runs.append(b_cached)
 
             if do_pt:
-                p_json = run_dir / f"L1_PYTORCH_{aname}_s{seed}.json"
+                p_json = run_dir / f"L1_PYTORCH_{aname}_s{seed}_st{STEPS}.json"
+                if STEPS == 120 and not p_json.exists() and (run_dir / f"L1_PYTORCH_{aname}_s{seed}.json").exists():
+                    p_json = run_dir / f"L1_PYTORCH_{aname}_s{seed}.json"
+                p_expected = {
+                    "track": "L1", "engine": "PyTorch_2.16_FP32",
+                    "arm": aname, "seed": seed, "mixers": mixers, "kvheads": kvh,
+                    "ff": ff, "n_params": n_p, "feat_dim": fdim, "feat_gate": fgate,
+                    "steps": STEPS, "tokens": STEPS * B * T, "lr": LR,
+                }
+                p_cached = _cached_run_matches(p_json, p_expected)
+                if p_cached is not None and (
+                    p_cached.get("warmup", WARMUP) != WARMUP
+                    or abs(float(p_cached.get("wd", 0.1)) - 0.1) > 1e-12
+                    or abs(float(p_cached.get("clip", 1.0)) - 1.0) > 1e-12
+                ):
+                    p_cached = None
                 need_pt = (
                     (seed_filter is None or seed in seed_filter)
                     and (arm_filter is None or aname in arm_filter)
                     and (engine_filter is None or "pytorch" in engine_filter)
-                    and not p_json.exists()
+                    and p_cached is None
                 )
                 if need_pt:
                     # Extract exact deterministic initial weights w0 & layout from BCIR
@@ -396,7 +451,8 @@ def run_track1b_l1_training(
                         "track": "L1", "engine": "PyTorch_2.16_FP32",
                         "arm": aname, "seed": seed, "mixers": mixers, "kvheads": kvh,
                         "ff": ff, "n_params": n_p, "feat_dim": fdim, "feat_gate": fgate,
-                        "steps": STEPS, "tokens": STEPS * B * T, "lr": LR,
+                        "steps": STEPS, "warmup": WARMUP, "tokens": STEPS * B * T,
+                        "lr": LR, "wd": 0.1, "clip": 1.0, "schedule": "cosine",
                         "wall_s": round(pt_wall_s, 2),
                         "median_step_ms": round(float(np.median(pt_sms[5:])), 2),
                         "train_tok_s": round((STEPS * B * T) / pt_wall_s, 1),
@@ -407,13 +463,14 @@ def run_track1b_l1_training(
                         "eval": ev_pt, "checkpoint": str(ck_pt),
                     }
                     p_json.write_text(json.dumps(p_rec, indent=2) + "\n")
+                    p_cached = p_rec
                     print(
                         f"  [L1 PT2 ] {aname:18s} s{seed} | {p_rec['train_tok_s']:7.0f} tok/s ({pt_wall_s:5.1f}s) | "
                         f"dev={ev_pt['dev']['bpb']:.4f} pool={ev_pt['test_pooled_bpb']:.4f} BPB"
                     )
-                if p_json.exists():
-                    runs.append(json.loads(p_json.read_text()))
-    return {"config": {"B": B, "T": T, "D": D, "H": H, "L": 6, "V": V, "steps": STEPS, "tokens": STEPS*B*T, "lr": LR, "seeds": list(SEEDS)}, "runs": runs}
+                if p_cached is not None:
+                    runs.append(p_cached)
+    return {"config": {"B": B, "T": T, "D": D, "H": H, "L": 6, "V": V, "steps": STEPS, "warmup": WARMUP, "tokens": STEPS*B*T, "lr": LR, "wd": 0.1, "clip": 1.0, "seeds": list(SEEDS)}, "runs": runs}
 
 
 def run_track1c_r0_recall(
@@ -497,12 +554,25 @@ def run_track1c_r0_recall(
                 mixers=mixers, vocab=V, width=D, heads=H, kvheads=kvh, ff=ff,
                 batch=B, time=T, tied=1, mup_d_base=128, mm_mode=1, threads=2, seed=seed,
             )
-            b_json = run_dir / f"R0_BCIR_{aname}_s{seed}.json"
+            b_json = run_dir / f"R0_BCIR_{aname}_s{seed}_st{STEPS}.json"
+            if STEPS == 900 and not b_json.exists() and (run_dir / f"R0_BCIR_{aname}_s{seed}.json").exists():
+                b_json = run_dir / f"R0_BCIR_{aname}_s{seed}.json"
+            b_expected = {
+                "track": "R0", "engine": "BCIR_AVX2", "arm": aname, "seed": seed,
+                "mixers": mixers, "kvheads": kvh, "ff": ff, "n_params": n_p, "tied": True,
+                "steps": STEPS, "batch": B, "time": T, "tokens": STEPS * B * T, "lr": LR, "wd": WD,
+            }
+            b_cached = _cached_run_matches(b_json, b_expected)
+            if b_cached is not None and (
+                b_cached.get("warmup", WARMUP) != WARMUP
+                or abs(float(b_cached.get("clip", 1.0)) - 1.0) > 1e-12
+            ):
+                b_cached = None
             need_bcir = (
                 (seed_filter is None or seed in seed_filter)
                 and (arm_filter is None or aname in arm_filter)
                 and (engine_filter is None or "bcir" in engine_filter)
-                and not b_json.exists()
+                and b_cached is None
             )
             if need_bcir:
                 with AmixModel(lib, sp) as mb:
@@ -516,7 +586,8 @@ def run_track1c_r0_recall(
                 b_rec = {
                     "track": "R0", "engine": "BCIR_AVX2", "arm": aname, "seed": seed,
                     "mixers": mixers, "kvheads": kvh, "ff": ff, "n_params": n_p, "tied": True,
-                    "steps": STEPS, "batch": B, "time": T, "tokens": STEPS * B * T, "lr": LR, "wd": WD,
+                    "steps": STEPS, "warmup": WARMUP, "batch": B, "time": T, "tokens": STEPS * B * T,
+                    "lr": LR, "wd": WD, "clip": 1.0, "schedule": "cosine",
                     "wall_s": round(wall_s, 2),
                     "median_step_ms": round(float(np.median(step_ms[5:])), 2),
                     "train_tok_s": round((STEPS * B * T) / wall_s, 1),
@@ -525,21 +596,35 @@ def run_track1c_r0_recall(
                     "eval": ev_b, "checkpoint": str(ck_b),
                 }
                 b_json.write_text(json.dumps(b_rec, indent=2) + "\n")
+                b_cached = b_rec
                 print(
                     f"  [R0 BCIR] {aname:15s} s{seed} | {b_rec['train_tok_s']:7.0f} tok/s ({wall_s:4.1f}s) | "
                     f"kv1={ev_b['kv1_T64']['acc_pct']:5.1f}% kv2={ev_b['kv2_T64']['acc_pct']:5.1f}% "
                     f"ord64={ev_b['ordered_T64']['acc_pct']:5.1f}% pk64={ev_b['passkey_T64']['acc_pct']:5.1f}% "
                     f"ord256={ev_b['ordered_T256']['acc_pct']:5.1f}%"
                 )
-            if b_json.exists():
-                runs.append(json.loads(b_json.read_text()))
+            if b_cached is not None:
+                runs.append(b_cached)
 
-            p_json = run_dir / f"R0_PYTORCH_{aname}_s{seed}.json"
+            p_json = run_dir / f"R0_PYTORCH_{aname}_s{seed}_st{STEPS}.json"
+            if STEPS == 900 and not p_json.exists() and (run_dir / f"R0_PYTORCH_{aname}_s{seed}.json").exists():
+                p_json = run_dir / f"R0_PYTORCH_{aname}_s{seed}.json"
+            p_expected = {
+                "track": "R0", "engine": "PyTorch_2.16_FP32", "arm": aname, "seed": seed,
+                "mixers": mixers, "kvheads": kvh, "ff": ff, "n_params": n_p, "tied": True,
+                "steps": STEPS, "batch": B, "time": T, "tokens": STEPS * B * T, "lr": LR, "wd": WD,
+            }
+            p_cached = _cached_run_matches(p_json, p_expected)
+            if p_cached is not None and (
+                p_cached.get("warmup", WARMUP) != WARMUP
+                or abs(float(p_cached.get("clip", 1.0)) - 1.0) > 1e-12
+            ):
+                p_cached = None
             need_pt = (
                 (seed_filter is None or seed in seed_filter)
                 and (arm_filter is None or aname in arm_filter)
                 and (engine_filter is None or "pytorch" in engine_filter)
-                and not p_json.exists()
+                and p_cached is None
             )
             if need_pt:
                 sp_init = make_spec(
@@ -580,7 +665,8 @@ def run_track1c_r0_recall(
                 p_rec = {
                     "track": "R0", "engine": "PyTorch_2.16_FP32", "arm": aname, "seed": seed,
                     "mixers": mixers, "kvheads": kvh, "ff": ff, "n_params": n_p, "tied": True,
-                    "steps": STEPS, "batch": B, "time": T, "tokens": STEPS * B * T, "lr": LR, "wd": WD,
+                    "steps": STEPS, "warmup": WARMUP, "batch": B, "time": T, "tokens": STEPS * B * T,
+                    "lr": LR, "wd": WD, "clip": 1.0, "schedule": "cosine",
                     "wall_s": round(pt_wall_s, 2),
                     "median_step_ms": round(float(np.median(pt_sms[5:])), 2),
                     "train_tok_s": round((STEPS * B * T) / pt_wall_s, 1),
@@ -589,15 +675,16 @@ def run_track1c_r0_recall(
                     "eval": ev_p, "checkpoint": str(ck_p),
                 }
                 p_json.write_text(json.dumps(p_rec, indent=2) + "\n")
+                p_cached = p_rec
                 print(
                     f"  [R0 PT2 ] {aname:15s} s{seed} | {p_rec['train_tok_s']:7.0f} tok/s ({pt_wall_s:4.1f}s) | "
                     f"kv1={ev_p['kv1_T64']['acc_pct']:5.1f}% kv2={ev_p['kv2_T64']['acc_pct']:5.1f}% "
                     f"ord64={ev_p['ordered_T64']['acc_pct']:5.1f}% pk64={ev_p['passkey_T64']['acc_pct']:5.1f}% "
                     f"ord256={ev_p['ordered_T256']['acc_pct']:5.1f}%"
                 )
-            if p_json.exists():
-                runs.append(json.loads(p_json.read_text()))
-    return {"config": {"B": B, "T": T, "D": D, "H": H, "L": 4, "V": V, "tied": True, "steps": STEPS, "tokens": STEPS*B*T, "lr": LR, "wd": WD, "seeds": list(SEEDS)}, "runs": runs}
+            if p_cached is not None:
+                runs.append(p_cached)
+    return {"config": {"B": B, "T": T, "D": D, "H": H, "L": 4, "V": V, "tied": True, "steps": STEPS, "warmup": WARMUP, "tokens": STEPS*B*T, "lr": LR, "wd": WD, "clip": 1.0, "seeds": list(SEEDS)}, "runs": runs}
 
 
 def main():
@@ -624,7 +711,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     if args.stage in ("1a", "all"):
-        t1a = run_track1a_speed(lib, uc8b_feats, geom_filter=args.geom)
+        t1a = run_track1a_speed(lib, uc8b_feats, geom_filter=args.geom, arm_filter=af)
         (out_dir / "track1a_step_speed.json").write_text(json.dumps(t1a, indent=2) + "\n")
 
     if args.stage in ("1b", "all"):

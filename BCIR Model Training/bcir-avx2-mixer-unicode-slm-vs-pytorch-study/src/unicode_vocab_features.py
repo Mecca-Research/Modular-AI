@@ -45,6 +45,58 @@ def _hash_bits(tag: bytes, payload: bytes, n_bits: int) -> np.ndarray:
     return 2.0 * bits - 1.0
 
 
+# Fixed canonical Unicode 17.0 category-to-column mappings (independent of encounter order).
+# Leading indices match the canonical ASCII/BPE-4096 column slots; remaining Unicode 17.0
+# categories occupy fixed deterministic slots, with a SHA-256 fallback for any unlisted value.
+GC_COLUMN_MAP: dict[str, int] = {
+    "Cc": 0, "Zs": 1, "Po": 2, "Sc": 3, "Ps": 4, "Pe": 5, "Sm": 6, "Pd": 7,
+    "Nd": 8, "Lu": 9, "Sk": 10, "Pc": 11, "Ll": 12, "So": 13, "Pf": 14, "Pi": 15,
+    "Co": 16, "Mn": 17, "Cf": 18, "Lt": 19, "Lm": 20, "Lo": 21, "Mc": 22, "Me": 23,
+    "Nl": 24, "No": 25, "Zl": 26, "Zp": 27, "Cs": 28, "Cn": 29,
+}
+SCRIPT_COLUMN_MAP: dict[str, int] = {
+    "Zyyy": 0, "Latn": 1, "Zzzz": 2, "Zinh": 3, "Grek": 4, "Cyrl": 5, "Armn": 6, "Geor": 7,
+    "Arab": 8, "Hebr": 9, "Deva": 10, "Hani": 11, "Hira": 12, "Kana": 13, "Hang": 14, "Copt": 15,
+}
+WB_COLUMN_MAP: dict[str, int] = {
+    "Other": 0, "LF": 1, "Newline": 2, "CR": 3, "WSegSpace": 4, "Double_Quote": 5,
+    "Single_Quote": 6, "MidNum": 7, "MidNumLet": 8, "Numeric": 9, "MidLetter": 10,
+    "ALetter": 11, "ExtendNumLet": 12, "Extend": 13, "Format": 14, "Katakana": 15,
+    "Hebrew_Letter": 16, "Regional_Indicator": 17, "ZWJ": 18, "E_Base": 19,
+}
+GB_COLUMN_MAP: dict[str, int] = {
+    "Control": 0, "LF": 1, "CR": 2, "Other": 3, "Extend": 4, "Prepend": 5,
+    "SpacingMark": 6, "ZWJ": 7, "Regional_Indicator": 8, "L": 9, "V": 10,
+    "T": 11, "LV": 12, "LVT": 13, "Extended_Pictographic": 14,
+}
+IDNA_COLUMN_MAP: dict[str, int] = {
+    "valid": 0, "mapped": 1, "disallowed": 2, "ignored": 3,
+    "deviation": 4, "disallowed_STD3_valid": 5,
+}
+
+
+def _fixed_bucket(table: dict[str, int], tag: bytes, key: str, limit: int) -> int:
+    idx = table.get(key)
+    if idx is not None:
+        return idx % limit
+    h = hashlib.sha256(tag + key.encode("utf-8")).digest()
+    return int.from_bytes(h[:4], "little") % limit
+
+
+def export_feature_schema() -> dict:
+    """Return the fixed, order-independent UC-8b F=156 column schema."""
+    return {
+        "schema_version": "uc8b_f156_canonical_v1",
+        "f_dim": F_DIM,
+        "cats": [{"name": n, "width": w} for n, w in CATS],
+        "gc": dict(GC_COLUMN_MAP),
+        "script": dict(SCRIPT_COLUMN_MAP),
+        "wb": dict(WB_COLUMN_MAP),
+        "gb": dict(GB_COLUMN_MAP),
+        "idna": dict(IDNA_COLUMN_MAP),
+    }
+
+
 class UC8bFeatureExtractor:
     """Exact Unicode 17.0 UC-8b feature extractor matching SLM-7/H2-A2 F=156 layout."""
 
@@ -62,17 +114,6 @@ class UC8bFeatureExtractor:
         self.seg = segment.build()
         self.idna = u_idna.build()
 
-        self._gc_map: dict[str, int] = {}
-        self._sc_map: dict[str, int] = {}
-        self._wb_map: dict[str, int] = {}
-        self._gb_map: dict[str, int] = {}
-        self._idna_map: dict[str, int] = {}
-
-    def _bucket(self, mapping: dict[str, int], key: str, limit: int) -> int:
-        if key not in mapping:
-            mapping[key] = len(mapping) % limit
-        return mapping[key]
-
     def scalar_features(self, ch: str) -> np.ndarray:
         cp = ord(ch)
         vec = np.zeros(F_DIM, dtype=np.float32)
@@ -88,11 +129,11 @@ class UC8bFeatureExtractor:
 
         off = 0
         for val, limit in (
-            (self._bucket(self._gc_map, gc_s, 31), 31),
-            (self._bucket(self._sc_map, sc_s, 16), 16),
-            (self._bucket(self._wb_map, wb_s, 20), 20),
-            (self._bucket(self._gb_map, gb_s, 15), 15),
-            (self._bucket(self._idna_map, id_s, 6), 6),
+            (_fixed_bucket(GC_COLUMN_MAP, b"GC:", gc_s, 31), 31),
+            (_fixed_bucket(SCRIPT_COLUMN_MAP, b"SC:", sc_s, 16), 16),
+            (_fixed_bucket(WB_COLUMN_MAP, b"WB:", wb_s, 20), 20),
+            (_fixed_bucket(GB_COLUMN_MAP, b"GB:", gb_s, 15), 15),
+            (_fixed_bucket(IDNA_COLUMN_MAP, b"IDNA:", id_s, 6), 6),
             (nbytes, 8),
         ):
             vec[off + val] = 1.0
@@ -149,7 +190,7 @@ def build_bpe4096_uc8b_features(tokenizer_path: Path, vocab_size: int = 4096, ca
     u2b = _gpt2_unicode_to_bytes()
     ext = UC8bFeatureExtractor()
     feats = np.zeros((vocab_size, F_DIM), dtype=np.float32)
-    for sym, tid in tok["model"]["vocab"].items():
+    for sym, tid in sorted(tok["model"]["vocab"].items(), key=lambda kv: kv[1]):
         if 0 <= tid < vocab_size:
             raw = bytes(u2b.get(c, ord(c) & 0xFF) for c in sym)
             txt = raw.decode("utf-8", errors="replace")
