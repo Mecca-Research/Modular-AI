@@ -88,10 +88,25 @@ Main Track 1A/1B/1C/2/3 baselines ran PyTorch 2.16 in **eager mode** (`AdamW(fus
 - On full-graph non-recurrent arms (`B0_GQA`, `WG11_WedgeGQA`), Inductor fuses RMSNorm/SwiGLU/Wedge tensor ops and delegates `2048×768` FFN GEMMs to MKL, edging BCIR by `5%–14%` steady-state after `32.2–45.5 s` cold compilation (`225–405` steps to amortize; `489–712` steps vs BCIR F16C-Opt).
 - On sequential MPK arms (`MWMG_Hybrid`, `Triad_GW_UniSLM`), full-graph Inductor unrolls the 256-step Python recurrence and hung `>39 min` consuming `>4.5 GiB` RAM without finishing a single step. With `@torch._dynamo.disable` on `mpk_scan`, Inductor compiles in `46.4–48.9 s`, yet **BCIR AVX2 (`KERN_14`) remains `2.01×–2.11×` faster on `MWMG_Hybrid` and `1.65×–1.72×` faster on `Triad_GW_UniSLM`**.
 
-## 6. Forensic Parity Audit — `WG11_WedgeGQA` R0 `s202` (`98.9%` BCIR vs `5.8%` PyTorch)
+## 6. Forensic Parity Audit, `2×`-Step Check & Stabilization Sweep — `WG11_WedgeGQA` R0
 
-Verified in `results/wg11_s202_forensic_parity.json` (`ff = 304`, `800,640` params, `900` steps):
+Verified in `results/wg11_s202_forensic_parity.json`, `results/wg11_s202_pytorch_2x_steps.json`, and `results/wg11_stabilization_bcir.json` (`ff = 304`, `800,640` params):
 
-- **Zero bug in PyTorch wedge twin (init, norm, forward, or backward):** Exact shared `w0` copied from BCIR; `0` bit diffs between BCIR `1T` and `2T` over 10 live steps; evaluating PyTorch on BCIR's exact weights at steps `0, 50, 53, 54, 100, 199` yields per-step gradient `rel_L2 = 4.5e-7 .. 9.5e-6` (`s=0: 8.48e-7`, `s=53: 9.53e-6`, `s=54: 9.92e-7`, `s=199: 6.33e-7`); `L0` wedge `min_nrm2(t>=1) = 1.33` (no `1e-12` clamp singularity).
-- **Exact root cause (chaotic saddle bifurcation at steps 52–54):** Weights match to `w_rel <= 1.86e-6` through step 51, then cross a sharp curvature ridge (`s=52: g_rel = 2.65e-4`; `s=54: grad norm spikes to 6.49 / 7.22`), splitting trajectories across a sharp step-900 `ordered_T64` grokking cliff.
-- **Causal control inside BCIR itself:** Injecting `1e-6` Gaussian noise into `w0` (FP32 GEMM rounding magnitude) inside the exact same BCIR binary collapses BCIR `s202` from `98.9%` down to `5.8%` (seed 777) and `5.82%` (seed 778), matching PyTorch's `5.8%` (`pt+1e-6`: `5.8%` / `5.8%`).
+- **Zero bug in PyTorch wedge twin (init, norm, forward, or backward):** Exact shared `w0` copied from BCIR; `0` bit diffs between BCIR `1T` and `2T` over 10 live steps; evaluating PyTorch on BCIR's exact weights at steps `0..199` yields per-step gradient `rel_L2 = 4.5e-7 .. 9.5e-6` (`s=0: 8.48e-7`, `s=53: 9.53e-6`, `s=54: 9.92e-7`, `s=199: 6.33e-7`); `L0` wedge `min_nrm2(t>=1) = 1.33` (no `1e-12` clamp singularity).
+- **Single consistent divergence trace:** Weights agree to `w_rel <= 1.86e-6` through step 51, cross a sharp curvature ridge at steps `52–54` (`s=52: g_rel = 2.65e-4`; `s=54: grad norm = 6.49 / 7.22`), and diverge to `w_rel = 0.088` by step 100. Because all stacks match before the spike, the speed benchmarks stand unchanged.
+- **Accuracy verdict (NOT a BCIR win):** At 900 steps, `WG11_WedgeGQA` `ordered_T64` sits on a cliff-edge coin flip across seeds/stacks (`5.8%–98.9%`: BCIR `49.8% / 98.9%`, PyTorch `5.8% / 5.8%`, BCIR `w0 + 1e-6` `5.80% / 5.82%`, PyTorch `w0 + 1e-6` `5.80% / 5.80%`). Report `WG11` ordered copy across seeds (`38.5%` pooled across the 4 baseline runs, `5.8%–98.9%` range), not as a per-stack accuracy win.
+- **`2×`-step (`1,800`-step) check confirms late crossing, not missing capability:** Giving PyTorch `s202` `1,800` steps (`warmup = 30`, `clip = 1.0`, `lr = 2e-3`) crosses the exact same cliff late: step `300` `6.93%` → `600` `6.15%` → `900` `5.80%` → `1200` `8.80%` → `1500` `62.32%` → **`1800` `99.47%`** (`kv1 = 7.81%`).
+
+| Engine | Config | Seed | Steps | Warmup | Clip | Peak LR | Max Grad Norm (@step) | `ord@64` | `kv1@64` | `pk@64` |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| `PyTorch_2.16_FP32` | `2x_steps_s202` | `202` | `1800` | `30` | `1.0` | `2e-3` | `9.30` (`@262`) | **`99.47%`** | `7.81%` | `10.16%` |
+| `BCIR_AVX2` | `warmup150_clip1.0` | `101` | `900` | `150` | `1.0` | `2e-03` | `4.70` (`@11`) | `9.30%` | `1.56%` | `11.88%` |
+| `BCIR_AVX2` | `warmup150_clip1.0` | `202` | `900` | `150` | `1.0` | `2e-03` | `16.00` (`@391`) | `5.80%` | `0.00%` | `10.47%` |
+| `BCIR_AVX2` | `warmup150_clip0.5` | `101` | `900` | `150` | `0.5` | `2e-03` | `5.17` (`@224`) | `7.01%` | `1.56%` | `9.84%` |
+| `BCIR_AVX2` | `warmup150_clip0.5` | `202` | `900` | `150` | `0.5` | `2e-03` | `5.84` (`@209`) | `5.80%` | `0.78%` | `10.47%` |
+| `BCIR_AVX2` | `lr3e-3_warmup90_clip1.0_900s` | `101` | `900` | `90` | `1.0` | `3e-03` | `5.28` (`@126`) | `6.12%` | `0.78%` | `9.69%` |
+| `BCIR_AVX2` | `lr3e-3_warmup90_clip1.0_900s` | `202` | `900` | `90` | `1.0` | `3e-03` | `11.92` (`@136`) | `5.80%` | `0.78%` | `10.47%` |
+| `BCIR_AVX2` | `lr2e-3_warmup30_clip1.0_1800s` | `101` | `1800` | `30` | `1.0` | `2e-03` | `5.09` (`@1641`) | `48.92%` | `10.16%` | `9.69%` |
+| `BCIR_AVX2` | `lr2e-3_warmup30_clip1.0_1800s` | `202` | `1800` | `30` | `1.0` | `2e-03` | `29.51` (`@1579`) | `88.99%` | `13.28%` | `11.88%` |
+
+- **Warmup / clipping stabilization takeaway:** Because the baseline already used `clip = 1.0`, extending warmup to `150` steps (at `clip = 1.0` or `0.5`) or raising LR to `3e-3` (`warmup = 90`) did **not** make 900-step `WG11` cross reliably: longer warmup shifted the gradient spike later (`steps 136–391`) and reduced early cumulative LR so both seeds remained at `5.8%–9.3%` at 900 steps. Only `clip = 0.5 + warmup = 150` capped the severe `16–30` gradient spikes (`max_gn <= 5.84`, whereas `clip = 1.0` still suffered a `29.51` spike at step `1579` in the 1,800-step BCIR `s202` run). Adding a post-wedge `RMSNorm` (`o_norm`, matching `MPK`) alongside `clip = 0.5` is the next architectural fix to test.

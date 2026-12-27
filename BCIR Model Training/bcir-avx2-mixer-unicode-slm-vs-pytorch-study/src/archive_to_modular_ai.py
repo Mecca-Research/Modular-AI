@@ -103,13 +103,15 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # 4. Load & sanitize all 8 result JSONs (rewriting local scratch checkpoint paths to repo-relative paths)
+    # 4. Load & sanitize all 10 result JSONs (rewriting local scratch checkpoint paths to repo-relative paths)
     s0 = json.loads((WORK / "results/stage0_parity_and_roofline.json").read_text())
     t1a = json.loads((WORK / "results/track1a_step_speed.json").read_text())
     t1a_tc = json.loads((WORK / "results/track1a_torch_compile_ablation.json").read_text())
     t1b = json.loads((WORK / "results/track1b_l1_training.json").read_text())
     t1c = json.loads((WORK / "results/track1c_r0_recall.json").read_text())
     wg11_f = json.loads((WORK / "results/wg11_s202_forensic_parity.json").read_text())
+    wg11_2x = json.loads((WORK / "results/wg11_s202_pytorch_2x_steps.json").read_text())
+    wg11_stab = json.loads((WORK / "results/wg11_stabilization_bcir.json").read_text())
     t2 = json.loads((WORK / "results/track2_cached_decode_4k.json").read_text())
     t3 = json.loads((WORK / "results/track3_unicode_slm_relational_rag.json").read_text())
 
@@ -129,6 +131,8 @@ def main() -> None:
         ("track1b_l1_training.json", t1b),
         ("track1c_r0_recall.json", t1c),
         ("wg11_s202_forensic_parity.json", wg11_f),
+        ("wg11_s202_pytorch_2x_steps.json", wg11_2x),
+        ("wg11_stabilization_bcir.json", wg11_stab),
         ("track2_cached_decode_4k.json", t2),
         ("track3_unicode_slm_relational_rag.json", t3),
     ):
@@ -495,13 +499,29 @@ def main() -> None:
         "- On full-graph non-recurrent arms (`B0_GQA`, `WG11_WedgeGQA`), Inductor fuses RMSNorm/SwiGLU/Wedge tensor ops and delegates `2048×768` FFN GEMMs to MKL, edging BCIR by `5%–14%` steady-state after `32.2–45.5 s` cold compilation (`225–405` steps to amortize; `489–712` steps vs BCIR F16C-Opt).",
         "- On sequential MPK arms (`MWMG_Hybrid`, `Triad_GW_UniSLM`), full-graph Inductor unrolls the 256-step Python recurrence and hung `>39 min` consuming `>4.5 GiB` RAM without finishing a single step. With `@torch._dynamo.disable` on `mpk_scan`, Inductor compiles in `46.4–48.9 s`, yet **BCIR AVX2 (`KERN_14`) remains `2.01×–2.11×` faster on `MWMG_Hybrid` and `1.65×–1.72×` faster on `Triad_GW_UniSLM`**.",
         "",
-        "## 6. Forensic Parity Audit — `WG11_WedgeGQA` R0 `s202` (`98.9%` BCIR vs `5.8%` PyTorch)",
+        "## 6. Forensic Parity Audit, `2×`-Step Check & Stabilization Sweep — `WG11_WedgeGQA` R0",
         "",
-        "Verified in `results/wg11_s202_forensic_parity.json` (`ff = 304`, `800,640` params, `900` steps):",
+        "Verified in `results/wg11_s202_forensic_parity.json`, `results/wg11_s202_pytorch_2x_steps.json`, and `results/wg11_stabilization_bcir.json` (`ff = 304`, `800,640` params):",
         "",
-        "- **Zero bug in PyTorch wedge twin (init, norm, forward, or backward):** Exact shared `w0` copied from BCIR; `0` bit diffs between BCIR `1T` and `2T` over 10 live steps; evaluating PyTorch on BCIR's exact weights at steps `0, 50, 53, 54, 100, 199` yields per-step gradient `rel_L2 = 4.5e-7 .. 9.5e-6` (`s=0: 8.48e-7`, `s=53: 9.53e-6`, `s=54: 9.92e-7`, `s=199: 6.33e-7`); `L0` wedge `min_nrm2(t>=1) = 1.33` (no `1e-12` clamp singularity).",
-        "- **Exact root cause (chaotic saddle bifurcation at steps 52–54):** Weights match to `w_rel <= 1.86e-6` through step 51, then cross a sharp curvature ridge (`s=52: g_rel = 2.65e-4`; `s=54: grad norm spikes to 6.49 / 7.22`), splitting trajectories across a sharp step-900 `ordered_T64` grokking cliff.",
-        f"- **Causal control inside BCIR itself:** Injecting `1e-6` Gaussian noise into `w0` (FP32 GEMM rounding magnitude) inside the exact same BCIR binary collapses BCIR `s202` from `{wg11_f['variants']['bcir_avx2_exact_w0_archived']['ord64_acc_pct']:.1f}%` down to `{wg11_f['variants']['bcir_avx2_w0_plus_1e6_s777']['ord64_acc_pct']:.1f}%` (seed 777) and `{wg11_f['variants']['bcir_avx2_w0_plus_1e6_s778']['ord64_acc_pct']:.2f}%` (seed 778), matching PyTorch's `{wg11_f['variants']['pytorch_fp32_fused_adamw_exact_w0_archived']['ord64_acc_pct']:.1f}%` (`pt+1e-6`: `{wg11_f['variants']['pt_fp32_w0_plus_1e6_s777']['ord64_acc_pct']:.1f}%` / `{wg11_f['variants']['pt_fp32_w0_plus_1e6_s778']['ord64_acc_pct']:.1f}%`).",
+        "- **Zero bug in PyTorch wedge twin (init, norm, forward, or backward):** Exact shared `w0` copied from BCIR; `0` bit diffs between BCIR `1T` and `2T` over 10 live steps; evaluating PyTorch on BCIR's exact weights at steps `0..199` yields per-step gradient `rel_L2 = 4.5e-7 .. 9.5e-6` (`s=0: 8.48e-7`, `s=53: 9.53e-6`, `s=54: 9.92e-7`, `s=199: 6.33e-7`); `L0` wedge `min_nrm2(t>=1) = 1.33` (no `1e-12` clamp singularity).",
+        "- **Single consistent divergence trace:** Weights agree to `w_rel <= 1.86e-6` through step 51, cross a sharp curvature ridge at steps `52–54` (`s=52: g_rel = 2.65e-4`; `s=54: grad norm = 6.49 / 7.22`), and diverge to `w_rel = 0.088` by step 100. Because all stacks match before the spike, the speed benchmarks stand unchanged.",
+        "- **Accuracy verdict (NOT a BCIR win):** At 900 steps, `WG11_WedgeGQA` `ordered_T64` sits on a cliff-edge coin flip across seeds/stacks (`5.8%–98.9%`: BCIR `49.8% / 98.9%`, PyTorch `5.8% / 5.8%`, BCIR `w0 + 1e-6` `5.80% / 5.82%`, PyTorch `w0 + 1e-6` `5.80% / 5.80%`). Report `WG11` ordered copy across seeds (`38.5%` pooled across the 4 baseline runs, `5.8%–98.9%` range), not as a per-stack accuracy win.",
+        f"- **`2×`-step (`1,800`-step) check confirms late crossing, not missing capability:** Giving PyTorch `s202` `1,800` steps (`warmup = 30`, `clip = 1.0`, `lr = 2e-3`) crosses the exact same cliff late: step `300` `{wg11_2x['milestones']['300']['ordered_T64']['acc_pct']:.2f}%` → `600` `{wg11_2x['milestones']['600']['ordered_T64']['acc_pct']:.2f}%` → `900` `{wg11_2x['milestones']['900']['ordered_T64']['acc_pct']:.2f}%` → `1200` `{wg11_2x['milestones']['1200']['ordered_T64']['acc_pct']:.2f}%` → `1500` `{wg11_2x['milestones']['1500']['ordered_T64']['acc_pct']:.2f}%` → **`1800` `{wg11_2x['milestones']['1800']['ordered_T64']['acc_pct']:.2f}%`** (`kv1 = {wg11_2x['milestones']['1800']['kv1_T64']['acc_pct']:.2f}%`).",
+        "",
+        "| Engine | Config | Seed | Steps | Warmup | Clip | Peak LR | Max Grad Norm (@step) | `ord@64` | `kv1@64` | `pk@64` |",
+        "|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|",
+        f"| `PyTorch_2.16_FP32` | `2x_steps_s202` | `202` | `1800` | `30` | `1.0` | `2e-3` | `{wg11_2x['max_preclip_grad_norm']:.2f}` (`@{wg11_2x['max_preclip_grad_norm_step']}`) | **`{wg11_2x['milestones']['1800']['ordered_T64']['acc_pct']:.2f}%`** | `{wg11_2x['milestones']['1800']['kv1_T64']['acc_pct']:.2f}%` | `{wg11_2x['milestones']['1800']['passkey_T64']['acc_pct']:.2f}%` |",
+    ]
+    for r in wg11_stab["runs"]:
+        ev = r["eval"]
+        fmd.append(
+            f"| `{r['engine']}` | `{r['config']}` | `{r['seed']}` | `{r['steps']}` | `{r['warmup']}` | `{r['clip']}` | "
+            f"`{r['lr']:.0e}` | `{r['max_grad_norm']:.2f}` (`@{r['max_grad_norm_step']}`) | "
+            f"`{ev['ordered_T64']['acc_pct']:.2f}%` | `{ev['kv1_T64']['acc_pct']:.2f}%` | `{ev['passkey_T64']['acc_pct']:.2f}%` |"
+        )
+    fmd += [
+        "",
+        "- **Warmup / clipping stabilization takeaway:** Because the baseline already used `clip = 1.0`, extending warmup to `150` steps (at `clip = 1.0` or `0.5`) or raising LR to `3e-3` (`warmup = 90`) did **not** make 900-step `WG11` cross reliably: longer warmup shifted the gradient spike later (`steps 136–391`) and reduced early cumulative LR so both seeds remained at `5.8%–9.3%` at 900 steps. Only `clip = 0.5 + warmup = 150` capped the severe `16–30` gradient spikes (`max_gn <= 5.84`, whereas `clip = 1.0` still suffered a `29.51` spike at step `1579` in the 1,800-step BCIR `s202` run). Adding a post-wedge `RMSNorm` (`o_norm`, matching `MPK`) alongside `clip = 0.5` is the next architectural fix to test.",
     ]
 
     (STUDY_DIR / "FULL_MODEL_RUNS.md").write_text("\n".join(fmd) + "\n", encoding="utf-8")
@@ -518,7 +538,7 @@ def main() -> None:
         "- **Stage 0B Microkernel Roofline:** `KERN_0` SGEMM **`1.09×`** MKL (`63.4%` FP32 peak), `KERN_13` CE **`9.70×`**, `KERN_14` FP64 AVX2 MPK **`11.19×`** (`0.000e+00` bit diff), `KERN_15` Wedge **`9.56×`**, `KERN_16` `Br=4` Flash GQA **`0.93×–0.99×`** SDPA, `KERN_17` Q15 Top-K **`2.85×`** (`0`-bit exact, `2×` less RAM).",
         "- **Track 1A Isolated Step Speed (`8/8` Sweep vs PyTorch Eager + `torch.compile` Ablation):** BCIR beats eager PyTorch 2.16 FP32 by **`1.29×–3.49×`** and emulated Haswell BF16 by **`23.5×–29.3×`**. Under `torch.compile(backend=\"inductor\")` (cold-cache same-session L1 ablation), Inductor edges BCIR by `5%–14%` steady-state on non-recurrent `B0_GQA` (`851.2` vs `994.6 / 896.4 ms`, `32.2 s` compile) and `WG11_WedgeGQA` (`811.1` vs `923.6 / 904.2 ms`, `45.5 s` compile), while full-graph Inductor hung `>39 min` / `>4.5 GiB` RAM unrolling `MWMG_Hybrid`'s 256-step MPK loop; with `@torch._dynamo.disable` on `mpk_scan`, BCIR still beats compiled PyTorch by **`2.01×–2.11×`** on `MWMG_Hybrid` and **`1.65×–1.72×`** on `Triad_GW_UniSLM`.",
         "- **Track 1B Matched L1 Real-Text Training (`20` runs):** BCIR beats eager PyTorch on speed across all 4 arms (`1.04×–2.73×`, `~2.9×` lower RSS) with **`0.0000` BPB drift** on `MWMG_Hybrid` (`3.0269` vs `3.0269`) and `Triad_GW_UniSLM` (`3.0392` vs `3.0393`); `WG11_WedgeGQA` leads quality (`2.6301 BPB`, `-0.452 BPB` vs `B0_GQA`); `KERN_5` F16C block-64 AdamW cuts optimizer RAM **`-48.4%`** at **`0.0000–0.0001 BPB`** delta.",
-        "- **Track 1C Matched R0 Recall (`16` runs, `T=64`, tied):** BCIR beats eager PyTorch **`1.23×–3.22×`** (`9.7K–12.3K` vs `3.0K–10.0K tok/s`); `B0_GQA` reaches `100.0% ord64` / `59.0% kv1`; `Triad_GW_R0` (`s202`) hits `100.0% ord64` / `18.0% kv1`; `MWMG_Hybrid` (`s202`) matches PyTorch to the exact decimal (`25.8% == 25.8% kv1`) at `3.14×` speedup. Forensic audit of `WG11_WedgeGQA s202` (`98.9%` BCIR vs `5.8%` PT) confirmed zero twin bug (`SAME_W g_rel = 4.5e-7 .. 9.5e-6`, `0` 1T/2T bit diffs): a step-52–54 curvature saddle splits trajectories across the step-900 grokking cliff, and adding `1e-6` init noise inside BCIR itself shifts BCIR from `98.9%` to `5.8%`.",
+        "- **Track 1C Matched R0 Recall (`16` runs, `T=64`, tied):** BCIR beats eager PyTorch **`1.23×–3.22×`** (`9.7K–12.3K` vs `3.0K–10.0K tok/s`); `B0_GQA` reaches `100.0% ord64` / `59.0% kv1`; `Triad_GW_R0` (`s202`) hits `100.0% ord64` / `18.0% kv1`; `MWMG_Hybrid` (`s202`) matches PyTorch to the exact decimal (`25.8% == 25.8% kv1`) at `3.14×` speedup. On `WG11_WedgeGQA`, `ordered_T64` at 900 steps is an unstable cliff-edge coin flip across seeds/stacks (`5.8%–98.9%`, NOT a BCIR accuracy win): zero twin bug (`SAME_W g_rel = 4.5e-7 .. 9.5e-6`, `0` 1T/2T bit diffs), a `1e-6` `w0` nudge inside BCIR itself drops BCIR `s202` to `5.8%`, and giving PyTorch `s202` `2×` steps (`1,800`) reaches **`99.47%`**. Extending warmup (`150` steps) delayed crossing below 900 steps, while `clip = 0.5` capped the `16–30` gradient spikes (`max_gn <= 5.84`).",
         "- **Track 2 Cached `B=1` 4K Decode on Trained Checkpoints (`4/4` Sweep):** BCIR F16C (`KERN_7+KERN_8`) hits **`267.7–687.6 tok/s`** at `T=4096` (**`2.14×–3.94×`** vs PyTorch FP32, **`3.46×–5.15×`** vs PyTorch BF16, `1.09–12.00 MiB` 4K state, `100%` Top-1 agreement).",
         "- **Track 3 Native UC-8b Unicode + SLM-7 Transfer + `KERN_17` Q15 RAG (`12` runs):** Native C11 UAX#29 Word **`17.4×`** faster than Python; SLM-7 staged UC-8b zero-shot Greek/Cyrillic homoglyph transfer **`85.0%–95.0%`** (vs `37.5%` shuffled control & `42.5%` off) at **`3.23×–3.76×`** faster training than PyTorch; `KERN_17` Q15 RAG **`2.55×–2.82×`** faster than PyTorch with `32/32` reversed-field Top-1 (`0/32` bag), `32/32` fixed-weight Latin/Greek switches, `0/160` auth leaks, `0/1,200` homoglyph false joins.",
         "",
@@ -533,7 +553,7 @@ def main() -> None:
         "## Archive Contents",
         "",
         "- [`ARCHITECTURES.md`](ARCHITECTURES.md) & [`results/model_architectures.json`](results/model_architectures.json): Exact specs for all 13 model configurations.",
-        "- [`FULL_MODEL_RUNS.md`](FULL_MODEL_RUNS.md) & [`results/full_model_runs_catalog.json`](results/full_model_runs_catalog.json): All **48** trained model runs plus the `torch.compile` ablation & `WG11 s202` forensic audit.",
+        "- [`FULL_MODEL_RUNS.md`](FULL_MODEL_RUNS.md) & [`results/full_model_runs_catalog.json`](results/full_model_runs_catalog.json): All **48** trained model runs plus the `torch.compile` ablation, `WG11 s202` forensic audit, `2×`-step run, and warmup/clip stabilization sweep.",
         f"- [`../checkpoints-2026-12/{CKPT_TAG}/`](../checkpoints-2026-12/{CKPT_TAG}/): All **48** `.amixckpt` checkpoints (`575.9 MiB`) + `CHECKPOINTS_MANIFEST.json`.",
         "- [`src/`](src/): Complete C11 engine, Python ctypes bridge, bit-matched PyTorch 2.16 twin, all stage runners, and figure generator.",
         "- [`MANIFEST.json`](MANIFEST.json): Self-verified SHA-256 inventory of every study file (`bad = 0`).",

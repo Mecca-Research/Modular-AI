@@ -2,7 +2,7 @@
   "study": "bcir-avx2-mixer-unicode-slm-vs-pytorch-study",
   "checkpoint_folder": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27",
   "checkpoint_count": 48,
-  "file_count": 29,
+  "file_count": 31,
   "files": [
     {
       "file": "ARCHITECTURES.md",
@@ -11,13 +11,13 @@
     },
     {
       "file": "FULL_MODEL_RUNS.md",
-      "bytes": 14631,
-      "sha256": "afe828531eab6159b731ab16a81baadce11f052fdf2618adabd92f09c308918d"
+      "bytes": 17276,
+      "sha256": "2686b00eb9eea21413f9aac3207729805b721b33252001724949ca938de2d094"
     },
     {
       "file": "README.md",
-      "bytes": 5417,
-      "sha256": "5bbee7f153b50d19ad22d3fa5056772c9150e4379dd836b209f6363fb99ac4d5"
+      "bytes": 5645,
+      "sha256": "42452ed8fd1b1f73b8b54cd2e15383e5a8e3e1365231ddc23e3e3414d30a9ef3"
     },
     {
       "file": "figures/fig1_microkernel_roofline_and_step_speed.png",
@@ -95,14 +95,24 @@
       "sha256": "21d0fcef80c2a2ab99859f306b12a72ba0364fbf4116055e9c4843dede55acf4"
     },
     {
+      "file": "results/wg11_s202_pytorch_2x_steps.json",
+      "bytes": 1970,
+      "sha256": "755617104a439f23c4623b03ef7d5ba004a7c7dd55f20d86f7fcd23c282e805f"
+    },
+    {
+      "file": "results/wg11_stabilization_bcir.json",
+      "bytes": 4807,
+      "sha256": "0fbe28154ee5add3a36515bd24f1bf2d43d9ff4138d4bf7b90b502acbcd007dd"
+    },
+    {
       "file": "src/amix_py.py",
       "bytes": 17203,
       "sha256": "96a9425d5c7f9ccfe22029658f2bfdd76869cb4173fa06b0865b62753b22ca74"
     },
     {
       "file": "src/archive_to_modular_ai.py",
-      "bytes": 34389,
-      "sha256": "7d1f39c13e1ec3bc536198406e79d045aadc9355dd8d1341dbe0e745c6b418db"
+      "bytes": 37200,
+      "sha256": "6e186c5e775839404f2feb8ee7292df5db5569b256b577b031d80c64adbbef84"
     },
     {
       "file": "src/bcir_avx2_mixer_engine.c",
