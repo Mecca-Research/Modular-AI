@@ -446,6 +446,7 @@ def build_readme(data: dict[str, Any]) -> str:
     lines.append("**Host:** 2-core Intel Xeon Haswell-EP @ 2.30 GHz (AVX2, FMA, F16C, POPCNT; no AVX-512/AMX), 7.8 GiB RAM.")
     lines.append("**Engine:** Pure ISO C11 + AVX2/FMA/F16C (`bcir_adv_math_engine.{h,c}` + `bcir_adv_train_cli.c` + `bcir_adv_math_bench.c`) linked against `BCIR/runtime/c/bcir_asm_avx2.c` and `bcir_tensor.c` (`-O3 -march=native -ffp-contract=off -Wall -Wextra -Werror`).")
     lines.append("**Paired Baselines:** Reuses the exact frozen R0/K6 recall streams, BPE-4096 real-text shards, and trained checkpoints from `Mecca-Research/Modular-AI#257` (`0f12f9d6a302ffae5932adb40025ba15ca089180`).")
+    lines.append("**Complete Model Catalogs & Weights:** Full layer-by-layer specifications for all 12 architectures are in [`ARCHITECTURES.md`](ARCHITECTURES.md) (`results/model_architectures.json`), all 40 per-seed training runs are in [`FULL_MODEL_RUNS.md`](FULL_MODEL_RUNS.md) (`results/full_model_runs_catalog.json`), and all 40 trained `.kvckpt` checkpoints are archived under [`../checkpoints-2026-12/`](../checkpoints-2026-12/README.md).")
     lines.append("")
     lines.append("## 1. Stage 1 Mandatory Verification Gate (100% PASS)")
     lines.append("")
@@ -569,10 +570,15 @@ def build_readme(data: dict[str, Any]) -> str:
     lines.append(f"- **Exact Poisson Semigroup & Hartley Diagonalization (`N=128`, FP64):** `||P_{{r1}}*P_{{r2}} - P_{{r1*r2}}||_inf = {m5['poisson_semigroup_max_err']:.2e}`, Hartley diagonalization error `{m5['poisson_hartley_diag_max_err']:.2e}`.")
     if rechecked:
         rc = data["m5_recheck"]
-        pre4k = [r for r in rc["pre_fix"] if r["T"] == 4096][0]
         orig4k = [r for r in m5["decode_scan_us"] if r["T"] == 4096][0]
         lines.append(f"- **Isolated 4K Decode Inner Scan (re-measured with every head and channel consumed):** `Softmax-GQA = {ds4k['softmax_gqa_us']:.1f} us` vs **Zero-`expf` Poisson-GQA = `{ds4k['poisson_gqa_us']:.1f} us`** (**`{ds4k['poisson_speedup']:.2f}x` faster**), on {rc['host']['cpu']} ({rc['statistic']}).")
-        lines.append(f"  - The original Haswell-EP run reported `{orig4k['poisson_speedup']:.2f}x` (`{orig4k['softmax_gqa_us']:.1f}` vs `{orig4k['poisson_gqa_us']:.1f} us`), but its benchmark only consumed `acc[0][0]`, so most of the Poisson loop could be optimized away; the same pre-fix build on the re-measurement host gives `{pre4k['poisson_speedup']:.2f}x`. See `results/stage0_m5_decode_scan_recheck.json`.")
+        xh = rc.get("cross_host_recheck_xeon_2p1ghz")
+        if xh:
+            xh4k = [r for r in xh["post_fix"] if r["T"] == 4096][0]
+            lines.append(f"  - Cross-host check on {xh['host']['cpu']}: `Softmax-GQA = {xh4k['softmax_gqa_us']:.1f} us` vs `Poisson-GQA = {xh4k['poisson_gqa_us']:.1f} us` (**`{xh4k['poisson_speedup']:.2f}x`**). The original pre-fix Haswell-EP run reported `{orig4k['poisson_speedup']:.2f}x` (`{orig4k['softmax_gqa_us']:.1f}` vs `{orig4k['poisson_gqa_us']:.1f} us`) because its sink only consumed `acc[0][0]`. See `results/stage0_m5_decode_scan_recheck.json`.")
+        else:
+            pre4k = [r for r in rc["pre_fix"] if r["T"] == 4096][0]
+            lines.append(f"  - The original Haswell-EP run reported `{orig4k['poisson_speedup']:.2f}x` (`{orig4k['softmax_gqa_us']:.1f}` vs `{orig4k['poisson_gqa_us']:.1f} us`), but its benchmark only consumed `acc[0][0]`, so most of the Poisson loop could be optimized away; the same pre-fix build on the re-measurement host gives `{pre4k['poisson_speedup']:.2f}x`. See `results/stage0_m5_decode_scan_recheck.json`.")
     else:
         lines.append(f"- **Isolated 4K Decode Inner Scan:** `Softmax-GQA = {ds4k['softmax_gqa_us']:.1f} us` vs **Zero-`expf` Poisson-GQA = `{ds4k['poisson_gqa_us']:.1f} us`** (**`{ds4k['poisson_speedup']:.2f}x` faster**).")
     par = s3.get("fp32_parity_vs_c11", {})
