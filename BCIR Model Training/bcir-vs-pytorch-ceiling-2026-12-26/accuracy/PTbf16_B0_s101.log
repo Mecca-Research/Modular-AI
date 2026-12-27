@@ -1,0 +1,14 @@
+/home/claude/cmp/src/pt_train.py:170: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  lv = float(loss)
+PTbf16_B0_s101_lr0.002 step 122/1220 loss 7.2759 dev-slice 3.00947 t 115s (942 ms/step)
+PTbf16_B0_s101_lr0.002 step 244/1220 loss 6.59118 dev-slice 2.77021 t 221s (905 ms/step)
+PTbf16_B0_s101_lr0.002 step 366/1220 loss 6.17528 dev-slice 2.63769 t 326s (890 ms/step)
+PTbf16_B0_s101_lr0.002 step 488/1220 loss 5.92734 dev-slice 2.51587 t 433s (887 ms/step)
+PTbf16_B0_s101_lr0.002 step 610/1220 loss 5.6591 dev-slice 2.44587 t 543s (889 ms/step)
+PTbf16_B0_s101_lr0.002 step 732/1220 loss 5.37035 dev-slice 2.37744 t 657s (897 ms/step)
+PTbf16_B0_s101_lr0.002 step 854/1220 loss 5.19631 dev-slice 2.32787 t 766s (896 ms/step)
+PTbf16_B0_s101_lr0.002 step 976/1220 loss 5.2115 dev-slice 2.29002 t 881s (903 ms/step)
+PTbf16_B0_s101_lr0.002 step 1098/1220 loss 5.06383 dev-slice 2.26177 t 998s (909 ms/step)
+PTbf16_B0_s101_lr0.002 step 1220/1220 loss 5.06586 dev-slice 2.24524 t 1169s (958 ms/step)
+PTbf16_B0_s101_lr0.002 loss 5.05738 dev 1.81816 test 2.24938 tok/s 4275.1

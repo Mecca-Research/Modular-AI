@@ -1,0 +1,118 @@
+{
+ "B0": {
+  "families": {
+   "gemm": {
+    "flop_G": 160.26,
+    "bytes_MB": 1832.2,
+    "compute_ms": 12.44,
+    "bw_ms": 16.66,
+    "bound_ms": 16.66,
+    "bound_by": "bandwidth"
+   },
+   "attention": {
+    "flop_G": 19.37,
+    "bytes_MB": 226.5,
+    "compute_ms": 1.5,
+    "bw_ms": 2.06,
+    "bound_ms": 2.06,
+    "bound_by": "bandwidth"
+   },
+   "elementwise": {
+    "flop_G": 0.4,
+    "bytes_MB": 1075.8,
+    "compute_ms": 0.44,
+    "bw_ms": 9.78,
+    "bound_ms": 9.78,
+    "bound_by": "bandwidth"
+   },
+   "loss": {
+    "flop_G": 0.2,
+    "bytes_MB": 268.4,
+    "compute_ms": 0.22,
+    "bw_ms": 2.44,
+    "bound_ms": 2.44,
+    "bound_by": "bandwidth"
+   },
+   "optimizer": {
+    "flop_G": 0.1,
+    "bytes_MB": 275.9,
+    "compute_ms": 0.12,
+    "bw_ms": 5.02,
+    "bound_ms": 5.02,
+    "bound_by": "bandwidth"
+   }
+  },
+  "roofline_floor_ms": 35.95,
+  "bandwidth_GBs": {
+   "activations_and_weights (4 threads, 32 MiB streams)": 110,
+   "optimizer state (4 threads, RAM-sized streams)": 55
+  },
+  "peaks": "AMX 12.9 TF for gemm/attention, AVX-512 FP32 0.896 TF otherwise"
+ },
+ "MWMG": {
+  "families": {
+   "gemm": {
+    "flop_G": 159.56,
+    "bytes_MB": 1914.7,
+    "compute_ms": 12.38,
+    "bw_ms": 17.41,
+    "bound_ms": 17.41,
+    "bound_by": "bandwidth"
+   },
+   "mpk_recurrence": {
+    "flop_G": 1.45,
+    "bytes_MB": 169.9,
+    "compute_ms": 1.62,
+    "bw_ms": 1.54,
+    "bound_ms": 1.62,
+    "bound_by": "compute"
+   },
+   "elementwise": {
+    "flop_G": 0.4,
+    "bytes_MB": 1105.7,
+    "compute_ms": 0.44,
+    "bw_ms": 10.05,
+    "bound_ms": 10.05,
+    "bound_by": "bandwidth"
+   },
+   "wedge": {
+    "flop_G": 0.05,
+    "bytes_MB": 29.2,
+    "compute_ms": 0.06,
+    "bw_ms": 0.27,
+    "bound_ms": 0.27,
+    "bound_by": "bandwidth"
+   },
+   "attention": {
+    "flop_G": 3.23,
+    "bytes_MB": 37.7,
+    "compute_ms": 0.25,
+    "bw_ms": 0.34,
+    "bound_ms": 0.34,
+    "bound_by": "bandwidth"
+   },
+   "loss": {
+    "flop_G": 0.2,
+    "bytes_MB": 268.4,
+    "compute_ms": 0.22,
+    "bw_ms": 2.44,
+    "bound_ms": 2.44,
+    "bound_by": "bandwidth"
+   },
+   "optimizer": {
+    "flop_G": 0.1,
+    "bytes_MB": 275.5,
+    "compute_ms": 0.12,
+    "bw_ms": 5.01,
+    "bound_ms": 5.01,
+    "bound_by": "bandwidth"
+   }
+  },
+  "roofline_floor_ms": 37.14,
+  "bandwidth_GBs": {
+   "activations_and_weights (4 threads, 32 MiB streams)": 110,
+   "optimizer state (4 threads, RAM-sized streams)": 55
+  },
+  "peaks": "AMX 12.9 TF for gemm/attention, AVX-512 FP32 0.896 TF otherwise"
+ }
+}

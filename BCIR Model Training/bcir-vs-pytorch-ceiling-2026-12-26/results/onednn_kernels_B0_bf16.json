@@ -1,0 +1,119 @@
+{
+ "note": "oneDNN verbose, PyTorch B0 bf16 autocast, 4 threads; per-call times as oneDNN logs them (verbose logging slows small calls); ukernel times are per thread",
+ "total_ms": 13257.5,
+ "mean_gflops": 1174.3,
+ "top": [
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "4096x256:256x8192",
+   "calls": 231,
+   "ms": 3941.6,
+   "gflops": 1006.8
+  },
+  {
+   "kind": "ukernel",
+   "impl": "brgemm:",
+   "shape": "64x64:64x512",
+   "calls": 354816,
+   "ms": 2662.2,
+   "gflops": 559.0
+  },
+  {
+   "kind": "ukernel",
+   "impl": "brgemm:",
+   "shape": "64x512:512x64",
+   "calls": 354816,
+   "ms": 2168.1,
+   "gflops": 686.4
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "4096x256:256x704",
+   "calls": 2784,
+   "ms": 1991.5,
+   "gflops": 2063.9
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "4096x704:704x256",
+   "calls": 1410,
+   "ms": 913.1,
+   "gflops": 2279.9
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "4096x256:256x256",
+   "calls": 2796,
+   "ms": 866.6,
+   "gflops": 1732.3
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "4096x256:256x128",
+   "calls": 2772,
+   "ms": 426.3,
+   "gflops": 1745.6
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "512x64:64x64",
+   "calls": 6144,
+   "ms": 113.0,
+   "gflops": 228.1
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "8192x4096:4096x256",
+   "calls": 2,
+   "ms": 42.4,
+   "gflops": 810.7
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "64x512:512x64",
+   "calls": 3072,
+   "ms": 37.0,
+   "gflops": 348.4
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "704x4096:4096x256",
+   "calls": 24,
+   "ms": 26.3,
+   "gflops": 1349.4
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "4096x8192:8192x256",
+   "calls": 2,
+   "ms": 23.6,
+   "gflops": 1455.4
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "256x4096:4096x256",
+   "calls": 24,
+   "ms": 15.6,
+   "gflops": 825.8
+  },
+  {
+   "kind": "primitive",
+   "impl": "matmul:brg_matmul:avx10_1_512_amx",
+   "shape": "256x4096:4096x704",
+   "calls": 12,
+   "ms": 15.1,
+   "gflops": 1174.8
+  }
+ ]
+}

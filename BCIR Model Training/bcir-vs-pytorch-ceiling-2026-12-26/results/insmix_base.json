@@ -1,0 +1,581 @@
+{
+ "bcir_tensor_rms": {
+  "n": 168,
+  "classes": {
+   "other": 97,
+   "branch": 23,
+   "arith_scalar": 20,
+   "load_store_vec": 20,
+   "arith_packed": 4,
+   "cvt": 2,
+   "sqrt_div": 1,
+   "shuffle_perm": 1
+  },
+  "vector_width": {
+   "xmm128": 50
+  },
+  "calls": {}
+ },
+ "bcir_tensor_rms_backward": {
+  "n": 234,
+  "classes": {
+   "other": 150,
+   "arith_scalar": 30,
+   "load_store_vec": 25,
+   "branch": 17,
+   "arith_packed": 7,
+   "cvt": 2,
+   "shuffle_perm": 2,
+   "sqrt_div": 1
+  },
+  "vector_width": {
+   "xmm128": 72
+  },
+  "calls": {}
+ },
+ "bcir_tensor_rms_backward_into_pool": {
+  "n": 65,
+  "classes": {
+   "other": 59,
+   "load_store_vec": 3,
+   "call": 3
+  },
+  "vector_width": {
+   "xmm128": 3
+  },
+  "calls": {
+   "pool_dispatch": 2,
+   "__cpu_indicator_init": 1
+  }
+ },
+ "bcir_tensor_rms_backward_into_pool@plt": {
+  "n": 3,
+  "classes": {
+   "branch": 2,
+   "other": 1
+  },
+  "vector_width": {},
+  "calls": {}
+ },
+ "bcir_tensor_rms_backward_pool": {
+  "n": 61,
+  "classes": {
+   "other": 55,
+   "load_store_vec": 3,
+   "call": 3
+  },
+  "vector_width": {
+   "xmm128": 3
+  },
+  "calls": {
+   "pool_dispatch": 2,
+   "__cpu_indicator_init": 1
+  }
+ },
+ "bcir_tensor_rms_pool": {
+  "n": 42,
+  "classes": {
+   "other": 39,
+   "call": 2,
+   "load_store_vec": 1
+  },
+  "vector_width": {
+   "xmm128": 1
+  },
+  "calls": {
+   "__cpu_indicator_init": 1,
+   "pool_dispatch": 1
+  }
+ },
+ "bcir_tensor_rms_pool@plt": {
+  "n": 3,
+  "classes": {
+   "branch": 2,
+   "other": 1
+  },
+  "vector_width": {},
+  "calls": {}
+ },
+ "bcir_tensor_rms_scan_pool": {
+  "n": 143,
+  "classes": {
+   "other": 117,
+   "branch": 16,
+   "load_store_vec": 4,
+   "call": 3,
+   "shuffle_perm": 3
+  },
+  "vector_width": {
+   "xmm128": 29
+  },
+  "calls": {
+   "__cpu_indicator_init": 1,
+   "pool_dispatch": 1,
+   "scan_pool": 1
+  }
+ },
+ "bcir_tensor_silu_mul_panels_pool": {
+  "n": 27,
+  "classes": {
+   "other": 21,
+   "load_store_vec": 5,
+   "call": 1
+  },
+  "vector_width": {
+   "xmm128": 6
+  },
+  "calls": {
+   "panel_run": 1
+  }
+ },
+ "bcir_tensor_silu_mul_pool": {
+  "n": 44,
+  "classes": {
+   "other": 42,
+   "call": 2
+  },
+  "vector_width": {},
+  "calls": {
+   "__cpu_indicator_init": 1,
+   "pool_dispatch": 1
+  }
+ },
+ "bcir_tensor_silu_mul_pool@plt": {
+  "n": 3,
+  "classes": {
+   "branch": 2,
+   "other": 1
+  },
+  "vector_width": {},
+  "calls": {}
+ },
+ "bcir_tensor_silu_mul_scan_pool": {
+  "n": 14,
+  "classes": {
+   "other": 13,
+   "call": 1
+  },
+  "vector_width": {},
+  "calls": {
+   "ew_scan_run": 1
+  }
+ },
+ "bcir_tensor_silu_mul_v2_pool": {
+  "n": 44,
+  "classes": {
+   "other": 42,
+   "call": 2
+  },
+  "vector_width": {},
+  "calls": {
+   "__cpu_indicator_init": 1,
+   "pool_dispatch": 1
+  }
+ },
+ "bcir_tensor_silu_mul_v2_pool@plt": {
+  "n": 3,
+  "classes": {
+   "branch": 2,
+   "other": 1
+  },
+  "vector_width": {},
+  "calls": {}
+ },
+ "bcir_tensor_silu_mul_v2_scan_pool": {
+  "n": 14,
+  "classes": {
+   "other": 13,
+   "call": 1
+  },
+  "vector_width": {},
+  "calls": {
+   "ew_scan_run": 1
+  }
+ },
+ "bf16_amx": {
+  "n": 20,
+  "classes": {
+   "other": 13,
+   "load_store_vec": 4,
+   "amx_tile_mem": 2,
+   "call": 1
+  },
+  "vector_width": {
+   "xmm128": 5,
+   "gpr": 2
+  },
+  "calls": {
+   "bf16_amx_blocks": 1
+  }
+ },
+ "bf16_amx_begin": {
+  "n": 16,
+  "classes": {
+   "other": 11,
+   "load_store_vec": 4,
+   "amx_tile_mem": 1
+  },
+  "vector_width": {
+   "xmm128": 5,
+   "gpr": 1
+  },
+  "calls": {}
+ },
+ "bf16_amx_blocks": {
+  "n": 491,
+  "classes": {
+   "other": 390,
+   "branch": 48,
+   "amx_tile_mem": 24,
+   "load_store_vec": 24,
+   "amx_compute": 4,
+   "call": 1
+  },
+  "vector_width": {
+   "tmm": 28,
+   "xmm128": 24
+  },
+  "calls": {
+   "memset": 1
+  }
+ },
+ "bf16_amx_end": {
+  "n": 3,
+  "classes": {
+   "other": 2,
+   "amx_tile_mem": 1
+  },
+  "vector_width": {
+   "gpr": 1
+  },
+  "calls": {}
+ },
+ "ce_worker": {
+  "n": 317,
+  "classes": {
+   "other": 159,
+   "load_store_vec": 75,
+   "branch": 25,
+   "arith_scalar": 18,
+   "cvt": 13,
+   "call": 12,
+   "arith_packed": 8,
+   "shuffle_perm": 7
+  },
+  "vector_width": {
+   "xmm128": 142
+  },
+  "calls": {
+   "exp": 10,
+   "memset": 1,
+   "log": 1
+  }
+ },
+ "ext_rms_bwd_grad": {
+  "n": 246,
+  "classes": {
+   "other": 139,
+   "arith_scalar": 29,
+   "branch": 25,
+   "load_store_vec": 25,
+   "cvt": 20,
+   "call": 3,
+   "arith_packed": 3,
+   "shuffle_perm": 1,
+   "sqrt_div": 1
+  },
+  "vector_width": {
+   "xmm128": 88
+  },
+  "calls": {
+   "memset": 2,
+   "bcir_tensor_rms_backward_into_pool": 1
+  }
+ },
+ "ext_rms_fwd": {
+  "n": 519,
+  "classes": {
+   "other": 256,
+   "branch": 74,
+   "load_store_vec": 71,
+   "arith_scalar": 54,
+   "cvt": 42,
+   "arith_packed": 13,
+   "shuffle_perm": 6,
+   "sqrt_div": 3
+  },
+  "vector_width": {
+   "xmm128": 206
+  },
+  "calls": {}
+ },
+ "mpk_bwd_worker": {
+  "n": 2208,
+  "classes": {
+   "other": 1406,
+   "load_store_vec": 325,
+   "branch": 193,
+   "arith_scalar": 168,
+   "cvt": 45,
+   "call": 30,
+   "arith_packed": 26,
+   "shuffle_perm": 14,
+   "sqrt_div": 1
+  },
+  "vector_width": {
+   "xmm128": 633
+  },
+  "calls": {
+   "exp": 16,
+   "memset": 9,
+   "log1p": 4,
+   "memcpy": 1
+  }
+ },
+ "mpk_fwd_worker": {
+  "n": 1269,
+  "classes": {
+   "other": 747,
+   "load_store_vec": 211,
+   "branch": 123,
+   "arith_scalar": 106,
+   "cvt": 28,
+   "call": 21,
+   "arith_packed": 21,
+   "shuffle_perm": 11,
+   "sqrt_div": 1
+  },
+  "vector_width": {
+   "xmm128": 408
+  },
+  "calls": {
+   "exp": 12,
+   "log1p": 3,
+   "memset": 3,
+   "memcpy": 3
+  }
+ },
+ "opt_fp32_worker": {
+  "n": 709,
+  "classes": {
+   "other": 325,
+   "load_store_vec": 135,
+   "branch": 68,
+   "arith_packed": 64,
+   "cvt": 51,
+   "arith_scalar": 42,
+   "shuffle_perm": 18,
+   "sqrt_div": 6
+  },
+  "vector_width": {
+   "xmm128": 343
+  },
+  "calls": {}
+ },
+ "rms16_stats": {
+  "n": 604,
+  "classes": {
+   "other": 199,
+   "shuffle_perm": 128,
+   "arith_packed": 110,
+   "load_store_vec": 100,
+   "arith_scalar": 37,
+   "branch": 28,
+   "int_vec": 2
+  },
+  "vector_width": {
+   "zmm512": 288,
+   "xmm128": 91,
+   "gpr": 1
+  },
+  "calls": {}
+ },
+ "rms_task": {
+  "n": 446,
+  "classes": {
+   "other": 292,
+   "branch": 59,
+   "load_store_vec": 44,
+   "arith_scalar": 30,
+   "arith_packed": 8,
+   "cvt": 4,
+   "shuffle_perm": 4,
+   "call": 3,
+   "sqrt_div": 2
+  },
+  "vector_width": {
+   "xmm128": 111
+  },
+  "calls": {
+   "rms16_stats": 1,
+   "span_finite_avx512": 1,
+   "span_finite_avx2": 1
+  }
+ },
+ "rmsb_cols_task": {
+  "n": 142,
+  "classes": {
+   "other": 104,
+   "branch": 15,
+   "load_store_vec": 10,
+   "arith_packed": 6,
+   "call": 3,
+   "arith_scalar": 3,
+   "shuffle_perm": 1
+  },
+  "vector_width": {
+   "xmm128": 20
+  },
+  "calls": {
+   "memcpy": 2,
+   "memset": 1
+  }
+ },
+ "rmsb_rows_task": {
+  "n": 928,
+  "classes": {
+   "other": 544,
+   "load_store_vec": 125,
+   "arith_scalar": 122,
+   "branch": 78,
+   "arith_packed": 37,
+   "shuffle_perm": 9,
+   "sqrt_div": 8,
+   "cvt": 4,
+   "call": 1
+  },
+  "vector_width": {
+   "xmm128": 320
+  },
+  "calls": {
+   "rms16_stats": 1
+  }
+ },
+ "wedge_add_worker": {
+  "n": 77,
+  "classes": {
+   "other": 43,
+   "load_store_vec": 16,
+   "branch": 11,
+   "arith_scalar": 5,
+   "arith_packed": 2
+  },
+  "vector_width": {
+   "xmm128": 23
+  },
+  "calls": {}
+ },
+ "wedge_bwd_worker": {
+  "n": 686,
+  "classes": {
+   "other": 377,
+   "load_store_vec": 97,
+   "arith_scalar": 70,
+   "branch": 68,
+   "cvt": 49,
+   "arith_packed": 9,
+   "shuffle_perm": 8,
+   "call": 5,
+   "sqrt_div": 3
+  },
+  "vector_width": {
+   "xmm128": 262
+  },
+  "calls": {
+   "memset": 3,
+   "memcpy": 2
+  }
+ },
+ "wedge_fwd_worker": {
+  "n": 301,
+  "classes": {
+   "other": 168,
+   "branch": 37,
+   "load_store_vec": 29,
+   "cvt": 28,
+   "arith_scalar": 24,
+   "shuffle_perm": 6,
+   "arith_packed": 6,
+   "sqrt_div": 2,
+   "call": 1
+  },
+  "vector_width": {
+   "xmm128": 98
+  },
+  "calls": {
+   "memset": 1
+  }
+ },
+ "wedge_gate_bwd_worker": {
+  "n": 164,
+  "classes": {
+   "other": 111,
+   "branch": 20,
+   "load_store_vec": 19,
+   "arith_packed": 7,
+   "arith_scalar": 7
+  },
+  "vector_width": {
+   "xmm128": 33
+  },
+  "calls": {}
+ },
+ "wedge_gate_fwd_worker": {
+  "n": 179,
+  "classes": {
+   "other": 98,
+   "load_store_vec": 37,
+   "branch": 14,
+   "call": 10,
+   "shuffle_perm": 8,
+   "arith_packed": 6,
+   "arith_scalar": 6
+  },
+  "vector_width": {
+   "xmm128": 70
+  },
+  "calls": {
+   "expf": 10
+  }
+ },
+ "wedge_prefix_worker": {
+  "n": 139,
+  "classes": {
+   "other": 78,
+   "load_store_vec": 24,
+   "branch": 14,
+   "arith_scalar": 8,
+   "cvt": 8,
+   "arith_packed": 3,
+   "shuffle_perm": 2,
+   "call": 1,
+   "sqrt_div": 1
+  },
+  "vector_width": {
+   "xmm128": 50
+  },
+  "calls": {
+   "memset": 1
+  }
+ },
+ "wedge_reverse_worker": {
+  "n": 124,
+  "classes": {
+   "other": 80,
+   "load_store_vec": 13,
+   "branch": 12,
+   "cvt": 6,
+   "arith_scalar": 5,
+   "arith_packed": 4,
+   "shuffle_perm": 2,
+   "call": 1,
+   "sqrt_div": 1
+  },
+  "vector_width": {
+   "xmm128": 35
+  },
+  "calls": {
+   "memset": 1
+  }
+ }
+}
