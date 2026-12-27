@@ -25,3 +25,9 @@ kv1 by context length (training used 256 tokens), mean of 3 seeds (B0: 2 of its 
 
 Softmax holds kv1 out to twice the training length; Poisson loses half of it there, which fits the bounded
 weight ratio. In the Triad, MPK and the wedge carry the long range, so its Poisson twin keeps it.
+
+**On language at 4.4M (L1, 3 seeds, 2026-12-26):** the Triad scores dev 1.4513 ± 0.0033 BPB, the same as A6
+(1.4508 ± 0.0065) and 0.028 above B0, with a third less cache and 12% less training time. Its Poisson twin scores
+1.4615 ± 0.0034, worse than the Triad on every seed (+0.011, +0.007, +0.013), and trains 39% slower here because
+its kernel has no AMX path while softmax attention does. The other platform's one-seed edge for Poisson attention
+(2.8165 vs 2.8191 at BPE-4096) does not reproduce at this vocabulary and these seeds.

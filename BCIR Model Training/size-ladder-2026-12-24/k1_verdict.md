@@ -27,3 +27,9 @@ the engine's own accounting. B0 and MH11 rows at 4.4M are stage 1's.
 - **Caveat:** the container moved to another Xeon (2.10 GHz, also AMX) at 10:02 UTC during the 0.8M
   runs. A finished run repeated bit for bit there, so accuracies compare across the move, but tok/s at
   4.4M is from the new host and is not comparable with stage 1's.
+
+**K1's pick on language (L1, 4.4M, 3 seeds, rate 2e-3 chosen over 1e-3 and 4e-3, 2026-12-27):** dev 1.4455 ± 0.0041
+BPB (test 1.883) at 10,100 tok/s and 6.1 MiB. That is 0.008 above MH11 (1.4372, 12.1 MiB) and 0.022 above B0, so
+halving MH11's cache with narrower heads costs a little on language though nothing on recall. It is the best of the
+6 MiB-or-smaller arms here (A6 1.4508, Triad 1.4513, MWMG 1.4515), and the wedge-beside-attention WG11 (1.4085) is
+still the only 4.4M arm that beats B0 on language.
