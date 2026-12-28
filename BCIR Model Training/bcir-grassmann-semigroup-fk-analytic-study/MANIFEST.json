@@ -1,11 +1,21 @@
 {
+  "schema": "bcir.study-manifest/1",
   "study": "bcir-grassmann-semigroup-fk-analytic-study",
-  "file_count": 34,
   "files": [
     {
+      "path": "ARCHITECTURES.md",
+      "bytes": 11528,
+      "sha256": "241116b2172232a617e35c5c5e6b5c86269924ecb724a402e0dc9854fdba70f6"
+    },
+    {
+      "path": "FULL_MODEL_RUNS.md",
+      "bytes": 10645,
+      "sha256": "5f305286a92c55d93c66bb473503d24557004243cb2d34e2ea786ae435cb9417"
+    },
+    {
       "path": "README.md",
-      "bytes": 9143,
-      "sha256": "2c52de1e36bb5ca14579f8b1c6e823a6e2794152f45c63d51437ba6fb74cc37d"
+      "bytes": 9162,
+      "sha256": "1957888b4ed9ba767f356fbaaae7417c5fcecd4cb7e7d6ec773c63c9aafccd15"
     },
     {
       "path": "figures/fig1_grassmann_a6w_vs_a6_l1_r0.png",
@@ -29,8 +39,8 @@
     },
     {
       "path": "figures/fig5_hartley_poisson_and_q4_rotation.png",
-      "bytes": 348181,
-      "sha256": "a2de3eb9dad2e3ddde1f1c52e996f05b84e2fbdb7ac80dacda70b094da012a1c"
+      "bytes": 306428,
+      "sha256": "69b405c2a4b2c4079f08dbb79dd689072599829fade5169663db7ed9cb6d6fa5"
     },
     {
       "path": "figures/fig6_stage1_verify_and_4x_extrap.png",
@@ -41,6 +51,11 @@
       "path": "results/baseline_pr257_paired.json",
       "bytes": 13687,
       "sha256": "e851af1658e8049a5c1c21c036b65dc871a1fe5918b4e3d9be575837d4051c69"
+    },
+    {
+      "path": "results/full_model_runs_catalog.json",
+      "bytes": 59456,
+      "sha256": "818f9202c85e194dd7f0120a0d78e4ac676640fcc9a9ac694793ca4e5c6fab30"
     },
     {
       "path": "results/l1_runs/l1_A6W_CSD_Semigroup_s101.json",
@@ -88,6 +103,11 @@
       "sha256": "670d869b64efc850f23b602548fcd243a03ef060bec9687b49203cc33c0b66c5"
     },
     {
+      "path": "results/model_architectures.json",
+      "bytes": 21438,
+      "sha256": "4889aa50282d410664818d7582cab52a2b8153d13f3d985e709a8cdec14f5842"
+    },
+    {
       "path": "results/r0_runs/r0_A6W_CSD_Semigroup_s101.json",
       "bytes": 829,
       "sha256": "ad5f88166d8655ba164816c4c2da3619cfcfcd8d60f659167cd60ff95a0759c6"
@@ -124,8 +144,8 @@
     },
     {
       "path": "results/stage0_m5_decode_scan_recheck.json",
-      "bytes": 1566,
-      "sha256": "fa682b111c77ebf34e835a06329c568d11f3cdcd87f0e44c66709ae7d5564a7e"
+      "bytes": 2998,
+      "sha256": "1c202dc13981837188ca0e702184539ccc38f1236f3da87ae4314f8321aeb873"
     },
     {
       "path": "results/stage0_math_foundations_m1_m5.json",
@@ -139,8 +159,8 @@
     },
     {
       "path": "results/stage3_q4_dht_vs_fwht.json",
-      "bytes": 3460,
-      "sha256": "f04e662af979ebd0e429fb36728af7a55cf09808ce36a8f70c8c8038c0516383"
+      "bytes": 3660,
+      "sha256": "93c5a1555ba3db4661aaf2bf1bdee75dd7054683cc9bb716c72f64772e08c04f"
     },
     {
       "path": "src/bcir_adv_math_bench.c",
@@ -163,14 +183,19 @@
       "sha256": "c5a2f7b7e1f8d34a3ade5f506c1bc12b3c3af55afad852a9f0d161143bf7642d"
     },
     {
+      "path": "src/export_architectures_and_full_runs.py",
+      "bytes": 25785,
+      "sha256": "fb51883e915b5a672a81a349123b9a6c2327391007a2aa93f4c39f327ca049cc"
+    },
+    {
       "path": "src/stage3_q4_dht_vs_fwht.py",
       "bytes": 27071,
       "sha256": "7afc0cbc3d6d67fd13d088a2468a2a204e1aaa7b0d58fe741e17096e9a1d5a69"
     },
     {
       "path": "src/stage4_figures_readme_manifest.py",
-      "bytes": 37578,
-      "sha256": "4b9597a6bcbe2cc31c4bedcd854ed5dc4d303dc5d826fe4a516e34ce21670260"
+      "bytes": 38646,
+      "sha256": "a1c91b13b82aba7515cd2912d38ad78c028c25c30c86ea7a81433bcfbbb764ab"
     }
   ]
 }

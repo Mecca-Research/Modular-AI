@@ -1,0 +1,85 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                             aten::add_        21.28%        1.523s        21.28%        1.523s      37.764us         40340  
+                                            aten::fill_        11.71%     838.264ms        11.71%     838.264ms      20.852us         40200  
+                                              aten::mul         8.41%     601.724ms         8.60%     615.478ms      12.397us         49646  
+                                               aten::mm         4.42%     316.103ms         4.42%     316.257ms       1.054ms           300  
+                                              aten::bmm         4.40%     314.879ms         4.45%     318.533ms      17.242us         18474  
+                                            aten::copy_         3.33%     238.690ms         3.33%     238.690ms       7.497us         31840  
+                                              aten::add         2.63%     188.590ms         2.73%     195.750ms      15.796us         12392  
+                                              aten::sub         2.59%     185.266ms         2.59%     185.323ms      20.065us          9236  
+                                              aten::sum         2.52%     180.675ms         3.13%     224.248ms       9.079us         24700  
+                                            aten::empty         2.10%     150.051ms         2.10%     150.051ms       6.943us         21612  
+      autograd::engine::evaluate_function: MulBackward0         2.06%     147.162ms         8.84%     632.495ms      50.983us         12406  
+                                              aten::div         1.63%     116.575ms         1.79%     128.426ms       4.633us         27720  
+autograd::engine::evaluate_function: PermuteBackward...         1.50%     107.212ms         3.51%     250.987ms       8.152us         30788  
+                                          aten::permute         1.44%     102.960ms         1.78%     127.265ms       2.066us         61588  
+                                              aten::neg         1.33%      95.086ms         1.33%      95.086ms       6.184us         15376  
+autograd::engine::evaluate_function: SelectBackward0...         1.20%      86.079ms        37.01%        2.649s     172.469us         15360  
+     autograd::engine::evaluate_function: ViewBackward0         1.18%      84.507ms         3.15%     225.724ms       9.116us         24762  
+                                       aten::as_strided         1.16%      82.842ms         1.16%      82.842ms       0.557us        148736  
+autograd::engine::evaluate_function: UnsqueezeBackwa...         1.10%      79.021ms         2.63%     188.362ms      10.200us         18466  
+      autograd::engine::evaluate_function: BmmBackward0         1.06%      75.666ms         4.95%     354.464ms      57.543us          6160  
+                                           aten::select         1.04%      74.506ms         1.40%     100.537ms       2.974us         33808  
+                                             aten::view         0.94%      67.427ms         0.94%      67.427ms       1.547us         43582  
+                                            aten::zero_         0.93%      66.401ms        12.34%     883.178ms      56.716us         15572  
+      autograd::engine::evaluate_function: AddBackward0         0.85%      60.972ms         1.52%     108.985ms      11.719us          9300  
+      autograd::engine::evaluate_function: DivBackward0         0.84%      60.294ms         3.10%     222.200ms      36.118us          6152  
+                                           aten::einsum         0.83%      59.131ms         4.83%     345.923ms      56.156us          6160  
+                                  aten::select_backward         0.79%      56.251ms        16.46%        1.178s      76.697us         15360  
+                                     aten::_log_softmax         0.77%      55.179ms         0.77%      55.179ms      27.589ms             2  
+                       aten::_log_softmax_backward_data         0.77%      55.121ms         0.77%      55.121ms      27.561ms             2  
+                                 aten::_index_put_impl_         0.69%      49.202ms         0.69%      49.314ms       2.466ms            20  
+                                          aten::reshape         0.68%      48.352ms         2.59%     185.034ms       4.576us         40440  
+                                           MulBackward0         0.66%      47.345ms         5.45%     389.915ms      31.430us         12406  
+                                          aten::squeeze         0.60%      42.821ms         0.80%      57.112ms       3.093us         18466  
+                                            aten::zeros         0.59%      42.358ms        14.32%        1.025s      66.638us         15382  
+      autograd::engine::evaluate_function: SubBackward0         0.59%      41.952ms         2.78%     199.093ms      32.320us          6160  
+                                           DivBackward0         0.54%      38.938ms         2.15%     153.609ms      24.969us          6152  
+aten::_scaled_dot_product_flash_attention_for_cpu_ba...         0.51%      36.419ms         0.52%      37.051ms      18.526ms             2  
+                                        aten::unsqueeze         0.48%      34.557ms         0.59%      42.367ms       2.273us         18636  
+                                           BmmBackward0         0.46%      33.229ms         3.90%     278.798ms      45.259us          6160  
+                                            aten::index         0.46%      33.211ms         0.47%      33.321ms       1.666ms            20  
+                                       PermuteBackward0         0.44%      31.251ms         1.20%      85.621ms       2.781us         30788  
+                                             aten::amax         0.43%      30.761ms         0.47%      33.750ms      10.986us          3072  
+                                              aten::exp         0.42%      29.723ms         0.42%      29.723ms       9.675us          3072  
+                                               aten::eq         0.37%      26.740ms         0.37%      26.740ms       8.704us          3072  
+                                             aten::rsub         0.37%      26.698ms         0.51%      36.824ms      11.972us          3076  
+                                        aten::transpose         0.35%      25.307ms         0.48%      34.046ms       2.646us         12868  
+                                         aten::_to_copy         0.34%      24.622ms         2.79%     199.714ms      19.458us         10264  
+                                     UnsqueezeBackward0         0.34%      24.386ms         1.14%      81.498ms       4.413us         18466  
+                                          ViewBackward0         0.32%      23.143ms         1.91%     136.900ms       5.529us         24762  
+                                        SelectBackward0         0.32%      23.006ms        16.78%        1.201s      78.194us         15360  
+                                    aten::empty_strided         0.29%      20.518ms         0.29%      20.518ms       1.996us         10280  
+                                            aten::clone         0.28%      19.861ms         0.98%      70.416ms      11.416us          6168  
+                                          AmaxBackward0         0.25%      17.591ms         1.79%     127.845ms      41.616us          3072  
+     autograd::engine::evaluate_function: AmaxBackward0         0.23%      16.331ms         2.01%     144.176ms      46.932us          3072  
+autograd::engine::evaluate_function: LogSoftmaxBackw...         0.22%      15.588ms         0.99%      70.788ms      35.394ms             2  
+                               aten::linalg_vector_norm         0.21%      15.135ms         0.21%      15.283ms      92.068us           166  
+                                     aten::_unsafe_view         0.20%      14.297ms         0.20%      14.297ms       2.283us          6262  
+                                   aten::_reshape_alias         0.19%      13.879ms         0.19%      13.879ms       2.244us          6186  
+                                              aten::cat         0.17%      12.462ms         0.18%      12.566ms       1.047ms            12  
+                                    aten::silu_backward         0.17%      11.916ms         0.17%      11.916ms     992.963us            12  
+      autograd::engine::evaluate_function: ExpBackward0         0.17%      11.884ms         0.36%      25.665ms       8.355us          3072  
+                                              aten::pow         0.16%      11.127ms         0.27%      19.363ms     172.880us           112  
+autograd::engine::evaluate_function: ToCopyBackward0...         0.15%      10.783ms         1.07%      76.823ms     254.381us           302  
+                                    aten::_fused_adamw_         0.14%      10.100ms         0.14%      10.355ms       2.589ms             4  
+                                           SubBackward0         0.14%       9.911ms         1.05%      75.263ms      12.218us          6160  
+     autograd::engine::evaluate_function: RsubBackward1         0.13%       9.454ms         0.38%      27.044ms       8.809us          3070  
+autograd::engine::evaluate_function: UnsafeViewBackw...         0.13%       9.200ms         0.22%      15.858ms       4.999us          3172  
+      autograd::engine::evaluate_function: SumBackward1         0.12%       8.922ms         0.38%      27.346ms       8.879us          3080  
+    autograd::engine::evaluate_function: CloneBackward0         0.12%       8.660ms         0.14%      10.039ms       3.268us          3072  
+                                           ExpBackward0         0.12%       8.598ms         0.19%      13.782ms       4.486us          3072  
+    autograd::engine::evaluate_function: StackBackward0         0.12%       8.473ms         0.23%      16.343ms       2.724ms             6  
+                                           aten::expand         0.12%       8.393ms         0.14%       9.778ms       3.136us          3118  
+                                           AddBackward0         0.12%       8.386ms         0.12%       8.386ms       0.902us          9300  
+                                             aten::silu         0.11%       7.813ms         0.11%       7.813ms     651.097us            12  
+                                               aten::to         0.10%       7.130ms         2.89%     206.845ms      19.543us         10584  
+                                       aten::empty_like         0.10%       7.035ms         0.30%      21.252ms       3.437us          6184  
+                                          RsubBackward1         0.09%       6.768ms         0.25%      17.590ms       5.730us          3070  
+      aten::_scaled_dot_product_flash_attention_for_cpu         0.08%       5.482ms         0.08%       5.580ms       2.790ms             2  
+                                           SumBackward1         0.06%       4.384ms         0.19%      13.802ms       4.481us          3080  
+                                         aten::_softmax         0.06%       4.081ms         0.07%       4.967ms     413.936us            12  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 7.158s

@@ -1,0 +1,78 @@
+{
+ "stack": "pytorch",
+ "torch": "2.16.0+cu132",
+ "prec": "bf16",
+ "rec_dtype": "float64",
+ "compile": false,
+ "arm": "B0",
+ "seed": 101,
+ "lr": 0.002,
+ "wd": 0.1,
+ "wd_all": false,
+ "ff": 704,
+ "layers": [
+  "gqa",
+  "gqa",
+  "gqa",
+  "gqa",
+  "gqa",
+  "gqa"
+ ],
+ "params": 8621312,
+ "batch": 8,
+ "time": 512,
+ "steps": 25,
+ "tokens": 102400,
+ "threads": 4,
+ "host": "vm",
+ "onednn": true,
+ "cpu_capability": "AVX512",
+ "train_wall_s": 12.2,
+ "train_s": 11.88,
+ "train_tok_s": 8622.6,
+ "step_ms_median": 450.71,
+ "step_ms_p10_p90": [
+  383.09,
+  585.09
+ ],
+ "final_loss_last200": 8.19857,
+ "curve": [
+  {
+   "step": 25,
+   "loss": 8.19857
+  }
+ ],
+ "dev_curve": [
+  {
+   "step": 0,
+   "train_s": 0.0,
+   "tokens": 0,
+   "bcir_docs": 4.2115,
+   "gpt_data": 3.63816,
+   "pooled": 3.90354,
+   "mean_of_sources": 3.92483
+  },
+  {
+   "step": 25,
+   "train_s": 11.88,
+   "tokens": 102400,
+   "bcir_docs": 3.63649,
+   "gpt_data": 3.22348,
+   "pooled": 3.41465,
+   "mean_of_sources": 3.42999
+  }
+ ],
+ "dev": {
+  "bcir_docs": 3.85331,
+  "gpt_data": 2.68004,
+  "pooled": 2.72382,
+  "mean_of_sources": 3.26667
+ },
+ "test": {
+  "bcir_docs": 3.39428,
+  "gpt_data": 3.15148,
+  "pooled": 3.1762,
+  "mean_of_sources": 3.27288
+ },
+ "peak_rss_mb": 1849.2
+}

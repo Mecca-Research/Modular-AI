@@ -1,0 +1,34 @@
+{
+ "stack": "pytorch",
+ "torch": "2.16.0+cu132",
+ "prec": "bf16",
+ "rec_dtype": "float64",
+ "compile": false,
+ "arm": "MWMG",
+ "seed": 101,
+ "lr": 0.002,
+ "wd": 0.1,
+ "wd_all": false,
+ "ff": 624,
+ "layers": [
+  "mpk",
+  "wedge",
+  "mpk",
+  "gqa",
+  "mpk",
+  "wedge"
+ ],
+ "params": 8608740,
+ "batch": 8,
+ "time": 512,
+ "steps": 4882,
+ "tokens": 19996672,
+ "threads": 4,
+ "host": "vm",
+ "onednn": true,
+ "cpu_capability": "AVX512",
+ "profiled_step_ms": [
+  4289.072799000678,
+  4245.774828000322
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "stack": "pytorch",
+ "torch": "2.16.0+cu132",
+ "prec": "bf16",
+ "rec_dtype": "float64",
+ "compile": false,
+ "arm": "MWMG",
+ "seed": 101,
+ "lr": 0.002,
+ "wd": 0.1,
+ "wd_all": false,
+ "ff": 624,
+ "layers": [
+  "mpk",
+  "wedge",
+  "mpk",
+  "gqa",
+  "mpk",
+  "wedge"
+ ],
+ "params": 8608740,
+ "batch": 8,
+ "time": 512,
+ "steps": 1220,
+ "tokens": 4997120,
+ "threads": 2,
+ "host": "vm",
+ "onednn": true,
+ "cpu_capability": "AVX512",
+ "train_wall_s": 4013.6,
+ "train_s": 3943.78,
+ "train_tok_s": 1267.1,
+ "step_ms_median": 2688.09,
+ "step_ms_p10_p90": [
+  2212.76,
+  5794.02
+ ],
+ "final_loss_last200": 5.15927,
+ "curve": [
+  {
+   "step": 49,
+   "loss": 8.15287
+  },
+  {
+   "step": 98,
+   "loss": 7.63981
+  },
+  {
+   "step": 122,
+   "loss": 7.37091
+  },
+  {
+   "step": 171,
+   "loss": 7.10749
+  },
+  {
+   "step": 220,
+   "loss": 6.85924
+  },
+  {
+   "step": 244,
+   "loss": 6.70674
+  },
+  {
+   "step": 293,
+   "loss": 6.53528
+  },
+  {
+   "step": 342,
+   "loss": 6.38738
+  },
+  {
+   "step": 366,
+   "loss": 6.33042
+  },
+  {
+   "step": 415,
+   "loss": 6.18757
+  },
+  {
+   "step": 464,
+   "loss": 6.1246
+  },
+  {
+   "step": 488,
+   "loss": 6.03926
+  },
+  {
+   "step": 537,
+   "loss": 5.9382
+  },
+  {
+   "step": 586,
+   "loss": 5.76192
+  },
+  {
+   "step": 610,
+   "loss": 5.77434
+  },
+  {
+   "step": 659,
+   "loss": 5.69034
+  },
+  {
+   "step": 708,
+   "loss": 5.62546
+  },
+  {
+   "step": 732,
+   "loss": 5.48258
+  },
+  {
+   "step": 781,
+   "loss": 5.51845
+  },
+  {
+   "step": 830,
+   "loss": 5.46728
+  },
+  {
+   "step": 854,
+   "loss": 5.30007
+  },
+  {
+   "step": 903,
+   "loss": 5.28789
+  },
+  {
+   "step": 952,
+   "loss": 5.28665
+  },
+  {
+   "step": 976,
+   "loss": 5.3032
+  },
+  {
+   "step": 1025,
+   "loss": 5.2299
+  },
+  {
+   "step": 1074,
+   "loss": 5.20685
+  },
+  {
+   "step": 1098,
+   "loss": 5.1691
+  },
+  {
+   "step": 1147,
+   "loss": 5.15465
+  },
+  {
+   "step": 1196,
+   "loss": 5.14673
+  },
+  {
+   "step": 1220,
+   "loss": 5.16661
+  }
+ ],
+ "dev_curve": [
+  {
+   "step": 0,
+   "train_s": 0.0,
+   "tokens": 0,
+   "bcir_docs": 4.04065,
+   "gpt_data": 3.47809,
+   "pooled": 3.73822,
+   "mean_of_sources": 3.75937
+  },
+  {
+   "step": 122,
+   "train_s": 411.89,
+   "tokens": 499712,
+   "bcir_docs": 3.2147,
+   "gpt_data": 2.83275,
+   "pooled": 3.00936,
+   "mean_of_sources": 3.02372
+  },
+  {
+   "step": 244,
+   "train_s": 1228.27,
+   "tokens": 999424,
+   "bcir_docs": 3.02764,
+   "gpt_data": 2.60939,
+   "pooled": 2.80279,
+   "mean_of_sources": 2.81852
+  },
+  {
+   "step": 366,
+   "train_s": 1710.75,
+   "tokens": 1499136,
+   "bcir_docs": 2.90921,
+   "gpt_data": 2.48188,
+   "pooled": 2.67948,
+   "mean_of_sources": 2.69555
+  },
+  {
+   "step": 488,
+   "train_s": 2025.63,
+   "tokens": 1998848,
+   "bcir_docs": 2.74291,
+   "gpt_data": 2.38965,
+   "pooled": 2.55299,
+   "mean_of_sources": 2.56628
+  },
+  {
+   "step": 610,
+   "train_s": 2307.97,
+   "tokens": 2498560,
+   "bcir_docs": 2.65662,
+   "gpt_data": 2.30393,
+   "pooled": 2.46701,
+   "mean_of_sources": 2.48027
+  },
+  {
+   "step": 732,
+   "train_s": 2598.96,
+   "tokens": 2998272,
+   "bcir_docs": 2.58109,
+   "gpt_data": 2.26271,
+   "pooled": 2.40993,
+   "mean_of_sources": 2.4219
+  },
+  {
+   "step": 854,
+   "train_s": 2916.45,
+   "tokens": 3497984,
+   "bcir_docs": 2.53888,
+   "gpt_data": 2.20542,
+   "pooled": 2.35961,
+   "mean_of_sources": 2.37215
+  },
+  {
+   "step": 976,
+   "train_s": 3216.89,
+   "tokens": 3997696,
+   "bcir_docs": 2.4958,
+   "gpt_data": 2.17833,
+   "pooled": 2.32513,
+   "mean_of_sources": 2.33707
+  },
+  {
+   "step": 1098,
+   "train_s": 3530.5,
+   "tokens": 4497408,
+   "bcir_docs": 2.47188,
+   "gpt_data": 2.14913,
+   "pooled": 2.29837,
+   "mean_of_sources": 2.3105
+  },
+  {
+   "step": 1220,
+   "train_s": 3943.78,
+   "tokens": 4997120,
+   "bcir_docs": 2.45927,
+   "gpt_data": 2.13546,
+   "pooled": 2.28519,
+   "mean_of_sources": 2.29736
+  }
+ ],
+ "dev": {
+  "bcir_docs": 2.64996,
+  "gpt_data": 1.82199,
+  "pooled": 1.85289,
+  "mean_of_sources": 2.23598
+ },
+ "test": {
+  "bcir_docs": 2.38529,
+  "gpt_data": 2.27798,
+  "pooled": 2.28891,
+  "mean_of_sources": 2.33164
+ },
+ "peak_rss_mb": 3626.1
+}

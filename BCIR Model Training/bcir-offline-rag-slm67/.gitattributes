@@ -1,0 +1,6 @@
+*.tsv -text whitespace=cr-at-eol
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.safetensors binary
+.gitattributes text eol=lf

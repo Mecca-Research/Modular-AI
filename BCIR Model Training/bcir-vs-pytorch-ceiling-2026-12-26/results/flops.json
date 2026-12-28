@@ -1,0 +1,1199 @@
+[
+ {
+  "model": "B0",
+  "tokens_per_step": 4096,
+  "train_flop_per_step": 180322212864,
+  "train_flop_per_token": 44023977.75,
+  "families": {
+   "gemm": {
+    "train_flop": 160255967232,
+    "train_bytes": 1832189952,
+    "exp": 0,
+    "share": 0.8887,
+    "intensity_flop_per_byte": 87.5
+   },
+   "attention": {
+    "train_flop": 19365101568,
+    "train_bytes": 226492416,
+    "exp": 75644928,
+    "share": 0.1074,
+    "intensity_flop_per_byte": 85.5
+   },
+   "elementwise": {
+    "train_flop": 396361728,
+    "train_bytes": 1075838976,
+    "exp": 51904512,
+    "share": 0.0022,
+    "intensity_flop_per_byte": 0.4
+   },
+   "loss": {
+    "train_flop": 201326592,
+    "train_bytes": 268435456,
+    "exp": 33554432,
+    "share": 0.0011,
+    "intensity_flop_per_byte": 0.8
+   },
+   "optimizer": {
+    "train_flop": 103455744,
+    "train_bytes": 275881984,
+    "exp": 0,
+    "share": 0.0006,
+    "intensity_flop_per_byte": 0.4
+   }
+  },
+  "kernels": [
+   {
+    "name": "L0.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L0.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L0.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L0.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L0.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L0.gate",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L0.up",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L0.down",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L0.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 11534336,
+    "train_flop": 34603008,
+    "fwd_bytes": 34603008,
+    "train_bytes": 103809024,
+    "exp": 2883584
+   },
+   {
+    "name": "L0.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L1.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L1.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L1.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L1.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L1.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L1.gate",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L1.up",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L1.down",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L1.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 11534336,
+    "train_flop": 34603008,
+    "fwd_bytes": 34603008,
+    "train_bytes": 103809024,
+    "exp": 2883584
+   },
+   {
+    "name": "L1.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L2.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L2.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L2.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L2.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L2.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L2.gate",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L2.up",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L2.down",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L2.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 11534336,
+    "train_flop": 34603008,
+    "fwd_bytes": 34603008,
+    "train_bytes": 103809024,
+    "exp": 2883584
+   },
+   {
+    "name": "L2.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L3.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L3.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L3.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L3.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L3.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L3.gate",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L3.up",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L3.down",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L3.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 11534336,
+    "train_flop": 34603008,
+    "fwd_bytes": 34603008,
+    "train_bytes": 103809024,
+    "exp": 2883584
+   },
+   {
+    "name": "L3.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L4.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L4.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L4.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L4.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L4.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L4.gate",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L4.up",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L4.down",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L4.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 11534336,
+    "train_flop": 34603008,
+    "fwd_bytes": 34603008,
+    "train_bytes": 103809024,
+    "exp": 2883584
+   },
+   {
+    "name": "L4.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L5.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L5.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L5.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L5.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L5.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L5.gate",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L5.up",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L5.down",
+    "family": "gemm",
+    "fwd_flop": 1476395008,
+    "train_flop": 4429185024,
+    "fwd_bytes": 16089088,
+    "train_bytes": 48267264
+   },
+   {
+    "name": "L5.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 11534336,
+    "train_flop": 34603008,
+    "fwd_bytes": 34603008,
+    "train_bytes": 103809024,
+    "exp": 2883584
+   },
+   {
+    "name": "L5.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "head",
+    "family": "gemm",
+    "fwd_flop": 17179869184,
+    "train_flop": 51539607552,
+    "fwd_bytes": 142606336,
+    "train_bytes": 427819008
+   },
+   {
+    "name": "loss_softmax",
+    "family": "loss",
+    "fwd_flop": 134217728,
+    "train_flop": 201326592,
+    "fwd_bytes": 268435456,
+    "train_bytes": 268435456,
+    "exp": 33554432
+   }
+  ]
+ },
+ {
+  "model": "MWMG",
+  "tokens_per_step": 4096,
+  "train_flop_per_step": 165000572592,
+  "train_flop_per_token": 40283342.91796875,
+  "families": {
+   "gemm": {
+    "train_flop": 159563907072,
+    "train_bytes": 1914694656,
+    "exp": 0,
+    "share": 0.9671,
+    "intensity_flop_per_byte": 83.3
+   },
+   "mpk_recurrence": {
+    "train_flop": 1453326336,
+    "train_bytes": 169869312,
+    "exp": 4718592,
+    "share": 0.0088,
+    "intensity_flop_per_byte": 8.6
+   },
+   "elementwise": {
+    "train_flop": 397934592,
+    "train_bytes": 1105723392,
+    "exp": 52297728,
+    "share": 0.0024,
+    "intensity_flop_per_byte": 0.4
+   },
+   "wedge": {
+    "train_flop": 53256192,
+    "train_bytes": 29196288,
+    "exp": 0,
+    "share": 0.0003,
+    "intensity_flop_per_byte": 1.8
+   },
+   "attention": {
+    "train_flop": 3227516928,
+    "train_bytes": 37748736,
+    "exp": 12607488,
+    "share": 0.0196,
+    "intensity_flop_per_byte": 85.5
+   },
+   "loss": {
+    "train_flop": 201326592,
+    "train_bytes": 268435456,
+    "exp": 33554432,
+    "share": 0.0012,
+    "intensity_flop_per_byte": 0.8
+   },
+   "optimizer": {
+    "train_flop": 103304880,
+    "train_bytes": 275479680,
+    "exp": 0,
+    "share": 0.0006,
+    "intensity_flop_per_byte": 0.4
+   }
+  },
+  "kernels": [
+   {
+    "name": "L0.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L0.k",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L0.v",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L0.r",
+    "family": "gemm",
+    "fwd_flop": 8388608,
+    "train_flop": 25165824,
+    "fwd_bytes": 4261888,
+    "train_bytes": 12785664
+   },
+   {
+    "name": "L0.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L0.mpk_filter",
+    "family": "mpk_recurrence",
+    "fwd_flop": 161480704,
+    "train_flop": 484442112,
+    "fwd_bytes": 18874368,
+    "train_bytes": 56623104,
+    "exp": 524288,
+    "serial_steps": 512
+   },
+   {
+    "name": "L0.gate",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L0.up",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L0.down",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L0.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 10223616,
+    "train_flop": 30670848,
+    "fwd_bytes": 30670848,
+    "train_bytes": 92012544,
+    "exp": 2555904
+   },
+   {
+    "name": "L0.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L1.z",
+    "family": "gemm",
+    "fwd_flop": 46137344,
+    "train_flop": 138412032,
+    "fwd_bytes": 4566016,
+    "train_bytes": 13698048
+   },
+   {
+    "name": "L1.p",
+    "family": "gemm",
+    "fwd_flop": 484442112,
+    "train_flop": 1453326336,
+    "fwd_bytes": 8097280,
+    "train_bytes": 24291840
+   },
+   {
+    "name": "L1.c",
+    "family": "gemm",
+    "fwd_flop": 46137344,
+    "train_flop": 138412032,
+    "fwd_bytes": 4566016,
+    "train_bytes": 13698048
+   },
+   {
+    "name": "L1.a",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L1.b",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L1.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L1.wedge_features",
+    "family": "wedge",
+    "fwd_flop": 8876032,
+    "train_flop": 26628096,
+    "fwd_bytes": 4866048,
+    "train_bytes": 14598144
+   },
+   {
+    "name": "L1.wedge_gate",
+    "family": "elementwise",
+    "fwd_flop": 4194304,
+    "train_flop": 12582912,
+    "fwd_bytes": 16777216,
+    "train_bytes": 50331648,
+    "exp": 1048576
+   },
+   {
+    "name": "L1.gate",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L1.up",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L1.down",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L1.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 10223616,
+    "train_flop": 30670848,
+    "fwd_bytes": 30670848,
+    "train_bytes": 92012544,
+    "exp": 2555904
+   },
+   {
+    "name": "L1.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L2.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L2.k",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L2.v",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L2.r",
+    "family": "gemm",
+    "fwd_flop": 8388608,
+    "train_flop": 25165824,
+    "fwd_bytes": 4261888,
+    "train_bytes": 12785664
+   },
+   {
+    "name": "L2.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L2.mpk_filter",
+    "family": "mpk_recurrence",
+    "fwd_flop": 161480704,
+    "train_flop": 484442112,
+    "fwd_bytes": 18874368,
+    "train_bytes": 56623104,
+    "exp": 524288,
+    "serial_steps": 512
+   },
+   {
+    "name": "L2.gate",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L2.up",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L2.down",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L2.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 10223616,
+    "train_flop": 30670848,
+    "fwd_bytes": 30670848,
+    "train_bytes": 92012544,
+    "exp": 2555904
+   },
+   {
+    "name": "L2.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L3.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L3.k",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L3.v",
+    "family": "gemm",
+    "fwd_flop": 268435456,
+    "train_flop": 805306368,
+    "fwd_bytes": 6356992,
+    "train_bytes": 19070976
+   },
+   {
+    "name": "L3.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L3.attention",
+    "family": "attention",
+    "fwd_flop": 1075838976,
+    "train_flop": 3227516928,
+    "fwd_bytes": 12582912,
+    "train_bytes": 37748736,
+    "exp": 4202496
+   },
+   {
+    "name": "L3.gate",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L3.up",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L3.down",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L3.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 10223616,
+    "train_flop": 30670848,
+    "fwd_bytes": 30670848,
+    "train_bytes": 92012544,
+    "exp": 2555904
+   },
+   {
+    "name": "L3.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L4.q",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L4.k",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L4.v",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L4.r",
+    "family": "gemm",
+    "fwd_flop": 8388608,
+    "train_flop": 25165824,
+    "fwd_bytes": 4261888,
+    "train_bytes": 12785664
+   },
+   {
+    "name": "L4.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L4.mpk_filter",
+    "family": "mpk_recurrence",
+    "fwd_flop": 161480704,
+    "train_flop": 484442112,
+    "fwd_bytes": 18874368,
+    "train_bytes": 56623104,
+    "exp": 524288,
+    "serial_steps": 512
+   },
+   {
+    "name": "L4.gate",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L4.up",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L4.down",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L4.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 10223616,
+    "train_flop": 30670848,
+    "fwd_bytes": 30670848,
+    "train_bytes": 92012544,
+    "exp": 2555904
+   },
+   {
+    "name": "L4.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "L5.z",
+    "family": "gemm",
+    "fwd_flop": 46137344,
+    "train_flop": 138412032,
+    "fwd_bytes": 4566016,
+    "train_bytes": 13698048
+   },
+   {
+    "name": "L5.p",
+    "family": "gemm",
+    "fwd_flop": 484442112,
+    "train_flop": 1453326336,
+    "fwd_bytes": 8097280,
+    "train_bytes": 24291840
+   },
+   {
+    "name": "L5.c",
+    "family": "gemm",
+    "fwd_flop": 46137344,
+    "train_flop": 138412032,
+    "fwd_bytes": 4566016,
+    "train_bytes": 13698048
+   },
+   {
+    "name": "L5.a",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L5.b",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L5.o",
+    "family": "gemm",
+    "fwd_flop": 536870912,
+    "train_flop": 1610612736,
+    "fwd_bytes": 8519680,
+    "train_bytes": 25559040
+   },
+   {
+    "name": "L5.wedge_features",
+    "family": "wedge",
+    "fwd_flop": 8876032,
+    "train_flop": 26628096,
+    "fwd_bytes": 4866048,
+    "train_bytes": 14598144
+   },
+   {
+    "name": "L5.wedge_gate",
+    "family": "elementwise",
+    "fwd_flop": 4194304,
+    "train_flop": 12582912,
+    "fwd_bytes": 16777216,
+    "train_bytes": 50331648,
+    "exp": 1048576
+   },
+   {
+    "name": "L5.gate",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L5.up",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L5.down",
+    "family": "gemm",
+    "fwd_flop": 1308622848,
+    "train_flop": 3925868544,
+    "fwd_bytes": 14737408,
+    "train_bytes": 44212224
+   },
+   {
+    "name": "L5.swiglu",
+    "family": "elementwise",
+    "fwd_flop": 10223616,
+    "train_flop": 30670848,
+    "fwd_bytes": 30670848,
+    "train_bytes": 92012544,
+    "exp": 2555904
+   },
+   {
+    "name": "L5.norms+residual",
+    "family": "elementwise",
+    "fwd_flop": 10485760,
+    "train_flop": 31457280,
+    "fwd_bytes": 25165824,
+    "train_bytes": 75497472
+   },
+   {
+    "name": "head",
+    "family": "gemm",
+    "fwd_flop": 17179869184,
+    "train_flop": 51539607552,
+    "fwd_bytes": 142606336,
+    "train_bytes": 427819008
+   },
+   {
+    "name": "loss_softmax",
+    "family": "loss",
+    "fwd_flop": 134217728,
+    "train_flop": 201326592,
+    "fwd_bytes": 268435456,
+    "train_bytes": 268435456,
+    "exp": 33554432
+   }
+  ]
+ }
+]

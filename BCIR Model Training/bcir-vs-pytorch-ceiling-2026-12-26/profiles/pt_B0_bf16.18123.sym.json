@@ -1,0 +1,115 @@
+{
+ "samples": 42740,
+ "functions": [
+  {
+   "name": "[unmapped]",
+   "samples": 8878,
+   "share": 0.20772110435189517
+  },
+  {
+   "name": "? (libgomp.so.1)",
+   "samples": 8256,
+   "share": 0.1931679925128685
+  },
+  {
+   "name": "_ZN2at8internal15invoke_parallelIZNS_12parallel_forIZZZNS_6native4AVX2L25reduced_float_copy_kernelERNS_18TensorIteratorBaseEbENKUlvE_clEvENKUlvE0_clEvEUlllE_EEvlllRKT_EUlllE_EEvlllSC_._omp_fn.0 (libtorch_cpu.so)",
+   "samples": 4819,
+   "share": 0.11275152082358446
+  },
+  {
+   "name": "_ZN2at6native6AVX51236serial_vec_log_softmax_lastdim_rangeIfEEvPKT_PS3_llll (libtorch_cpu.so)",
+   "samples": 4674,
+   "share": 0.10935891436593355
+  },
+  {
+   "name": "_ZN2at8internal15invoke_parallelIZNS_12parallel_forIZZZNS_6native4AVX2L25reduced_float_copy_kernelERNS_18TensorIteratorBaseEbENKUlvE0_clEvENKUlvE0_clEvEUlllE_EEvlllRKT_EUlllE_EEvlllSC_._omp_fn.0 (libtorch_cpu.so)",
+   "samples": 1645,
+   "share": 0.03848853532990173
+  },
+  {
+   "name": "_ZN2at6native12_GLOBAL__N_129_exp_reduce_sum_fusion_kernelIfN3c108BFloat16EEEvPT_RKiPT0_RS5_ (libtorch_cpu.so)",
+   "samples": 1265,
+   "share": 0.029597566682264858
+  },
+  {
+   "name": "_ZN3c1012function_refIFvPPcPKlllEE11callback_fnIN2at6native4AVX216VectorizedLoop2dIZZZNS9_12_GLOBAL__N_110mul_kernelERNS8_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE13_clEvEUlffE_ZZZNSC_10mul_kernelESE_ENKSF_clEvENKSG_clEvEUlNS8_3vec4AVX210VectorizedIfEESL_E_EEEEvlS2_S4_ll (libtorch_cpu.so)",
+   "samples": 1224,
+   "share": 0.028638277959756667
+  },
+  {
+   "name": "_ZGVeN16v_Sleef_expf_u10 (libtorch_cpu.so)",
+   "samples": 1192,
+   "share": 0.027889564810481986
+  },
+  {
+   "name": "_ZN3c1012function_refIFvPPcPKlllEE11callback_fnIN2at6native4AVX216VectorizedLoop2dIZZZNS9_12_GLOBAL__N_110add_kernelERNS8_18TensorIteratorBaseERKNS_6ScalarEENKUlvE_clEvENKUlvE5_clEvEUlffE_ZZZNSC_10add_kernelESE_SH_ENKSI_clEvENKSJ_clEvEUlNS8_3vec4AVX210VectorizedIfEESO_E_EEEEvlS2_S4_ll (libtorch_cpu.so)",
+   "samples": 1057,
+   "share": 0.02473093121197941
+  },
+  {
+   "name": "_ZN2at8internal15serial_for_eachEN3c108ArrayRefIlEES3_PPcmNS1_12function_refIFvS5_PKlllEEENS_5RangeE (libtorch_cpu.so)",
+   "samples": 974,
+   "share": 0.022788956481048197
+  },
+  {
+   "name": "[jit [anon] r-xp]",
+   "samples": 886,
+   "share": 0.020729995320542816
+  },
+  {
+   "name": "_ZN2at6native4AVX215vectorized_loopIRZZZNS0_12_GLOBAL__N_110mul_kernelERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlN3c108BFloat16ES9_E_RZZZNS3_10mul_kernelES5_ENKS6_clEvENKS7_clEvEUlNS_3vec4AVX210VectorizedIS9_EESF_E_EEvPPcllOT_OT0_.isra.0 (libtorch_cpu.so)",
+   "samples": 791,
+   "share": 0.018507253158633597
+  },
+  {
+   "name": "_ZZN2at6native12_GLOBAL__N_119cpu_flash_attentionIN3c108BFloat16ES4_Ll64ELl512ELb1EEEvRKNS_6TensorES7_S7_S7_S7_dbSt8optionalIS5_ES8_IdEENKUlllE0_clEll (libtorch_cpu.so)",
+   "samples": 782,
+   "share": 0.018296677585400094
+  },
+  {
+   "name": "munmap@@GLIBC_2.2.5 (libc.so.6)",
+   "samples": 753,
+   "share": 0.01761815629386991
+  },
+  {
+   "name": "? (python3.13)",
+   "samples": 692,
+   "share": 0.016190921853065046
+  },
+  {
+   "name": "_ZN3c1012function_refIFvPPcPKlllEE11callback_fnIN2at6native6AVX51216VectorizedLoop2dIZZZNS9_12_GLOBAL__N_111silu_kernelERNS8_18TensorIteratorBaseEENKUlvE_clEvENKUlvE0_clEvEUlNS_8BFloat16EE_ZZZNSC_11silu_kernelESE_ENKSF_clEvENKSG_clEvEUlNS8_3vec6AVX51210VectorizedISH_EEE_EEEEvlS2_S4_ll (libtorch_cpu.so)",
+   "samples": 654,
+   "share": 0.015301824988301358
+  },
+  {
+   "name": "? (libc.so.6)",
+   "samples": 375,
+   "share": 0.008773982218062705
+  },
+  {
+   "name": "_ZN3c1012function_refIFvPPcPKlllEE11callback_fnIN2at6native4AVX216VectorizedLoop2dIZZZNSA_18direct_copy_kernelERNS8_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE14_clEvEUlfE_ZZZNSA_18direct_copy_kernelESD_ENKSE_clEvENKSF_clEvEUlNS8_3vec4AVX210VectorizedIfEEE_EEEEvlS2_S4_ll (libtorch_cpu.so)",
+   "samples": 314,
+   "share": 0.007346747777257838
+  },
+  {
+   "name": "_ZN3c1012function_refIFvPPcPKlllEE11callback_fnIN2at6native6AVX51216VectorizedLoop2dIZNSA_34pow_tensor_scalar_optimized_kernelIfffEEvRNS8_18TensorIteratorBaseET1_EUlfE_ZNSC_IfffEEvSE_SF_EUlNS8_3vec6AVX51210VectorizedIfEEE_EEEEvlS2_S4_ll (libtorch_cpu.so)",
+   "samples": 305,
+   "share": 0.0071361722040243335
+  },
+  {
+   "name": "_ZN2at8internal15invoke_parallelIZNS_12parallel_forIZNS_6native12_GLOBAL__N_134_vec_host_softmax_backward_lastdimIfLb1EEEvPT_PKS6_S9_llEUlllE_EEvlllRS8_EUlllE_EEvlllSB_._omp_fn.0 (libtorch_cpu.so)",
+   "samples": 260,
+   "share": 0.006083294337856809
+  },
+  {
+   "name": "_ZN3c1012function_refIFvPPcPKlllEE11callback_fnIN2at6native4AVX216VectorizedLoop2dIZZZNS9_12_GLOBAL__N_111fill_kernelERNS8_14TensorIteratorERKNS_6ScalarEENKUlvE_clEvENKUlvE5_clEvEUlvE_ZZZNSC_11fill_kernelESE_SH_ENKSI_clEvENKSJ_clEvEUlvE0_EEEEvlS2_S4_ll (libtorch_cpu.so)",
+   "samples": 206,
+   "share": 0.004819840898455779
+  },
+  {
+   "name": "mkl_blas_avx512_sinternal_gemm_bf16bf16f32_kernel_b0_amx (libtorch_cpu.so)",
+   "samples": 164,
+   "share": 0.003837154890032756
+  }
+ ]
+}
