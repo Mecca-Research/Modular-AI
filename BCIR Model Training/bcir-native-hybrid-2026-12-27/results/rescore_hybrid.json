@@ -1,0 +1,341 @@
+{
+ "scorer": "MIXER-EXT FP32 policy, batch 8, T 512",
+ "l1": [
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "B0",
+   "seed": 101,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_B0_s101_lr0.002_mixeropt.weights",
+   "dev": {
+    "pooled": 1.77036,
+    "bcir_docs": 2.55071,
+    "gpt_data": 1.74011
+   },
+   "test": {
+    "pooled": 2.19896,
+    "bcir_docs": 2.29331,
+    "gpt_data": 2.18827
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "B0",
+   "seed": 202,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_B0_s202_lr0.002_mixeropt.weights",
+   "dev": {
+    "pooled": 1.78334,
+    "bcir_docs": 2.54744,
+    "gpt_data": 1.75372
+   },
+   "test": {
+    "pooled": 2.2131,
+    "bcir_docs": 2.30833,
+    "gpt_data": 2.2023
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "B0",
+   "seed": 303,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_B0_s303_lr0.002_mixeropt.weights",
+   "dev": {
+    "pooled": 1.76719,
+    "bcir_docs": 2.53221,
+    "gpt_data": 1.73753
+   },
+   "test": {
+    "pooled": 2.21706,
+    "bcir_docs": 2.30049,
+    "gpt_data": 2.2076
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_MWMG_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80599,
+    "bcir_docs": 2.58657,
+    "gpt_data": 1.77573
+   },
+   "test": {
+    "pooled": 2.23887,
+    "bcir_docs": 2.33148,
+    "gpt_data": 2.22837
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "MWMG",
+   "seed": 202,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_MWMG_s202_lr0.002.weights",
+   "dev": {
+    "pooled": 1.8002,
+    "bcir_docs": 2.57617,
+    "gpt_data": 1.77012
+   },
+   "test": {
+    "pooled": 2.23434,
+    "bcir_docs": 2.33778,
+    "gpt_data": 2.22262
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "MWMG",
+   "seed": 303,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_MWMG_s303_lr0.002.weights",
+   "dev": {
+    "pooled": 1.7906,
+    "bcir_docs": 2.55641,
+    "gpt_data": 1.76091
+   },
+   "test": {
+    "pooled": 2.23244,
+    "bcir_docs": 2.33292,
+    "gpt_data": 2.22105
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "MWMG",
+   "seed": 404,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_MWMG_s404_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80115,
+    "bcir_docs": 2.58581,
+    "gpt_data": 1.77074
+   },
+   "test": {
+    "pooled": 2.23711,
+    "bcir_docs": 2.34822,
+    "gpt_data": 2.22452
+   }
+  },
+  {
+   "stack": "BCIR native, MIXER-EXT optimizer",
+   "arm": "MWMG",
+   "seed": 505,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/NATIVE_MWMG_s505_lr0.002.weights",
+   "dev": {
+    "pooled": 1.79663,
+    "bcir_docs": 2.56978,
+    "gpt_data": 1.76666
+   },
+   "test": {
+    "pooled": 2.23187,
+    "bcir_docs": 2.33387,
+    "gpt_data": 2.22031
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 404,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/PTbf16_MWMG_s404_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80635,
+    "bcir_docs": 2.58982,
+    "gpt_data": 1.77598
+   },
+   "test": {
+    "pooled": 2.24327,
+    "bcir_docs": 2.35115,
+    "gpt_data": 2.23104
+   }
+  },
+  {
+   "stack": "PyTorch bf16",
+   "arm": "MWMG",
+   "seed": 505,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/PTbf16_MWMG_s505_lr0.002.weights",
+   "dev": {
+    "pooled": 1.79277,
+    "bcir_docs": 2.56889,
+    "gpt_data": 1.76268
+   },
+   "test": {
+    "pooled": 2.22791,
+    "bcir_docs": 2.32714,
+    "gpt_data": 2.21666
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 101,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/ext/MWMG_s101_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80653,
+    "bcir_docs": 2.58792,
+    "gpt_data": 1.77625
+   },
+   "test": {
+    "pooled": 2.23448,
+    "bcir_docs": 2.33326,
+    "gpt_data": 2.22329
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 404,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/ext/MWMG_s404_lr0.002.weights",
+   "dev": {
+    "pooled": 1.80343,
+    "bcir_docs": 2.58449,
+    "gpt_data": 1.77316
+   },
+   "test": {
+    "pooled": 2.23776,
+    "bcir_docs": 2.3491,
+    "gpt_data": 2.22514
+   }
+  },
+  {
+   "stack": "BCIR MIXER-EXT",
+   "arm": "MWMG",
+   "seed": 505,
+   "file": "/tmp/bcir_vs_pytorch/runs/acc/ext/MWMG_s505_lr0.002.weights",
+   "dev": {
+    "pooled": 1.79585,
+    "bcir_docs": 2.57192,
+    "gpt_data": 1.76577
+   },
+   "test": {
+    "pooled": 2.2328,
+    "bcir_docs": 2.33493,
+    "gpt_data": 2.22122
+   }
+  }
+ ],
+ "l1_test_summary": {
+  "BCIR MIXER-EXT | MWMG": {
+   "n": 3,
+   "seeds": [
+    101,
+    404,
+    505
+   ],
+   "values": [
+    2.23448,
+    2.23776,
+    2.2328
+   ],
+   "mean": 2.23501,
+   "sd": 0.00252
+  },
+  "BCIR native, MIXER-EXT optimizer | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    2.19896,
+    2.2131,
+    2.21706
+   ],
+   "mean": 2.20971,
+   "sd": 0.00952
+  },
+  "BCIR native, MIXER-EXT optimizer | MWMG": {
+   "n": 5,
+   "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+   ],
+   "values": [
+    2.23887,
+    2.23434,
+    2.23244,
+    2.23711,
+    2.23187
+   ],
+   "mean": 2.23493,
+   "sd": 0.00301
+  },
+  "PyTorch bf16 | MWMG": {
+   "n": 2,
+   "seeds": [
+    404,
+    505
+   ],
+   "values": [
+    2.24327,
+    2.22791
+   ],
+   "mean": 2.23559,
+   "sd": 0.01086
+  }
+ },
+ "l1_dev_summary": {
+  "BCIR MIXER-EXT | MWMG": {
+   "n": 3,
+   "seeds": [
+    101,
+    404,
+    505
+   ],
+   "values": [
+    1.80653,
+    1.80343,
+    1.79585
+   ],
+   "mean": 1.80194,
+   "sd": 0.00549
+  },
+  "BCIR native, MIXER-EXT optimizer | B0": {
+   "n": 3,
+   "seeds": [
+    101,
+    202,
+    303
+   ],
+   "values": [
+    1.77036,
+    1.78334,
+    1.76719
+   ],
+   "mean": 1.77363,
+   "sd": 0.00856
+  },
+  "BCIR native, MIXER-EXT optimizer | MWMG": {
+   "n": 5,
+   "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+   ],
+   "values": [
+    1.80599,
+    1.8002,
+    1.7906,
+    1.80115,
+    1.79663
+   ],
+   "mean": 1.79891,
+   "sd": 0.00572
+  },
+  "PyTorch bf16 | MWMG": {
+   "n": 2,
+   "seeds": [
+    404,
+    505
+   ],
+   "values": [
+    1.80635,
+    1.79277
+   ],
+   "mean": 1.79956,
+   "sd": 0.0096
+  }
+ }
+}

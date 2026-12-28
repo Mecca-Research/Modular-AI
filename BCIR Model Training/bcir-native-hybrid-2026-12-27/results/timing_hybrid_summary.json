@@ -1,0 +1,92 @@
+{
+ "BCIR native B0, MIXER-EXT optimizer (AMX)": {
+  "model": "B0",
+  "rounds": 3,
+  "step_ms_per_round": [
+   346.4,
+   352.1,
+   340.6
+  ],
+  "step_ms_median": 346.4,
+  "spread_pct": 3.3,
+  "tok_s": 11824,
+  "achieved_tflops": 0.52,
+  "pct_of_amx_bf16_peak": 4.04,
+  "pct_of_avx512_fp32_peak": 58.1,
+  "lower_bound_ms_at_amx_peak": 13.99
+ },
+ "BCIR MIXER-EXT B0 (AMX)": {
+  "model": "B0",
+  "rounds": 3,
+  "step_ms_per_round": [
+   300.7,
+   299.2,
+   302.6
+  ],
+  "step_ms_median": 300.7,
+  "spread_pct": 1.1,
+  "tok_s": 13619,
+  "achieved_tflops": 0.599,
+  "pct_of_amx_bf16_peak": 4.65,
+  "pct_of_avx512_fp32_peak": 66.9,
+  "lower_bound_ms_at_amx_peak": 13.99
+ },
+ "BCIR native MWMG (GEM/StreamPack, AMX)": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   400.7,
+   399.8,
+   402.2
+  ],
+  "step_ms_median": 400.7,
+  "spread_pct": 0.6,
+  "tok_s": 10222,
+  "achieved_tflops": 0.412,
+  "pct_of_amx_bf16_peak": 3.19,
+  "pct_of_avx512_fp32_peak": 45.9,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "BCIR MIXER-EXT MWMG (AMX)": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   371.2,
+   379.5,
+   384.5
+  ],
+  "step_ms_median": 379.5,
+  "spread_pct": 3.5,
+  "tok_s": 10792,
+  "achieved_tflops": 0.434,
+  "pct_of_amx_bf16_peak": 3.37,
+  "pct_of_avx512_fp32_peak": 48.5,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "PyTorch MWMG bf16 autocast": {
+  "model": "MWMG",
+  "rounds": 3,
+  "step_ms_per_round": [
+   2101.0,
+   2116.7,
+   2100.5
+  ],
+  "step_ms_median": 2101.0,
+  "spread_pct": 0.8,
+  "tok_s": 1950,
+  "achieved_tflops": 0.078,
+  "pct_of_amx_bf16_peak": 0.61,
+  "pct_of_avx512_fp32_peak": 8.8,
+  "lower_bound_ms_at_amx_peak": 12.8
+ },
+ "_neighbour_probe_1thread_fma_gflops": {
+  "min": 111.7,
+  "median": 210.7,
+  "max": 249.6,
+  "n": 15
+ },
+ "_work_gflop_per_step": {
+  "B0": 180.2,
+  "MWMG": 164.9
+ }
+}

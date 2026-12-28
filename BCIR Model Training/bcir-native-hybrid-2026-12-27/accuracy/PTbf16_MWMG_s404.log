@@ -1,0 +1,14 @@
+/home/claude/binary-correspondence-intermediate-representation/tools/models/bcir_vs_pytorch/pt_train.py:253: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  lv = float(loss)
+PTbf16_MWMG_s404_lr0.002 step 122/1220 loss 7.47566 dev-slice 3.10258 t 413s (3389 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 244/1220 loss 6.76641 dev-slice 2.79912 t 835s (3421 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 366/1220 loss 6.17617 dev-slice 2.63525 t 1340s (3661 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 488/1220 loss 5.88915 dev-slice 2.51521 t 1750s (3587 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 610/1220 loss 5.61838 dev-slice 2.4294 t 2155s (3533 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 732/1220 loss 5.32966 dev-slice 2.35312 t 2502s (3417 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 854/1220 loss 5.27446 dev-slice 2.32532 t 2847s (3334 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 976/1220 loss 5.04864 dev-slice 2.28492 t 3358s (3440 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 1098/1220 loss 5.03926 dev-slice 2.25906 t 3710s (3379 ms/step)
+PTbf16_MWMG_s404_lr0.002 step 1220/1220 loss 4.91479 dev-slice 2.239 t 4046s (3316 ms/step)
+PTbf16_MWMG_s404_lr0.002 loss 4.9914 dev 1.80637 test 2.24328 tok/s 1235.1
