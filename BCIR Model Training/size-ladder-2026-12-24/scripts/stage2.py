@@ -59,7 +59,7 @@ def recall(arm, seed, lr):
         log(f"start R2 {arm} s{seed} lr{lr}")
         r = subprocess.run([sys.executable, f"{ROOT}/tools/models/bakeoff_r0/r0_run.py", "--arm", arm,
                             "--seed", str(seed), "--lr", str(lr), "--rung", "R2", "--data", str(HERE / "data/bake"),
-                            "--lib", str(LIB), "--out", str(d), "--ckpt-dir", str(CK / "R2" / f"lr{lr}")],
+                            "--lib", str(LIB), "--out", str(d), "--ckpt-dir", str(CK / "R2" / f"lr{lr}"), "--ckpt-every-s", "300"],
                            capture_output=True, text=True, env=ENV)
         with open(d / f"{arm}_s{seed}.log", "a") as f: f.write(r.stdout + r.stderr)
         log(f"end R2 {arm} s{seed} lr{lr} rc{r.returncode} {last_line(r)}")
@@ -78,7 +78,7 @@ def lm(arm, seed, lr):
         r = subprocess.run([sys.executable, f"{ROOT}/tools/models/bakeoff_r1/r1_run.py", "--arm", arm,
                             "--seed", str(seed), "--lr", str(lr), "--rung", "L2", "--tokens", str(TOKENS),
                             "--data", str(HERE / "data/nowiki"), "--lib", str(LIB), "--out", str(d),
-                            "--ckpt-dir", str(CK / "L2")],
+                            "--ckpt-dir", str(CK / "L2"), "--ckpt-every-s", "300"],
                            capture_output=True, text=True, env=ENV)
         with open(d / f"{name}.log", "a") as f: f.write(r.stdout + r.stderr)
         log(f"end L2 {arm} s{seed} lr{lr} rc{r.returncode} {last_line(r)}")
