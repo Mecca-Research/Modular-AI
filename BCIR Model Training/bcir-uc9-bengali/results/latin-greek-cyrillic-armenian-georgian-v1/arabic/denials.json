@@ -1,0 +1,752 @@
+[
+  {
+    "citation": null,
+    "envelope_sha256": "27cc8fbf0c20e6d53565b3d0c4693ff0b2d6e57283551a014621c25123e0319a",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "0d616227d84252301449a94aa93e9d5c117e03f0e69f576066fc24931633e3ea",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "b84de607680733a73d54e0874e60f137e82c00789b86f9cf10b1c8df1ddb0fc0",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e4818b13ac004964977e462e8aa5c28eb8450c44c0cb87cff364bd8fb8ad0bc8",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "23380dacfd04f1cc9086a8e55b67cd9a4b603b78629981eedfcf706ae658748f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5db80671f05d74e6440160dd2fadb30c7396a07ad582a5a2b5493fde3918f27e",
+    "epoch": 1,
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a28ff2cfc56103053eeee13151accc90412d35504b599986cfd7fd6bc30030bf",
+    "epoch": 1,
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3911c505c58c555455ec6dc3bcb51edeb9cdeeb33e0f646405af3768c349eab8",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3911c505c58c555455ec6dc3bcb51edeb9cdeeb33e0f646405af3768c349eab8",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3911c505c58c555455ec6dc3bcb51edeb9cdeeb33e0f646405af3768c349eab8",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "7ebecf66a1ff762fb46c224d31c94899526e1dfcff3dcc82d81803dcb68d9da9",
+    "epoch": 1,
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "6093715b2b94e367404a5ab5d2ef562bc107c0a92b29c051b1aaa5f01d55e1c6",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "08cb59807fd8bbb80e5a3c27ac8d11a3e0039da0cb698565a0838acdb99b1621",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "37bf38a9ba6a656b8576bd4fb08d75da9f08807c71bd434a1623883d43023532",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a576a9731f4d36c4b028615116f044b21bac1f52930119947248ade5734b77b2",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "490d7fc0d20a14b06580c0bd4b2932904dded60b8823a3330e38e715247ec36b",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "fbd9c4b16c3823858e0fed9dd8206f48ec47e9c81caef781d93437aed202e644",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "1a7158e8077e270b93adbeb67fecf438b7227f180a9b8a5689de5d308257a0ea",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "aeb5165c3e4a5634b0714b5e338558b90d921e6e5aba32e32108f3b0c30ffd9d",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "45aa1cc1ee7e8695cd4350c8460867c1932f60e36331ebf0b8b78735afba8535",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5c5e0fb6f094db3110b1140833b4c43360eef86d0abea508b173b210b09a0554",
+    "epoch": 1,
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "50fa377b023fd5fce841a2c2187f670057d2e094215fd9790aea69a7e6223e8e",
+    "epoch": 1,
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c76d37f962231871b660006f0493fe04b9a9265cdb3b23526c8656cdce610baf",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c76d37f962231871b660006f0493fe04b9a9265cdb3b23526c8656cdce610baf",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c76d37f962231871b660006f0493fe04b9a9265cdb3b23526c8656cdce610baf",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3cbc1eecd8d1c51086b5e214e76a0ea4daed047f3b3504e633d79640cefc0e26",
+    "epoch": 1,
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "0e7ec31ba8e42d64fd47a8b72c7769bc21ec81a364004f7b0028dcee99537ba8",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "14877033ea9acced08706e670846d9f7be0c832c20cefaa3e6aaaae61cb1cdb9",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "67daa119d62c4e546ff188650c219bc42105c7591f197aaa4f67e3a3c7b945fa",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "84a5bc4785f5682c4083d02e4c93d22c9e599a182feab92cb14aab0c5905522a",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f153be8971e5f6d18385e5c3b8b8745e764ef73cacc428e8acf69cc28dd0acf9",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9c67ca29f7450ec78394c1f260665c677076b378affabdb17f3ceb13c67cce77",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "db6c39c8200fdb93101daac449b86480a65148d614bb173a6ac74f86149fb387",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "2eaf26276d09880ff1503cb15155080baa1f89feb06d332f512646963af43b4b",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "effd761c12afa1ea1ebea85b4c3bebd9ab1f9345d238b208ff28586058a05498",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "8f4e62c2209e6d83fb4b1eb053a73d84428bf2bd3fc9a4fa3c492d61f562f864",
+    "epoch": 2,
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "62f07d95e12322d3b94689f48eb6b8660cb7a04ae4ff9bc2c20e4805ebe62335",
+    "epoch": 2,
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "78b81f52fd3140d30ed866d1e57f6a81fde1e6cb3a8047808461b524bce7885e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "78b81f52fd3140d30ed866d1e57f6a81fde1e6cb3a8047808461b524bce7885e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "78b81f52fd3140d30ed866d1e57f6a81fde1e6cb3a8047808461b524bce7885e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f58ee70c8640c9745f6c76c2c0e8a1f71976791be7db64f44a9ca22b3de5ae75",
+    "epoch": 2,
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "d760496f60d40b1082d2f7b757e0e2e8b9cc45a0e46a3e9b6a3c0bf0e19e9240",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "219a5eb54d196e7a533e88567ed70e080f4260081f048df5ca3b119fdf082015",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "ac0a404715c3f82c1df656b7fe4f921a3d14d59bcdf9ea411b9a5a1a13c6e2a1",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3606691f51b682dc4ec58b56edc3c852e2946ca20f08d05fd5d89797f23ac287",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "30035369541fd401c93d167b1a3f534a570db8fa05c2819cee1aae530cb0b8d9",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "0e0edde6bedf34e0855d2fec4e91e279908b2b655b98fbc15a25213129903a5e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "60080f394f60a76ee3d382fe30b131d047542754e2bb9a4ede397575fc5c59d4",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a2c14626e06c1c089ab3bd6ea1e9df896bfc49edee00a7b8f4440c105f6e972e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "05527cd54f2f517101f2f2c005ee8554b66277b2d71d6042a36b991bb7472f99",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "41ab5e58f18acbae088c54f10faa81ca5d66ee2d72362e311af45063c03dfb32",
+    "epoch": 2,
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "6fa846f7f999e2d9e2c26f20b0301705aeaefe037acf8391bb5c769cd7c21984",
+    "epoch": 2,
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "7a2bef9f4e9cc737c0f4c28450474bdda1dddfd4d1a1adc0137e1db36452a55f",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "7a2bef9f4e9cc737c0f4c28450474bdda1dddfd4d1a1adc0137e1db36452a55f",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "7a2bef9f4e9cc737c0f4c28450474bdda1dddfd4d1a1adc0137e1db36452a55f",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "82c594dea7a685d6fdb76afa623abca9d4854c6ca486dcff25566be200e6ff36",
+    "epoch": 2,
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "521b6e871ef02e2b0dd7bd27a0eeafbf0b2fe0e62cced9b593fd8369ca7b68d4",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "eb74d68bdb6bbc91cf38964b0d0255155eee89927a6599478243c092153cb649",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "6b17cf6a265db255b45a783baacaaa76eeb416a7da8e2f52781ce7bc4bb261ba",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f1d7033893793b5876071ed27084649a2e1583e115ae49cbed2f11b88b9fcbab",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3714cc5216f2db542b6d421da3dfd49aa4e7932df4474771718c9a43b4174577",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c46030537c49d1f1a0b8dfab87b735287ce56ca4afbd4db64260640f88ec5c59",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a8a04cc65444c4434d397ec08642f0831034ee30cbf7dd795a618b8e780913dd",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "bef5b2b518e7a7fbf5ebfa80fa6010161320d6476bd058deacdacae212b4df36",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "fa042e842abe52643bd6cc4992a05e489ad8dbb8f99c7b32f49ceabd0b67161b",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "58b274f7db38e98dd5df2ad4eadec44a1428351177d60daf27d79a21cf6c161b",
+    "epoch": 3,
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5d126a61943b048e0a022e3abf58fea9cdc05299b30086b6857afaca004c0c54",
+    "epoch": 3,
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "1055656439a20c7f2ac472f99ca52ce2fe638a9b8322f9fd1c946070e14e5f8c",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "1055656439a20c7f2ac472f99ca52ce2fe638a9b8322f9fd1c946070e14e5f8c",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "1055656439a20c7f2ac472f99ca52ce2fe638a9b8322f9fd1c946070e14e5f8c",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "90354bb13cfdb41d48fbdaca385fc49604cf1e57e28f97cb330116ad54b93d62",
+    "epoch": 3,
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e0b3f23a18286e84ea7e9c59af65ca89f108950d5038c899e06b2108e318527f",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e9876aaae980340e42dec2c06940851db71c0b55b8e010c1aff10082028fd7f5",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "0b08d474d2cfbd824ce52f0fc3189243ef28f23b8cb7e7c00532de1aebbdb56b",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "2038a06c941211b3c7efa4e956cb6a84863f1d734ef864429cac8e746481dd4a",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  }
+]
