@@ -1,0 +1,137 @@
+[
+  {
+    "correct": 14,
+    "mae": [
+      0.26902177929878235,
+      0.4157281816005707,
+      0.4523189067840576
+    ],
+    "model": "62d7c7b0ad7e23723b1c542075651ece1acd20e45c07e1026a690d08f8b990ea",
+    "n": 24,
+    "record_correct": 78,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-off-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 18,
+    "mae": [
+      0.3217516839504242,
+      0.5634384155273438,
+      0.8108484148979187
+    ],
+    "model": "1e138f194dfb411e7c9ebe918e870b819cf0783b73b4128b925725d614f519c9",
+    "n": 24,
+    "record_correct": 120,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-shuffled-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 22,
+    "mae": [
+      0.26223933696746826,
+      0.46330776810646057,
+      0.7095418572425842
+    ],
+    "model": "ccf7e0dc26497bb285e1e75540303e79ff2643f3327f335a604bcc09d3b1c07c",
+    "n": 24,
+    "record_correct": 236,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-true-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 17,
+    "mae": [
+      0.2528144121170044,
+      0.4296626150608063,
+      0.6001190543174744
+    ],
+    "model": "4fa65db3d5f90bc866ea89abfcdafa36a4981c994b5e3a474dd7815b50f5695a",
+    "n": 24,
+    "record_correct": 88,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-off-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 13,
+    "mae": [
+      0.2864653170108795,
+      0.5482076406478882,
+      0.6145039200782776
+    ],
+    "model": "1e12b2b896f447b75f424e47d361814ba91f027e741d82d074c2c3cba1227843",
+    "n": 24,
+    "record_correct": 134,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-shuffled-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 22,
+    "mae": [
+      0.2759423553943634,
+      0.2872249186038971,
+      0.5475448966026306
+    ],
+    "model": "de2c500db161d23b603bc83f3319cb77377f7a3e95575cf43489aa90e0d0dec7",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-true-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 14,
+    "mae": [
+      0.2618550956249237,
+      0.6017687320709229,
+      0.6451284289360046
+    ],
+    "model": "e662735a0f9d02e6bf3da15e56c62bcc48ce577b12165fae44593bb2422acf0d",
+    "n": 24,
+    "record_correct": 57,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-off-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 17,
+    "mae": [
+      0.3792935311794281,
+      0.5399215817451477,
+      0.6298252940177917
+    ],
+    "model": "4605a67ec006ab9f699f567b95f82d575a54a53396e09276f7a041cec1e86444",
+    "n": 24,
+    "record_correct": 126,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-shuffled-direct",
+    "script": "Deva"
+  },
+  {
+    "correct": 22,
+    "mae": [
+      0.33365127444267273,
+      0.3059147596359253,
+      0.4740961492061615
+    ],
+    "model": "3a8daaabe0afb487e96ccfe457040dc0b98c76842b8b4e9f7ed41e82e67c24b7",
+    "n": 24,
+    "record_correct": 235,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-true-direct",
+    "script": "Deva"
+  }
+]
