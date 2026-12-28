@@ -1,0 +1,101 @@
+{
+ "arm": "MWMG",
+ "mixers": [
+  "mpk",
+  "wedge",
+  "mpk",
+  "gqa",
+  "mpk",
+  "wedge"
+ ],
+ "B": 2,
+ "T": 64,
+ "cases": {
+  "fp32": {
+   "native_contract": "v1",
+   "loss_native": 9.072738954984079,
+   "loss_mixer_ext": 9.07273893024558,
+   "loss_diff": 2.4738499249110646e-08,
+   "grad_rel_l2_global": 2.5480111071465983e-06,
+   "grad_rel_l2_worst": [
+    [
+     "L0.mpk_p0",
+     4.745114087460539e-06
+    ],
+    [
+     "L4.mpk_br",
+     3.937998115284166e-06
+    ],
+    [
+     "L0.mpk_br",
+     3.7397627618628984e-06
+    ],
+    [
+     "L3.wk",
+     3.2706502757692504e-06
+    ],
+    [
+     "L5.wedge_z",
+     3.263000913061886e-06
+    ],
+    [
+     "L3.wq",
+     3.159059787842947e-06
+    ]
+   ],
+   "pack": {
+    "pack_bytes": 45735,
+    "plan_bytes": 34964,
+    "pack_claims": 224,
+    "pack_phases": 164,
+    "pack_resources": 426,
+    "placed_transient_floats": 5632000,
+    "workspace_bytes": 0,
+    "plan_s": 0.1
+   }
+  },
+  "amx": {
+   "native_contract": "bf16+reduce+attnbf16",
+   "loss_native": 9.072486416990811,
+   "loss_mixer_ext": 9.072487516578425,
+   "loss_diff": -1.099587613850872e-06,
+   "grad_rel_l2_global": 0.0480785667728258,
+   "grad_rel_l2_worst": [
+    [
+     "L2.o_norm",
+     0.9248864656629028
+    ],
+    [
+     "L0.o_norm",
+     0.8535784901536556
+    ],
+    [
+     "L4.o_norm",
+     0.8311253843111347
+    ],
+    [
+     "L0.mpk_br",
+     0.0048908880570422055
+    ],
+    [
+     "L0.mpk_p0",
+     0.0036076581666306764
+    ],
+    [
+     "L0.wv",
+     0.0032954521568460326
+    ]
+   ],
+   "pack": {
+    "pack_bytes": 46308,
+    "plan_bytes": 35019,
+    "pack_claims": 224,
+    "pack_phases": 164,
+    "pack_resources": 427,
+    "placed_transient_floats": 5632000,
+    "workspace_bytes": 8454208,
+    "plan_s": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,1195 @@
+{
+ "stack": "bcir-native-gem-streampack",
+ "contract": "bf16+reduce+attnbf16",
+ "arm": "B0",
+ "seed": 101,
+ "lr": 0.002,
+ "wd": 0.1,
+ "opt": "mixer-ext",
+ "threads": 4,
+ "host": "vm",
+ "spec": {
+  "vocab_size": 8192,
+  "d_model": 256,
+  "n_heads": 4,
+  "n_layers": 6,
+  "d_ff": 704,
+  "rope_base": 10000.0,
+  "activation": "silu_gate",
+  "n_kv_heads": 2,
+  "tied_embeddings": false,
+  "rms_norm_eps": 1e-05
+ },
+ "measure_s": 624.5,
+ "choice_table": {
+  "entries": [
+   [
+    "dispatch:add",
+    "t1",
+    1033,
+    925,
+    1154,
+    6
+   ],
+   [
+    "dispatch:add",
+    "t2",
+    519,
+    479,
+    563,
+    6
+   ],
+   [
+    "dispatch:add",
+    "t3",
+    352,
+    326,
+    380,
+    6
+   ],
+   [
+    "dispatch:attention",
+    "i1",
+    12818,
+    12603,
+    13038,
+    6
+   ],
+   [
+    "dispatch:attention",
+    "i4",
+    323,
+    319,
+    328,
+    6
+   ],
+   [
+    "dispatch:attention",
+    "t1",
+    887,
+    797,
+    988,
+    6
+   ],
+   [
+    "dispatch:attention",
+    "t2",
+    462,
+    446,
+    479,
+    6
+   ],
+   [
+    "dispatch:attention",
+    "t3",
+    336,
+    321,
+    352,
+    6
+   ],
+   [
+    "dispatch:attention.vjp",
+    "i1",
+    43247,
+    42065,
+    44462,
+    6
+   ],
+   [
+    "dispatch:attention.vjp",
+    "i4",
+    684,
+    659,
+    709,
+    6
+   ],
+   [
+    "dispatch:attention.vjp",
+    "t1",
+    916,
+    861,
+    974,
+    6
+   ],
+   [
+    "dispatch:attention.vjp",
+    "t2",
+    455,
+    437,
+    473,
+    6
+   ],
+   [
+    "dispatch:attention.vjp",
+    "t3",
+    328,
+    307,
+    351,
+    6
+   ],
+   [
+    "dispatch:down.fwd",
+    "i1",
+    225044,
+    218825,
+    231439,
+    6
+   ],
+   [
+    "dispatch:down.fwd",
+    "i4",
+    2360,
+    2215,
+    2514,
+    6
+   ],
+   [
+    "dispatch:down.fwd",
+    "t1",
+    890,
+    824,
+    961,
+    6
+   ],
+   [
+    "dispatch:down.fwd",
+    "t2",
+    478,
+    446,
+    513,
+    6
+   ],
+   [
+    "dispatch:down.fwd",
+    "t3",
+    326,
+    300,
+    354,
+    6
+   ],
+   [
+    "dispatch:down.vjp",
+    "i1",
+    140117,
+    127907,
+    153494,
+    6
+   ],
+   [
+    "dispatch:down.vjp",
+    "i4",
+    1544,
+    1431,
+    1665,
+    6
+   ],
+   [
+    "dispatch:down.vjp",
+    "t1",
+    808,
+    735,
+    888,
+    6
+   ],
+   [
+    "dispatch:down.vjp",
+    "t2",
+    454,
+    402,
+    512,
+    6
+   ],
+   [
+    "dispatch:down.vjp",
+    "t3",
+    303,
+    278,
+    331,
+    6
+   ],
+   [
+    "dispatch:embed",
+    "t1",
+    271,
+    229,
+    322,
+    6
+   ],
+   [
+    "dispatch:embed",
+    "t2",
+    265,
+    229,
+    306,
+    6
+   ],
+   [
+    "dispatch:embed",
+    "t3",
+    265,
+    235,
+    299,
+    6
+   ],
+   [
+    "dispatch:gateup.fwd",
+    "i1",
+    191798,
+    182101,
+    202011,
+    6
+   ],
+   [
+    "dispatch:gateup.fwd",
+    "i4",
+    2026,
+    1937,
+    2120,
+    6
+   ],
+   [
+    "dispatch:gateup.fwd",
+    "t1",
+    942,
+    907,
+    979,
+    6
+   ],
+   [
+    "dispatch:gateup.fwd",
+    "t2",
+    478,
+    462,
+    495,
+    6
+   ],
+   [
+    "dispatch:gateup.fwd",
+    "t3",
+    323,
+    310,
+    336,
+    6
+   ],
+   [
+    "dispatch:gateup.vjp",
+    "i1",
+    228161,
+    214656,
+    242516,
+    6
+   ],
+   [
+    "dispatch:gateup.vjp",
+    "i4",
+    2544,
+    2417,
+    2679,
+    6
+   ],
+   [
+    "dispatch:gateup.vjp",
+    "t1",
+    859,
+    753,
+    979,
+    6
+   ],
+   [
+    "dispatch:gateup.vjp",
+    "t2",
+    490,
+    459,
+    524,
+    6
+   ],
+   [
+    "dispatch:gateup.vjp",
+    "t3",
+    335,
+    317,
+    354,
+    6
+   ],
+   [
+    "dispatch:head.fwd",
+    "i1",
+    164288,
+    156584,
+    172371,
+    6
+   ],
+   [
+    "dispatch:head.fwd",
+    "i4",
+    1765,
+    1607,
+    1937,
+    6
+   ],
+   [
+    "dispatch:head.fwd",
+    "t1",
+    1040,
+    961,
+    1126,
+    6
+   ],
+   [
+    "dispatch:head.fwd",
+    "t2",
+    517,
+    470,
+    568,
+    6
+   ],
+   [
+    "dispatch:head.fwd",
+    "t3",
+    345,
+    322,
+    369,
+    6
+   ],
+   [
+    "dispatch:head.vjp",
+    "i1",
+    96406,
+    94257,
+    98604,
+    6
+   ],
+   [
+    "dispatch:head.vjp",
+    "i4",
+    1332,
+    1266,
+    1402,
+    6
+   ],
+   [
+    "dispatch:head.vjp",
+    "t1",
+    1005,
+    923,
+    1095,
+    6
+   ],
+   [
+    "dispatch:head.vjp",
+    "t2",
+    510,
+    484,
+    538,
+    6
+   ],
+   [
+    "dispatch:head.vjp",
+    "t3",
+    355,
+    339,
+    373,
+    6
+   ],
+   [
+    "dispatch:loss",
+    "t1",
+    950,
+    871,
+    1036,
+    6
+   ],
+   [
+    "dispatch:loss",
+    "t2",
+    502,
+    476,
+    529,
+    6
+   ],
+   [
+    "dispatch:loss",
+    "t3",
+    338,
+    320,
+    358,
+    6
+   ],
+   [
+    "dispatch:o.fwd",
+    "i1",
+    111748,
+    107312,
+    116368,
+    6
+   ],
+   [
+    "dispatch:o.fwd",
+    "i4",
+    1307,
+    1267,
+    1348,
+    6
+   ],
+   [
+    "dispatch:o.fwd",
+    "t1",
+    926,
+    890,
+    964,
+    6
+   ],
+   [
+    "dispatch:o.fwd",
+    "t2",
+    485,
+    468,
+    502,
+    6
+   ],
+   [
+    "dispatch:o.fwd",
+    "t3",
+    346,
+    323,
+    372,
+    6
+   ],
+   [
+    "dispatch:o.vjp",
+    "i1",
+    87351,
+    81116,
+    94065,
+    6
+   ],
+   [
+    "dispatch:o.vjp",
+    "i4",
+    1095,
+    1016,
+    1179,
+    6
+   ],
+   [
+    "dispatch:o.vjp",
+    "t1",
+    796,
+    741,
+    855,
+    6
+   ],
+   [
+    "dispatch:o.vjp",
+    "t2",
+    459,
+    433,
+    487,
+    6
+   ],
+   [
+    "dispatch:o.vjp",
+    "t3",
+    328,
+    307,
+    350,
+    6
+   ],
+   [
+    "dispatch:qkv.fwd",
+    "i1",
+    121968,
+    118326,
+    125722,
+    6
+   ],
+   [
+    "dispatch:qkv.fwd",
+    "i4",
+    1380,
+    1308,
+    1456,
+    6
+   ],
+   [
+    "dispatch:qkv.fwd",
+    "t1",
+    979,
+    962,
+    996,
+    6
+   ],
+   [
+    "dispatch:qkv.fwd",
+    "t2",
+    516,
+    482,
+    553,
+    6
+   ],
+   [
+    "dispatch:qkv.fwd",
+    "t3",
+    349,
+    326,
+    374,
+    6
+   ],
+   [
+    "dispatch:qkv.vjp",
+    "i1",
+    105209,
+    99574,
+    111162,
+    6
+   ],
+   [
+    "dispatch:qkv.vjp",
+    "i4",
+    1271,
+    1134,
+    1423,
+    6
+   ],
+   [
+    "dispatch:qkv.vjp",
+    "t1",
+    861,
+    835,
+    888,
+    6
+   ],
+   [
+    "dispatch:qkv.vjp",
+    "t2",
+    481,
+    432,
+    536,
+    6
+   ],
+   [
+    "dispatch:qkv.vjp",
+    "t3",
+    329,
+    314,
+    345,
+    6
+   ],
+   [
+    "dispatch:rms",
+    "t1",
+    1051,
+    1019,
+    1084,
+    6
+   ],
+   [
+    "dispatch:rms",
+    "t2",
+    540,
+    512,
+    569,
+    6
+   ],
+   [
+    "dispatch:rms",
+    "t3",
+    352,
+    331,
+    374,
+    6
+   ],
+   [
+    "dispatch:rms.vjp",
+    "t1",
+    924,
+    865,
+    986,
+    6
+   ],
+   [
+    "dispatch:rms.vjp",
+    "t2",
+    495,
+    465,
+    526,
+    6
+   ],
+   [
+    "dispatch:rms.vjp",
+    "t3",
+    339,
+    321,
+    358,
+    6
+   ],
+   [
+    "dispatch:rope",
+    "t1",
+    856,
+    801,
+    914,
+    6
+   ],
+   [
+    "dispatch:rope",
+    "t2",
+    492,
+    427,
+    567,
+    6
+   ],
+   [
+    "dispatch:rope",
+    "t3",
+    337,
+    303,
+    375,
+    6
+   ],
+   [
+    "dispatch:rope.table",
+    "t1",
+    484,
+    381,
+    615,
+    6
+   ],
+   [
+    "dispatch:rope.table",
+    "t2",
+    346,
+    267,
+    449,
+    6
+   ],
+   [
+    "dispatch:rope.table",
+    "t3",
+    290,
+    235,
+    357,
+    6
+   ],
+   [
+    "dispatch:scan",
+    "t1",
+    729,
+    654,
+    813,
+    6
+   ],
+   [
+    "dispatch:scan",
+    "t2",
+    455,
+    436,
+    475,
+    6
+   ],
+   [
+    "dispatch:scan",
+    "t3",
+    321,
+    307,
+    337,
+    6
+   ],
+   [
+    "dispatch:scatter",
+    "t1",
+    948,
+    767,
+    1172,
+    6
+   ],
+   [
+    "dispatch:scatter",
+    "t2",
+    491,
+    380,
+    632,
+    6
+   ],
+   [
+    "dispatch:scatter",
+    "t3",
+    372,
+    319,
+    433,
+    6
+   ],
+   [
+    "dispatch:silu_mul.panels",
+    "t1",
+    1015,
+    982,
+    1049,
+    6
+   ],
+   [
+    "dispatch:silu_mul.panels",
+    "t2",
+    500,
+    473,
+    529,
+    6
+   ],
+   [
+    "dispatch:silu_mul.panels",
+    "t3",
+    338,
+    325,
+    352,
+    6
+   ],
+   [
+    "dispatch:swiglu.vjp.panels",
+    "t1",
+    1042,
+    1015,
+    1069,
+    6
+   ],
+   [
+    "dispatch:swiglu.vjp.panels",
+    "t2",
+    515,
+    489,
+    543,
+    6
+   ],
+   [
+    "dispatch:swiglu.vjp.panels",
+    "t3",
+    343,
+    333,
+    353,
+    6
+   ],
+   [
+    "dispatch:update",
+    "t1",
+    1032,
+    929,
+    1146,
+    6
+   ],
+   [
+    "dispatch:update",
+    "t2",
+    493,
+    448,
+    542,
+    6
+   ],
+   [
+    "dispatch:update",
+    "t3",
+    329,
+    304,
+    357,
+    6
+   ],
+   [
+    "dispatch:zero",
+    "t1",
+    1045,
+    947,
+    1153,
+    6
+   ],
+   [
+    "dispatch:zero",
+    "t2",
+    520,
+    462,
+    585,
+    6
+   ],
+   [
+    "dispatch:zero",
+    "t3",
+    343,
+    312,
+    377,
+    6
+   ],
+   [
+    "down.vjp",
+    "calls",
+    233,
+    211,
+    257,
+    6
+   ],
+   [
+    "gateup.fwd",
+    "calls",
+    278,
+    274,
+    282,
+    6
+   ],
+   [
+    "gateup.vjp",
+    "calls",
+    330,
+    309,
+    352,
+    6
+   ],
+   [
+    "gateup.vjp",
+    "pair",
+    301,
+    284,
+    318,
+    6
+   ],
+   [
+    "head.vjp",
+    "calls",
+    244,
+    234,
+    255,
+    6
+   ],
+   [
+    "o.vjp",
+    "calls",
+    272,
+    264,
+    280,
+    6
+   ],
+   [
+    "panels",
+    "plain",
+    257,
+    243,
+    271,
+    6
+   ],
+   [
+    "qkv.fwd",
+    "calls",
+    331,
+    322,
+    340,
+    6
+   ],
+   [
+    "qkv.vjp",
+    "calls",
+    342,
+    325,
+    359,
+    6
+   ],
+   [
+    "qkv.vjp",
+    "pair",
+    379,
+    357,
+    401,
+    6
+   ]
+  ],
+  "generation": 1,
+  "host": {
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+   "cpus": 4,
+   "machine": "x86_64",
+   "system": "Linux"
+  },
+  "shape": {
+   "batch": 8,
+   "contract": "bf16+reduce+attnbf16",
+   "d_ff": 704,
+   "d_model": 256,
+   "instances": {
+    "attention": 13,
+    "gemm": 13
+   },
+   "kv_heads": 2,
+   "n_heads": 4,
+   "n_layers": 6,
+   "recompute": 0,
+   "steps": 1,
+   "threads": 4,
+   "time": 512,
+   "vocab": 8192,
+   "workspace_bytes": 140509248
+  }
+ },
+ "sites": {
+  "L0.qkv.fwd": "group",
+  "L0.gateup.fwd": "group",
+  "L0.panels": "panels",
+  "L0.down.vjp": "pair",
+  "L0.gateup.vjp": "group",
+  "L0.o.vjp": "pair",
+  "L0.qkv.vjp": "group",
+  "L1.qkv.fwd": "group",
+  "L1.gateup.fwd": "group",
+  "L1.panels": "panels",
+  "L1.down.vjp": "pair",
+  "L1.gateup.vjp": "group",
+  "L1.o.vjp": "pair",
+  "L1.qkv.vjp": "group",
+  "L2.qkv.fwd": "group",
+  "L2.gateup.fwd": "group",
+  "L2.panels": "panels",
+  "L2.down.vjp": "pair",
+  "L2.gateup.vjp": "group",
+  "L2.o.vjp": "pair",
+  "L2.qkv.vjp": "group",
+  "L3.qkv.fwd": "group",
+  "L3.gateup.fwd": "group",
+  "L3.panels": "panels",
+  "L3.down.vjp": "pair",
+  "L3.gateup.vjp": "group",
+  "L3.o.vjp": "pair",
+  "L3.qkv.vjp": "group",
+  "L4.qkv.fwd": "group",
+  "L4.gateup.fwd": "group",
+  "L4.panels": "panels",
+  "L4.down.vjp": "pair",
+  "L4.gateup.vjp": "group",
+  "L4.o.vjp": "pair",
+  "L4.qkv.vjp": "group",
+  "L5.qkv.fwd": "group",
+  "L5.gateup.fwd": "group",
+  "L5.panels": "panels",
+  "L5.down.vjp": "pair",
+  "L5.gateup.vjp": "group",
+  "L5.o.vjp": "pair",
+  "L5.qkv.vjp": "group",
+  "head.vjp": "calls"
+ },
+ "dispatch_picks": {},
+ "dispatch_left_out": [],
+ "workspace_bytes": 140509248,
+ "pack_bytes": 46217,
+ "plan_bytes": 33457,
+ "pack_claims": 226,
+ "pack_phases": 148,
+ "pack_resources": 396,
+ "placed_transient_floats": 206872576,
+ "plan_s": 0.1,
+ "groups": [
+  [
+   0,
+   2097152,
+   1.0,
+   1
+  ],
+  [
+   2097152,
+   256,
+   1.0,
+   0
+  ],
+  [
+   2097408,
+   196608,
+   0.5,
+   1
+  ],
+  [
+   2294016,
+   256,
+   1.0,
+   0
+  ],
+  [
+   2294272,
+   540672,
+   0.5,
+   1
+  ],
+  [
+   2834944,
+   256,
+   1.0,
+   0
+  ],
+  [
+   2835200,
+   196608,
+   0.5,
+   1
+  ],
+  [
+   3031808,
+   256,
+   1.0,
+   0
+  ],
+  [
+   3032064,
+   540672,
+   0.5,
+   1
+  ],
+  [
+   3572736,
+   256,
+   1.0,
+   0
+  ],
+  [
+   3572992,
+   196608,
+   0.5,
+   1
+  ],
+  [
+   3769600,
+   256,
+   1.0,
+   0
+  ],
+  [
+   3769856,
+   540672,
+   0.5,
+   1
+  ],
+  [
+   4310528,
+   256,
+   1.0,
+   0
+  ],
+  [
+   4310784,
+   196608,
+   0.5,
+   1
+  ],
+  [
+   4507392,
+   256,
+   1.0,
+   0
+  ],
+  [
+   4507648,
+   540672,
+   0.5,
+   1
+  ],
+  [
+   5048320,
+   256,
+   1.0,
+   0
+  ],
+  [
+   5048576,
+   196608,
+   0.5,
+   1
+  ],
+  [
+   5245184,
+   256,
+   1.0,
+   0
+  ],
+  [
+   5245440,
+   540672,
+   0.5,
+   1
+  ],
+  [
+   5786112,
+   256,
+   1.0,
+   0
+  ],
+  [
+   5786368,
+   196608,
+   0.5,
+   1
+  ],
+  [
+   5982976,
+   256,
+   1.0,
+   0
+  ],
+  [
+   5983232,
+   540672,
+   0.5,
+   1
+  ],
+  [
+   6523904,
+   256,
+   1.0,
+   0
+  ],
+  [
+   6524160,
+   2097152,
+   1.0,
+   1
+  ]
+ ],
+ "train_wall_s": 11.4,
+ "train_s": 8.56,
+ "train_tok_s": 11958.4,
+ "step_ms_median": 340.5,
+ "step_ms_p10_p90": [
+  324.88,
+  346.2
+ ],
+ "steps": 25,
+ "tokens": 102400,
+ "final_loss_last200": 8.15944,
+ "curve": [
+  {
+   "step": 25,
+   "loss": 8.15944
+  }
+ ],
+ "dev_curve": [
+  {
+   "step": 0,
+   "train_s": 0.0,
+   "tokens": 0,
+   "bcir_docs": 4.21154,
+   "gpt_data": 3.6382,
+   "pooled": 3.90358,
+   "mean_of_sources": 3.92487
+  },
+  {
+   "step": 25,
+   "train_s": 8.56,
+   "tokens": 102400,
+   "bcir_docs": 3.63783,
+   "gpt_data": 3.20658,
+   "pooled": 3.40619,
+   "mean_of_sources": 3.4222
+  }
+ ],
+ "dev": {
+  "bcir_docs": 3.85031,
+  "gpt_data": 2.66986,
+  "pooled": 2.71391,
+  "mean_of_sources": 3.26009
+ },
+ "test": {
+  "bcir_docs": 3.39233,
+  "gpt_data": 3.14534,
+  "pooled": 3.17048,
+  "mean_of_sources": 3.26884
+ },
+ "peak_rss_mb": 2371.4
+}
