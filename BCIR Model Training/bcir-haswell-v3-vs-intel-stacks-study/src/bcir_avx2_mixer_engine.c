@@ -917,7 +917,10 @@ float *amix_weights_ptr(amix_model *m) {
     if (m) m->prepack_valid = 0; /* conservative: caller may mutate weights directly */
     return m ? m->weights : NULL;
 }
-float *amix_grads_ptr(amix_model *m) { return m ? m->grads : NULL; }
+float *amix_grads_ptr(amix_model *m) {
+    if (m) m->dw_sq_valid = 0; /* conservative: caller may mutate grads directly */
+    return m ? m->grads : NULL;
+}
 size_t amix_opt_state_bytes(const amix_model *m) {
     if (!m) return 0u;
     if (m->spec.use_f16c_adamw) {
