@@ -6,34 +6,35 @@
       "arch": "B0_GQA",
       "seed": 101,
       "steps": 120,
+      "mm_mode": 0,
       "n_params": 6450432,
       "ff": 688,
       "compile_s": 0.0,
-      "train_wall_s": 112.778,
-      "total_wall_s": 112.778,
-      "median_step_ms": 909.24,
-      "train_tok_s": 2179.1,
-      "final_loss": 6.91892,
+      "train_wall_s": 99.535,
+      "total_wall_s": 99.535,
+      "median_step_ms": 821.63,
+      "train_tok_s": 2469.1,
+      "final_loss": 6.92574,
       "max_gnorm": 3.9533,
       "eval": {
         "dev": {
-          "ce": 6.95085,
-          "acc": 0.02933,
-          "bpb": 3.08834
+          "ce": 6.95485,
+          "acc": 0.02896,
+          "bpb": 3.09011
         },
         "test_bcir": {
-          "ce": 6.99427,
-          "acc": 0.03204,
-          "bpb": 3.26225
+          "ce": 6.99779,
+          "acc": 0.0321,
+          "bpb": 3.26389
         },
         "test_gpt": {
-          "ce": 6.84191,
-          "acc": 0.03757,
-          "bpb": 2.75841
+          "ce": 6.84452,
+          "acc": 0.0376,
+          "bpb": 2.75947
         }
       },
-      "peak_rss_mib": 416.92,
-      "anon_hugepages_mib": 378.0,
+      "peak_rss_mib": 458.94,
+      "anon_hugepages_mib": 420.0,
       "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/l1/L1_BCIR_v3_B0_GQA_st120_s101.amixckpt"
     },
     {
@@ -42,34 +43,35 @@
       "arch": "WG11_gNorm_t1",
       "seed": 101,
       "steps": 120,
+      "mm_mode": 0,
       "n_params": 6441216,
       "ff": 640,
       "compile_s": 0.0,
-      "train_wall_s": 108.131,
-      "total_wall_s": 108.131,
-      "median_step_ms": 876.09,
-      "train_tok_s": 2272.8,
-      "final_loss": 6.48134,
-      "max_gnorm": 829.6807,
+      "train_wall_s": 102.093,
+      "total_wall_s": 102.093,
+      "median_step_ms": 813.38,
+      "train_tok_s": 2407.2,
+      "final_loss": 6.4634,
+      "max_gnorm": 554.6211,
       "eval": {
         "dev": {
-          "ce": 6.48925,
-          "acc": 0.04843,
-          "bpb": 2.88324
+          "ce": 6.48524,
+          "acc": 0.04901,
+          "bpb": 2.88146
         },
         "test_bcir": {
-          "ce": 6.59826,
-          "acc": 0.04907,
-          "bpb": 3.07754
+          "ce": 6.59472,
+          "acc": 0.05048,
+          "bpb": 3.0759
         },
         "test_gpt": {
-          "ce": 6.33779,
-          "acc": 0.06674,
-          "bpb": 2.55517
+          "ce": 6.3314,
+          "acc": 0.06763,
+          "bpb": 2.55259
         }
       },
-      "peak_rss_mib": 430.78,
-      "anon_hugepages_mib": 392.0,
+      "peak_rss_mib": 470.61,
+      "anon_hugepages_mib": 432.0,
       "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/l1/L1_BCIR_v3_WG11_gNorm_t1_st120_s101.amixckpt"
     },
     {
@@ -78,34 +80,35 @@
       "arch": "MWMG_Hybrid",
       "seed": 101,
       "steps": 120,
+      "mm_mode": 0,
       "n_params": 6441188,
       "ff": 624,
       "compile_s": 0.0,
-      "train_wall_s": 121.397,
-      "total_wall_s": 121.397,
-      "median_step_ms": 966.8,
-      "train_tok_s": 2024.4,
-      "final_loss": 7.02538,
+      "train_wall_s": 107.703,
+      "total_wall_s": 107.703,
+      "median_step_ms": 890.03,
+      "train_tok_s": 2281.8,
+      "final_loss": 7.02534,
       "max_gnorm": 2.882,
       "eval": {
         "dev": {
-          "ce": 7.0075,
+          "ce": 7.0076,
           "acc": 0.0257,
-          "bpb": 3.11351
+          "bpb": 3.11355
         },
         "test_bcir": {
-          "ce": 6.99633,
+          "ce": 6.99645,
           "acc": 0.02777,
-          "bpb": 3.26321
+          "bpb": 3.26327
         },
         "test_gpt": {
-          "ce": 6.86424,
+          "ce": 6.86429,
           "acc": 0.02969,
-          "bpb": 2.76742
+          "bpb": 2.76744
         }
       },
-      "peak_rss_mib": 445.43,
-      "anon_hugepages_mib": 406.0,
+      "peak_rss_mib": 487.32,
+      "anon_hugepages_mib": 448.0,
       "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/l1/L1_BCIR_v3_MWMG_Hybrid_st120_s101.amixckpt"
     },
     {
@@ -114,34 +117,35 @@
       "arch": "Triad_GW_UniSLM",
       "seed": 101,
       "steps": 120,
+      "mm_mode": 0,
       "n_params": 6479768,
       "ff": 624,
       "compile_s": 0.0,
-      "train_wall_s": 112.453,
-      "total_wall_s": 112.453,
-      "median_step_ms": 928.73,
-      "train_tok_s": 2185.4,
-      "final_loss": 7.06345,
+      "train_wall_s": 107.82,
+      "total_wall_s": 107.82,
+      "median_step_ms": 886.16,
+      "train_tok_s": 2279.3,
+      "final_loss": 7.05615,
       "max_gnorm": 5.2748,
       "eval": {
         "dev": {
-          "ce": 7.00922,
-          "acc": 0.02097,
-          "bpb": 3.11427
+          "ce": 7.01083,
+          "acc": 0.02124,
+          "bpb": 3.11499
         },
         "test_bcir": {
-          "ce": 7.06583,
-          "acc": 0.01941,
-          "bpb": 3.29563
+          "ce": 7.06613,
+          "acc": 0.02014,
+          "bpb": 3.29577
         },
         "test_gpt": {
-          "ce": 6.91562,
-          "acc": 0.03345,
-          "bpb": 2.78813
+          "ce": 6.91516,
+          "acc": 0.03381,
+          "bpb": 2.78794
         }
       },
-      "peak_rss_mib": 460.15,
-      "anon_hugepages_mib": 416.0,
+      "peak_rss_mib": 500.24,
+      "anon_hugepages_mib": 456.0,
       "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/l1/L1_BCIR_v3_Triad_GW_UniSLM_st120_s101.amixckpt"
     }
   ]

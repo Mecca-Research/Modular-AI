@@ -10,13 +10,13 @@
     },
     {
       "relpath": "FULL_MODEL_RUNS.md",
-      "bytes": 13896,
-      "sha256": "a0656912b235597f06978f203883396c645eb3e17a2738f034a05c3c569a1e71"
+      "bytes": 13901,
+      "sha256": "87791582de92653fc8a18f03108c3740fafe936f12c4e45709e211b1398f2f15"
     },
     {
       "relpath": "README.md",
-      "bytes": 5753,
-      "sha256": "57166b14070103921d086118c4b66b8abcebfef49708959ce1a5a2693b1a2299"
+      "bytes": 5953,
+      "sha256": "70714969f1f83ba94bd51d2c406ffd95e99dd509398db5dfe2627650aea41177"
     },
     {
       "relpath": "figures/fig1_track3_roofline_v2_vs_v3.png",
@@ -30,33 +30,33 @@
     },
     {
       "relpath": "figures/fig3_track1_training_v3_vs_jax.png",
-      "bytes": 313189,
-      "sha256": "6b9999f4e89e7d1abfe91444b72b02021e38a7bd2ef2c427d37c2fea84c934ae"
+      "bytes": 315366,
+      "sha256": "0de806c9b883bc71503d0a9da8c6c8902f7b0b5fce0d5b3dfbd194be54cec247"
     },
     {
       "relpath": "figures/fig4_haswell_v3_ablation_systems.png",
-      "bytes": 288524,
-      "sha256": "7b438b41fb79c99077ef630d4655fdaa15a24cee0704fe1e224e1e4767537272"
+      "bytes": 293798,
+      "sha256": "e658474cd2390c25d9e0370c27006953c62e2f9e6be2da27ecf6ec475666d702"
     },
     {
       "relpath": "results/stage0_bcir_v3_vs_jax_parity.json",
-      "bytes": 2396,
-      "sha256": "21928faf60f4034620b60430d188d470214b87c201ca4a1685aa771932bf6929"
+      "bytes": 2398,
+      "sha256": "1301f360c08df3d993e6698546144fb3442c0ae8e1764da5c547b2cd67cfaee1"
     },
     {
       "relpath": "results/track1a_bcir_v3_vs_jax_speed.json",
-      "bytes": 13596,
-      "sha256": "8cb3fae41a9c1f87dd9b889b10678be2a83fd673365f176c1e7bd29300b76d29"
+      "bytes": 13598,
+      "sha256": "47593ae29dc5af4028f93eee3a08f58db31c52c804de595e2c5502fbe61b1ed8"
     },
     {
       "relpath": "results/track1b_l1_bcir_v3.json",
-      "bytes": 4079,
-      "sha256": "19b524c1f42d0b80d070b6e785a9659fd4593cf44a0450777fbca50b436b75d9"
+      "bytes": 4151,
+      "sha256": "55abfda594c172ebaad0206bfb2807e6a123899a0710835266bcf127abf4dddb"
     },
     {
       "relpath": "results/track1c_r0_bcir_v3.json",
-      "bytes": 4433,
-      "sha256": "692fc626e4985fe422cba2ba2cda89e31d265ab0d1d7249cf1213f2e89490780"
+      "bytes": 4506,
+      "sha256": "ac1e09385edb8bcf83a759c7c1d371a9bafe743a49005e16d9fcfefc4d2256b2"
     },
     {
       "relpath": "results/track2_zero_python_4k_decode_v3.json",
@@ -71,17 +71,17 @@
     {
       "relpath": "src/amix_py.py",
       "bytes": 17401,
-      "sha256": "5e8ba37074956d2ed6b3fd9f01fba7169a592ca334904d0db9539445714b5bc6"
+      "sha256": "ae3234fdfa1ec5cf6ac60a3be43ba74420378a45b97db04c29fc579e4d2eb596"
     },
     {
       "relpath": "src/archive_haswell_v3_to_modular_ai.py",
-      "bytes": 28967,
-      "sha256": "e9b4781e5ae0f671c5679bc77bb34464fe077aecec6bd95f778761066f6a03de"
+      "bytes": 29810,
+      "sha256": "3414aa5f4e7cd29ad6978b097e22dca89f9bb9dbeb5088ab2db34d377d28960d"
     },
     {
       "relpath": "src/bcir_avx2_mixer_engine.c",
-      "bytes": 120621,
-      "sha256": "77081936dff8104dbff115ce4b8c469a4f26ee5d6863d6cec82a126e1925e331"
+      "bytes": 120755,
+      "sha256": "a2a12a2cf937417739b6c7f1e7b3905435aee79b57385c05e0e8a4851b965ab5"
     },
     {
       "relpath": "src/bcir_avx2_mixer_engine.h",
@@ -105,8 +105,8 @@
     },
     {
       "relpath": "src/make_figures_v3.py",
-      "bytes": 25881,
-      "sha256": "990c740ebec575c0a9d6f3605ef37fcad03a915deddda0597d0a498074a818a9"
+      "bytes": 26490,
+      "sha256": "f3a83aae64bfea2f5c1a0bf41fe946a87cef7518aceff78853084e26a9431fbe"
     },
     {
       "relpath": "src/run_track2_zero_python.py",
@@ -115,8 +115,8 @@
     },
     {
       "relpath": "src/stage1_bcir_vs_jax_train.py",
-      "bytes": 32081,
-      "sha256": "1c396bde0f31a1fd8bba06752492801d012ea2e8f096b56c7bcb71eee4c1b507"
+      "bytes": 32149,
+      "sha256": "7a7510dfc87ca5d9e98a3136187d91a27d3ce10d55c0212eb0aad8f25947bc58"
     }
   ]
 }

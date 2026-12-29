@@ -277,7 +277,7 @@ def _exec_worker(args: dict) -> dict:
     if mode == "1a_bcir":
         name = args["arch"]
         mixers, V, D, H, HKV, FF, B, T = args["mixers"], args["V"], args["D"], args["H"], args["HKV"], args["FF"], args["B"], args["T"]
-        fd, fg, threads, mm_mode = args["feat_dim"], args["feat_gate"], args["threads"], args.get("mm_mode", 1)
+        fd, fg, threads, mm_mode = args["feat_dim"], args["feat_gate"], args["threads"], args.get("mm_mode", 0)
         ab_tag = args.get("ablation", "full_v3")
         rng = np.random.default_rng(7)
         tk = rng.integers(0, V, size=(B, T), dtype=np.uint32)
@@ -399,6 +399,7 @@ def _exec_worker(args: dict) -> dict:
             huge_mib = anon_hugepages_mib()
         rec = {
             "track": "L1", "engine": "BCIR_AVX2_V3", "arch": name, "seed": seed, "steps": steps,
+            "mm_mode": int(sp.mm_mode),
             "n_params": n_p, "ff": FF, "compile_s": 0.0, "train_wall_s": round(wall_s, 3),
             "total_wall_s": round(wall_s, 3), "median_step_ms": round(float(np.median(sms)), 2),
             "train_tok_s": round((steps * B * T) / wall_s, 1),
@@ -459,7 +460,7 @@ def _exec_worker(args: dict) -> dict:
             ev["kv1_T256"] = {"ce": round(r["ce"], 5), "acc": round(r["acc"], 5)}
         rec = {
             "track": "R0", "engine": "BCIR_AVX2_V3", "arch": name, "sched": sched, "seed": seed,
-            "steps": steps, "n_params": n_p, "ff": FF, "compile_s": 0.0,
+            "steps": steps, "mm_mode": int(sp.mm_mode), "n_params": n_p, "ff": FF, "compile_s": 0.0,
             "train_wall_s": round(wall_s, 3), "total_wall_s": round(wall_s, 3),
             "median_step_ms": round(float(np.median(sms)), 2),
             "train_tok_s": round((steps * B * T) / wall_s, 1),

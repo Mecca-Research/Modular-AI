@@ -335,9 +335,10 @@ def make_fig3(t1a_v3, t1a_v2, t1b_v3, t1b_v2, t1c_v3, t1c_v2):
         ax.text(x[i], max(rss_b[i], rss_j[i]) + 70, f"{rat:.1f}×", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#333333")
     ax.set_xticks(x)
     ax.set_xticklabels([lbl for _, _, lbl in cfgs], fontsize=7.6)
+    rss_rats = [rss_j[i] / rss_b[i] for i in range(len(cfgs))]
     ax.set_ylabel("Isolated Process Peak RSS (MiB, lower is better)")
     ax.set_ylim(0, 4450)
-    ax.set_title("B. Training Peak RSS Savings (2.07×–4.09× Lower)")
+    ax.set_title(f"B. Training Peak RSS Savings ({min(rss_rats):.2f}×–{max(rss_rats):.2f}× Lower)")
     ax.legend(loc="upper left", fontsize=7.5)
 
     # Panel C: Track 1B (L1 120-step) & Track 1C (R0 2600/900-step) Total Wall-Clock
@@ -453,13 +454,22 @@ def make_fig4(t2_v3, t1a_v3, t3_v3):
     ax.set_xticks(xt)
     ax.set_xticklabels(tlabels, fontsize=8.0)
     ax.set_ylabel("Steady-State Training Throughput (tok/s)")
-    ax.set_ylim(0, 3400)
+    ax.set_ylim(0, 3680)
     ax.set_title("B. Track 1 B0_GQA Training Ablation (labels show init_s)")
     ax.legend(loc="upper left", fontsize=7.8)
+    l1_full = t1_base["L1_B8_T256_V4096"]
+    l1_nop  = t1_ab[("L1_B8_T256_V4096", "no_prepack")]
+    pr_full = t1_base["PR869_B8_T512_V8192"]
+    pr_nothp = t1_ab[("PR869_B8_T512_V8192", "no_thp")]
+    l1_pre_pct = 100.0 * (l1_full["tok_s"] / l1_nop["tok_s"] - 1.0)
+    pr_thp_pct = 100.0 * (pr_full["tok_s"] / pr_nothp["tok_s"] - 1.0)
     ax.text(
         0.98, 0.96,
-        "Honest Systems Finding:\n• KERN_20 Prepack: +8.1% L1 steady (2116→2287 tok/s)\n• 1.15 GiB PR869 THP triggers ~7s kernel compaction\n  at init (1.40s w/o THP vs 8.67s w/ THP)",
-        transform=ax.transAxes, ha="right", va="top", fontsize=7.3,
+        f"mm_mode=0 Ablation (KERN_20 active):\n"
+        f"• L1 Prepack: {l1_pre_pct:+.1f}% ({l1_nop['tok_s']:.0f}→{l1_full['tok_s']:.0f} tok/s)\n"
+        f"• PR869 THP: {pr_thp_pct:+.1f}% steady ({pr_nothp['tok_s']:.0f}→{pr_full['tok_s']:.0f}),\n"
+        f"  init {pr_nothp['cold_compile_s']:.2f}s→{pr_full['cold_compile_s']:.2f}s (amortized ~22 steps)",
+        transform=ax.transAxes, ha="right", va="top", fontsize=7.2,
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#FFF8EE", edgecolor=C_MKL, alpha=0.94),
     )
 

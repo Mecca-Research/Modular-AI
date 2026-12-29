@@ -1968,17 +1968,18 @@ amix_decode_state *amix_serve_open_ckpt(const char *ckpt_path, uint32_t max_ctx,
             dec_mat_pack(&ds->arena, weight_mode, qkv_r, D, tmp, 1, &dl->wqkv);
             float *tr_buf = (float *)malloc(H * S * S * sizeof(float));
             float *u_buf  = (float *)malloc(H * S * dh * sizeof(float));
-            float qn_buf[AMIX_MAX_HEAD_DIM], p0_buf[AMIX_MAX_HEAD_DIM];
+            float *qn_buf = (float *)malloc(H * sizeof(float));
+            float *p0_buf = (float *)malloc(H * sizeof(float));
             float *br_dst = (float *)amix_arena_alloc(&ds->arena, H * sizeof(float));
             float *on_dst = (float *)amix_arena_alloc(&ds->arena, dh * sizeof(float));
-            if (!tr_buf || !u_buf ||
+            if (!tr_buf || !u_buf || !qn_buf || !p0_buf ||
                 fread(tr_buf, sizeof(float), H * S * S, fp) != H * S * S ||
                 fread(u_buf, sizeof(float), H * S * dh, fp) != H * S * dh ||
                 fread(qn_buf, sizeof(float), H, fp) != H ||
                 fread(p0_buf, sizeof(float), H, fp) != H ||
                 fread(br_dst, sizeof(float), H, fp) != H ||
                 fread(on_dst, sizeof(float), dh, fp) != dh) {
-                free(tr_buf); free(u_buf); goto fail;
+                free(tr_buf); free(u_buf); free(qn_buf); free(p0_buf); goto fail;
             }
             dl->mpk_br = br_dst;
             dl->o_norm = on_dst;
@@ -1991,7 +1992,7 @@ amix_decode_state *amix_serve_open_ckpt(const char *ckpt_path, uint32_t max_ctx,
             dl->mpk_P     = (double *)amix_arena_alloc(&ds->arena, H * S * sizeof(double));
             ds->kv_state_bytes += H * (S * dh + 2u * S) * sizeof(double);
             dec_init_mpk_precomp(dl, H, S, dh, tr_buf, u_buf, qn_buf, p0_buf);
-            free(tr_buf); free(u_buf);
+            free(tr_buf); free(u_buf); free(qn_buf); free(p0_buf);
         } else {
             if (fread(tmp, sizeof(float), R * D, fp) != R * D) goto fail;
             dec_mat_pack(&ds->arena, weight_mode, R, D, tmp, 1, &dl->wz);

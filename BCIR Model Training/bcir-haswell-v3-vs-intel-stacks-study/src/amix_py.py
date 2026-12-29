@@ -220,7 +220,7 @@ def make_spec(
     tied: int = 0,
     feat_gate: float = 0.0,
     mup_d_base: int = 128,
-    mm_mode: int = 1,
+    mm_mode: int = 0,
     use_f16c_adamw: int = 0,
     threads: int = 2,
     seed: int = 101,
