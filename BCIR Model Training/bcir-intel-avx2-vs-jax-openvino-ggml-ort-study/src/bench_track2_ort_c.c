@@ -257,6 +257,8 @@ int main(int argc, char **argv) {
     }
     double total_4k_ms = now_ms() - t_all0;
     double mean_4k_tok_s = 4096.0 / (total_4k_ms * 1e-3);
+    /* Capture single-model serving Peak RSS before validation session allocations */
+    double rss = peak_rss_mib();
     kv_release(&kv);
 
     /* 4. 1T vs 2T bit determinism check on prompt=64 */
@@ -281,7 +283,6 @@ int main(int argc, char **argv) {
     g_ort->ReleaseSession(s1);
     g_ort->ReleaseSession(s2);
 
-    double rss = peak_rss_mib();
     double kv_mib = (double)((size_t)L_LAYERS * 2u * HKV_HEAD * MAX_CTX * DH_DIM * sizeof(float)) / (1024.0 * 1024.0);
     fprintf(stderr,
             "[ORT C API v%s CPU_EP %dT] init=%.1fms TTFT64=%.2fms | 4K_mean=%.1f tok/s (%.2fs) | "

@@ -6,17 +6,17 @@
     {
       "path": "ARCHITECTURES.md",
       "bytes": 3683,
-      "sha256": "aeff7c3b11b4a8bbcdf23373143101cd515881c31965e73c1cf83280cec3847c"
+      "sha256": "87d9d55e42cfb8f6be475aa1ae46eeea9f1d0f630ff9c8df7fb1dece50431ed2"
     },
     {
       "path": "FULL_MODEL_RUNS.md",
-      "bytes": 11676,
-      "sha256": "be7dfc376dd97311594d76031addea5dbcfb175f01b7decf7e91df87d4c9b41f"
+      "bytes": 11667,
+      "sha256": "3b598c6a1f51013e2560fdd121dca44881130e934dbed932fed051b15b4a3dd5"
     },
     {
       "path": "README.md",
-      "bytes": 6580,
-      "sha256": "f46106872e44001f2b27ce90b48e58b04f003e66b5a565175fbec23f852744ef"
+      "bytes": 6831,
+      "sha256": "f4bc7cafb055f3b1a2263244c798e8709f3fdbc771a28c5ba71f6befde07e155"
     },
     {
       "path": "figures/fig1_track3_kernel_roofline.png",
@@ -35,13 +35,13 @@
     },
     {
       "path": "figures/fig4_track2_zero_python_4k_decode.png",
-      "bytes": 433327,
-      "sha256": "2447cc45082648a7e001f00c4d161282b376ed9a4e4166b9303197e0680f3bdf"
+      "bytes": 436917,
+      "sha256": "a2d154345cb81ff282bafea51802cad11fabd4da2b3d1ea7768e0b37773eacac"
     },
     {
       "path": "figures/fig5_intel_scorecard_rss_determinism.png",
-      "bytes": 315815,
-      "sha256": "d03ff3ae1be2b65553eaa3ff99fa3bad5bbb3b534431d037a00bafd48552e731"
+      "bytes": 331049,
+      "sha256": "23110830599a36f87d5eeace09c95a07897317066a5c478d379cb9a37013f151"
     },
     {
       "path": "results/stage0_bcir_vs_jax_parity.json",
@@ -65,8 +65,8 @@
     },
     {
       "path": "results/track2_zero_python_4k_decode.json",
-      "bytes": 12832,
-      "sha256": "ca5ea1fdd3b384cbca61c63e821325d7738b22b540f8df2cf0a2051daad656a4"
+      "bytes": 12818,
+      "sha256": "ec0cb86dcd9bab3aad240a83ce179414cb059fe383d17d0b85039013eb8407a6"
     },
     {
       "path": "results/track3_kernels_pr872_baseline.json",
@@ -95,23 +95,23 @@
     },
     {
       "path": "src/bench_track2_bcir_c.c",
-      "bytes": 10227,
-      "sha256": "4c14157b02bf998d577da7525622f4493349a027e9654388b7b2b5fc21ae13df"
+      "bytes": 9871,
+      "sha256": "f63e1eab9ef7ce7e413eae414f713530a8e87e042e78b220e39f4b7e3a0c703c"
     },
     {
       "path": "src/bench_track2_ggml_cpp.cpp",
-      "bytes": 15964,
-      "sha256": "4f2533057902486395b1f19546c9ea21dbe3b47cef9232b9bebeaf5a94dd04d7"
+      "bytes": 16042,
+      "sha256": "aca7035d8fd54531b9fae77e9f6bbe3e5d9a83633fdfaef4dd4cdd97349d08e0"
     },
     {
       "path": "src/bench_track2_openvino_cpp.cpp",
-      "bytes": 11841,
-      "sha256": "28e306c61e23e1ce2c8dc1763844900386505907bffe475a69cbda4b35cfb180"
+      "bytes": 12258,
+      "sha256": "1c777f4dfa0baf53fcd8785f05f0d528e402a576fe1c269eab75ce587fd76768"
     },
     {
       "path": "src/bench_track2_ort_c.c",
-      "bytes": 13137,
-      "sha256": "514bd172a5e900f13852e2158d02c8f93c5fbb7c9e5088d0fabdcb0b6a4a617e"
+      "bytes": 13223,
+      "sha256": "c35ff6a0c3773788682d5b2730016a47c562761eb5d1fd8f0a05ee438d573872"
     },
     {
       "path": "src/bench_track3_kernels_c.cpp",
@@ -120,8 +120,8 @@
     },
     {
       "path": "src/export_b0_gqa_for_track2.py",
-      "bytes": 14537,
-      "sha256": "2ce0bfd6547bde06893a7d547461d75672a475c2a3142bc3f321e8be0e6e9a2e"
+      "bytes": 14850,
+      "sha256": "215129a396e5e7802e78a88d27e1e3f0b52e1e58d786761bfb34559ac1e21688"
     },
     {
       "path": "src/export_b0_gqa_ov_sdpa.py",
@@ -135,18 +135,18 @@
     },
     {
       "path": "src/make_figures_intel.py",
-      "bytes": 26191,
-      "sha256": "088135c5674f7bf8eaab2154a12c03d92860ef18b41dfe357c5030951277ae1a"
+      "bytes": 26622,
+      "sha256": "3e01064b8a5895231c036a42cb014b4377c6d56741344451072f290b10913682"
     },
     {
       "path": "src/run_track2_zero_python.py",
-      "bytes": 7630,
-      "sha256": "26603995799fd1f8382d815506740cb72602f11ac0416584ad1cd8fb4158acba"
+      "bytes": 8741,
+      "sha256": "e299051b23429e33f792e7ff8d4ccf8b523acc1181eac5a0fda8ddf8148da460"
     },
     {
       "path": "src/stage1_bcir_vs_jax_train.py",
-      "bytes": 38457,
-      "sha256": "cce533e2317d68abc6ea57abdeae9829ce3e03faa0836ade73621aafd7ecedf6"
+      "bytes": 38854,
+      "sha256": "fccd349fbdeee51997ddc9e9016a73ea686a16b2df6c2a9c3a5848aede4abf96"
     }
   ]
 }

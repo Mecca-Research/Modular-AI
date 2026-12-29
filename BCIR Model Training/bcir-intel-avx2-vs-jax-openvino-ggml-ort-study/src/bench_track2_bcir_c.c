@@ -89,7 +89,13 @@ int main(int argc, char **argv) {
     int lrc = amix_load_checkpoint(m, ckpt_path);
     if (lrc != 0) { fprintf(stderr, "amix_load_checkpoint rc=%d\n", lrc); return 4; }
 
-    if (sp.feat_dim > 0u && feats_path != NULL) {
+    float *vf_buf = NULL;
+    if (sp.feat_dim > 0u) {
+        if (feats_path == NULL) {
+            fprintf(stderr, "Error: checkpoint %s has feat_dim=%u but no vocab_feats path was provided\n",
+                    ckpt_path, sp.feat_dim);
+            return 5;
+        }
         FILE *ff = fopen(feats_path, "rb");
         if (!ff) { perror("fopen feats"); return 5; }
         /* Handle either raw float32 or .npy header */
@@ -102,11 +108,10 @@ int main(int argc, char **argv) {
             fseek(ff, 0L, SEEK_SET);
         }
         size_t vf_n = (size_t)sp.vocab * (size_t)sp.feat_dim;
-        float *vf = (float *)malloc(vf_n * sizeof(float));
-        if (fread(vf, sizeof(float), vf_n, ff) != vf_n) { perror("fread feats"); return 6; }
+        vf_buf = (float *)malloc(vf_n * sizeof(float));
+        if (!vf_buf || fread(vf_buf, sizeof(float), vf_n, ff) != vf_n) { perror("fread feats"); return 6; }
         fclose(ff);
-        amix_set_vocab_feats(m, vf);
-        free(vf);
+        amix_set_vocab_feats(m, vf_buf);
     }
 
     amix_decode_state *ds = amix_decode_create(m, 4096u, use_f16c);
@@ -169,28 +174,19 @@ int main(int argc, char **argv) {
     double mean_4k_tok_s = 4096.0 / (total_4k_ms * 1e-3);
     double kv_mib = (double)amix_decode_kv_state_bytes(ds) / (1024.0 * 1024.0);
 
+    /* Capture single-model serving Peak RSS before validation allocations */
+    double rss = peak_rss_mib();
+    amix_decode_destroy(ds); ds = NULL;
+    amix_destroy(m); m = NULL;
+
     /* 4. 1T vs 2T bit determinism check on prompt=64 */
     amix_spec sp1 = sp, sp2 = sp;
     sp1.threads = 1u; sp2.threads = 2u;
     amix_model *m1 = amix_create(&sp1); amix_load_checkpoint(m1, ckpt_path);
     amix_model *m2 = amix_create(&sp2); amix_load_checkpoint(m2, ckpt_path);
-    if (sp.feat_dim > 0u && feats_path != NULL) {
-        /* reuse m->vocab_feats? just reload cleanly */
-        FILE *ff = fopen(feats_path, "rb");
-        char hdr[16];
-        size_t nr = fread(hdr, 1, 10, ff);
-        if (nr == 10 && (unsigned char)hdr[0] == 0x93 && memcmp(hdr + 1, "NUMPY", 5) == 0) {
-            uint16_t hlen = (uint16_t)((unsigned char)hdr[8] | ((unsigned char)hdr[9] << 8));
-            fseek(ff, 10L + (long)hlen, SEEK_SET);
-        } else fseek(ff, 0L, SEEK_SET);
-        size_t vf_n = (size_t)sp.vocab * (size_t)sp.feat_dim;
-        float *vf = (float *)malloc(vf_n * sizeof(float));
-        if (fread(vf, sizeof(float), vf_n, ff) == vf_n) {
-            amix_set_vocab_feats(m1, vf);
-            amix_set_vocab_feats(m2, vf);
-        }
-        fclose(ff);
-        free(vf);
+    if (vf_buf != NULL) {
+        amix_set_vocab_feats(m1, vf_buf);
+        amix_set_vocab_feats(m2, vf_buf);
     }
     amix_decode_state *ds1 = amix_decode_create(m1, 256u, use_f16c);
     amix_decode_state *ds2 = amix_decode_create(m2, 256u, use_f16c);
@@ -210,8 +206,8 @@ int main(int argc, char **argv) {
     amix_decode_destroy(ds1); amix_decode_destroy(ds2);
     amix_destroy(m1); amix_destroy(m2);
     free(lg1); free(lg2);
+    free(vf_buf);
 
-    double rss = peak_rss_mib();
     fprintf(stderr,
             "[BCIR C11 %-24s %s %uT] init=%.1fms TTFT64=%.2fms | 4K_mean=%.1f tok/s (%.2fs) | "
             "at64=%.1f at256=%.1f at1024=%.1f at2048=%.1f at4096=%.1f tok/s | KV=%.2fMiB RSS=%.1fMiB | 1T==2T_diffs=%zu\n",
@@ -248,8 +244,6 @@ int main(int argc, char **argv) {
             kv_mib, rss, bit_diffs_1t_2t);
     fclose(fp);
 
-    amix_decode_destroy(ds);
-    amix_destroy(m);
     free(logits);
     free(prefill_logits);
     return 0;

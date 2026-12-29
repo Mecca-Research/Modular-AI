@@ -322,7 +322,10 @@ int main(int argc, char **argv) {
     total_4k_ms = now_ms() - t_all0;
     double mean_4k_tok_s = 4096.0 / (total_4k_ms * 1e-3);
 
-    /* 4. 1T vs 2T bit determinism check at T=256 */
+    /* Capture single-model serving Peak RSS before determinism check */
+    double rss = peak_rss_mib();
+
+    /* 4. 1T vs 2T bit determinism check on prompt=64 */
     std::vector<float> lg_1t(m.cfg.V), lg_2t(m.cfg.V);
     m.reset_kv();
     m.forward(prompt.data(), 64, 0, 1, scratch, lg_1t.data());
@@ -336,7 +339,6 @@ int main(int argc, char **argv) {
         if (a != b) ++bit_diffs_1t_2t;
     }
 
-    double rss = peak_rss_mib();
     double kv_mib = (double)m.kv_bytes / (1024.0 * 1024.0);
     fprintf(stderr,
             "[ggml v1.2.0 %s %dT] init=%.1fms TTFT64=%.2fms | 4K_mean=%.1f tok/s (%.2fs) | "

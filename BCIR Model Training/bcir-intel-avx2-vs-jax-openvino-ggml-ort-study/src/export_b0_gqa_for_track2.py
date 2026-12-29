@@ -16,11 +16,17 @@ import numpy as np
 import onnx
 from onnx import TensorProto, helper, numpy_helper
 
-CKPT_PATH = Path(
+_CKPT_MOD_AI = Path(
     "/home/antigravity/Mecca-Research/Modular-AI/BCIR Model Training/"
     "checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/"
     "L1_BCIR_B0_GQA_s101.amixckpt"
 )
+_CKPT_SCRATCH = Path(
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
+    "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/avx2_mixer_vs_pytorch_work/checkpoints/l1/"
+    "L1_BCIR_B0_GQA_s101.amixckpt"
+)
+CKPT_PATH = _CKPT_MOD_AI if _CKPT_MOD_AI.exists() else _CKPT_SCRATCH
 OUT_DIR = Path(__file__).resolve().parent.parent / "build"
 
 

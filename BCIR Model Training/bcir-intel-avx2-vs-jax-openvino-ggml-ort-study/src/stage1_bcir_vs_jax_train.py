@@ -200,7 +200,6 @@ def run_worker_subprocess(worker_args: dict, x64: bool = True, threads: int = 2)
 def _exec_worker(args: dict) -> dict:
     mode = args["mode"]
     lib = load_lib(LIB_PATH)
-    feats_l1 = np.load(UC8B_FEATS_PATH).astype(np.float32) if UC8B_FEATS_PATH.exists() else None
 
     if mode == "parity_one":
         import jax
@@ -371,7 +370,18 @@ def _exec_worker(args: dict) -> dict:
         }
         tr_tk, tr_tg = load_u16_shard(DATA_BASE / "corpus/train.bin", steps * B, T, seed * 1009, stride_eval=False)
         lrs = cosine_lrs(steps, peak_lr=2.5e-3, warmup=20, min_ratio=0.1)
-        vf = feats_l1 if fd > 0 else None
+        if fd > 0:
+            if not UC8B_FEATS_PATH.exists():
+                raise FileNotFoundError(
+                    f"Required UC-8b vocabulary features file missing for {name} (feat_dim={fd}): {UC8B_FEATS_PATH}"
+                )
+            vf = np.load(UC8B_FEATS_PATH).astype(np.float32)
+            if vf.shape != (V, fd):
+                raise ValueError(
+                    f"UC-8b vocabulary features shape mismatch for {name}: expected {(V, fd)}, got {vf.shape}"
+                )
+        else:
+            vf = None
 
         sp = make_spec(mixers=mixers, vocab=V, width=D, heads=H, kvheads=HKV, ff=FF, batch=B, time=T,
                        feat_dim=fd, feat_gate=fg, threads=threads, seed=seed, mup_d_base=128)

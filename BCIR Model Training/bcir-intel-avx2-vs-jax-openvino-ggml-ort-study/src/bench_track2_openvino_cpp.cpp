@@ -221,6 +221,9 @@ int main(int argc, char **argv) {
     double total_4k_ms = now_ms() - t_all0;
     double mean_4k_tok_s = 4096.0 / (total_4k_ms * 1e-3);
 
+    /* Capture single-model serving Peak RSS before determinism allocations */
+    double rss = peak_rss_mib();
+
     /* 4. 1T vs 2T bit determinism check on prompt=64 */
     double dummy_c = 0.0;
     bool hb1 = false, hb2 = false;
@@ -241,12 +244,18 @@ int main(int argc, char **argv) {
         if (a != b) ++bit_diffs_1t_2t;
     }
 
-    double rss = peak_rss_mib();
+    const char *eng_name = !has_beam
+        ? "openvino_2026.5.1_cpp_f32"
+        : (kv_f16 ? "openvino_2026.5.1_cpp_stateful_sdpa_f16kv" : "openvino_2026.5.1_cpp_stateful_sdpa_f32");
+    const char *prec_str = !has_beam
+        ? "FP32 (INFERENCE_PRECISION_HINT=f32, MakeStateful)"
+        : (kv_f16 ? "FP32 compute + F16 KV (StatefulSDPA)" : "FP32 (StatefulSDPA, f32 KV)");
+
     double kv_mib = (double)((size_t)L * 2u * (size_t)HKV * (size_t)max_ctx * (size_t)dh * (kv_f16 ? 2u : 4u)) / (1024.0 * 1024.0);
     fprintf(stderr,
-            "[OpenVINO %s C++ f32 %dT] compile=%.1fms TTFT64=%.2fms | 4K_mean=%.1f tok/s (%.2fs) | "
+            "[OpenVINO %s C++ %s %dT] compile=%.1fms TTFT64=%.2fms | 4K_mean=%.1f tok/s (%.2fs) | "
             "at64=%.1f at256=%.1f at1024=%.1f at2048=%.1f at4096=%.1f tok/s | KV=%.2fMiB RSS=%.1fMiB | 1T==2T_diffs=%zu\n",
-            ov_ver.buildNumber, n_threads, compile_ms, ttft_64_ms, mean_4k_tok_s, total_4k_ms * 1e-3,
+            ov_ver.buildNumber, eng_name, n_threads, compile_ms, ttft_64_ms, mean_4k_tok_s, total_4k_ms * 1e-3,
             win_toks[0] / (win_ms[0] * 1e-3), win_toks[1] / (win_ms[1] * 1e-3),
             win_toks[2] / (win_ms[2] * 1e-3), win_toks[3] / (win_ms[3] * 1e-3),
             win_toks[4] / (win_ms[4] * 1e-3), kv_mib, rss, bit_diffs_1t_2t);
@@ -254,9 +263,9 @@ int main(int argc, char **argv) {
     FILE *fp = fopen(out_json, "w");
     fprintf(fp,
             "{\n"
-            "  \"engine\": \"openvino_2026.5.1_cpp_f32\",\n"
+            "  \"engine\": \"%s\",\n"
             "  \"version\": \"%s\",\n"
-            "  \"precision\": \"FP32 (INFERENCE_PRECISION_HINT=f32, MakeStateful)\",\n"
+            "  \"precision\": \"%s\",\n"
             "  \"threads\": %d,\n"
             "  \"init_compile_ms\": %.3f,\n"
             "  \"ttft_64_ms\": %.3f,\n"
@@ -268,7 +277,7 @@ int main(int argc, char **argv) {
             "  \"peak_rss_mib\": %.2f,\n"
             "  \"bit_diffs_1t_2t_prompt64\": %zu\n"
             "}\n",
-            ov_ver.buildNumber, n_threads,
+            eng_name, ov_ver.buildNumber, prec_str, n_threads,
             compile_ms, ttft_64_ms, total_4k_ms * 1e-3, mean_4k_tok_s,
             win_toks[0] / (win_ms[0] * 1e-3), win_toks[1] / (win_ms[1] * 1e-3),
             win_toks[2] / (win_ms[2] * 1e-3), win_toks[3] / (win_ms[3] * 1e-3),

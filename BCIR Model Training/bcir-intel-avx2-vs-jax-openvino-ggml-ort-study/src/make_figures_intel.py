@@ -426,7 +426,7 @@ def make_fig4():
     ax.set_yticks(y)
     ax.set_yticklabels(lbls, fontsize=8.0)
     ax.set_xlabel("Mean 4K Cached Decode Throughput (tok/s, 0→4,096 tokens, 2T)")
-    ax.set_xlim(0, 1680)
+    ax.set_xlim(0, 1850)
     ax.set_title("B. Full 4K Mean Throughput & Tail Speed (at ctx=4096)")
 
     fig.tight_layout(rect=[0, 0, 1, 0.93])
@@ -442,18 +442,19 @@ def make_fig5():
     t3 = json.loads((RES / "track3_kernels_v2_opt.json").read_text())
     by2 = {r["engine"]: r for r in t2}
 
-    fig, axes = plt.subplots(1, 2, figsize=(16.5, 5.6), dpi=180)
+    fig, axes = plt.subplots(1, 2, figsize=(16.5, 5.7), dpi=180)
     fig.suptitle(
-        "Systems Scorecard: Peak Memory Footprint, Speedup Advantage & Determinism Across Tracks 1, 2 & 3",
+        "Systems Scorecard: Single-Model Peak Memory Footprint, Speedup Advantage & Determinism Across Tracks 1, 2 & 3",
         fontsize=12.5, fontweight="bold", y=0.98,
     )
 
-    # Panel A: Peak Process RSS (log scale) across Training & Serving Engines
+    # Panel A: Peak Process RSS (log scale) across Training & Serving Engines (single-model serving peak)
     ax = axes[0]
     rss_items = [
-        ("Track 2: ggml v1.2.0 F16C", by2["ggml_v1.2.0_F16C"]["peak_rss_mib"], C_MKL),
         ("Track 2: BCIR v2 MWMG FP32", by2["bcir_c11_MWMG_Hybrid_FP32"]["peak_rss_mib"], C_MIX),
-        ("Track 2: BCIR v2 B0 FP32", by2["bcir_c11_B0_GQA_v2_FP32"]["peak_rss_mib"], C_BCIR),
+        ("Track 2: BCIR v2 B0 F16C", by2["bcir_c11_B0_GQA_v2_F16C"]["peak_rss_mib"], C_BCIR),
+        ("Track 2: BCIR v2 B0 FP32", by2["bcir_c11_B0_GQA_v2_FP32"]["peak_rss_mib"], "#339AF0"),
+        ("Track 2: ggml v1.2.0 F16C", by2["ggml_v1.2.0_F16C"]["peak_rss_mib"], C_MKL),
         ("Track 2: OpenVINO SDPA f32", by2["openvino_2026.5.1_cpp_stateful_sdpa_f32"]["peak_rss_mib"], C_OV),
         ("Track 2: ORT 1.32 C API", by2["onnxruntime_c_api_cpu_ep"]["peak_rss_mib"], C_ORT),
         ("Track 1A: BCIR L1 MWMG", next(r["peak_rss_mib"] for r in t1a if r["suite"] == "L1_B8_T256_V4096" and r["engine"] == "BCIR_AVX2" and r["arch"] == "MWMG_Hybrid"), C_BCIR),
@@ -469,21 +470,23 @@ def make_fig5():
     ax.set_xscale("log")
     ax.axvline(7987.0, ls="--", lw=1.2, color="#C92A2A", label="7.8 GiB VM RAM Ceiling")
     for bar, v in zip(bars, vals):
-        ax.text(v * 1.08, bar.get_y() + bar.get_height() / 2, f"{v:.1f} MiB", va="center", ha="left", fontsize=7.8, fontweight="bold")
+        ax.text(v * 1.10, bar.get_y() + bar.get_height() / 2, f"{v:.1f} MiB", va="center", ha="left", fontsize=7.8, fontweight="bold")
     ax.set_yticks(y)
     ax.set_yticklabels([n for n, _, _ in rss_items], fontsize=8.2)
-    ax.set_xlabel("Isolated Peak Process RSS (MiB, log scale — lower = better)")
-    ax.set_xlim(50, 17500)
-    ax.set_title("A. Isolated Peak Process RSS Across Frameworks")
+    ax.set_xlabel("Isolated Single-Model Peak Process RSS (MiB, log scale — lower = better)")
+    ax.set_xlim(25, 19500)
+    ax.set_title("A. Isolated Single-Model Peak Process RSS")
     ax.legend(loc="upper right", fontsize=8.0)
 
     # Panel B: Head-to-Head BCIR v2 Speedup Ratio Summary (vs Best External Intel Baseline per Workload)
     ax = axes[1]
-    k16_l1 = t3["kern16_flash_gqa"][0]
     k16_p = t3["kern16_flash_gqa"][2]
     k13_l1 = t3["kern13_ce"][0]
     k0_qkv = t3["kern0_sgemm"][0]
     k17 = t3["kern14_15_17"]["kern17_q15_topk"]
+
+    ov_f32_sp = by2["bcir_c11_B0_GQA_v2_FP32"]["mean_4k_tok_s"] / by2["openvino_2026.5.1_cpp_stateful_sdpa_f32"]["mean_4k_tok_s"]
+    ov_f16_sp = by2["bcir_c11_B0_GQA_v2_F16C"]["mean_4k_tok_s"] / by2["openvino_2026.5.1_cpp_stateful_sdpa_f16kv"]["mean_4k_tok_s"]
 
     comp_rows = [
         ("T3: KERN_0 SGEMM\nvs oneMKL 2026 (2T)", k0_qkv["bcir_sel_vs_mkl_2t"], "0 vs 29,828 diffs (LMH)"),
@@ -493,9 +496,9 @@ def make_fig5():
         ("T3: KERN_13 CE Loss\nvs oneDNN / MKL VML", k13_l1["speedup_vs_onednn_2t"], "2.90× vs MKL VML"),
         ("T1A: L1 B0_GQA Train\nvs JAX XLA (steady)", 1258.34 / 970.10, "2.56× lower RSS"),
         ("T1A: L1 MWMG Train\nvs JAX XLA FP64 scan", 1983.02 / 932.70, "4.08× lower RSS"),
-        ("T2: B0_GQA FP32 4K\nvs ggml v1.2.0 FP32", by2["bcir_c11_B0_GQA_v2_FP32"]["mean_4k_tok_s"] / by2["ggml_v1.2.0_FP32"]["mean_4k_tok_s"], "2.80× vs OpenVINO SDPA"),
-        ("T2: B0_GQA F16C 4K\nvs ggml v1.2.0 F16C", by2["bcir_c11_B0_GQA_v2_F16C"]["mean_4k_tok_s"] / by2["ggml_v1.2.0_F16C"]["mean_4k_tok_s"], "4.07× vs OV f16KV"),
-        ("T2: MWMG F16C 4K\nvs ggml B0 F16C", by2["bcir_c11_MWMG_Hybrid_F16C"]["mean_4k_tok_s"] / by2["ggml_v1.2.0_F16C"]["mean_4k_tok_s"], "10.9× smaller KV state"),
+        ("T2: B0_GQA FP32 4K\nvs ggml v1.2.0 FP32", by2["bcir_c11_B0_GQA_v2_FP32"]["mean_4k_tok_s"] / by2["ggml_v1.2.0_FP32"]["mean_4k_tok_s"], f"{ov_f32_sp:.2f}× vs OV SDPA, 2.0× less RSS"),
+        ("T2: B0_GQA F16C 4K\nvs ggml v1.2.0 F16C", by2["bcir_c11_B0_GQA_v2_F16C"]["mean_4k_tok_s"] / by2["ggml_v1.2.0_F16C"]["mean_4k_tok_s"], f"{ov_f16_sp:.2f}× vs OV f16KV, 1.6× less RSS"),
+        ("T2: MWMG F16C 4K\nvs ggml B0 F16C", by2["bcir_c11_MWMG_Hybrid_F16C"]["mean_4k_tok_s"] / by2["ggml_v1.2.0_F16C"]["mean_4k_tok_s"], "10.9× smaller KV, 2.0× less RSS"),
     ]
     y = np.arange(len(comp_rows))
     ratios = [r[1] for r in comp_rows]
@@ -504,11 +507,11 @@ def make_fig5():
     ax.invert_yaxis()
     ax.axvline(1.0, ls="--", lw=1.2, color="#212529")
     for bar, (lbl, rat, note) in zip(bars, comp_rows):
-        ax.text(rat + 0.05, bar.get_y() + bar.get_height() / 2, f"{rat:.2f}×  ({note})", va="center", ha="left", fontsize=7.6, fontweight="bold")
+        ax.text(rat + 0.05, bar.get_y() + bar.get_height() / 2, f"{rat:.2f}×  ({note})", va="center", ha="left", fontsize=7.4, fontweight="bold")
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in comp_rows], fontsize=7.9)
     ax.set_xlabel("BCIR v2 Speedup Ratio vs Fastest External Intel Baseline (>1.0× = BCIR Wins)")
-    ax.set_xlim(0, 4.1)
+    ax.set_xlim(0, 4.45)
     ax.set_title("B. Honest Head-to-Head Scorecard (Every Track)")
 
     fig.tight_layout(rect=[0, 0, 1, 0.93])

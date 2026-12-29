@@ -28,10 +28,15 @@ WORK = Path(__file__).resolve().parent.parent
 BUILD = WORK / "build"
 DEPS = WORK / "deps"
 RES = WORK / "results"
-PR872_CKPT_L1 = Path(
+_PR872_MOD_AI = Path(
     "/home/antigravity/Mecca-Research/Modular-AI/BCIR Model Training/"
     "checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1"
 )
+_PR872_SCRATCH = Path(
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
+    "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/avx2_mixer_vs_pytorch_work/checkpoints/l1"
+)
+PR872_CKPT_L1 = _PR872_MOD_AI if _PR872_MOD_AI.exists() else _PR872_SCRATCH
 UC8B_FEATS = Path(
     "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
     "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/avx2_mixer_vs_pytorch_work/data/"
@@ -107,7 +112,7 @@ def main():
             rec["parity_vs_bcir_fp32"] = compare_logits(ref_logits, lg_out)
             rows.append(rec)
 
-    # 2. OpenVINO 2026.5.1 C++ (B0_GQA FP32, MakeStateful, 2T)
+    # 2. OpenVINO 2026.5.1 C++ (B0_GQA: Raw ONNX MakeStateful + Native StatefulSDPA f32 KV & f16 KV, 2T)
     ov_lg = logits_dir / "openvino_b0_f32.bin"
     ov_out = t2_dir / "openvino_B0_GQA_f32_2t.json"
     run_bin(
@@ -118,6 +123,21 @@ def main():
     ov_rec["arch"] = "B0_GQA"
     ov_rec["parity_vs_bcir_fp32"] = compare_logits(ref_logits, ov_lg)
     rows.append(ov_rec)
+
+    ov_sdpa_xml = BUILD / "b0_gqa_l1_ov_sdpa.xml"
+    if not ov_sdpa_xml.exists():
+        run_bin([sys.executable, str(Path(__file__).resolve().parent / "export_b0_gqa_ov_sdpa.py")])
+    for kv_flag, tag in [("kv_f32", "stateful_sdpa_f32"), ("kv_f16", "stateful_sdpa_f16kv")]:
+        sdpa_lg = logits_dir / f"openvino_b0_{tag}.bin"
+        sdpa_out = t2_dir / f"openvino_B0_GQA_{tag}_2t.json"
+        run_bin(
+            [str(BUILD / "bench_track2_openvino_cpp"), str(ov_sdpa_xml), "2", str(sdpa_out), str(sdpa_lg), kv_flag],
+            extra_env={"LD_LIBRARY_PATH": ov_lib},
+        )
+        sdpa_rec = json.loads(sdpa_out.read_text())
+        sdpa_rec["arch"] = "B0_GQA"
+        sdpa_rec["parity_vs_bcir_fp32"] = compare_logits(ref_logits, sdpa_lg)
+        rows.append(sdpa_rec)
 
     # 3. ggml v1.2.0 C++ (B0_GQA FP32 & F16C, 2T)
     for prec in ["f32", "f16"]:
