@@ -1513,6 +1513,7 @@ static int amix_specs_compatible_for_load(const amix_spec *ckpt, const amix_spec
         if (kind == AMIX_MPK) has_mpk = 1;
         if (kind == AMIX_WEDGE || kind == AMIX_WEDGE_ONORM || kind == AMIX_WEDGE_GNORM) has_wedge = 1;
     }
+    if (dst->feat_dim > 0u && fabs(ckpt->feat_gate - dst->feat_gate) > 1e-12) return 0;
     if (has_gqa && fabs(ckpt->rope_base - dst->rope_base) > 1e-9) return 0;
     if (has_mpk && ckpt->mpk_states != dst->mpk_states) return 0;
     if (has_wedge && ckpt->wedge_rank != dst->wedge_rank) return 0;

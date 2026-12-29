@@ -515,8 +515,16 @@
       "denied_probes": 160
     },
     "homoglyph_confusable_gate": {
+      "gate_policy": "uc8b_exact_nfc_with_uts39_skeleton_spoof_reject",
+      "spoof_probes": 1200,
       "false_joins": 0,
-      "spoof_probes": 1200
+      "spoofs_blocked": 1200,
+      "spoofs_unflagged": 0,
+      "naive_skeleton_baseline_false_joins": 1200,
+      "authentic_probes": 1200,
+      "authentic_true_joins": 1200,
+      "unknown_probes": 200,
+      "unknown_false_joins": 0
     },
     "sharded_latency": [
       {
@@ -524,9 +532,9 @@
         "dim": 64,
         "top_k": 8,
         "exact_0bit_vs_int64": true,
-        "bcir_kern17_us": 86.4,
-        "pytorch_fp32_us": 221.6,
-        "speedup_vs_pytorch": 2.56,
+        "bcir_kern17_us": 91.1,
+        "pytorch_fp32_us": 205.4,
+        "speedup_vs_pytorch": 2.25,
         "storage_q15_kib": 512.0,
         "storage_fp32_kib": 1024.0
       },
@@ -535,9 +543,9 @@
         "dim": 64,
         "top_k": 8,
         "exact_0bit_vs_int64": true,
-        "bcir_kern17_us": 324.9,
-        "pytorch_fp32_us": 854.8,
-        "speedup_vs_pytorch": 2.63,
+        "bcir_kern17_us": 298.4,
+        "pytorch_fp32_us": 779.2,
+        "speedup_vs_pytorch": 2.61,
         "storage_q15_kib": 2048.0,
         "storage_fp32_kib": 4096.0
       }

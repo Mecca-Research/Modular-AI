@@ -16,8 +16,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 6369,
-      "sha256": "0340e05fb142af74ecd6d8ecae74acda19d03acf6403e072f0e1f3bd757e2395"
+      "bytes": 6580,
+      "sha256": "64a6fcc1bbd11d0c9d2e9f81654ea9cda0f337adc8ec90d00d158edab008a93d"
     },
     {
       "file": "figures/fig1_microkernel_roofline_and_step_speed.png",
@@ -41,8 +41,8 @@
     },
     {
       "file": "figures/fig5_unicode_slm_transfer_and_q15_rag.png",
-      "bytes": 165917,
-      "sha256": "48238a0a65202c4d48d386b38b726378f8c374388d99aadea22ac6b96b05c39d"
+      "bytes": 169663,
+      "sha256": "9531c50684807f720627c1752089cd97c6f55288cceed39132521ee770ca9d38"
     },
     {
       "file": "figures/fig6_wg11_onorm_wsd_isotime.png",
@@ -91,8 +91,8 @@
     },
     {
       "file": "results/track3_unicode_slm_relational_rag.json",
-      "bytes": 14952,
-      "sha256": "203f0170eefb5493de570288e8f21ecdcecce72b9b3a1eb08a2600fa3c560c87"
+      "bytes": 15263,
+      "sha256": "16adbe49e841b84fb6228bccf2c62c593e18812cb849f0f826429be2ca920a19"
     },
     {
       "file": "results/wg11_onorm_3seed_900s.json",
@@ -131,13 +131,13 @@
     },
     {
       "file": "src/archive_to_modular_ai.py",
-      "bytes": 44837,
-      "sha256": "f7d82daa72bdff9fbc0ac1e6cbf8d71faaa8aaf876a1098ff88cb382175b6c72"
+      "bytes": 45205,
+      "sha256": "cdfe4c328b05853b560abea9251ad1d7d88ad84d60188fee910fb110383eb919"
     },
     {
       "file": "src/bcir_avx2_mixer_engine.c",
-      "bytes": 72192,
-      "sha256": "dc4b0a3ae270fd770a299ddaedee042ad4ca57c09d2acac92a8eff3b904a686e"
+      "bytes": 72280,
+      "sha256": "2febf99f0c317a8e6e6ff03d7459e0409d1c1c58cf6206ff5907c21591e091eb"
     },
     {
       "file": "src/bcir_avx2_mixer_engine.h",
@@ -151,8 +151,8 @@
     },
     {
       "file": "src/make_figures.py",
-      "bytes": 16547,
-      "sha256": "0d4fffc3fa181814d70af2a745a9ad323e69ff9362af3eda0b3ea4de5da979bb"
+      "bytes": 16767,
+      "sha256": "ff6be6a744dedbb9a246768ffa6981192bd7a2cb4b50e969570ed92a507c9d42"
     },
     {
       "file": "src/stage0_parity_and_roofline.py",
@@ -161,8 +161,8 @@
     },
     {
       "file": "src/stage1_matched_train_bcir_vs_pytorch.py",
-      "bytes": 37613,
-      "sha256": "238a1e011457b010436ecb7881a309b34f9864555ee20b2d05bc69cb4f025646"
+      "bytes": 38147,
+      "sha256": "e9ded1d028f360b6077f3b4100fef7d57668ae7c79f386f78cdaae012ea61018"
     },
     {
       "file": "src/stage2_cached_decode_4k.py",
@@ -171,8 +171,8 @@
     },
     {
       "file": "src/stage3_unicode_slm_relational_rag.py",
-      "bytes": 28758,
-      "sha256": "c2bcbd8fe8ed89779936aee2c193e6a485adb956cd71103cf30cd28f3b592348"
+      "bytes": 31301,
+      "sha256": "f323625cf7a92be6019d7420a8ab17271e51df47d4d931a1c9cc2984a26fe9f3"
     },
     {
       "file": "src/stage4_wg11_onorm_wsd_isotime.py",

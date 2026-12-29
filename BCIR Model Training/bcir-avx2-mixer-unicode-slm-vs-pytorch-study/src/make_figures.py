@@ -324,11 +324,12 @@ def fig5_unicode_slm_and_q15_rag():
     for b, v in zip(bars, kvals):
         ax2.text(v * 1.12, b.get_y() + b.get_height() / 2, f"{v:.1f}x", va="center", fontweight="bold")
     rf = r3c["reversed_field_64"]
+    hg = r3c["homoglyph_confusable_gate"]
     box_txt = (
         f"SLM-3/4/5 Safety & Relational Gates:\n"
         f"• Directional Top-1 (same tie): {rf['bcir_kern17_role_top1']}/64 vs Bag {rf['pytorch_bag_top1']}/64 | Strict Margin: {rf['bcir_kern17_strict_margin']}/64 vs {rf['pytorch_bag_strict_margin']}/64\n"
-        f"• Fixed-Wt Fact Switches: {r3c['fixed_weight_switches']['latin_ok']}/16 Latin, {r3c['fixed_weight_switches']['greek_ok']}/16 Greek\n"
-        f"• Auth Pre-Mask Leaks: {r3c['authority_premask_gate']['leaks']}/160 | Homoglyph False Joins: {r3c['homoglyph_confusable_gate']['false_joins']}/1200"
+        f"• Fixed-Wt Fact Switches: {r3c['fixed_weight_switches']['latin_ok']}/16 Latin, {r3c['fixed_weight_switches']['greek_ok']}/16 Greek | Auth Leaks: {r3c['authority_premask_gate']['leaks']}/160\n"
+        f"• Homoglyph Join Gate: {hg['false_joins']}/{hg['spoof_probes']} spoof joins (blocked {hg['spoofs_blocked']}/{hg['spoof_probes']}, naive skel {hg['naive_skeleton_baseline_false_joins']}/{hg['spoof_probes']}, auth {hg['authentic_true_joins']}/{hg['authentic_probes']})"
     )
     ax2.text(0.03, 0.03, box_txt, transform=ax2.transAxes, fontsize=7.6,
              verticalalignment="bottom", bbox=dict(boxstyle="round,pad=0.4", fc="#F5F7FA", ec="#90A4AE"))

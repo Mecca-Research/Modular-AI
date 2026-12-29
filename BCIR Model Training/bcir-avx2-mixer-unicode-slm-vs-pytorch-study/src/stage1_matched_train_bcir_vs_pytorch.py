@@ -321,8 +321,6 @@ def run_track1b_l1_training(
                 mup_d_base=128, mm_mode=1, use_f16c_adamw=f16opt, threads=2, seed=seed,
             )
             b_json = run_dir / f"L1_BCIR_{aname}_s{seed}_st{STEPS}.json"
-            if STEPS == 120 and not b_json.exists() and (run_dir / f"L1_BCIR_{aname}_s{seed}.json").exists():
-                b_json = run_dir / f"L1_BCIR_{aname}_s{seed}.json"
             b_expected = {
                 "track": "L1", "engine": "BCIR_AVX2" if not f16opt else "BCIR_AVX2_F16C_OPT",
                 "arm": aname, "seed": seed, "mixers": mixers, "kvheads": kvh,
@@ -330,10 +328,15 @@ def run_track1b_l1_training(
                 "steps": STEPS, "tokens": STEPS * B * T, "lr": LR,
             }
             b_cached = _cached_run_matches(b_json, b_expected)
+            if b_cached is None and STEPS == 120:
+                legacy_b = run_dir / f"L1_BCIR_{aname}_s{seed}.json"
+                b_cached = _cached_run_matches(legacy_b, b_expected)
             if b_cached is not None and (
                 b_cached.get("warmup", WARMUP) != WARMUP
                 or abs(float(b_cached.get("wd", 0.1)) - 0.1) > 1e-12
                 or abs(float(b_cached.get("clip", 1.0)) - 1.0) > 1e-12
+                or not b_cached.get("checkpoint")
+                or not Path(b_cached["checkpoint"]).exists()
             ):
                 b_cached = None
             need_bcir = (
@@ -352,7 +355,7 @@ def run_track1b_l1_training(
                     wall_s = time.perf_counter() - t0
                     ev = {sname: mb.eval_dataset(etk, etg, tok_bytes) for sname, (etk, etg) in eval_batched.items()}
                     ev["test_pooled_bpb"] = round(0.5 * (ev["test_bcir"]["bpb"] + ev["test_gpt"]["bpb"]), 5)
-                    ck_path = ckpt_dir / f"L1_BCIR_{aname}_s{seed}.amixckpt"
+                    ck_path = ckpt_dir / f"L1_BCIR_{aname}_s{seed}_st{STEPS}.amixckpt"
                     mb.save_checkpoint(ck_path)
                 b_rec = {
                     "track": "L1", "engine": "BCIR_AVX2" if not f16opt else "BCIR_AVX2_F16C_OPT",
@@ -381,8 +384,6 @@ def run_track1b_l1_training(
 
             if do_pt:
                 p_json = run_dir / f"L1_PYTORCH_{aname}_s{seed}_st{STEPS}.json"
-                if STEPS == 120 and not p_json.exists() and (run_dir / f"L1_PYTORCH_{aname}_s{seed}.json").exists():
-                    p_json = run_dir / f"L1_PYTORCH_{aname}_s{seed}.json"
                 p_expected = {
                     "track": "L1", "engine": "PyTorch_2.16_FP32",
                     "arm": aname, "seed": seed, "mixers": mixers, "kvheads": kvh,
@@ -390,10 +391,15 @@ def run_track1b_l1_training(
                     "steps": STEPS, "tokens": STEPS * B * T, "lr": LR,
                 }
                 p_cached = _cached_run_matches(p_json, p_expected)
+                if p_cached is None and STEPS == 120:
+                    legacy_p = run_dir / f"L1_PYTORCH_{aname}_s{seed}.json"
+                    p_cached = _cached_run_matches(legacy_p, p_expected)
                 if p_cached is not None and (
                     p_cached.get("warmup", WARMUP) != WARMUP
                     or abs(float(p_cached.get("wd", 0.1)) - 0.1) > 1e-12
                     or abs(float(p_cached.get("clip", 1.0)) - 1.0) > 1e-12
+                    or not p_cached.get("checkpoint")
+                    or not Path(p_cached["checkpoint"]).exists()
                 ):
                     p_cached = None
                 need_pt = (
@@ -445,7 +451,7 @@ def run_track1b_l1_training(
                         ms.weights_view()[:] = w_pt
                         ev_pt = {sname: ms.eval_dataset(etk, etg, tok_bytes) for sname, (etk, etg) in eval_batched.items()}
                         ev_pt["test_pooled_bpb"] = round(0.5 * (ev_pt["test_bcir"]["bpb"] + ev_pt["test_gpt"]["bpb"]), 5)
-                        ck_pt = ckpt_dir / f"L1_PYTORCH_{aname}_s{seed}.amixckpt"
+                        ck_pt = ckpt_dir / f"L1_PYTORCH_{aname}_s{seed}_st{STEPS}.amixckpt"
                         ms.save_checkpoint(ck_pt)
                     p_rec = {
                         "track": "L1", "engine": "PyTorch_2.16_FP32",
@@ -555,17 +561,20 @@ def run_track1c_r0_recall(
                 batch=B, time=T, tied=1, mup_d_base=128, mm_mode=1, threads=2, seed=seed,
             )
             b_json = run_dir / f"R0_BCIR_{aname}_s{seed}_st{STEPS}.json"
-            if STEPS == 900 and not b_json.exists() and (run_dir / f"R0_BCIR_{aname}_s{seed}.json").exists():
-                b_json = run_dir / f"R0_BCIR_{aname}_s{seed}.json"
             b_expected = {
                 "track": "R0", "engine": "BCIR_AVX2", "arm": aname, "seed": seed,
                 "mixers": mixers, "kvheads": kvh, "ff": ff, "n_params": n_p, "tied": True,
                 "steps": STEPS, "batch": B, "time": T, "tokens": STEPS * B * T, "lr": LR, "wd": WD,
             }
             b_cached = _cached_run_matches(b_json, b_expected)
+            if b_cached is None and STEPS == 900:
+                legacy_b = run_dir / f"R0_BCIR_{aname}_s{seed}.json"
+                b_cached = _cached_run_matches(legacy_b, b_expected)
             if b_cached is not None and (
                 b_cached.get("warmup", WARMUP) != WARMUP
                 or abs(float(b_cached.get("clip", 1.0)) - 1.0) > 1e-12
+                or not b_cached.get("checkpoint")
+                or not Path(b_cached["checkpoint"]).exists()
             ):
                 b_cached = None
             need_bcir = (
@@ -580,7 +589,7 @@ def run_track1c_r0_recall(
                     losses, step_ms, _ = mb.train_steps(tr_tk, tr_tg, lrs, wd=WD, clip=1.0)
                     wall_s = time.perf_counter() - t0
                     w_bcir = mb.weights_view().copy()
-                    ck_b = ckpt_dir / f"R0_BCIR_{aname}_s{seed}.amixckpt"
+                    ck_b = ckpt_dir / f"R0_BCIR_{aname}_s{seed}_st{STEPS}.amixckpt"
                     mb.save_checkpoint(ck_b)
                 ev_b = eval_r0_weights(w_bcir, mixers, kvh, ff)
                 b_rec = {
@@ -607,17 +616,20 @@ def run_track1c_r0_recall(
                 runs.append(b_cached)
 
             p_json = run_dir / f"R0_PYTORCH_{aname}_s{seed}_st{STEPS}.json"
-            if STEPS == 900 and not p_json.exists() and (run_dir / f"R0_PYTORCH_{aname}_s{seed}.json").exists():
-                p_json = run_dir / f"R0_PYTORCH_{aname}_s{seed}.json"
             p_expected = {
                 "track": "R0", "engine": "PyTorch_2.16_FP32", "arm": aname, "seed": seed,
                 "mixers": mixers, "kvheads": kvh, "ff": ff, "n_params": n_p, "tied": True,
                 "steps": STEPS, "batch": B, "time": T, "tokens": STEPS * B * T, "lr": LR, "wd": WD,
             }
             p_cached = _cached_run_matches(p_json, p_expected)
+            if p_cached is None and STEPS == 900:
+                legacy_p = run_dir / f"R0_PYTORCH_{aname}_s{seed}.json"
+                p_cached = _cached_run_matches(legacy_p, p_expected)
             if p_cached is not None and (
                 p_cached.get("warmup", WARMUP) != WARMUP
                 or abs(float(p_cached.get("clip", 1.0)) - 1.0) > 1e-12
+                or not p_cached.get("checkpoint")
+                or not Path(p_cached["checkpoint"]).exists()
             ):
                 p_cached = None
             need_pt = (
@@ -659,7 +671,7 @@ def run_track1c_r0_recall(
                 w_pt = pt.to_bcir(n_p).numpy()
                 with AmixModel(lib, sp) as ms:
                     ms.weights_view()[:] = w_pt
-                    ck_p = ckpt_dir / f"R0_PYTORCH_{aname}_s{seed}.amixckpt"
+                    ck_p = ckpt_dir / f"R0_PYTORCH_{aname}_s{seed}_st{STEPS}.amixckpt"
                     ms.save_checkpoint(ck_p)
                 ev_p = eval_r0_weights(w_pt, mixers, kvh, ff)
                 p_rec = {

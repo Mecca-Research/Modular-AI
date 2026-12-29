@@ -493,22 +493,72 @@ def run_track3c_q15_relational_rag(lib) -> dict:
             if auth_elig[matches[k].index] == 0:
                 auth_leaks += 1
 
-    # Homoglyph exact-script + UTS#39 security gate (1,200 Latin vs Cyrillic/Greek confusable pairs)
+    # Homoglyph identity-join security gate: execute actual join decisions against a 1,200-account authoritative registry
     import security as u_sec
     sec = u_sec.build()
     conf_pairs = [("a", "а"), ("e", "е"), ("o", "о"), ("p", "р"), ("c", "с"), ("x", "х"), ("a", "α"), ("o", "ο"), ("p", "ρ"), ("v", "ν")]
-    hom_false_joins = 0
+
+    exact_nfc_table: dict[str, int] = {}
+    skeleton_table: dict[str, list[int]] = {}
+    auth_ids: list[str] = []
+    spoof_ids: list[str] = []
     for idx in range(1200):
         lch, hch = conf_pairs[idx % len(conf_pairs)]
         id_lat = f"acct_{idx}_{lch}"
         id_spoof = f"acct_{idx}_{hch}"
-        # UC-8b security policy: identical skeleton + distinct script => flag spoof & reject silent join!
-        same_skel = (sec.skeleton(id_lat) == sec.skeleton(id_spoof))
-        same_exact = (unicodedata.normalize("NFC", id_lat) == unicodedata.normalize("NFC", id_spoof))
-        if same_skel and not same_exact:
-            pass  # Blocked by UC-8b confusable gate!
-        else:
+        nfc_lat = unicodedata.normalize("NFC", id_lat)
+        skel_lat = sec.skeleton(nfc_lat)
+        exact_nfc_table[nfc_lat] = idx
+        skeleton_table.setdefault(skel_lat, []).append(idx)
+        auth_ids.append(id_lat)
+        spoof_ids.append(id_spoof)
+
+    def naive_skeleton_join(probe: str) -> tuple[str, int | None]:
+        """Unprotected baseline: joins directly on UTS#39 confusable skeleton."""
+        sk = sec.skeleton(unicodedata.normalize("NFC", probe))
+        hits = skeleton_table.get(sk)
+        if hits:
+            return "ALLOW_JOIN", hits[0]
+        return "REJECT_NO_MATCH", None
+
+    def uc8b_guarded_identity_join(probe: str) -> tuple[str, int | None]:
+        """UC-8b security gate: require exact NFC match; explicitly reject distinct-NFC skeleton collisions."""
+        nfc = unicodedata.normalize("NFC", probe)
+        if nfc in exact_nfc_table:
+            return "ALLOW_EXACT", exact_nfc_table[nfc]
+        if sec.skeleton(nfc) in skeleton_table:
+            return "REJECT_CONFUSABLE_SPOOF", None
+        return "REJECT_NO_MATCH", None
+
+    hom_false_joins = 0
+    hom_spoofs_blocked = 0
+    hom_spoofs_unflagged = 0
+    naive_skel_false_joins = 0
+    for idx, id_spoof in enumerate(spoof_ids):
+        dec, rec_id = uc8b_guarded_identity_join(id_spoof)
+        if rec_id is not None:
             hom_false_joins += 1
+        elif dec == "REJECT_CONFUSABLE_SPOOF":
+            hom_spoofs_blocked += 1
+        else:
+            hom_spoofs_unflagged += 1
+
+        _, naive_id = naive_skeleton_join(id_spoof)
+        if naive_id is not None:
+            naive_skel_false_joins += 1
+
+    hom_auth_true_joins = 0
+    for idx, id_lat in enumerate(auth_ids):
+        dec, rec_id = uc8b_guarded_identity_join(id_lat)
+        if dec == "ALLOW_EXACT" and rec_id == idx:
+            hom_auth_true_joins += 1
+
+    hom_unknown_probes = 200
+    hom_unknown_false_joins = 0
+    for idx in range(hom_unknown_probes):
+        _, rec_id = uc8b_guarded_identity_join(f"unknown_user_{idx}_z")
+        if rec_id is not None:
+            hom_unknown_false_joins += 1
 
     # 4. High-Scale Sharded Q15 Retrieval Latency: KERN_17 AVX2 vs PyTorch 2.16 FP32 cdist+topk
     lat_rows = []
@@ -561,7 +611,9 @@ def run_track3c_q15_relational_rag(lib) -> dict:
         f"  Relational checks: Directional Top-1 (same lowest-idx tie policy) = {kern17_dir_top1}/64 vs bag {bag_dir_top1}/64 | "
         f"Strict-Margin Discrimination = {kern17_strict_margin}/64 vs bag {bag_strict_margin}/64 | "
         f"Fixed-Weight Switches: Latin={lat_sw_ok}/16, Greek={grk_sw_ok}/16 | "
-        f"Auth Leaks={auth_leaks}/160 | Homoglyph False Joins={hom_false_joins}/1200"
+        f"Auth Leaks={auth_leaks}/160 | Homoglyph Join Gate: false_joins={hom_false_joins}/1200 "
+        f"(blocked={hom_spoofs_blocked}/1200, naive_skel_false_joins={naive_skel_false_joins}/1200, "
+        f"auth_true_joins={hom_auth_true_joins}/1200, unknown_false_joins={hom_unknown_false_joins}/{hom_unknown_probes})"
     )
     return {
         "reversed_field_64": {
@@ -574,7 +626,18 @@ def run_track3c_q15_relational_rag(lib) -> dict:
         },
         "fixed_weight_switches": {"latin_ok": lat_sw_ok, "latin_total": 16, "greek_ok": grk_sw_ok, "greek_total": 16, "parametric_only_expected": 0},
         "authority_premask_gate": {"leaks": auth_leaks, "denied_probes": 160},
-        "homoglyph_confusable_gate": {"false_joins": hom_false_joins, "spoof_probes": 1200},
+        "homoglyph_confusable_gate": {
+            "gate_policy": "uc8b_exact_nfc_with_uts39_skeleton_spoof_reject",
+            "spoof_probes": 1200,
+            "false_joins": hom_false_joins,
+            "spoofs_blocked": hom_spoofs_blocked,
+            "spoofs_unflagged": hom_spoofs_unflagged,
+            "naive_skeleton_baseline_false_joins": naive_skel_false_joins,
+            "authentic_probes": 1200,
+            "authentic_true_joins": hom_auth_true_joins,
+            "unknown_probes": hom_unknown_probes,
+            "unknown_false_joins": hom_unknown_false_joins,
+        },
         "sharded_latency": lat_rows,
     }
 
