@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "track": "R0",
+      "engine": "BCIR_AVX2_V3",
+      "arch": "WG11_gNorm_t1",
+      "sched": "wsd",
+      "seed": 101,
+      "steps": 2600,
+      "mm_mode": 0,
+      "n_params": 800896,
+      "ff": 304,
+      "compile_s": 0.0,
+      "train_wall_s": 190.78,
+      "total_wall_s": 190.78,
+      "median_step_ms": 71.44,
+      "train_tok_s": 13955.4,
+      "final_loss": 1.4145,
+      "max_gnorm": 41.9629,
+      "eval": {
+        "ordered_T64": {
+          "ce": 0.0005,
+          "acc": 1.0
+        },
+        "kv1_T64": {
+          "ce": 3.34012,
+          "acc": 0.19531
+        },
+        "kv2_T64": {
+          "ce": 4.17399,
+          "acc": 0.10547
+        },
+        "passkey_T64": {
+          "ce": 2.33776,
+          "acc": 0.08281
+        },
+        "kv1_T256": {
+          "ce": 3.36116,
+          "acc": 0.16406
+        }
+      },
+      "peak_rss_mib": 173.54,
+      "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/r0/R0_BCIR_v3_WG11_gNorm_t1_wsd_st2600_s101.amixckpt"
+    },
+    {
+      "track": "R0",
+      "engine": "BCIR_AVX2_V3",
+      "arch": "WG11_gNorm_t1",
+      "sched": "wsd",
+      "seed": 202,
+      "steps": 2600,
+      "mm_mode": 0,
+      "n_params": 800896,
+      "ff": 304,
+      "compile_s": 0.0,
+      "train_wall_s": 205.715,
+      "total_wall_s": 205.715,
+      "median_step_ms": 71.58,
+      "train_tok_s": 12942.2,
+      "final_loss": 1.6306,
+      "max_gnorm": 44.0032,
+      "eval": {
+        "ordered_T64": {
+          "ce": 0.00052,
+          "acc": 1.0
+        },
+        "kv1_T64": {
+          "ce": 3.65861,
+          "acc": 0.1875
+        },
+        "kv2_T64": {
+          "ce": 4.35667,
+          "acc": 0.09375
+        },
+        "passkey_T64": {
+          "ce": 2.13925,
+          "acc": 0.23281
+        },
+        "kv1_T256": {
+          "ce": 3.70085,
+          "acc": 0.20312
+        }
+      },
+      "peak_rss_mib": 173.67,
+      "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/r0/R0_BCIR_v3_WG11_gNorm_t1_wsd_st2600_s202.amixckpt"
+    },
+    {
+      "track": "R0",
+      "engine": "BCIR_AVX2_V3",
+      "arch": "WG11_gNorm_t1",
+      "sched": "wsd",
+      "seed": 303,
+      "steps": 2600,
+      "mm_mode": 0,
+      "n_params": 800896,
+      "ff": 304,
+      "compile_s": 0.0,
+      "train_wall_s": 187.406,
+      "total_wall_s": 187.406,
+      "median_step_ms": 70.01,
+      "train_tok_s": 14206.6,
+      "final_loss": 3.80662,
+      "max_gnorm": 40.6203,
+      "eval": {
+        "ordered_T64": {
+          "ce": 2.77455,
+          "acc": 0.0562
+        },
+        "kv1_T64": {
+          "ce": 4.01238,
+          "acc": 0.05469
+        },
+        "kv2_T64": {
+          "ce": 4.33387,
+          "acc": 0.04688
+        },
+        "passkey_T64": {
+          "ce": 2.12416,
+          "acc": 0.23438
+        },
+        "kv1_T256": {
+          "ce": 3.98019,
+          "acc": 0.09375
+        }
+      },
+      "peak_rss_mib": 173.72,
+      "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/r0/R0_BCIR_v3_WG11_gNorm_t1_wsd_st2600_s303.amixckpt"
+    },
+    {
+      "track": "R0",
+      "engine": "BCIR_AVX2_V3",
+      "arch": "MWMG_Hybrid",
+      "sched": "cos",
+      "seed": 202,
+      "steps": 900,
+      "mm_mode": 0,
+      "n_params": 805464,
+      "ff": 304,
+      "compile_s": 0.0,
+      "train_wall_s": 85.753,
+      "total_wall_s": 85.753,
+      "median_step_ms": 90.15,
+      "train_tok_s": 10747.1,
+      "final_loss": 3.63374,
+      "max_gnorm": 6.2647,
+      "eval": {
+        "ordered_T64": {
+          "ce": 2.77852,
+          "acc": 0.06023
+        },
+        "kv1_T64": {
+          "ce": 4.55927,
+          "acc": 0.03906
+        },
+        "kv2_T64": {
+          "ce": 4.74666,
+          "acc": 0.0625
+        },
+        "passkey_T64": {
+          "ce": 2.31563,
+          "acc": 0.10469
+        },
+        "kv1_T256": {
+          "ce": 4.96593,
+          "acc": 0.00781
+        }
+      },
+      "peak_rss_mib": 170.02,
+      "ckpt": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/intel_haswell_v3_work/checkpoints/r0/R0_BCIR_v3_MWMG_Hybrid_cos_st900_s202.amixckpt"
+    }
+  ]
+}

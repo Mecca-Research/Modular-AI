@@ -1,0 +1,122 @@
+{
+  "study": "bcir-haswell-v3-vs-intel-stacks-study",
+  "date": "2026-12-29",
+  "count": 23,
+  "files": [
+    {
+      "relpath": "ARCHITECTURES.md",
+      "bytes": 3632,
+      "sha256": "a99cd5de3e436d8b058022a9bf81d6f6541e0c7e6af27e3b43a714ffcce3fcdd"
+    },
+    {
+      "relpath": "FULL_MODEL_RUNS.md",
+      "bytes": 13901,
+      "sha256": "87791582de92653fc8a18f03108c3740fafe936f12c4e45709e211b1398f2f15"
+    },
+    {
+      "relpath": "README.md",
+      "bytes": 5953,
+      "sha256": "70714969f1f83ba94bd51d2c406ffd95e99dd509398db5dfe2627650aea41177"
+    },
+    {
+      "relpath": "figures/fig1_track3_roofline_v2_vs_v3.png",
+      "bytes": 361000,
+      "sha256": "16fa8035a14d21ce30b02aadb76b683fb5b24402b7b93b8bce804a4a76ce9e06"
+    },
+    {
+      "relpath": "figures/fig2_track2_l3_cliff_4k_decode_v3.png",
+      "bytes": 562463,
+      "sha256": "cb47058fb89131ae5c9fd424e6d80ff91b0e8e528dbe1f475dc6e48e397ce397"
+    },
+    {
+      "relpath": "figures/fig3_track1_training_v3_vs_jax.png",
+      "bytes": 315366,
+      "sha256": "0de806c9b883bc71503d0a9da8c6c8902f7b0b5fce0d5b3dfbd194be54cec247"
+    },
+    {
+      "relpath": "figures/fig4_haswell_v3_ablation_systems.png",
+      "bytes": 293798,
+      "sha256": "e658474cd2390c25d9e0370c27006953c62e2f9e6be2da27ecf6ec475666d702"
+    },
+    {
+      "relpath": "results/stage0_bcir_v3_vs_jax_parity.json",
+      "bytes": 2398,
+      "sha256": "1301f360c08df3d993e6698546144fb3442c0ae8e1764da5c547b2cd67cfaee1"
+    },
+    {
+      "relpath": "results/track1a_bcir_v3_vs_jax_speed.json",
+      "bytes": 13598,
+      "sha256": "47593ae29dc5af4028f93eee3a08f58db31c52c804de595e2c5502fbe61b1ed8"
+    },
+    {
+      "relpath": "results/track1b_l1_bcir_v3.json",
+      "bytes": 4151,
+      "sha256": "55abfda594c172ebaad0206bfb2807e6a123899a0710835266bcf127abf4dddb"
+    },
+    {
+      "relpath": "results/track1c_r0_bcir_v3.json",
+      "bytes": 4506,
+      "sha256": "ac1e09385edb8bcf83a759c7c1d371a9bafe743a49005e16d9fcfefc4d2256b2"
+    },
+    {
+      "relpath": "results/track2_zero_python_4k_decode_v3.json",
+      "bytes": 27745,
+      "sha256": "50989821589959b8c3d1fcf45b1ecb7ebd105540ee02acd822d9e3ea5c893fd8"
+    },
+    {
+      "relpath": "results/track3_kernels_v3_opt.json",
+      "bytes": 12203,
+      "sha256": "220430ff1ca06bdcaf0d04ad23cbc85a1f8dd684fc42d5c2276f67c7cc78b626"
+    },
+    {
+      "relpath": "src/amix_py.py",
+      "bytes": 17401,
+      "sha256": "ae3234fdfa1ec5cf6ac60a3be43ba74420378a45b97db04c29fc579e4d2eb596"
+    },
+    {
+      "relpath": "src/archive_haswell_v3_to_modular_ai.py",
+      "bytes": 29810,
+      "sha256": "3414aa5f4e7cd29ad6978b097e22dca89f9bb9dbeb5088ab2db34d377d28960d"
+    },
+    {
+      "relpath": "src/bcir_avx2_mixer_engine.c",
+      "bytes": 120843,
+      "sha256": "052034a604f71635f8ca08a77bef204ed58272c10124af84293f5c33476f8d28"
+    },
+    {
+      "relpath": "src/bcir_avx2_mixer_engine.h",
+      "bytes": 6278,
+      "sha256": "656772a70ed08a2480c81ebc8699e35bf7f12072026819ff315e62bac22cc56c"
+    },
+    {
+      "relpath": "src/bench_track2_bcir_c.c",
+      "bytes": 13760,
+      "sha256": "0ef72853c73d85e2412b8d0ef26d589463eaaba0be3c56a144d14e72ad5cc382"
+    },
+    {
+      "relpath": "src/bench_track3_kernels_c.cpp",
+      "bytes": 76449,
+      "sha256": "b045892e96880aec805b2507199542dd93479f0a9c41355137cceaaf09f81dd9"
+    },
+    {
+      "relpath": "src/jax_adv_mixer.py",
+      "bytes": 22075,
+      "sha256": "1c35904a34c343409b521aeb2a6d7043ee074ee48c2da212e874206a6ff93571"
+    },
+    {
+      "relpath": "src/make_figures_v3.py",
+      "bytes": 26490,
+      "sha256": "f3a83aae64bfea2f5c1a0bf41fe946a87cef7518aceff78853084e26a9431fbe"
+    },
+    {
+      "relpath": "src/run_track2_zero_python.py",
+      "bytes": 9934,
+      "sha256": "4ff5ea064a09bcab230213d20c3917008ef90a0c455b082fc3106ea592f96be7"
+    },
+    {
+      "relpath": "src/stage1_bcir_vs_jax_train.py",
+      "bytes": 32149,
+      "sha256": "7a7510dfc87ca5d9e98a3136187d91a27d3ce10d55c0212eb0aad8f25947bc58"
+    }
+  ]
+}
