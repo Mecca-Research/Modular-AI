@@ -1,0 +1,152 @@
+{
+  "study": "bcir-intel-avx2-vs-jax-openvino-ggml-ort-study",
+  "date": "2026-12-28",
+  "file_count": 29,
+  "files": [
+    {
+      "path": "ARCHITECTURES.md",
+      "bytes": 3683,
+      "sha256": "87d9d55e42cfb8f6be475aa1ae46eeea9f1d0f630ff9c8df7fb1dece50431ed2"
+    },
+    {
+      "path": "FULL_MODEL_RUNS.md",
+      "bytes": 11667,
+      "sha256": "3b598c6a1f51013e2560fdd121dca44881130e934dbed932fed051b15b4a3dd5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6831,
+      "sha256": "f4bc7cafb055f3b1a2263244c798e8709f3fdbc771a28c5ba71f6befde07e155"
+    },
+    {
+      "path": "figures/fig1_track3_kernel_roofline.png",
+      "bytes": 273730,
+      "sha256": "042cf2d7c7756deeb7e1401f943d3ca165ed54848ddf46134cc6ef338b553866"
+    },
+    {
+      "path": "figures/fig2_track1a_bcir_vs_jax_speed_compile.png",
+      "bytes": 257183,
+      "sha256": "e4e6416abe262d558717ed1471f71b36e6817f2a87071f65092dcce9be1320e9"
+    },
+    {
+      "path": "figures/fig3_track1bc_l1_r0_wg11_gnorm_t1_vs_jax.png",
+      "bytes": 306346,
+      "sha256": "764bd054213770129c02eb82f89e4457ca5dae829f6f7617da9090f1295989cb"
+    },
+    {
+      "path": "figures/fig4_track2_zero_python_4k_decode.png",
+      "bytes": 436917,
+      "sha256": "a2d154345cb81ff282bafea51802cad11fabd4da2b3d1ea7768e0b37773eacac"
+    },
+    {
+      "path": "figures/fig5_intel_scorecard_rss_determinism.png",
+      "bytes": 331049,
+      "sha256": "23110830599a36f87d5eeace09c95a07897317066a5c478d379cb9a37013f151"
+    },
+    {
+      "path": "results/stage0_bcir_vs_jax_parity.json",
+      "bytes": 2400,
+      "sha256": "7fba4c82b37fb4c8e43e0725be81139f622d016c220d531f1a38f7e4fc7c408e"
+    },
+    {
+      "path": "results/track1a_bcir_vs_jax_speed.json",
+      "bytes": 10317,
+      "sha256": "b1f2abff31c5d6049742125fd7d7fea104c27e0bf17a38248349fc7d37fce51a"
+    },
+    {
+      "path": "results/track1b_l1_bcir_vs_jax.json",
+      "bytes": 8029,
+      "sha256": "9f0609d5cf4e7c7439dcb325d45b2cd1da16f553632325eb4d227dd0199a4246"
+    },
+    {
+      "path": "results/track1c_r0_bcir_vs_jax.json",
+      "bytes": 6727,
+      "sha256": "7b34564debafeb6086449d30c9b263e8883640a1c91858aaec3a501fe917d307"
+    },
+    {
+      "path": "results/track2_zero_python_4k_decode.json",
+      "bytes": 12818,
+      "sha256": "ec0cb86dcd9bab3aad240a83ce179414cb059fe383d17d0b85039013eb8407a6"
+    },
+    {
+      "path": "results/track3_kernels_pr872_baseline.json",
+      "bytes": 9281,
+      "sha256": "38b476a308789b733dce28ef67538c420ba969f057eb698aa6af1f86f12b50e3"
+    },
+    {
+      "path": "results/track3_kernels_v2_opt.json",
+      "bytes": 9276,
+      "sha256": "ebb5567df04c036e617639e52fd21b5c2688991f92519c1c66f2a5ddc7d09b6d"
+    },
+    {
+      "path": "src/amix_py.py",
+      "bytes": 17401,
+      "sha256": "5e8ba37074956d2ed6b3fd9f01fba7169a592ca334904d0db9539445714b5bc6"
+    },
+    {
+      "path": "src/bcir_avx2_mixer_engine.c",
+      "bytes": 71610,
+      "sha256": "791ee9aad4069533264cc2193b23f612d1eace601ea4028db5793c698154bc1b"
+    },
+    {
+      "path": "src/bcir_avx2_mixer_engine.h",
+      "bytes": 5188,
+      "sha256": "b829e38bb0c04daf32fcb103a257b8d0bf78f961e3ee6b6fd7ed9e9b7216cab4"
+    },
+    {
+      "path": "src/bench_track2_bcir_c.c",
+      "bytes": 9871,
+      "sha256": "f63e1eab9ef7ce7e413eae414f713530a8e87e042e78b220e39f4b7e3a0c703c"
+    },
+    {
+      "path": "src/bench_track2_ggml_cpp.cpp",
+      "bytes": 16042,
+      "sha256": "aca7035d8fd54531b9fae77e9f6bbe3e5d9a83633fdfaef4dd4cdd97349d08e0"
+    },
+    {
+      "path": "src/bench_track2_openvino_cpp.cpp",
+      "bytes": 12258,
+      "sha256": "1c777f4dfa0baf53fcd8785f05f0d528e402a576fe1c269eab75ce587fd76768"
+    },
+    {
+      "path": "src/bench_track2_ort_c.c",
+      "bytes": 13223,
+      "sha256": "c35ff6a0c3773788682d5b2730016a47c562761eb5d1fd8f0a05ee438d573872"
+    },
+    {
+      "path": "src/bench_track3_kernels_c.cpp",
+      "bytes": 63848,
+      "sha256": "738c4e6cc180183f7bc4c90082751e8fe75ab2784c215e47826e814a160aa351"
+    },
+    {
+      "path": "src/export_b0_gqa_for_track2.py",
+      "bytes": 14850,
+      "sha256": "215129a396e5e7802e78a88d27e1e3f0b52e1e58d786761bfb34559ac1e21688"
+    },
+    {
+      "path": "src/export_b0_gqa_ov_sdpa.py",
+      "bytes": 7918,
+      "sha256": "ed7a9c83251e3046a551892580a5cbf62973843f3da0f77efa9187dcc2903719"
+    },
+    {
+      "path": "src/jax_adv_mixer.py",
+      "bytes": 22075,
+      "sha256": "1c35904a34c343409b521aeb2a6d7043ee074ee48c2da212e874206a6ff93571"
+    },
+    {
+      "path": "src/make_figures_intel.py",
+      "bytes": 26622,
+      "sha256": "3e01064b8a5895231c036a42cb014b4377c6d56741344451072f290b10913682"
+    },
+    {
+      "path": "src/run_track2_zero_python.py",
+      "bytes": 8741,
+      "sha256": "e299051b23429e33f792e7ff8d4ccf8b523acc1181eac5a0fda8ddf8148da460"
+    },
+    {
+      "path": "src/stage1_bcir_vs_jax_train.py",
+      "bytes": 38854,
+      "sha256": "fccd349fbdeee51997ddc9e9016a73ea686a16b2df6c2a9c3a5848aede4abf96"
+    }
+  ]
+}
