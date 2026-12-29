@@ -1,0 +1,75 @@
+{
+  "all_pass": true,
+  "rows": [
+    {
+      "arch": "B0_GQA",
+      "n_params": 656512,
+      "bcir_1t2t_fwd_diffs": 0,
+      "bcir_1t2t_grad_diffs": 0,
+      "bcir_1t2t_step_diffs": 0,
+      "fwd_rel_l2_vs_jax": 9.721550200330261e-07,
+      "loss_abs_diff_vs_jax": 9.289680580337745e-08,
+      "grad_rel_l2_vs_jax": 6.807291476725226e-07,
+      "step1_w_rel_l2_vs_jax": 1.6579402560329847e-06,
+      "gnorm_bcir": 4.883019443278397,
+      "gnorm_jax": 4.88301944732666,
+      "pass": true
+    },
+    {
+      "arch": "WG11_WedgeGQA",
+      "n_params": 726912,
+      "bcir_1t2t_fwd_diffs": 0,
+      "bcir_1t2t_grad_diffs": 0,
+      "bcir_1t2t_step_diffs": 0,
+      "fwd_rel_l2_vs_jax": 1.0315315964995727e-06,
+      "loss_abs_diff_vs_jax": 1.4355736777105221e-07,
+      "grad_rel_l2_vs_jax": 6.8603280552324e-07,
+      "step1_w_rel_l2_vs_jax": 1.0409012463186152e-06,
+      "gnorm_bcir": 5.015464509730215,
+      "gnorm_jax": 5.0154643058776855,
+      "pass": true
+    },
+    {
+      "arch": "WG11_gNorm_t1",
+      "n_params": 727168,
+      "bcir_1t2t_fwd_diffs": 0,
+      "bcir_1t2t_grad_diffs": 0,
+      "bcir_1t2t_step_diffs": 0,
+      "fwd_rel_l2_vs_jax": 1.050203415746913e-06,
+      "loss_abs_diff_vs_jax": 1.8408595536811845e-07,
+      "grad_rel_l2_vs_jax": 8.409032131934406e-07,
+      "step1_w_rel_l2_vs_jax": 1.0553161595607853e-06,
+      "gnorm_bcir": 5.810052751747789,
+      "gnorm_jax": 5.810052394866943,
+      "pass": true
+    },
+    {
+      "arch": "MWMG_Hybrid",
+      "n_params": 731736,
+      "bcir_1t2t_fwd_diffs": 0,
+      "bcir_1t2t_grad_diffs": 0,
+      "bcir_1t2t_step_diffs": 0,
+      "fwd_rel_l2_vs_jax": 9.641599341043214e-07,
+      "loss_abs_diff_vs_jax": 2.1214904055710804e-07,
+      "grad_rel_l2_vs_jax": 5.642234821584443e-07,
+      "step1_w_rel_l2_vs_jax": 8.050849631827706e-07,
+      "gnorm_bcir": 6.2347521007561015,
+      "gnorm_jax": 6.2347517013549805,
+      "pass": true
+    },
+    {
+      "arch": "Triad_GW_UniSLM",
+      "n_params": 715820,
+      "bcir_1t2t_fwd_diffs": 0,
+      "bcir_1t2t_grad_diffs": 0,
+      "bcir_1t2t_step_diffs": 0,
+      "fwd_rel_l2_vs_jax": 9.485806955027372e-07,
+      "loss_abs_diff_vs_jax": 4.585933579548396e-07,
+      "grad_rel_l2_vs_jax": 6.123185489439711e-07,
+      "step1_w_rel_l2_vs_jax": 7.329373841320797e-07,
+      "gnorm_bcir": 5.792497681802663,
+      "gnorm_jax": 5.7924981117248535,
+      "pass": true
+    }
+  ]
+}

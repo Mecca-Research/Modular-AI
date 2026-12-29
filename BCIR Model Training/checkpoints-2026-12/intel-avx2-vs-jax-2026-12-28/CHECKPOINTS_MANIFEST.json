@@ -1,0 +1,78 @@
+{
+  "bundle": "intel-avx2-vs-jax-2026-12-28",
+  "date": "2026-12-28",
+  "count": 14,
+  "total_bytes": 225764144,
+  "checkpoints": [
+    {
+      "path": "l1/L1_BCIR_B0_GQA_s101.amixckpt",
+      "bytes": 25802104,
+      "sha256": "3c2d4c550a6875749f4de3864a623c25fcc3994046da3b1876d92b6d488a9f09"
+    },
+    {
+      "path": "l1/L1_BCIR_MWMG_Hybrid_s101.amixckpt",
+      "bytes": 25765128,
+      "sha256": "302aa98be9228038e46362d754114297df328480ad1cd9c54a7eef77d1331cef"
+    },
+    {
+      "path": "l1/L1_BCIR_Triad_GW_UniSLM_s101.amixckpt",
+      "bytes": 25919448,
+      "sha256": "51b516bced4840b73e300fa8b1227f83768bc59ab09482c7136b793287220459"
+    },
+    {
+      "path": "l1/L1_BCIR_WG11_gNorm_t1_s101.amixckpt",
+      "bytes": 25765240,
+      "sha256": "bdd4f39d1d0b33ecc7fbe2713ee6d963514a0f5562790c1b1793612765affc14"
+    },
+    {
+      "path": "l1/L1_JAX_B0_GQA_s101.amixckpt",
+      "bytes": 25802104,
+      "sha256": "24a92b6fc4b23b23a27348457c7b6ae4db65530e2c6c98effb07b3776baa77ea"
+    },
+    {
+      "path": "l1/L1_JAX_MWMG_Hybrid_s101.amixckpt",
+      "bytes": 25765128,
+      "sha256": "33a8bada42dbbd19bb12c843702aa6d2663d81875e467d2a58cde74174b1c70a"
+    },
+    {
+      "path": "l1/L1_JAX_Triad_GW_UniSLM_s101.amixckpt",
+      "bytes": 25919448,
+      "sha256": "8ac8e76ce1c8a8fe436cd833a972f76ec253d864a0665a3d6b6bbbabebbfe745"
+    },
+    {
+      "path": "l1/L1_JAX_WG11_gNorm_t1_s101.amixckpt",
+      "bytes": 25765240,
+      "sha256": "29a60afad93c8053fd8c6189a45c509a15526deb4238bb4021d51c9db6c04d74"
+    },
+    {
+      "path": "r0/R0_BCIR_MWMG_Hybrid_cos_st900_s202.amixckpt",
+      "bytes": 3222232,
+      "sha256": "bb7c06488794c6e4a83c407039e6375a0d6c2c33cfb381338c49dc276b1c3a8b"
+    },
+    {
+      "path": "r0/R0_BCIR_WG11_gNorm_t1_wsd_st2600_s101.amixckpt",
+      "bytes": 3203960,
+      "sha256": "15cd76dc9da91bfbcb7fcf871e5821ad27203064f949d338783bbc7564e99bb0"
+    },
+    {
+      "path": "r0/R0_BCIR_WG11_gNorm_t1_wsd_st2600_s202.amixckpt",
+      "bytes": 3203960,
+      "sha256": "c9d16ee04a62b09b9c89d919ccf02cd4e5dd339aeade9ee586a7238865720105"
+    },
+    {
+      "path": "r0/R0_BCIR_WG11_gNorm_t1_wsd_st2600_s303.amixckpt",
+      "bytes": 3203960,
+      "sha256": "bc9fc0316e09a002beb9f8894d70775ad620cf6df50364c850c181be905243c2"
+    },
+    {
+      "path": "r0/R0_JAX_MWMG_Hybrid_cos_st900_s202.amixckpt",
+      "bytes": 3222232,
+      "sha256": "d8a9ed1db17e42114367565ca7a365d3b6387154b8ba0ecccacb397db4af2f30"
+    },
+    {
+      "path": "r0/R0_JAX_WG11_gNorm_t1_wsd_st2600_s202.amixckpt",
+      "bytes": 3203960,
+      "sha256": "e2e2f685f15a41f9cab58caa9f054244c51bc2e9eb0a1dd0326a4bb9aabc5647"
+    }
+  ]
+}
