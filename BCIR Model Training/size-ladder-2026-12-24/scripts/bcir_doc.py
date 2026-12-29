@@ -36,13 +36,16 @@ a6p = Path("/home/claude/ladder/pub/a6_verdict.md")
 a6v = a6p.read_text() if a6p.exists() else ""
 kp = Path("/home/claude/ladder/pub/k1_verdict.md")
 k1v = kp.read_text() if kp.exists() else ""
+s2p = Path("/home/claude/ladder/pub/stage2_verdict.md")
+s2v = s2p.read_text() if s2p.exists() else ""
 vp = Path("/home/claude/ladder/pub/stage1_verdict.md")
 verdict = vp.read_text() if vp.exists() else ""
 out.write_text(f"""# Size ladder for BCIR architectures: the wedge head ported, and stage 1 (2026-12-24)
 
-Status at {stamp}: stage 1 and K1 (key-value shapes) are finished. The second-lookup study has its first
-answer at 0.8M. A6, the Triad and the Poisson-kernel arms are running at 0.8M and 4.4M, and stage 2 (the
-three-way mix at 13.3M) resumes after them. Tables are regenerated as runs land. Everything here is experimental and changes no earlier result.
+Status at {stamp}: all runs here are finished. Stage 1 and K1 (key-value shapes), A6, the second-lookup
+study, and the Triad and Poisson-kernel arms at 0.8M and 4.4M are in, and stage 2 ran as the shorter test the
+user chose on 2026-12-27: the three-way mix MGWG against B0 on language at 13.3M, 3 seeds. Everything here is
+experimental and changes no earlier result.
 
 ## Question
 
@@ -122,10 +125,13 @@ structure, MPK slots for exact binding. MGWG tests that split as one model: MPK,
 and WG11 at R2 (recall, 60M tokens) and L2 (language, d 384, 8 layers, 13.3M non-embedding, 60M tokens,
 about 2.5 passes of the curated mix with each later pass in a fresh seeded order), every arm's MLP matched
 to B0's count within 0.5%. Two learning rates per arm on seed 101 (the stage 1 best and half of it; for
-MGWG, MH11's and WG11's bests), one more above if the best is the top point, then seeds 202 and 303. Runs
-checkpoint every 20 minutes and a resumed run repeats the uninterrupted one bit for bit, so a container
-restart costs at most that much. A2 is left out of L2 to save host time.
+MGWG, MH11's and WG11's bests), one more above if the best is the top point, then seeds 202 and 303.
+That full plan needs about 70 host hours, and this host stops background runs a few minutes after the agent's
+turn ends, so on 2026-12-27 the user chose a shorter test first: MGWG against B0 on L2 only, 3 seeds, both at
+lr 2e-3 (B0's 4.4M best and in both arms' sweep lists, so no rate sweep). Runs now checkpoint every 5 minutes.
+The two R2 recall runs finished before that (MGWG seed 101 at lr 5e-4 and 1e-3) stay in the table below.
 
+{s2v}
 {s2t}
 ## A6: MPK with 32 slots beside one-group attention (asked for 2026-12-25)
 
