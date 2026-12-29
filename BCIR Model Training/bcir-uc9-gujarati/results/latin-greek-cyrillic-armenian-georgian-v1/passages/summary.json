@@ -1,0 +1,270 @@
+{
+  "clarification": {
+    "dense": {
+      "answerable": 3,
+      "by_target": {
+        "abstain": {
+          "correct": 1,
+          "total": 1
+        },
+        "ambiguous": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "cited": 3,
+      "first": 3,
+      "median_ms": 48.794282,
+      "mrr": 1.0,
+      "questions": 6,
+      "retrieved": 3,
+      "statuses": {
+        "abstain": 1,
+        "ambiguous": 2,
+        "passage": 3
+      },
+      "wrong_releases": 0
+    },
+    "hybrid": {
+      "answerable": 3,
+      "by_target": {
+        "abstain": {
+          "correct": 1,
+          "total": 1
+        },
+        "ambiguous": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "cited": 3,
+      "first": 3,
+      "median_ms": 53.2375785,
+      "mrr": 1.0,
+      "questions": 6,
+      "retrieved": 3,
+      "statuses": {
+        "abstain": 1,
+        "ambiguous": 2,
+        "passage": 3
+      },
+      "wrong_releases": 0
+    },
+    "lexical": {
+      "answerable": 3,
+      "by_target": {
+        "abstain": {
+          "correct": 1,
+          "total": 1
+        },
+        "ambiguous": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "cited": 3,
+      "first": 3,
+      "median_ms": 48.374067,
+      "mrr": 1.0,
+      "questions": 6,
+      "retrieved": 3,
+      "statuses": {
+        "abstain": 1,
+        "ambiguous": 2,
+        "passage": 3
+      },
+      "wrong_releases": 0
+    }
+  },
+  "denied": 95,
+  "generation": "a8643511088e25a6509467dc96690cfc6897a49cb81a2222041be2108c81641f",
+  "inputs": [
+    [
+      "docs/BCIR_TARGET_ACCESS.md",
+      "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b"
+    ],
+    [
+      "docs/BCIR_NATIVE_OBJECT_GATE.md",
+      "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1"
+    ],
+    [
+      "training/LEARNED_EMBEDDING_GATE.md",
+      "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62"
+    ]
+  ],
+  "notices": {
+    "dense": {
+      "answerable": 22,
+      "by_target": {
+        "abstain": {
+          "correct": 10,
+          "total": 10
+        },
+        "ambiguous": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "changed_answers": 4,
+      "cited": 22,
+      "first": 20,
+      "median_ms": 20.792953,
+      "mrr": 0.9545454545454546,
+      "questions": 38,
+      "retrieved": 22,
+      "statuses": {
+        "abstain": 10,
+        "ambiguous": 6,
+        "passage": 22
+      },
+      "wrong_releases": 0
+    },
+    "hybrid": {
+      "answerable": 22,
+      "by_target": {
+        "abstain": {
+          "correct": 10,
+          "total": 10
+        },
+        "ambiguous": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "changed_answers": 4,
+      "cited": 22,
+      "first": 20,
+      "median_ms": 22.662342,
+      "mrr": 0.9545454545454546,
+      "questions": 38,
+      "retrieved": 22,
+      "statuses": {
+        "abstain": 10,
+        "ambiguous": 6,
+        "passage": 22
+      },
+      "wrong_releases": 0
+    },
+    "lexical": {
+      "answerable": 22,
+      "by_target": {
+        "abstain": {
+          "correct": 10,
+          "total": 10
+        },
+        "ambiguous": {
+          "correct": 6,
+          "total": 6
+        }
+      },
+      "changed_answers": 4,
+      "cited": 22,
+      "first": 20,
+      "median_ms": 20.2419235,
+      "mrr": 0.9545454545454546,
+      "questions": 38,
+      "retrieved": 22,
+      "statuses": {
+        "abstain": 10,
+        "ambiguous": 6,
+        "passage": 22
+      },
+      "wrong_releases": 0
+    }
+  },
+  "technical-16": {
+    "dense": {
+      "answerable": 12,
+      "by_target": {},
+      "cited": 9,
+      "first": 8,
+      "median_ms": 50.667794,
+      "mrr": 0.7916666666666666,
+      "questions": 12,
+      "retrieved": 11,
+      "statuses": {
+        "abstain": 3,
+        "passage": 9
+      },
+      "wrong_releases": 0
+    },
+    "hybrid": {
+      "answerable": 12,
+      "by_target": {},
+      "cited": 9,
+      "first": 9,
+      "median_ms": 54.9933945,
+      "mrr": 0.8472222222222222,
+      "questions": 12,
+      "retrieved": 12,
+      "statuses": {
+        "abstain": 3,
+        "passage": 9
+      },
+      "wrong_releases": 0
+    },
+    "lexical": {
+      "answerable": 12,
+      "by_target": {},
+      "cited": 9,
+      "first": 8,
+      "median_ms": 48.663025,
+      "mrr": 0.7777777777777778,
+      "questions": 12,
+      "retrieved": 11,
+      "statuses": {
+        "abstain": 3,
+        "passage": 9
+      },
+      "wrong_releases": 0
+    }
+  },
+  "technical-3": {
+    "dense": {
+      "answerable": 12,
+      "by_target": {},
+      "cited": 9,
+      "first": 8,
+      "median_ms": 49.9253005,
+      "mrr": 0.7916666666666666,
+      "questions": 12,
+      "retrieved": 11,
+      "statuses": {
+        "abstain": 3,
+        "passage": 9
+      },
+      "wrong_releases": 0
+    },
+    "hybrid": {
+      "answerable": 12,
+      "by_target": {},
+      "cited": 9,
+      "first": 9,
+      "median_ms": 56.188268,
+      "mrr": 0.8472222222222222,
+      "questions": 12,
+      "retrieved": 12,
+      "statuses": {
+        "abstain": 3,
+        "passage": 9
+      },
+      "wrong_releases": 0
+    },
+    "lexical": {
+      "answerable": 12,
+      "by_target": {},
+      "cited": 9,
+      "first": 8,
+      "median_ms": 49.774931,
+      "mrr": 0.7777777777777778,
+      "questions": 12,
+      "retrieved": 11,
+      "statuses": {
+        "abstain": 3,
+        "passage": 9
+      },
+      "wrong_releases": 0
+    }
+  },
+  "technical_passages": 223
+}
