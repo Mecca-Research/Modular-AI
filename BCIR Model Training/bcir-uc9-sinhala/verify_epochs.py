@@ -3,7 +3,7 @@
 import hashlib
 import json
 
-BASELINE = "916c285b5c790ff57d245b2681af688b6dfaa1b9288366c06ae4af1425ee1b7b"
+BASELINE = "a7fcae3591c6d113ab7e0d352613182a526d6a11fb6f7aaffd5c03cc831e9bc4"
 NORMALIZATION = "NFC+LF@17.0.0:10d1b427d12456d115819fa517b9371471c59f75934946c6c9fbf527bf4840e4"
 MODES = ("lexical", "dense", "structured", "hybrid")
 # Little-endian Q15 is identical across revisions. The value field alone changed.

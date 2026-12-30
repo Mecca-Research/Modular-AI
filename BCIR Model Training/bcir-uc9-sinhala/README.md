@@ -1,6 +1,6 @@
 # AIS-2 lookup programs and UC-9 Sinhala
 
-[BCIR study and reproduction commands](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/867c6848a58f4adcdcc784ea551d30eab31b85f2/training/tools/slm/UC9_SINHALA.md)
+[BCIR study and reproduction commands](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/1594dc5ef6b44378160824ee8e6baf706ee292c5/training/tools/slm/UC9_SINHALA.md)
  · [Scores](scores.csv)
  · [Training](prealign/summary.json)
  · [Retrieval](results/summary.json)
@@ -65,7 +65,10 @@ for lookup, inference, actions, training stages and checkpoints.
 
 `queries.json` records the six-operation StreamPacks in DER hex,
 their schedules, solver certificates and candidate vectors. The
-original baseline covers 29 public requests and twelve packed fixtures.
+baseline covers 29 public requests and twelve packed fixtures.
+Updating the LLVM cost guide changed the corpus fingerprint. The pinned
+decisions stayed identical. These epochs and certificates bind the updated
+baseline. Use each study's own BCIR revision for source checks.
 All 6,720 candidate records and 984 winners agree with the reference.
 The public baseline specifies predicates and plans. For the row test
 both sides encode the same request name with lexical-hash-v1.
