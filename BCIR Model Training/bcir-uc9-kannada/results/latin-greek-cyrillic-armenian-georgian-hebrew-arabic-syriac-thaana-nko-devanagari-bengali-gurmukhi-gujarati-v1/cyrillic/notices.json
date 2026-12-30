@@ -1,0 +1,3668 @@
+[
+  {
+    "anchor": "Орёл» открывается",
+    "begin": 47,
+    "case": 0,
+    "citation": {
+      "begin": 24,
+      "end": 90,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "407a72bebe9480b370d8ab62b071bd20f778848792b3b99922f31eb90504418b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11610060,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        0,
+        22
+      ],
+      [
+        "download",
+        73,
+        126
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Библиотека «Орёл» открывается в 09:00."
+  },
+  {
+    "anchor": "Орёл» открывается",
+    "begin": 47,
+    "case": 0,
+    "citation": {
+      "begin": 24,
+      "end": 90,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "7e84947479d6042c0829cc3ac1a7a3be9955f5527b55963896e304f2772a516d",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11553571,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Библиотека «Орёл» открывается в 09:00."
+  },
+  {
+    "anchor": "Орёл» открывается",
+    "begin": 47,
+    "case": 0,
+    "citation": {
+      "begin": 24,
+      "end": 90,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "10abadf77b4803231452c87d87e8f2024357ace256e89cc7dd1f196aedcfc839",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12186635,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        0,
+        22
+      ],
+      [
+        "download",
+        73,
+        126
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Библиотека «Орёл» открывается в 09:00."
+  },
+  {
+    "anchor": "Волна» отправляется",
+    "begin": 104,
+    "case": 1,
+    "citation": {
+      "begin": 91,
+      "end": 151,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "89fa8157f3fc9a2e919f7dd458335c6f3188ebcb7a8e234059075634a6fe345a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11288315,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Паром «Волна» отправляется в 08:30."
+  },
+  {
+    "anchor": "Волна» отправляется",
+    "begin": 104,
+    "case": 1,
+    "citation": {
+      "begin": 91,
+      "end": 151,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "04edf78dc6c95f3b4528c568c9864b7df436e1f48e93e802090c5843cfc953f9",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11278915,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Паром «Волна» отправляется в 08:30."
+  },
+  {
+    "anchor": "Волна» отправляется",
+    "begin": 104,
+    "case": 1,
+    "citation": {
+      "begin": 91,
+      "end": 151,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "dc0f43006ba16dc3017f5600e2a85a67d66779c3d557d48a29b99e6cc0fe5869",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12198001,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Паром «Волна» отправляется в 08:30."
+  },
+  {
+    "anchor": "Київський потяг прибуває",
+    "begin": 16,
+    "case": 2,
+    "citation": {
+      "begin": 16,
+      "end": 72,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "c23aac177536858e8e54523dfa17fdfa9a6e739a7e338bfb67746393d86fada4",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11703949,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Київський потяг прибуває о 10:20."
+  },
+  {
+    "anchor": "Київський потяг прибуває",
+    "begin": 16,
+    "case": 2,
+    "citation": {
+      "begin": 16,
+      "end": 72,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "63d96f892a625cd4b9dafe7596113521a0b097752dfb2468ad3efaeaa688da75",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11960385,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Київський потяг прибуває о 10:20."
+  },
+  {
+    "anchor": "Київський потяг прибуває",
+    "begin": 16,
+    "case": 2,
+    "citation": {
+      "begin": 16,
+      "end": 72,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "490d2767f0874827d869dec6dad132700dcfd2ea231e6866b2099c0a1186a606",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12120447,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Київський потяг прибуває о 10:20."
+  },
+  {
+    "anchor": "Вартість квитка",
+    "begin": 73,
+    "case": 3,
+    "citation": {
+      "begin": 73,
+      "end": 126,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "2c2c78f7dae3f7b6be2fccc43aa7bec7e7b2ac20cbe2cc21bc00dc5baaf05939",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11037978,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Вартість квитка — 120 гривень."
+  },
+  {
+    "anchor": "Вартість квитка",
+    "begin": 73,
+    "case": 3,
+    "citation": {
+      "begin": 73,
+      "end": 126,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "0569abb1103f450c618cca99db6b7e431c05a160fa407094c12421f2d13ff177",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 10972176,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Вартість квитка — 120 гривень."
+  },
+  {
+    "anchor": "Вартість квитка",
+    "begin": 73,
+    "case": 3,
+    "citation": {
+      "begin": 73,
+      "end": 126,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "7968ff8ed0ede8606f773e8ba72e06de07b9845042c96090869b37672b4e7f2b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12806307,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Вартість квитка — 120 гривень."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "368f242dee50e4e9742bc4afe2ea9fba1e36f4b69e34e530bb25c1e3a366581a",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 10868025,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7ea89fdbca63280e30bcea0f77f45856428187ed6848f099c3d30afb11865e3a",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11078065,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "701390643413303961ec5a2716b64bae571d5d2ce08970b78a63d9253495cadb",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11893925,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "с первого пути",
+    "begin": 215,
+    "case": 5,
+    "citation": {
+      "begin": 153,
+      "end": 242,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "2bb883013d11345e9324f1851d79691e85c80f4c8c9297491e3ffe5f43fc5dea",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11014012,
+    "mode": "lexical",
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Северный экспресс «Ветер» уходит с первого пути."
+  },
+  {
+    "anchor": "с первого пути",
+    "begin": 215,
+    "case": 5,
+    "citation": {
+      "begin": 153,
+      "end": 242,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "b35641559bba35ce0061d529337d6674718372680688b063ae96ad63b1d743de",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11668756,
+    "mode": "dense",
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Северный экспресс «Ветер» уходит с первого пути."
+  },
+  {
+    "anchor": "с первого пути",
+    "begin": 215,
+    "case": 5,
+    "citation": {
+      "begin": 153,
+      "end": 242,
+      "object": "timetable-0",
+      "revision": "f0784e2094b293ea2cd7b4c77c8bda96803c412076dd04aaa54390132596da66",
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "cc23310cbfbd7e0eb288bdc50a57096d7070c909a878fa3ff3bb9a9f499317fe",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11936580,
+    "mode": "hybrid",
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 0,
+    "status": "passage",
+    "value": "Северный экспресс «Ветер» уходит с первого пути."
+  },
+  {
+    "anchor": "со второго пути",
+    "begin": 56,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 85,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "eace6ee4e190f09e61c88fd4d6dc4405eacb388dc9278b96ff480a386ee1c7d2",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 10995669,
+    "mode": "lexical",
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 2,
+    "status": "passage",
+    "value": "Южный экспресс «Ветер» уходит со второго пути."
+  },
+  {
+    "anchor": "со второго пути",
+    "begin": 56,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 85,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "6c99d44a936af731c43f2a7ca69ed50af8903a3996c985643e9247d7a2a64b04",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11851121,
+    "mode": "dense",
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "rank": 2,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 2,
+    "status": "passage",
+    "value": "Южный экспресс «Ветер» уходит со второго пути."
+  },
+  {
+    "anchor": "со второго пути",
+    "begin": 56,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 85,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "26217f55bed93153e422458b33af3849ddf50ed4aaa41cc9f3b358eae4ad20c5",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12254187,
+    "mode": "hybrid",
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 2,
+    "status": "passage",
+    "value": "Южный экспресс «Ветер» уходит со второго пути."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e7df9c3b5244394370ea57b5676023e444625e4b3798ef92e50054dc64cf3bd7",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 10478217,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2b7b5c940088362805411832907043f1f210316327591c269ff2afce23ff955e",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11237858,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1abcb81a503ae1b92f352d73aceb6537e271423c591ca46476b53bbc62154804",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11394758,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "работает утром",
+    "begin": 158,
+    "case": 8,
+    "citation": {
+      "begin": 127,
+      "end": 186,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "e7df9c3b5244394370ea57b5676023e444625e4b3798ef92e50054dc64cf3bd7",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 10966461,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Бюро «Парк Мира» работает утром."
+  },
+  {
+    "anchor": "работает утром",
+    "begin": 158,
+    "case": 8,
+    "citation": {
+      "begin": 127,
+      "end": 186,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "2b7b5c940088362805411832907043f1f210316327591c269ff2afce23ff955e",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11441101,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Бюро «Парк Мира» работает утром."
+  },
+  {
+    "anchor": "работает утром",
+    "begin": 158,
+    "case": 8,
+    "citation": {
+      "begin": 127,
+      "end": 186,
+      "object": "timetable-1",
+      "revision": "faae91083881b6153a292e1f7506fb9e7e733157a38928586ae3207962bed5d2",
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1abcb81a503ae1b92f352d73aceb6537e271423c591ca46476b53bbc62154804",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12243521,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 1,
+    "status": "passage",
+    "value": "Бюро «Парк Мира» работает утром."
+  },
+  {
+    "anchor": "работает вечером",
+    "begin": 117,
+    "case": 9,
+    "citation": {
+      "begin": 86,
+      "end": 149,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "e7df9c3b5244394370ea57b5676023e444625e4b3798ef92e50054dc64cf3bd7",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11229581,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 2,
+    "status": "passage",
+    "value": "Бюро «Мира Парк» работает вечером."
+  },
+  {
+    "anchor": "работает вечером",
+    "begin": 117,
+    "case": 9,
+    "citation": {
+      "begin": 86,
+      "end": 149,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "2b7b5c940088362805411832907043f1f210316327591c269ff2afce23ff955e",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11152429,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 2,
+    "status": "passage",
+    "value": "Бюро «Мира Парк» работает вечером."
+  },
+  {
+    "anchor": "работает вечером",
+    "begin": 117,
+    "case": 9,
+    "citation": {
+      "begin": 86,
+      "end": 149,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "1abcb81a503ae1b92f352d73aceb6537e271423c591ca46476b53bbc62154804",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12822262,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": 2,
+    "status": "passage",
+    "value": "Бюро «Мира Парк» работает вечером."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "48880449f874ebef2ffe0f818d05a50557c681ab9dae9ff68d381b731232deb9",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11967325,
+    "mode": "lexical",
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7dc110444e7b5fefb904e1004a3c894b166484b2328794cf159286d9d3f13b51",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10576007,
+    "mode": "dense",
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d5ca8b8e8886f27a079adde89aa89e45c4174d8a3b6856d9dffc798bc5f1e8b2",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12358831,
+    "mode": "hybrid",
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "07ec305cd2f16eb606be71431d5687ca5e585ca32137edd867ab85da895a0846",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10622560,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        16,
+        72
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9633b58a48706c5324315b52fd2373700786532ad352e2ed4c1acb160e63073c",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10882055,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "c0e48ea79905a1b1862de39277d4d1e07a8d7182be8cb2e5777d904223ffc764",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12154834,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b78679b9cb268e5c321230afcf9d748b74a1d7ef08162473381e3a379ad4599c",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10388270,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        16,
+        72
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "866694a0277da898570e37369282969e241bec980b2fd43638df625cb7e6b72c",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10353603,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "16aca98982c7d657d565e60066c209270b08dc4851649bda83387f5511c2ca77",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11273299,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6a13c7960e095c8a1f19f2df3b8df43ff288743cb683a2b0fec0d233b960889d",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10904400,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7ab7b0eb68890bf61032742e6a176c471ac429277e94f898a8f40e2b10f1a95b",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10877443,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "387638b280ef8fdc5224fe77668071b64a22a29426b99400026aae5cee54c79a",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11115699,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "download",
+        0,
+        14
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7045b939994f828f2c513def0fd11a22fa411247df8780971cdb1d02b1887c0d",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10320191,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Київський літак",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e08f9129e3849defb0f9118bfaf42c11f4acbaa084a4bc2be6c33d36ad2648fe",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10471383,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Київський літак",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b349732834bfbe8a021f7f088150dc9e9153b73d2d27f6efc434b06bce84eb7d",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11272676,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Київський літак",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        153,
+        242
+      ]
+    ],
+    "registry": "53fcbdb9d55eb7d0d881ba0c14fb14da12eb41006b9bfe1fb4e4f3c58b7c3b91",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "Орёл» открывается",
+    "begin": 47,
+    "case": 0,
+    "citation": {
+      "begin": 24,
+      "end": 90,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "13a4c3941a2954248f0bbda3a247f65112a338c895dfe7f9d974f1ec2acd4130",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14747515,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        0,
+        22
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Библиотека «Орёл» открывается в 11:00."
+  },
+  {
+    "anchor": "Орёл» открывается",
+    "begin": 47,
+    "case": 0,
+    "citation": {
+      "begin": 24,
+      "end": 90,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "8b6df84cb7faba06bb54480fbf2286a3e457b948de3d346e62cdaedab0dbabd0",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14912807,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Библиотека «Орёл» открывается в 11:00."
+  },
+  {
+    "anchor": "Орёл» открывается",
+    "begin": 47,
+    "case": 0,
+    "citation": {
+      "begin": 24,
+      "end": 90,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "326b71c651966883bba1f58c7d15b0965a906586eee396177b58de1a162215cf",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15306007,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        0,
+        22
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Библиотека «Орёл» открывается в 11:00."
+  },
+  {
+    "anchor": "Волна» отправляется",
+    "begin": 104,
+    "case": 1,
+    "citation": {
+      "begin": 91,
+      "end": 151,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "1c6156b17c955f94d94d70475aa34caa380f78be68a252f5d40a4f6776ef909b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14104462,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Паром «Волна» отправляется в 09:45."
+  },
+  {
+    "anchor": "Волна» отправляется",
+    "begin": 104,
+    "case": 1,
+    "citation": {
+      "begin": 91,
+      "end": 151,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "0693fdb83866ae61ac70e809488478178d4932c670575552e608c83a986dae44",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15005937,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Паром «Волна» отправляется в 09:45."
+  },
+  {
+    "anchor": "Волна» отправляется",
+    "begin": 104,
+    "case": 1,
+    "citation": {
+      "begin": 91,
+      "end": 151,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "59f4b36c2d40df8f758d4267314fd7cf8d406fc06fba55ab58c8ff5ae7cdbb02",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15428555,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Паром «Волна» отправляется в 09:45."
+  },
+  {
+    "anchor": "Київський потяг прибуває",
+    "begin": 16,
+    "case": 2,
+    "citation": {
+      "begin": 16,
+      "end": 72,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "cffe3853dfccfd00d62418e38f6c7709d80b934c088ad492489698fa492e73d1",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14608996,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Київський потяг прибуває о 12:50."
+  },
+  {
+    "anchor": "Київський потяг прибуває",
+    "begin": 16,
+    "case": 2,
+    "citation": {
+      "begin": 16,
+      "end": 72,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "9d3038cbdda083f459b9b266f8e14225873a4d0e6093d5b36fc4ed7dc4c9f12b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15175899,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Київський потяг прибуває о 12:50."
+  },
+  {
+    "anchor": "Київський потяг прибуває",
+    "begin": 16,
+    "case": 2,
+    "citation": {
+      "begin": 16,
+      "end": 72,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "4f6b9930f0d5e914b463ffa4d182fe1d8072519f099287a764a92589609e8887",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15081892,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        73,
+        126
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Київський потяг прибуває о 12:50."
+  },
+  {
+    "anchor": "Вартість квитка",
+    "begin": 73,
+    "case": 3,
+    "citation": {
+      "begin": 73,
+      "end": 126,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "ec45f09e89d82875ab895577059901e04be8b7147fc58933cf899caa2b9bd11f",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14399685,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Вартість квитка — 150 гривень."
+  },
+  {
+    "anchor": "Вартість квитка",
+    "begin": 73,
+    "case": 3,
+    "citation": {
+      "begin": 73,
+      "end": 126,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "8f9ec3b4fb9247d1182c127009cbd4f77664162a6028b265ec4b831cacb16bfc",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14957669,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        0,
+        22
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Вартість квитка — 150 гривень."
+  },
+  {
+    "anchor": "Вартість квитка",
+    "begin": 73,
+    "case": 3,
+    "citation": {
+      "begin": 73,
+      "end": 126,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "848a206cd6661dd4461991562e9f5d0d0dc3115bf0c2a96fbd4d2181f8bb80ba",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15205167,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        0,
+        22
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Вартість квитка — 150 гривень."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2e7cfcbf5beeb72fe1c2000a289c11ddc72fadf5cf5ebc5df314c401c8103b76",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14811156,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "0427439c8cd6214436471c46c7b08e37cc0c16edb8c0b6ac515aa4e5fcf1ada9",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14593166,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b0fb8f7bc10660529e3628baf0ec491354bf8e8cb3123430fd3563af8bb27434",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 16499929,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "с первого пути",
+    "begin": 215,
+    "case": 5,
+    "citation": {
+      "begin": 153,
+      "end": 242,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "abed90464f7caa60ed72e3dc032e79b268d69957b16e2ddb012bb4e086e9e1f7",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14786759,
+    "mode": "lexical",
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Северный экспресс «Ветер» уходит с первого пути."
+  },
+  {
+    "anchor": "с первого пути",
+    "begin": 215,
+    "case": 5,
+    "citation": {
+      "begin": 153,
+      "end": 242,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "4088b984c80a75a60e2d97f3b2da765a5966b1b24e69d7f0a86ca127128871ad",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14573020,
+    "mode": "dense",
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Северный экспресс «Ветер» уходит с первого пути."
+  },
+  {
+    "anchor": "с первого пути",
+    "begin": 215,
+    "case": 5,
+    "citation": {
+      "begin": 153,
+      "end": 242,
+      "object": "timetable-0",
+      "revision": "5e01aa3a217a83fcd2fe7c7fb2151e43f00b0a0efa1adadd4803b2264dd897e8",
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "0a45024406c739602115e336eff91ad3878820b0d17a8cf3b2816a57904a5cf4",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15395165,
+    "mode": "hybrid",
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 0,
+    "status": "passage",
+    "value": "Северный экспресс «Ветер» уходит с первого пути."
+  },
+  {
+    "anchor": "со второго пути",
+    "begin": 56,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 85,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "d77793bb6b1f0a0fdee209e8be6d245f593e496f2c5925af6a509b80930c109b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14440018,
+    "mode": "lexical",
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 2,
+    "status": "passage",
+    "value": "Южный экспресс «Ветер» уходит со второго пути."
+  },
+  {
+    "anchor": "со второго пути",
+    "begin": 56,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 85,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "bb2541f5ff178e82d28ea9b4881593b382dcb8ec31219fdbed0d2291fefdc648",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14884269,
+    "mode": "dense",
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "rank": 2,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 2,
+    "status": "passage",
+    "value": "Южный экспресс «Ветер» уходит со второго пути."
+  },
+  {
+    "anchor": "со второго пути",
+    "begin": 56,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 85,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "f479351e03b209230313d97cae010b2aafb38b491e0250db8de500f7726dc0cc",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15139549,
+    "mode": "hybrid",
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 2,
+    "status": "passage",
+    "value": "Южный экспресс «Ветер» уходит со второго пути."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "42ecc2b0fdca999b9219060f6c131f359fdca10933875eff8e704e78e4fb2757",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14843050,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7e270da1b22c095faf9632a9538a35cfdf2464fb6286ec11e1e2f8476aec0eff",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14198720,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "0af136e467dce2682e9e8b24d150a654c250b7f1f7436b7c3259ea7c524249a5",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14940390,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "работает утром",
+    "begin": 158,
+    "case": 8,
+    "citation": {
+      "begin": 127,
+      "end": 186,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "42ecc2b0fdca999b9219060f6c131f359fdca10933875eff8e704e78e4fb2757",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14860639,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Бюро «Парк Мира» работает утром."
+  },
+  {
+    "anchor": "работает утром",
+    "begin": 158,
+    "case": 8,
+    "citation": {
+      "begin": 127,
+      "end": 186,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "7e270da1b22c095faf9632a9538a35cfdf2464fb6286ec11e1e2f8476aec0eff",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14215941,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Бюро «Парк Мира» работает утром."
+  },
+  {
+    "anchor": "работает утром",
+    "begin": 158,
+    "case": 8,
+    "citation": {
+      "begin": 127,
+      "end": 186,
+      "object": "timetable-1",
+      "revision": "62321750fc2a5eb3e593a5e7a460cb6bc3f73788dc5eb2527d15dff3228ab7f8",
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "0af136e467dce2682e9e8b24d150a654c250b7f1f7436b7c3259ea7c524249a5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15960194,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 1,
+    "status": "passage",
+    "value": "Бюро «Парк Мира» работает утром."
+  },
+  {
+    "anchor": "работает вечером",
+    "begin": 117,
+    "case": 9,
+    "citation": {
+      "begin": 86,
+      "end": 149,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "42ecc2b0fdca999b9219060f6c131f359fdca10933875eff8e704e78e4fb2757",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14308802,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 2,
+    "status": "passage",
+    "value": "Бюро «Мира Парк» работает вечером."
+  },
+  {
+    "anchor": "работает вечером",
+    "begin": 117,
+    "case": 9,
+    "citation": {
+      "begin": 86,
+      "end": 149,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "7e270da1b22c095faf9632a9538a35cfdf2464fb6286ec11e1e2f8476aec0eff",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14224043,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 2,
+    "status": "passage",
+    "value": "Бюро «Мира Парк» работает вечером."
+  },
+  {
+    "anchor": "работает вечером",
+    "begin": 117,
+    "case": 9,
+    "citation": {
+      "begin": 86,
+      "end": 149,
+      "object": "timetable-2",
+      "revision": "05ffb41d21bad640a2880d9ebc1d47c26a9781e28893dfe9b69d4bb2db8d57d8",
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "0af136e467dce2682e9e8b24d150a654c250b7f1f7436b7c3259ea7c524249a5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15221672,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": 2,
+    "status": "passage",
+    "value": "Бюро «Мира Парк» работает вечером."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "eb83224841225e1e83cfd0b82aee6f38ee7bab92b428790b343f5315948a1055",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13186523,
+    "mode": "lexical",
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3fd877a03daa70a4ff6ff762948164ea63107288e84ce6ed6fd82db494c3b4af",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13603091,
+    "mode": "dense",
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "c5a76fb9b7a0fdfea0d303708c8d7b2ee43b0a6d0e0c144d6b319321946f8f0b",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15253729,
+    "mode": "hybrid",
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "link",
+        0,
+        85
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5290db0881086312f285e1931468cccbd40614c2ae148fab2f3dfc0863d6c3a9",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13440701,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "file",
+        24,
+        90
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "0dfae5ed513eb29cf0ab85a99cd6c3b2f16e0136d48bd5cd2ddd7a1c80113400",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13668632,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "f1a4be9956c3f55cd299b1f6ee1dd172362676294b8ed1e60b5912d426315548",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15495024,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "521fe24faac3c173cefb3a064934e83a38907f7c35c697639cc20e2136006405",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13801529,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        16,
+        72
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "8933c213d145fb7ff0a1d190ca79e3a83957945ac18eed2698b1250d3c676a93",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13685632,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "073e73d466e41d2eb677848c76d71d2c20640f87f1b46b070bbb70f17ff9949e",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15166538,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        24,
+        90
+      ],
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "link",
+        86,
+        149
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5d8e1176dc8416f29004751de17937a0b9dbac97b33076165f4ac9f58c00b5e1",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15424445,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        0,
+        14
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2a95f55f5af2cad7f9463fb9201d7c52e6417c126113bef36c945ef1d24358d4",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14119129,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "link",
+        86,
+        149
+      ],
+      [
+        "download",
+        127,
+        186
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6366f8960739bef5bc44edacd42240b350bded69f4247069e95aaf7136b720a9",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15569043,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        127,
+        186
+      ],
+      [
+        "download",
+        0,
+        14
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "33852c338fca8d74f028ebb27ab3d096c1e4040851de18f6aa4af8cc8ccebc9a",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13232763,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Київський літак",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        91,
+        151
+      ],
+      [
+        "download",
+        16,
+        72
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1bba85e67cc923b4f42d48aaffeb6d6f8bb7d17a054e8a0b5a928ad5c1b11f52",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13808467,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Київський літак",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "file",
+        153,
+        242
+      ],
+      [
+        "download",
+        73,
+        126
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "da2c52ad81e8898d9dd1c353fdfec8085a508d1248ddd7843f8342c94e319375",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14106753,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Київський літак",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        16,
+        72
+      ],
+      [
+        "download",
+        73,
+        126
+      ],
+      [
+        "file",
+        91,
+        151
+      ]
+    ],
+    "registry": "8cdbeb3c3cc3ab7afb59762783d58f66b010d541bc694a6dedfd203d099941e2",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  }
+]
