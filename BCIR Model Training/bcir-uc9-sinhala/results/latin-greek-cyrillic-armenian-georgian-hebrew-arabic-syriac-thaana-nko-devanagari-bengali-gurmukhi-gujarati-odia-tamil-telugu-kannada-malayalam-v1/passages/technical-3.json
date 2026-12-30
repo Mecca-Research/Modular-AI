@@ -1,0 +1,1523 @@
+[
+  {
+    "anchor": "need a PMU",
+    "begin": 178,
+    "case": 0,
+    "citation": {
+      "begin": 155,
+      "end": 189,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "d3d450e4e38279d3716d528c2ce2cbc570555b912a4f112474d79fad19aac654",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 53639740,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "What do hardware counters need?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ],
+      [
+        "file",
+        3764,
+        3796
+      ],
+      [
+        "download",
+        8554,
+        8676
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "J6's hardware counters need a PMU."
+  },
+  {
+    "anchor": "need a PMU",
+    "begin": 178,
+    "case": 0,
+    "citation": {
+      "begin": 155,
+      "end": 189,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "8e6e66f2d461ad7dc3249d1ed62edbce98fb0e4818aeba631947a3d0cd59b029",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 47016102,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "What do hardware counters need?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ],
+      [
+        "download",
+        9546,
+        9584
+      ],
+      [
+        "file",
+        3798,
+        4038
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "J6's hardware counters need a PMU."
+  },
+  {
+    "anchor": "need a PMU",
+    "begin": 178,
+    "case": 0,
+    "citation": {
+      "begin": 155,
+      "end": 189,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "a60cc0808b5355fbc6ef2b8f2c89a8fb527e43a251d14421966be683908b46b4",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 50912746,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "What do hardware counters need?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ],
+      [
+        "download",
+        9546,
+        9584
+      ],
+      [
+        "file",
+        190,
+        272
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "J6's hardware counters need a PMU."
+  },
+  {
+    "anchor": "bind a device.",
+    "begin": 258,
+    "case": 1,
+    "citation": {
+      "begin": 190,
+      "end": 272,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "973e57b2265717964eef6e2293717fd62489b9cbde01215d2994d8f7d2c630fe",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 44501119,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which driver experiment needs to bind a device?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        190,
+        272
+      ],
+      [
+        "file",
+        155,
+        189
+      ],
+      [
+        "download",
+        7854,
+        7914
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "J7's driver experiment needs to build a kernel module, load it, and bind a device."
+  },
+  {
+    "anchor": "bind a device.",
+    "begin": 258,
+    "case": 1,
+    "citation": {
+      "begin": 190,
+      "end": 272,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "cd54e685d61ada7a05ecf4b8c9ef95581bcbfbc49587bd458545c75687dfa1b0",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 46460805,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which driver experiment needs to bind a device?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        190,
+        272
+      ],
+      [
+        "file",
+        6617,
+        6728
+      ],
+      [
+        "download",
+        758,
+        923
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "J7's driver experiment needs to build a kernel module, load it, and bind a device."
+  },
+  {
+    "anchor": "bind a device.",
+    "begin": 258,
+    "case": 1,
+    "citation": {
+      "begin": 190,
+      "end": 272,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "eb179396414f95b2b62c980adad319da4c49146b006e4b9a2e2d6dc2b0cda767",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 51052100,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which driver experiment needs to bind a device?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        190,
+        272
+      ],
+      [
+        "download",
+        7916,
+        8045
+      ],
+      [
+        "download",
+        758,
+        923
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "J7's driver experiment needs to build a kernel module, load it, and bind a device."
+  },
+  {
+    "anchor": "passes through a virtual PMU",
+    "begin": 5443,
+    "case": 2,
+    "citation": {
+      "begin": 5393,
+      "end": 5472,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "308efadda96b4976908acbed7c9c74dd50bb7c51bd42c3d259ed67e051189a58",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 44024003,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which VM passes through a virtual PMU?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        5393,
+        5472
+      ],
+      [
+        "download",
+        4832,
+        5010
+      ],
+      [
+        "file",
+        6617,
+        6728
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "A physical machine, or a VM whose host explicitly passes through a virtual PMU."
+  },
+  {
+    "anchor": "passes through a virtual PMU",
+    "begin": 5443,
+    "case": 2,
+    "citation": {
+      "begin": 5393,
+      "end": 5472,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "208f04674b6afc44dd5da49cca8373eccdda0fe29844098fb9ee78b16704a0f9",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 46512383,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which VM passes through a virtual PMU?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        5393,
+        5472
+      ],
+      [
+        "download",
+        5853,
+        6070
+      ],
+      [
+        "link",
+        9748,
+        9955
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "A physical machine, or a VM whose host explicitly passes through a virtual PMU."
+  },
+  {
+    "anchor": "passes through a virtual PMU",
+    "begin": 5443,
+    "case": 2,
+    "citation": {
+      "begin": 5393,
+      "end": 5472,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "4d3fe6a23dfa2b2f8c27b5ec9e10ca060ae1fe57cbb8ece1a8eae565c07ce2af",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 60676872,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which VM passes through a virtual PMU?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        5393,
+        5472
+      ],
+      [
+        "link",
+        6140,
+        6454
+      ],
+      [
+        "file",
+        6617,
+        6728
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "passage",
+    "value": "A physical machine, or a VM whose host explicitly passes through a virtual PMU."
+  },
+  {
+    "anchor": "refuses it for any frozen cost table",
+    "begin": 3196,
+    "case": 3,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "e2108cb44377590469a9ecea00c33a47ada26059e94a3a42432140925e048fb9",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 45206161,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "What rejects calibration on shared runners?",
+    "rank": 3,
+    "ranked": [
+      [
+        "link",
+        5251,
+        5295
+      ],
+      [
+        "download",
+        1901,
+        2238
+      ],
+      [
+        "file",
+        3142,
+        3515
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "refuses it for any frozen cost table",
+    "begin": 3196,
+    "case": 3,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "885f0e06e02cc7753950a54c122bf2a350f9202a61c466d00e54d949b0813adb",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 42105173,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "What rejects calibration on shared runners?",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        346,
+        472
+      ],
+      [
+        "download",
+        2497,
+        2625
+      ],
+      [
+        "download",
+        1555,
+        1696
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "refuses it for any frozen cost table",
+    "begin": 3196,
+    "case": 3,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "879737c2651f5fb51ecc4f48810c3becc5c2d2252fec23e82af99f19b273ab11",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 46555340,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "What rejects calibration on shared runners?",
+    "rank": 3,
+    "ranked": [
+      [
+        "link",
+        5689,
+        5879
+      ],
+      [
+        "download",
+        1901,
+        2238
+      ],
+      [
+        "file",
+        3142,
+        3515
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 0,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "Arbitrary-graph object lowering",
+    "begin": 710,
+    "case": 4,
+    "citation": {
+      "begin": 708,
+      "end": 757,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "24c58e08d4c18b54c7e1f8dd9cdb1dde92f944bf6da1842d13056f49c0f2cfdc",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 45987762,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Is arbitrary graph object lowering claimed?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        708,
+        757
+      ],
+      [
+        "link",
+        6960,
+        7056
+      ],
+      [
+        "download",
+        9036,
+        9066
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "> Arbitrary-graph object lowering is not claimed."
+  },
+  {
+    "anchor": "Arbitrary-graph object lowering",
+    "begin": 710,
+    "case": 4,
+    "citation": {
+      "begin": 708,
+      "end": 757,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "adc1c6fe4f1424c04cfcc9cef10cc0ff6145de0077578db8b50333221ff3928b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 49807838,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Is arbitrary graph object lowering claimed?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        708,
+        757
+      ],
+      [
+        "download",
+        9036,
+        9066
+      ],
+      [
+        "download",
+        7402,
+        7624
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "> Arbitrary-graph object lowering is not claimed."
+  },
+  {
+    "anchor": "Arbitrary-graph object lowering",
+    "begin": 710,
+    "case": 4,
+    "citation": {
+      "begin": 708,
+      "end": 757,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "f57bb1727307d13e64d577596bba72fb377bfa96585ec14ebb70d4461050904a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 50807309,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Is arbitrary graph object lowering claimed?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        708,
+        757
+      ],
+      [
+        "download",
+        9036,
+        9066
+      ],
+      [
+        "download",
+        1364,
+        1554
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "> Arbitrary-graph object lowering is not claimed."
+  },
+  {
+    "anchor": "canonical \"integer-only scalar kernel\"",
+    "begin": 3810,
+    "case": 5,
+    "citation": {
+      "begin": 3798,
+      "end": 3867,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "451e02f67e5cf5264dc261dda9feb98bf0a507e6196b7c38d2d1dbe31ed12c24",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 44776926,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "What is the canonical integer-only scalar kernel?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        3798,
+        3867
+      ],
+      [
+        "download",
+        3253,
+        3637
+      ],
+      [
+        "download",
+        473,
+        707
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "eBPF is the\ncanonical \"integer-only scalar kernel\" the roadmap names;"
+  },
+  {
+    "anchor": "canonical \"integer-only scalar kernel\"",
+    "begin": 3810,
+    "case": 5,
+    "citation": {
+      "begin": 3798,
+      "end": 3867,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "7fa44428be3f5df84fba4e2cae0678d7b403569a65e65b9b5f2e4354d0e5c4b6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 44363279,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "What is the canonical integer-only scalar kernel?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        3798,
+        3867
+      ],
+      [
+        "download",
+        6128,
+        6371
+      ],
+      [
+        "file",
+        810,
+        1084
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "eBPF is the\ncanonical \"integer-only scalar kernel\" the roadmap names;"
+  },
+  {
+    "anchor": "canonical \"integer-only scalar kernel\"",
+    "begin": 3810,
+    "case": 5,
+    "citation": {
+      "begin": 3798,
+      "end": 3867,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "f6997b20e204ba424f9410a29c81cc0dbfabcf4c49c6f9681007fbc160fce385",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 50777085,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "What is the canonical integer-only scalar kernel?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        3798,
+        3867
+      ],
+      [
+        "download",
+        3253,
+        3637
+      ],
+      [
+        "download",
+        473,
+        707
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "eBPF is the\ncanonical \"integer-only scalar kernel\" the roadmap names;"
+  },
+  {
+    "anchor": "ELF header is verified",
+    "begin": 3652,
+    "case": 6,
+    "citation": {
+      "begin": 3639,
+      "end": 3797,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "ef42e214b51503a08cd4b7db9b27f8f452a9b1b02d02668ea36d8eb49589f220",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 45409869,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "How is the ELF header verified?",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        3253,
+        3637
+      ],
+      [
+        "download",
+        3639,
+        3797
+      ],
+      [
+        "link",
+        930,
+        938
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "The object's ELF header is verified (`\\x7fELF` + `e_machine`), so the test asserts a\ngenuine native object for the expected ISA, not just a zero-exit compile."
+  },
+  {
+    "anchor": "ELF header is verified",
+    "begin": 3652,
+    "case": 6,
+    "citation": {
+      "begin": 3639,
+      "end": 3797,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "cc009eabf259609c1d5772c6465f4a82c2d9f651f1c98d03ab76efbd269936a1",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 48346205,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "How is the ELF header verified?",
+    "rank": 2,
+    "ranked": [
+      [
+        "file",
+        1086,
+        1196
+      ],
+      [
+        "download",
+        3639,
+        3797
+      ],
+      [
+        "file",
+        6577,
+        6616
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "The object's ELF header is verified (`\\x7fELF` + `e_machine`), so the test asserts a\ngenuine native object for the expected ISA, not just a zero-exit compile."
+  },
+  {
+    "anchor": "ELF header is verified",
+    "begin": 3652,
+    "case": 6,
+    "citation": {
+      "begin": 3639,
+      "end": 3797,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "0cd541c3b91591a1167b30c99d84ad0f7a834c76c0a908eb976284e16649d465",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 51434576,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "How is the ELF header verified?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        3639,
+        3797
+      ],
+      [
+        "download",
+        3253,
+        3637
+      ],
+      [
+        "file",
+        6577,
+        6616
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "The object's ELF header is verified (`\\x7fELF` + `e_machine`), so the test asserts a\ngenuine native object for the expected ISA, not just a zero-exit compile."
+  },
+  {
+    "anchor": "finish it to a real object",
+    "begin": 563,
+    "case": 7,
+    "citation": {
+      "begin": 473,
+      "end": 707,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "28d2a619d1792db032818d2621ad1658840a4766fab727ec54b4f351e6a8be5e",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 44767177,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which compiler finishes the planned kernel?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        473,
+        707
+      ],
+      [
+        "file",
+        6577,
+        6616
+      ],
+      [
+        "download",
+        1901,
+        2238
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "The warranted path — emit the K_BCIR-planned kernel and let\n> the **resident compiler** finish it to a real object — is implemented and tested for\n> the documented single-claim scalar/elementwise slice (eBPF, x86-64, and aarch64)."
+  },
+  {
+    "anchor": "finish it to a real object",
+    "begin": 563,
+    "case": 7,
+    "citation": {
+      "begin": 473,
+      "end": 707,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "54370ed8df9066054ca81a4b6e6539bcac4b1541540eecb310683ae35472855d",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 45089161,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which compiler finishes the planned kernel?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        473,
+        707
+      ],
+      [
+        "download",
+        1901,
+        2238
+      ],
+      [
+        "file",
+        6577,
+        6616
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "The warranted path — emit the K_BCIR-planned kernel and let\n> the **resident compiler** finish it to a real object — is implemented and tested for\n> the documented single-claim scalar/elementwise slice (eBPF, x86-64, and aarch64)."
+  },
+  {
+    "anchor": "finish it to a real object",
+    "begin": 563,
+    "case": 7,
+    "citation": {
+      "begin": 473,
+      "end": 707,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "73366e4f01eff5b8d93828028ee8108b2114b6bcf1576297ebc354ab6287e926",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 50710279,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which compiler finishes the planned kernel?",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        473,
+        707
+      ],
+      [
+        "download",
+        1901,
+        2238
+      ],
+      [
+        "file",
+        6577,
+        6616
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 1,
+    "status": "passage",
+    "value": "The warranted path — emit the K_BCIR-planned kernel and let\n> the **resident compiler** finish it to a real object — is implemented and tested for\n> the documented single-claim scalar/elementwise slice (eBPF, x86-64, and aarch64)."
+  },
+  {
+    "anchor": "corpus keeps",
+    "begin": 459,
+    "case": 8,
+    "citation": {
+      "begin": 395,
+      "end": 541,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "22bb1db94b44902be3f1ecb95cfceb873bbdfd32773a4a54a332c118b449926c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 43295382,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which provider does the corpus keep for retrieval evaluation?",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        395,
+        541
+      ],
+      [
+        "link",
+        1027,
+        1180
+      ],
+      [
+        "download",
+        1898,
+        1900
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "passage",
+    "value": "> **Status (2026-09-10): STOP — measured, not inferred.** The corpus keeps `lexical-hash-v1`\n> as the provider its retrieval evaluation runs on."
+  },
+  {
+    "anchor": "corpus keeps",
+    "begin": 459,
+    "case": 8,
+    "citation": {
+      "begin": 395,
+      "end": 541,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "7a80138a68cb7522128d25f4dc6def25d959ec65ee0fed734cc838a8102ee900",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 56386949,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which provider does the corpus keep for retrieval evaluation?",
+    "rank": 2,
+    "ranked": [
+      [
+        "link",
+        1747,
+        1899
+      ],
+      [
+        "link",
+        395,
+        541
+      ],
+      [
+        "link",
+        8932,
+        9137
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "passage",
+    "value": "> **Status (2026-09-10): STOP — measured, not inferred.** The corpus keeps `lexical-hash-v1`\n> as the provider its retrieval evaluation runs on."
+  },
+  {
+    "anchor": "corpus keeps",
+    "begin": 459,
+    "case": 8,
+    "citation": {
+      "begin": 395,
+      "end": 541,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "0d0b53b4a5c4ce3e217f6b5a1505e729f9200e1e06dc06dda4a154f8cc00f3d7",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 51037387,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which provider does the corpus keep for retrieval evaluation?",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        395,
+        541
+      ],
+      [
+        "link",
+        1747,
+        1899
+      ],
+      [
+        "link",
+        1027,
+        1180
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "passage",
+    "value": "> **Status (2026-09-10): STOP — measured, not inferred.** The corpus keeps `lexical-hash-v1`\n> as the provider its retrieval evaluation runs on."
+  },
+  {
+    "anchor": "0.221 against",
+    "begin": 686,
+    "case": 9,
+    "citation": {
+      "begin": 542,
+      "end": 815,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "9fcf8ba9bd6f7e58d57b87c7c98e47a7e8976c0b1f8a6adb9041328ca2059650",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 44952607,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "What overall MRR did the hosted student reach?",
+    "rank": 2,
+    "ranked": [
+      [
+        "file",
+        4445,
+        4575
+      ],
+      [
+        "link",
+        542,
+        815
+      ],
+      [
+        "link",
+        1181,
+        1397
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "passage",
+    "value": "A student trained inside BCIR's own hosted\n> stack, distilling the corpus's own lexical teacher over the whole corpus, reached overall\n> MRR@10 0.221 against that baseline's 0.593 — and its ceiling *is* the baseline, because\n> imitating a teacher cannot beat the teacher."
+  },
+  {
+    "anchor": "0.221 against",
+    "begin": 686,
+    "case": 9,
+    "citation": {
+      "begin": 542,
+      "end": 815,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "016c152ecf503ca422640dba237571e17613a2cea70bc1f11cff10b2a986ec04",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 46363578,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "What overall MRR did the hosted student reach?",
+    "rank": 2,
+    "ranked": [
+      [
+        "link",
+        4886,
+        5165
+      ],
+      [
+        "link",
+        542,
+        815
+      ],
+      [
+        "download",
+        5384,
+        5714
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "passage",
+    "value": "A student trained inside BCIR's own hosted\n> stack, distilling the corpus's own lexical teacher over the whole corpus, reached overall\n> MRR@10 0.221 against that baseline's 0.593 — and its ceiling *is* the baseline, because\n> imitating a teacher cannot beat the teacher."
+  },
+  {
+    "anchor": "0.221 against",
+    "begin": 686,
+    "case": 9,
+    "citation": {
+      "begin": 542,
+      "end": 815,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "8a98e9e516b3813a9c82b101e82bb6114b022879c9a74aed26913a615bf3e175",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 52265884,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "What overall MRR did the hosted student reach?",
+    "rank": 2,
+    "ranked": [
+      [
+        "link",
+        4886,
+        5165
+      ],
+      [
+        "link",
+        542,
+        815
+      ],
+      [
+        "link",
+        1545,
+        1746
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "passage",
+    "value": "A student trained inside BCIR's own hosted\n> stack, distilling the corpus's own lexical teacher over the whole corpus, reached overall\n> MRR@10 0.221 against that baseline's 0.593 — and its ceiling *is* the baseline, because\n> imitating a teacher cannot beat the teacher."
+  },
+  {
+    "anchor": "can obtain offline",
+    "begin": 5724,
+    "case": 10,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "d2a3a1e4d45ec3a7e474eb37541c728eeed039c022006676880f6f62f5572a28",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 39572953,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which teacher is available offline?",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        542,
+        815
+      ],
+      [
+        "link",
+        9526,
+        9588
+      ],
+      [
+        "link",
+        2017,
+        2032
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "can obtain offline",
+    "begin": 5724,
+    "case": 10,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "e1ec27ba1111354e1a8878b2d420c77478e719e7ef849ddbcb1903983c6ee82c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 41910244,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which teacher is available offline?",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        5689,
+        5879
+      ],
+      [
+        "file",
+        6979,
+        7024
+      ],
+      [
+        "link",
+        11562,
+        11711
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "can obtain offline",
+    "begin": 5724,
+    "case": 10,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "09cfdbf25f74bc5bbcaf2e1b8265808f8197d38dfff9b2ff681173fa77cd6dd1",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 51180729,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which teacher is available offline?",
+    "rank": 3,
+    "ranked": [
+      [
+        "link",
+        542,
+        815
+      ],
+      [
+        "link",
+        7219,
+        7496
+      ],
+      [
+        "link",
+        5689,
+        5879
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "Tripling the training budget bought",
+    "begin": 4667,
+    "case": 11,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "3e90dfa25d4eb9c78823fb391942c72cf4001c7e0ff4556981ee670245bd34f9",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 40484992,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "What is the obstacle after tripling the training budget?",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        4626,
+        4755
+      ],
+      [
+        "link",
+        10372,
+        10509
+      ],
+      [
+        "link",
+        3709,
+        4189
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "Tripling the training budget bought",
+    "begin": 4667,
+    "case": 11,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "4d04f777e3d904b9c72a156e747e05d2a4a1637f133e6946717f872f0b0e9092",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 43823337,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "What is the obstacle after tripling the training budget?",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        4626,
+        4755
+      ],
+      [
+        "link",
+        9589,
+        9693
+      ],
+      [
+        "link",
+        10372,
+        10509
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "Tripling the training budget bought",
+    "begin": 4667,
+    "case": 11,
+    "citation": null,
+    "correct": false,
+    "envelope_sha256": "b2a9d1c95a28a3db2c0aee8b90952573e594a0387177338d04fc62bd12c83f06",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 47559985,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "What is the obstacle after tripling the training budget?",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        4626,
+        4755
+      ],
+      [
+        "link",
+        10372,
+        10509
+      ],
+      [
+        "link",
+        4389,
+        4443
+      ]
+    ],
+    "registry": "9ec98f0fd1976d3038909e90072eface89bc1b198bc515c9a3fc524816cc21ae",
+    "source": 2,
+    "status": "abstain",
+    "value": null
+  }
+]
