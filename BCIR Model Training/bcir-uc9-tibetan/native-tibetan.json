@@ -1,0 +1,60 @@
+{
+  "break_pins": "6e8dea117e859703a69791b28e6f46f3c1f6b84a2f30fd0e6b715eb88cd79b97",
+  "generation": "4c184f4e4ba3051f2c80e427a655aa608f528bed7adc26554093bfa9ef3245d4",
+  "image_sha256": "88f5f9830c75a1088235245640feefec04b38c63869bb2d40deb4439859c096b",
+  "library_sha256": "282b369c8f744b163694a9e2f57c53d6a23e2bde3c83e85f2a0ea1981eacee24",
+  "native_cfront": {
+    "driver_sha256": "64e45d551d32eb95cfc8c3627776dd9fdc08f6da7af2ec5536cbea4103565529",
+    "emitted_sha256": "f775fccfdbab44259e55c162636c937a9cc742275ccf48f959ed347de93d7b99",
+    "input_sha256": "5b9d3782d69fbf651d1026f59dd49e5b224f43373a07589d25a05c3361e5a00b",
+    "test_points": 1114112,
+    "verified_units": {
+      "bcir_uc_bpe.c": "b65ed11274382d0ad676079ebfdd3a77f7e1d657c48d94cb1216e4b93b487690",
+      "bcir_uc_catalog.c": "8361da24bebc154fc6fed585048cc741b141b30fd615ae63295a63cca102bbeb",
+      "bcir_uc_idna.c": "c8343c31221f796bcb3463b668b6b82a37c79ef235e56ccff1a8858e4d8ae220",
+      "bcir_uc_segment.c": "df4c5c36e999f24cd99966f53b6c95005bd5b7fe223ae588c646931b3cd10fb5",
+      "bcir_uc_source.c": "25085e74d51a3e8de3cf0638f6c1328706f7d7914ed894803c99fcf89cd2741b",
+      "bcir_uc_text.c": "cd2947fd5b9ca5f658e4a8ac7df2daf112aac8e11e84d67d5e06dc4642b44d7f",
+      "bcir_unicode.c": "8625d4174b68fc8ac2f97220aef62fdd277f6dc7a69929364b1badbb4e379d86"
+    }
+  },
+  "opt": "O3",
+  "plans": {
+    "uc_mix": {
+      "R12_lowering_contract": "skip",
+      "R13_provenance_digest": "f8454365b725c8dd",
+      "R17_accuracy": "exact (integer / Q-fixed, 0 ULP)",
+      "R18_callgraph_integrity": "clean",
+      "R1_R9_module_plan": "clean",
+      "claims": 6,
+      "effect_reads": "-",
+      "effect_writes": "-",
+      "function": "uc_mix",
+      "link_flags": "-",
+      "plan_score": "102",
+      "target": "x86-64-avx512"
+    },
+    "uc_page": {
+      "R12_lowering_contract": "skip",
+      "R13_provenance_digest": "e0492bda75c42299",
+      "R17_accuracy": "exact (integer / Q-fixed, 0 ULP)",
+      "R18_callgraph_integrity": "clean",
+      "R1_R9_module_plan": "clean",
+      "claims": 2,
+      "effect_reads": "-",
+      "effect_writes": "-",
+      "function": "uc_page",
+      "link_flags": "-",
+      "plan_score": "34",
+      "target": "x86-64-avx512"
+    }
+  },
+  "records_sha256": "1aba2da2924d13c6486b981cba7b958555af10548f8d5369d08f0e67211097a9",
+  "schema": {
+    "digest": "50d8dc31acb07dfa0cde48f7bd435ab3c151c64bfa05fc02fbf9e4820c6eb852",
+    "status": "compiled",
+    "types": 47
+  },
+  "shift": 6,
+  "words": 1854304
+}
