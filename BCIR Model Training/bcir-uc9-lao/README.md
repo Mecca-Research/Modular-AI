@@ -1,6 +1,6 @@
 # BCIR model training • UC-9 Lao and AIS-4
 
-[Training code, results and reproduction commands](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/6fad741bdf99d8320cea63a3c9f62b5f861ef4dc/training/tools/slm/UC9_LAO.md) · [Catalog join contract](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/6fad741bdf99d8320cea63a3c9f62b5f861ef4dc/training/tools/unicode/LOOKUP.md#catalog-joins)
+[Training code, results and reproduction commands](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/35785ab2ce5f523a786e905f6757956a15d3cb23/training/tools/slm/UC9_LAO.md) · [Catalog join contract](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/35785ab2ce5f523a786e905f6757956a15d3cb23/training/tools/unicode/LOOKUP.md#catalog-joins)
 
 ## Read the evidence
 
@@ -40,6 +40,12 @@ do not describe current office holders or real schedules. The grant
 and conflict checks remain at delivery. The collected records do not
 update the model or grant permission to read future revisions.
 
+The timings and original training run used BCIR `6fad741bdf99d8320cea63a3c9f62b5f861ef4dc`.
+The replay revision linked above bounds each role join by the rows
+ranked for that request. Repeating the join study on this revision
+reproduced [the full ledger](joins.json) byte for byte, including
+all 2,816 serving decisions. The original timing samples are retained.
+
 ## Replay
 
 Keep this directory beside the previous UC-9 studies and
@@ -52,7 +58,7 @@ python3 -B verify.py --bcir /path/to/BCIR
 ```
 
 The second command additionally checks technical source bytes and
-plan pins with BCIR checked out at `6fad741bdf99d8320cea63a3c9f62b5f861ef4dc`. Both commands
+plan pins with BCIR checked out at `35785ab2ce5f523a786e905f6757956a15d3cb23`. Both commands
 verify file hashes, reconstruct test partitions and scores, validate
 lookup evidence and recompute joins from raw columns and capture
 fields. Use the linked training commands to rerun the models and
