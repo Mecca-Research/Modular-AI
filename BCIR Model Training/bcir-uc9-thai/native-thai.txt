@@ -1,0 +1,12 @@
+Native Unicode witnesses: PASSED
+UnicodeData: 40555 indexed spans, 299382 explicit ages and classes
+Catalog: 346 blocks, 6374 DER records, all field tags, aliases and ages
+Normalization: 400680 identities, 1585 folds, 10583 NFKC_CF
+Security: 6565 confusables, 6391 IDNA rows and all option masks
+grapheme: 766 vectors, 5503 splits plus byte-at-a-time
+word: 1944 vectors, 11843 splits plus byte-at-a-time
+CollationTest_NON_IGNORABLE_SHORT.txt: 208040 exact keys and 30 non-scalar refusals
+CollationTest_SHIFTED_SHORT.txt: 229830 exact keys and 30 non-scalar refusals
+Training: prepared corpus, lexical rev 2, four fits, both rank strategies, IDs, manifests and batches
+Registry: range search and nine page sizes, integrity, offsets and R11 stale bindings
+Native Unicode gate: PASSED (catalog, normalize, security, idna, segment, collate, training, registry)
