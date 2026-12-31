@@ -1,0 +1,137 @@
+[
+  {
+    "correct": 16,
+    "mae": [
+      0.22783052921295166,
+      0.46418705582618713,
+      0.4720655381679535
+    ],
+    "model": "cda3eb011f58193f4579b50ccdafea87097e4c830fb21e7b2ce3975f50a95d1d",
+    "n": 24,
+    "record_correct": 84,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-off-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 11,
+    "mae": [
+      0.17233186960220337,
+      0.38339605927467346,
+      0.39271870255470276
+    ],
+    "model": "201df6caf613ee5c94e3c89a81a6820ca518bfc5d48d734c1f3349f8fbcc6ef6",
+    "n": 24,
+    "record_correct": 181,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-shuffled-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 24,
+    "mae": [
+      0.2382352352142334,
+      0.2408391386270523,
+      0.3741924464702606
+    ],
+    "model": "c6c7f081cfe91dce5cd79e24dbfed21b6a82251b8463cb5229ca49eb28957420",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-true-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 19,
+    "mae": [
+      0.23871038854122162,
+      0.4322532117366791,
+      0.3925621807575226
+    ],
+    "model": "1782c2942a3809ebe15e22e22eb03abc264c73e41c1301a0c9f42948e26c98e7",
+    "n": 24,
+    "record_correct": 67,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-off-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 18,
+    "mae": [
+      0.29120326042175293,
+      0.48807382583618164,
+      0.4568992555141449
+    ],
+    "model": "1c7ed4ba4748ea728c84715aa87df14835d7bfd48120b95de357f4faa6d08b8d",
+    "n": 24,
+    "record_correct": 195,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-shuffled-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 21,
+    "mae": [
+      0.214494526386261,
+      0.24272389709949493,
+      0.3182991147041321
+    ],
+    "model": "22be6eac2c545412b67e879b555c4d8fb2dc42a91488b398130932baefbd86ef",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-true-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 17,
+    "mae": [
+      0.1959647685289383,
+      0.44370710849761963,
+      0.5149025321006775
+    ],
+    "model": "f702bfedb5cf272bf00bfa00f2292b4bf9b384e25d068659f201d5d0e179095f",
+    "n": 24,
+    "record_correct": 123,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-off-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 16,
+    "mae": [
+      0.2567260265350342,
+      0.5374018549919128,
+      0.5283276438713074
+    ],
+    "model": "6b6e850cb66d27273acc1bac62fde4804f4fa5ded8a1959b6605bfbcd1879bd7",
+    "n": 24,
+    "record_correct": 178,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-shuffled-direct",
+    "script": "Laoo"
+  },
+  {
+    "correct": 22,
+    "mae": [
+      0.24343045055866241,
+      0.3193230926990509,
+      0.30964794754981995
+    ],
+    "model": "abdea83fdcfdd23550bb4d744fd305c2b4f52cdffc66fe83f579f3a9b3957473",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-true-direct",
+    "script": "Laoo"
+  }
+]
