@@ -34,12 +34,13 @@ jobs:
             warehouse
             BCIR Model Training/Unicode Language Processing/bcir-portable-unicode
             BCIR Model Training/Unicode Language Processing/bcir-language-only
+            BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding
       - &toolkit
         name: BCIR toolkit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
-          ref: 3a66a5215f2df488eb241d76ae40973fa8f24fa0
+          ref: 343daaf3a4b32e2a32ce79067fa37364c3a937b5
           persist-credentials: false
           path: bcir
       - name: Python with Unicode 17
@@ -66,6 +67,8 @@ jobs:
           python "$study/check_profiles.py" build/full/catalog
       - name: Audit registered language panels and matched budgets
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-language-only/verify.py"
+      - name: Audit the semantic registration, revision gates and DER count ledgers
+        run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding/verify_release.py"
       - name: Rebuild UnicodeData properties and compare generation identities
         run: |
           python database/python_ucd.py --sources build/full/sources --profile hangul-storage-v1 --output build/python-ucd
@@ -189,6 +192,10 @@ jobs:
         env:
           MKL_CBWR: COMPATIBLE
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-language-only/verify.py" --replay build/compact/catalog
+      - name: Replay twelve structured readers and live evidence across 24 profiles
+        env:
+          MKL_CBWR: COMPATIBLE
+        run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding/verify_release.py" --replay
       - name: Rebuild and train without checkpoint input
         if: runner.os == 'Linux'
         run: |
