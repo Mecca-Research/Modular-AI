@@ -98,3 +98,14 @@ at least 85% correct at each memory stage and no more than two points
 forgotten after unrelated edits. Development cannot qualify. Passing
 permits a broader controlled test only. It confers no education level,
 world knowledge or permission to connect an external knowledge source.
+
+### Execution amendment before development and test
+
+The first blocked sampler incorrectly required every course to fill whole
+batches. It stopped after the first balanced fit, before any development
+or test inference. Keep the original balanced sequence and all examples.
+Sort the complete blocked stream before chunking into batches of 48.
+Use the first update completing each block (334, 507, 600, 640).
+The two boundary batches contain 32 and 16 examples of the next course.
+This correction changes neither exposure nor the planned comparisons.
+Restart all fits and verify the first balanced state against the partial run.

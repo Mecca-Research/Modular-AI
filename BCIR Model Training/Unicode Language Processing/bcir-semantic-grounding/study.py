@@ -125,15 +125,18 @@ def schedule(items, seed, mode):
         ends.append(len(batches))
     if mode == "blocked":
         sequence = [i for batch in batches for i in batch]
-        batches = []
+        width = PLAN["batch"]
+        ordered = []
         ends = []
         for skill in SKILLS:
-            ids = [i for i in sequence if items[i]["skill"] == skill]
-            c.require(len(ids) % PLAN["batch"] == 0, "ragged block")
-            batches.extend(
-                ids[i : i + PLAN["batch"]] for i in range(0, len(ids), PLAN["batch"])
-            )
-            ends.append(len(batches))
+            ordered.extend(i for i in sequence if items[i]["skill"] == skill)
+            # The first complete update containing the last draw of this course.
+            ends.append((len(ordered) + width - 1) // width)
+        c.require(
+            sorted(sequence) == sorted(ordered) and len(ordered) % width == 0,
+            "lost draw",
+        )
+        batches = [ordered[i : i + width] for i in range(0, len(ordered), width)]
     else:
         c.require(mode == "balanced", "unregistered schedule")
     return batches, ends
