@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import benchmark
+import check_supplement
 import lab
 import projections
 import scores
@@ -33,9 +34,10 @@ def check_folder(folder):
     dev = folder.name == "dev"
     n = 8 if dev else 200
     metrics = c.read(folder / "scores.json")
-    prior = c.read(folder / "regression.json")
+    baseline = lab.ROOT / "test" if folder.name == "corrected" else folder
+    prior = c.read(baseline / "regression.json")
     losses, exact = scores.regression(prior)
-    memory = c.read(folder / "memory.json")
+    memory = c.read(baseline / "memory.json")
     c.require(exact and max(losses.values()) == 0, "prior regression")
     c.require(
         all(len([p for p in prior["panels"] if p["seed"] == s]) == 57 for s in SEEDS),
@@ -54,9 +56,22 @@ def check_folder(folder):
     )
     c.require((folder / "verified.der").read_bytes() == scores.encode(metrics), "DER drift")
     meta = c.read(folder / "transfer.json")
+    if folder.name == "corrected":
+        fix = c.read(ROOT / "amendment.json")
+        c.require(
+            meta["previous"] == fix["prior_trace"] == c.read(baseline / "transfer.json")["trace"]
+            and meta["rerun"] == 2880
+            and meta["revised"] == 288
+            and meta["reused"] == 69120,
+            "amendment drift",
+        )
     c.require(set(meta["scalar"]) == set(meta["timing"]) == set(SCRIPTS), "profile coverage")
     c.require(
-        all(m["questions"] == 15 * n for m in meta["timing"].values()), "missing transfer items"
+        all(
+            m["questions"] == 15 * (8 if folder.name == "corrected" else n)
+            for m in meta["timing"].values()
+        ),
+        "missing transfer items",
     )
     keys = set()
     for r in metrics:
@@ -127,6 +142,7 @@ def replay():
 
     models = lab.load_models()
     lab.compare_domain()
+    check_supplement.replay(models)
     guards.run(lab.generation("Hang"))
     sample = lab.split()[::8]
     counts = collections.Counter()
@@ -158,9 +174,10 @@ if __name__ == "__main__":
     ap.add_argument("--replay", action="store_true")
     args = ap.parse_args()
     check_sources()
-    for d in ("dev", "test"):
+    for d in ("dev", "test", "corrected"):
         check_folder(ROOT / d)
     check_speed()
+    check_supplement.check()
     if args.replay:
         replay()
-    print("Verified 57 frozen panels, 1,728 transfer cells and two DER ledgers")
+    print("Verified 57 frozen panels, 2,592 transfer cells and three DER ledgers")

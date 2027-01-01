@@ -146,8 +146,9 @@ def summarize(folder, trace):
     c.require(meta["trace"] == lab.sha(trace), "wrong transfer trace")
     with gzip.open(trace) as f:
         rows = [json.loads(line) for line in f]
-    prior = c.read(folder / "regression.json")
-    memory = c.read(folder / "memory.json")
+    baseline = lab.ROOT / "test" if folder.name == "corrected" else folder
+    prior = c.read(baseline / "regression.json")
+    memory = c.read(baseline / "memory.json")
     losses, exact = regression(prior)
     panels = []
     for _, group in itertools_groups(rows, ("profile", "skill")):
