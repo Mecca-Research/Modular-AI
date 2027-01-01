@@ -7,11 +7,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 from pathlib import Path
 
 WORK = Path(__file__).resolve().parent.parent
-MOD_AI = Path("/home/antigravity/Mecca-Research/Modular-AI")
+_DEFAULT_MOD_AI = (
+    WORK.parent.parent
+    if (WORK.parent.parent / "BCIR Model Training").exists()
+    else Path("/home/antigravity/Mecca-Research/Modular-AI")
+)
+MOD_AI = Path(os.environ.get("MODULAR_AI_ROOT", str(_DEFAULT_MOD_AI)))
 _ARCHIVED_V3_RES = MOD_AI / "BCIR Model Training" / "bcir-haswell-v3-vs-intel-stacks-study" / "results"
 _ARCHIVED_V2_RES = MOD_AI / "BCIR Model Training" / "bcir-intel-avx2-vs-jax-openvino-ggml-ort-study" / "results"
 V3_RES = _ARCHIVED_V3_RES

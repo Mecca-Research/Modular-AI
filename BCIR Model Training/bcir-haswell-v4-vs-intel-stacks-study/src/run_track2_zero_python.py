@@ -35,17 +35,12 @@ _LOCAL_CKPT_L1 = WORK / "checkpoints" / "l1"
 _ARCHIVED_CKPT_L1 = WORK.parent / "checkpoints-2027-01" / "haswell-v4-2027-01-01" / "l1"
 CKPT_L1 = _LOCAL_CKPT_L1 if _LOCAL_CKPT_L1.exists() else _ARCHIVED_CKPT_L1
 
-_DEFAULT_UC8B = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/avx2_mixer_vs_pytorch_work/data/"
-    "bpe4096_uc8b_f156.npy"
+UC8B_FEATS = Path(
+    os.environ.get("BCIR_UC8B_FEATS", str(WORK.parent / "avx2_mixer_vs_pytorch_work" / "data" / "bpe4096_uc8b_f156.npy"))
 )
-_DEFAULT_DEV_BIN = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-    "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/kv_study_work/data/corpus/dev.bin"
+DEV_BIN = Path(
+    os.environ.get("BCIR_DEV_BIN", str(WORK.parent / "kv_study_work" / "data" / "corpus" / "dev.bin"))
 )
-UC8B_FEATS = Path(os.environ.get("BCIR_UC8B_FEATS", str(_DEFAULT_UC8B)))
-DEV_BIN = Path(os.environ.get("BCIR_DEV_BIN", str(_DEFAULT_DEV_BIN)))
 
 
 def run_bin(cmd: list[str], extra_env: dict[str, str] | None = None):
@@ -127,7 +122,7 @@ def main():
     # 3. BCIR C11 v4 Custom Advanced Mixers (4K decode showcase: f32, f16, q8_kv16, q8_kv8)
     adv_ckpts = [
         ("MWMG_Hybrid", mwmg_ckpt, "-"),
-        ("Triad_GW_UniSLM", triad_ckpt, str(UC8B_FEATS)),
+        ("Triad_GW_UniSLM", triad_ckpt, str(UC8B_FEATS) if UC8B_FEATS.exists() else "-"),
         ("WG11_gNorm_t1", wg11_ckpt, "-"),
     ]
     for aname, cpath, fpath in adv_ckpts:

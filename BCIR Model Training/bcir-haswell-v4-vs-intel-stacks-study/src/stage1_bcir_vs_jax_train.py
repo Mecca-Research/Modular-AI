@@ -30,11 +30,11 @@ import numpy as np
 
 WORK = Path(__file__).resolve().parent.parent
 PR872_WORK = WORK.parent / "avx2_mixer_vs_pytorch_work"
-DATA_BASE = WORK.parent / "kv_study_work" / "data"
-R0_DIR = PR872_WORK / "data" / "r0_t64"
-UC8B_FEATS_PATH = PR872_WORK / "data" / "bpe4096_uc8b_f156.npy"
+DATA_BASE = Path(os.environ.get("BCIR_DATA_BASE", str(WORK.parent / "kv_study_work" / "data")))
+R0_DIR = Path(os.environ.get("BCIR_R0_DIR", str(PR872_WORK / "data" / "r0_t64")))
+UC8B_FEATS_PATH = Path(os.environ.get("BCIR_UC8B_FEATS", str(PR872_WORK / "data" / "bpe4096_uc8b_f156.npy")))
 LIB_PATH = WORK / "build" / "libbcir_amix_v4.so"
-INTEL_PY = "/home/antigravity/.cache/bcir/intel-venv/bin/python3"
+INTEL_PY = os.environ.get("BCIR_PYTHON") or sys.executable
 
 sys.path.insert(0, str(WORK / "src"))
 from amix_py import AmixModel, MIXER_MAP, load_lib, make_spec  # noqa: E402

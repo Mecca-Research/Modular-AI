@@ -8,14 +8,21 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
-BCIR_ROOT = Path("/home/antigravity/Mecca-Research/Binary-Correspondence-Intermediate-Representation")
-UCD_TOOLS = BCIR_ROOT / "training/tools/unicode"
-if str(UCD_TOOLS) not in sys.path:
+_HERE = Path(__file__).resolve()
+_DEFAULT_BCIR = _HERE.parents[4] / "Binary-Correspondence-Intermediate-Representation" if len(_HERE.parents) > 4 else _HERE.parent
+BCIR_ROOT = Path(os.environ.get("BCIR_ROOT", str(_DEFAULT_BCIR)))
+UCD_TOOLS = (
+    BCIR_ROOT / "database/tools/unicode"
+    if (BCIR_ROOT / "database/tools/unicode").exists()
+    else (BCIR_ROOT / "training/tools/unicode")
+)
+if UCD_TOOLS.exists() and str(UCD_TOOLS) not in sys.path:
     sys.path.insert(0, str(UCD_TOOLS))
 
 CATS = (("gc", 31), ("script", 16), ("wb", 20), ("gb", 15), ("idna", 6), ("size", 8))
@@ -202,13 +209,8 @@ def build_bpe4096_uc8b_features(tokenizer_path: Path, vocab_size: int = 4096, ca
 
 
 if __name__ == "__main__":
-    tok_p = Path(
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-        "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/kv_study_work/data/corpus/tokenizer_bpe4096.json"
-    )
-    out_p = Path(
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
-        "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/avx2_mixer_vs_pytorch_work/data/bpe4096_uc8b_f156.npy"
-    )
+    work = Path(__file__).resolve().parent.parent
+    tok_p = Path(sys.argv[1]) if len(sys.argv) > 1 else (work.parent / "kv_study_work" / "data" / "corpus" / "tokenizer_bpe4096.json")
+    out_p = Path(sys.argv[2]) if len(sys.argv) > 2 else (work / "data" / "bpe4096_uc8b_f156.npy")
     f = build_bpe4096_uc8b_features(tok_p, 4096, out_p)
     print(f"Built UC-8b BPE-4096 features: shape={f.shape}, mean_l2={np.linalg.norm(f, axis=1).mean():.3f}")
