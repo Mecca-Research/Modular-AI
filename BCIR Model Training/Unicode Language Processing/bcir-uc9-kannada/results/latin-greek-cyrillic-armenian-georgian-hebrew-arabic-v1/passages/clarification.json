@@ -1,0 +1,551 @@
+[
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 0,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "0fede5149476c12a388842b6c7f51dfc5927c7d9c82230ae874b46ea0d69fa5b",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 1,
+    "lookup_ns": 45278936,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "decision gate",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 0,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "10300782a13228d7296e8432541ee90c6be5ce4dd05afa2a667e754473d6d720",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 1,
+    "lookup_ns": 47346401,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "decision gate",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 0,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "821d37493fe4e84b08393b22f7710035cd966d98821cd7f8581fd5b8be7fe8a1",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 1,
+    "lookup_ns": 48294753,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "decision gate",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "Native Object Emission — the Decision Gate",
+    "begin": 7,
+    "case": 1,
+    "citation": {
+      "begin": 0,
+      "end": 51,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "8dff0aa127248586369a9d7091e9b881b54adef90de0710e76be0eb51e059046",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 44442828,
+    "mode": "lexical",
+    "qualifier": "native object emission",
+    "question": "decision gate",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 1,
+    "status": "passage",
+    "value": "# BCIR Native Object Emission — the Decision Gate"
+  },
+  {
+    "anchor": "Native Object Emission — the Decision Gate",
+    "begin": 7,
+    "case": 1,
+    "citation": {
+      "begin": 0,
+      "end": 51,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "a330e3f23fbe5881ed1900aa30666641414cf795d623df90afb2575b41abac7b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 45739245,
+    "mode": "dense",
+    "qualifier": "native object emission",
+    "question": "decision gate",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 1,
+    "status": "passage",
+    "value": "# BCIR Native Object Emission — the Decision Gate"
+  },
+  {
+    "anchor": "Native Object Emission — the Decision Gate",
+    "begin": 7,
+    "case": 1,
+    "citation": {
+      "begin": 0,
+      "end": 51,
+      "object": "technical",
+      "revision": "12dc077fc230100dfae9fc91601fe75f43b0f69727f6cf8e9d7c30553cfd0570",
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "bd396f7682b357635059faa0ddd93fa7f149626088c0b623ec2e395cd1dd625e",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 47738824,
+    "mode": "hybrid",
+    "qualifier": "native object emission",
+    "question": "decision gate",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 1,
+    "status": "passage",
+    "value": "# BCIR Native Object Emission — the Decision Gate"
+  },
+  {
+    "anchor": "Learned Embedding Provider — the Decision Gate",
+    "begin": 2,
+    "case": 2,
+    "citation": {
+      "begin": 0,
+      "end": 50,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "2452e00b95673c8bb4d3c22900d1888d8c1b502e6a2ce1ae6544e6185dda48b1",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 43418842,
+    "mode": "lexical",
+    "qualifier": "learned embedding provider",
+    "question": "decision gate",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        50
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 2,
+    "status": "passage",
+    "value": "# Learned Embedding Provider — the Decision Gate"
+  },
+  {
+    "anchor": "Learned Embedding Provider — the Decision Gate",
+    "begin": 2,
+    "case": 2,
+    "citation": {
+      "begin": 0,
+      "end": 50,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "99ae98a92752f68edb5bd5d224176c3af9e0c30da9b03798e427345b759bcb6f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 46393393,
+    "mode": "dense",
+    "qualifier": "learned embedding provider",
+    "question": "decision gate",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        50
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 2,
+    "status": "passage",
+    "value": "# Learned Embedding Provider — the Decision Gate"
+  },
+  {
+    "anchor": "Learned Embedding Provider — the Decision Gate",
+    "begin": 2,
+    "case": 2,
+    "citation": {
+      "begin": 0,
+      "end": 50,
+      "object": "technical",
+      "revision": "a4d86aab81e8c24e0ecd87718207143ff7d50b4c26aae7f62817067a767119ce",
+      "sha256": "c8bd5231d08d540bf8f930de3f2fa8e0fae3ace7207d8a3b01b01ed7c7b57e62",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "e5f1f315a773be8c24ccd24c393d5c1b4d29f2b3b67f906fdad657791929b233",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 52464304,
+    "mode": "hybrid",
+    "qualifier": "learned embedding provider",
+    "question": "decision gate",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        50
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 2,
+    "status": "passage",
+    "value": "# Learned Embedding Provider — the Decision Gate"
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 3,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "557eace119023ad80cda142dd2f83acd165df91c06101f5f6492f1695cae179d",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 1,
+    "lookup_ns": 42384069,
+    "mode": "lexical",
+    "qualifier": "underwater navigation",
+    "question": "decision gate",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 3,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b2893e1a7b9843f54ec999adac11218145ebcaa5e48a439c2279e43ab3753bda",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 1,
+    "lookup_ns": 41963027,
+    "mode": "dense",
+    "qualifier": "underwater navigation",
+    "question": "decision gate",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 3,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1d2838203bd5452aaf4f2503aeedaddf7086523e116ef3f6e51b534e2cc243e2",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 1,
+    "lookup_ns": 46897395,
+    "mode": "hybrid",
+    "qualifier": "underwater navigation",
+    "question": "decision gate",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        0,
+        51
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "60eb095f11be964adfd64a414276450fbdf3e902bc2180294bd48ffc08617688",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 1,
+    "lookup_ns": 58995566,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "hardware counters",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "af66e5df5d18beedaadf1886ae22f28908fecea0744a5ac6f48082dca714e378",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 1,
+    "lookup_ns": 50426439,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "hardware counters",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6fb32d58cbcb4120cc19e51fb8e64b01a000f141ccc2e2ee9e58a86b94ce0c7e",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 1,
+    "lookup_ns": 47902347,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "hardware counters",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "hardware counters need a PMU",
+    "begin": 160,
+    "case": 5,
+    "citation": {
+      "begin": 155,
+      "end": 189,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "4a0461241d40fa50139899a67e40c9c5f893eef676db59ecc71446df1c0b187f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 42199481,
+    "mode": "lexical",
+    "qualifier": "need a PMU",
+    "question": "hardware counters",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 0,
+    "status": "passage",
+    "value": "J6's hardware counters need a PMU."
+  },
+  {
+    "anchor": "hardware counters need a PMU",
+    "begin": 160,
+    "case": 5,
+    "citation": {
+      "begin": 155,
+      "end": 189,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "b4af122c5f09e43e7feac2ea80f96bbf7ea86fa8ee948ac26ad7d967e545bfe1",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 44995885,
+    "mode": "dense",
+    "qualifier": "need a PMU",
+    "question": "hardware counters",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 0,
+    "status": "passage",
+    "value": "J6's hardware counters need a PMU."
+  },
+  {
+    "anchor": "hardware counters need a PMU",
+    "begin": 160,
+    "case": 5,
+    "citation": {
+      "begin": 155,
+      "end": 189,
+      "object": "technical",
+      "revision": "67d090a2b807fd7ea16c7d1079a541d2e70bee43380b1b3d2010b1a108a34b5d",
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "244955a6bfad5109da5eaae37c02210290a816b9771817b7f195b5f48f8159a2",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 1,
+    "lookup_ns": 51674933,
+    "mode": "hybrid",
+    "qualifier": "need a PMU",
+    "question": "hardware counters",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        155,
+        189
+      ]
+    ],
+    "registry": "da0d9ceea120656abad8679292f283dfba87686a1543debcf938ee0631a212ef",
+    "source": 0,
+    "status": "passage",
+    "value": "J6's hardware counters need a PMU."
+  }
+]

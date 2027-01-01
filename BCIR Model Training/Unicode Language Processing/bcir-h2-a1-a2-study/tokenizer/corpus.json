@@ -1,0 +1,40 @@
+{
+  "lr": [
+    0.002,
+    0.0035
+  ],
+  "revision": "1b2f645b82ce7d80688c19f99cac8663624c507a",
+  "script": "6b733c0fe4c34aea12829196fd0ebb8f99610fee7a6e65ac195312eb922e7398",
+  "sources": {
+    "README.md": {
+      "normalized": "f7338460cc2cff314a0171c9aad4497caf542b5c7ff07ad97f6f7386c175771f",
+      "raw": "f7338460cc2cff314a0171c9aad4497caf542b5c7ff07ad97f6f7386c175771f",
+      "split": "general"
+    },
+    "docs/BCIR_JSON_PROGRAM_REPRESENTATION.md": {
+      "normalized": "173234c9bf520cd7ef0dd324de0cdbccbf4ca1fde14a857b2a456bca36c80187",
+      "raw": "173234c9bf520cd7ef0dd324de0cdbccbf4ca1fde14a857b2a456bca36c80187",
+      "split": "train"
+    },
+    "docs/BCIR_LANGREF.md": {
+      "normalized": "407418657446498ec4444832062c9ecff40d5688c3d65141c68ca222aad51a06",
+      "raw": "407418657446498ec4444832062c9ecff40d5688c3d65141c68ca222aad51a06",
+      "split": "dev"
+    },
+    "docs/kernel/BCIR_PLAN_SIGNATURE_ABI.md": {
+      "normalized": "4b5c5abe4e4968d20670ba8e0a35828d74b9257b1c36a76048ff9fbdb90034ef",
+      "raw": "4b5c5abe4e4968d20670ba8e0a35828d74b9257b1c36a76048ff9fbdb90034ef",
+      "split": "tech"
+    },
+    "docs/kernel/TELEMETRY_FRAME_ABI.md": {
+      "normalized": "d98e30ef7744e8cf71cb07de46d82d522ddab716f14a4b326912c13ac124e5a0",
+      "raw": "d98e30ef7744e8cf71cb07de46d82d522ddab716f14a4b326912c13ac124e5a0",
+      "split": "tech"
+    },
+    "docs/research/BCIR_FP_400M_PRECISION_AND_APPROXIMATION_REPORT_2026-12-01.md": {
+      "normalized": "a660b562cc32ac33744dec8101a180aee6d85af3a82e41cba694e212ef9c8a41",
+      "raw": "a660b562cc32ac33744dec8101a180aee6d85af3a82e41cba694e212ef9c8a41",
+      "split": "train"
+    }
+  }
+}

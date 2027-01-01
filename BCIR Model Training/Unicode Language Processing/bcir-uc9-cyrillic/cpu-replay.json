@@ -1,0 +1,1141 @@
+{
+  "cases": {
+    "Cyrillic-cases.json": {
+      "changed_rows": 42,
+      "changed_scores": 42,
+      "changes": [
+        {
+          "arm": "lexical",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 0,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 1,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "shuffled",
+          "case": 6,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 7,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "lexical",
+          "case": 10,
+          "compatible": 6.368214331730357e-21,
+          "default": 6.36816586411634e-21,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "shuffled",
+          "case": 14,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 15,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "lexical",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 0,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 0,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 1,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 1,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 2
+        },
+        {
+          "arm": "shuffled",
+          "case": 6,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 7,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "lexical",
+          "case": 10,
+          "compatible": 6.368214331730357e-21,
+          "default": 6.36816586411634e-21,
+          "epoch": 1,
+          "score_index": 2
+        },
+        {
+          "arm": "shuffled",
+          "case": 14,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 15,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        }
+      ],
+      "max_abs_delta": 5.960464477539063e-08,
+      "rows": 384
+    },
+    "Greek-cases.json": {
+      "changed_rows": 32,
+      "changed_scores": 32,
+      "changes": [
+        {
+          "arm": "shuffled",
+          "case": 0,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 1,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 2,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 3,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 4,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 5,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 6,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 7,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 8,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 9,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 10,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 11,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 12,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 13,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 14,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 15,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 0,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 1,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 2,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 3,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 4,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 5,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 6,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 7,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 8,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 9,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 10,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 11,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 12,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 13,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 14,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 15,
+          "compatible": 0.0018929591169580817,
+          "default": 0.001892958302050829,
+          "epoch": 1,
+          "score_index": 0
+        }
+      ],
+      "max_abs_delta": 8.149072527885437e-10,
+      "rows": 384
+    },
+    "Latin-cases.json": {
+      "changed_rows": 0,
+      "changed_scores": 0,
+      "changes": [],
+      "max_abs_delta": 0,
+      "rows": 384
+    },
+    "Mixed-cases.json": {
+      "changed_rows": 64,
+      "changed_scores": 64,
+      "changes": [
+        {
+          "arm": "lexical",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 12,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 13,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 14,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 15,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 0,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 12,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 12,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 13,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 13,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 14,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 14,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 2
+        },
+        {
+          "arm": "lexical",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "dense",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 1
+        },
+        {
+          "arm": "structured",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "hybrid",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "exact",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "shuffled",
+          "case": 15,
+          "compatible": 5.21676611242583e-06,
+          "default": 5.2167611102049705e-06,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_first",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 0
+        },
+        {
+          "arm": "correct_last",
+          "case": 15,
+          "compatible": 0.8752371668815613,
+          "default": 0.875237226486206,
+          "epoch": 1,
+          "score_index": 2
+        }
+      ],
+      "max_abs_delta": 5.960464477539063e-08,
+      "rows": 384
+    }
+  },
+  "description": "Default MKL dispatch versus MKL_CBWR=COMPATIBLE on this guest. All other fields except elapsed times agreed. Only Latin and Greek have historical scores.",
+  "profile": "latin-v5"
+}

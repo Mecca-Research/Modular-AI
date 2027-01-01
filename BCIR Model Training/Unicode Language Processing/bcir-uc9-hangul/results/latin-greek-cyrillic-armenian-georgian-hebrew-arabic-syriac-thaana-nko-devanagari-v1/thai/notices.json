@@ -1,0 +1,3668 @@
+[
+  {
+    "anchor": "ห้องสมุดกรุงเทพ",
+    "begin": 22,
+    "case": 0,
+    "citation": {
+      "begin": 22,
+      "end": 131,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "e96c6eb442b2485a91e21a40d82a2c4ff31df67bfd656317cc535e719456c02f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11718340,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง ๑๒",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "file",
+        132,
+        207
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "ห้องสมุดกรุงเทพ ห้อง ๑๒ เปิดเวลา ๐๙:๐๐ น."
+  },
+  {
+    "anchor": "ห้องสมุดกรุงเทพ",
+    "begin": 22,
+    "case": 0,
+    "citation": {
+      "begin": 22,
+      "end": 131,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "ee5b7ae26a0fbd48adc8a2e92a83593a417a5a118a068b67eced0ac72fbbaa0b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11338016,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง ๑๒",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        177,
+        241
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "ห้องสมุดกรุงเทพ ห้อง ๑๒ เปิดเวลา ๐๙:๐๐ น."
+  },
+  {
+    "anchor": "ห้องสมุดกรุงเทพ",
+    "begin": 22,
+    "case": 0,
+    "citation": {
+      "begin": 22,
+      "end": 131,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "f792db314bda015cfa52487a52c767ba27c9123150da756f495b93a6ee744450",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11900170,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง ๑๒",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "ห้องสมุดกรุงเทพ ห้อง ๑๒ เปิดเวลา ๐๙:๐๐ น."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 160,
+    "case": 1,
+    "citation": {
+      "begin": 132,
+      "end": 207,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "0fdb3448a0c8c3a1daf0ba53890f4dda4aa3d06b57dda59415bd15d38031d645",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 10926779,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "เที่ยวบิน BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "เที่ยวบิน (BC17) ออกเวลา ๐๘:๓๐ น."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 160,
+    "case": 1,
+    "citation": {
+      "begin": 132,
+      "end": 207,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "b5d36bc99c16ac2d59d1406052cc5a947f841642a8a02ab0a62b841ec48abd71",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 10940072,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "เที่ยวบิน BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "เที่ยวบิน (BC17) ออกเวลา ๐๘:๓๐ น."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 160,
+    "case": 1,
+    "citation": {
+      "begin": 132,
+      "end": 207,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "cae060eb97ad68cac83bc7428b1448da627d8bee611de779b874162f2c67b663",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12040079,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "เที่ยวบิน BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "เที่ยวบิน (BC17) ออกเวลา ๐๘:๓๐ น."
+  },
+  {
+    "anchor": "ท่าน้ำ",
+    "begin": 47,
+    "case": 2,
+    "citation": {
+      "begin": 29,
+      "end": 106,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1c63623a373d48f3ef35f11b03ee2159b86fe4ea343afdba0c3b7b803bfb378c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12547929,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถไฟไปท่าน้ำ",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "รถไฟไปท่าน้ำ ออกเวลา ๑๐:๒๐ น."
+  },
+  {
+    "anchor": "ท่าน้ำ",
+    "begin": 47,
+    "case": 2,
+    "citation": {
+      "begin": 29,
+      "end": 106,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "a83179938dbda4b5cd78d432879d95d62b74048e1e7ca8ee91e26db5191318d6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12221102,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถไฟไปท่าน้ำ",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "รถไฟไปท่าน้ำ ออกเวลา ๑๐:๒๐ น."
+  },
+  {
+    "anchor": "ท่าน้ำ",
+    "begin": 47,
+    "case": 2,
+    "citation": {
+      "begin": 29,
+      "end": 106,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1fee44fcabc1d5f2b44b9b08119454a3c5e9ad8eb43055a685262e6b1aa8ee96",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12012810,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถไฟไปท่าน้ำ",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "รถไฟไปท่าน้ำ ออกเวลา ๑๐:๒๐ น."
+  },
+  {
+    "anchor": "บาท",
+    "begin": 166,
+    "case": 3,
+    "citation": {
+      "begin": 107,
+      "end": 176,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "f652951675a6b6247072e87abb40d48af4850608f980de803087d17d38a0dce9",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 10769716,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ค่าโดยสารนักเรียน",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "link",
+        0,
+        79
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "ค่าโดยสารนักเรียน ๑๒ บาท."
+  },
+  {
+    "anchor": "บาท",
+    "begin": 166,
+    "case": 3,
+    "citation": {
+      "begin": 107,
+      "end": 176,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "3ef1cfa765535440dd8655222a23405efe44ab632ce123c8c3fe35d73ed72bf8",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11486328,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ค่าโดยสารนักเรียน",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        0,
+        27
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "ค่าโดยสารนักเรียน ๑๒ บาท."
+  },
+  {
+    "anchor": "บาท",
+    "begin": 166,
+    "case": 3,
+    "citation": {
+      "begin": 107,
+      "end": 176,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "cc054ccbe219f067ab523abc4e09d2a6d65cd8e575b435ee53aed0942272f75d",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11905856,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ค่าโดยสารนักเรียน",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        0,
+        27
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "ค่าโดยสารนักเรียน ๑๒ บาท."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "82815e03aaf28c10cbf37b941cf31888165a17068f95f55a8c2247f4b8fb93e2",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 10503109,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d2fe2632f9a152c98e6f9a163aade2e3645a55de75f3952d49fb64030e29329d",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 10665718,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6d8bf0519d5742f438196ba27b9878f64684212fc390e40cd321576bbeac7cd4",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12864908,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "รถ ๑",
+    "begin": 283,
+    "case": 5,
+    "citation": {
+      "begin": 209,
+      "end": 294,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "92cece0ffa8afea6638bc138abea50b61fa6f62992045d18088004768cf93c06",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12195874,
+    "mode": "lexical",
+    "qualifier": "ประตูเหนือ",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูเหนือ รถ ๑."
+  },
+  {
+    "anchor": "รถ ๑",
+    "begin": 283,
+    "case": 5,
+    "citation": {
+      "begin": 209,
+      "end": 294,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "450d9809955bee27a3f37ad0b59467f2e340aa53dc6afa75dcd53fc926864508",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12585330,
+    "mode": "dense",
+    "qualifier": "ประตูเหนือ",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูเหนือ รถ ๑."
+  },
+  {
+    "anchor": "รถ ๑",
+    "begin": 283,
+    "case": 5,
+    "citation": {
+      "begin": 209,
+      "end": 294,
+      "object": "thai-0",
+      "revision": "7aac5311b0e37b189d986ef4789cbed7bf0b1a590ed0511705a015bf7e58ae74",
+      "sha256": "08d77be0a461b6b545fc06fbfac78ddd76031adc9cc945ce6ea382cc6310239a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "4de169c642b5be282326df2fbf6e7c2aa40240bb292d1c8e230e99790b711ea7",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13040300,
+    "mode": "hybrid",
+    "qualifier": "ประตูเหนือ",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 0,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูเหนือ รถ ๑."
+  },
+  {
+    "anchor": "รถ ๒",
+    "begin": 68,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 79,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "32a9d919f28ecf97f181aa95b3d6b773d432a01a1afffdbaaec5cb7b7bf0067f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11141112,
+    "mode": "lexical",
+    "qualifier": "ประตูใต้",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 2,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูใต้ รถ ๒."
+  },
+  {
+    "anchor": "รถ ๒",
+    "begin": 68,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 79,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "5a92923e2a52d21a5d2f9bb53fcb952d79a1988caaa39ab78ca529cbe4a83bf6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11293082,
+    "mode": "dense",
+    "qualifier": "ประตูใต้",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        0,
+        27
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 2,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูใต้ รถ ๒."
+  },
+  {
+    "anchor": "รถ ๒",
+    "begin": 68,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 79,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "5d9ae31db00dd5a2eef4e7dd32776bd9bdd3d4087fbc108248e37013ecd189aa",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12348483,
+    "mode": "hybrid",
+    "qualifier": "ประตูใต้",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 2,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูใต้ รถ ๒."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "97151d49feb33c7ef711dac29f0d4a1afaab8a8bdc2b8cd3a45dc2de89f494ef",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11468443,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "กลุ่ม ดอกไม้ สีฟ้า",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "de9be13dbfdacc3105ddacc59f1b2cdf444ea71a1cecf0d026a5239257766e2a",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11736362,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "กลุ่ม ดอกไม้ สีฟ้า",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        22,
+        131
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "30a5ac063f752ea1332e94d38a4566c65fe911ccfbbc746c3dab232144cc8a12",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12145958,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "กลุ่ม ดอกไม้ สีฟ้า",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "กลุ่ม",
+    "begin": 177,
+    "case": 8,
+    "citation": {
+      "begin": 177,
+      "end": 241,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "97151d49feb33c7ef711dac29f0d4a1afaab8a8bdc2b8cd3a45dc2de89f494ef",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11701679,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "กลุ่ม \"ดอกไม้ สีฟ้า\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "กลุ่ม ดอกไม้ สีฟ้า เช้า."
+  },
+  {
+    "anchor": "กลุ่ม",
+    "begin": 177,
+    "case": 8,
+    "citation": {
+      "begin": 177,
+      "end": 241,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "de9be13dbfdacc3105ddacc59f1b2cdf444ea71a1cecf0d026a5239257766e2a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12965271,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "กลุ่ม \"ดอกไม้ สีฟ้า\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        22,
+        131
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "กลุ่ม ดอกไม้ สีฟ้า เช้า."
+  },
+  {
+    "anchor": "กลุ่ม",
+    "begin": 177,
+    "case": 8,
+    "citation": {
+      "begin": 177,
+      "end": 241,
+      "object": "thai-1",
+      "revision": "77f3db32b931e684cfccf9670dafc0e9b26d8dd10d06fc16f89b5094a450ec12",
+      "sha256": "35d3674328550197d4c1a3e879aa660c036af5559e1efb0208f98f7a6c501e34",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "30a5ac063f752ea1332e94d38a4566c65fe911ccfbbc746c3dab232144cc8a12",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13069632,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "กลุ่ม \"ดอกไม้ สีฟ้า\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 1,
+    "status": "passage",
+    "value": "กลุ่ม ดอกไม้ สีฟ้า เช้า."
+  },
+  {
+    "anchor": "เย็น",
+    "begin": 131,
+    "case": 9,
+    "citation": {
+      "begin": 80,
+      "end": 144,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "97151d49feb33c7ef711dac29f0d4a1afaab8a8bdc2b8cd3a45dc2de89f494ef",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11499676,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "กลุ่ม \"สีฟ้า ดอกไม้\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 2,
+    "status": "passage",
+    "value": "กลุ่ม สีฟ้า ดอกไม้ เย็น."
+  },
+  {
+    "anchor": "เย็น",
+    "begin": 131,
+    "case": 9,
+    "citation": {
+      "begin": 80,
+      "end": 144,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "de9be13dbfdacc3105ddacc59f1b2cdf444ea71a1cecf0d026a5239257766e2a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11618312,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "กลุ่ม \"สีฟ้า ดอกไม้\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        22,
+        131
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 2,
+    "status": "passage",
+    "value": "กลุ่ม สีฟ้า ดอกไม้ เย็น."
+  },
+  {
+    "anchor": "เย็น",
+    "begin": 131,
+    "case": 9,
+    "citation": {
+      "begin": 80,
+      "end": 144,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "30a5ac063f752ea1332e94d38a4566c65fe911ccfbbc746c3dab232144cc8a12",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12145257,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "กลุ่ม \"สีฟ้า ดอกไม้\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": 2,
+    "status": "passage",
+    "value": "กลุ่ม สีฟ้า ดอกไม้ เย็น."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5c2bd8b9b5f7c9b38364a631476c3f7a02a46d10b3ffafe3ba72fccc6f4fe0de",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10413580,
+    "mode": "lexical",
+    "qualifier": "ประตูตะวันออก",
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1e883dbd4d68c3b423087d97692a3b9a371fd06d7ec0b67497b1fcec5d3c2d36",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10979425,
+    "mode": "dense",
+    "qualifier": "ประตูตะวันออก",
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6fd3140e95d880a13cdacfd41ca7e3712b5bd5fc6ec68a3d6d04a2c853f297ca",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11236411,
+    "mode": "hybrid",
+    "qualifier": "ประตูตะวันออก",
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d396308fa1a88ca7dcf3c8b444fc9021bfdcd3c092abb7a540c6e9e1fd1770e7",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10641880,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "เที่ยวบิน BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "file",
+        22,
+        131
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6d1c757ecaa3a09de9f243545dfdad23d6a9e1f6943ffd818095e3778afb0c9e",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12132789,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "เที่ยวบิน BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "ac8931b0fe3c9817503dacd08af9da6b7772022f506d0538ac724a491ca5cea1",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12137041,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "เที่ยวบิน BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d2effa6028643ad6f50e57271be75191b57a37256ee9bc0f313d9d05d44b49c4",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10368650,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านํ้า\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "download",
+        177,
+        241
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1d4fa06c78abebb46475d4ae3902bf19cb95eb1faac6b5d575b918146d8abd2b",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10587398,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านํ้า\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "file",
+        0,
+        20
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "796e65f5a137de523377ece3ef842e02a7dbe3df018054e49bf8e51f0a1d7c69",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10999087,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านํ้า\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "file",
+        0,
+        20
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3650e1a6af5a9df7654b190b772f8776c6525aba1bc729ae9199df7c04c08c25",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10008763,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านำ\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bb1436e71fd6b687e0d264d849707af17203ca1e43e7a137a7b25802b856ddee",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10558149,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านำ\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "247e61c81cc6cbee544f008949057aaa4cc68e0bc3f69755b335fc9630618ab0",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10839576,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านำ\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b48fb689b64e6c84e0888145c42cf98103153b223b8610440f58145821522110",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10087795,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง 12",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "file",
+        132,
+        207
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "f7332d98ce4441cbf12a8e679bd08f8fc6e349ca52e7bd3f18336ef34e01eac8",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11213251,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง 12",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        177,
+        241
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "4972a49467ba23380983229c9bb646f3f92f465122b60bee0b792ff5bce30c70",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11715838,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง 12",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "e5f8b6c66285f4102a98a8083c624f3c17093f5e71e72bf167a0727f4ded56ac",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "ห้องสมุดกรุงเทพ",
+    "begin": 22,
+    "case": 0,
+    "citation": {
+      "begin": 22,
+      "end": 131,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "5015d9cd654abbd74399a5214d0d1def58778961ac45496a82fde67f6bf095d0",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15428226,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง ๑๒",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "file",
+        132,
+        207
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "ห้องสมุดกรุงเทพ ห้อง ๑๒ เปิดเวลา ๑๑:๐๐ น."
+  },
+  {
+    "anchor": "ห้องสมุดกรุงเทพ",
+    "begin": 22,
+    "case": 0,
+    "citation": {
+      "begin": 22,
+      "end": 131,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "77ff6490e99f118a467b10525632eeecb3715a6a23a6fe0fd3b538705410513b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17053036,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง ๑๒",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        177,
+        241
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "ห้องสมุดกรุงเทพ ห้อง ๑๒ เปิดเวลา ๑๑:๐๐ น."
+  },
+  {
+    "anchor": "ห้องสมุดกรุงเทพ",
+    "begin": 22,
+    "case": 0,
+    "citation": {
+      "begin": 22,
+      "end": 131,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "88d8ce3e6b6bdeee77a15afb84bc0f1e164349fc88111115b916e93e7ac265d6",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 19142145,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง ๑๒",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "ห้องสมุดกรุงเทพ ห้อง ๑๒ เปิดเวลา ๑๑:๐๐ น."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 160,
+    "case": 1,
+    "citation": {
+      "begin": 132,
+      "end": 207,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "c0360bc56b4e4c09673a974fffa7fc17d6d4a3a65cd2d34763a36b893de217ea",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14186980,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "เที่ยวบิน BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "เที่ยวบิน (BC17) ออกเวลา ๐๙:๔๕ น."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 160,
+    "case": 1,
+    "citation": {
+      "begin": 132,
+      "end": 207,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "181bc8e3247f05382166424858a44585979c1b011d4e396d57c4b9e924db14dd",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14686196,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "เที่ยวบิน BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "เที่ยวบิน (BC17) ออกเวลา ๐๙:๔๕ น."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 160,
+    "case": 1,
+    "citation": {
+      "begin": 132,
+      "end": 207,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "7f7fdaf1ba7de0481c137b334d6c705f4516601023df8253fc70dfe9177b189e",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 19002116,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "เที่ยวบิน BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "เที่ยวบิน (BC17) ออกเวลา ๐๙:๔๕ น."
+  },
+  {
+    "anchor": "ท่าน้ำ",
+    "begin": 47,
+    "case": 2,
+    "citation": {
+      "begin": 29,
+      "end": 106,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "4f221a52e02a5a9ab981a7d51ebec1e80d044e418a24d4268979855e4162beb9",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14462693,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถไฟไปท่าน้ำ",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "รถไฟไปท่าน้ำ ออกเวลา ๑๒:๕๐ น."
+  },
+  {
+    "anchor": "ท่าน้ำ",
+    "begin": 47,
+    "case": 2,
+    "citation": {
+      "begin": 29,
+      "end": 106,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "a30cadb8445bf85625691dccad2868fe9ab06ff1077b64629c52f3edb476585f",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14925200,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถไฟไปท่าน้ำ",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "รถไฟไปท่าน้ำ ออกเวลา ๑๒:๕๐ น."
+  },
+  {
+    "anchor": "ท่าน้ำ",
+    "begin": 47,
+    "case": 2,
+    "citation": {
+      "begin": 29,
+      "end": 106,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "c3d41f6210a4e55fa42cc15ba5f35fe13ca88004da1460c7d7fd1e9261c950a0",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17506269,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถไฟไปท่าน้ำ",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "รถไฟไปท่าน้ำ ออกเวลา ๑๒:๕๐ น."
+  },
+  {
+    "anchor": "บาท",
+    "begin": 166,
+    "case": 3,
+    "citation": {
+      "begin": 107,
+      "end": 176,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "a09c68dbce7ce1dfd748c48a6c5033211b539533e302e8c708587029f503b625",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15326997,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ค่าโดยสารนักเรียน",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "link",
+        0,
+        79
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "ค่าโดยสารนักเรียน ๑๕ บาท."
+  },
+  {
+    "anchor": "บาท",
+    "begin": 166,
+    "case": 3,
+    "citation": {
+      "begin": 107,
+      "end": 176,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1d6fec213e0412756c7962cf4e3c1c88d2c3020a2d8c0c369152c9e46b8dd670",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14451418,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ค่าโดยสารนักเรียน",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        0,
+        27
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "ค่าโดยสารนักเรียน ๑๕ บาท."
+  },
+  {
+    "anchor": "บาท",
+    "begin": 166,
+    "case": 3,
+    "citation": {
+      "begin": 107,
+      "end": 176,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "a8fd37c63e1e5b2ce8dc5f0c3405b9389dc51c36be4b40cec72f1c2fd09b6545",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17238274,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ค่าโดยสารนักเรียน",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        0,
+        27
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "ค่าโดยสารนักเรียน ๑๕ บาท."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bf28a326253b6dc6fd809ba3b3e2ac8dab69182e2a91deb2f1dbd0c2f3c35d54",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14256792,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "85a951106c06b3c615282d7f6d04d2ef7d84d1c81705ec10f1258fd7c777dfe5",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14472657,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "ab6cb81808b2d88c6f78e0d090b2d5bf1bd7a3b622c032eb9e6334089333d86a",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15535156,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "รถ ๑",
+    "begin": 283,
+    "case": 5,
+    "citation": {
+      "begin": 209,
+      "end": 294,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "40ac576152a3111e2ff4639628033da9ddcb8c73f70d39ff66766d6c747312d5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15795204,
+    "mode": "lexical",
+    "qualifier": "ประตูเหนือ",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูเหนือ รถ ๑."
+  },
+  {
+    "anchor": "รถ ๑",
+    "begin": 283,
+    "case": 5,
+    "citation": {
+      "begin": 209,
+      "end": 294,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "fc5fb84816759dd4ee8b5786498fbd4a210e82d8e687f3767c59e702c4da96ca",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14874545,
+    "mode": "dense",
+    "qualifier": "ประตูเหนือ",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูเหนือ รถ ๑."
+  },
+  {
+    "anchor": "รถ ๑",
+    "begin": 283,
+    "case": 5,
+    "citation": {
+      "begin": 209,
+      "end": 294,
+      "object": "thai-0",
+      "revision": "247428a790aca7392f18603220dd968398857a5aebfe4e01b47e635e8cff55b1",
+      "sha256": "76b762199f634f0b096450e720c7cdfc8b00268f4e766c8538af2f938d9d98eb",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "fc80be8330b01710c852615b4e6d9e916067d42b37a293cf355b6201910aabe2",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16548946,
+    "mode": "hybrid",
+    "qualifier": "ประตูเหนือ",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 0,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูเหนือ รถ ๑."
+  },
+  {
+    "anchor": "รถ ๒",
+    "begin": 68,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 79,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "8f82ed3a5cd09cc9f8d86eca30aee9506de763d1ea9f907530ec9f2862bc86b5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14608789,
+    "mode": "lexical",
+    "qualifier": "ประตูใต้",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 2,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูใต้ รถ ๒."
+  },
+  {
+    "anchor": "รถ ๒",
+    "begin": 68,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 79,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "789ad09bd2b80ca008c8c67167e1fe2607d40d3a79c7480c2cedf2947e804c0b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14907483,
+    "mode": "dense",
+    "qualifier": "ประตูใต้",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 2,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูใต้ รถ ๒."
+  },
+  {
+    "anchor": "รถ ๒",
+    "begin": 68,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 79,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "fd9b03218032762151e80bd6e76ddd9d352f97684a4f7a61331492c0958d0572",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15096897,
+    "mode": "hybrid",
+    "qualifier": "ประตูใต้",
+    "question": "รถสายเชียงใหม่",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "download",
+        107,
+        176
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 2,
+    "status": "passage",
+    "value": "รถสายเชียงใหม่ ประตูใต้ รถ ๒."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "675defdc046d3bd2ed77dad372fa9eb9a9b0adfaa74214d8ec1a0804167d9f1c",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 13949212,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "กลุ่ม ดอกไม้ สีฟ้า",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "01a59d873dae75ec34b909a95cce5cd8c96ee819d0bbe72bb21bb1422dc588db",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15118026,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "กลุ่ม ดอกไม้ สีฟ้า",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3b4f987944c5d28010ad604df07c59f506ad3d31efad6b004a21435486cc53b7",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14518643,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "กลุ่ม ดอกไม้ สีฟ้า",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "กลุ่ม",
+    "begin": 177,
+    "case": 8,
+    "citation": {
+      "begin": 177,
+      "end": 241,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "675defdc046d3bd2ed77dad372fa9eb9a9b0adfaa74214d8ec1a0804167d9f1c",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15332610,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "กลุ่ม \"ดอกไม้ สีฟ้า\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "กลุ่ม ดอกไม้ สีฟ้า เช้า."
+  },
+  {
+    "anchor": "กลุ่ม",
+    "begin": 177,
+    "case": 8,
+    "citation": {
+      "begin": 177,
+      "end": 241,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "01a59d873dae75ec34b909a95cce5cd8c96ee819d0bbe72bb21bb1422dc588db",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15467035,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "กลุ่ม \"ดอกไม้ สีฟ้า\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "กลุ่ม ดอกไม้ สีฟ้า เช้า."
+  },
+  {
+    "anchor": "กลุ่ม",
+    "begin": 177,
+    "case": 8,
+    "citation": {
+      "begin": 177,
+      "end": 241,
+      "object": "thai-1",
+      "revision": "8de037c0e8462854e151e610d81d0c1b9e8ac24239daaeca33ba9e3d466514ee",
+      "sha256": "ddfcda9938c80fb27dd5822c6e8b63c3afd0168c70dcacaf58a60d88b5385cd1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "3b4f987944c5d28010ad604df07c59f506ad3d31efad6b004a21435486cc53b7",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15561587,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "กลุ่ม \"ดอกไม้ สีฟ้า\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 1,
+    "status": "passage",
+    "value": "กลุ่ม ดอกไม้ สีฟ้า เช้า."
+  },
+  {
+    "anchor": "เย็น",
+    "begin": 131,
+    "case": 9,
+    "citation": {
+      "begin": 80,
+      "end": 144,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "675defdc046d3bd2ed77dad372fa9eb9a9b0adfaa74214d8ec1a0804167d9f1c",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14795986,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "กลุ่ม \"สีฟ้า ดอกไม้\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 2,
+    "status": "passage",
+    "value": "กลุ่ม สีฟ้า ดอกไม้ เย็น."
+  },
+  {
+    "anchor": "เย็น",
+    "begin": 131,
+    "case": 9,
+    "citation": {
+      "begin": 80,
+      "end": 144,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "01a59d873dae75ec34b909a95cce5cd8c96ee819d0bbe72bb21bb1422dc588db",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15394365,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "กลุ่ม \"สีฟ้า ดอกไม้\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 2,
+    "status": "passage",
+    "value": "กลุ่ม สีฟ้า ดอกไม้ เย็น."
+  },
+  {
+    "anchor": "เย็น",
+    "begin": 131,
+    "case": 9,
+    "citation": {
+      "begin": 80,
+      "end": 144,
+      "object": "thai-2",
+      "revision": "81761f185ff69c0c62a29ed1e81ddf6c23c0004aa16720c005fc213ce5009937",
+      "sha256": "17704919d96af8dc70c30de7dad702e514a3fa4e40da4bcdced3be7a459fbe3e",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "3b4f987944c5d28010ad604df07c59f506ad3d31efad6b004a21435486cc53b7",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16548836,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "กลุ่ม \"สีฟ้า ดอกไม้\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        177,
+        241
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": 2,
+    "status": "passage",
+    "value": "กลุ่ม สีฟ้า ดอกไม้ เย็น."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9fc0b30569bd056eb6238069a593d41f6c5d50e533d2c9c00efd7366b855c2b4",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13852245,
+    "mode": "lexical",
+    "qualifier": "ประตูตะวันออก",
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "download",
+        29,
+        106
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2265d9de4200ba13126526d21bb5d6d2ff5490e55a1a805f17e4b61d33f600d5",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13968593,
+    "mode": "dense",
+    "qualifier": "ประตูตะวันออก",
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        0,
+        20
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b1c7adc532cd1818c73a28844a4f924bf5d3dd1e64c94596198eb2e99bc6ec84",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 17220945,
+    "mode": "hybrid",
+    "qualifier": "ประตูตะวันออก",
+    "question": "รถสายเชียงใหม่",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        0,
+        20
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "945f989c56b3a4e67bc63606e7a4db4ad1cfd2b2feb160d963e105f77d445938",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15116255,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "เที่ยวบิน BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "file",
+        22,
+        131
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7e00163a2580b2affc17f604864a0ebcac203c493cf8f72bbb9d2d8406b3eaa4",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13989308,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "เที่ยวบิน BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "42feb2758d699cf959379474bf2e9cc72639fdf69cb060fdb4b1b921ec5b74c9",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14873626,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "เที่ยวบิน BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        132,
+        207
+      ],
+      [
+        "download",
+        107,
+        176
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "31f68c2a4c37b68143b42ece7a3132e4252f76d64ee3c64d784106adfaa5b7fb",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13418213,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านํ้า\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "download",
+        177,
+        241
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e89e71ccb362a7306e05a4a8033487ad570d8009d40907897a48baba8ae9a763",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13704451,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านํ้า\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "file",
+        0,
+        20
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5f199fd97749a2d5d998d1ec3ef2faf7efc1bc2da01ad5fb3c41d7203680dff4",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13923006,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านํ้า\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "download",
+        0,
+        27
+      ],
+      [
+        "file",
+        0,
+        20
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "ad98aae15a0f59ee01c5a45f42d62edc0e48f8bbee062728507ddbd8d008ebe3",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13614905,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านำ\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "0caf15790da74076809ac48be63b0e86b807c487208ff3f04a7d6c368326415e",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14076663,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านำ\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "link",
+        0,
+        79
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d72fdf64747ba9e4cd1fdb660a21ef2a77306303de24adea273add2ef5e34d5e",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15694406,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "รถไฟไป \"ท่านำ\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        29,
+        106
+      ],
+      [
+        "link",
+        0,
+        79
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9a8cecb2bf62094fee5625d28616dbab8b89e267824b1952834035a6483012c4",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14202546,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง 12",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "file",
+        209,
+        294
+      ],
+      [
+        "file",
+        132,
+        207
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "c5175e3b842a09f928bdf6683661b390223d2027c1f751946944d04c9133bfbb",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14721682,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง 12",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "download",
+        177,
+        241
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "077e5ebefc253d3d074eb0fb41470ea75d5587b851a3198c4d248697b4d54b9c",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14268848,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ห้องสมุดกรุงเทพ ห้อง 12",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        22,
+        131
+      ],
+      [
+        "link",
+        80,
+        144
+      ],
+      [
+        "file",
+        209,
+        294
+      ]
+    ],
+    "registry": "5f044d40b497a5278e062edaab457c96a751f984ad0baeda7af446ba056d2528",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  }
+]

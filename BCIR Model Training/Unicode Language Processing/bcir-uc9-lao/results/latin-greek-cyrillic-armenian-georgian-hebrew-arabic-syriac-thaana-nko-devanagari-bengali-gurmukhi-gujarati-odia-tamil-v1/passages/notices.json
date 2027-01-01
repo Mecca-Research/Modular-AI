@@ -1,0 +1,4682 @@
+[
+  {
+    "anchor": "Café Atlas library opens",
+    "begin": 21,
+    "case": 0,
+    "citation": {
+      "begin": 17,
+      "end": 56,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "e1666859b5c6bd4faac14e18b9148828a31bc7388be79767b3cc17e219ba0480",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12753093,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "When does the Café Atlas library open?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        173,
+        216
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The Café Atlas library opens at 09:30."
+  },
+  {
+    "anchor": "Café Atlas library opens",
+    "begin": 21,
+    "case": 0,
+    "citation": {
+      "begin": 17,
+      "end": 56,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "25bb48f4b4c94619f58fe95f5c944b79dad5d56bc6d93829f4e4149723358f42",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13143401,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "When does the Café Atlas library open?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The Café Atlas library opens at 09:30."
+  },
+  {
+    "anchor": "Café Atlas library opens",
+    "begin": 21,
+    "case": 0,
+    "citation": {
+      "begin": 17,
+      "end": 56,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "61f9ef68e131126957e24869aa9fbfda127a6f2797b7a7c31100cccadde91104",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13744375,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "When does the Café Atlas library open?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The Café Atlas library opens at 09:30."
+  },
+  {
+    "anchor": "πλοίο Δέλτα αναχωρεί",
+    "begin": 40,
+    "case": 1,
+    "citation": {
+      "begin": 35,
+      "end": 94,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "3edf86aeb3a5bb9a2f2d0cd57ebebdeb1617ae6739ed8cc8f41b19d7bc021d36",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12374155,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Πότε φεύγει το πλοίο Δέλτα;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "file",
+        173,
+        216
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Το πλοίο Δέλτα αναχωρεί στις 09:30."
+  },
+  {
+    "anchor": "πλοίο Δέλτα αναχωρεί",
+    "begin": 40,
+    "case": 1,
+    "citation": {
+      "begin": 35,
+      "end": 94,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "656f7630ca9ecf7fe0718c545d88f5a4fc7b539f1f2f6d967adc1f9b3a61a285",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12190434,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Πότε φεύγει το πλοίο Δέλτα;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        0,
+        33
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Το πλοίο Δέλτα αναχωρεί στις 09:30."
+  },
+  {
+    "anchor": "πλοίο Δέλτα αναχωρεί",
+    "begin": 40,
+    "case": 1,
+    "citation": {
+      "begin": 35,
+      "end": 94,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "57610a54cfa82011aafb171dbc2893251f0d17855bbadb7af200126995eccef6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14083611,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Πότε φεύγει το πλοίο Δέλτα;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Το πλοίο Δέλτα αναχωρεί στις 09:30."
+  },
+  {
+    "anchor": "εισιτήριο έχει κόστος",
+    "begin": 100,
+    "case": 2,
+    "citation": {
+      "begin": 95,
+      "end": 147,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "533c05987306941cd289f1d91ddd1c5fb009a2e1933d0c9aa94cf4596fbfddc5",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12184773,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Ποια είναι η τιμή;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "file",
+        17,
+        56
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Το εισιτήριο έχει κόστος €12."
+  },
+  {
+    "anchor": "εισιτήριο έχει κόστος",
+    "begin": 100,
+    "case": 2,
+    "citation": {
+      "begin": 95,
+      "end": 147,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "fcf5b2c321384b8ace455b729c830194796662db94c013064b164ee303b131ad",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13388485,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Ποια είναι η τιμή;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Το εισιτήριο έχει κόστος €12."
+  },
+  {
+    "anchor": "εισιτήριο έχει κόστος",
+    "begin": 100,
+    "case": 2,
+    "citation": {
+      "begin": 95,
+      "end": 147,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "a5bd555558829e4376d22350dbc5dce76b31b14f2b6e0ba94dab09e5fc7bf5fb",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13643690,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Ποια είναι η τιμή;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Το εισιτήριο έχει κόστος €12."
+  },
+  {
+    "anchor": "door for\r\nAtlas returns",
+    "begin": 78,
+    "case": 3,
+    "citation": {
+      "begin": 65,
+      "end": 102,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "91e0fed19216dd81542dceff220e3e289cc6ba248924b540a117015fc98c9a67",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12052400,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Atlas returns door",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        17,
+        56
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "Use the blue door for\r\nAtlas returns."
+  },
+  {
+    "anchor": "door for\r\nAtlas returns",
+    "begin": 78,
+    "case": 3,
+    "citation": {
+      "begin": 65,
+      "end": 102,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "73ab9b64cb71521fbfbb01136f94c0b024af9201f6f9e5b5a29ebc9707c05d96",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12140921,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Atlas returns door",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "Use the blue door for\r\nAtlas returns."
+  },
+  {
+    "anchor": "door for\r\nAtlas returns",
+    "begin": 78,
+    "case": 3,
+    "citation": {
+      "begin": 65,
+      "end": 102,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "4654464ccd3953ebb895609648704e8b45ad598e2b378619c82e26e38a0e2a9f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12900513,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Atlas returns door",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "Use the blue door for\r\nAtlas returns."
+  },
+  {
+    "anchor": "Cedar Square",
+    "begin": 203,
+    "case": 4,
+    "citation": {
+      "begin": 173,
+      "end": 216,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "373f6b216a002314cde1cfdd7d6dcbbc40035d68e84082865edb7146d3d6e880",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12455747,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Where does the morning coach depart?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "link",
+        0,
+        16
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The morning coach leaves from Cedar Square."
+  },
+  {
+    "anchor": "Cedar Square",
+    "begin": 203,
+    "case": 4,
+    "citation": {
+      "begin": 173,
+      "end": 216,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "a9d50c309a1bd3a9f6bb4d5249ddd4d4ba88c21be1cbebbfa7a957e234c9ef2b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13508485,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Where does the morning coach depart?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The morning coach leaves from Cedar Square."
+  },
+  {
+    "anchor": "Cedar Square",
+    "begin": 203,
+    "case": 4,
+    "citation": {
+      "begin": 173,
+      "end": 216,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "bf3c91b565f13d1301bd5f1b80489bb227dc703b8bd0f5bed27edf9039fb6239",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13197115,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Where does the morning coach depart?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "link",
+        0,
+        16
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The morning coach leaves from Cedar Square."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 5,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "cc92a557484131acc6ce56f5fcb41f713bde842c45b982b5eed6444557c0ca44",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12084400,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which Aurora ferry?",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 5,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "fc814469dfe0de0877f9bde825ed93ba39d84df9282b617359e8ee12be47edca",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11571144,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which Aurora ferry?",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "link",
+        65,
+        102
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 5,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e650818c0a466c6bad901599bb4e63a0e97489b6161c32c12b36118f172dc3c2",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12327238,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which Aurora ferry?",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "link",
+        103,
+        175
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "quay seven",
+    "begin": 120,
+    "case": 6,
+    "citation": {
+      "begin": 84,
+      "end": 131,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "d8d16368da67283e01bf22236cf168c7b89c336555f2c79a62fa113e364ce72d",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12364763,
+    "mode": "lexical",
+    "qualifier": "north",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "download",
+        224,
+        263
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The north Aurora ferry departs from quay seven."
+  },
+  {
+    "anchor": "quay seven",
+    "begin": 120,
+    "case": 6,
+    "citation": {
+      "begin": 84,
+      "end": 131,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "db07aa63b6b6b054ac226745e8454557c040700e2f56f084e79465993c49466a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12250326,
+    "mode": "dense",
+    "qualifier": "north",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        0,
+        15
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The north Aurora ferry departs from quay seven."
+  },
+  {
+    "anchor": "quay seven",
+    "begin": 120,
+    "case": 6,
+    "citation": {
+      "begin": 84,
+      "end": 131,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "701f41405f889a38460ce24aaed910c01afa0d5ee3aba7762baa320bc04c88f6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13039981,
+    "mode": "hybrid",
+    "qualifier": "north",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The north Aurora ferry departs from quay seven."
+  },
+  {
+    "anchor": "pier three",
+    "begin": 53,
+    "case": 7,
+    "citation": {
+      "begin": 18,
+      "end": 64,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "791f391d40f9925cdc459df5e3537846e6157946234548973336415782ae5921",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12333467,
+    "mode": "lexical",
+    "qualifier": "south",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "The south Aurora ferry leaves from pier three."
+  },
+  {
+    "anchor": "pier three",
+    "begin": 53,
+    "case": 7,
+    "citation": {
+      "begin": 18,
+      "end": 64,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "6568a6d545f99769cb1bbc29d931d158d6859128760331d7d9c3c2a8af714a8a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12725809,
+    "mode": "dense",
+    "qualifier": "south",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "download",
+        0,
+        33
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "The south Aurora ferry leaves from pier three."
+  },
+  {
+    "anchor": "pier three",
+    "begin": 53,
+    "case": 7,
+    "citation": {
+      "begin": 18,
+      "end": 64,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "2ccbadeac9338e1ef3e23b3f1b295d8cd4192e9596f7f3431d4a9ce21005ff43",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13658876,
+    "mode": "hybrid",
+    "qualifier": "south",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "The south Aurora ferry leaves from pier three."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 8,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d4c1aa493c49b05fa4a63b5308a7c8e2e5db83172260b68153c1ffefbbe310d6",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11508287,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Πότε αναχωρεί η γραμμή Ορίζων;",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 8,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "8b16f11b5abf9907826bb428ae6a32793bd3479686e97ec89ec0483dbd041ac3",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12539699,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Πότε αναχωρεί η γραμμή Ορίζων;",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 8,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2fa331c4728ea347742925aaa637b64cb909b7d5349a04c30114e97b30e64a77",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 13851374,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Πότε αναχωρεί η γραμμή Ορίζων;",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "18:20",
+    "begin": 169,
+    "case": 9,
+    "citation": {
+      "begin": 103,
+      "end": 175,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "970d728eec60e3556b9244641cf1978290deff1ad6a249b3e0f7fabf0447a301",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12920624,
+    "mode": "lexical",
+    "qualifier": "νότια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "Η νότια γραμμή Ορίζων αναχωρεί στις 18:20."
+  },
+  {
+    "anchor": "18:20",
+    "begin": 169,
+    "case": 9,
+    "citation": {
+      "begin": 103,
+      "end": 175,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "7ab97f6e727c20ef7f33e47b125db45b1a7d26f23c6d22f101d803c8d572846f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12413104,
+    "mode": "dense",
+    "qualifier": "νότια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "Η νότια γραμμή Ορίζων αναχωρεί στις 18:20."
+  },
+  {
+    "anchor": "18:20",
+    "begin": 169,
+    "case": 9,
+    "citation": {
+      "begin": 103,
+      "end": 175,
+      "object": "notice-2",
+      "revision": "b3c46339c5b6c775b3eee3effe680b217c7c1c34380b026778006cf1dc0c460e",
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "62d207564f0a2ae84f33f381179708b82bf98b3c1072e1ec9aa234cb90156543",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12851645,
+    "mode": "hybrid",
+    "qualifier": "νότια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 2,
+    "status": "passage",
+    "value": "Η νότια γραμμή Ορίζων αναχωρεί στις 18:20."
+  },
+  {
+    "anchor": "09:15",
+    "begin": 217,
+    "case": 10,
+    "citation": {
+      "begin": 149,
+      "end": 223,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "721d282055c7d59c4b09ad56f3bd5de0570ff5b5713adae219cb42078e585e7a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13054770,
+    "mode": "lexical",
+    "qualifier": "βόρεια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Η βόρεια γραμμή Ορίζων αναχωρεί στις 09:15."
+  },
+  {
+    "anchor": "09:15",
+    "begin": 217,
+    "case": 10,
+    "citation": {
+      "begin": 149,
+      "end": 223,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "86c72b61412108e5b46a03d221b29bd58a7ac96e4f89cecb8d6a39c4caa09431",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12399948,
+    "mode": "dense",
+    "qualifier": "βόρεια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "download",
+        95,
+        147
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Η βόρεια γραμμή Ορίζων αναχωρεί στις 09:15."
+  },
+  {
+    "anchor": "09:15",
+    "begin": 217,
+    "case": 10,
+    "citation": {
+      "begin": 149,
+      "end": 223,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "9a673d7691c55663891d0feeecbfe12454f5e1b83780d8625909e0294ff4f4dd",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12714255,
+    "mode": "hybrid",
+    "qualifier": "βόρεια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        103,
+        175
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "Η βόρεια γραμμή Ορίζων αναχωρεί στις 09:15."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "eead9c9c108dd2feebb7caa3dbcd01a77c968c2f412f7b6f6777ce2c729e453a",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12035099,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Harbour Point office",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "c57869bf74cb2ed9e03aba366f65231f14c0bb4e92ef12e74035b824695855cd",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 13675498,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Harbour Point office",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6ce6a445ab988624112138173f91e7b6093f8af311d7767f0e8ea01d45511ff6",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 26177092,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Harbour Point office",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "closes at noon",
+    "begin": 156,
+    "case": 12,
+    "citation": {
+      "begin": 132,
+      "end": 171,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "eead9c9c108dd2feebb7caa3dbcd01a77c968c2f412f7b6f6777ce2c729e453a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16527599,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "\"Harbor Point\" office",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The Harbor Point office closes at noon."
+  },
+  {
+    "anchor": "closes at noon",
+    "begin": 156,
+    "case": 12,
+    "citation": {
+      "begin": 132,
+      "end": 171,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "c57869bf74cb2ed9e03aba366f65231f14c0bb4e92ef12e74035b824695855cd",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14344406,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "\"Harbor Point\" office",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The Harbor Point office closes at noon."
+  },
+  {
+    "anchor": "closes at noon",
+    "begin": 156,
+    "case": 12,
+    "citation": {
+      "begin": 132,
+      "end": 171,
+      "object": "notice-0",
+      "revision": "dad14ae4923ae835a758f5e88ae52e4d61ccd130b941acafcd19aadaf355296e",
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "6ce6a445ab988624112138173f91e7b6093f8af311d7767f0e8ea01d45511ff6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13821503,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "\"Harbor Point\" office",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 0,
+    "status": "passage",
+    "value": "The Harbor Point office closes at noon."
+  },
+  {
+    "anchor": "closes at five",
+    "begin": 248,
+    "case": 13,
+    "citation": {
+      "begin": 224,
+      "end": 263,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "eead9c9c108dd2feebb7caa3dbcd01a77c968c2f412f7b6f6777ce2c729e453a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13162696,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "\"Point Harbor\" office",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "The Point Harbor office closes at five."
+  },
+  {
+    "anchor": "closes at five",
+    "begin": 248,
+    "case": 13,
+    "citation": {
+      "begin": 224,
+      "end": 263,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "c57869bf74cb2ed9e03aba366f65231f14c0bb4e92ef12e74035b824695855cd",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16629464,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "\"Point Harbor\" office",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "The Point Harbor office closes at five."
+  },
+  {
+    "anchor": "closes at five",
+    "begin": 248,
+    "case": 13,
+    "citation": {
+      "begin": 224,
+      "end": 263,
+      "object": "notice-1",
+      "revision": "0c5c5f866af6c9abc7c2262a613dbce77befd1d6ca465cc87b9e40a54b8cf6c0",
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "6ce6a445ab988624112138173f91e7b6093f8af311d7767f0e8ea01d45511ff6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14755840,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "\"Point Harbor\" office",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": 1,
+    "status": "passage",
+    "value": "The Point Harbor office closes at five."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "12deaf28c5140cfed7b0c0ea3e47f226fb5b286aa5540e5024d8720596b957f0",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11501228,
+    "mode": "lexical",
+    "qualifier": "west",
+    "question": "Aurora ferry",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3394903b6c99fd391d24230ee7a2d7c39713e26288fbcb3efb22d7d72ec370bc",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 16732792,
+    "mode": "dense",
+    "qualifier": "west",
+    "question": "Aurora ferry",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        65,
+        102
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3f1f2f349b740a7ba1deb98b20f576cb2aa96b5819ac14a37d336c690c7ad51d",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14746931,
+    "mode": "hybrid",
+    "qualifier": "west",
+    "question": "Aurora ferry",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "link",
+        103,
+        175
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 15,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "af0ef293474565099e15ae6a4942c4631e9e9bb0524f0f6c92ca6c6fa3c435ad",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11469834,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Αtlas library",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 15,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1b15cc2515b1e62e5972763b0370ee02af3e29f59bfbca21b93a8734978d9a57",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11195009,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Αtlas library",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 15,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5e4bf62f4dfbabd4245882c520acb0b3759e1357efd1a3de34ff580029e8e6e3",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12103525,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Αtlas library",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 16,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9eb843e0932c1dc44a6eff0b030effabcc178212a5a1f4295c247ac1ae87d0e7",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11191278,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Atlas hospital",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        173,
+        216
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 16,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "83c2e8c0cdb09561345e99cbfacc7624ab0a800151c515bc54425170f7df23a5",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11005117,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Atlas hospital",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 16,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b882a13878ea72e66f68d4ba1f68b17653db9a7ceacac85ac18c58094ebd0d85",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11995515,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Atlas hospital",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 17,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "794a4a9135800a265589743233ef91ea422f3fa8af953a980611f33914357374",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12572405,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Café Atlas βιβλιοθήκη",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "link",
+        65,
+        102
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 17,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2cd1b4fa68eb9e22e638314ff433cda474945ba1d67b175555935f18f8b006a1",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14521999,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Café Atlas βιβλιοθήκη",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 17,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7ba31ea12e12d34d20a2d98ce3f08c8d3c536003f646ca4a379940d4ca083aab",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13374602,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Café Atlas βιβλιοθήκη",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        102
+      ],
+      [
+        "download",
+        95,
+        147
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 18,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6e0844dc9ba09453e670810b65bc2a4c62a24893a6b97a6caad041d91fa608fe",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15972879,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "cards not free",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        57,
+        80
+      ],
+      [
+        "link",
+        176,
+        199
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 18,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "48d5bc0006ce92e7eb7b9c8fdf40eb9e8a78988784272ca0181f70fc628d137e",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12797014,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "cards not free",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        57,
+        80
+      ],
+      [
+        "link",
+        176,
+        199
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 18,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "4ec347b2689ecbe485050140c5127381d7d3f47772bb1c66e3025be25953e837",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12312918,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "cards not free",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        57,
+        80
+      ],
+      [
+        "link",
+        176,
+        199
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "6c729747c488e3b7e568eaae625df0d189dc186a407ae15e2a20fc11584b3f09",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "Café Atlas library opens",
+    "begin": 21,
+    "case": 0,
+    "citation": {
+      "begin": 17,
+      "end": 56,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "abdceb273b5900cf75ffc0b090c0b37f40afd3bf04da48a49f8cedd7fdadfaa5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17725234,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "When does the Café Atlas library open?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        173,
+        216
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The Café Atlas library opens at 10:45."
+  },
+  {
+    "anchor": "Café Atlas library opens",
+    "begin": 21,
+    "case": 0,
+    "citation": {
+      "begin": 17,
+      "end": 56,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "017df79b64395efad0d8e1ce9d4dd1fbde58ca2c6e6f7d182c69add8b9f85dff",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17072178,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "When does the Café Atlas library open?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The Café Atlas library opens at 10:45."
+  },
+  {
+    "anchor": "Café Atlas library opens",
+    "begin": 21,
+    "case": 0,
+    "citation": {
+      "begin": 17,
+      "end": 56,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "173d1359b377325d8e92cd051d9bd5b3986b6891d20082dbc05c796daede70eb",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17562145,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "When does the Café Atlas library open?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The Café Atlas library opens at 10:45."
+  },
+  {
+    "anchor": "πλοίο Δέλτα αναχωρεί",
+    "begin": 40,
+    "case": 1,
+    "citation": {
+      "begin": 35,
+      "end": 94,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "c3e83a4906ba81f271852b63ca63643a0c513a56c6c5d95b43f39fbd63999c81",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17251319,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Πότε φεύγει το πλοίο Δέλτα;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "file",
+        17,
+        56
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Το πλοίο Δέλτα αναχωρεί στις 10:45."
+  },
+  {
+    "anchor": "πλοίο Δέλτα αναχωρεί",
+    "begin": 40,
+    "case": 1,
+    "citation": {
+      "begin": 35,
+      "end": 94,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "7c1fe470376d5b3a3fb8dbf518f8eee0fb0a971182badaa85e0d423f29550561",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17550057,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Πότε φεύγει το πλοίο Δέλτα;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        0,
+        33
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Το πλοίο Δέλτα αναχωρεί στις 10:45."
+  },
+  {
+    "anchor": "πλοίο Δέλτα αναχωρεί",
+    "begin": 40,
+    "case": 1,
+    "citation": {
+      "begin": 35,
+      "end": 94,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "3f7c33bb5b23eeeb73db4084751a0a1ed92da33bb8dfa958d1e81b4ed827a78c",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18672887,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Πότε φεύγει το πλοίο Δέλτα;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Το πλοίο Δέλτα αναχωρεί στις 10:45."
+  },
+  {
+    "anchor": "εισιτήριο έχει κόστος",
+    "begin": 100,
+    "case": 2,
+    "citation": {
+      "begin": 95,
+      "end": 147,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "efeda48f09573c72f3d65f4603d47fa8b4fda15cef29290354dfde02eb0ea2ba",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17050322,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Ποια είναι η τιμή;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "file",
+        17,
+        56
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Το εισιτήριο έχει κόστος €15."
+  },
+  {
+    "anchor": "εισιτήριο έχει κόστος",
+    "begin": 100,
+    "case": 2,
+    "citation": {
+      "begin": 95,
+      "end": 147,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "6c42b71508bb3781b703c5c0aa0181918c1efc3d23ce9eeab7f0242e63e99443",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17595364,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Ποια είναι η τιμή;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Το εισιτήριο έχει κόστος €15."
+  },
+  {
+    "anchor": "εισιτήριο έχει κόστος",
+    "begin": 100,
+    "case": 2,
+    "citation": {
+      "begin": 95,
+      "end": 147,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "bc9d0ea936c95db97adb53d5b28932870e93a3b27ae0ae92d5df17d6d9b01551",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16722655,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Ποια είναι η τιμή;",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        95,
+        147
+      ],
+      [
+        "download",
+        35,
+        94
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Το εισιτήριο έχει κόστος €15."
+  },
+  {
+    "anchor": "door for\r\nAtlas returns",
+    "begin": 79,
+    "case": 3,
+    "citation": {
+      "begin": 65,
+      "end": 103,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "ead9704f939195e42dcbc8b104f6f3022c0e74f60e6d85380bd544def69c0277",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16845831,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Atlas returns door",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        17,
+        56
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "Use the green door for\r\nAtlas returns."
+  },
+  {
+    "anchor": "door for\r\nAtlas returns",
+    "begin": 79,
+    "case": 3,
+    "citation": {
+      "begin": 65,
+      "end": 103,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "0e215e9eb9f741fd9630115108328746b752240c6b9885dc4d76da3639bd2891",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17186401,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Atlas returns door",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "file",
+        17,
+        56
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "Use the green door for\r\nAtlas returns."
+  },
+  {
+    "anchor": "door for\r\nAtlas returns",
+    "begin": 79,
+    "case": 3,
+    "citation": {
+      "begin": 65,
+      "end": 103,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "15aa7b943fa3af21e77067db4d678ceda45eddbb5cee97ee08192c60767660e1",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18514956,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Atlas returns door",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "Use the green door for\r\nAtlas returns."
+  },
+  {
+    "anchor": "Cedar Square",
+    "begin": 203,
+    "case": 4,
+    "citation": {
+      "begin": 173,
+      "end": 216,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "674b5fd49fe09fbb131ac578cacb3f2d6fbaaa2e5f6e00526dcc8ec94097a9b5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18215067,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Where does the morning coach depart?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "link",
+        0,
+        16
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The morning coach leaves from Cedar Square."
+  },
+  {
+    "anchor": "Cedar Square",
+    "begin": 203,
+    "case": 4,
+    "citation": {
+      "begin": 173,
+      "end": 216,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "a5194ef1b725e76b57bb2e6a0521fd2066c4fa7dcbe74d9ce885885cbf148705",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18489097,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Where does the morning coach depart?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The morning coach leaves from Cedar Square."
+  },
+  {
+    "anchor": "Cedar Square",
+    "begin": 203,
+    "case": 4,
+    "citation": {
+      "begin": 173,
+      "end": 216,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "c869774184d64e8ed68691a4f9588bc109eec9a3f74fe137fa5fe597de477a99",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18640780,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Where does the morning coach depart?",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "link",
+        0,
+        16
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The morning coach leaves from Cedar Square."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 5,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e799141d7ac6657815e53c8db567fdc125c1a0795868fe8ecead2e2896b924c2",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 16506025,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Which Aurora ferry?",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 5,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "8bfd623d5f499ea038cd679892c1758d52672872dd1d462c0dbe27ddb984cdd8",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15981210,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Which Aurora ferry?",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "link",
+        65,
+        103
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 5,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "067a9aad3998efacf3f33f735d79fe117f70b5ccec87bdf0ed938afddb010a51",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 18204884,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Which Aurora ferry?",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "link",
+        104,
+        176
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "quay seven",
+    "begin": 120,
+    "case": 6,
+    "citation": {
+      "begin": 84,
+      "end": 131,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "429aa852d798f4b131becc121361b983600e6ad7391ded0b25ed7fa8312a9565",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16544427,
+    "mode": "lexical",
+    "qualifier": "north",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "download",
+        224,
+        263
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The north Aurora ferry departs from quay seven."
+  },
+  {
+    "anchor": "quay seven",
+    "begin": 120,
+    "case": 6,
+    "citation": {
+      "begin": 84,
+      "end": 131,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "5d21c7e6bbdbfcb1606aa20270f88835105d0536a49d530e9946203efac4c5b7",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16753582,
+    "mode": "dense",
+    "qualifier": "north",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        0,
+        15
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The north Aurora ferry departs from quay seven."
+  },
+  {
+    "anchor": "quay seven",
+    "begin": 120,
+    "case": 6,
+    "citation": {
+      "begin": 84,
+      "end": 131,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "1ca169721604992558d5808865b40b994f168aa2a001c84c52cb9e91725019b5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17471820,
+    "mode": "hybrid",
+    "qualifier": "north",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The north Aurora ferry departs from quay seven."
+  },
+  {
+    "anchor": "pier three",
+    "begin": 53,
+    "case": 7,
+    "citation": {
+      "begin": 18,
+      "end": 64,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "98df6b59a7d5ed1340186f5c687619813570a6fdcfceccbbf04e9bacd0b9ed1f",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16385275,
+    "mode": "lexical",
+    "qualifier": "south",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "The south Aurora ferry leaves from pier three."
+  },
+  {
+    "anchor": "pier three",
+    "begin": 53,
+    "case": 7,
+    "citation": {
+      "begin": 18,
+      "end": 64,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "1938394bd4080b338111e99da9777b61517d353f5eda81e56743a8e5b6030fee",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16528397,
+    "mode": "dense",
+    "qualifier": "south",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "download",
+        0,
+        33
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "The south Aurora ferry leaves from pier three."
+  },
+  {
+    "anchor": "pier three",
+    "begin": 53,
+    "case": 7,
+    "citation": {
+      "begin": 18,
+      "end": 64,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "0dc563b17553099bdcc19efdc6bc9b80c147771cb2f8ebbfff4405a8060fd965",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 21156774,
+    "mode": "hybrid",
+    "qualifier": "south",
+    "question": "Aurora ferry",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "The south Aurora ferry leaves from pier three."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 8,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "920d356ae4df2f5af16070de5f4f999c23680188a7bbc90ce0c5facf220d0ef7",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 16274197,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Πότε αναχωρεί η γραμμή Ορίζων;",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 8,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "03ce62f1908b0bab3f112c90a3655127b8f9321d9bd1116a17604fc1cebce4ea",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15749161,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Πότε αναχωρεί η γραμμή Ορίζων;",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 8,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "12848a6eaed07f902285a54e05ca846f8104c272a228ca7c81a280b4c9fcbe81",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 17101614,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Πότε αναχωρεί η γραμμή Ορίζων;",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "18:20",
+    "begin": 170,
+    "case": 9,
+    "citation": {
+      "begin": 104,
+      "end": 176,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "1d6f39aa0a5bfbfa5560daab9178744cf77b41223af839d4f39ec513f8763695",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18528980,
+    "mode": "lexical",
+    "qualifier": "νότια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "Η νότια γραμμή Ορίζων αναχωρεί στις 18:20."
+  },
+  {
+    "anchor": "18:20",
+    "begin": 170,
+    "case": 9,
+    "citation": {
+      "begin": 104,
+      "end": 176,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "f3afe359f0c2dce0fa31e109b2fc13645ea15b62b9bb825681518a9fa2d7f951",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 21025410,
+    "mode": "dense",
+    "qualifier": "νότια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "Η νότια γραμμή Ορίζων αναχωρεί στις 18:20."
+  },
+  {
+    "anchor": "18:20",
+    "begin": 170,
+    "case": 9,
+    "citation": {
+      "begin": 104,
+      "end": 176,
+      "object": "notice-2",
+      "revision": "496468fc2dfbd9c7c42148bc97c5d03ffbeb47fae5886030a22593a05db819c4",
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "882b5b155df9e264a6ae030cff07b5d1e97bb4e84906adadcf59dd2dd7dbf9f2",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 19126308,
+    "mode": "hybrid",
+    "qualifier": "νότια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 2,
+    "status": "passage",
+    "value": "Η νότια γραμμή Ορίζων αναχωρεί στις 18:20."
+  },
+  {
+    "anchor": "09:15",
+    "begin": 217,
+    "case": 10,
+    "citation": {
+      "begin": 149,
+      "end": 223,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "972e6faeaaca5f9246c90109cff9e99a8c02b00f0969584b147080cba397271e",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16148400,
+    "mode": "lexical",
+    "qualifier": "βόρεια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Η βόρεια γραμμή Ορίζων αναχωρεί στις 09:15."
+  },
+  {
+    "anchor": "09:15",
+    "begin": 217,
+    "case": 10,
+    "citation": {
+      "begin": 149,
+      "end": 223,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "f4bc463ec6aac6a482aef923f23cde5a22c20dc9453a4e04ddf71e6a6a233226",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16236802,
+    "mode": "dense",
+    "qualifier": "βόρεια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "download",
+        95,
+        147
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Η βόρεια γραμμή Ορίζων αναχωρεί στις 09:15."
+  },
+  {
+    "anchor": "09:15",
+    "begin": 217,
+    "case": 10,
+    "citation": {
+      "begin": 149,
+      "end": 223,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "8fdd54074f8a6ce7e4caaa04512a3adc0aba32409a4f3b4076e1bd0dc8b24645",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18112315,
+    "mode": "hybrid",
+    "qualifier": "βόρεια",
+    "question": "γραμμή Ορίζων",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "link",
+        104,
+        176
+      ],
+      [
+        "file",
+        84,
+        131
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "Η βόρεια γραμμή Ορίζων αναχωρεί στις 09:15."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5ed49ac299235d44aaad7bf45b41071afbd2f9aff532f732e236b4b0879c6ea5",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15442857,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Harbour Point office",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d357cdeb8f4390b02b3090aa9a0f495469436fd8da6771444d6c0bda22ceda63",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15977918,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Harbour Point office",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "be08b879e7842a6abb0b5e8e46b968a3994d803bff57c6f84a8c22bc9d086270",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 17758142,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Harbour Point office",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "closes at noon",
+    "begin": 156,
+    "case": 12,
+    "citation": {
+      "begin": 132,
+      "end": 171,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "5ed49ac299235d44aaad7bf45b41071afbd2f9aff532f732e236b4b0879c6ea5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16535663,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "\"Harbor Point\" office",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The Harbor Point office closes at noon."
+  },
+  {
+    "anchor": "closes at noon",
+    "begin": 156,
+    "case": 12,
+    "citation": {
+      "begin": 132,
+      "end": 171,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "d357cdeb8f4390b02b3090aa9a0f495469436fd8da6771444d6c0bda22ceda63",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17560219,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "\"Harbor Point\" office",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The Harbor Point office closes at noon."
+  },
+  {
+    "anchor": "closes at noon",
+    "begin": 156,
+    "case": 12,
+    "citation": {
+      "begin": 132,
+      "end": 171,
+      "object": "notice-0",
+      "revision": "479ed95b08d32f5683af479c5091604cab0b66fa6c3ade9ac29fbeba8e6f112d",
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "be08b879e7842a6abb0b5e8e46b968a3994d803bff57c6f84a8c22bc9d086270",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17637191,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "\"Harbor Point\" office",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 0,
+    "status": "passage",
+    "value": "The Harbor Point office closes at noon."
+  },
+  {
+    "anchor": "closes at five",
+    "begin": 248,
+    "case": 13,
+    "citation": {
+      "begin": 224,
+      "end": 263,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "5ed49ac299235d44aaad7bf45b41071afbd2f9aff532f732e236b4b0879c6ea5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16363514,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "\"Point Harbor\" office",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "The Point Harbor office closes at five."
+  },
+  {
+    "anchor": "closes at five",
+    "begin": 248,
+    "case": 13,
+    "citation": {
+      "begin": 224,
+      "end": 263,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "d357cdeb8f4390b02b3090aa9a0f495469436fd8da6771444d6c0bda22ceda63",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18194507,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "\"Point Harbor\" office",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "The Point Harbor office closes at five."
+  },
+  {
+    "anchor": "closes at five",
+    "begin": 248,
+    "case": 13,
+    "citation": {
+      "begin": 224,
+      "end": 263,
+      "object": "notice-1",
+      "revision": "6e5b021f1f7ea87d0526cfcf4e6c844441cbd1f9bbd2831b49f343dd3ebac12d",
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "be08b879e7842a6abb0b5e8e46b968a3994d803bff57c6f84a8c22bc9d086270",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 19616280,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "\"Point Harbor\" office",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        224,
+        263
+      ],
+      [
+        "file",
+        132,
+        171
+      ],
+      [
+        "link",
+        0,
+        16
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": 1,
+    "status": "passage",
+    "value": "The Point Harbor office closes at five."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5a9038e81faf1efe9713f8719f149e3c3885aedd8ac40734416b5ec5eb48fd54",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15174322,
+    "mode": "lexical",
+    "qualifier": "west",
+    "question": "Aurora ferry",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1686489df45eb565c8393463c340435e0d043997781d9d8427b02b421db08d7d",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15042855,
+    "mode": "dense",
+    "qualifier": "west",
+    "question": "Aurora ferry",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        65,
+        103
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bc4a03017ce3c794ffbbb7e02cdb2971145d7cada0fce4ac068ff6cc113142b0",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15855270,
+    "mode": "hybrid",
+    "qualifier": "west",
+    "question": "Aurora ferry",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        84,
+        131
+      ],
+      [
+        "link",
+        18,
+        64
+      ],
+      [
+        "link",
+        104,
+        176
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 15,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bb86e2bf133cdc18f80104e035f4dc6d93cdbb1dc414393cccd6af3470d1927f",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14913234,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Αtlas library",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        173,
+        216
+      ],
+      [
+        "download",
+        35,
+        94
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 15,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "00acfe31cec7e20c8029efa65fefa60aecc14ced82288e485703eb83eb8d172b",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 16549217,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Αtlas library",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 15,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "48c3bcb8a2fb736064723206e882f00adaa4a1563f8bf2554e1b3bcd070305dd",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 16902238,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Αtlas library",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "download",
+        149,
+        223
+      ],
+      [
+        "file",
+        57,
+        80
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 16,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "a6c3228fc89494797fcf39b9d53c020df5ce2bbdc47a6d58f44d4e0c808a609a",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 17570425,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Atlas hospital",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "file",
+        173,
+        216
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 16,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "503966da0bd0635a41458dfed587995aadd2412bb72a135826f6ed5de863fa75",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15193963,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Atlas hospital",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 16,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6f9710a5540f0f926dfb50c8df85a19ddecc90b908d4813cad9075b671fbea3a",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15812797,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Atlas hospital",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "download",
+        149,
+        223
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 17,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bc8cf19598cf156c255592127b39be21846e087be3257c0f457bddfc8141996e",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14990697,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "Café Atlas βιβλιοθήκη",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        173,
+        216
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 17,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d09dcc952a47b333a8a401256b3361bc02ed2b6d73c02b5556bada3b68349846",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14953383,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "Café Atlas βιβλιοθήκη",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 17,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "43b865b385a6e5c6f1afcd263518c050c3c39a4395c57c6e1a1ce084ca68cd7e",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 16495827,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "Café Atlas βιβλιοθήκη",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        17,
+        56
+      ],
+      [
+        "link",
+        65,
+        103
+      ],
+      [
+        "file",
+        132,
+        171
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 18,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "65ac233e3762c95c9c396e5875b5ab84b6e8819f6e437defbe8a32b349be36a1",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15694031,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "cards not free",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        57,
+        80
+      ],
+      [
+        "link",
+        177,
+        200
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 18,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3761d9f47ffb4a5c7f4c2820f96972e642a4f7981f895fde21140fb1b1c9b590",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 33878685,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "cards not free",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        57,
+        80
+      ],
+      [
+        "link",
+        177,
+        200
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 18,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "f19c2f583dfaa08f5946abd57ed13f131da9436751270f7608f7647ef3c51f81",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 20524426,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "cards not free",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        57,
+        80
+      ],
+      [
+        "link",
+        177,
+        200
+      ],
+      [
+        "link",
+        18,
+        64
+      ]
+    ],
+    "registry": "55eb217787c8b2e676b0dc97294a6f50e97272b097683e56e4e8b23bed9dd9da",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  }
+]

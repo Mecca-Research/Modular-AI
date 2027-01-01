@@ -1,0 +1,137 @@
+[
+  {
+    "correct": 14,
+    "mae": [
+      0.187561497092247,
+      0.4714742600917816,
+      0.36172857880592346
+    ],
+    "model": "361b58aaf01e5e2aeb457da3fda48ade82eb510136b8c485f0c747297c797f5c",
+    "n": 24,
+    "record_correct": 45,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-off-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 16,
+    "mae": [
+      0.36253616213798523,
+      0.4865748882293701,
+      0.38605478405952454
+    ],
+    "model": "0c2e565c43908dd5f5ee0f19535460d47f62cdb91dca1bf40b6cc4108ae07a43",
+    "n": 24,
+    "record_correct": 161,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-shuffled-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 24,
+    "mae": [
+      0.3065241873264313,
+      0.3819080889225006,
+      0.32322630286216736
+    ],
+    "model": "37e3ebbd0558ee561cc382f030635e42617e58eef452a32d41ee2db103eb6089",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-true-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 17,
+    "mae": [
+      0.24421006441116333,
+      0.5039612650871277,
+      0.41397950053215027
+    ],
+    "model": "c6f173ebd3dae86faba20e554958a805a407a171caed078105745e9ff897dfc8",
+    "n": 24,
+    "record_correct": 114,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-off-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 18,
+    "mae": [
+      0.28048568964004517,
+      0.4619309604167938,
+      0.4827689230442047
+    ],
+    "model": "74358c67a744811a128b7068f1174ab3d038affd91c5a798b5bbfccd52523aa2",
+    "n": 24,
+    "record_correct": 172,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-shuffled-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 21,
+    "mae": [
+      0.36980581283569336,
+      0.4243861734867096,
+      0.3725210428237915
+    ],
+    "model": "b75fac45396fe89953bb875941a457656286cf7069cf48b0f3771b4107468635",
+    "n": 24,
+    "record_correct": 236,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-true-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 16,
+    "mae": [
+      0.23577821254730225,
+      0.5066573619842529,
+      0.3988187313079834
+    ],
+    "model": "37dae43abe545e11f22d96f211e414821bf0c1a71140a15de5e3eca24cde7628",
+    "n": 24,
+    "record_correct": 90,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-off-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 15,
+    "mae": [
+      0.2621689438819885,
+      0.5074806809425354,
+      0.4128511846065521
+    ],
+    "model": "400c2e8be8631baec7766ca006b79f2c2981110aa1d60b8c44e80d1ad2a83481",
+    "n": 24,
+    "record_correct": 147,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-shuffled-direct",
+    "script": "Taml"
+  },
+  {
+    "correct": 21,
+    "mae": [
+      0.35435402393341064,
+      0.49245381355285645,
+      0.2635914981365204
+    ],
+    "model": "3d4731be14f65f6893197c3387a5ac61351a4ee98a7c4f68efd3032b09ddb601",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-true-direct",
+    "script": "Taml"
+  }
+]

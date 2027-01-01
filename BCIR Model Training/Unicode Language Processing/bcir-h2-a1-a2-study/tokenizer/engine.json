@@ -1,0 +1,191 @@
+{
+  "binary": "cbab53d0f3912e0ea5f4d7a4c882ca4fbfc5c5c099f19404f16043045e5378a9",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "drivers": {
+    "h2_features.py": "a33cd7b930ea871f895fd507b85819593011e16bbc43b01306462bd433381c16",
+    "h2_native.py": "74331e90ebc68908e2fae623b0aeea1e513321cae6ea60f5bd94a557a891f163",
+    "h2_recall.py": "49e4d53eafee335b5d4ec848bfdb29f04dfa6834547722405bb87708fae39a7c",
+    "h2_tables.inc": "ceb3d166b9506f01125679ec666e02cb33561df5736dbdb9c383d56aca18d4ff",
+    "h2_transfer.inc": "73e27c1f350cfc33262b55e89f9eff296bc373c85e8d58dd9ef1728853a5e1b4",
+    "h2_transfer.py": "dd2fab6729e8143a645897594698757ed34d709ba1072553d90291cf24a931a7",
+    "native.py": "d451219290aab85b9b69aa918a405654aec3483a52030241f343fa4fa0a54b94",
+    "record_profile.py": "11b55ba60e59a2cad9b318990e1ffcb709d7070a08a938d51af7ebc4b9cf497a",
+    "train.py": "f3212ba4fef76fd12e9f8a72a9ad211448d4b8b180f5237afebb1cb1b24790e5"
+  },
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-march=native",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared"
+  ],
+  "hardware": {
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.30"
+    },
+    "cgroup": {
+      "cpu.max": null,
+      "cpuset.cpus.effective": null,
+      "memory.max": null
+    },
+    "clock": "clock_gettime(CLOCK_MONOTONIC)",
+    "cpu": {
+      "address sizes": "46 bits physical, 48 bits virtual",
+      "cache size": "1024 KB",
+      "cpu cores": "9",
+      "cpu family": "25",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities",
+      "microcode": "0x1000065",
+      "model": "17",
+      "model name": "AMD EPYC 9V74 80-Core Processor",
+      "siblings": "9",
+      "stepping": "1",
+      "vendor_id": "AuthenticAMD"
+    },
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gpu_devices": [],
+    "kernel": "6.18.64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "memory": {
+      "Hugepagesize": "2048 kB",
+      "MemAvailable": "9274536 kB",
+      "MemTotal": "10206448 kB",
+      "SwapTotal": "0 kB"
+    },
+    "numpy": "2.3.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "page_bytes": 4096,
+    "pool_threads": 2,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "storage_bytes": 20957446144,
+    "system": "Linux",
+    "threading": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "topology": [
+      {
+        "core id": "0",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "0"
+      },
+      {
+        "core id": "1",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "1"
+      },
+      {
+        "core id": "2",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "2"
+      },
+      {
+        "core id": "3",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "3"
+      },
+      {
+        "core id": "4",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "4"
+      },
+      {
+        "core id": "5",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "5"
+      },
+      {
+        "core id": "6",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "6"
+      },
+      {
+        "core id": "7",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "7"
+      },
+      {
+        "core id": "8",
+        "cpu MHz": "2596.142",
+        "physical id": "0",
+        "processor": "8"
+      }
+    ]
+  },
+  "peer": "edd2652209dcc70735229195ecdbd94b5df36cf0",
+  "peer_manifest": "3c6f7613cdb6e60edef73e5236f8df70f3ab65935b00d8381e49596e9af5d052",
+  "sources": {
+    "README.md": "f9e54101a448d1ee4c3e3c5e393705f6ba501cdcccc343a913848203b30a1c0a",
+    "figures/fig1_uc8b_native_and_tokenizer.png": "183b5d80470d3bbdfc40df926c170fd81c1bd36f8f3e714562566bcbea37a885",
+    "figures/fig2_r0_recall_and_zeroshot_transfer.png": "a85b67138a24df382e53e83478aa0c4089a086d303d127e5640f92977cbf03cb",
+    "figures/fig3_r1_five_split_bpb_and_robustness.png": "24e39a8b2bb814893a0f00cfa92f8938e030feeb6beddff5425d0b894901df4a",
+    "figures/fig4_r1_training_curves_and_throughput.png": "f92b77b9d0ed4d9be7775d103afb78dd8d47d30faf804c6e2ad51db0431faf3d",
+    "figures/fig5_decode_memory_and_slm6_verifier.png": "7a11ffeb1a21644b4db29d1c1d4bacacba8c2dba13001fcf1d0f9756c1f0bbed",
+    "figures/fig6_r1_to_r2_scaleup_pareto.png": "65566d5511618f100178fab4041ad62b22254a299770ef803584d5dce70399d6",
+    "figures/fig7_hybrid_architecture_decision_matrix.png": "7f7da5ff2e55af928816dde97e273531bbbb98348ce19d5e0eed1a5d9bdb9306",
+    "results/gradcheck_6arms.json": "f6705e5080db4b8fff9589ced4fcd0df83562bb7851c16ba04c8ccb742de9fae",
+    "results/r1_lr_sweeps.json": "650f9b7b37a58f522eac414f42dd07b3702b7d176e8b23c143825e618ba9fedd",
+    "results/raw_bpe8192_v1.json": "a957cf042c5c2f6ecc00a18d8dbacab3133e6893154d2773715a2f24492f287c",
+    "results/stage0_uc8b_host_and_corpus.json": "cf82063db1ecbb24bc5f60518c11ebfdb54cd239b82b512d934188a6ff152407",
+    "results/stage1_r0_recall_and_uc_transfer.json": "82df9b34f353322c79bc9a22294684e827c1a12c2e6230da52c53b44d2d6094a",
+    "results/stage1_r0_runs.jsonl": "ec05391fb58a72aa99ddc80f101854b4a2c42ba55a6dddf3df1e88604f1ebea9",
+    "results/stage2_r1_matched_bytes.json": "be2d169b8a693c8b0b19a4fc80dbf134628af8f5b2cab6b2b96ac413b821f737",
+    "results/stage2_r1_runs.jsonl": "f92ef12171b3aeb0bc510abd6026bcaf79942d56f11ed9ed88670a4b5e5437e0",
+    "results/stage3_r2_runs.jsonl": "e7f55af9a9c929ce49a5d52aea0164eb0d2706cb0589f215c4d3db70c5dbacf2",
+    "results/stage3_r2_scaleup.json": "08a4d0918d4d5a99f8575b0092dae6c6dbdf234f86c04e99802cc8bbc957aad6",
+    "results/uc8b_bpe8192_v2.json": "4584eed38aa7d444fb4a058167dc4112ba9cfdb2f8dd02143d801b3d9df87e5f",
+    "src/bcir_uc_slm.h": "b1c735e8428f871fecab36d40bf63a510e9d9d609b89cb64054f2645885e0a74",
+    "src/bcir_uc_slm_engine.c": "238d89464561ebaeb5725f3bd115a7d472754012b7faf1c28fb6c338175f8adb",
+    "src/bcir_uc_slm_mixers.c": "d34ad30772e7a985d6a358bde0f3a3a982b108a431f88fe6f506a53bb8be9abd",
+    "src/bcir_uc_tok_feat.h": "6c6a5a129b85155a97aa8b92518397f51b1516102cf24bbd0b45bff8b8ec153c",
+    "src/build_slm_engine.py": "8b1dfa2271f39e2f72c95a0c8aa4e0fd780fb6410bfb495f02680d086f0eb463",
+    "src/build_uc_bpe_corpus.c": "f85d69b5ab841e18518c01057f8867b899ab257f2c2019dc5fa032f2a7511700",
+    "src/stage0_uc8b_corpus_and_bench.py": "5b6080c4ffc36718ebbde9bef91ceb947fdfb3410f23fef23b5a8fd0651c5033",
+    "src/stage1_r0_recall_and_uc_transfer.py": "637490e843fc8389ea4c7879f89dec6ef7d679f67a5a4fd79faeb59c1992ee47",
+    "src/stage2_r1_matched_bytes_bakeoff.py": "d4f4530f8a2aaeadbbe3df9f9ab1bff181283524cce44fa21da41a85c7c3351a",
+    "src/stage3_r2_scaleup_confirm.py": "4a6190ac8e6e26b29272dd8a0df02601999d317021416492f3bd54edb90073a2",
+    "src/stage4_figures_readme_manifest.py": "6e724976c939d16bdb990e60172ebf5c695bf27ea8c1ef4b3aba6cfdc17b2cd4"
+  },
+  "translation_unit": "d7b3c8c59585ec78861d56ffdd6360d2b96f0c56b47e066b994bcd3e323ea437",
+  "units": {
+    "bcir_asm_avx2.c": "edc9a21afae0daef83ab3e7825bedb4128075b7aa59f0a482daaf24cca94d17a",
+    "bcir_asn1.c": "b306719d14222248d44e98ebd4de17fa1a2f33fa0ae6a8bdefda405118f523f6",
+    "bcir_bpe.c": "9e0a03a584808ee3cca97363c566f47d211103a37a86960267d9102e6d611d4d",
+    "bcir_jer.c": "2ee1063be6c1e5be3c743df11ef697157595f5dead3ea83acc5b6728681c3352",
+    "bcir_runtime.c": "9357aa350c7a75a632e2306a3df6e295a7316a94f2076903403e18e4f0d168ba",
+    "bcir_sha256.c": "089a86472e2f64dad437413eeda46e09b11fd10ba1e3f7cf22051e5fe65b254c",
+    "bcir_tensor.c": "18241b181820728c34121d3f0eac79eb73bc7e4bd56690663eeffda1b025b7ec",
+    "bcir_uc_bpe.c": "952dcd14c74799a052ef3ac7662fcfdc435843e94cf5bf8848a32b1e12a8ecae",
+    "bcir_uc_catalog.c": "c4f74ede15db92402779118584ddc6560718374815873885c62a12954d10c245",
+    "bcir_uc_idna.c": "c8343c31221f796bcb3463b668b6b82a37c79ef235e56ccff1a8858e4d8ae220",
+    "bcir_uc_segment.c": "e1ad6f61bfc44f3aab7ff7b72224ad9dedfc031682c4bf27eaeae50124c7c1fb",
+    "bcir_unicode.c": "8625d4174b68fc8ac2f97220aef62fdd277f6dc7a69929364b1badbb4e379d86"
+  }
+}

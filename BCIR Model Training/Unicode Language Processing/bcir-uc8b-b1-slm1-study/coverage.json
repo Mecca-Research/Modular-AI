@@ -1,0 +1,1305 @@
+{
+  "by_split": {
+    "dev": {
+      "by_script": {
+        "Common": 6,
+        "Greek": 65
+      },
+      "outside": {
+        "U+0394": 1,
+        "U+0398": 18,
+        "U+039B": 2,
+        "U+03A3": 6,
+        "U+03A6": 2,
+        "U+03A8": 2,
+        "U+03B3": 4,
+        "U+03B4": 3,
+        "U+03B7": 2,
+        "U+03BC": 1,
+        "U+03C0": 24,
+        "U+2074": 3,
+        "U+27FA": 1,
+        "U+2AAF": 2
+      },
+      "outside_scalars": 71,
+      "outside_utf8_bytes": 148,
+      "scalars": 345704
+    },
+    "test": {
+      "by_script": {
+        "Common": 4,
+        "Greek": 5
+      },
+      "outside": {
+        "U+0394": 5,
+        "U+2075": 1,
+        "U+207B": 1,
+        "U+2308": 1,
+        "U+2309": 1
+      },
+      "outside_scalars": 9,
+      "outside_utf8_bytes": 22,
+      "scalars": 515236
+    },
+    "train": {
+      "by_script": {
+        "Arabic": 24,
+        "Common": 87,
+        "Greek": 241,
+        "Latin": 18
+      },
+      "outside": {
+        "U+0394": 55,
+        "U+0398": 65,
+        "U+039B": 1,
+        "U+03A0": 3,
+        "U+03A3": 13,
+        "U+03A6": 5,
+        "U+03A8": 1,
+        "U+03A9": 7,
+        "U+03B2": 4,
+        "U+03B4": 6,
+        "U+03B5": 5,
+        "U+03BA": 19,
+        "U+03BB": 15,
+        "U+03C0": 34,
+        "U+03C3": 5,
+        "U+03C4": 3,
+        "U+0660": 1,
+        "U+0661": 3,
+        "U+0662": 3,
+        "U+0663": 3,
+        "U+0664": 2,
+        "U+0665": 3,
+        "U+0666": 2,
+        "U+0667": 1,
+        "U+0668": 1,
+        "U+0669": 1,
+        "U+06F2": 2,
+        "U+06F4": 2,
+        "U+1D40": 2,
+        "U+1D4F": 8,
+        "U+1D62": 8,
+        "U+1FAE8": 1,
+        "U+2070": 3,
+        "U+2074": 12,
+        "U+2076": 26,
+        "U+2077": 1,
+        "U+2078": 3,
+        "U+2079": 3,
+        "U+207B": 3,
+        "U+2081": 5,
+        "U+2082": 5,
+        "U+2308": 4,
+        "U+2309": 4,
+        "U+23ED": 1,
+        "U+27C2": 1,
+        "U+27E8": 1,
+        "U+27E9": 1,
+        "U+27FA": 1,
+        "U+2AAF": 6,
+        "U+FF12": 2,
+        "U+FF14": 2,
+        "U+FF15": 1,
+        "U+FF16": 1
+      },
+      "outside_scalars": 370,
+      "outside_utf8_bytes": 846,
+      "scalars": 4991471
+    }
+  },
+  "documents": [
+    {
+      "omitted_paragraph_body_bytes": 14664,
+      "outside": {
+        "U+0394": 11,
+        "U+03BA": 3,
+        "U+03C4": 3
+      },
+      "outside_scalars": 17,
+      "outside_utf8_bytes": 34,
+      "path": "docs/research/BCIR_FP_400M_PRECISION_AND_APPROXIMATION_REPORT_2026-12-01.md",
+      "scalars": 26495,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 8832,
+      "outside": {
+        "U+03BB": 10
+      },
+      "outside_scalars": 10,
+      "outside_utf8_bytes": 20,
+      "path": "docs/research/BCIR_LITTLEBIT_SUB1BIT_STUDY_2026-11-22.md",
+      "scalars": 42194,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 2189,
+      "outside": {
+        "U+0398": 6
+      },
+      "outside_scalars": 6,
+      "outside_utf8_bytes": 12,
+      "path": "docs/research/BCIR_N6_INCREMENTAL_ENGINE_GO_STOP_2026-11-21.md",
+      "scalars": 5151,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 17869,
+      "outside": {
+        "U+0394": 12
+      },
+      "outside_scalars": 12,
+      "outside_utf8_bytes": 24,
+      "path": "docs/research/BCIR_17PAPER_600M_TO_1B_ARCHITECTURE_AND_OPTIMIZATION_REPORT_2026-12-06.md",
+      "scalars": 32459,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_C_SUBSET_AUDIT_2026-11-10.md",
+      "scalars": 101375,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 33801,
+      "outside": {
+        "U+0398": 1,
+        "U+03A9": 1,
+        "U+2076": 2,
+        "U+2081": 2,
+        "U+2082": 2
+      },
+      "outside_scalars": 8,
+      "outside_utf8_bytes": 22,
+      "path": "docs/research/BCIR_GEMPLUS_TMSAO_STAGED_PLAN_2026-09-04.md",
+      "scalars": 58846,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 16647,
+      "outside": {
+        "U+0394": 7,
+        "U+03B4": 3,
+        "U+03B5": 2,
+        "U+03BA": 15
+      },
+      "outside_scalars": 27,
+      "outside_utf8_bytes": 54,
+      "path": "docs/research/BCIR_GRAPH_PRECISION_G5_AND_GEOMETRIC_GROWTH_REPORT_2026-12-07.md",
+      "scalars": 25922,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/measurements/2026-10-19/triton-cpu/README.md",
+      "scalars": 6431,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 3992,
+      "outside": {
+        "U+0394": 3
+      },
+      "outside_scalars": 3,
+      "outside_utf8_bytes": 6,
+      "path": "docs/research/BCIR_ASM_XEON_TRAINING_AND_ARCHITECTURE_REPORT_2026-12-14.md",
+      "scalars": 25196,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 5554,
+      "outside": {
+        "U+0394": 1,
+        "U+03BB": 1
+      },
+      "outside_scalars": 2,
+      "outside_utf8_bytes": 4,
+      "path": "docs/research/BCIR_MODEL_ARCHITECTURE_ROADMAP_2026-11-21.md",
+      "scalars": 52202,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_NATIVE_TRAINING_PERFORMANCE_2026-10-11.md",
+      "scalars": 52324,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_NATIVE_BACKEND_FEASIBILITY.md",
+      "scalars": 16714,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_NUMERICAL_CONTRACT_AND_PRECISION_PROPAGATION_2026-11-23.md",
+      "scalars": 12496,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 21033,
+      "outside": {
+        "U+0398": 6,
+        "U+03A9": 4,
+        "U+03B5": 1,
+        "U+03C0": 1,
+        "U+2081": 3,
+        "U+2082": 3,
+        "U+27E8": 1,
+        "U+27E9": 1
+      },
+      "outside_scalars": 20,
+      "outside_utf8_bytes": 48,
+      "path": "docs/research/BCIR_GEMPLUS_ROADMAP.md",
+      "scalars": 186641,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 3550,
+      "outside": {
+        "U+06F2": 2,
+        "U+06F4": 2,
+        "U+2076": 1,
+        "U+FF12": 1,
+        "U+FF14": 1
+      },
+      "outside_scalars": 7,
+      "outside_utf8_bytes": 17,
+      "path": "docs/research/BCIR_SECURITY_AUDIT_2026-08-12.md",
+      "scalars": 12067,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_ITS_ASN1_BINARY_STUDY.md",
+      "scalars": 31771,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_TMSAO_ASN1_JSON_DRIVER_PROPOSAL.md",
+      "scalars": 55865,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_MPA_MULTIPLE_PRECISION_ARCHITECTURE_REPORT_2026-12-10.md",
+      "scalars": 26248,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 475,
+      "outside": {
+        "U+03B2": 2,
+        "U+03B5": 1
+      },
+      "outside_scalars": 3,
+      "outside_utf8_bytes": 6,
+      "path": "docs/research/BCIR_PR816_PERFORMANCE_RERUN_2026-10-13.md",
+      "scalars": 29710,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_GEMPLUS_ASN1_ML_PERFORMANCE_2026-10-10.md",
+      "scalars": 25223,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_TRITON_PYTORCH_ARCHITECTURE_2026-10-19.md",
+      "scalars": 50510,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_SECURITY_RED_TEAM_AUDIT_2026-07-15.md",
+      "scalars": 22933,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 1286,
+      "outside": {
+        "U+0660": 1,
+        "U+0661": 3,
+        "U+0662": 3,
+        "U+0663": 1,
+        "U+0664": 2,
+        "U+0665": 3,
+        "U+0666": 2,
+        "U+0667": 1,
+        "U+0668": 1,
+        "U+0669": 1,
+        "U+FF12": 1,
+        "U+FF14": 1,
+        "U+FF15": 1,
+        "U+FF16": 1
+      },
+      "outside_scalars": 22,
+      "outside_utf8_bytes": 48,
+      "path": "docs/research/BCIR_SECURITY_AUDIT_2026-08-12b.md",
+      "scalars": 8631,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 7586,
+      "outside": {
+        "U+0394": 3,
+        "U+03BA": 1,
+        "U+03BB": 4
+      },
+      "outside_scalars": 8,
+      "outside_utf8_bytes": 16,
+      "path": "docs/research/BCIR_TRAINING_STRATEGY_AND_OPTIMIZATION_ROADMAP_2026-11-21.md",
+      "scalars": 46222,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_BACKEND_OPTIMALITY_AND_KERNEL_GATES_2026-10-20.md",
+      "scalars": 46273,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 164,
+      "outside": {
+        "U+0398": 1,
+        "U+03C0": 1
+      },
+      "outside_scalars": 2,
+      "outside_utf8_bytes": 4,
+      "path": "docs/research/BCIR_TMSAO_ARCHITECTURE_AND_PERFORMANCE_REPORT.md",
+      "scalars": 41499,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 538,
+      "outside": {
+        "U+0398": 5,
+        "U+03C0": 3,
+        "U+2AAF": 1
+      },
+      "outside_scalars": 9,
+      "outside_utf8_bytes": 19,
+      "path": "docs/research/BCIR_SYSTEM_ANALYSIS_2026-09-03.md",
+      "scalars": 40933,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 898,
+      "outside": {
+        "U+0398": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 2,
+      "path": "docs/research/BCIR_SYSTEM_REPORT_2026-08-10.md",
+      "scalars": 74116,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/CLANG_COMPARISON.md",
+      "scalars": 5556,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 4660,
+      "outside": {
+        "U+0398": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 2,
+      "path": "docs/research/BCIR_NATIVE_PORT_AUDIT_2026-11-09.md",
+      "scalars": 36719,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 25460,
+      "outside": {
+        "U+03C0": 4,
+        "U+1D4F": 8,
+        "U+2074": 3,
+        "U+2076": 1,
+        "U+2079": 1,
+        "U+207B": 3
+      },
+      "outside_scalars": 20,
+      "outside_utf8_bytes": 56,
+      "path": "docs/research/BCIR_GAME_OPTIMIZATION_ROADMAP.md",
+      "scalars": 50761,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 1800,
+      "outside": {
+        "U+1D40": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 3,
+      "path": "docs/research/BCIR_GEOMETRIC_HEAD_REVIEW_2026-10-19.md",
+      "scalars": 255729,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 3853,
+      "outside": {
+        "U+03B2": 2,
+        "U+03B5": 1,
+        "U+03C3": 1
+      },
+      "outside_scalars": 4,
+      "outside_utf8_bytes": 8,
+      "path": "docs/research/BCIR_NDT_MEASURE_2026-10-12.md",
+      "scalars": 202928,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_DELTA_CHAIN.md",
+      "scalars": 14448,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_ESCAPE_ANALYSIS.md",
+      "scalars": 16542,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_JSON_PROGRAM_REPRESENTATION.md",
+      "scalars": 27929,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_TARGET_ACCESS.md",
+      "scalars": 7875,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_QUALIFICATION.md",
+      "scalars": 21380,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_DATA_PLANE_HANDOFF.md",
+      "scalars": 12883,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/machine-learning/THIRD_PARTY_MODELS.md",
+      "scalars": 11931,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/security/DEPENDENCY_AUDIT_2026-09-04.md",
+      "scalars": 29903,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_SHARD_MANIFEST_ABI.md",
+      "scalars": 10512,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 1053,
+      "outside": {
+        "U+23ED": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 3,
+      "path": "docs/kernel/HETEROGENEOUS_CHANNELS.md",
+      "scalars": 9410,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 302,
+      "outside": {
+        "U+0398": 1,
+        "U+03C0": 1
+      },
+      "outside_scalars": 2,
+      "outside_utf8_bytes": 4,
+      "path": "docs/kernel/BCIR_DATA_MOVEMENT.md",
+      "scalars": 20048,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_Repo_Structure.md",
+      "scalars": 19496,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/languages/C_MEMORY_DISCIPLINE.md",
+      "scalars": 6101,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_MACHINE_CODE_HAL_ISA_AUDIT.md",
+      "scalars": 23744,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 9909,
+      "outside": {
+        "U+0394": 3,
+        "U+03A3": 2
+      },
+      "outside_scalars": 5,
+      "outside_utf8_bytes": 10,
+      "path": "docs/kernel/TELEMETRY_PIPELINE_RESEARCH.md",
+      "scalars": 26142,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 112199,
+      "outside": {
+        "U+0394": 1,
+        "U+0398": 12,
+        "U+039B": 1,
+        "U+03A3": 2,
+        "U+03A6": 1,
+        "U+03A8": 1,
+        "U+03C0": 6,
+        "U+2308": 1,
+        "U+2309": 1,
+        "U+27FA": 1,
+        "U+2AAF": 3
+      },
+      "outside_scalars": 30,
+      "outside_utf8_bytes": 66,
+      "path": "docs/PARITY.md",
+      "scalars": 208891,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_HAM_MEMORY_FABRIC.md",
+      "scalars": 19463,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/languages/CFRONT_GUIDE.md",
+      "scalars": 77594,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 1273,
+      "outside": {
+        "U+03B4": 2,
+        "U+2070": 1
+      },
+      "outside_scalars": 3,
+      "outside_utf8_bytes": 7,
+      "path": "docs/kernel/TELEMETRY_ENVELOPE_ABI.md",
+      "scalars": 14447,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_ASN1_COMPILER_COMPARISON.md",
+      "scalars": 19050,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_AMD_AI_DRIVER_ROADMAP.md",
+      "scalars": 33561,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 475,
+      "outside": {
+        "U+0398": 5,
+        "U+03C0": 4,
+        "U+2AAF": 1
+      },
+      "outside_scalars": 10,
+      "outside_utf8_bytes": 21,
+      "path": "docs/ONBOARDING_DEEP_DIVE.md",
+      "scalars": 16404,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 2531,
+      "outside": {
+        "U+03A3": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 2,
+      "path": "docs/BCIR_AI_SYSTEM_ROADMAP.md",
+      "scalars": 29272,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 30522,
+      "outside": {
+        "U+0394": 7,
+        "U+2308": 2,
+        "U+2309": 2
+      },
+      "outside_scalars": 11,
+      "outside_utf8_bytes": 26,
+      "path": "docs/kernel/BCIR_UART_DRIVER_BLUEPRINT.md",
+      "scalars": 121833,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_BUILD_ROADMAP.md",
+      "scalars": 55186,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_ROOT_OF_TRUST_ROADMAP.md",
+      "scalars": 23062,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_EXECUTION_PLAN_ABI.md",
+      "scalars": 18701,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 185,
+      "outside": {
+        "U+0398": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 2,
+      "path": "docs/kernel/HARDWARE_VALIDATION.md",
+      "scalars": 7072,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 628154,
+      "outside": {
+        "U+0398": 4,
+        "U+03A3": 1,
+        "U+03C0": 2,
+        "U+0663": 1,
+        "U+1D40": 1,
+        "U+1D62": 2,
+        "U+1FAE8": 1
+      },
+      "outside_scalars": 12,
+      "outside_utf8_bytes": 29,
+      "path": "docs/DEVELOPMENT_HISTORY.md",
+      "scalars": 1150382,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_EVENT_TIMER_BLUEPRINT.md",
+      "scalars": 104240,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/machine-learning/BCIR_PYTHON_NATIVE_BOUNDARY_AUDIT.md",
+      "scalars": 12802,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 455,
+      "outside": {
+        "U+0394": 2
+      },
+      "outside_scalars": 2,
+      "outside_utf8_bytes": 4,
+      "path": "docs/kernel/SIGNAL_REGISTRY.md",
+      "scalars": 8993,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_UNIVERSAL_INTERFACE_ROADMAP.md",
+      "scalars": 38767,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/machine-learning/OPENAI_BCIR_INTEGRATION_RESEARCH.md",
+      "scalars": 38854,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 2376,
+      "outside": {
+        "U+0398": 5,
+        "U+03A0": 3,
+        "U+03A6": 4,
+        "U+03A9": 2,
+        "U+03C0": 6,
+        "U+2AAF": 1
+      },
+      "outside_scalars": 21,
+      "outside_utf8_bytes": 43,
+      "path": "docs/BCIR_LANGUAGE_AND_SYSTEMS_ROADMAP.md",
+      "scalars": 51148,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 4453,
+      "outside": {
+        "U+2070": 1,
+        "U+2074": 1,
+        "U+2076": 5
+      },
+      "outside_scalars": 7,
+      "outside_utf8_bytes": 21,
+      "path": "docs/kernel/BCIR_LIVE_RING_ABI.md",
+      "scalars": 22658,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_NATIVE_OBJECT_GATE.md",
+      "scalars": 9481,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_INTERFACE_PHASE_ROADMAP.md",
+      "scalars": 33130,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 45998,
+      "outside": {
+        "U+0398": 3,
+        "U+0663": 1
+      },
+      "outside_scalars": 4,
+      "outside_utf8_bytes": 8,
+      "path": "docs/security/laws.md",
+      "scalars": 177526,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 5935,
+      "outside": {
+        "U+2070": 1,
+        "U+2074": 7,
+        "U+2076": 16,
+        "U+2077": 1,
+        "U+2078": 3,
+        "U+2079": 2,
+        "U+2308": 1,
+        "U+2309": 1
+      },
+      "outside_scalars": 32,
+      "outside_utf8_bytes": 96,
+      "path": "docs/kernel/BCIR_PLANNER_ABI.md",
+      "scalars": 24444,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 704,
+      "outside": {
+        "U+2074": 1,
+        "U+2076": 1
+      },
+      "outside_scalars": 2,
+      "outside_utf8_bytes": 6,
+      "path": "docs/BCIR_ASN1_X690_ABI.md",
+      "scalars": 29810,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/STATUS.md",
+      "scalars": 12897,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/security/DEPENDENCY_AUDIT_2026-09-03.md",
+      "scalars": 15515,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 358,
+      "outside": {
+        "U+27C2": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 3,
+      "path": "docs/kernel/BCIR_ALIAS_FACTS.md",
+      "scalars": 14043,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 4199,
+      "outside": {
+        "U+03C0": 1,
+        "U+03C3": 4
+      },
+      "outside_scalars": 5,
+      "outside_utf8_bytes": 10,
+      "path": "docs/machine-learning/ML_LANGUAGE_PLACEMENT_ANALYSIS.md",
+      "scalars": 34461,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_ASN1_JSON_ROADMAP.md",
+      "scalars": 99020,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 1532,
+      "outside": {
+        "U+03A3": 3
+      },
+      "outside_scalars": 3,
+      "outside_utf8_bytes": 6,
+      "path": "docs/kernel/SYCL_INTEROP.md",
+      "scalars": 11090,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 11640,
+      "outside": {
+        "U+0394": 5,
+        "U+0398": 7,
+        "U+03A3": 4,
+        "U+03B4": 1,
+        "U+03C0": 4,
+        "U+1D62": 6
+      },
+      "outside_scalars": 27,
+      "outside_utf8_bytes": 60,
+      "path": "docs/machine-learning/BCIR_ML_AI_INTEGRATION_ROADMAP.md",
+      "scalars": 120188,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/VISION_ALIGNMENT_AUDIT.md",
+      "scalars": 15541,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_MASTER_ROADMAP.md",
+      "scalars": 52707,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 12605,
+      "outside": {
+        "U+0398": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 2,
+      "path": "docs/REPO_CURRENT_STATE_AUDIT.md",
+      "scalars": 34445,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 1224,
+      "outside": {
+        "U+0398": 5,
+        "U+03C0": 1
+      },
+      "outside_scalars": 6,
+      "outside_utf8_bytes": 12,
+      "path": "docs/BCIR_ASN1_BUILDOUT_ROADMAP.md",
+      "scalars": 116234,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/RELEASE_NOTES_0.3b.md",
+      "scalars": 9354,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_CONTROL_PLANE_ABI.md",
+      "scalars": 22642,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/machine-learning/BCIR_NATIVE_DECODER_TRAINING.md",
+      "scalars": 89677,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_UNICODE_DATABASE_SLM_ROADMAP.md",
+      "scalars": 21153,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/PERFORMANCE_AUDIT.md",
+      "scalars": 9249,
+      "split": "train"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_ADVANCED_TECHNIQUE_TRIAGE.md",
+      "scalars": 13797,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_GEMPLUS_TMSAO_AUDIT_2026-10-06.md",
+      "scalars": 48485,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 546,
+      "outside": {
+        "U+2074": 3
+      },
+      "outside_scalars": 3,
+      "outside_utf8_bytes": 9,
+      "path": "docs/research/BCIR_UNICODE_NATIVE_UC8.md",
+      "scalars": 17337,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_N8_NATIVE_LOWERING_GO_STOP_2026-11-21.md",
+      "scalars": 5427,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 16265,
+      "outside": {
+        "U+0394": 1,
+        "U+0398": 18,
+        "U+039B": 2,
+        "U+03A3": 6,
+        "U+03A6": 2,
+        "U+03A8": 2,
+        "U+03B3": 4,
+        "U+03B4": 3,
+        "U+03B7": 2,
+        "U+03C0": 24,
+        "U+27FA": 1,
+        "U+2AAF": 2
+      },
+      "outside_scalars": 67,
+      "outside_utf8_bytes": 137,
+      "path": "docs/BCIR_LANGREF.md",
+      "scalars": 100348,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/machine-learning/BCIR_WHOLE_MODEL_REFERENCE.md",
+      "scalars": 20306,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/BCIR_ORACLE_INVENTORY.md",
+      "scalars": 42525,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 3180,
+      "outside": {
+        "U+03BC": 1
+      },
+      "outside_scalars": 1,
+      "outside_utf8_bytes": 2,
+      "path": "docs/kernel/BCIR_DRIVER_KERNEL_ROADMAP.md",
+      "scalars": 97479,
+      "split": "dev"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_OT_BG_LEDGER.md",
+      "scalars": 24556,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_SECURITY_THREAT_MODEL.md",
+      "scalars": 9830,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_TRAINING_ACCELERATION_ROADMAP.md",
+      "scalars": 158078,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_TRITON_COMPARATIVE_ANALYSIS.md",
+      "scalars": 38161,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 3178,
+      "outside": {
+        "U+0394": 5,
+        "U+2075": 1,
+        "U+207B": 1
+      },
+      "outside_scalars": 7,
+      "outside_utf8_bytes": 16,
+      "path": "docs/research/BCIR_600M_OPT_ASN1_PYTORCH_THROUGHPUT_REPORT_2026-12-02.md",
+      "scalars": 47492,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/research/BCIR_DRIVER_IPC_AI_QUALIFICATION_2026-10-20.md",
+      "scalars": 24860,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/TELEMETRY_FRAME_ABI.md",
+      "scalars": 9494,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_PLAN_SIGNATURE_ABI.md",
+      "scalars": 6083,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_ARTIFACT_BUNDLE_ABI.md",
+      "scalars": 15146,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/kernel/BCIR_STREAMPACK_ABI.md",
+      "scalars": 15571,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 0,
+      "outside": {},
+      "outside_scalars": 0,
+      "outside_utf8_bytes": 0,
+      "path": "docs/languages/CPP_HANDOFF_BOUNDARY.md",
+      "scalars": 14884,
+      "split": "test"
+    },
+    {
+      "omitted_paragraph_body_bytes": 73,
+      "outside": {
+        "U+2308": 1,
+        "U+2309": 1
+      },
+      "outside_scalars": 2,
+      "outside_utf8_bytes": 6,
+      "path": "docs/kernel/BCIR_DMA_BLUEPRINT.md",
+      "scalars": 151081,
+      "split": "test"
+    }
+  ],
+  "scripts_sha256": "9f5e50d3abaee7d6ce09480f325c706f485ae3240912527e651954d2d6b035bf"
+}

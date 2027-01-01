@@ -1,0 +1,3962 @@
+{
+  "bcir": "7142692c917e3d0c2b4da789210a46b83c972584",
+  "files": {
+    ".gitattributes": {
+      "bytes": 167,
+      "sha256": "7a7f3aac821180d292eddaa156d2a85956973b714f415604dfea26b2be1fe884"
+    },
+    "README.md": {
+      "bytes": 4205,
+      "sha256": "34a931d4682f482c2b39077f6f91aa17e05a3d8e889998bdcfb1b9b469b3face"
+    },
+    "environment.json": {
+      "bytes": 819,
+      "sha256": "ba371ca040c6f714434bd8bcb9286902670028e9881c5aab3ee59454579b7aee"
+    },
+    "native-arabic.json": {
+      "bytes": 2422,
+      "sha256": "82fd421f6b7bb984c8fe8f675de0161cb24f13d070a00670fc41bf7b7b0aaa8f"
+    },
+    "native-arabic.txt": {
+      "bytes": 857,
+      "sha256": "33a1ab1c50a4e46fcc72834a4b1f805956cbf0e3c856b9d9fb9cc04875207b82"
+    },
+    "native-hebrew.json": {
+      "bytes": 2422,
+      "sha256": "cdecc2be724d66ecd658684a9748c01ef381b2ed5667a8f1b23ba889a9dda5ca"
+    },
+    "native-hebrew.txt": {
+      "bytes": 857,
+      "sha256": "0ae00b0d697faa42513fca535159e9e5932fefba0aaf615e38749db3b7474b03"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "c489e030172a0ff5b184ec76a404d8c5df472cce069e7f381efd1ee7f66b6846"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/notices.json": {
+      "bytes": 81548,
+      "sha256": "bc61fab6bbb7b0a17f43070a4e275831e10930a2c7b977aac00f72586b817984"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/arabic/summary.json": {
+      "bytes": 1603,
+      "sha256": "7c5bf8fbdae9e66a2fbbe775806d00ecccf041124c1874b3cff318bbbca8e15d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "1db0ac27f4662c3154138a311d31b5658229eaf61bb5e1177a932fbc0fb35969"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/notices.json": {
+      "bytes": 83759,
+      "sha256": "461896166438482aaebc5952b9e975f2b239bde85e82461e34f88b97ed54a4f1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/armenian/summary.json": {
+      "bytes": 1602,
+      "sha256": "6cef4c9578a18bf39520861e0229b9e1c82e610b31de6c1073f3b525a1474a6e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "c7628e31f2bb3af7d248382af0a43b4bd0b3e7fdb61e047de758950f4fd4cb41"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/notices.json": {
+      "bytes": 83894,
+      "sha256": "c285be4869355b37713d02164a2cc0c6b6108640ab77e22e161580a9675c46f2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/cyrillic/summary.json": {
+      "bytes": 1601,
+      "sha256": "247f3ebfea0f7fb008c20dca343dfbf02e1cadbf3c6409f8cff0f2dbdb5aebd3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "649aa00ac05e8d037aab1b3907f86578a2e5d7abe4f2bc790e500674c6ee95fd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/notices.json": {
+      "bytes": 87468,
+      "sha256": "06ba4c34b160a65702c9ccdf394865177f43168ef4c90722d8119c66a8e6d437"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/georgian/summary.json": {
+      "bytes": 1604,
+      "sha256": "49a4d6b0f001ec6c6cbf1099f0d72fb7507213a6b578bb76b7b08cfc6bb4dd9a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "a17c5b1b2f515fbc89169866eb02fda3005c3c1cfaa7da5262a620cec2e66c5b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/notices.json": {
+      "bytes": 81171,
+      "sha256": "99092521c5b7d26c86bb7c9022836428b7cd825845c721de6c0ed0b49d649b7d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/hebrew/summary.json": {
+      "bytes": 1601,
+      "sha256": "94b62e15376655153eac1195d95f6fdfa27cc4a73d1857a0553ab477930555bf"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "157a18d79e0489c7699cdf76b066be57bf715f3dad309f5c1351bc31960743dd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "fb456b48a3b422ed15bdbe606d20900484925eb99f0e6cdae01f93989bb489db"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "4e1176e9606d8f99f57dd95e05cd7450bac8ff17207f192bf745b3f6e7a356b4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/summary.json": {
+      "bytes": 5545,
+      "sha256": "af1837fa836d53c92983675ecf2c1a365af680ae4d70493ee67c86cf56f09a20"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/technical-16.json": {
+      "bytes": 67157,
+      "sha256": "8a0f74b745f28d5e9578fe18295cbff61e6d0262ee45a42c214b0207473e5058"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/passages/technical-3.json": {
+      "bytes": 38379,
+      "sha256": "b54f0478730d7a0a24e3f36ade1fcb537ab0483958b2ecbc4bbf0a482bba905b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-cases.json": {
+      "bytes": 305756,
+      "sha256": "2d7f4a5649b558b2e32d8c9168ab4faa9822d840da8695c24f90e1ec96657172"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "b03143698fde98f674cc3ae26c2d848018eeda7c9e33a8a916a60a32aea64c13"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-cases.json": {
+      "bytes": 314215,
+      "sha256": "f1872b716edc566c2fe73fb027096328e4cf825e6062582fe3b734cc0fdbfd93"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "9384afd5dad46d1692c9d2be5c36df4029b25f6c81a417b208de93b30828d5e9"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-cases.json": {
+      "bytes": 307894,
+      "sha256": "a4eb0500d1c40c63304dc94417a2e047d373d67ed17741b342a015b73883fa30"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "a0cb9b60992d4e2e48f3a2a6921c03272ab98188c10a39257665420c767166c6"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-cases.json": {
+      "bytes": 306710,
+      "sha256": "6d6d130111dec51d84b124c724b071db9db9190819b3b3a683fc398092e5eeff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "aac18b1c2490530940f92bd272015a1ede3c2bc669bac817493a35cefd8b53e0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-cases.json": {
+      "bytes": 311387,
+      "sha256": "510ab631a5a36ac5d94c5a93a52ca16f4e707b2494a5cd69f8d99f2167518420"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "12bfb5f9568c0116ae992a29c539ae8f3537cea9514af5730c10a893a278b734"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-cases.json": {
+      "bytes": 305472,
+      "sha256": "4bdecd3853ed29df3e0d6d92a74a572c202363f42c8fa92403d2580a72a832fd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "6e3fd1bbcabf535f31e4bad8bebdd5491339f93904b35dc547e165e3743cc42d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-cases.json": {
+      "bytes": 304306,
+      "sha256": "c4b073de3e32c6c1334b631fbeee7ba471ed2bc1f8746c4c873df53b5e349550"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "3c5f102bfb971b1a4046b1124d9a3dc22ca4f8c26c7ef4cee4f319ed3f595402"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-cases.json": {
+      "bytes": 299654,
+      "sha256": "44aa83f258cf3243dce3545d0a932b28dc791f3642cde5df52e910ff9ff3af72"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "3b8dbad22206e8057ab35db1cff57b3a0b65d137bbac92830e4a6cd9b1f8b4fe"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-cases.json": {
+      "bytes": 307431,
+      "sha256": "a49a47a8622b1f9ab97fe98b98059ed8880d7ed224dfd7a6e321f13c0f23cc1c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "4d8c6f0bba8832b5877475d5c2ad2b1aa33bf2c272354e9ab2a73f46f94e4bb4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-cases.json": {
+      "bytes": 304464,
+      "sha256": "70c1f9342b03e671a6595a30cc14232b726e6b736b0e9ea9a49b5d3f74e92166"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "7a038d196fd2793be34f14427fc9d9ad8f303f9769d57cca28a8cebd14698076"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "6d1e6e28424b4bd3ebe0bd1e89be782e36d21012d8f8b8fcebb939f065d6f2c4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/features.safetensors": {
+      "bytes": 379488,
+      "sha256": "c3f9a144db68bfcdc533b9dc1d2d16ea768fd828d308b1adbaa10e57a128b8f8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-arabic-v1/transfer/scalar.json": {
+      "bytes": 78122,
+      "sha256": "55a6f8a27b79e42b81b71a51b60099cb3e51d548d6db24869077ae4930d4d334"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "e7b9cb8893db392576ace42e4d51b25af34d0ade3af409dd25f40270cbba998d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/notices.json": {
+      "bytes": 81547,
+      "sha256": "95b38219804c5a03f81b35d57eba48b4ff99b94636ba927e4ade4ed1112421e4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/arabic/summary.json": {
+      "bytes": 1603,
+      "sha256": "d5ba55444a39eab2227dd1b950e0708c26cff80d35d501db17fb1efe907fe160"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "fb6a7ba43436dd495fefa7f814dc0a061bbf8b2bf66e53dd81b41e8d0b5930bf"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/notices.json": {
+      "bytes": 83762,
+      "sha256": "17e7d9729cd5774e6deead2d0f9bb8b62cb9d9b6fdc9329b51623012adba50e8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/armenian/summary.json": {
+      "bytes": 1601,
+      "sha256": "5287dd4e7f52685f90e389b46220102fcf6b2b127fb687c6ddeb4677e277c4b7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "ecd2bdff0030c7430b04ddf184cf4d34b98ca6926374b7343a8718fcf15356f8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/notices.json": {
+      "bytes": 83895,
+      "sha256": "a742172dd92572c6502bb1bd754bf8412f5a93196b9206a1f857dd9a5c12a20b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/cyrillic/summary.json": {
+      "bytes": 1602,
+      "sha256": "38078dd44b5252cf5aa5402a0e916aab6871b83e5483b1bd692281b8bb0f8333"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "557b0ba1cd6348f0e9d8e732e9dea29f65aa69554fbd2ca581ed1257e8bb770e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/notices.json": {
+      "bytes": 87468,
+      "sha256": "f218df23916a6755409a87416659e05410d4bb8ed81adaa4db99b41122f42a7d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/georgian/summary.json": {
+      "bytes": 1603,
+      "sha256": "c2d41c52416d6176570aa6a29e9ede50c925b541456c142425fad76e4136923c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "933268605b72ab77094ee93e0d48d56f03cd293c68ff9c71adcf1b81ac7afce7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/notices.json": {
+      "bytes": 81170,
+      "sha256": "8cc36202dedbcafd7d9596e2379fa6bdb97816eddb54dfba8bd6b584e1f726b9"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/hebrew/summary.json": {
+      "bytes": 1602,
+      "sha256": "49365106ffb8ddb5e040314d534c06d26c67d1f9874e8d09d33ee5e74c3b283c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "09e55298fa97d0ad90991b030906230b10c0aecfd82fa36b0873fe214e039392"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "c3e72281102ac05ff7a5cbc2230e45e8c4189221ed7ea092655e7dc145b35f35"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "6d2b0ffe4690d40219c2ef494298c96f5bda3e1bb2387179acad31eb6b82fd0a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/summary.json": {
+      "bytes": 5548,
+      "sha256": "1e7a46bc171f7999be47c2625e691b1f9a1c14d4c1b02cd93e405c2b01a0e709"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/technical-16.json": {
+      "bytes": 67158,
+      "sha256": "ac6c378ae25f79adbfa2e8bc5d865dbb1e67a25ec3cddda97678fdbd9488a209"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/passages/technical-3.json": {
+      "bytes": 38380,
+      "sha256": "22c9ed1b843d5467914a9b7fe59b9cce4eab88bcc8ff2b00717db2c2ad65c496"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-cases.json": {
+      "bytes": 305694,
+      "sha256": "116c4bdee03f79e912001b2b4bb6c169ed94f30d910211139df877421b28a135"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "4bf885d3064ae77857c579fff28a9c9bb1fd7f51a4b70526dd5b87c66a3d649a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-cases.json": {
+      "bytes": 314257,
+      "sha256": "8ad9c153c6a767b32f650fef1b39ea22d6fff7c523a8647808715eb7a126753c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "d6db1dde0d6c897db3023898636e2ebd5d1424156c623bacd70a70221df6ea61"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-cases.json": {
+      "bytes": 307824,
+      "sha256": "9ae08d17a8f563e9aeccf9a01d15b86549a6127d032617d75d54fd967a4d618d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "6740fd653cec9208cbcce457b7ffa2962c643c750f761458b3b16b8265d7f085"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-cases.json": {
+      "bytes": 306734,
+      "sha256": "f0d467180898bdb07832ef264c12141a89ae677b4b09c4776343d0cebf325768"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "4853d6b8ec0bbfd3f03c7ef542ec7dd2f7deb3bb1aa7dd452889d70f9f33afa4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-cases.json": {
+      "bytes": 311376,
+      "sha256": "b51a06182aa0999a0effbfd1c5841dccb3116b6bab7885e8da16e3b1541d4cfc"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "e29588b1d0ede240641e72e5f0b97acb677d5dd33563cf85dcee20bc19a5037c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-cases.json": {
+      "bytes": 305517,
+      "sha256": "71c5c77dc8d1f4cbed9bcd8a00947c2bc869e7c7309b7d5f9ca06c2019fbac93"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "8442ad7d630cde8480055de1173246f8e255ec69208a986678f2851181e283fc"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-cases.json": {
+      "bytes": 304308,
+      "sha256": "6022e4e7d1b50ded69b83106dd70038d780f06c4b02dab3cef7a2c060a059e22"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "2437686ae678e9a6e94dab4e19054cc6939c9bfd752349f555d09a3136997212"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-cases.json": {
+      "bytes": 299736,
+      "sha256": "35124c39b3c88e19b2e5cf1fb3e5b6a46d178c9ba472a086f4cc1ac2c39c4303"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "83bb52e5315cdc8abaad4404ef3cb4b2dad0acb19c2828688618fae54f571b78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-cases.json": {
+      "bytes": 307298,
+      "sha256": "2542e7741d5f821ada044d823540e416728f07a0babb125ebf057093d2f00bc2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "1bd87ea7f8de2c5296719a7df362fa6f6ab8fadc8e93a45f7daceee316c1d41d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-cases.json": {
+      "bytes": 304584,
+      "sha256": "60f1ff2542aea31acfb5a22e472725d40270aed510965af3f6f20e9349892c6b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "d2b992d0d61a986f2ff7e382f3832df2e0725d3de156c6f315b04d8ceece0bd6"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "2b86d5dce8c97d28c804efb6eb8484e4ba1f0ac48f46190032b04003e6e62c38"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/features.safetensors": {
+      "bytes": 276816,
+      "sha256": "02667e915f5591a10e63bc847becb7bc87408980217a55b9a241221b6f7a20d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-hebrew-v1/transfer/scalar.json": {
+      "bytes": 55627,
+      "sha256": "1a0c8c201be97eee8af1a70f5a22cad5548bb19869c71efb7626a556f7efbb83"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "810d5d4aee387494fbb08244a058e1b90ad7f372484d969f29cbb124143ba0f1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/notices.json": {
+      "bytes": 81547,
+      "sha256": "07e0eeeea582852242824c00688c0bbede7be85b10e4356ff9232379e1ca8669"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/arabic/summary.json": {
+      "bytes": 1602,
+      "sha256": "56b7687ecb3374dce3c5ce879626fc8fcbf971c5667464df4d61915a64425664"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "191a38b4ba2af7f66abb53e7d33d23f13c9421f165422877fb9ba7cf4ce74538"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/notices.json": {
+      "bytes": 83759,
+      "sha256": "23351eb57920931223cab5e5fa111ffdbc0c1ee73b595cb6ddac529c7b93ee72"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/armenian/summary.json": {
+      "bytes": 1601,
+      "sha256": "4f3be067168faa12193c8575deb75cced5c1d7fa77448a54aaabcd98dbe211dd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "d49646f172b1431d233b8a3753a01c3f770c0aea6e9da3322d9d7be1f5a32698"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/notices.json": {
+      "bytes": 83894,
+      "sha256": "76062d7e5fc2b5297752bcae5025922d44ab8a10c020c26afd72d3c1b3928be0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/cyrillic/summary.json": {
+      "bytes": 1602,
+      "sha256": "5f5466b267fe7b4800f85d5e437aa648aafcac53537f9083141e81ac31ff40d9"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "de073f5b09c75eebcaf204021e7e2bb48110ce386a0a5828acb128c554b63519"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/notices.json": {
+      "bytes": 87467,
+      "sha256": "9fb30c2e7b7cdbd3df5077290a16a17d41a51ff0d31fbb9ba580e7aab651e2ce"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/georgian/summary.json": {
+      "bytes": 1602,
+      "sha256": "ebe0985677deb85d10a58bafa66d9e6e39a7a43f940481dabc2ea21c15938d4a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "c9d98df4702ca546777d10bbe345e403f8d4f7988e57cd4c1645056759132918"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/notices.json": {
+      "bytes": 81173,
+      "sha256": "92c6cc2c658b9ef3dfe640658997762cd46c428c6f482b59bd68f7ece3e7f24e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/hebrew/summary.json": {
+      "bytes": 1601,
+      "sha256": "0555a69a027c8faa91279309841993521b4d6ec9721ca473cf6317c819d6ddef"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "156031d2d8dcad04370f521421160457eba6d66fe6fefdc2328726ded4f9bd61"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "5b7c16a958a76f45332eb016968215216a53d45f93918c2aa5544954dada92a3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "899a65e8e101ca3b761b32c6702c4e5b4f362e9d9d094b9f0bb3be2e7ecb672b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/summary.json": {
+      "bytes": 5547,
+      "sha256": "40bcff6f0f2c0096afc468137b712a7b15ce18e39b2caa9c7baa50ba2f5f1e9f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/technical-16.json": {
+      "bytes": 67157,
+      "sha256": "6327bd46f15ab80b549d13b3ad5d63ad6f4aca13e5e16872311bb5a018242e11"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/passages/technical-3.json": {
+      "bytes": 38379,
+      "sha256": "3fb72ba8569ec849af84a8baea3f3599aa8040b81f63844c05180b88e59142f6"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-cases.json": {
+      "bytes": 305658,
+      "sha256": "87b6284a745b2810ffa3f80dcfbce0829b17f840e4f5a188b755d2787c4b4b56"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "cba33587abe93c0729da77f80cf9648ea32e04fddfcdd5234a82d224dabd57f2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-cases.json": {
+      "bytes": 314204,
+      "sha256": "f6cc2d89b21541c3c61b9c1f58d426c87d53c1dbb75e4b6d0b2a0e7425645db3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "22a6e23e755722cc79f03234b4aed9d690744b382fc94847f26528a9c76d0062"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-cases.json": {
+      "bytes": 307822,
+      "sha256": "814d62cb1f4d64f7932b79f1a5aacf11f52858dfe1656ed4d4488f2ec8df4535"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "7875ba1d6a45cbfe81c4a450ac0ea718b8044f40444a463717e0500fe8aebc31"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-cases.json": {
+      "bytes": 306822,
+      "sha256": "4de8c7b1526cdb704490906a0c971c822019cac53c227b95f6f4f1867b26ff8b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "f04222d604c123f0912ae9c1001ca5622ba42bac86b4d4c14485ab7a6f454d16"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-cases.json": {
+      "bytes": 311325,
+      "sha256": "0c136c9e4ce7fbf17827b6288e60ad9d94fb80bbe1304354a35be1670a139c15"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "1c43d75234e4baf52e39565086f903259d431d2e962802e2b6d2ce12280ea399"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-cases.json": {
+      "bytes": 305520,
+      "sha256": "f8eb776f4e8d469a90b4bc37109272352d96433ac96a8b47dc7c03327a8f56c5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "6f0000728188671b27071ddf5dfed4b70443818fb2d031db586b6facb8384e72"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-cases.json": {
+      "bytes": 304283,
+      "sha256": "7d51c4c0bd26f5e0c2d9bf5d10c16a8a47e4c3dae97c174b09527313f5a81a8c"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "1b10c18b6bfd70c23a1087eb10333bcb9efeb5ed23059cb4eb11e48991353b32"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-cases.json": {
+      "bytes": 299709,
+      "sha256": "9936452b9e50fa183c6d10893054cb85725b3330ff99a09a6f17f70cd700a4b6"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "a07fa74149713c98738c150f3074fae4e0f13695b2b2ed18c8f50f1744a1adca"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-cases.json": {
+      "bytes": 307385,
+      "sha256": "fa8d6466f4a51c50a82e842512897f8643497c431da0d3d22c4cdc265972a82f"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "e65182014d1333f257799d679a2cceecb4a5f6aca31323341dd9f3a61babbddc"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-cases.json": {
+      "bytes": 304623,
+      "sha256": "609b4b0c501ec2ca09681aeb9266b5fe1b05fca867b32b4a183db23709ce6224"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "a01b62f7f783fd0f3b15543ba689fa210ce9d3c864b482587db973e87ae232c6"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "6e8fd87a5f42266736711a554b216204f8e5c4b1268c3a910294e929dbe9bcab"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/features.safetensors": {
+      "bytes": 270480,
+      "sha256": "074d67255ef58f19843d7f12eb12118014d2c61377c8b421f15af09e3a124686"
+    },
+    "results/latin-greek-cyrillic-armenian-georgian-v1/transfer/scalar.json": {
+      "bytes": 54307,
+      "sha256": "1be02fd34444e3a98562a5786e53463a58fed6763c36569342b8ac80b37c30a4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "8929e22ea1d35eab169ea31c123d5f046604452b73ab290db7f5fe9e9379b52b"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/notices.json": {
+      "bytes": 81549,
+      "sha256": "bcebe8c2b7c5cf5ce96f73adeecf8d3e1f2b7440033682bdb7dd45adc63d03ed"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/arabic/summary.json": {
+      "bytes": 1603,
+      "sha256": "5f7d52a3b4481a0b37715f226ca7b2efbaf73af5ea4ec219ed05bd7b05f2b225"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "026f4ccbdf9ad46c6454bbe077f1fa374b8a14005c9df1bf5fb472a050866f6c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/notices.json": {
+      "bytes": 83755,
+      "sha256": "b3b0f73408e4194b6ccb55d2b500c3d0dd0d7a93e393c3def54b7b2b99a99c41"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/armenian/summary.json": {
+      "bytes": 1601,
+      "sha256": "c0e8a51b23f1e436782fcb22cdcc5a22be342cf6ef3e891d12f1ba174d36777c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "85a451ad6e93a80e0eb4fb159c5fcc46dc2b51d0bd73441d4d9883b7f257d011"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/notices.json": {
+      "bytes": 83893,
+      "sha256": "07a0ec1d7f3e86df80015b5a11d726ac921b009022c981e5da68a6b27f46c702"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/cyrillic/summary.json": {
+      "bytes": 1601,
+      "sha256": "3823ac71e3fcc68deb4d3f2048bea683511f67f97ea49aded33b7bdce36d1d39"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "562dab9032da1bd939e4f9ae772d4c1fe1504bec94c82c0690097daf03959b92"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/notices.json": {
+      "bytes": 87468,
+      "sha256": "fbb1f623d704b157e93853a6bbca8fa6917e81eb0725cad791f0d5004b94e075"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/georgian/summary.json": {
+      "bytes": 1602,
+      "sha256": "25542d3f35aeb5be0ad3d15456dbc5f0c6b886da58fe47b9f3e8c7a917556350"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "17287aac68042e9775d9b102161f151e46c06291b29f7bdf9a397a5901efd0b2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/notices.json": {
+      "bytes": 81173,
+      "sha256": "0570c0f9f70ed8c8c8057c61ead6b31bc378401e50c42d007a33ef417c848acc"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/hebrew/summary.json": {
+      "bytes": 1601,
+      "sha256": "f91faf9d760f2ec206c27536f56482fec4f9718c6920cf00dc7802ecf4f6fb44"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "ec591e2326d667cf0973ba01db65e741e7896b49cf0650729fc512f4d4ed356c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "c18e65f34052170378456dc7cd5bd989342f705107e0a604083b3b1e7951214b"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "15fe8f37b9c6acc7b2c08060e7756cc04ecad8b6d52c429ab9bbfde1fd1406a2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/summary.json": {
+      "bytes": 5544,
+      "sha256": "9a3ff437e123182c58053bcf479b4f5f43e786e7b9d4331bad8771a870037846"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/technical-16.json": {
+      "bytes": 67157,
+      "sha256": "aa0d41ef500adc1fac3451a01a29433a86a6ddda558ecd49e5fce51d708c7839"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/passages/technical-3.json": {
+      "bytes": 38379,
+      "sha256": "fcacd436401776de6471c309d9baf28ce05c6e7e3a4baad0a48e1aceb6925803"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-cases.json": {
+      "bytes": 305694,
+      "sha256": "1ccc90b2ac131f2710caba447b83c9b8c61a29751eebd01e5416d5c8f3d05991"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "55063338d209b453788ad29c1923decdfa36e2d5551267f366606719faa37e65"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-cases.json": {
+      "bytes": 314226,
+      "sha256": "43ccd742800f7b6fe4607cf1962809233ee197a0712ef791a8605da07c2b15d2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "75b3471c3b6575578510f04d13d101c2566202594e860dd5764671f7346929d3"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-cases.json": {
+      "bytes": 307867,
+      "sha256": "ffc51794b683331854c556400e9452575b9228cc53e01eac48d5d53fc202a6c7"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "ed58aaeac5fb1c38853acbe3cf37db63925bfb91d88269b6d61a6860fb05c4e2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-cases.json": {
+      "bytes": 306708,
+      "sha256": "3e450880b124b06e2a062bb08dc5aa43cff4dd8e49bb2d88fff65524a4998063"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "c455c1ff9d4b75baeadc2421b45f38aa3c6187bd0b4c75c3e03028ff18bfb383"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-cases.json": {
+      "bytes": 311328,
+      "sha256": "25b00c3e0f22dfcc1d75a8e23e1dd7022ebe886a12ca6b6aa271e2f5b3ced3a6"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "de8781f1ee0833611b7133b63f96935182a69d9967738466cc2a76ccd99531c4"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-cases.json": {
+      "bytes": 305481,
+      "sha256": "8a15b2e5700f066b55379f6cda02007e014322cee0049c9b42dd30a6d517bd74"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "a8fc6630dda060286e85fdffdd3f8ed80e5db34406e57207e9ae93c51708d0ac"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-cases.json": {
+      "bytes": 304277,
+      "sha256": "3e71ebd7c002684c5ae6ad36777b2476afc01da9a2ee25b92efe1d9fa70c0b82"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "f8681b861bd7f37e2488cb95c99ceb49deb00fe48476db9631df6364e08ec2eb"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-cases.json": {
+      "bytes": 299626,
+      "sha256": "a4c7d2aedaae6c2a558af2b60d94dc28bf3e3339ee1e9949077b1d557504e91d"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "6828a505c0a760c9b57483e497b331aa4bcc84c433bef794011b7013a37995a2"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-cases.json": {
+      "bytes": 307315,
+      "sha256": "cc2dd866914f2ea061f358dd3f072e1f729fb8b6a7a1f3c674e04183f2ac717d"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "419d88df804a27ea66c7369bb82ce94726f055969404b5a52cfae656040ff58f"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-cases.json": {
+      "bytes": 304491,
+      "sha256": "d2ab3e05bf110c2802f7a29537911faf419074ee46c00e24ed13aa2ec5d3bdec"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "f00f35f8f25cda41e8c0130805abf88b17df4e0438de5c4b700f2c9c242df536"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "5c6f228df65d79cdd111836ddde47005106afad89f8c217606317052cd2b2f0c"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/features.safetensors": {
+      "bytes": 257736,
+      "sha256": "e8ea4ecb3f0f57d6a053454d4d095bbe735f16aba1ba5abce40c90bba8ec3a3e"
+    },
+    "results/latin-greek-cyrillic-armenian-v1/transfer/scalar.json": {
+      "bytes": 51478,
+      "sha256": "da52fa24cec996797332693bd19a263f359d3f3ccead25fc0d065177f6d5b4c8"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "83b0da091a2d700fc0805a6df87d1fdadf9560d1d9babd36dce55b3e4b0fa64f"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/notices.json": {
+      "bytes": 81548,
+      "sha256": "5000e5c67dc1e4479e6ff4b32a60751e39a65b94eadfb7a53a184de1aa46019e"
+    },
+    "results/latin-greek-cyrillic-v1/arabic/summary.json": {
+      "bytes": 1603,
+      "sha256": "dd21c9f47b1dd676afaec783f0525813f4bb3d0810fd103935a6feeee14b7f31"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "4a8426af4d2a19662da8b447eb4e1901c23f4df5c29f09e836656fdb132ddbf8"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/notices.json": {
+      "bytes": 83758,
+      "sha256": "976e249d5b00ae575615d1753bfb87e4ca1fe3d3d6b33d24a9a2ee2f6d6782b3"
+    },
+    "results/latin-greek-cyrillic-v1/armenian/summary.json": {
+      "bytes": 1602,
+      "sha256": "0def691138ac01ca51c4852ac574fa088802242f31cb82b48894b22d805f093c"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "bf653eae92a2f49178cd85927171ea9ab8839517ac8fda6ed84029d6d9344379"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/notices.json": {
+      "bytes": 83893,
+      "sha256": "3f62c06717ee3ec51eec07b90924c1ed910c3f9179b7d95ea053aed7d835bf54"
+    },
+    "results/latin-greek-cyrillic-v1/cyrillic/summary.json": {
+      "bytes": 1602,
+      "sha256": "f264571c0a007ed13c047694db762720590832da4c51bed970585efdeee52662"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "a94e9b1752efd117b5b2b817efcfe7e2897a36e4be8253b6ec0f8ec3b808bca1"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/notices.json": {
+      "bytes": 87461,
+      "sha256": "f3fee8d43672c4d0a369cb579367126a271426ea24307f58389afe343377e535"
+    },
+    "results/latin-greek-cyrillic-v1/georgian/summary.json": {
+      "bytes": 1602,
+      "sha256": "13689be9d264cb45182b9269a46f79769fbfec6eecbbcfa119b7f51385e5ef02"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "c770142334a8d7bf85f59c8f42606836bb71d25b5edf9ed197a1db5aa940ef5e"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/notices.json": {
+      "bytes": 81168,
+      "sha256": "c6b84e3ac407c0b0464e370ca84e8f2e7ed6704e825eb4d50c01cda3915f01b8"
+    },
+    "results/latin-greek-cyrillic-v1/hebrew/summary.json": {
+      "bytes": 1603,
+      "sha256": "f7b6c77d17226f6bb3ddca37ca1e3f077bb6299e909a591b0c61fb8fd9ac4af1"
+    },
+    "results/latin-greek-cyrillic-v1/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-greek-cyrillic-v1/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-greek-cyrillic-v1/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-greek-cyrillic-v1/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-greek-cyrillic-v1/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-greek-cyrillic-v1/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-greek-cyrillic-v1/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "553e7cbaa435ee153cfded494a7124c2c876bb6be9c459c661b0bfebd3a69fc1"
+    },
+    "results/latin-greek-cyrillic-v1/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "aae7b65488affdd751c803b04f43e2a26d0c90ff26c5c82548faf56affb55984"
+    },
+    "results/latin-greek-cyrillic-v1/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "74e575524d8eebddf15d5dc18c5d578870f1cc17d957f1e6c8cc5650327fa0e6"
+    },
+    "results/latin-greek-cyrillic-v1/passages/summary.json": {
+      "bytes": 5544,
+      "sha256": "749b668a3585a87c6cb995fefc36d6093a74658f5f7e35bb634d3c0954d8ade7"
+    },
+    "results/latin-greek-cyrillic-v1/passages/technical-16.json": {
+      "bytes": 67157,
+      "sha256": "b0e1aaa15268d54214a647d75721c2dd0ab22a2771bb889291e471c0769ad38a"
+    },
+    "results/latin-greek-cyrillic-v1/passages/technical-3.json": {
+      "bytes": 38379,
+      "sha256": "add0e08bf659dcbbfed06b767d7b1689a34348640bf5364664c8f389dd132f04"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-cases.json": {
+      "bytes": 305586,
+      "sha256": "71a1366883f4eeeeb3de0d6c20d72c4e3b2f9b574db839ade81c19ae9b7a74cd"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "5dbab07b253c725490f9e86fd06997bc684f6f982d9f7fc316ad9b10e1300511"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-cases.json": {
+      "bytes": 314242,
+      "sha256": "ab76c3c6fa8340453030023eff796c6ead4795b0353657cda8ec26a5ba819969"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "46089961f269ede01f748e494aac59aa3c58c4be7022b89d9f9eff8134ab36f9"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-cases.json": {
+      "bytes": 307742,
+      "sha256": "8626a7e38f4615b4a62871c97f3745535da7a451375b7f657b945164e9beff46"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "c49ecdfc55b0d84f4f1ba0db1050d46a86eedecaf52185bce99ce70377be4165"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-cases.json": {
+      "bytes": 306713,
+      "sha256": "f72a60bd542bcddcbaf529afdb650590b8b2e4ef7c785d2a14a7eff5f95aefdb"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "586b29e35b8ef43cde746c59fc2a651fc4cde81d727081a135530357c035fda9"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-cases.json": {
+      "bytes": 311406,
+      "sha256": "6706b5d87cc3aaa7e58fee8396e77b64ccf534fc4f5bab4b436c4d16285f3adb"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "07744525bb406148e61bc02eb6c46ff0fb3216cb49dcfee8877ada2801a32b9e"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-cases.json": {
+      "bytes": 305556,
+      "sha256": "c6ae3a9dc2b7fa820f237ecccad15c2b4475a16d11790185b9e590db48999586"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "b13d2ff89e323ed5d4947fa9c9302958722eb6d91329d180895339d8fd3c34a6"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-cases.json": {
+      "bytes": 304269,
+      "sha256": "b1862ec229dec75d8bfdffdb55a267015d194a1ff0245b41576f69e91f601e5e"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "f47e66e4a1f36211d37d7e0e165afd90a0573d3c151b1e678866df95d127ec3b"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-cases.json": {
+      "bytes": 299644,
+      "sha256": "16a7ed0f58c769a34ebd53a92e61ed8520fc9256530c00a81e509f4c0dbca90e"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "944f0be121abca9d520330d169151c14b32a9cd45c2743cbdb6011c2496555bc"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-cases.json": {
+      "bytes": 307367,
+      "sha256": "a412287f58359767c2b09bfddc28b8244a385414dc09ab13ace4e88095b34460"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "68a8256fd7a7d789fe75f9f512c60098ff2645d1c8fc2a2905b66ac126f5d53e"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-cases.json": {
+      "bytes": 304494,
+      "sha256": "ece8efc839fb35d1bb117ff4fd84bdbe8aa88b201ef7612b98a926be418d4c91"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "8afe890a00ec9fc693187a2a2fb0b93af763ae44c83ba89e459fa377458e468d"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "2d61aecdc3c0d6e2d5520a5200e85a9320594ba563aea725217643fc7b6a2fbf"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/features.safetensors": {
+      "bytes": 251184,
+      "sha256": "de123bdf2c14b24d630b9aa31acc910690921c9d60d875407d1dec0bafbc3c6c"
+    },
+    "results/latin-greek-cyrillic-v1/transfer/scalar.json": {
+      "bytes": 50113,
+      "sha256": "94f9551a71cddfa88cc68205e066d7c5abdedfb0fee1811c0f3c052c7811c408"
+    },
+    "results/latin-greek-v1/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-greek-v1/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-greek-v1/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-v1/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-greek-v1/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-greek-v1/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-greek-v1/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "31db3ea6b233a92edd2e4a11d73016e8528e383b4ed820fcd94a2dd9a284d5d2"
+    },
+    "results/latin-greek-v1/arabic/notices.json": {
+      "bytes": 81549,
+      "sha256": "3f3a6a25c433cfe95d29ee998003448e533be87b53daae282e60f8a1164a2ed2"
+    },
+    "results/latin-greek-v1/arabic/summary.json": {
+      "bytes": 1602,
+      "sha256": "18de39d911bd791252ddd8db881bdf7a22ee70b80f7016c6882e56dbc3a3a7c9"
+    },
+    "results/latin-greek-v1/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-greek-v1/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-greek-v1/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-v1/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-greek-v1/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-greek-v1/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-greek-v1/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "4c114d1b24f61454c92af31f3cd446b128f756cdd02033586bf4ad1e12ede3e2"
+    },
+    "results/latin-greek-v1/armenian/notices.json": {
+      "bytes": 83755,
+      "sha256": "19087862ddcd2a3c62546c3a212272e2ed71aaabd4996568a37f7b29c39e74f4"
+    },
+    "results/latin-greek-v1/armenian/summary.json": {
+      "bytes": 1602,
+      "sha256": "050ac9fc063671efe3ba4f5dc14e021c5c9cd8ff2fcbfd75ebf7662900993587"
+    },
+    "results/latin-greek-v1/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-greek-v1/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-greek-v1/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-v1/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-greek-v1/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-greek-v1/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-greek-v1/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "64297520fcd722df6d597ef3096be3db64c6f6b05c0dab3308d4d7ce7791d516"
+    },
+    "results/latin-greek-v1/cyrillic/notices.json": {
+      "bytes": 83894,
+      "sha256": "8881cf08b28bf7d222243a988e89bc0e29724cb17c4bb46bec8ecec8dbc834e9"
+    },
+    "results/latin-greek-v1/cyrillic/summary.json": {
+      "bytes": 1602,
+      "sha256": "802fa40160c4bd5fb7fc60873235dbf73485a223c0042f42bd8d9df5fa63b600"
+    },
+    "results/latin-greek-v1/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-greek-v1/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-greek-v1/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-v1/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-greek-v1/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-greek-v1/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-greek-v1/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "6015cd25d1d0bdd8fba5520bf21fef4497adf7569476723371fcc0288aa8523e"
+    },
+    "results/latin-greek-v1/georgian/notices.json": {
+      "bytes": 87468,
+      "sha256": "8f5555d59aef8df2d321490dc721050b347698b5eec4871413281448636719ec"
+    },
+    "results/latin-greek-v1/georgian/summary.json": {
+      "bytes": 1603,
+      "sha256": "57e6e80a215b68554178dca6fbea0b26a13ab6f2f49d9394c925c0bf26dcc23c"
+    },
+    "results/latin-greek-v1/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-greek-v1/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-greek-v1/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-v1/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-greek-v1/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-greek-v1/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-greek-v1/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "6531573cdc00e2d13207ec1e1c317ca1a7519c8080f80ef32d34cec6e2313c19"
+    },
+    "results/latin-greek-v1/hebrew/notices.json": {
+      "bytes": 81171,
+      "sha256": "4fc3e03cd4c2294dd317cd4f7c37ec57040c3196499feda54ca140f4fd140c82"
+    },
+    "results/latin-greek-v1/hebrew/summary.json": {
+      "bytes": 1603,
+      "sha256": "5e642e05c71e270fe2ca15ae439b4c276a5d365187440bfd13be6821f9707e27"
+    },
+    "results/latin-greek-v1/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-greek-v1/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-greek-v1/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-greek-v1/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-greek-v1/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-greek-v1/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-greek-v1/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "3a4a2dfba2c8bacd02a946dc232513bde5552cb1504b5c685adebeabd849780b"
+    },
+    "results/latin-greek-v1/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "1005c1c0a17e9b573ce116701eb4c73cad18bfe139b11dabb16a77f683dcff0e"
+    },
+    "results/latin-greek-v1/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "fac42e4145a9bb2be26c5fc6db7c5967c5a9f356fbe4a4897490e4afcc875389"
+    },
+    "results/latin-greek-v1/passages/summary.json": {
+      "bytes": 5548,
+      "sha256": "6b6b1d59e33fee24674a9f51225007758d2ab8ff78dc433354c61fd761d4e102"
+    },
+    "results/latin-greek-v1/passages/technical-16.json": {
+      "bytes": 67157,
+      "sha256": "1ef13aa35585d4af3d1001f2b9cd36ce8e479fc37e57b9915422ea4460c9b278"
+    },
+    "results/latin-greek-v1/passages/technical-3.json": {
+      "bytes": 38379,
+      "sha256": "8d4dfd4ca78303d6db816530131a45f8ff83299dd0cb160b9f8ddf4be8a97ed5"
+    },
+    "results/latin-greek-v1/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-greek-v1/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-greek-v1/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-greek-v1/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-greek-v1/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-greek-v1/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-greek-v1/transfer/Arabic-cases.json": {
+      "bytes": 305634,
+      "sha256": "b17dd69bb2e3b59ee7ba5c2d188aef8e20685d844874d962d2a3376d19ef3585"
+    },
+    "results/latin-greek-v1/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "42bf4104d57b07e2cc6dfec97120b0fcbb1fb390c1ca1f1927787fd2e9c5b429"
+    },
+    "results/latin-greek-v1/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-greek-v1/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-greek-v1/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-greek-v1/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-greek-v1/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-greek-v1/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-greek-v1/transfer/Armenian-cases.json": {
+      "bytes": 314187,
+      "sha256": "56ec08ea8392318bf85e0d2cf4618b63bcc74193f6e2e6c269855e82c1f00716"
+    },
+    "results/latin-greek-v1/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "a52b3981d834848da404790926ebc197cdd70e388b6bf599d9ee052230633b05"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-cases.json": {
+      "bytes": 307843,
+      "sha256": "de333315f96e8c96acf9b8a22a414c697a6dddf3c42f2dabcf2f760f0c967879"
+    },
+    "results/latin-greek-v1/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "236dee5e02649d3bc0df44994456a7bf93c078c2083fe9043135a26a96d247d5"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-cases.json": {
+      "bytes": 306714,
+      "sha256": "d5035e680b85c91705885025882674b9f290fe8fa511569c7fd0bc0a0147f2e4"
+    },
+    "results/latin-greek-v1/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "bf338ea8874133c92572f8ad1d4678146043e569c270da428a8e93d0d95ed8ce"
+    },
+    "results/latin-greek-v1/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-greek-v1/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-greek-v1/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-greek-v1/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-greek-v1/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-greek-v1/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-greek-v1/transfer/Georgian-cases.json": {
+      "bytes": 311344,
+      "sha256": "c2dbe18769b5774e02cbf004166ac64108badb0c195db5ec6acd98583eb1d592"
+    },
+    "results/latin-greek-v1/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "1518c788baee31d845b6f9daabfb04355fa54396f20662129d277cb248926de6"
+    },
+    "results/latin-greek-v1/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-greek-v1/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-greek-v1/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-greek-v1/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-greek-v1/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-greek-v1/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-greek-v1/transfer/Greek-cases.json": {
+      "bytes": 305540,
+      "sha256": "f709d36d5071ab8b4829ebec7fa0346bd7280945a77903dd687d76012684eacb"
+    },
+    "results/latin-greek-v1/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "bacb1df139a964e15c55760960b9e4d5eb4def826070f17b71d5ba39d559f359"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-cases.json": {
+      "bytes": 304197,
+      "sha256": "7e17fa0b08a42cb57eba55743fac53e4ef587b28027e60fbde864fe6dd6fc0e0"
+    },
+    "results/latin-greek-v1/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "73cc45928c504efd3afe0124d0de63caf6ba22515e70d02a9a5e04a34537fa23"
+    },
+    "results/latin-greek-v1/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-greek-v1/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-greek-v1/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-greek-v1/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-greek-v1/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-greek-v1/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-greek-v1/transfer/Latin-cases.json": {
+      "bytes": 299656,
+      "sha256": "68d4a685a045040269e47cd6e5faf0242e2da4bdc94fc93a13d1503f17568510"
+    },
+    "results/latin-greek-v1/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "030f2cf161ae08b735d0bc79a025ee42477ac349c50c9bd5ab6d6a18584e62d7"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-cases.json": {
+      "bytes": 307295,
+      "sha256": "647861d724596b6a47f05576f2ac1aae098f3df0881529aafe18bdd739c8ef6c"
+    },
+    "results/latin-greek-v1/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "ea6b0bad3246751b9f427c23e5b733c623dcbc5ea49eabff8e2c7de4417f8278"
+    },
+    "results/latin-greek-v1/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-greek-v1/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-greek-v1/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-greek-v1/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-greek-v1/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-greek-v1/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-greek-v1/transfer/Mixed-cases.json": {
+      "bytes": 304559,
+      "sha256": "6a739c11cd41162910869f5f9331bff6bb033edb8dfbebf6cf4b547393fcb343"
+    },
+    "results/latin-greek-v1/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "b6a6cc5f9bb5db9824b31a66cb55ba1f0bb8ae45b7b1e4c0cef806008700ce5b"
+    },
+    "results/latin-greek-v1/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "857078ad304f7fe51c2e2d296dc09d94481bbadd6e160c91d2bae302a598f21f"
+    },
+    "results/latin-greek-v1/transfer/features.safetensors": {
+      "bytes": 214176,
+      "sha256": "edd092508fcfed63d1ff3da4bf3b0db63791ab19e034950fef1c2f2f254dd58d"
+    },
+    "results/latin-greek-v1/transfer/scalar.json": {
+      "bytes": 42134,
+      "sha256": "8abea6394fca8597c7d107868169f2330a20ca9f52a4cb1cac54a6076c472ef9"
+    },
+    "results/latin-v5/arabic/0-download.txt": {
+      "bytes": 179,
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4"
+    },
+    "results/latin-v5/arabic/0-file.txt": {
+      "bytes": 205,
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46"
+    },
+    "results/latin-v5/arabic/0-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-v5/arabic/1-download.txt": {
+      "bytes": 179,
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301"
+    },
+    "results/latin-v5/arabic/1-file.txt": {
+      "bytes": 205,
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716"
+    },
+    "results/latin-v5/arabic/1-link.txt": {
+      "bytes": 133,
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0"
+    },
+    "results/latin-v5/arabic/denials.json": {
+      "bytes": 20718,
+      "sha256": "c932ad2c27294ac60fc3a7e75aaf733518b81be39ee103fe984ce4012eef738f"
+    },
+    "results/latin-v5/arabic/notices.json": {
+      "bytes": 81549,
+      "sha256": "19356ecd707f38d98920f341dc2afd05ef62c77dc4e25742440ec0ddf6f9ec9a"
+    },
+    "results/latin-v5/arabic/summary.json": {
+      "bytes": 1603,
+      "sha256": "5d2c9b2f0641574f91b100eab3e929dda915571409c330a78d6719b93fe04e51"
+    },
+    "results/latin-v5/armenian/0-download.txt": {
+      "bytes": 196,
+      "sha256": "96c87f3749b7e9167fb719d8084ca5d57e01c6864f6ea1f60f67a7b47d5f2ed0"
+    },
+    "results/latin-v5/armenian/0-file.txt": {
+      "bytes": 270,
+      "sha256": "e0c19bcbd2e46175bd514e7d72612265aaf6413560ab6793dc25d7f0d10a1d6e"
+    },
+    "results/latin-v5/armenian/0-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-v5/armenian/1-download.txt": {
+      "bytes": 196,
+      "sha256": "a7741c0fa1885fe82151dc74c136409213a48ecd7cc6fb6147a0aa8b7aff33d1"
+    },
+    "results/latin-v5/armenian/1-file.txt": {
+      "bytes": 270,
+      "sha256": "6cb568e6b8dc760fb58008155361799794e0212f80af8c3cadecdceb66195150"
+    },
+    "results/latin-v5/armenian/1-link.txt": {
+      "bytes": 160,
+      "sha256": "66e99c762b1a2fd6f46aab8be8ef7be00feaddb7ca045d1fbfbb8df6758a352b"
+    },
+    "results/latin-v5/armenian/denials.json": {
+      "bytes": 21258,
+      "sha256": "ad4a6bb90596b3b8e03edb8564e273bb39e4569c04dfb1cc343aaa1a64a59e7d"
+    },
+    "results/latin-v5/armenian/notices.json": {
+      "bytes": 83761,
+      "sha256": "65888a36e1c12263e24b0e4e1beceab4b79521269ba9b5737e661cb137c4fc1e"
+    },
+    "results/latin-v5/armenian/summary.json": {
+      "bytes": 1602,
+      "sha256": "8864e97f8b398a355642da74588f580e1d3fbe7e7cf9f46df195c2c471588222"
+    },
+    "results/latin-v5/cyrillic/0-download.txt": {
+      "bytes": 186,
+      "sha256": "28a5c0d2376195bf006c5c7510489bc6b42cae72d93cd91d94e5f16ebbb0e0d7"
+    },
+    "results/latin-v5/cyrillic/0-file.txt": {
+      "bytes": 242,
+      "sha256": "2982c97f562d35f73726c371b0517d6479bd62d0d7f5bcfae4cae551975f9dd7"
+    },
+    "results/latin-v5/cyrillic/0-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-v5/cyrillic/1-download.txt": {
+      "bytes": 186,
+      "sha256": "c1a140b8369b43e2e871cf7ed6abde98a56f71bffb819a25591a26dd21ba7516"
+    },
+    "results/latin-v5/cyrillic/1-file.txt": {
+      "bytes": 242,
+      "sha256": "baeb528675404ab19148ed3fa5ad272e40465f057807f78a856ae1d18e0b0284"
+    },
+    "results/latin-v5/cyrillic/1-link.txt": {
+      "bytes": 149,
+      "sha256": "1e68b2e544dc70a341018e3550e6a42044c9abc0a20dd0fcf1826d0eb7574fc4"
+    },
+    "results/latin-v5/cyrillic/denials.json": {
+      "bytes": 21378,
+      "sha256": "10e8cb6a3a273d3077cd9e5c10fd1a9726cf17dede2b60fa0cb9c79c20d65471"
+    },
+    "results/latin-v5/cyrillic/notices.json": {
+      "bytes": 83887,
+      "sha256": "3ef8a4cd7e65537a2d004cf7115236a3e1d273b8e723dc9921485deb1023978b"
+    },
+    "results/latin-v5/cyrillic/summary.json": {
+      "bytes": 1601,
+      "sha256": "4de41bca9253b71bba191ac2cb71da7e91a34f86b21118285255423352cc7f3b"
+    },
+    "results/latin-v5/georgian/0-download.txt": {
+      "bytes": 257,
+      "sha256": "3692dc90b9aead910ba6ffe4b83bbb766d1fc6ee63f73a3534a9678ace95af6d"
+    },
+    "results/latin-v5/georgian/0-file.txt": {
+      "bytes": 373,
+      "sha256": "9d1c9fbe59d0bcd1ad1eb6332482b670cca2fd894d7decaf68d34c6965b60d78"
+    },
+    "results/latin-v5/georgian/0-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-v5/georgian/1-download.txt": {
+      "bytes": 257,
+      "sha256": "b1bcfdd06a3e07023fffa5892fc5de47df31a4926e5e7e67b008130ef6203f6c"
+    },
+    "results/latin-v5/georgian/1-file.txt": {
+      "bytes": 373,
+      "sha256": "ae3b46f3d7e5b9e2779479ed7bfc4006958a14c65f51aadaeba560a64f49e580"
+    },
+    "results/latin-v5/georgian/1-link.txt": {
+      "bytes": 221,
+      "sha256": "907b83e6065273b2620c91d5532a1fa438162eed6b24540f7eea00dbc986fcd1"
+    },
+    "results/latin-v5/georgian/denials.json": {
+      "bytes": 22703,
+      "sha256": "90e1177ef88ee1ba12882a8f23540e51ad5f4dfdefb8560742bf5f7a3051b8c8"
+    },
+    "results/latin-v5/georgian/notices.json": {
+      "bytes": 87468,
+      "sha256": "c984aaa43072704709e951e1e94f5654f0ff6939ea5fb91cef4f21a4dad74bc3"
+    },
+    "results/latin-v5/georgian/summary.json": {
+      "bytes": 1601,
+      "sha256": "b41d2ba2186a0717deacdaf921b349140aa0ab108a0e46ec6e3a2ca4225fb2e5"
+    },
+    "results/latin-v5/hebrew/0-download.txt": {
+      "bytes": 151,
+      "sha256": "e5a7727b6b0a11daf96b4907a7cc908d5d868cb4c8898e9fd31fec077fbc69c3"
+    },
+    "results/latin-v5/hebrew/0-file.txt": {
+      "bytes": 190,
+      "sha256": "501838ea5ef477dc979140db283c020994db1f17d3c29dee584b19df17ce38a7"
+    },
+    "results/latin-v5/hebrew/0-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-v5/hebrew/1-download.txt": {
+      "bytes": 151,
+      "sha256": "6adbf02163c728f5c111054d815f2ce924023f482b84dbf58a18d5c2f9a96b9d"
+    },
+    "results/latin-v5/hebrew/1-file.txt": {
+      "bytes": 190,
+      "sha256": "4a4b234e4950595026e1eeb80f36c566004d7cebd40c5a2ac712e66987e10de4"
+    },
+    "results/latin-v5/hebrew/1-link.txt": {
+      "bytes": 108,
+      "sha256": "6ffab9c2b9df190fb483510c3bddf68a1c3758da02441f726c63ad4ccae08563"
+    },
+    "results/latin-v5/hebrew/denials.json": {
+      "bytes": 20728,
+      "sha256": "ef2f2c6c7c150a0ca79fc94e3b26ff9b2373f516f38909e9d3cd7f31a2b63b7d"
+    },
+    "results/latin-v5/hebrew/notices.json": {
+      "bytes": 81172,
+      "sha256": "3dc0fca7f924dcd9e9b0bf76373a1e763ea47b0d60ce979db9cd880f07e381bd"
+    },
+    "results/latin-v5/hebrew/summary.json": {
+      "bytes": 1602,
+      "sha256": "85e6800d21df0fdff85ab2d1926b81314431f1499a763a806eb9b085fe7b03db"
+    },
+    "results/latin-v5/passages/0-download.txt": {
+      "bytes": 264,
+      "sha256": "5b127f6c9e0dc16fd3644b55983d714ef8fb712258b726ecf1aea129edb8d7af"
+    },
+    "results/latin-v5/passages/0-file.txt": {
+      "bytes": 218,
+      "sha256": "4df70b8a1d82eac246599e11f11c82af036e633d5ca6b7175531ddd15c1afcbd"
+    },
+    "results/latin-v5/passages/0-link.txt": {
+      "bytes": 200,
+      "sha256": "dc4bcc3ae2a99674a7679ebcc9a2c8473f15fcec03116291f70cd2e22e57839f"
+    },
+    "results/latin-v5/passages/1-download.txt": {
+      "bytes": 264,
+      "sha256": "8fef554ab6108964062309d13a58749674e35359f70bff2885e83cf7b55e4c29"
+    },
+    "results/latin-v5/passages/1-file.txt": {
+      "bytes": 218,
+      "sha256": "71c5a37a779c82afa691a89847c24f443b8ca24fac6a95e33530bbe76225f04a"
+    },
+    "results/latin-v5/passages/1-link.txt": {
+      "bytes": 201,
+      "sha256": "c3335697b3a1cc1ec22518bdb895ccd1252e97eccecbf6d48b76ebfb40ddbd09"
+    },
+    "results/latin-v5/passages/clarification.json": {
+      "bytes": 14172,
+      "sha256": "6ed342f7b36d818748ea02960db627b83f135cb549c754aaa53979033cf4ed2f"
+    },
+    "results/latin-v5/passages/denials.json": {
+      "bytes": 26173,
+      "sha256": "2c92cb013e0f65b68f91e5807baf0a79f4da069c2acae9c42d2a89c8b21da518"
+    },
+    "results/latin-v5/passages/notices.json": {
+      "bytes": 104888,
+      "sha256": "0ecc774cfb98e26f3b694819ca59b73f0f4ac0eddf7bd541727a8e9da50e1174"
+    },
+    "results/latin-v5/passages/summary.json": {
+      "bytes": 5544,
+      "sha256": "b9810658b20d104db5073ad7b14d690f15953163b8c6f28592eb7f4c74c5a5e1"
+    },
+    "results/latin-v5/passages/technical-16.json": {
+      "bytes": 67157,
+      "sha256": "a74fe75736535f517f16b205ec00a5d14cdace5e41660f025cca2668ac578427"
+    },
+    "results/latin-v5/passages/technical-3.json": {
+      "bytes": 38379,
+      "sha256": "2f4efbe15a650ae458fcf41fa146955c48874f31b0c1b188870b0a1c3a067328"
+    },
+    "results/latin-v5/transfer/Arabic-0-download.tsv": {
+      "bytes": 438,
+      "sha256": "4a7084d8169bc97c07300d37cd3d07180272fbcdefaeb775fe99278d5a9372c2"
+    },
+    "results/latin-v5/transfer/Arabic-0-file.tsv": {
+      "bytes": 534,
+      "sha256": "ead71a7f6535301012002a90134b1c8a705dc255735403334dab08af6999cd28"
+    },
+    "results/latin-v5/transfer/Arabic-0-link.tsv": {
+      "bytes": 468,
+      "sha256": "8f6408332714ab689f8038fef7d36b12413110c9eca4326517bc18c0add1e7b8"
+    },
+    "results/latin-v5/transfer/Arabic-1-download.tsv": {
+      "bytes": 438,
+      "sha256": "58f6da490007826469c7ad04925522c030436bfba305a2dd7dfd95ac7931679c"
+    },
+    "results/latin-v5/transfer/Arabic-1-file.tsv": {
+      "bytes": 534,
+      "sha256": "d862be9ae19a103eeb77acefc82108b599f2786cbc763de484f51acd3e510ed5"
+    },
+    "results/latin-v5/transfer/Arabic-1-link.tsv": {
+      "bytes": 468,
+      "sha256": "26f4531d145d1a6bbd9aa99f0f161b25d8de47687a21b63413fdece009717135"
+    },
+    "results/latin-v5/transfer/Arabic-cases.json": {
+      "bytes": 305664,
+      "sha256": "900f79d7491edf4b959d65325cad688b718c35217acd271809be03709f7fee50"
+    },
+    "results/latin-v5/transfer/Arabic-denials.json": {
+      "bytes": 21543,
+      "sha256": "8ae4d122d6cfb84fda9dae3b8d1b8dc65725a1602372bff636ab5b948d711fe2"
+    },
+    "results/latin-v5/transfer/Armenian-0-download.tsv": {
+      "bytes": 612,
+      "sha256": "8b0493c935afa49302673afa8a538cab45040076fbb814e8662b730540342fa4"
+    },
+    "results/latin-v5/transfer/Armenian-0-file.tsv": {
+      "bytes": 762,
+      "sha256": "33f4026da8f85103cb87e8faf92b7e1ba37067e09c8e0390ea79aa0b46ed286d"
+    },
+    "results/latin-v5/transfer/Armenian-0-link.tsv": {
+      "bytes": 618,
+      "sha256": "e864bc95a7b2e49eff2954911a664f1a66cd7a6a0475b02ff5b837c40f6d8056"
+    },
+    "results/latin-v5/transfer/Armenian-1-download.tsv": {
+      "bytes": 642,
+      "sha256": "e11f3f69e1b36685fabd5966cb45165ea2cbe496331c22ee3a6d3421e16efb01"
+    },
+    "results/latin-v5/transfer/Armenian-1-file.tsv": {
+      "bytes": 798,
+      "sha256": "eacac6895fae1e8d6335b4bbb7ca99931395d3ed50d8e8617934970433f91a05"
+    },
+    "results/latin-v5/transfer/Armenian-1-link.tsv": {
+      "bytes": 648,
+      "sha256": "30baa07a773b3afad4a17d91b9707216269e3765325c8781a93019233bf38498"
+    },
+    "results/latin-v5/transfer/Armenian-cases.json": {
+      "bytes": 314164,
+      "sha256": "dcd430e5e51fa555d9d79b052847ad260a9277cb6c433c9d06ede326e53ad00c"
+    },
+    "results/latin-v5/transfer/Armenian-denials.json": {
+      "bytes": 22663,
+      "sha256": "05ce5f0bbf255257ce7999b661f3a74008045c418def3fca5605b48925db81e8"
+    },
+    "results/latin-v5/transfer/Bidirectional-0-download.tsv": {
+      "bytes": 455,
+      "sha256": "f30db32d92a174ea0dd390af8b92dc2e43be42444dc50424ffeb77dce8583088"
+    },
+    "results/latin-v5/transfer/Bidirectional-0-file.tsv": {
+      "bytes": 546,
+      "sha256": "ad614da31412ae2ef284484fd4c26baf62fdf6f7ea50b4d77282a68660720e24"
+    },
+    "results/latin-v5/transfer/Bidirectional-0-link.tsv": {
+      "bytes": 455,
+      "sha256": "d0d32e0bf82c7dfda0d1007511cc587beca5f1d5d6e3c9a62f4ff745489d72d5"
+    },
+    "results/latin-v5/transfer/Bidirectional-1-download.tsv": {
+      "bytes": 455,
+      "sha256": "1be67d4510c3a53bb1a77ba46df64622b47322f7746278ccb236325674ec91b3"
+    },
+    "results/latin-v5/transfer/Bidirectional-1-file.tsv": {
+      "bytes": 546,
+      "sha256": "b06631f92feae37a6e31e7406c8b9f4df9705b3078f4492bf3218d03416177d0"
+    },
+    "results/latin-v5/transfer/Bidirectional-1-link.tsv": {
+      "bytes": 455,
+      "sha256": "0e5f6ca0ac6f1db266d928b60ef66da6225584c8526e1093228f615d05b4116c"
+    },
+    "results/latin-v5/transfer/Bidirectional-cases.json": {
+      "bytes": 307811,
+      "sha256": "aba0fd11c8ecf884b02c10025131e56bac1cf35c2b4b22b54721b5e6f93fe56b"
+    },
+    "results/latin-v5/transfer/Bidirectional-denials.json": {
+      "bytes": 21443,
+      "sha256": "9ae087da04a95503d4dd5f5b725b50cfe124ac511944ae2e95f0fd803beea2b1"
+    },
+    "results/latin-v5/transfer/Cyrillic-0-download.tsv": {
+      "bytes": 494,
+      "sha256": "a36cfd48556a0b8ba1dc9e10a0a1b64ff954aebec27d5753d3cc95e1f4e3e1d0"
+    },
+    "results/latin-v5/transfer/Cyrillic-0-file.tsv": {
+      "bytes": 570,
+      "sha256": "55474fbea14c3ca3b7fb1004c3cf0ca0a8ae637ad024ff8fcc0a27bb29f46019"
+    },
+    "results/latin-v5/transfer/Cyrillic-0-link.tsv": {
+      "bytes": 488,
+      "sha256": "29da7d19b2c7bb38137ed334ff89ce8065b8088b3fc7080a7a2a9662d17fc8a1"
+    },
+    "results/latin-v5/transfer/Cyrillic-1-download.tsv": {
+      "bytes": 494,
+      "sha256": "bf0bf61db2c1da3667ea36cfbcf24f9ca1ecb73e48e4e3facb5ab9c7bf75c481"
+    },
+    "results/latin-v5/transfer/Cyrillic-1-file.tsv": {
+      "bytes": 570,
+      "sha256": "dc4ca1eae6c24bf5e31c4e0d858e254c440cbca2fdbf101c40fe9c7961791f91"
+    },
+    "results/latin-v5/transfer/Cyrillic-1-link.tsv": {
+      "bytes": 488,
+      "sha256": "ac854a133616b63322b9a908c4b81e851b5545722a2b268d078811248a0a08b2"
+    },
+    "results/latin-v5/transfer/Cyrillic-cases.json": {
+      "bytes": 306725,
+      "sha256": "6ab0f023f21aa933559e72e09ffad48da8a5e4858312542af3da9c842a32f0ff"
+    },
+    "results/latin-v5/transfer/Cyrillic-denials.json": {
+      "bytes": 21503,
+      "sha256": "e86528153aa465d4cfe17bcc85afdebc6d7e6ebad1407d10021c14a02e53beda"
+    },
+    "results/latin-v5/transfer/Georgian-0-download.tsv": {
+      "bytes": 681,
+      "sha256": "5d06973249f616c5701084eaa0999d49146e09dabe4540d13caa6d55451a7e5a"
+    },
+    "results/latin-v5/transfer/Georgian-0-file.tsv": {
+      "bytes": 837,
+      "sha256": "02594a237d9d0e7338bba0483729e94f7802e008bfc5bad4a4a3a70acbdf3770"
+    },
+    "results/latin-v5/transfer/Georgian-0-link.tsv": {
+      "bytes": 690,
+      "sha256": "f23faabda22d6a4b51c96f809e6391b5f044fa6d5766332c6cc2e6f3ef57b38a"
+    },
+    "results/latin-v5/transfer/Georgian-1-download.tsv": {
+      "bytes": 666,
+      "sha256": "41eed44452225805cd48d34d6a0f29c5f790655d25d1688c7fe5c295de479564"
+    },
+    "results/latin-v5/transfer/Georgian-1-file.tsv": {
+      "bytes": 819,
+      "sha256": "d11a5366660f1440668a2354a695ae99785c0c41d7855405f3fb71e1e8ed63e8"
+    },
+    "results/latin-v5/transfer/Georgian-1-link.tsv": {
+      "bytes": 675,
+      "sha256": "ca63b60a49049f1ee4282b5d6b7c74791d10b093d9f5d2d3059e2cb2a3f90504"
+    },
+    "results/latin-v5/transfer/Georgian-cases.json": {
+      "bytes": 311321,
+      "sha256": "5709d5a691ea237cfea799c94a7590cf2fc46ea80f9fef8575b0276cb0087c4f"
+    },
+    "results/latin-v5/transfer/Georgian-denials.json": {
+      "bytes": 22563,
+      "sha256": "479dee30ca7e535d7c22f0781b0b4dd6e3b51f9ad4f1121445578c1f63083507"
+    },
+    "results/latin-v5/transfer/Greek-0-download.tsv": {
+      "bytes": 530,
+      "sha256": "eb58076d54623a4c40d29a7dca584ff0b6a0eb347cdb27f7b425f012cc3bd4a7"
+    },
+    "results/latin-v5/transfer/Greek-0-file.tsv": {
+      "bytes": 636,
+      "sha256": "cd871614924af14df025fb152d7e123bbf9a0b1e7caaf0120b11604dd9c4734f"
+    },
+    "results/latin-v5/transfer/Greek-0-link.tsv": {
+      "bytes": 530,
+      "sha256": "8ee484b5e4e17be96eef978c4105061e8e40b284a3028773592b23da765bf553"
+    },
+    "results/latin-v5/transfer/Greek-1-download.tsv": {
+      "bytes": 530,
+      "sha256": "fcf4403fef704bf694a097ead8d4b87bdf31f602a6616eba6c8d167585d3995a"
+    },
+    "results/latin-v5/transfer/Greek-1-file.tsv": {
+      "bytes": 636,
+      "sha256": "206ed52014af79b27d17011f9087e5ae9a19a7757b57002c5b0a7171f4844c88"
+    },
+    "results/latin-v5/transfer/Greek-1-link.tsv": {
+      "bytes": 530,
+      "sha256": "b3760acb22de163442a2f3f7c126cb5055aa5bcca12ebc90659471ecc86a969b"
+    },
+    "results/latin-v5/transfer/Greek-cases.json": {
+      "bytes": 305576,
+      "sha256": "4d5e4183bb47beeb5ffaca07fc6011be4e2632ca690c677c69badc6c8dc82eaf"
+    },
+    "results/latin-v5/transfer/Greek-denials.json": {
+      "bytes": 21843,
+      "sha256": "942983ca5337f73e475328cf8f4d25fd45b7e9b8ba1fdca84e1660a2b2dd720f"
+    },
+    "results/latin-v5/transfer/Hebrew-0-download.tsv": {
+      "bytes": 460,
+      "sha256": "fbbd9f9e0fe479d9776d42c1017dd3ef83a5843c1826e398fc827d0ae8add80e"
+    },
+    "results/latin-v5/transfer/Hebrew-0-file.tsv": {
+      "bytes": 558,
+      "sha256": "afdc99a726e3bf5177244b01bd738915e7cbb9efd4710f65d49ceeee24a3a626"
+    },
+    "results/latin-v5/transfer/Hebrew-0-link.tsv": {
+      "bytes": 394,
+      "sha256": "50cecc346af42d8d62bc33a5b3219e5c4ef2b68195b59809c042182510728fb0"
+    },
+    "results/latin-v5/transfer/Hebrew-1-download.tsv": {
+      "bytes": 460,
+      "sha256": "df162d2f20f2bc6a695dc4cdc1e0ff91532f0cb280786c2533e470c04aac79d5"
+    },
+    "results/latin-v5/transfer/Hebrew-1-file.tsv": {
+      "bytes": 558,
+      "sha256": "8b113436a123832587ac33516f5eadc34bd6ffb5bb2463aa93cc030b43623aff"
+    },
+    "results/latin-v5/transfer/Hebrew-1-link.tsv": {
+      "bytes": 394,
+      "sha256": "eaf158aa282b8ebd00ebb845d0584d2de9edb9b1659801ac0e05ac99455cae10"
+    },
+    "results/latin-v5/transfer/Hebrew-cases.json": {
+      "bytes": 304275,
+      "sha256": "6957acb6d7764550b2b01659cbbaffca9d97cc0a4fa4eedf976c8dbb368335bd"
+    },
+    "results/latin-v5/transfer/Hebrew-denials.json": {
+      "bytes": 21263,
+      "sha256": "61f52a6ad2977f6ca50009caecb15087d2defd0265475dee7a5415f29d1237a1"
+    },
+    "results/latin-v5/transfer/Latin-0-download.tsv": {
+      "bytes": 340,
+      "sha256": "cbf472286b569b883ef738c88358c3e8774d24d372172ea7349270b16750ef36"
+    },
+    "results/latin-v5/transfer/Latin-0-file.tsv": {
+      "bytes": 408,
+      "sha256": "a3504c0b17294236014aae522a5b3d49684cdbe1c264046053a5a46862f2b944"
+    },
+    "results/latin-v5/transfer/Latin-0-link.tsv": {
+      "bytes": 340,
+      "sha256": "e3d5fa24bd518eded0fa3348eddf818e4fe1c8367d854825f4fd03bf5f9c3364"
+    },
+    "results/latin-v5/transfer/Latin-1-download.tsv": {
+      "bytes": 340,
+      "sha256": "4cf900c5cbe3cd7d2806c96dd7496b887e2fa374a71e13c9293a4c33f314d76a"
+    },
+    "results/latin-v5/transfer/Latin-1-file.tsv": {
+      "bytes": 408,
+      "sha256": "83e95973903c210ad91c8be3f9c90cd93912041200e4867b1b89984b69782bff"
+    },
+    "results/latin-v5/transfer/Latin-1-link.tsv": {
+      "bytes": 340,
+      "sha256": "736b9692300ae6d0249ee741e6791c085793a93c18c9523d02aec0a60cd4ccce"
+    },
+    "results/latin-v5/transfer/Latin-cases.json": {
+      "bytes": 299702,
+      "sha256": "0c615f813b1d061e41cfeb5ed8549bd084d3b785b46f466031cb382c021da469"
+    },
+    "results/latin-v5/transfer/Latin-denials.json": {
+      "bytes": 20883,
+      "sha256": "47450e1b89e9f20c819e5f80e8531ecf7a5150a785e15dd0572e6ec927f30943"
+    },
+    "results/latin-v5/transfer/Lookalikes-0-download.tsv": {
+      "bytes": 525,
+      "sha256": "33376b0e12176cfdb74d518dd5770ada22ba1cfc17b9a158c89b80a070786614"
+    },
+    "results/latin-v5/transfer/Lookalikes-0-file.tsv": {
+      "bytes": 630,
+      "sha256": "88400ce9ca370dec1f426f8b872af75d50fb048ff240df78bb6039c2a2b012d1"
+    },
+    "results/latin-v5/transfer/Lookalikes-0-link.tsv": {
+      "bytes": 525,
+      "sha256": "a4c35aae4961a93301a1a3ba5dffb864c2e3f2d6b663217e2c01b45ee7485268"
+    },
+    "results/latin-v5/transfer/Lookalikes-1-download.tsv": {
+      "bytes": 510,
+      "sha256": "43a5812d5591bb51c6263ccc0d5f47123dd77b5836cc6c58664353843c7f8514"
+    },
+    "results/latin-v5/transfer/Lookalikes-1-file.tsv": {
+      "bytes": 612,
+      "sha256": "b993e01eff33f426dc6c246999067ea522dfcf75b0db5c2494387061701ce0d3"
+    },
+    "results/latin-v5/transfer/Lookalikes-1-link.tsv": {
+      "bytes": 510,
+      "sha256": "ddcbdf46beb00e78808f0713bd1b584713ac7ce0c21c018f2a18711e8c81eb78"
+    },
+    "results/latin-v5/transfer/Lookalikes-cases.json": {
+      "bytes": 307376,
+      "sha256": "013a29c9815057847d974e018ebb9b7dfa5d5259c1b56304a4a1f7b1980532a1"
+    },
+    "results/latin-v5/transfer/Lookalikes-denials.json": {
+      "bytes": 21683,
+      "sha256": "5cbdf77ee6fe0cce455db8f717a42c10ddf10c0c4d484b7e925be42c34512182"
+    },
+    "results/latin-v5/transfer/Mixed-0-download.tsv": {
+      "bytes": 431,
+      "sha256": "d1a3aab8e76d1ad2caebd0697686573c791f04761591d26baf6c4f1cf88b3358"
+    },
+    "results/latin-v5/transfer/Mixed-0-file.tsv": {
+      "bytes": 513,
+      "sha256": "046790db0363cf545fb32e6ac6d347c0d34d3cf60f8e7522433ab7248b27a765"
+    },
+    "results/latin-v5/transfer/Mixed-0-link.tsv": {
+      "bytes": 428,
+      "sha256": "4740d7a7eda010f7b2506ad10d437852e5007088f241c516beb87cabe6bc1b54"
+    },
+    "results/latin-v5/transfer/Mixed-1-download.tsv": {
+      "bytes": 431,
+      "sha256": "fc75c65f5313a9785e3b49d3df51693a48018ddd5ae91c26d9a4d0a23d83e20a"
+    },
+    "results/latin-v5/transfer/Mixed-1-file.tsv": {
+      "bytes": 513,
+      "sha256": "e23b8ed94b16a884ef99c0dc46b54fe3c4ad8b3c2fb630d30541c1af5ea08a95"
+    },
+    "results/latin-v5/transfer/Mixed-1-link.tsv": {
+      "bytes": 428,
+      "sha256": "7daeb0518033a786558ed96c81268cdca7fbcea69f40b95da7fde68cfd3ff107"
+    },
+    "results/latin-v5/transfer/Mixed-cases.json": {
+      "bytes": 304534,
+      "sha256": "d72b7a5ecca4fc61535a5f6b2a4a25c913a379c846c5440442d57015d2a00c1e"
+    },
+    "results/latin-v5/transfer/Mixed-denials.json": {
+      "bytes": 21143,
+      "sha256": "34a91061bdc8019c9a4ee45e48d1520e88f57ab0788dc5cacfad7774d1d81a59"
+    },
+    "results/latin-v5/transfer/categories.q8.json": {
+      "bytes": 544,
+      "sha256": "430d14b10e71189a6a4aa46f7dfb021e28ea887c1729a7f55a7f581ea30ba24f"
+    },
+    "results/latin-v5/transfer/features.safetensors": {
+      "bytes": 176232,
+      "sha256": "9fb59ddd403eea8fe14c5d342cc0bf93c622b7e2c4805e912f1ea711f30fc28b"
+    },
+    "results/latin-v5/transfer/scalar.json": {
+      "bytes": 33715,
+      "sha256": "fcd34b3e50ebd49e7197e1daedff53d0fc87aa5d7ec281380263b269935ddeba"
+    },
+    "results/summary.json": {
+      "bytes": 461830,
+      "sha256": "506ad0b69a18c085253a2a073b774d9c5c331155fc75e2defbf6dcdb603e1f92"
+    },
+    "verify.py": {
+      "bytes": 17757,
+      "sha256": "f6775180ed1353bd63e9dd1019fa76954775a2c8c68f9fece4e39617bb45737e"
+    }
+  },
+  "schema": "bcir.uc9-hebrew-arabic.v1"
+}

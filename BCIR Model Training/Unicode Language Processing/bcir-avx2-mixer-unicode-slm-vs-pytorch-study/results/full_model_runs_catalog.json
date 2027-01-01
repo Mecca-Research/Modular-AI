@@ -1,0 +1,2139 @@
+{
+  "study": "bcir-avx2-mixer-unicode-slm-vs-pytorch-study",
+  "total_trained_runs": 48,
+  "breakdown": {
+    "L1_runs": 20,
+    "R0_runs": 16,
+    "SLM7_runs": 12
+  },
+  "runs": [
+    {
+      "run_id": "L1_BCIR_AVX2_B0_GQA_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "B0_GQA",
+      "seed": 101,
+      "n_params": 6450432,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 114.18,
+      "train_tok_s": 2152.4,
+      "opt_state_mib": 49.21,
+      "primary_metric": "pooled_test_bpb=3.12935",
+      "eval": {
+        "dev": {
+          "ce": 7.21236982211962,
+          "acc": 0.01983642578125,
+          "bpb": 3.2045342319802232
+        },
+        "test_bcir": {
+          "ce": 7.237960307424843,
+          "acc": 0.01849365234375,
+          "bpb": 3.375912706349305
+        },
+        "test_gpt": {
+          "ce": 7.150427254819864,
+          "acc": 0.024139404296875,
+          "bpb": 2.8827964872931235
+        },
+        "test_pooled_bpb": 3.12935
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_B0_GQA_s101.amixckpt",
+      "checkpoint_bytes": 25802104,
+      "checkpoint_sha256": "57db1e8812a4fbaea8dfecb47801ed619e4189f8a39aea5de200c13c303bddc8"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_B0_GQA_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "B0_GQA",
+      "seed": 101,
+      "n_params": 6450432,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 121.48,
+      "train_tok_s": 2023.1,
+      "opt_state_mib": 49.21,
+      "primary_metric": "pooled_test_bpb=3.12443",
+      "eval": {
+        "dev": {
+          "ce": 7.200384757514495,
+          "acc": 0.02081298828125,
+          "bpb": 3.199209137628873
+        },
+        "test_bcir": {
+          "ce": 7.230055668202312,
+          "acc": 0.019775390625,
+          "bpb": 3.372225842805293
+        },
+        "test_gpt": {
+          "ce": 7.135121375691754,
+          "acc": 0.025238037109375,
+          "bpb": 2.8766257043436565
+        },
+        "test_pooled_bpb": 3.12443
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_B0_GQA_s101.amixckpt",
+      "checkpoint_bytes": 25802104,
+      "checkpoint_sha256": "d0f3cc71ed14c790634ca1f8b3f457030bb6832684f0a1e0ec2856d972b25621"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_WG11_WedgeGQA_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "WG11_WedgeGQA",
+      "seed": 101,
+      "n_params": 6440448,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 111.16,
+      "train_tok_s": 2210.9,
+      "opt_state_mib": 49.14,
+      "primary_metric": "pooled_test_bpb=2.65477",
+      "eval": {
+        "dev": {
+          "ce": 6.1636482373295625,
+          "acc": 0.0792236328125,
+          "bpb": 2.7385758436611067
+        },
+        "test_bcir": {
+          "ce": 6.216798225676063,
+          "acc": 0.0811767578125,
+          "bpb": 2.8996246499639375
+        },
+        "test_gpt": {
+          "ce": 5.977520392553128,
+          "acc": 0.107818603515625,
+          "bpb": 2.4099223971210493
+        },
+        "test_pooled_bpb": 2.65477
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_WG11_WedgeGQA_s101.amixckpt",
+      "checkpoint_bytes": 25762168,
+      "checkpoint_sha256": "74bab58782d4a793bc0b7f7735e35dfdee8a8636f9a69d015b3ca4e813f1ce00"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_WG11_WedgeGQA_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "WG11_WedgeGQA",
+      "seed": 101,
+      "n_params": 6440448,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 130.29,
+      "train_tok_s": 1886.3,
+      "opt_state_mib": 49.14,
+      "primary_metric": "pooled_test_bpb=2.65419",
+      "eval": {
+        "dev": {
+          "ce": 6.161683676966966,
+          "acc": 0.079437255859375,
+          "bpb": 2.7377029681586023
+        },
+        "test_bcir": {
+          "ce": 6.216005657220677,
+          "acc": 0.080810546875,
+          "bpb": 2.8992549820180598
+        },
+        "test_gpt": {
+          "ce": 5.975536225526519,
+          "acc": 0.10791015625,
+          "bpb": 2.4091224519526464
+        },
+        "test_pooled_bpb": 2.65419
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_WG11_WedgeGQA_s101.amixckpt",
+      "checkpoint_bytes": 25762168,
+      "checkpoint_sha256": "37dff082d34cc73c253b590cc0c29e46f91ef710c68268ad38cf5a2a73bb4d1c"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_MWMG_Hybrid_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "MWMG_Hybrid",
+      "seed": 101,
+      "n_params": 6478820,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 117.11,
+      "train_tok_s": 2098.5,
+      "opt_state_mib": 49.43,
+      "primary_metric": "pooled_test_bpb=3.03473",
+      "eval": {
+        "dev": {
+          "ce": 7.0503558755297915,
+          "acc": 0.025604248046875,
+          "bpb": 3.1325496761809557
+        },
+        "test_bcir": {
+          "ce": 7.038570667638085,
+          "acc": 0.03070068359375,
+          "bpb": 3.2829138517161804
+        },
+        "test_gpt": {
+          "ce": 6.911673820916605,
+          "acc": 0.0262451171875,
+          "bpb": 2.7865396433232
+        },
+        "test_pooled_bpb": 3.03473
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_MWMG_Hybrid_s101.amixckpt",
+      "checkpoint_bytes": 25915656,
+      "checkpoint_sha256": "56986891c187f0fe4633f0005b546d4f2ca2286ed88868bc0750f86ca40c08fe"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_MWMG_Hybrid_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "MWMG_Hybrid",
+      "seed": 101,
+      "n_params": 6478820,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 319.74,
+      "train_tok_s": 768.6,
+      "opt_state_mib": 49.43,
+      "primary_metric": "pooled_test_bpb=3.03473",
+      "eval": {
+        "dev": {
+          "ce": 7.05035657710496,
+          "acc": 0.025604248046875,
+          "bpb": 3.1325499878984218
+        },
+        "test_bcir": {
+          "ce": 7.038571622424296,
+          "acc": 0.03070068359375,
+          "bpb": 3.2829142970453566
+        },
+        "test_gpt": {
+          "ce": 6.91167400475156,
+          "acc": 0.0262451171875,
+          "bpb": 2.7865397174388775
+        },
+        "test_pooled_bpb": 3.03473
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_MWMG_Hybrid_s101.amixckpt",
+      "checkpoint_bytes": 25915656,
+      "checkpoint_sha256": "b7c3829fde0b2ef498b9bdadef5e42339a97e00ec27399cb1a220b8abf1d6845"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_Triad_GW_UniSLM_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "Triad_GW_UniSLM",
+      "seed": 101,
+      "n_params": 6414232,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 117.76,
+      "train_tok_s": 2086.9,
+      "opt_state_mib": 48.94,
+      "primary_metric": "pooled_test_bpb=3.01022",
+      "eval": {
+        "dev": {
+          "ce": 6.9507129164933765,
+          "acc": 0.027679443359375,
+          "bpb": 3.088277227445908
+        },
+        "test_bcir": {
+          "ce": 7.019832543376442,
+          "acc": 0.0240478515625,
+          "bpb": 3.2741740591363366
+        },
+        "test_gpt": {
+          "ce": 6.811796099151372,
+          "acc": 0.035736083984375,
+          "bpb": 2.746272518688155
+        },
+        "test_pooled_bpb": 3.01022
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_Triad_GW_UniSLM_s101.amixckpt",
+      "checkpoint_bytes": 25657304,
+      "checkpoint_sha256": "bc51f88bb39397e2bbea7f9344d750dfba8d8a617c9a96a6f347da93d6194a00"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_Triad_GW_UniSLM_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "Triad_GW_UniSLM",
+      "seed": 101,
+      "n_params": 6414232,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 237.69,
+      "train_tok_s": 1034.0,
+      "opt_state_mib": 48.94,
+      "primary_metric": "pooled_test_bpb=3.01022",
+      "eval": {
+        "dev": {
+          "ce": 6.950713528121018,
+          "acc": 0.027679443359375,
+          "bpb": 3.0882774991987114
+        },
+        "test_bcir": {
+          "ce": 7.0198332098006215,
+          "acc": 0.0240478515625,
+          "bpb": 3.274174369968361
+        },
+        "test_gpt": {
+          "ce": 6.811795659708362,
+          "acc": 0.035736083984375,
+          "bpb": 2.7462723415204526
+        },
+        "test_pooled_bpb": 3.01022
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_Triad_GW_UniSLM_s101.amixckpt",
+      "checkpoint_bytes": 25657304,
+      "checkpoint_sha256": "1dce59647c5a364a1610dd91a01b867730ff9a58292670a5035ff2467e54bd29"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_Triad_GW_NoUni_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "Triad_GW_NoUni",
+      "seed": 101,
+      "n_params": 6448024,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 122.08,
+      "train_tok_s": 2013.1,
+      "opt_state_mib": 49.19,
+      "primary_metric": "pooled_test_bpb=3.02966",
+      "eval": {
+        "dev": {
+          "ce": 7.041657913457317,
+          "acc": 0.02642822265625,
+          "bpb": 3.1286850771799135
+        },
+        "test_bcir": {
+          "ce": 7.012539032348515,
+          "acc": 0.0321044921875,
+          "bpb": 3.270772236591411
+        },
+        "test_gpt": {
+          "ce": 6.9166609748779155,
+          "acc": 0.02850341796875,
+          "bpb": 2.788550285402184
+        },
+        "test_pooled_bpb": 3.02966
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_Triad_GW_NoUni_s101.amixckpt",
+      "checkpoint_bytes": 25792472,
+      "checkpoint_sha256": "a3cd9932e78ed34c5d9d4ed3a8f6901519bd2dc85eeb41cdb15b5254b7199bf0"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_F16C_OPT_Triad_GW_F16C_Opt_s101",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2_F16C_OPT",
+      "arm": "Triad_GW_F16C_Opt",
+      "seed": 101,
+      "n_params": 6414232,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 124.29,
+      "train_tok_s": 1977.3,
+      "opt_state_mib": 25.23,
+      "primary_metric": "pooled_test_bpb=3.01023",
+      "eval": {
+        "dev": {
+          "ce": 6.950711742368269,
+          "acc": 0.02764892578125,
+          "bpb": 3.088276705769373
+        },
+        "test_bcir": {
+          "ce": 7.019839596357779,
+          "acc": 0.0240478515625,
+          "bpb": 3.27417734877158
+        },
+        "test_gpt": {
+          "ce": 6.811799207237011,
+          "acc": 0.03570556640625,
+          "bpb": 2.7462737717571035
+        },
+        "test_pooled_bpb": 3.01023
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_Triad_GW_F16C_Opt_s101.amixckpt",
+      "checkpoint_bytes": 25657304,
+      "checkpoint_sha256": "94c2bbffb4d58f5b397506a26e494d1f579b9ca113fcf6d5432172cdbb21a553"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_B0_GQA_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "B0_GQA",
+      "seed": 202,
+      "n_params": 6450432,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 120.08,
+      "train_tok_s": 2046.6,
+      "opt_state_mib": 49.21,
+      "primary_metric": "pooled_test_bpb=3.03539",
+      "eval": {
+        "dev": {
+          "ce": 7.032086040416461,
+          "acc": 0.0289306640625,
+          "bpb": 3.1244321900457126
+        },
+        "test_bcir": {
+          "ce": 7.046594084617146,
+          "acc": 0.03424072265625,
+          "bpb": 3.286656115306679
+        },
+        "test_gpt": {
+          "ce": 6.905697931048798,
+          "acc": 0.038665771484375,
+          "bpb": 2.78413037829533
+        },
+        "test_pooled_bpb": 3.03539
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_B0_GQA_s202.amixckpt",
+      "checkpoint_bytes": 25802104,
+      "checkpoint_sha256": "896c6fad1c62f3a085c1c3477868c60a9a296b2a04261797c2c60aa47603449f"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_B0_GQA_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "B0_GQA",
+      "seed": 202,
+      "n_params": 6450432,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 123.05,
+      "train_tok_s": 1997.2,
+      "opt_state_mib": 49.21,
+      "primary_metric": "pooled_test_bpb=3.02606",
+      "eval": {
+        "dev": {
+          "ce": 6.998182652689226,
+          "acc": 0.029815673828125,
+          "bpb": 3.109368546717438
+        },
+        "test_bcir": {
+          "ce": 7.0378596565306655,
+          "acc": 0.03302001953125,
+          "bpb": 3.282582223559912
+        },
+        "test_gpt": {
+          "ce": 6.869494242618907,
+          "acc": 0.04010009765625,
+          "bpb": 2.7695343461823687
+        },
+        "test_pooled_bpb": 3.02606
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_B0_GQA_s202.amixckpt",
+      "checkpoint_bytes": 25802104,
+      "checkpoint_sha256": "6a5cef1fa2f418b6969b294da74b1ce0c421d60e3b4cab546ce0e43e2e61b498"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_WG11_WedgeGQA_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "WG11_WedgeGQA",
+      "seed": 202,
+      "n_params": 6440448,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 108.89,
+      "train_tok_s": 2256.9,
+      "opt_state_mib": 49.14,
+      "primary_metric": "pooled_test_bpb=2.60535",
+      "eval": {
+        "dev": {
+          "ce": 6.090245194738051,
+          "acc": 0.0819091796875,
+          "bpb": 2.7059620747450155
+        },
+        "test_bcir": {
+          "ce": 6.093749756597622,
+          "acc": 0.08343505859375,
+          "bpb": 2.8422326676077185
+        },
+        "test_gpt": {
+          "ce": 5.874674554236157,
+          "acc": 0.109619140625,
+          "bpb": 2.368458634066467
+        },
+        "test_pooled_bpb": 2.60535
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_WG11_WedgeGQA_s202.amixckpt",
+      "checkpoint_bytes": 25762168,
+      "checkpoint_sha256": "bf8797193cf3f9e114eea9729edeadc2eaa767166c1163078fcf99e39508b6ce"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_WG11_WedgeGQA_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "WG11_WedgeGQA",
+      "seed": 202,
+      "n_params": 6440448,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 123.36,
+      "train_tok_s": 1992.3,
+      "opt_state_mib": 49.14,
+      "primary_metric": "pooled_test_bpb=2.60535",
+      "eval": {
+        "dev": {
+          "ce": 6.090245616442883,
+          "acc": 0.0819091796875,
+          "bpb": 2.7059622621130517
+        },
+        "test_bcir": {
+          "ce": 6.093748926844188,
+          "acc": 0.08343505859375,
+          "bpb": 2.842232280596041
+        },
+        "test_gpt": {
+          "ce": 5.874672291310012,
+          "acc": 0.109619140625,
+          "bpb": 2.3684577217355933
+        },
+        "test_pooled_bpb": 2.60535
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_WG11_WedgeGQA_s202.amixckpt",
+      "checkpoint_bytes": 25762168,
+      "checkpoint_sha256": "986539e5cfdfc9506b995cccc207bb04add5b984a7c3d0b15a2562133515b7ed"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_MWMG_Hybrid_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "MWMG_Hybrid",
+      "seed": 202,
+      "n_params": 6478820,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 115.94,
+      "train_tok_s": 2119.8,
+      "opt_state_mib": 49.43,
+      "primary_metric": "pooled_test_bpb=3.01908",
+      "eval": {
+        "dev": {
+          "ce": 7.028610428588284,
+          "acc": 0.026458740234375,
+          "bpb": 3.1228879379683567
+        },
+        "test_bcir": {
+          "ce": 6.998768060343318,
+          "acc": 0.03424072265625,
+          "bpb": 3.2643492116787938
+        },
+        "test_gpt": {
+          "ce": 6.88010966293235,
+          "acc": 0.0323486328125,
+          "bpb": 2.7738141039227338
+        },
+        "test_pooled_bpb": 3.01908
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_MWMG_Hybrid_s202.amixckpt",
+      "checkpoint_bytes": 25915656,
+      "checkpoint_sha256": "4c849c11453804a7e97d18dfdbb17b30671d1dae333402e7a63004c0e576e6f4"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_MWMG_Hybrid_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "MWMG_Hybrid",
+      "seed": 202,
+      "n_params": 6478820,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 303.92,
+      "train_tok_s": 808.6,
+      "opt_state_mib": 49.43,
+      "primary_metric": "pooled_test_bpb=3.01905",
+      "eval": {
+        "dev": {
+          "ce": 7.028568823993686,
+          "acc": 0.026458740234375,
+          "bpb": 3.1228694525951872
+        },
+        "test_bcir": {
+          "ce": 6.998706626168496,
+          "acc": 0.03424072265625,
+          "bpb": 3.2643205576930603
+        },
+        "test_gpt": {
+          "ce": 6.880035075490533,
+          "acc": 0.032379150390625,
+          "bpb": 2.7737840329343015
+        },
+        "test_pooled_bpb": 3.01905
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_MWMG_Hybrid_s202.amixckpt",
+      "checkpoint_bytes": 25915656,
+      "checkpoint_sha256": "9229fc492305a8721d58beaeba89210e8fc0ab3d24bdff42f1a693aef9c76f37"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_Triad_GW_UniSLM_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "Triad_GW_UniSLM",
+      "seed": 202,
+      "n_params": 6414232,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 120.3,
+      "train_tok_s": 2042.8,
+      "opt_state_mib": 48.94,
+      "primary_metric": "pooled_test_bpb=3.06827",
+      "eval": {
+        "dev": {
+          "ce": 7.094382482561873,
+          "acc": 0.021728515625,
+          "bpb": 3.1521111757756595
+        },
+        "test_bcir": {
+          "ce": 7.121030892780688,
+          "acc": 0.0252685546875,
+          "bpb": 3.3213747592099354
+        },
+        "test_gpt": {
+          "ce": 6.982698645262467,
+          "acc": 0.033111572265625,
+          "bpb": 2.815174311831553
+        },
+        "test_pooled_bpb": 3.06827
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_Triad_GW_UniSLM_s202.amixckpt",
+      "checkpoint_bytes": 25657304,
+      "checkpoint_sha256": "be34b05d33f0a04055528f083f72d8cbe0df90ab516d7da520512f64224cb180"
+    },
+    {
+      "run_id": "L1_PyTorch_2.16_FP32_Triad_GW_UniSLM_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "Triad_GW_UniSLM",
+      "seed": 202,
+      "n_params": 6414232,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 243.54,
+      "train_tok_s": 1009.1,
+      "opt_state_mib": 48.94,
+      "primary_metric": "pooled_test_bpb=3.06828",
+      "eval": {
+        "dev": {
+          "ce": 7.094415446167681,
+          "acc": 0.02178955078125,
+          "bpb": 3.152125821863676
+        },
+        "test_bcir": {
+          "ce": 7.1210251056350975,
+          "acc": 0.0252685546875,
+          "bpb": 3.321372059982874
+        },
+        "test_gpt": {
+          "ce": 6.98272373126206,
+          "acc": 0.0330810546875,
+          "bpb": 2.8151844256092238
+        },
+        "test_pooled_bpb": 3.06828
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_PYTORCH_Triad_GW_UniSLM_s202.amixckpt",
+      "checkpoint_bytes": 25657304,
+      "checkpoint_sha256": "ca746dedd0af2a8f617ec9099885369a7ec0e2931199f35890342a883d60c997"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_Triad_GW_NoUni_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2",
+      "arm": "Triad_GW_NoUni",
+      "seed": 202,
+      "n_params": 6448024,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 124.06,
+      "train_tok_s": 1981.0,
+      "opt_state_mib": 49.19,
+      "primary_metric": "pooled_test_bpb=3.00778",
+      "eval": {
+        "dev": {
+          "ce": 7.001004696432697,
+          "acc": 0.027740478515625,
+          "bpb": 3.110622411397583
+        },
+        "test_bcir": {
+          "ce": 6.981001862095114,
+          "acc": 0.032958984375,
+          "bpb": 3.25606274258223
+        },
+        "test_gpt": {
+          "ce": 6.844621443420339,
+          "acc": 0.030670166015625,
+          "bpb": 2.7595065232840312
+        },
+        "test_pooled_bpb": 3.00778
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_Triad_GW_NoUni_s202.amixckpt",
+      "checkpoint_bytes": 25792472,
+      "checkpoint_sha256": "6a1c98ef2e81ee78cea34036fa65cc8deef8604649a1e9d9a2583c225409d3ca"
+    },
+    {
+      "run_id": "L1_BCIR_AVX2_F16C_OPT_Triad_GW_F16C_Opt_s202",
+      "track": "Track 1B (L1 Real-Text BPE-4096)",
+      "engine": "BCIR_AVX2_F16C_OPT",
+      "arm": "Triad_GW_F16C_Opt",
+      "seed": 202,
+      "n_params": 6414232,
+      "steps": 120,
+      "tokens": 245760,
+      "lr": 0.002,
+      "wall_s": 111.36,
+      "train_tok_s": 2206.9,
+      "opt_state_mib": 25.23,
+      "primary_metric": "pooled_test_bpb=3.06820",
+      "eval": {
+        "dev": {
+          "ce": 7.094263813272915,
+          "acc": 0.02191162109375,
+          "bpb": 3.1520584497219315
+        },
+        "test_bcir": {
+          "ce": 7.121017846364805,
+          "acc": 0.02520751953125,
+          "bpb": 3.3213686741308135
+        },
+        "test_gpt": {
+          "ce": 6.9823412128889215,
+          "acc": 0.03314208984375,
+          "bpb": 2.815030207884449
+        },
+        "test_pooled_bpb": 3.0682
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/l1/L1_BCIR_Triad_GW_F16C_Opt_s202.amixckpt",
+      "checkpoint_bytes": 25657304,
+      "checkpoint_sha256": "8060686ad73654f15852c47b99288a140cd9712c7f4d803afeb39f3e03358220"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_B0_GQA_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "B0_GQA",
+      "seed": 101,
+      "n_params": 803968,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 74.57,
+      "train_tok_s": 12359.1,
+      "primary_metric": "kv1=61.72%, ord64=100.00%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 61.72,
+          "ce": 2.665
+        },
+        "kv2_T64": {
+          "acc_pct": 34.77,
+          "ce": 3.49526
+        },
+        "kv4_T64": {
+          "acc_pct": 16.99,
+          "ce": 4.26626
+        },
+        "mqar8_T64": {
+          "acc_pct": 9.57,
+          "ce": 4.80795
+        },
+        "ordered_T64": {
+          "acc_pct": 100.0,
+          "ce": 0.00106
+        },
+        "passkey_T64": {
+          "acc_pct": 27.03,
+          "ce": 2.00067
+        },
+        "kv1_T256": {
+          "acc_pct": 59.38,
+          "ce": 2.60481
+        },
+        "ordered_T256": {
+          "acc_pct": 6.36,
+          "ce": 9.32605
+        },
+        "passkey_T256": {
+          "acc_pct": 19.22,
+          "ce": 2.52577
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_B0_GQA_s101.amixckpt",
+      "checkpoint_bytes": 3216248,
+      "checkpoint_sha256": "ba81d03f1f1550a555e77f133b6c7e9e58409303a6b5ba435f503e92c4b8d609"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_B0_GQA_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "B0_GQA",
+      "seed": 101,
+      "n_params": 803968,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 91.38,
+      "train_tok_s": 10085.1,
+      "primary_metric": "kv1=78.12%, ord64=100.00%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 78.12,
+          "ce": 2.4883
+        },
+        "kv2_T64": {
+          "acc_pct": 34.38,
+          "ce": 3.44997
+        },
+        "kv4_T64": {
+          "acc_pct": 16.8,
+          "ce": 4.17203
+        },
+        "mqar8_T64": {
+          "acc_pct": 10.94,
+          "ce": 4.72998
+        },
+        "ordered_T64": {
+          "acc_pct": 100.0,
+          "ce": 0.00129
+        },
+        "passkey_T64": {
+          "acc_pct": 26.09,
+          "ce": 1.99349
+        },
+        "kv1_T256": {
+          "acc_pct": 48.44,
+          "ce": 2.78227
+        },
+        "ordered_T256": {
+          "acc_pct": 6.4,
+          "ce": 9.3944
+        },
+        "passkey_T256": {
+          "acc_pct": 19.22,
+          "ce": 2.30932
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_B0_GQA_s101.amixckpt",
+      "checkpoint_bytes": 3216248,
+      "checkpoint_sha256": "ca7443b07201e6f67b30f424a5d82659e1f6a5e67a04cbc54f2296024edcbb84"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_WG11_WedgeGQA_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "WG11_WedgeGQA",
+      "seed": 101,
+      "n_params": 800640,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 80.59,
+      "train_tok_s": 11436.2,
+      "primary_metric": "kv1=3.91%, ord64=49.75%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 3.91,
+          "ce": 4.73061
+        },
+        "kv2_T64": {
+          "acc_pct": 1.56,
+          "ce": 4.91418
+        },
+        "kv4_T64": {
+          "acc_pct": 2.15,
+          "ce": 5.04908
+        },
+        "mqar8_T64": {
+          "acc_pct": 0.78,
+          "ce": 5.24562
+        },
+        "ordered_T64": {
+          "acc_pct": 49.75,
+          "ce": 1.27329
+        },
+        "passkey_T64": {
+          "acc_pct": 8.59,
+          "ce": 2.32397
+        },
+        "kv1_T256": {
+          "acc_pct": 1.56,
+          "ce": 4.83197
+        },
+        "ordered_T256": {
+          "acc_pct": 6.34,
+          "ce": 6.90007
+        },
+        "passkey_T256": {
+          "acc_pct": 8.12,
+          "ce": 2.3269
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_WG11_WedgeGQA_s101.amixckpt",
+      "checkpoint_bytes": 3202936,
+      "checkpoint_sha256": "0efc1c728e82769af593d657cc7a10fc328615013ae049357b4ab5ef47b39186"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_WG11_WedgeGQA_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "WG11_WedgeGQA",
+      "seed": 101,
+      "n_params": 800640,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 125.79,
+      "train_tok_s": 7326.2,
+      "primary_metric": "kv1=3.12%, ord64=5.80%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 3.12,
+          "ce": 4.64316
+        },
+        "kv2_T64": {
+          "acc_pct": 1.95,
+          "ce": 4.85286
+        },
+        "kv4_T64": {
+          "acc_pct": 1.95,
+          "ce": 5.0766
+        },
+        "mqar8_T64": {
+          "acc_pct": 1.37,
+          "ce": 5.25102
+        },
+        "ordered_T64": {
+          "acc_pct": 5.8,
+          "ce": 2.77725
+        },
+        "passkey_T64": {
+          "acc_pct": 9.69,
+          "ce": 2.33443
+        },
+        "kv1_T256": {
+          "acc_pct": 1.56,
+          "ce": 4.86189
+        },
+        "ordered_T256": {
+          "acc_pct": 6.34,
+          "ce": 2.77647
+        },
+        "passkey_T256": {
+          "acc_pct": 12.03,
+          "ce": 2.32517
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_WG11_WedgeGQA_s101.amixckpt",
+      "checkpoint_bytes": 3202936,
+      "checkpoint_sha256": "61d7920e4fd45197d17c9e23362d4497617c751f897b01eeec3a81898ee2f726"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_MWMG_Hybrid_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "MWMG_Hybrid",
+      "seed": 101,
+      "n_params": 797272,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 95.1,
+      "train_tok_s": 9691.1,
+      "primary_metric": "kv1=3.12%, ord64=6.02%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 3.12,
+          "ce": 4.40612
+        },
+        "kv2_T64": {
+          "acc_pct": 6.25,
+          "ce": 4.63663
+        },
+        "kv4_T64": {
+          "acc_pct": 3.12,
+          "ce": 4.90372
+        },
+        "mqar8_T64": {
+          "acc_pct": 1.95,
+          "ce": 5.22041
+        },
+        "ordered_T64": {
+          "acc_pct": 6.02,
+          "ce": 2.77736
+        },
+        "passkey_T64": {
+          "acc_pct": 9.69,
+          "ce": 2.33394
+        },
+        "kv1_T256": {
+          "acc_pct": 1.56,
+          "ce": 4.75644
+        },
+        "ordered_T256": {
+          "acc_pct": 6.34,
+          "ce": 2.77681
+        },
+        "passkey_T256": {
+          "acc_pct": 12.03,
+          "ce": 2.32516
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_MWMG_Hybrid_s101.amixckpt",
+      "checkpoint_bytes": 3189464,
+      "checkpoint_sha256": "eccd555b64a166eeb5a06981c84a323488e263e179053b96d9ec40025510261f"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_MWMG_Hybrid_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "MWMG_Hybrid",
+      "seed": 101,
+      "n_params": 797272,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 305.97,
+      "train_tok_s": 3012.1,
+      "primary_metric": "kv1=3.12%, ord64=8.37%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 3.12,
+          "ce": 4.81651
+        },
+        "kv2_T64": {
+          "acc_pct": 1.56,
+          "ce": 4.93076
+        },
+        "kv4_T64": {
+          "acc_pct": 2.15,
+          "ce": 5.0557
+        },
+        "mqar8_T64": {
+          "acc_pct": 1.56,
+          "ce": 5.27028
+        },
+        "ordered_T64": {
+          "acc_pct": 8.37,
+          "ce": 2.76172
+        },
+        "passkey_T64": {
+          "acc_pct": 9.69,
+          "ce": 2.33338
+        },
+        "kv1_T256": {
+          "acc_pct": 0.0,
+          "ce": 4.87799
+        },
+        "ordered_T256": {
+          "acc_pct": 6.77,
+          "ce": 2.77962
+        },
+        "passkey_T256": {
+          "acc_pct": 11.88,
+          "ce": 2.3248
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_MWMG_Hybrid_s101.amixckpt",
+      "checkpoint_bytes": 3189464,
+      "checkpoint_sha256": "6701f25bcce587071f1428d102eb7ccb26da4941d1939ce58fa6d54f4889dd30"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_Triad_GW_R0_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "Triad_GW_R0",
+      "seed": 101,
+      "n_params": 793644,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 84.31,
+      "train_tok_s": 10931.1,
+      "primary_metric": "kv1=3.12%, ord64=6.38%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 3.12,
+          "ce": 5.03845
+        },
+        "kv2_T64": {
+          "acc_pct": 1.17,
+          "ce": 5.06886
+        },
+        "kv4_T64": {
+          "acc_pct": 1.17,
+          "ce": 5.16507
+        },
+        "mqar8_T64": {
+          "acc_pct": 1.07,
+          "ce": 5.30566
+        },
+        "ordered_T64": {
+          "acc_pct": 6.38,
+          "ce": 2.7771
+        },
+        "passkey_T64": {
+          "acc_pct": 9.69,
+          "ce": 2.33136
+        },
+        "kv1_T256": {
+          "acc_pct": 3.12,
+          "ce": 5.01946
+        },
+        "ordered_T256": {
+          "acc_pct": 6.3,
+          "ce": 2.77643
+        },
+        "passkey_T256": {
+          "acc_pct": 10.47,
+          "ce": 2.46562
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_Triad_GW_R0_s101.amixckpt",
+      "checkpoint_bytes": 3174952,
+      "checkpoint_sha256": "2ae3439567dea65a1f208fbf833a957994991ae82c55a4b14f90ee6736d5c17b"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_Triad_GW_R0_s101",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "Triad_GW_R0",
+      "seed": 101,
+      "n_params": 793644,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 204.75,
+      "train_tok_s": 4501.2,
+      "primary_metric": "kv1=2.34%, ord64=6.60%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 2.34,
+          "ce": 4.78463
+        },
+        "kv2_T64": {
+          "acc_pct": 5.86,
+          "ce": 4.85647
+        },
+        "kv4_T64": {
+          "acc_pct": 2.15,
+          "ce": 5.03944
+        },
+        "mqar8_T64": {
+          "acc_pct": 1.46,
+          "ce": 5.2755
+        },
+        "ordered_T64": {
+          "acc_pct": 6.6,
+          "ce": 2.77754
+        },
+        "passkey_T64": {
+          "acc_pct": 9.69,
+          "ce": 2.33556
+        },
+        "kv1_T256": {
+          "acc_pct": 2.34,
+          "ce": 5.35547
+        },
+        "ordered_T256": {
+          "acc_pct": 6.28,
+          "ce": 2.777
+        },
+        "passkey_T256": {
+          "acc_pct": 12.03,
+          "ce": 2.32545
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_Triad_GW_R0_s101.amixckpt",
+      "checkpoint_bytes": 3174952,
+      "checkpoint_sha256": "afb9c071eaf9db500216d7e7fef888d4bcf0b680e5481f05198643f080cc0a95"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_B0_GQA_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "B0_GQA",
+      "seed": 202,
+      "n_params": 803968,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 75.09,
+      "train_tok_s": 12273.8,
+      "primary_metric": "kv1=56.25%, ord64=100.00%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 56.25,
+          "ce": 2.74396
+        },
+        "kv2_T64": {
+          "acc_pct": 22.27,
+          "ce": 3.80502
+        },
+        "kv4_T64": {
+          "acc_pct": 15.43,
+          "ce": 4.32863
+        },
+        "mqar8_T64": {
+          "acc_pct": 9.08,
+          "ce": 4.85287
+        },
+        "ordered_T64": {
+          "acc_pct": 100.0,
+          "ce": 0.00116
+        },
+        "passkey_T64": {
+          "acc_pct": 27.97,
+          "ce": 2.03128
+        },
+        "kv1_T256": {
+          "acc_pct": 28.12,
+          "ce": 3.95799
+        },
+        "ordered_T256": {
+          "acc_pct": 6.26,
+          "ce": 9.62086
+        },
+        "passkey_T256": {
+          "acc_pct": 11.41,
+          "ce": 3.56476
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_B0_GQA_s202.amixckpt",
+      "checkpoint_bytes": 3216248,
+      "checkpoint_sha256": "a146dc5450adbca70c614f7186523de019d00f3c03022b219079ce9f189537c0"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_B0_GQA_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "B0_GQA",
+      "seed": 202,
+      "n_params": 803968,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 92.32,
+      "train_tok_s": 9983.1,
+      "primary_metric": "kv1=58.59%, ord64=100.00%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 58.59,
+          "ce": 2.86898
+        },
+        "kv2_T64": {
+          "acc_pct": 25.78,
+          "ce": 3.85408
+        },
+        "kv4_T64": {
+          "acc_pct": 15.62,
+          "ce": 4.41703
+        },
+        "mqar8_T64": {
+          "acc_pct": 9.96,
+          "ce": 4.92032
+        },
+        "ordered_T64": {
+          "acc_pct": 100.0,
+          "ce": 0.00124
+        },
+        "passkey_T64": {
+          "acc_pct": 25.62,
+          "ce": 2.10524
+        },
+        "kv1_T256": {
+          "acc_pct": 49.22,
+          "ce": 3.01706
+        },
+        "ordered_T256": {
+          "acc_pct": 6.23,
+          "ce": 9.88892
+        },
+        "passkey_T256": {
+          "acc_pct": 20.78,
+          "ce": 2.21364
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_B0_GQA_s202.amixckpt",
+      "checkpoint_bytes": 3216248,
+      "checkpoint_sha256": "f2150697d320b1268d9aa9604f57f73a64a93e9e7a3eca77f3a0b068edd26de7"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_WG11_WedgeGQA_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "WG11_WedgeGQA",
+      "seed": 202,
+      "n_params": 800640,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 80.79,
+      "train_tok_s": 11407.4,
+      "primary_metric": "kv1=3.12%, ord64=98.87%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 3.12,
+          "ce": 5.05656
+        },
+        "kv2_T64": {
+          "acc_pct": 1.95,
+          "ce": 5.08802
+        },
+        "kv4_T64": {
+          "acc_pct": 1.76,
+          "ce": 5.18135
+        },
+        "mqar8_T64": {
+          "acc_pct": 1.66,
+          "ce": 5.29044
+        },
+        "ordered_T64": {
+          "acc_pct": 98.87,
+          "ce": 0.28124
+        },
+        "passkey_T64": {
+          "acc_pct": 10.62,
+          "ce": 2.30588
+        },
+        "kv1_T256": {
+          "acc_pct": 1.56,
+          "ce": 5.03539
+        },
+        "ordered_T256": {
+          "acc_pct": 6.08,
+          "ce": 10.55106
+        },
+        "passkey_T256": {
+          "acc_pct": 10.16,
+          "ce": 2.31986
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_WG11_WedgeGQA_s202.amixckpt",
+      "checkpoint_bytes": 3202936,
+      "checkpoint_sha256": "3381f91db0b6529e07027066e2af6247816468bc76a2782e4e03e8e491854dba"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_WG11_WedgeGQA_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "WG11_WedgeGQA",
+      "seed": 202,
+      "n_params": 800640,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 123.56,
+      "train_tok_s": 7458.5,
+      "primary_metric": "kv1=2.34%, ord64=5.80%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 2.34,
+          "ce": 4.84162
+        },
+        "kv2_T64": {
+          "acc_pct": 2.34,
+          "ce": 5.01358
+        },
+        "kv4_T64": {
+          "acc_pct": 1.17,
+          "ce": 5.17197
+        },
+        "mqar8_T64": {
+          "acc_pct": 0.88,
+          "ce": 5.297
+        },
+        "ordered_T64": {
+          "acc_pct": 5.8,
+          "ce": 2.77824
+        },
+        "passkey_T64": {
+          "acc_pct": 10.47,
+          "ce": 2.31467
+        },
+        "kv1_T256": {
+          "acc_pct": 0.0,
+          "ce": 5.25379
+        },
+        "ordered_T256": {
+          "acc_pct": 6.34,
+          "ce": 2.77715
+        },
+        "passkey_T256": {
+          "acc_pct": 9.38,
+          "ce": 2.32466
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_WG11_WedgeGQA_s202.amixckpt",
+      "checkpoint_bytes": 3202936,
+      "checkpoint_sha256": "29c38894f39c49dc0fc59d7c20277e45e09fe82eb30fba5c1e2d73aabe7d471f"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_MWMG_Hybrid_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "MWMG_Hybrid",
+      "seed": 202,
+      "n_params": 797272,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 95.56,
+      "train_tok_s": 9644.1,
+      "primary_metric": "kv1=25.78%, ord64=8.27%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 25.78,
+          "ce": 3.71892
+        },
+        "kv2_T64": {
+          "acc_pct": 13.28,
+          "ce": 4.29911
+        },
+        "kv4_T64": {
+          "acc_pct": 6.05,
+          "ce": 4.75059
+        },
+        "mqar8_T64": {
+          "acc_pct": 2.64,
+          "ce": 5.16708
+        },
+        "ordered_T64": {
+          "acc_pct": 8.27,
+          "ce": 2.75081
+        },
+        "passkey_T64": {
+          "acc_pct": 10.47,
+          "ce": 2.31498
+        },
+        "kv1_T256": {
+          "acc_pct": 10.16,
+          "ce": 4.39129
+        },
+        "ordered_T256": {
+          "acc_pct": 6.5,
+          "ce": 2.77512
+        },
+        "passkey_T256": {
+          "acc_pct": 10.0,
+          "ce": 2.36133
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_MWMG_Hybrid_s202.amixckpt",
+      "checkpoint_bytes": 3189464,
+      "checkpoint_sha256": "cb50fae56872bc8320d82cfaa504be3058c193b16c7e61a50a6802ebccf3bc9d"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_MWMG_Hybrid_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "MWMG_Hybrid",
+      "seed": 202,
+      "n_params": 797272,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 300.0,
+      "train_tok_s": 3072.0,
+      "primary_metric": "kv1=25.78%, ord64=8.92%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 25.78,
+          "ce": 3.93639
+        },
+        "kv2_T64": {
+          "acc_pct": 11.72,
+          "ce": 4.44155
+        },
+        "kv4_T64": {
+          "acc_pct": 6.64,
+          "ce": 4.81397
+        },
+        "mqar8_T64": {
+          "acc_pct": 2.64,
+          "ce": 5.19898
+        },
+        "ordered_T64": {
+          "acc_pct": 8.92,
+          "ce": 2.72544
+        },
+        "passkey_T64": {
+          "acc_pct": 10.31,
+          "ce": 2.31498
+        },
+        "kv1_T256": {
+          "acc_pct": 7.03,
+          "ce": 4.43198
+        },
+        "ordered_T256": {
+          "acc_pct": 6.74,
+          "ce": 2.79112
+        },
+        "passkey_T256": {
+          "acc_pct": 6.25,
+          "ce": 3.21551
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_MWMG_Hybrid_s202.amixckpt",
+      "checkpoint_bytes": 3189464,
+      "checkpoint_sha256": "15cd6e4c59163e837a62527638979ffbaaadd207b52d95ca0b31ff9f4cdd7f05"
+    },
+    {
+      "run_id": "R0_BCIR_AVX2_Triad_GW_R0_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "BCIR_AVX2",
+      "arm": "Triad_GW_R0",
+      "seed": 202,
+      "n_params": 793644,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 82.23,
+      "train_tok_s": 11207.6,
+      "primary_metric": "kv1=17.97%, ord64=100.00%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 17.97,
+          "ce": 3.86097
+        },
+        "kv2_T64": {
+          "acc_pct": 11.72,
+          "ce": 4.39172
+        },
+        "kv4_T64": {
+          "acc_pct": 9.57,
+          "ce": 4.74401
+        },
+        "mqar8_T64": {
+          "acc_pct": 5.08,
+          "ce": 5.10385
+        },
+        "ordered_T64": {
+          "acc_pct": 100.0,
+          "ce": 0.0073
+        },
+        "passkey_T64": {
+          "acc_pct": 12.97,
+          "ce": 2.30337
+        },
+        "kv1_T256": {
+          "acc_pct": 10.94,
+          "ce": 4.1392
+        },
+        "ordered_T256": {
+          "acc_pct": 6.36,
+          "ce": 10.59144
+        },
+        "passkey_T256": {
+          "acc_pct": 9.69,
+          "ce": 2.98068
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_BCIR_Triad_GW_R0_s202.amixckpt",
+      "checkpoint_bytes": 3174952,
+      "checkpoint_sha256": "6d86831a13fae8354d79f51a27d814c8711fdcfb497dd19411c9038648217082"
+    },
+    {
+      "run_id": "R0_PyTorch_2.16_FP32_Triad_GW_R0_s202",
+      "track": "Track 1C (R0 Recall T=64 + 4x T=256 Extrap)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "Triad_GW_R0",
+      "seed": 202,
+      "n_params": 793644,
+      "steps": 900,
+      "tokens": 921600,
+      "lr": 0.002,
+      "wall_s": 201.77,
+      "train_tok_s": 4567.5,
+      "primary_metric": "kv1=22.66%, ord64=100.00%",
+      "eval": {
+        "kv1_T64": {
+          "acc_pct": 22.66,
+          "ce": 3.64233
+        },
+        "kv2_T64": {
+          "acc_pct": 12.11,
+          "ce": 4.29345
+        },
+        "kv4_T64": {
+          "acc_pct": 10.55,
+          "ce": 4.62915
+        },
+        "mqar8_T64": {
+          "acc_pct": 5.96,
+          "ce": 5.0633
+        },
+        "ordered_T64": {
+          "acc_pct": 100.0,
+          "ce": 0.002
+        },
+        "passkey_T64": {
+          "acc_pct": 10.31,
+          "ce": 2.30919
+        },
+        "kv1_T256": {
+          "acc_pct": 16.41,
+          "ce": 3.71475
+        },
+        "ordered_T256": {
+          "acc_pct": 6.44,
+          "ce": 10.43543
+        },
+        "passkey_T256": {
+          "acc_pct": 9.06,
+          "ce": 2.32226
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/r0/R0_PYTORCH_Triad_GW_R0_s202.amixckpt",
+      "checkpoint_bytes": 3174952,
+      "checkpoint_sha256": "e963d2b74f40aa3191d7bd8bcaad1b91e31ca7a1071375c488a3fa478aab6787"
+    },
+    {
+      "run_id": "SLM7_BCIR_AVX2_UC8b_Staged_True_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "BCIR_AVX2",
+      "arm": "UC8b_Staged_True",
+      "seed": 101,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 3.303,
+      "train_tok_s": 9300.7,
+      "primary_metric": "hom=80.0%, fresh_sk=83.3%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 13,
+          "total": 26,
+          "acc_pct": 50.0
+        },
+        "homoglyph_unseen": {
+          "correct": 16,
+          "total": 20,
+          "acc_pct": 80.0
+        },
+        "fresh_skel_48": {
+          "correct": 40,
+          "total": 48,
+          "acc_pct": 83.33
+        },
+        "fresh_uca_48": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s101.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "b468575e2c60446e6c74d0c5f5b4d86767fe75c28227abc0a7939e03d69b4389"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "UC8b_Staged_True",
+      "seed": 101,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 11.348,
+      "train_tok_s": 2707.2,
+      "primary_metric": "hom=75.0%, fresh_sk=81.2%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 41,
+          "total": 42,
+          "acc_pct": 97.62
+        },
+        "diacritic_unseen": {
+          "correct": 13,
+          "total": 26,
+          "acc_pct": 50.0
+        },
+        "homoglyph_unseen": {
+          "correct": 15,
+          "total": 20,
+          "acc_pct": 75.0
+        },
+        "fresh_skel_48": {
+          "correct": 39,
+          "total": 48,
+          "acc_pct": 81.25
+        },
+        "fresh_uca_48": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_True_s101.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "7a9c6841af0965c398a15d14a442dcb561b262bfb965e99e718ae022e9bbab8e"
+    },
+    {
+      "run_id": "SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "BCIR_AVX2",
+      "arm": "UC8b_Staged_Shuffled",
+      "seed": 101,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 3.199,
+      "train_tok_s": 9602.6,
+      "primary_metric": "hom=40.0%, fresh_sk=50.0%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 15,
+          "total": 26,
+          "acc_pct": 57.69
+        },
+        "homoglyph_unseen": {
+          "correct": 8,
+          "total": 20,
+          "acc_pct": 40.0
+        },
+        "fresh_skel_48": {
+          "correct": 24,
+          "total": 48,
+          "acc_pct": 50.0
+        },
+        "fresh_uca_48": {
+          "correct": 30,
+          "total": 48,
+          "acc_pct": 62.5
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_Shuffled_s101.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "49c275cbc4b350859ac963372829960a5c7f7bab87e591bf8dba47b4c225a58b"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "UC8b_Staged_Shuffled",
+      "seed": 101,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 10.092,
+      "train_tok_s": 3044.0,
+      "primary_metric": "hom=55.0%, fresh_sk=43.8%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 14,
+          "total": 26,
+          "acc_pct": 53.85
+        },
+        "homoglyph_unseen": {
+          "correct": 11,
+          "total": 20,
+          "acc_pct": 55.0
+        },
+        "fresh_skel_48": {
+          "correct": 21,
+          "total": 48,
+          "acc_pct": 43.75
+        },
+        "fresh_uca_48": {
+          "correct": 28,
+          "total": 48,
+          "acc_pct": 58.33
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_Shuffled_s101.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "b6b516d13c79ba293ff4f187abd49b51e32cea2ce351d2528fff8d01adc4fba4"
+    },
+    {
+      "run_id": "SLM7_BCIR_AVX2_No_Unicode_Off_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "BCIR_AVX2",
+      "arm": "No_Unicode_Off",
+      "seed": 101,
+      "n_params": 762412,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 3.252,
+      "train_tok_s": 9447.3,
+      "primary_metric": "hom=30.0%, fresh_sk=50.0%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 9,
+          "total": 26,
+          "acc_pct": 34.62
+        },
+        "homoglyph_unseen": {
+          "correct": 6,
+          "total": 20,
+          "acc_pct": 30.0
+        },
+        "fresh_skel_48": {
+          "correct": 24,
+          "total": 48,
+          "acc_pct": 50.0
+        },
+        "fresh_uca_48": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_No_Unicode_Off_s101.amixckpt",
+      "checkpoint_bytes": 3050024,
+      "checkpoint_sha256": "42f80486e6cddb9fd928203cd903f9b13bcee8e1efe39dd843ac7206a8f76af4"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_No_Unicode_Off_s101",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "No_Unicode_Off",
+      "seed": 101,
+      "n_params": 762412,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 10.939,
+      "train_tok_s": 2808.3,
+      "primary_metric": "hom=50.0%, fresh_sk=54.2%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 13,
+          "total": 26,
+          "acc_pct": 50.0
+        },
+        "homoglyph_unseen": {
+          "correct": 10,
+          "total": 20,
+          "acc_pct": 50.0
+        },
+        "fresh_skel_48": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17
+        },
+        "fresh_uca_48": {
+          "correct": 24,
+          "total": 48,
+          "acc_pct": 50.0
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_No_Unicode_Off_s101.amixckpt",
+      "checkpoint_bytes": 3050024,
+      "checkpoint_sha256": "dcf2c9f1729b1a0b512b7c4a05e2d5748faf5c71ef17d1886eb836c4f6466198"
+    },
+    {
+      "run_id": "SLM7_BCIR_AVX2_UC8b_Staged_True_s202",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "BCIR_AVX2",
+      "arm": "UC8b_Staged_True",
+      "seed": 202,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 3.547,
+      "train_tok_s": 8660.8,
+      "primary_metric": "hom=90.0%, fresh_sk=87.5%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 16,
+          "total": 26,
+          "acc_pct": 61.54
+        },
+        "homoglyph_unseen": {
+          "correct": 18,
+          "total": 20,
+          "acc_pct": 90.0
+        },
+        "fresh_skel_48": {
+          "correct": 42,
+          "total": 48,
+          "acc_pct": 87.5
+        },
+        "fresh_uca_48": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_True_s202.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "c1617441e8541a9e07d89810bc278ba6751a6dd8102fb2034ce66bf83c62d48c"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_True_s202",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "UC8b_Staged_True",
+      "seed": 202,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 11.473,
+      "train_tok_s": 2677.5,
+      "primary_metric": "hom=80.0%, fresh_sk=83.3%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 15,
+          "total": 26,
+          "acc_pct": 57.69
+        },
+        "homoglyph_unseen": {
+          "correct": 16,
+          "total": 20,
+          "acc_pct": 80.0
+        },
+        "fresh_skel_48": {
+          "correct": 40,
+          "total": 48,
+          "acc_pct": 83.33
+        },
+        "fresh_uca_48": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_True_s202.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "370da7d553cd9f28b8bcc79f3fb99074d42a14badda87109925320175ec25570"
+    },
+    {
+      "run_id": "SLM7_BCIR_AVX2_UC8b_Staged_Shuffled_s202",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "BCIR_AVX2",
+      "arm": "UC8b_Staged_Shuffled",
+      "seed": 202,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 3.614,
+      "train_tok_s": 8500.9,
+      "primary_metric": "hom=30.0%, fresh_sk=60.4%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 14,
+          "total": 26,
+          "acc_pct": 53.85
+        },
+        "homoglyph_unseen": {
+          "correct": 6,
+          "total": 20,
+          "acc_pct": 30.0
+        },
+        "fresh_skel_48": {
+          "correct": 29,
+          "total": 48,
+          "acc_pct": 60.42
+        },
+        "fresh_uca_48": {
+          "correct": 27,
+          "total": 48,
+          "acc_pct": 56.25
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_UC8b_Staged_Shuffled_s202.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "db864df4571b3a41c0945b2e3f85edcd7f86f8e9c0d24dce98b429a1d268068f"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_UC8b_Staged_Shuffled_s202",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "UC8b_Staged_Shuffled",
+      "seed": 202,
+      "n_params": 782380,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 11.281,
+      "train_tok_s": 2723.3,
+      "primary_metric": "hom=35.0%, fresh_sk=52.1%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 14,
+          "total": 26,
+          "acc_pct": 53.85
+        },
+        "homoglyph_unseen": {
+          "correct": 7,
+          "total": 20,
+          "acc_pct": 35.0
+        },
+        "fresh_skel_48": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08
+        },
+        "fresh_uca_48": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_UC8b_Staged_Shuffled_s202.amixckpt",
+      "checkpoint_bytes": 3129896,
+      "checkpoint_sha256": "e4a4c556b5cc180f4e44ceaa9a279494895981ebd0f235c8af6c482f2bfe3797"
+    },
+    {
+      "run_id": "SLM7_BCIR_AVX2_No_Unicode_Off_s202",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "BCIR_AVX2",
+      "arm": "No_Unicode_Off",
+      "seed": 202,
+      "n_params": 762412,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 3.311,
+      "train_tok_s": 9279.3,
+      "primary_metric": "hom=55.0%, fresh_sk=62.5%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 11,
+          "total": 26,
+          "acc_pct": 42.31
+        },
+        "homoglyph_unseen": {
+          "correct": 11,
+          "total": 20,
+          "acc_pct": 55.0
+        },
+        "fresh_skel_48": {
+          "correct": 30,
+          "total": 48,
+          "acc_pct": 62.5
+        },
+        "fresh_uca_48": {
+          "correct": 29,
+          "total": 48,
+          "acc_pct": 60.42
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_BCIR_No_Unicode_Off_s202.amixckpt",
+      "checkpoint_bytes": 3050024,
+      "checkpoint_sha256": "39b7f588d0c18bb0fefa9f241a4c255d21f505ceea30f5471f50f8f8416977cb"
+    },
+    {
+      "run_id": "SLM7_PyTorch_2.16_FP32_No_Unicode_Off_s202",
+      "track": "Track 3B (SLM-7 Staged UC-8b Transfer)",
+      "engine": "PyTorch_2.16_FP32",
+      "arm": "No_Unicode_Off",
+      "seed": 202,
+      "n_params": 762412,
+      "steps": 120,
+      "tokens": 30720,
+      "lr": 0.002,
+      "wall_s": 13.068,
+      "train_tok_s": 2350.9,
+      "primary_metric": "hom=50.0%, fresh_sk=52.1%",
+      "eval": {
+        "clean_ascii": {
+          "correct": 42,
+          "total": 42,
+          "acc_pct": 100.0
+        },
+        "diacritic_unseen": {
+          "correct": 12,
+          "total": 26,
+          "acc_pct": 46.15
+        },
+        "homoglyph_unseen": {
+          "correct": 10,
+          "total": 20,
+          "acc_pct": 50.0
+        },
+        "fresh_skel_48": {
+          "correct": 25,
+          "total": 48,
+          "acc_pct": 52.08
+        },
+        "fresh_uca_48": {
+          "correct": 26,
+          "total": 48,
+          "acc_pct": 54.17
+        }
+      },
+      "checkpoint": "../checkpoints-2026-12/avx2-mixer-unicode-slm-vs-pytorch-2026-12-27/slm_uc8b/SLM7_PYTORCH_No_Unicode_Off_s202.amixckpt",
+      "checkpoint_bytes": 3050024,
+      "checkpoint_sha256": "ad3e8f5ed07086ecba4251ae388a49323819dcaea3d0cc37037d281de818c797"
+    }
+  ]
+}
