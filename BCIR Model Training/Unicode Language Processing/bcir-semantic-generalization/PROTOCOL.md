@@ -86,3 +86,24 @@ observable. A candidate for a native experiment should win on matched
 inputs without a correctness, refusal, retention or access regression.
 Report losses too. No kernel, hardware optimum or new default is authorized
 by this experiment.
+
+### Timing detail fixed before development
+
+For each script, use the largest repeated frozen binding batch, resolving
+ties by order, and the first two fresh worlds. Every plan gets its own
+registry for these identical captures. The timed interval starts with an
+already extracted request and includes lookup through release. In the full
+transfer run, pool identical requests across routes after each arm binds
+its own fields. Empty input gets the supplied questions and no assertions.
+
+For projected joins, use 1, 4, 16, 64 and 256 distinct keys per side with
+one or eight copies per key. Test first-only, last-only, absent and complete
+overlap. Eleven interleaved rounds per cell. Compare exact count with an
+explicit occurrence loop through 64 groups. For larger inputs retain a
+linear occurrence oracle. The advisory per-size plan table minimizes the
+sum of cell median times on even-indexed scripts in the frozen list.
+Evaluate on odd-indexed scripts. It may inspect group count alone.
+Compare with the analytic K_BCIR cost choice, fixed plans and the best
+measured eligible plan per cell. This is a retrospective cost estimate
+from measured plans. It excludes dispatch and cannot establish a deployed
+speedup. Report platform and timing scope explicitly.
