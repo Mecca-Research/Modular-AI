@@ -1,0 +1,31 @@
+# Intel driver research profile
+
+This supplemental run uses the current Intel guest only. Do not infer
+AMD or bare-metal performance. Reuse the BCIR HAM ISA bench as published.
+Run three serial passes of survey, dispatch, tiers, lat, pf and kv on
+CPU 0. Retain all readings and compare their median with the matching
+metric in BCIR #860. Separate streaming bandwidth from pointer chasing.
+Do not request frequency control, change the guest or require counters.
+Never select a tier from nominal capacity alone.
+
+## Separate training replication
+
+The four v3 Track 1B jobs in Modular AI #281 provide a second comparison
+with BCIR #886. Use all four architectures in the archived order, seed
+101, six layers, width 256, B8, T256, 4,096 tokens of vocabulary and
+120 updates (245,760 token positions per run), with two native worker
+threads. Run the archived worker function from initialization. Compare
+all checkpoint bytes by SHA-256, final loss, development and two test
+scores, and wall time for training. Keep differences, including CPU,
+toolchain and feature versions, visible. Do not tune or refit on
+evaluation scores.
+
+Prepare only from the original document roots. Require the archived
+tokenizer, lengths and all binary split digests to match before training.
+Check the archived engine against the current pinned BCIR runtime.
+Obtain BCIR unit options from its manifest. Use the Haswell target for
+the historical engine translation unit on the Intel 8573C, separately
+from the AVX-512 measurements. Record the local Python Unicode version
+used by the historical Unicode feature extractor. No new JAX or PyTorch
+baseline is implied. A historical throughput ratio is descriptive across
+machines. A within-guest optimization claim requires a matched ablation.
