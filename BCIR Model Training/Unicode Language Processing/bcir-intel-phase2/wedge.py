@@ -176,6 +176,8 @@ def run(l1, work, seeds, peaks=False, contrast=False):
         variant[i, 0] = next(t for t in seq if t != seq[1]) if hits else seq[1]
         require(np.count_nonzero(variant != before) == 1, "single-token contrast")
 
+        reductions = []
+
         def probe(batch):
             state = hashlib.sha256(m.weights_view().tobytes()).hexdigest()
             ce = m.loss_backward(batch, labels)
@@ -183,6 +185,11 @@ def run(l1, work, seeds, peaks=False, contrast=False):
             signal = np.ctypeslib.as_array(read.phase2_wedge_input(m.ptr, 0), shape=(8, 256, 256))
             energy = np.sum(np.square(buf, dtype=np.float64))
             z = fields(m, buf)["L0.wedge_z"]
+            import reduction
+
+            reductions.append(
+                reduction.measure(read, lib, m, i, z, bool(batch[i, 0] == batch[i, 1]))
+            )
             return dict(
                 duplicate=bool(batch[i, 0] == batch[i, 1]),
                 loss=ce,
@@ -203,6 +210,10 @@ def run(l1, work, seeds, peaks=False, contrast=False):
             and np.isclose(baseline["norm"], history["norm"][step - 1], rtol=1e-10, atol=0),
             "contrast state drift",
         )
+        require(reductions[0] == reductions[2], "reduction drift")
+        results = ROOT / "reduction"
+        results.mkdir(exist_ok=True)
+        prev.write(results / (tag + ".json"), dict(baseline=reductions[0], changed=reductions[1]))
         dest = ROOT / "prefix"
         dest.mkdir(exist_ok=True)
         prev.write(

@@ -177,6 +177,32 @@ def prefixes():
                     and (r["wedge_rms"] == 0) == r["duplicate"],
                     "prefix signal",
                 )
+            sums = c.read(HERE / "reduction" / name)
+            for role in ("baseline", "changed"):
+                r, obs = sums[role], a[role]
+                require(
+                    r["duplicate"] == obs["duplicate"]
+                    and math.isclose(
+                        r["full_native"], obs["norm"] * math.sqrt(obs["z_share"]), rel_tol=1e-9
+                    ),
+                    "wrong projection energy",
+                )
+                if r["duplicate"]:
+                    require(
+                        r["opposite"]
+                        and r["dz_first"] == r["dz_second"] > 0
+                        and r["fma_equal"] == 22 * 256
+                        and r["pair_wide"] == 0
+                        and r["pair_native"] > 0
+                        and r["combined_gap"] < 1e-5 * r["full_wide"]
+                        and abs(r["combined"] - r["full_wide"]) <= r["combined_gap"],
+                        "tied-row reduction",
+                    )
+                else:
+                    require(
+                        r["combined"] == r["full_native"] and r["fma_equal"] == 0,
+                        "distinct-row reduction",
+                    )
             require(x["duplicate"] == ("17" in a["events"]), "prefix assignment")
             pair.append(a["events"])
             if arm == "norm":

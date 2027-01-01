@@ -18,13 +18,14 @@ offline profile and seed selectors.
 | Nonlinear ablation | Faster forward approximation, worse bits per byte on all three B0 panels. Keep it experimental. |
 | WG11 | Six 240-step runs starting from matched common tensors. Unscaled wedge won all three seed pairs on development and both tests. |
 | Single-token contrast | Duplicate prefixes increased normalized gradient norms by roughly 770–1,794× at step 17. All unscaled changes were under 5%. |
+| Rounding diagnostic | For the isolated duplicate, the FP32 multiply-add residual matched every one of 33,792 entries. Combining identical input rows first recovered the FP64 weight gradient to within 0.001% on the tested tensors. |
 | Native execution | Reusing the lowered program won at 2 × 16. Two workers with fresh lowering won selection at 2 × 64. The ABI 6 pilot was tested on its own branch. |
 
 ## Evidence map
 
 * [Warm profile measurements](profiles.csv), [paired ratios](evaluation/ratios.csv), [raw trials](evaluation/time.json), [control operations](evaluation/operations.json), [source-count experiment](fanout.json).
 * [Frozen regression](evaluation/regression.json), [transfer ledger](evaluation/verified.der), [update checks](evaluation/memory.json), [temporal protocol](temporal-protocol.md), [replay instructions](temporal-replay.md), [paired outcomes](temporal-counts.csv).
-* [Projection calibration](projections.json), [B0 trajectories](trajectory), [WG11 runs](wg11), [exploratory diagnostics](posthoc), [fixed-state contrast](PREFIX.md), [six replay records](prefix).
+* [Projection calibration](projections.json), [B0 trajectories](trajectory), [WG11 runs](wg11), [exploratory diagnostics](posthoc), [fixed-state contrast](PREFIX.md), [six replay records](prefix), [adjoint decomposition](reduction) and [reduction code](reduction.py).
 * [HAM and StreamPack design](HAM.md), [raw samples](ham_samples.csv), [mainline native cases](ham_native_main.json), [pilot cases](ham_native_877.json), [Q15 interference](interference.json).
 * [Intel driver register](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/a219d5891e28044dad4c4f8190e7e760a38c03ee/database/tools/intel_driver/phase2/history.py), [archive audit](check.py) and [commitments](manifest.json).
 

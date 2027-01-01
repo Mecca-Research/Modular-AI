@@ -63,7 +63,17 @@ members of a seed pair it replays through one update past the last
 post-prefix gradient norm above 1,000, verifies every observed loss
 and norm, and saves the neighboring layers. It changes no parameters
 of the original trial. The [contrast](PREFIX.md) replays the first 16 updates
-and compares three gradients at the same weights on step 17. The two groups have different numbers of scale
+and compares three gradients at the same weights on step 17. After the input contrasts, we added a separate exploratory decomposition
+to the same command. [reduction.py](reduction.py) observes the final
+layer-zero scratch buffers. It runs the original backward kernel and
+weight reduction on copies with the original, isolated and complementary
+upstream gradients. Require byte equality for both full native replays
+and an equal replay on restoration. Only the summary norms and counts
+are stored. The FP64 reference consumes the stored FP32 activations and
+adjoints. A separate tied-row trial reassociates just two inputs on copies.
+Neither experiment writes to optimizer state.
+
+The two groups have different numbers of scale
 parameters. The checkpoint [index](weights.json) stores one Git object
 per unique state and reuses historical bytes for exact duplicates.
 

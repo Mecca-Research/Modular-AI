@@ -387,7 +387,28 @@ We recorded a [contrast protocol](PREFIX.md) in commit 5d6dcc3d before interveni
 
 Removing the duplicate in seed 101 reduced the normalized norm from 554.62 to 0.72. Introducing it in seeds 202 and 303 raised the norm from 0.62 to 1,009.34 and from 1.88 to 3,379.97. The same interventions moved unscaled norms by less than 5%. All six duplicate inputs produced zero wedge signal there.
 
-At position two, the prefix vector v equals the first projected token. If the current projection z equals v, every term zᵢvₖ − zₖvᵢ vanishes. The [native wedge](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/a219d5891e28044dad4c4f8190e7e760a38c03ee/runtime/c/bcir_asm_avx2.c#L4447-L4504) divides by the square root of the larger of the squared norm and 10⁻¹². Its inverse can reach 10⁶. The first-position mask leaves position two active. The contrast isolates input sensitivity in these states. Identifying which derivative amplified it and whether a different floor improves held-out error requires further tests. Repeated tokens are valid training data.
+At position two, the prefix vector v equals the first projected token. If the current projection z equals v, every term zᵢvₖ − zₖvᵢ vanishes. The [native wedge](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/a219d5891e28044dad4c4f8190e7e760a38c03ee/runtime/c/bcir_asm_avx2.c#L4447-L4504) divides by the square root of the larger of the squared norm and 10⁻¹². Its inverse can reach 10⁶. The first-position mask leaves position two active. The contrast isolates input sensitivity in these states. The contrast alone cannot identify the numerical source of the spike. Repeated tokens are valid training data.
+
+### Where the large projection gradient came from
+
+After inspecting the contrasts, we isolated the second output's gradient on copies of the archived trainer’s scratch buffers. We reran the original [wedge backward pass](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/a219d5891e28044dad4c4f8190e7e760a38c03ee/runtime/c/bcir_asm_avx2.c#L4528-L4620) and [AVX2 weight reduction](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/a219d5891e28044dad4c4f8190e7e760a38c03ee/runtime/c/bcir_asm_avx2.c#L6599-L6639) with the complete inputs first. Both matched the trainer byte for byte. We then ran the second output alone and every other output together. These [additional measurements](reduction) were exploratory.
+
+With identical inputs, the isolated gradient reaching the first two projections was exactly u and −u. Both multiply the same normalized input row x. In real arithmetic the contribution to the shared projection weight is zero. For each entry let a = uᵢxⱼ. In the [ordered 6×16 loop](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/a219d5891e28044dad4c4f8190e7e760a38c03ee/runtime/c/bcir_asm_avx2.c#L216-L236), the first operation stores the rounded product. The next fused multiply-add subtracts the exact product before rounding. This predicts **round32(round32(a) − a)**. Each binary32 product here fits exactly in binary64, allowing a direct check. The prediction matched all 33,792 isolated entries across both arms and all seeds. All six corresponding binary64 reductions gave zero.
+
+The table gives Euclidean norms for one position's projected gradient u and Frobenius norms for layer zero's 22 × 256 projection gradient. Full columns use all outputs. The combined trial adds the two stored projection gradients before multiplying by their shared row, then runs the original FP32 reduction. Gap is the norm of the combined matrix minus the FP64 reference, divided by the reference norm.
+
+| Arm | Seed | Position | Pair FP32 | Full FP32 | Full FP64 | Combined FP32 | Relative gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| norm | 101 | 1.3965e+09 | 554.6206187 | 554.6206122 | 0.0286373 | 0.0286373 | 3.605e-07 |
+| plain | 101 | 9.0654e+04 | 0.0359639 | 0.0360320 | 0.0028011 | 0.0028011 | 2.581e-07 |
+| norm | 202 | 2.5013e+09 | 1,009.3393037 | 1,009.3394042 | 0.0272560 | 0.0272560 | 3.439e-07 |
+| plain | 202 | 1.2739e+05 | 0.0504301 | 0.0504933 | 0.0023214 | 0.0023214 | 3.101e-07 |
+| norm | 303 | 8.7956e+09 | 3,379.9679031 | 3,379.9671647 | 0.0410104 | 0.0410104 | 3.697e-07 |
+| plain | 303 | 3.7587e+05 | 0.1497652 | 0.1500256 | 0.0110294 | 0.0110294 | 2.921e-07 |
+
+The FP32 residual accounts for the dominant layer-zero weight spike in these normalized replays. Each FMA obeyed its specified semantics. A small error in a large product became significant when opposite terms cancelled. In the distinct-token controls the combined trial left the matrices unchanged.
+
+This test changes the summation order on copies only. FP64 starts with the same stored gradients and cannot recover precision already lost within those rows. For example, seed 101's normalized full FP64 norm was 0.0286373 while removing the mathematically cancelling local contribution before storing the rows gave 0.0287715. This distinction also matters for input gradients. This experiment neither corrects the embedding reduction nor establishes the impact of retraining. Retain exact kernel parity as the default and measure a separate training variant.
 
 ## 7. How the earlier studies inform the Intel driver
 
@@ -407,6 +428,8 @@ BCIR's [operation register](https://github.com/Mecca-Research/Binary-Corresponde
 
 ### Public research used during this build
 
+* [Goldberg on cancellation](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html#9518), [Higham on summation](https://doi.org/10.1137/0914050) and [IEEE fused multiply-add semantics](https://docs.nvidia.com/cuda/floating-point/index.html#the-fused-multiply-add-fma) informed the isolated weight-gradient comparison. The experiment used the Intel AVX2 CPU path.
+
 * Intel's [Optimization Reference Manual, volume 1](https://cdrdv2.intel.com/v1/dl/getContent/671488), 248966-051US, sections 3.4.1.6, 3.6.5 and 11.7.1, and the [Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html) motivated explicit comparison of loop growth, register pressure and tile layouts.
 * [Goto and van de Geijn](https://www.cs.utexas.edu/~flame/pubs/GotoTOMS_final.pdf) and [BLIS](https://doi.org/10.1145/2764454) motivate the small register kernel and reusable packing boundary. Streaming through L2 and address translation can limit a tile even when the capacity arithmetic seems favorable.
 * [FlashAttention](https://arxiv.org/abs/2205.14135) and [FlashAttention-2](https://arxiv.org/abs/2307.08691) motivate separating data-movement and work-partition hypotheses. Their GPU speedups cannot predict this CPU. [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202) provides the activation context. The Taylor trial is a local engineering experiment.
@@ -416,7 +439,7 @@ BCIR's [operation register](https://github.com/Mecca-Research/Binary-Corresponde
 
 ## 8. Recommended Phase 3
 
-1. Check derivatives by finite differences at identical and nearly parallel prefixes. Compare a smooth floor, the current normalization and unscaled wedge, separating first-position masking. Repeat complete trajectories on fresh seeds and windows with per-position gradients and held-out BPB.
+1. Test tied-input accumulation before gradient clipping, including the embedding path. Check derivatives by finite differences at identical and nearly parallel prefixes. Compare a smooth floor, the current normalization and unscaled wedge, separating first-position masking. Repeat complete trajectories on fresh seeds and windows with per-position gradients and held-out BPB.
 2. Replicate the exact B0 projection on physical Haswell-EP and another Intel generation. Use a randomized order of complete training runs and at least three seeds per architecture, with the initial state and input windows pinned. Promote only after independent replay.
 3. Measure backward dX and dW, vocabulary projection, optimizer and prepack refresh separately. Start with the largest measured stage. Test a packed-transpose or residual epilogue with the original reduction and clipping order. Retain a fast scalar fallback for small shapes.
 4. Price StreamPack reuse over a range of sequence lengths, training shapes and schema versions. Measure preparation cost and invalidation on optimizer, generation and placement changes. Test head-major conversion only when a read count can amortize its cost.
