@@ -32,12 +32,13 @@ jobs:
             coding
             ci
             warehouse
+            BCIR Model Training/Unicode Language Processing/bcir-portable-unicode
       - &toolkit
         name: BCIR toolkit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
-          ref: 5fc0b589d79915d8a10d26ffccf2e94e36b9362c
+          ref: 3951ab4cae47da0e248b4518721399ebbd2ee0f2
           persist-credentials: false
           path: bcir
       - name: Python with Unicode 17
@@ -56,6 +57,12 @@ jobs:
           python -m unittest discover -s database/tests
           python database/warehouse.py install build/full --mode pretrained --local ../data/warehouse/v1
           python database/warehouse.py verify build/full
+      - name: Replay portable measurements and check all 24 scalar profiles
+        run: |
+          study="../data/BCIR Model Training/Unicode Language Processing/bcir-portable-unicode"
+          python "$study/verify.py" "$study/initial"
+          python "$study/verify.py" --baseline "$study/initial/summary.json"
+          python "$study/check_profiles.py" build/full/catalog
       - name: Rebuild UnicodeData properties and compare generation identities
         run: |
           python database/python_ucd.py --sources build/full/sources --profile hangul-storage-v1 --output build/python-ucd
