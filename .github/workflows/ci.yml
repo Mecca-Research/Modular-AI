@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
-          ref: 3951ab4cae47da0e248b4518721399ebbd2ee0f2
+          ref: 9005e095b5a8ed60013c7fabdb4ca3e2ddb6f435
           persist-credentials: false
           path: bcir
       - name: Python with Unicode 17
