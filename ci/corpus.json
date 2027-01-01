@@ -3,12 +3,14 @@
     "include": [
       "docs/*.md",
       "docs/**/*.md",
+      "database/*.md",
+      "database/**/*.md",
       "training/*.md",
       "training/**/*.md"
     ],
     "license": "LicenseRef-BCIR-NC-1.0",
     "section_marker": "## ",
-    "split_salt": "bcir-corpus-v1",
+    "split_salt": "bcir-warehouse-v1",
     "validation_permyriad": 500
   },
   "evaluation": {
