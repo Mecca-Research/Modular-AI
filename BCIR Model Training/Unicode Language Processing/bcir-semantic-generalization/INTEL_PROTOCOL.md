@@ -29,3 +29,15 @@ from the AVX-512 measurements. Record the local Python Unicode version
 used by the historical Unicode feature extractor. No new JAX or PyTorch
 baseline is implied. A historical throughput ratio is descriptive across
 machines. A within-guest optimization claim requires a matched ablation.
+
+## Supplemental placement probe
+
+The VM lists separate cores but shared L1 and L2 IDs for CPUs 0 and 1.
+Test 0+1 against 0+2 independently of the full model scores. For B0
+and MWMG, use six paired sequences of six updates each on the training
+stream, alternating order, resetting the model, optimizer and cosine
+warmup each time. Time train_steps including the first step, excluding
+model setup. Check the actual thread affinities, every loss and gradient
+norm, and a digest of all final parameter bytes. Report the ratio of
+total times and the pairwise wins. No topology or speed guarantee for
+another VM. The archived schedule and runtime defaults stay unchanged.
