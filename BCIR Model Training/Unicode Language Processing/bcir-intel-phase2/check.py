@@ -48,7 +48,7 @@ def manifest():
 def weights():
     meta = c.read(HERE / "weights.json")
     require(
-        len(meta) == 9 and len({r["sha256"] for r in meta.values()}) == 8, "weight deduplication"
+        len(meta) == 11 and len({r["sha256"] for r in meta.values()}) == 9, "weight deduplication"
     )
     paths = {r["path"]: r["blob"] for r in meta.values()}
     root = HERE.parents[2]
@@ -63,10 +63,55 @@ def weights():
     require(seen == paths, "archived blobs")
     for tag, item in meta.items():
         folder = "wg11" if "-" in tag else "trajectory"
+        if tag.startswith("peer_"):
+            folder, tag = "peer", tag.removeprefix("peer_")
         record = c.read(HERE / folder / (tag + ".json"))
         require(all(record[k] == item[k] for k in ("bytes", "sha256")), "weight commitment")
         if (root / item["path"]).exists():
             require(lab.sha(root / item["path"]) == item["sha256"], "weight data")
+
+
+def peer():
+    folder = HERE / "peer"
+    scan = c.read(folder / "projections.json")
+    parent = c.read(HERE / "projections.json")
+    require(
+        scan["host"] == parent["host"] and scan["binaries"]["v3"] == parent["binary"], "peer host"
+    )
+    require(scan["groups"].keys() == parent["pool"].keys(), "peer grid")
+    for name, group in scan["groups"].items():
+        require(parent["pool"][name]["confirmed"] == f"4/{group['tier']}", "peer route")
+        expected = {k + "-" + v for k in ("v3", "v4") for v in ("original", "phase2")}
+        require(set(group["ns"]) == expected and len(group["sha256"]) == 64, "peer projections")
+        for key, ns in group["ns"].items():
+            require(
+                len(ns) == 48 and min(ns) > 0 and statistics.median(ns) == group["median_ns"][key],
+                "peer measurements",
+            )
+    ref = c.read(HERE / "trajectory/control.json")
+    control, exact = [c.read(folder / (key + ".json")) for key in ("control", "exact")]
+    for key, row in (("control", control), ("exact", exact)):
+        registered = c.read(HERE / "trajectory" / (key + ".json"))
+        require(
+            all(
+                row[k] == registered[k]
+                for k in ("mode", "arch", "seed", "windows", "masks", "route", "calls")
+            ),
+            "peer design",
+        )
+        require(
+            row["ns"] > 0 and len(row["per_step_ms"]) == 120 and row["eval"] == row["legacy_eval"],
+            "peer reload",
+        )
+        require(len(row["loss"]) == len(row["gradient"]) == 120, "peer steps")
+    require(
+        all(control[k] == exact[k] for k in ("loss", "gradient", "eval", "sha256")),
+        "peer within-runtime parity",
+    )
+    require(
+        control["sha256"] != ref["sha256"] and control["loss"][0] != ref["loss"][0],
+        "separate v4 reference",
+    )
 
 
 def training():
@@ -301,6 +346,7 @@ if __name__ == "__main__":
     ap.add_argument("--freeze", action="store_true", help="maintainer release only")
     args = ap.parse_args()
     weights()
+    peer()
     training()
     prefixes()
     kernel()

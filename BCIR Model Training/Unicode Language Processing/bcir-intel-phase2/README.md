@@ -15,6 +15,7 @@ offline profile and seed selectors.
 | Temporal extension | All 960 known avoidable refusals repaired. Fresh controls improved from 41.667% to 91.667%. The unseen idiom accounted for all 4,800 remaining false refusals. |
 | Historical datelines | 3,072 constructed questions, 100% with the adapter. The dateline authors differ. The questions are synthetic. |
 | Two-worker projection | QKV 1.96×, FFN 1.76–1.86×, exact B0 training 1.070×. Identical checkpoint. The step p99 increased in this pair. |
+| Separate [Haswell v4 check](peer) | On the #905 runtime, Phase 2 improved B0 from 4,012.9 to 4,290.5 tokens/s (+6.92%). Exact within v4. The v4 control differs from v3 at step one. |
 | Nonlinear ablation | Faster forward approximation, worse bits per byte on all three B0 panels. Keep it experimental. |
 | WG11 | Six 240-step runs starting from matched common tensors. Unscaled wedge won all three seed pairs on development and both tests. |
 | Single-token contrast | Duplicate prefixes increased normalized gradient norms by roughly 770–1,794× at step 17. All unscaled changes were under 5%. |

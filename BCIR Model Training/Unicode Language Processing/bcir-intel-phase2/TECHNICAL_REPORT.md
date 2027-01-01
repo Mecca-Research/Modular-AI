@@ -217,6 +217,23 @@ The backward pass, output vocabulary, attention reductions, preprocessing, optim
 ### Nonlinear approximation
 The Taylor candidate range-reduces the negative absolute gate, evaluates a fourth-degree exponential polynomial, and applies the inverse power-of-two scaling. It retains the original backward formula. Across 200,003 finite gate values with unit multiplier, the maximum absolute error against double precision was 1.226e-05, compared with 1.272e-06 for the prior implementation. 88,022 outputs differed from the control. The largest observed training loss and gradient-norm differences were 0.0441753 and 0.379554. Its checkpoint digest differs. Keep this path experimental even if the endpoint score improves. A bounded forward error supplies no trajectory guarantee.
 
+### Additional check with the concurrent Haswell v4 branch
+
+[BCIR #905](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/pull/905) and [Modular AI #298](https://github.com/Mecca-Research/Modular-AI/pull/298) appeared during this build. We checked interoperability with BCIR head fb77fa73 in a disposable tree. Its [Haswell report](https://github.com/Mecca-Research/Binary-Correspondence-Intermediate-Representation/blob/fb77fa73dfcf21619776571fcf8ac4e5e5ebdd10/docs/research/BCIR_HASWELL_V4_TROPICAL_PEEPHOLE_NDTMEM_REPORT_2027-01-01.md) describes a two-way K unroll, new packing and thread scheduling, and changes to other kernels. We tested how the runtime and the Phase 2 projection compose on the 8573C. The published physical Haswell results and this follow-up answer different questions.
+
+We froze all four Phase 2 routes before this check. For each generated tensor we alternated the two runtime builds across 12 cycles, warmed both routes once per cycle and alternated order for four more paired calls. All 768 measured outputs and 192 warmups matched the same control bytes within their shape. Values are median milliseconds per call over 48 timed calls per cell. The [raw data](peer/projections.json) include the input configuration’s two binary identities and one output digest per shape.
+
+| Shape | v3 control | v3 Phase 2 | v3 gain | v4 control | v4 Phase 2 | v4 gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| qkv | 2.9235 | 1.6031 | 1.824× | 2.8721 | 1.5717 | 1.827× |
+| ff688 | 9.6365 | 5.3358 | 1.806× | 9.6014 | 5.3165 | 1.806× |
+| ff640 | 8.8543 | 5.3513 | 1.655× | 8.9229 | 5.4594 | 1.634× |
+| ff624 | 8.7450 | 4.9448 | 1.769× | 8.8281 | 4.8387 | 1.824× |
+
+We also ran [Phase 2](peer/exact.json) first, then the [control](peer/control.json), reversing the original training order. With the new runtime, B0 rose from **4,012.9 to 4,290.5 tokens/s (+6.92%)**. Training took 61.243 and 57.281 seconds. The step p99 was 817.12 and 584.67 ms. Each configuration has just one complete run and 120 step samples. Tail latency moved in opposite directions in the two runtime pairs.
+
+Within this v4 build the complete loss and gradient-norm traces, all three scored panels, reloads and final checkpoint bytes matched. Both arms produced SHA-256 `e43b91e5f54118269008ffd29285f01f59970e7a3ad2e12396c330ecd1b121ea`. Against the earlier v3 control, loss and gradient norm differed at step one, even with the same training windows. Development, BCIR and GPT BPB moved from 3.09011, 3.26389 and 2.75947 to 3.09025, 3.26242 and 2.75962. Multiple runtime kernels changed. The cause of the cross-version difference remains unassigned. Treat v4 as a separate reference and avoid multiplying speedups from different studies. This check covers B0 and four projection shapes. It leaves v4’s other workloads and hardware claims to their own qualification.
+
 ## 4. Intel memory pricing, GEM+ and StreamPack
 
 The memory study uses the original #860 kernels and checks for supported instruction sets. It probes latency and bandwidth with different access patterns. The reported values are useful-data rates for this guest. Read them as workload measurements. A nominal cache level is a size target. The VM supplies no proof of physical placement.
