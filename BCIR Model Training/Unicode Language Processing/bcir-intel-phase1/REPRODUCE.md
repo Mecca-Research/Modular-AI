@@ -1,6 +1,6 @@
 # Reproducing Phase 1
 
-Use a clean, disposable copy of BCIR at 5e861949aaa5d11dfb6890c252703c8ddd762df1.
+Use a clean, disposable copy of BCIR at d713f726cfb6b7075ec33b505e69dab3adac3e87.
 Set DATA to the absolute path of this Modular AI checkout. Run commands
 from the BCIR root. Use a separate copy for any step that writes new
 measurements. Timing records in this release are immutable. Outputs

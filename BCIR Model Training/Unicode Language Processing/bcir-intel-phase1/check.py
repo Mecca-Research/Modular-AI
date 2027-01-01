@@ -12,11 +12,15 @@ from summary import EV, TRAIN
 
 def manifest():
     tree = Path("database/tools/intel_driver")
+    sources = [
+        *tree.glob("*.py"),
+        Path("runtime/manifest.json"),
+        Path("runtime/c/bcir_intel_q15.c"),
+        Path("runtime/c/MEMORY_CLASSIFICATION.txt"),
+    ]
     return dict(
         reference=lab.sha(PRIOR / "manifest.json"),
-        toolkit={
-            p.as_posix(): lab.sha(p) for p in sorted(tree.glob("*")) if p.suffix in (".py", ".c")
-        },
+        toolkit={p.as_posix(): lab.sha(p) for p in sorted(sources)},
         files={
             p.relative_to(ROOT).as_posix(): lab.sha(p)
             for p in sorted(ROOT.rglob("*"))

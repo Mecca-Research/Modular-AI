@@ -14,13 +14,13 @@ The exact driver improved warm end-to-end throughput over the previous indexed r
 
 ## 1. What was held fixed
 
-BCIR #902 at 1413a2de and Modular AI #296 at 82ba05e0 supplied the frozen inputs, code, three balanced step-640 readers, reference traces and the corrected transfer manifest. The driver is BCIR #903 at 5e861949. The experimental protocol is recorded in Modular AI commit 3c04573f. The supplemental probes were exploratory. No model or threshold was chosen from held-out performance.
+BCIR #902 at 1413a2de and Modular AI #296 at 82ba05e0 supplied the frozen inputs, code, three balanced step-640 readers, reference traces and the corrected transfer manifest. The measured driver is BCIR #903 at 5e861949. The final manifest integration and machine code check are described below. The experimental protocol is recorded in Modular AI commit 3c04573f. The supplemental probes were exploratory. No model or threshold was chosen from held-out performance.
 
 The 24 profiles use script-specific Unicode keys with English questions and controlled facts. The new driver changes exact execution. These replays test retention of previous behavior. They do not measure conversational fluency or establish accuracy on unseen languages. Full L1 training is an independent Markdown next-token experiment.
 
 ## 2. Service throughput and latency
 
-Each timing block uses the same raw catalog and questions with independent readers for each plan. The frozen workload uses the largest repeated binding batch per profile. Transfer uses the first two families per profile. One initial call and five warm calls per plan were interleaved with seed 719. There were 1,440 timed batches in total. Each warm plan processed 2,715 frozen and 3,600 transfer questions. The clock includes lookup, cue preparation, proposal and final release. It excludes engine construction. Q/s divides total questions by total wall time. Percentiles describe whole batches, not individual request tails.
+Each timing block uses the same raw catalog and questions with independent readers for each plan. The frozen workload uses the largest repeated binding batch per profile. Transfer uses the first two families per profile. One initial call and five warm calls per plan were interleaved with seed 719. There were 1,440 timed batches in total. Each warm plan processed 2,715 frozen and 3,600 transfer questions. The clock includes lookup, cue preparation, proposal and final release. It excludes engine construction. Q/s divides total questions by total wall time. Percentiles describe whole batches.
 
 | Panel | Plan | Warm Q/s | ms/question | Batch p50 ms | Batch p95 ms | First Q/s | Setup ms/catalog |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -182,7 +182,7 @@ The stack diagnostic also counts initialization and other frame references. The 
 
 ## 5. Full native training
 
-All 24 primary schedules use the same Haswell-targeted BCIR AVX2 v3 trainer and matched windows. Each of four model shapes runs from initialization on both placements for seeds 101, 202 and 303. Within a pair, only placement changes. Three additional unscaled WG11 controls give 27 full schedules, 3,240 steps and 6,635,520 sampled token positions excluding calibration. They reuse text. The historical train split has 6,842,691 BPE-4096 tokens, of which each schedule samples 245,760 positions. These are complete registered 120-step runs, not full passes over all training text.
+All 24 primary schedules use the same Haswell-targeted BCIR AVX2 v3 trainer and matched windows. Each of four model shapes runs from initialization on both placements for seeds 101, 202 and 303. Within a pair, only placement changes. Three additional unscaled WG11 controls give 27 full schedules, 3,240 steps and 6,635,520 sampled token positions excluding calibration. They reuse text. The historical train split has 6,842,691 BPE-4096 tokens, of which each schedule samples 245,760 positions. One registered run covers 120 updates, a fraction of an epoch.
 
 The models use six layers, width 256, four attention heads, two KV heads, FP32, batch eight and context 256. The cosine schedule has 20 warmup steps, peak learning rate 0.0025 and norm clipping at one. Evaluation uses the historical 128 development, 64 BCIR test and 128 GPT test stride windows. BPB means bits per byte, where lower is better. Accuracy here is next-token top one and cannot be compared with evidence classification accuracy.
 
@@ -363,7 +363,7 @@ build in the shipped toolkit.
 * GCC emitted word dot products in the exact path and byte dot products
   in the quantized experiment. The scan symbols have no internal calls.
   The disassembly records static vector instructions mentioning a frame
-  register, including initialization. They are a diagnostic, not dynamic
+  register, including initialization. They do not count dynamic
   spill counts. Rerun objdump on the deployed compiler. Measure costs
   before attributing a stall to a port or an instruction transition.
 * Full L1 training retains the original AVX2 binary. No softmax, SiLU or
@@ -371,6 +371,10 @@ build in the shipped toolkit.
   Evaluate those separately across logit ranges, extreme tails, loss,
   clipping and calibration. A local error bound on exp alone cannot
   certify unchanged attention order.
+
+### Build integration and byte parity
+
+After measurement the native source moved without edits to `runtime/c/bcir_intel_q15.c`. BCIR #903 at d713f726 builds a hosted library through the canonical runtime manifest. The ctypes build reads that source and the same unit options. We compiled the measured and integrated versions using GCC 14.2, extracted the shared libraries' executable `.text` sections with objcopy and compared them byte for byte. Both SHA-256 values were `3b8e9be3f22c76526d480c121c702c2e0638699da89af5e7e33af701319d232f`. This checks the code used for the service measurements on this compiler. It does not imply that another compiler emits identical instructions.
 
 ## 7. What to optimize next
 

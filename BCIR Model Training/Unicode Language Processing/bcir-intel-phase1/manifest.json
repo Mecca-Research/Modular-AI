@@ -4,10 +4,10 @@
     "ENGINEERING.md": "a0cc8d971f1671b69c7b0c72ab016ba5a3f5f4b29d9510d1881eaf58fca96d32",
     "PROTOCOL.md": "c572df330d5ba0ac99d801073c2c6ad88d85657de8cab7c873700440c780cb03",
     "README.md": "df339d642d9cc6eef293785808060132807ee3db9f68f2e56d300df14cb44cce",
-    "REPRODUCE.md": "0bf1348165ced62d5365215724b080abd136f410c808d45d9bff889932ea05f2",
-    "TECHNICAL_REPORT.md": "9a85a5c65a8bf8d8f9ae9fcf93a0bcf814fdd9491db91e0b45100993da6aa00d",
+    "REPRODUCE.md": "c9a41cba1dbd3f455c20385a8e93d840dfe44130b0288ab7170680547656ddc1",
+    "TECHNICAL_REPORT.md": "402692319de78f202f546a725556e9a1531cac4bacadcf8f66c1356b769ffee9",
     "attribution.py": "7717558c3a9e1b8047d2c4bc54af4de21c11b803af4c17f214d961ca134ba93c",
-    "check.py": "3d130d3da7a0ce09970cfbaf8967b5b2db03d843d2df73a338626ad97454c65f",
+    "check.py": "6bff4faba0ce36721fb5e821e36dcbad9b4726b23e53006dec50c61a92ce9dce",
     "evaluate.py": "509cb709929a54f8da23c6c95fe61eb85f7cbc1a027fb8f8a56997bc6f306e52",
     "evaluation/calibration.json": "80a2152f42f086af28dcb755f35320e5ac2711e6c84af94c74c34914f61f393a",
     "evaluation/diagnostics.csv": "b963944200c1a991749c881e0aa8c8df716c73209414f2b7080c52e52d0354db",
@@ -86,7 +86,7 @@
     "training/WG11_unscaled-303-reload.json": "fb781ad09d95728c678831f527e85fe1b2b6fd027736ef30a032690113a71fd8",
     "training/WG11_unscaled-tuning.json": "f55ffa14e6513b4c85ea6ce448ac3dd551f9b633207dbb03646cf9d4e508969c",
     "unroll.json": "8a4ad8dede79cd1c39440d8d675e37cc65341d2770c08a14cbd4ccc346bc986e",
-    "unroll.py": "05fe94245e3974b0fdb4aa16022ea2e39e6c292487e8b637183fc684de3600ae",
+    "unroll.py": "f1a73f61ca81c133da2a8f12c5d53268118f62a3b2c99236da2b2f7c0ef3fa28",
     "viewer.html": "da252e2f7d41485052ca9da1a31ef8ccf4115a630813e00a9a7afd2771322a16",
     "weights.json": "d742c0359f70b26c29ab8485758eb5eb1a512ed64545a69114489f6f3d20ebb0"
   },
@@ -95,8 +95,10 @@
     "database/tools/intel_driver/__init__.py": "2ba7c2dff2ee6d9a92552be6a03ffa27725cef1318c1260dee501c9402b7a4bf",
     "database/tools/intel_driver/evidence.py": "93d55854909d2b99e798c9f79a7e662f4c6496a6b0335a97c25c5ce3bfb983fa",
     "database/tools/intel_driver/placement.py": "19fce173852f1dd3da5752bbf3875aa1c368b1af6d30d72d4e1da7b0a5393ecb",
-    "database/tools/intel_driver/q15.c": "c0bbdbf04b244930ebf4d7ace587ea54e30d3d12546e92eeab3a7ad154309bf0",
     "database/tools/intel_driver/reader.py": "810bf59829fae31a84aa44b72ccb1a4c6dede89bac94abf6cc99f7b6c1090f4b",
-    "database/tools/intel_driver/scan.py": "f3f1dead22c373964437d3b9a335549525e0659668f93c73e4c3c18a66c30816"
+    "database/tools/intel_driver/scan.py": "135066bdc4c0f8bfba4955f9c60b3cc1328c57391279e0deef5b13eecfebf95e",
+    "runtime/c/MEMORY_CLASSIFICATION.txt": "202fe9efdbb666d60aa810714677c42099740379cc8d668b12dfb3c8621d913f",
+    "runtime/c/bcir_intel_q15.c": "c0bbdbf04b244930ebf4d7ace587ea54e30d3d12546e92eeab3a7ad154309bf0",
+    "runtime/manifest.json": "4b536b64a8b341cbfecab6b64bea4c0b42a369825d1b4f6640ba72b9cee2cada"
   }
 }

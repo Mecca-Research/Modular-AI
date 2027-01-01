@@ -19,7 +19,8 @@ from probes import assembly
 def build(folder):
     from intel_driver import scan
 
-    original = Path(scan.__file__).with_name("q15.c").read_text()
+    (source,), _ = scan.runtime_unit()
+    original = source.read_text()
     loop = "    for (unsigned j = 0; j < 2*D; j += 16) {"
     c.require(original.count(loop) == 2, "unrecognized AVX2 or VL loop")
     libs, code = {}, {}
