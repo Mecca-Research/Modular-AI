@@ -74,7 +74,7 @@ def weights(state):
     return h.hexdigest()
 
 
-def run(l1, work, seeds, peaks=False):
+def run(l1, work, seeds, peaks=False, contrast=False):
     import numpy as np
     import stage1_bcir_vs_jax_train as tr
 
@@ -159,6 +159,66 @@ def run(l1, work, seeds, peaks=False):
         top = sorted(energy, key=energy.get, reverse=True)[:5]
         return dict(squared_by_layer=by_layer, top5={k: energy[k] for k in top}, wedge_rms=wedge)
 
+    def prefix_contrast(m, tag, x, y, history, losses, gn):
+        step = 17
+        require(losses == history["loss"][:16] and gn == history["norm"][:16], "restart mismatch")
+        duplicate = (x[:, 0] == x[:, 1]).reshape(240, 8)
+        events = {
+            str(i + 1): row.nonzero()[0].tolist() for i, row in enumerate(duplicate) if row.any()
+        }
+        before = x[128:136]
+        labels = y[128:136]
+        variant = before.copy()
+        hits = events.get("17", [])
+        require(len(hits) <= 1, "multiple simultaneous repeated prefixes")
+        i = hits[0] if hits else 0
+        seq = before[i]
+        variant[i, 0] = next(t for t in seq if t != seq[1]) if hits else seq[1]
+        require(np.count_nonzero(variant != before) == 1, "single-token contrast")
+
+        def probe(batch):
+            state = hashlib.sha256(m.weights_view().tobytes()).hexdigest()
+            ce = m.loss_backward(batch, labels)
+            buf = np.ctypeslib.as_array(read.phase2_gradient(m.ptr), shape=(m.n_params,))
+            signal = np.ctypeslib.as_array(read.phase2_wedge_input(m.ptr, 0), shape=(8, 256, 256))
+            energy = np.sum(np.square(buf, dtype=np.float64))
+            z = fields(m, buf)["L0.wedge_z"]
+            return dict(
+                duplicate=bool(batch[i, 0] == batch[i, 1]),
+                loss=ce,
+                norm=float(np.sqrt(energy)),
+                weights=state,
+                gradient=hashlib.sha256(buf.tobytes()).hexdigest(),
+                wedge_rms=float(np.sqrt(np.mean(np.square(signal[i, 1], dtype=np.float64)))),
+                z_share=float(np.sum(np.square(z, dtype=np.float64)) / energy),
+            )
+
+        baseline = probe(before)
+        changed = probe(variant)
+        repeat = probe(before)
+        require(
+            baseline == repeat
+            and changed["weights"] == baseline["weights"]
+            and baseline["loss"] == history["loss"][step - 1]
+            and np.isclose(baseline["norm"], history["norm"][step - 1], rtol=1e-10, atol=0),
+            "contrast state drift",
+        )
+        dest = ROOT / "prefix"
+        dest.mkdir(exist_ok=True)
+        prev.write(
+            dest / (tag + ".json"),
+            dict(
+                step=step,
+                slot=i,
+                events=events,
+                source=history["windows"],
+                baseline=baseline,
+                changed=changed,
+                repeat=repeat,
+            ),
+        )
+        print(tag, baseline["norm"], changed["norm"], flush=True)
+
     with placement._mask(pairs[1]):
         for seed in seeds:
             with make(seed, "norm") as model:
@@ -213,6 +273,11 @@ def run(l1, work, seeds, peaks=False):
                     require(threads == [[cpu] for cpu in sorted(pairs[1])], "unexpected pool")
                     print(tag, "start", threads, flush=True)
                     for step, lr in enumerate(rates, 1):
+                        if contrast and step == 17:
+                            prefix_contrast(
+                                m, tag, x, y, prev.read(out / (tag + ".json")), losses, gn
+                            )
+                            break
                         start = time.perf_counter_ns()
                         loss = m.loss_backward(
                             x[(step - 1) * 8 : step * 8], y[(step - 1) * 8 : step * 8]
@@ -238,6 +303,8 @@ def run(l1, work, seeds, peaks=False):
                             print(tag, "120", prefix["dev"]["bpb"], max(gn), flush=True)
                         if peaks and step == max(watch):
                             break
+                    if contrast:
+                        continue
                     if peaks:
                         require(
                             losses == original["loss"][:step] and gn == original["norm"][:step],
@@ -288,6 +355,8 @@ if __name__ == "__main__":
     ap.add_argument("l1", type=Path)
     ap.add_argument("work", type=Path)
     ap.add_argument("seeds", nargs="*", type=int)
-    ap.add_argument("--peaks", action="store_true")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--peaks", action="store_true")
+    modes.add_argument("--contrast", action="store_true")
     args = ap.parse_args()
-    run(args.l1, args.work, args.seeds or prev.SEEDS, args.peaks)
+    run(args.l1, args.work, args.seeds or prev.SEEDS, args.peaks, args.contrast)
