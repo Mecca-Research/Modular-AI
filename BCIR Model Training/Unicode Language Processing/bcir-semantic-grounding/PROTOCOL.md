@@ -109,3 +109,8 @@ Use the first update completing each block (334, 507, 600, 640).
 The two boundary batches contain 32 and 16 examples of the next course.
 This correction changes neither exposure nor the planned comparisons.
 Restart all fits and verify the first balanced state against the partial run.
+
+The first development audit stopped before inference because the frozen
+scalar helper always logs a field named `test`. Its adapter now passes
+only the selected split, restores its name and checks all token digests
+against the prior split audit. Repeat the six fits to verify state parity.

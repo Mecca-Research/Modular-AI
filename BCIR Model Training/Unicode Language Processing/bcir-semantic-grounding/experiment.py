@@ -76,7 +76,17 @@ def inference(catalog, output, sealed):
     ledger = c.read(s.FITS / "fits.json")
     c.require(ledger["freeze"] == s.sha(s.LOCK), "fit drift")
     items = items_for(split, sealed)
-    scalar = audit.check_panels({split: items}, rp, rows, lock)
+    # The frozen audit prints the size of the "test" entry unconditionally.
+    # Give it only the selected rows, then restore the real split name.
+    checked = audit.check_panels({"test": items}, rp, rows, lock)
+    scalar = {k: {split: v["test"]} for k, v in checked.items()}
+    original = c.read(s.ROOT / "audit.json")["scalar"]
+    for key in c.SCRIPTS:
+        for field in ("items", "bytes", "ids", "digest"):
+            c.require(
+                scalar[key][split][field] == original[key][split][field],
+                "split audit drift",
+            )
     result = {}
     timing = {}
     start = clock()
