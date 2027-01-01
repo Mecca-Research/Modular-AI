@@ -1,0 +1,47 @@
+{
+  "study": "bcir-haswell-v4-vs-intel-stacks-study",
+  "date": "2027-01-01",
+  "count": 8,
+  "checkpoints": [
+    {
+      "relpath": "l1/L1_BCIR_v4_B0_GQA_st120_s101.amixckpt",
+      "bytes": 25802104,
+      "sha256": "5a982c3300895abfaa388dc6673d6baec40e6aae43ba06cec6c29fe702d51a07"
+    },
+    {
+      "relpath": "l1/L1_BCIR_v4_MWMG_Hybrid_st120_s101.amixckpt",
+      "bytes": 25765128,
+      "sha256": "e2b642cb0c10ca9fd20f84cde118c4073fffe271761a96d1a260effdb6fabddf"
+    },
+    {
+      "relpath": "l1/L1_BCIR_v4_Triad_GW_UniSLM_st120_s101.amixckpt",
+      "bytes": 25919448,
+      "sha256": "21f03ef89680788dcfedeca05ffa8615c17eb7249a9f82e0f80a3da0fd0d7a5d"
+    },
+    {
+      "relpath": "l1/L1_BCIR_v4_WG11_gNorm_t1_st120_s101.amixckpt",
+      "bytes": 25765240,
+      "sha256": "167c770d9926b60fd701b38491a71ea755f01be56bc3d881ac6270ad06dcbfbc"
+    },
+    {
+      "relpath": "r0/R0_BCIR_v4_MWMG_Hybrid_cos_st900_s202.amixckpt",
+      "bytes": 3222232,
+      "sha256": "1f96dd30171ec4193fc28e51f30cb318bd2eb26ab3434772cbca5f7e823a62e5"
+    },
+    {
+      "relpath": "r0/R0_BCIR_v4_WG11_gNorm_t1_wsd_st2600_s101.amixckpt",
+      "bytes": 3203960,
+      "sha256": "c705353bf4f63d79208267e57556f931a7f763688b5468f1713d79a686bb6ad3"
+    },
+    {
+      "relpath": "r0/R0_BCIR_v4_WG11_gNorm_t1_wsd_st2600_s202.amixckpt",
+      "bytes": 3203960,
+      "sha256": "5040e2a20597e075580d90fc9f14ae70502704bb91bfab9fa7965e33e91395f6"
+    },
+    {
+      "relpath": "r0/R0_BCIR_v4_WG11_gNorm_t1_wsd_st2600_s303.amixckpt",
+      "bytes": 3203960,
+      "sha256": "82fc81d7e83cf828a641fc833e46e8bc5a963538e15cb10a9efbbbec102885f0"
+    }
+  ]
+}
