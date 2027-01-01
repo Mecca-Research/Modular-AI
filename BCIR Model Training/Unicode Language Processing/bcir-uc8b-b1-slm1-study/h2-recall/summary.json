@@ -1,0 +1,384 @@
+{
+  "B1": {
+    "collapsed_seeds": [
+      202
+    ],
+    "compression_with_history": 1.0,
+    "macro_sd": 0.136588996795132,
+    "mean": {
+      "kv_4pair": 0.1875,
+      "kv_single": 0.3715277777777778,
+      "macro": 0.2309027777777778,
+      "mqar_8": 0.08680555555555555,
+      "value_swap": 0.2777777777777778
+    },
+    "mixer_compression": 1.0,
+    "runs": [
+      {
+        "active_params": 731456,
+        "distinct_predictions": 8,
+        "ff": 224,
+        "history_4k": 36864,
+        "kv_4pair": 0.2708333333333333,
+        "kv_single": 0.4791666666666667,
+        "macro": 0.2936197916666667,
+        "mixer_state_4k": 12582912,
+        "mixers": "QQQQQQQQQQQQ",
+        "mqar_8": 0.09114583333333333,
+        "params": 731456,
+        "seed": 101,
+        "value_swap": 0.3333333333333333
+      },
+      {
+        "active_params": 731456,
+        "distinct_predictions": 1,
+        "ff": 224,
+        "history_4k": 36864,
+        "kv_4pair": 0.09375,
+        "kv_single": 0.08333333333333333,
+        "macro": 0.07421875,
+        "mixer_state_4k": 12582912,
+        "mixers": "QQQQQQQQQQQQ",
+        "mqar_8": 0.046875,
+        "params": 731456,
+        "seed": 202,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 731456,
+        "distinct_predictions": 10,
+        "ff": 224,
+        "history_4k": 36864,
+        "kv_4pair": 0.19791666666666666,
+        "kv_single": 0.5520833333333334,
+        "macro": 0.3248697916666667,
+        "mixer_state_4k": 12582912,
+        "mixers": "QQQQQQQQQQQQ",
+        "mqar_8": 0.12239583333333333,
+        "params": 731456,
+        "seed": 303,
+        "value_swap": 0.4270833333333333
+      }
+    ],
+    "screen": false
+  },
+  "B1-ref": {
+    "collapsed_seeds": [],
+    "compression_with_history": 1.0,
+    "macro_sd": 0.00568808264847274,
+    "mean": {
+      "kv_4pair": 0.2951388888888889,
+      "kv_single": 1,
+      "macro": 0.6176215277777778,
+      "mqar_8": 0.18229166666666666,
+      "value_swap": 0.9930555555555556
+    },
+    "mixer_compression": 1.0,
+    "runs": [
+      {
+        "active_params": 763264,
+        "distinct_predictions": 16,
+        "ff": 304,
+        "history_4k": 36864,
+        "kv_4pair": 0.3125,
+        "kv_single": 1,
+        "macro": 0.6223958333333334,
+        "mixer_state_4k": 8388608,
+        "mixers": "QQQQ",
+        "mqar_8": 0.1875,
+        "params": 763264,
+        "seed": 101,
+        "value_swap": 0.9895833333333334
+      },
+      {
+        "active_params": 763264,
+        "distinct_predictions": 16,
+        "ff": 304,
+        "history_4k": 36864,
+        "kv_4pair": 0.2916666666666667,
+        "kv_single": 1,
+        "macro": 0.619140625,
+        "mixer_state_4k": 8388608,
+        "mixers": "QQQQ",
+        "mqar_8": 0.18489583333333334,
+        "params": 763264,
+        "seed": 202,
+        "value_swap": 1
+      },
+      {
+        "active_params": 763264,
+        "distinct_predictions": 16,
+        "ff": 304,
+        "history_4k": 36864,
+        "kv_4pair": 0.28125,
+        "kv_single": 1,
+        "macro": 0.611328125,
+        "mixer_state_4k": 8388608,
+        "mixers": "QQQQ",
+        "mqar_8": 0.17447916666666666,
+        "params": 763264,
+        "seed": 303,
+        "value_swap": 0.9895833333333334
+      }
+    ],
+    "screen": false
+  },
+  "D1M": {
+    "collapsed_seeds": [
+      101
+    ],
+    "compression_with_history": 3.8975332068311195,
+    "macro_sd": 0.011880395566988718,
+    "mean": {
+      "kv_4pair": 0.08680555555555555,
+      "kv_single": 0.0763888888888889,
+      "macro": 0.07552083333333333,
+      "mqar_8": 0.06944444444444445,
+      "value_swap": 0.06944444444444445
+    },
+    "mixer_compression": 3.930902111324376,
+    "runs": [
+      {
+        "active_params": 734576,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.052083333333333336,
+        "macro": 0.06770833333333333,
+        "mixer_state_4k": 3201024,
+        "mixers": "DMDMDMDMDMDM",
+        "mqar_8": 0.08333333333333333,
+        "params": 734576,
+        "seed": 101,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 734576,
+        "distinct_predictions": 2,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.09375,
+        "kv_single": 0.07291666666666667,
+        "macro": 0.06966145833333333,
+        "mixer_state_4k": 3201024,
+        "mixers": "DMDMDMDMDMDM",
+        "mqar_8": 0.049479166666666664,
+        "params": 734576,
+        "seed": 202,
+        "value_swap": 0.0625
+      },
+      {
+        "active_params": 734576,
+        "distinct_predictions": 2,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.10416666666666667,
+        "kv_single": 0.10416666666666667,
+        "macro": 0.08919270833333334,
+        "mixer_state_4k": 3201024,
+        "mixers": "DMDMDMDMDMDM",
+        "mqar_8": 0.07552083333333333,
+        "params": 734576,
+        "seed": 303,
+        "value_swap": 0.07291666666666667
+      }
+    ],
+    "screen": false
+  },
+  "D2M": {
+    "collapsed_seeds": [
+      101,
+      202,
+      303
+    ],
+    "compression_with_history": 5.716141001855288,
+    "macro_sd": 0.006838520510672192,
+    "mean": {
+      "kv_4pair": 0.07291666666666667,
+      "kv_single": 0.06597222222222222,
+      "macro": 0.06749131944444445,
+      "mqar_8": 0.06857638888888888,
+      "value_swap": 0.0625
+    },
+    "mixer_compression": 5.796226415094339,
+    "runs": [
+      {
+        "active_params": 739576,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.052083333333333336,
+        "macro": 0.06770833333333333,
+        "mixer_state_4k": 2170880,
+        "mixers": "DDMDDMDDMDDM",
+        "mqar_8": 0.08333333333333333,
+        "params": 739576,
+        "seed": 101,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 739576,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.09375,
+        "kv_single": 0.08333333333333333,
+        "macro": 0.07421875,
+        "mixer_state_4k": 2170880,
+        "mixers": "DDMDDMDDMDDM",
+        "mqar_8": 0.046875,
+        "params": 739576,
+        "seed": 202,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 739576,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.0625,
+        "macro": 0.060546875,
+        "mixer_state_4k": 2170880,
+        "mixers": "DDMDDMDDMDDM",
+        "mqar_8": 0.07552083333333333,
+        "params": 739576,
+        "seed": 303,
+        "value_swap": 0.041666666666666664
+      }
+    ],
+    "screen": false
+  },
+  "D3M": {
+    "collapsed_seeds": [
+      101,
+      202,
+      303
+    ],
+    "compression_with_history": 7.455535390199637,
+    "macro_sd": 0.006838520510672192,
+    "mean": {
+      "kv_4pair": 0.07291666666666667,
+      "kv_single": 0.06597222222222222,
+      "macro": 0.06749131944444445,
+      "mqar_8": 0.06857638888888888,
+      "value_swap": 0.0625
+    },
+    "mixer_compression": 7.599257884972171,
+    "runs": [
+      {
+        "active_params": 742076,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.052083333333333336,
+        "macro": 0.06770833333333333,
+        "mixer_state_4k": 1655808,
+        "mixers": "DDDMDDDMDDDM",
+        "mqar_8": 0.08333333333333333,
+        "params": 742076,
+        "seed": 101,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 742076,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.09375,
+        "kv_single": 0.08333333333333333,
+        "macro": 0.07421875,
+        "mixer_state_4k": 1655808,
+        "mixers": "DDDMDDDMDDDM",
+        "mqar_8": 0.046875,
+        "params": 742076,
+        "seed": 202,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 742076,
+        "distinct_predictions": 1,
+        "ff": 208,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.0625,
+        "macro": 0.060546875,
+        "mixer_state_4k": 1655808,
+        "mixers": "DDDMDDDMDDDM",
+        "mqar_8": 0.07552083333333333,
+        "params": 742076,
+        "seed": 303,
+        "value_swap": 0.041666666666666664
+      }
+    ],
+    "screen": false
+  },
+  "H1-ref": {
+    "collapsed_seeds": [
+      101,
+      202,
+      303
+    ],
+    "compression_with_history": 7.3859964093357275,
+    "macro_sd": 0.004798902861869785,
+    "mean": {
+      "kv_4pair": 0.052083333333333336,
+      "kv_single": 0.06944444444444445,
+      "macro": 0.06228298611111111,
+      "mqar_8": 0.07899305555555555,
+      "value_swap": 0.04861111111111111
+    },
+    "mixer_compression": 7.599257884972171,
+    "runs": [
+      {
+        "active_params": 751488,
+        "distinct_predictions": 1,
+        "ff": 256,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.052083333333333336,
+        "macro": 0.06770833333333333,
+        "mixer_state_4k": 1103872,
+        "mixers": "DDDM",
+        "mqar_8": 0.08333333333333333,
+        "params": 751488,
+        "seed": 101,
+        "value_swap": 0.07291666666666667
+      },
+      {
+        "active_params": 751488,
+        "distinct_predictions": 1,
+        "ff": 256,
+        "history_4k": 36864,
+        "kv_4pair": 0.03125,
+        "kv_single": 0.09375,
+        "macro": 0.05859375,
+        "mixer_state_4k": 1103872,
+        "mixers": "DDDM",
+        "mqar_8": 0.078125,
+        "params": 751488,
+        "seed": 202,
+        "value_swap": 0.03125
+      },
+      {
+        "active_params": 751488,
+        "distinct_predictions": 1,
+        "ff": 256,
+        "history_4k": 36864,
+        "kv_4pair": 0.0625,
+        "kv_single": 0.0625,
+        "macro": 0.060546875,
+        "mixer_state_4k": 1103872,
+        "mixers": "DDDM",
+        "mqar_8": 0.07552083333333333,
+        "params": 751488,
+        "seed": 303,
+        "value_swap": 0.041666666666666664
+      }
+    ],
+    "screen": false
+  }
+}

@@ -1,0 +1,752 @@
+[
+  {
+    "citation": null,
+    "envelope_sha256": "92ae4986255e72af98d6dcf70711fbf01b1d37592166665b72a66533a3e77f99",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "bd61c2759cc68e60b6bd72b240fa307fee85aed9f5d26c2e850ef3a296fd2643",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "fa0568d1a0386d383f14af9c313c2af3d2b515a64076a4154aba427a09638d18",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "099cc0d0c1e6afca34b2a57ce33c451d821f56d7fc01d95ccb17784d2abdb194",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "471ae15b457dc92fd76b0412792a2a9055ce073a408f2958c1f70e7f953e9e24",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "2d080930196ac280033305f2bf4a5d3f3660af3410c7e80d7d67d944752d2f4e",
+    "epoch": 1,
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9889cb6dcddf48a2d072f117435407b009f4930b35c153ad05ca2d8fedc8e8fb",
+    "epoch": 1,
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "32fdb83fc1839d7cc45ff291567c6b18a3c6244920ad149f0eb26e1a3098c56f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "32fdb83fc1839d7cc45ff291567c6b18a3c6244920ad149f0eb26e1a3098c56f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "32fdb83fc1839d7cc45ff291567c6b18a3c6244920ad149f0eb26e1a3098c56f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "00fbf05e6914879052c839114a9ce0b6f1307d465a1e46f64d227206171fccde",
+    "epoch": 1,
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "d3b0339d69f00bdc2a274a6e3e3fd28431682b675819856d0fd281f61bfd2928",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "be21e94b0bef8e218fc723b17682d7abe295b24d715f6d7c0d286fa583918b3f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "963d25b85a15e7dc429941709ba9ed6853b09871ff528bc1b8e764d232d3b91e",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e00bb20df410e0d81d813d963c83edc2ce4f712fa9713d56ef9a5cc390e75086",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Київський літак",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3fd985e03cafc9680bcf19a7a920b0ccd8387f1f3a0cbd7485f6817fa630889e",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "fb65b30a3b192d0ad948acf8100977e4664b9dd87f924fcd960c30a2ce2b20dd",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "8cf1080e81598ae2055aeb482a301b5f6c00eeaac63daca24865d9c6535a7ce0",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9d94aa770561e35f86ea49927157ca7e8d70de1d5024ae9cce39b64000e996ac",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "ca709bed8df59565b94800d7f3cd7a3fdb2ef85f167023d4529b7fc1421385ea",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "d551c97c988c4c7468190e9f5a0afd23382362c3e3f47551165b472d17a54634",
+    "epoch": 1,
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e9844baa76d7eada807310d48f97db3db7b876788c20fb4c5cd2d1a4ca4d282d",
+    "epoch": 1,
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "21f85e63cfa6433a2702fb8802f6d74d9844b824b703b6f3bd24dc3fc351e920",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "21f85e63cfa6433a2702fb8802f6d74d9844b824b703b6f3bd24dc3fc351e920",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "21f85e63cfa6433a2702fb8802f6d74d9844b824b703b6f3bd24dc3fc351e920",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "087f782bf34b9b9a3b06cf7f40fdab046ab81eae1d5b3b9a684e5fe9e183a876",
+    "epoch": 1,
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "04881e2606ca3a0d97b8d09340fccf9f628aec02bef83ba0530596149d104093",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "82cd1c424fc5c766cec8f157366fbccf9b0431166f42cca64a78779d963845dd",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9ce3355fae7a30ffe746ae16ab12454e00a5b31610f5f08349cf4fbdf5eecd13",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "28cd3a95da527a8c337a39f7a6ee5831f07067854a5303da41ad30b70a74ee52",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "Київський літак",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "2102ad15e0e3a453c99da90a4b235b77f3567cb7b47ea7cbbba8c543f19f0610",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "911e80680ddafd22c4456e53ea006e25777e7dfe1142a47030b155d7cce90ca8",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "0839fbc8a329182f9bea1d9094024cee225e852594ff651906d58c698018c9b7",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "8db24aafeaee68849d5a033e8d398f6629f33c741f0a2307ac4fcc56ac6684f0",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e33342743db500e59b2cab86c69c4f8121a8fd85021df612add0dffd75c7739c",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "524385feb0985d90d9d011e318e3baf94302da4683266875523d1c98a70d9523",
+    "epoch": 2,
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "79f73074d72f8e2a9084fdb52516dd3d647ee45f9d3b1d41aa0b9bb876493621",
+    "epoch": 2,
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c2de029a0ae3143badbc3e5b815ce7495badd02e722ef408ec9cca8f83a5b429",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c2de029a0ae3143badbc3e5b815ce7495badd02e722ef408ec9cca8f83a5b429",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c2de029a0ae3143badbc3e5b815ce7495badd02e722ef408ec9cca8f83a5b429",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5613273f6e8a4d98cd1c3223ea169594cb8351e619e1cdfc48412f64f71cd86a",
+    "epoch": 2,
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "256c61479ec88a0a18cee33d5550266735c9f756c5beeebd85d5387fd270acd2",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "46db1ae0ea54f31622ded53af73701a3a77619d6ee2adcf84021bf53248b9df0",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "d058d3158dd73dce46ec9c07ac4962c294f8dd648068acc8f2639b284dbcc649",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c6a08c3aa5d702af03fdbe96e22156867de7f392a6e416ba424484700168a84b",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Київський літак",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c04e6a7ca5007b3ba783c6904dfce91683c8a7e3c1235d41bf9020c28dcbe0ec",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "73920877068bc26e551c11f3ed59a743bf15b545668cd55fe1bd65d661baa4f2",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3631dd2a66a728d39bbd07ecb0d2a7cdd842626be15707ad58feacd38b183fd8",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "86b7213ef08140f84d28755bc2316417d43df61458204f596fd4ec1ab7ba71f6",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "ece3b33996fb9c653ef62f5f1c12cf12a2839c8aace8af983a34fa6f178a6bf1",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "1a9b6b71d423058bce6dcdefa34d052e69b001b6c4a0d04e5ef35760c423350d",
+    "epoch": 2,
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c13a6ae129217f89483c9f16db0810d302bb132984ad9d3b591043091d393b4c",
+    "epoch": 2,
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f27a1df87b4a8225d35c0be7d7788c7a379848d1a64f88a78e385ee4c4b1c6d6",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f27a1df87b4a8225d35c0be7d7788c7a379848d1a64f88a78e385ee4c4b1c6d6",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f27a1df87b4a8225d35c0be7d7788c7a379848d1a64f88a78e385ee4c4b1c6d6",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "194e44e24f6cc4743ac8cfd4a22fe74979f7f80e71da807a8e29c8eff0686543",
+    "epoch": 2,
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "86552cc2d2d6ae75957a54e3575f1b60e5bb44025ccad0c80d544ce58c749d39",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "fabaaf332e616faa73b6e65db26ba2700c0cc0159a102d769d2dff3934a9adae",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "6915a18cd945798a3f9d6e4d5b1b939d90f5528d6eb6c5decae8caac5081a71a",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "aa5e8b8a8d62b7ffcb22fe43fc3c070a5ca0350f63f89d646f44b67186991778",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "Київський літак",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "65388c9c1c8701ba15693607ee330a64266572dc2a9356e5b78d58ebe307acb8",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Библиотека Орёл открывается?",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "ae10ab0dca809a60d68b8d7dbaa17ec7bc8af350c2270506c05530d0acaf728b",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Паром Волна отправляется?",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a5bad99818aece41f4325dab4ad87bef0eadc8ef20963e6d515fef8e520166bd",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Київський потяг прибуває?",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "50d314f0f3f426299c5cf27ea412d855d7fb0ca5ce3b99cde2866a34c697ed84",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Вартість квитка?",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e2901c8183802d0940e54a05625ed1e0bcc781c30e2263355f761b4e10ed549c",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Экспресс Ветер",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "4d5845ad074fb8b300e38ffa67d9d40c1911849e4ed5175e8767205208058cf3",
+    "epoch": 3,
+    "qualifier": "северный",
+    "question": "Экспресс Ветер",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e247c48b61f093012b7742cebe49dd4d7d321a63be9bc9c490e9bbc8ad268bf7",
+    "epoch": 3,
+    "qualifier": "южный",
+    "question": "Экспресс Ветер",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "54c81f245a3e6cf3436d6f540cd484b466078892092a1ecab37142899241269f",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Бюро Парк Мира",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "54c81f245a3e6cf3436d6f540cd484b466078892092a1ecab37142899241269f",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Бюро \"Парк Мира\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "54c81f245a3e6cf3436d6f540cd484b466078892092a1ecab37142899241269f",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Бюро \"Мира Парк\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "360197e232f7131f4da7718d6b1f48b21bb5a37e89cea20412f96780ad6fff20",
+    "epoch": 3,
+    "qualifier": "западный",
+    "question": "Экспресс Ветер",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3fc88bac1f6340d1fed1a2319c0bd2ace9e808bbc88570b12d94bbea06297cc9",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Паром Вoлна",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "788393c49e2fb066e9c8690b60db099192c8a9dd173e4332d282eaa76ed929a5",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Библиотека Οрёл",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "efb356ea3f8e82bf361e7c73a5428ef8f54f1910e08c59f67d23092c21d7bf9f",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Паром Волна не отправляется",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "def6dc483c7853d0179e387689e279ff24bed24835433112764d09286b3b10b4",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "Київський літак",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "break_pins": "6e8dea117e859703a69791b28e6f46f3c1f6b84a2f30fd0e6b715eb88cd79b97",
+  "generation": "e6f863f6a208ef3c6007ffa3f4ef784ff11d874f2eec05847300127a137114ea",
+  "image_sha256": "05065bf4c043cfe82a45e1190215e118a02054a32dbfd924bdbdacee23447562",
+  "library_sha256": "4ec9864405ab2fe8c1cc9c332fdee02bd410f9d7e4395e2cfeacbf52581e36c6",
+  "native_cfront": {
+    "driver_sha256": "64e45d551d32eb95cfc8c3627776dd9fdc08f6da7af2ec5536cbea4103565529",
+    "emitted_sha256": "f775fccfdbab44259e55c162636c937a9cc742275ccf48f959ed347de93d7b99",
+    "input_sha256": "5b9d3782d69fbf651d1026f59dd49e5b224f43373a07589d25a05c3361e5a00b",
+    "test_points": 1114112,
+    "verified_units": {
+      "bcir_uc_bpe.c": "952dcd14c74799a052ef3ac7662fcfdc435843e94cf5bf8848a32b1e12a8ecae",
+      "bcir_uc_catalog.c": "c4f74ede15db92402779118584ddc6560718374815873885c62a12954d10c245",
+      "bcir_uc_idna.c": "c8343c31221f796bcb3463b668b6b82a37c79ef235e56ccff1a8858e4d8ae220",
+      "bcir_uc_segment.c": "e1ad6f61bfc44f3aab7ff7b72224ad9dedfc031682c4bf27eaeae50124c7c1fb",
+      "bcir_uc_source.c": "25085e74d51a3e8de3cf0638f6c1328706f7d7914ed894803c99fcf89cd2741b",
+      "bcir_unicode.c": "8625d4174b68fc8ac2f97220aef62fdd277f6dc7a69929364b1badbb4e379d86"
+    }
+  },
+  "opt": "O3",
+  "plans": {
+    "uc_mix": {
+      "R12_lowering_contract": "skip",
+      "R13_provenance_digest": "f8454365b725c8dd",
+      "R17_accuracy": "exact (integer / Q-fixed, 0 ULP)",
+      "R18_callgraph_integrity": "clean",
+      "R1_R9_module_plan": "clean",
+      "claims": 6,
+      "effect_reads": "-",
+      "effect_writes": "-",
+      "function": "uc_mix",
+      "link_flags": "-",
+      "plan_score": "102",
+      "target": "x86-64-avx512"
+    },
+    "uc_page": {
+      "R12_lowering_contract": "skip",
+      "R13_provenance_digest": "e0492bda75c42299",
+      "R17_accuracy": "exact (integer / Q-fixed, 0 ULP)",
+      "R18_callgraph_integrity": "clean",
+      "R1_R9_module_plan": "clean",
+      "claims": 2,
+      "effect_reads": "-",
+      "effect_writes": "-",
+      "function": "uc_page",
+      "link_flags": "-",
+      "plan_score": "34",
+      "target": "x86-64-avx512"
+    }
+  },
+  "records_sha256": "c0b97f52df8ee0b0a80d7d700c3a22b97097eaff80ba9d0d98a6ea924db2f224",
+  "schema": {
+    "digest": "e5760531359926c15a797ccdc636ba0ac48eb5a56cad7cd0d9b742161c33941e",
+    "status": "compiled",
+    "types": 46
+  },
+  "shift": 6,
+  "words": 1854304
+}

@@ -1,0 +1,31 @@
+coding/** -text
+warehouse/v1/*.zip binary
+ci/** text eol=lf
+.github/** text eol=lf
+
+# Unicode 17 ships trailing spaces in two header comments. Preserve its pinned SHA-256.
+coding/formats/unicode/ucd/aliases/17.0.0/PropertyValueAliases.txt whitespace=-blank-at-eol
+
+# The pinned Unicode 17 SpecialCasing file ends with one blank line after "# EOF".
+coding/formats/unicode/ucd/case/17.0.0/SpecialCasing.txt whitespace=-blank-at-eof
+
+# The upstream exclusion list includes a trailing space in a comment.
+coding/formats/unicode/ucd/normalization/17.0.0/CompositionExclusions.txt whitespace=-blank-at-eol
+
+# Preserve upstream whitespace in the Unicode 17 security data and its display comments.
+coding/formats/unicode/security/17.0.0/confusables-00[01].txt whitespace=-blank-at-eol,-blank-at-eof
+coding/formats/unicode/security/17.0.0/confusablesSummary-001.txt whitespace=-blank-at-eof
+coding/formats/unicode/security/17.0.0/intentional.txt whitespace=-blank-at-eof
+
+# Unicode 17 IDNA: preserve the final blank line and trailing spaces in upstream comments.
+coding/formats/unicode/idna/17.0.0/IdnaMappingTable-001.txt whitespace=-blank-at-eof
+coding/formats/unicode/idna/17.0.0/IdnaTestV2-000.txt whitespace=-blank-at-eol
+
+# Preserve trailing spaces in the upstream Unicode 17 break-test and emoji comments.
+coding/formats/unicode/ucd/segment/17.0.0/*BreakTest.txt whitespace=-blank-at-eol
+coding/formats/unicode/ucd/segment/17.0.0/emoji-data.txt whitespace=-blank-at-eol
+
+# Retain exact Unicode 17 test vectors, including empty reorderings and part boundaries.
+coding/formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-000.txt whitespace=-blank-at-eol
+coding/formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-016.txt whitespace=-blank-at-eof
+coding/formats/unicode/ucd/rtl/17.0.0/BidiTest-000.txt whitespace=-blank-at-eol

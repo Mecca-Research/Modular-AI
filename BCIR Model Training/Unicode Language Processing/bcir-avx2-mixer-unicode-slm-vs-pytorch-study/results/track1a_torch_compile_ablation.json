@@ -1,0 +1,142 @@
+{
+  "geometry": "L1_B8_T256_V4096",
+  "threads": 2,
+  "torch_version": "2.16.0+cpu",
+  "backend": "inductor",
+  "cold_cache": true,
+  "note": "Main Track 1A/1B/1C/2/3 runs used PyTorch 2.16 eager mode (AdamW fused=True, oneAPI MKL GEMM, oneDNN SDPA). This same-session cold-cache ablation measures BCIR AVX2 vs PyTorch Eager vs torch.compile(backend='inductor') on L1 B=8, T=256, V=4096 (2 threads).",
+  "rows": [
+    {
+      "arm": "B0_GQA",
+      "mixers": [
+        "gqa",
+        "gqa",
+        "gqa",
+        "gqa",
+        "gqa",
+        "gqa"
+      ],
+      "bcir_avx2_ms": 994.57,
+      "bcir_f16c_opt_ms": 896.38,
+      "pt_eager_ms": 979.07,
+      "compile_mode": "inductor_full",
+      "full_inductor_mpk_note": null,
+      "pt_compile_cold_warmup_s": 32.24,
+      "pt_compile_ms": 851.24,
+      "pt_compile_iters_ms": [
+        835.2,
+        868.1,
+        850.3,
+        869.4,
+        851.2
+      ],
+      "bcir_tok_s": 2059.2,
+      "bcir_f16c_tok_s": 2284.7,
+      "pt_eager_tok_s": 2091.8,
+      "pt_compile_tok_s": 2405.9,
+      "bcir_vs_eager": 0.98,
+      "bcir_vs_compile": 0.86,
+      "bcir_f16c_vs_compile": 0.95,
+      "break_even_steps_vs_bcir": 225
+    },
+    {
+      "arm": "WG11_WedgeGQA",
+      "mixers": [
+        "wedge",
+        "gqa",
+        "wedge",
+        "gqa",
+        "wedge",
+        "gqa"
+      ],
+      "bcir_avx2_ms": 923.63,
+      "bcir_f16c_opt_ms": 904.21,
+      "pt_eager_ms": 1033.24,
+      "compile_mode": "inductor_full",
+      "full_inductor_mpk_note": null,
+      "pt_compile_cold_warmup_s": 45.53,
+      "pt_compile_ms": 811.14,
+      "pt_compile_iters_ms": [
+        811.1,
+        817.0,
+        825.0,
+        772.3,
+        778.6
+      ],
+      "bcir_tok_s": 2217.3,
+      "bcir_f16c_tok_s": 2265.0,
+      "pt_eager_tok_s": 1982.1,
+      "pt_compile_tok_s": 2524.8,
+      "bcir_vs_eager": 1.12,
+      "bcir_vs_compile": 0.88,
+      "bcir_f16c_vs_compile": 0.9,
+      "break_even_steps_vs_bcir": 405
+    },
+    {
+      "arm": "MWMG_Hybrid",
+      "mixers": [
+        "mpk",
+        "wedge",
+        "mpk",
+        "gqa",
+        "mpk",
+        "wedge"
+      ],
+      "bcir_avx2_ms": 997.38,
+      "bcir_f16c_opt_ms": 949.0,
+      "pt_eager_ms": 2679.23,
+      "compile_mode": "inductor_mpk_graph_break",
+      "full_inductor_mpk_note": "Full-graph Inductor hung >39 min & >4.5 GiB RAM unrolling 256-step MPK Python loop",
+      "pt_compile_cold_warmup_s": 48.92,
+      "pt_compile_ms": 1999.94,
+      "pt_compile_iters_ms": [
+        2180.4,
+        2365.9,
+        1977.8,
+        1991.1,
+        1999.9
+      ],
+      "bcir_tok_s": 2053.4,
+      "bcir_f16c_tok_s": 2158.1,
+      "pt_eager_tok_s": 764.4,
+      "pt_compile_tok_s": 1024.0,
+      "bcir_vs_eager": 2.69,
+      "bcir_vs_compile": 2.01,
+      "bcir_f16c_vs_compile": 2.11,
+      "break_even_steps_vs_bcir": null
+    },
+    {
+      "arm": "Triad_GW_UniSLM",
+      "mixers": [
+        "mpk",
+        "wedge",
+        "gqa",
+        "mpk",
+        "wedge",
+        "gqa"
+      ],
+      "bcir_avx2_ms": 902.37,
+      "bcir_f16c_opt_ms": 944.73,
+      "pt_eager_ms": 1746.97,
+      "compile_mode": "inductor_mpk_graph_break",
+      "full_inductor_mpk_note": "Full-graph Inductor hung >39 min & >4.5 GiB RAM unrolling 256-step MPK Python loop",
+      "pt_compile_cold_warmup_s": 46.38,
+      "pt_compile_ms": 1554.11,
+      "pt_compile_iters_ms": [
+        1553.7,
+        1545.9,
+        1604.4,
+        1648.5,
+        1554.1
+      ],
+      "bcir_tok_s": 2269.6,
+      "bcir_f16c_tok_s": 2167.8,
+      "pt_eager_tok_s": 1172.3,
+      "pt_compile_tok_s": 1317.8,
+      "bcir_vs_eager": 1.94,
+      "bcir_vs_compile": 1.72,
+      "bcir_f16c_vs_compile": 1.65,
+      "break_even_steps_vs_bcir": null
+    }
+  ]
+}

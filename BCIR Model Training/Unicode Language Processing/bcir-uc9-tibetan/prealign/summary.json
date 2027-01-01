@@ -1,0 +1,137 @@
+[
+  {
+    "correct": 16,
+    "mae": [
+      0.1847987174987793,
+      0.5086410641670227,
+      0.6696087718009949
+    ],
+    "model": "423548682e3f9be866972b7ecb9faa85f056f530b1691432bdc09ba68001a1d9",
+    "n": 24,
+    "record_correct": 78,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-off-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 19,
+    "mae": [
+      0.29321396350860596,
+      0.5188358426094055,
+      0.6632661819458008
+    ],
+    "model": "f8ac1332a0ab53970a365acea794623eba5f41e6b0755a3de216d6724834bbb7",
+    "n": 24,
+    "record_correct": 136,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-shuffled-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 21,
+    "mae": [
+      0.25332772731781006,
+      0.40457263588905334,
+      0.6654289364814758
+    ],
+    "model": "27a04093907b0c99f321b945a0697fe897249db8a36a531d539e04a21872580e",
+    "n": 24,
+    "record_correct": 240,
+    "record_total": 240,
+    "resume": true,
+    "run": "101-true-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 17,
+    "mae": [
+      0.18528832495212555,
+      0.5144945383071899,
+      0.6692002415657043
+    ],
+    "model": "39dbbafa5352a3b54a2beebd4812db391a46c9ac8c71e0ebc17707370eb54812",
+    "n": 24,
+    "record_correct": 100,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-off-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 15,
+    "mae": [
+      0.2686244547367096,
+      0.4559405744075775,
+      0.6345173716545105
+    ],
+    "model": "6f59116b815df7e6bb43cc89dcda921900ffae5ada8e3c4fd57706e0bc95397e",
+    "n": 24,
+    "record_correct": 202,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-shuffled-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 23,
+    "mae": [
+      0.24940188229084015,
+      0.4315360486507416,
+      0.585875928401947
+    ],
+    "model": "29bebca997932c238f0c82ad4c179727cac1c828a12792e13dc34bd0443441f0",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "202-true-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 15,
+    "mae": [
+      0.2056536078453064,
+      0.49286088347435,
+      0.6758625507354736
+    ],
+    "model": "2d54e034aafb9cb17e0877e676a62ffc975a980a542ab25bf3d681087891c509",
+    "n": 24,
+    "record_correct": 65,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-off-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 17,
+    "mae": [
+      0.26960286498069763,
+      0.4343709945678711,
+      0.6623926758766174
+    ],
+    "model": "d62c47f21b11cf83a0b8e5d77a7d0ad7d7311c083c1548593e8325bff9b89879",
+    "n": 24,
+    "record_correct": 98,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-shuffled-direct",
+    "script": "Tibt"
+  },
+  {
+    "correct": 21,
+    "mae": [
+      0.33525165915489197,
+      0.46630021929740906,
+      0.6645645499229431
+    ],
+    "model": "5f94ab46c5aa10ab686dfd57a621dfaec6be0bbe70ef2c44381644b3326c5b96",
+    "n": 24,
+    "record_correct": 239,
+    "record_total": 240,
+    "resume": true,
+    "run": "303-true-direct",
+    "script": "Tibt"
+  }
+]

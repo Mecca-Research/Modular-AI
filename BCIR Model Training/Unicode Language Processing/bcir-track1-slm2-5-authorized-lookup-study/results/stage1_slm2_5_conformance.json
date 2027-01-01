@@ -1,0 +1,477 @@
+{
+  "stage": "stage1_slm2_5_conformance_and_faults",
+  "engine_sha256": "29c80e962bf021539bcce7ce6b54ce159d4e2036519c1ba762d71af2ade67b37",
+  "uc8b_generation": "g-10d1b427d12456d1",
+  "uc8b_image_sha256": "043430c6f58cdadec68f45e4931f415530ceb4bf2cde7659c695f4ea99f7c1fc",
+  "uc8b_records_sha256": "f3b8819b42e2265fe2dd4ae16fce8694538acdf483df394c00a7a818cf257d8a",
+  "checkpoints_verified": 9,
+  "slm2_legality_pricing_and_registry": {
+    "legality_rules_tuple": [
+      "exactness",
+      "availability",
+      "coverage",
+      "materialization",
+      "binding",
+      "space",
+      "generation",
+      "bounds",
+      "fanout",
+      "engine"
+    ],
+    "appended_rules": [
+      "binding",
+      "space",
+      "generation",
+      "bounds",
+      "fanout",
+      "engine"
+    ],
+    "green_selected": "native/seek",
+    "green_hits": [
+      {
+        "row": 5,
+        "dist": 938166871
+      },
+      {
+        "row": 4,
+        "dist": 2071295091
+      }
+    ],
+    "isolated_rule_faults": {
+      "binding": {
+        "tripped_rules": [
+          "binding"
+        ],
+        "isolated_exact": true,
+        "execution_refused": true,
+        "bytes_read_before_refusal": 0,
+        "refusal_message": "binding: space lexical_512 corpus digest mismatch"
+      },
+      "space": {
+        "tripped_rules": [
+          "space"
+        ],
+        "isolated_exact": true,
+        "execution_refused": true,
+        "bytes_read_before_refusal": 0,
+        "refusal_message": "space: query provider (lexical-hash-v1, wrong-rev-999, 512) disagrees with space lexical_512 (lexical-hash-v1, 2, 512)"
+      },
+      "generation": {
+        "tripped_rules": [
+          "generation"
+        ],
+        "isolated_exact": true,
+        "execution_refused": true,
+        "bytes_read_before_refusal": 0,
+        "refusal_message": "generation: space lexical_512 generation disagrees with request generation"
+      },
+      "bounds": {
+        "tripped_rules": [
+          "bounds"
+        ],
+        "isolated_exact": true,
+        "execution_refused": true,
+        "bytes_read_before_refusal": 0,
+        "refusal_message": "bounds: top_k=1025 outside [1, 1024]"
+      },
+      "fanout": {
+        "tripped_rules": [
+          "fanout"
+        ],
+        "isolated_exact": true,
+        "execution_refused": true,
+        "bytes_read_before_refusal": 0,
+        "refusal_message": "fanout: cascade(600) * top_k(2) > 1024"
+      },
+      "engine": {
+        "tripped_rules": [
+          "engine"
+        ],
+        "isolated_exact": true,
+        "execution_refused": true,
+        "bytes_read_before_refusal": 0,
+        "refusal_message": "engine: unstored engine column(s) ['unbuilt_col']"
+      }
+    },
+    "cheap_illegal_q8_refused": {
+      "q8_legal": false,
+      "q8_cheaper_than_native": true,
+      "chosen": "native/seek",
+      "q8_refusals": [
+        "engine: protected lookup refuses q8 because bcir_ai_q8_rows_dot_f64 cannot apply the source mask up front"
+      ],
+      "unprotected_q8_single_executed": true,
+      "unprotected_q8_cascade_executed": true
+    },
+    "theta_coupling": {
+      "legality_identical_cool_hot_mem_bound": true,
+      "zero_axes_preserved": true,
+      "profiles": {
+        "cool": {
+          "factors_q8": [
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256
+          ],
+          "native_seek_base_compute": 37768,
+          "native_seek_coupled_compute": 37768,
+          "native_seek_base_memory": 6150,
+          "native_seek_coupled_memory": 6150,
+          "zero_axes": {
+            "fabric": 0,
+            "sync": 0,
+            "reliability": 0,
+            "security": 0
+          }
+        },
+        "hot": {
+          "factors_q8": [
+            416,
+            256,
+            256,
+            256,
+            256,
+            576,
+            496,
+            256,
+            256,
+            256,
+            256,
+            256
+          ],
+          "native_seek_base_compute": 37768,
+          "native_seek_coupled_compute": 61373,
+          "native_seek_base_memory": 6150,
+          "native_seek_coupled_memory": 6150,
+          "zero_axes": {
+            "fabric": 0,
+            "sync": 0,
+            "reliability": 0,
+            "security": 0
+          }
+        },
+        "mem_bound": {
+          "factors_q8": [
+            256,
+            496,
+            256,
+            256,
+            306,
+            256,
+            256,
+            256,
+            256,
+            256,
+            456,
+            256
+          ],
+          "native_seek_base_compute": 37768,
+          "native_seek_coupled_compute": 37768,
+          "native_seek_base_memory": 6150,
+          "native_seek_coupled_memory": 11915,
+          "zero_axes": {
+            "fabric": 0,
+            "sync": 0,
+            "reliability": 0,
+            "security": 0
+          }
+        }
+      }
+    },
+    "registry_lifecycle": {
+      "agent_a_live": {
+        "admitted_ids": [
+          "doc_dl_01",
+          "doc_file_01",
+          "doc_file_02",
+          "doc_web_01"
+        ],
+        "count": 4
+      },
+      "guest_ungranted": {
+        "abstained": true,
+        "admitted_count": 0,
+        "bytes_read": 0
+      },
+      "stale_web_snap": {
+        "reason": "stale",
+        "admitted_ids": [
+          "doc_dl_01",
+          "doc_file_01",
+          "doc_file_02"
+        ]
+      },
+      "expired_web_snap": {
+        "reason": "expired",
+        "reused_admission_stale_clock_refused": true,
+        "reused_admission_expired_clock_refused": true,
+        "forged_admission_rows_refused": true
+      },
+      "train_purpose_unapproved_excluded": {
+        "admitted_ids": [
+          "doc_file_01",
+          "doc_file_02"
+        ],
+        "dl_rfc_reason": "unapproved"
+      },
+      "revoked_corp_secret": {
+        "reason": "unavailable",
+        "post_revoke_abstained": true,
+        "post_revoke_bytes_read": 0,
+        "stale_admission_refused_by_generation": true,
+        "missing_live_head_want_text_false_refused": true,
+        "spoofed_old_head_want_text_false_refused": true,
+        "missing_registry_protected_refused": true,
+        "unauthorized_row_fetch_refused": true
+      }
+    },
+    "all_pass": true
+  },
+  "slm3_sharded_q15_and_fusion": {
+    "shard_size": 65536,
+    "boundary_tests": [
+      {
+        "rows": 65535,
+        "dim": 64,
+        "shards": 1,
+        "shard_row_counts": [
+          65535
+        ],
+        "sparse_eligible_count": 252,
+        "sparse_bit_identical": true,
+        "sparse_native_ms": 0.925,
+        "sparse_ref_ms": 9.962,
+        "dense_bit_identical": true,
+        "dense_native_ms": null,
+        "dense_ref_ms": null,
+        "dense_speedup_x": null,
+        "top3_hits": [
+          {
+            "row": 8908,
+            "dist": 1574505275
+          },
+          {
+            "row": 42444,
+            "dist": 1574505275
+          },
+          {
+            "row": 7336,
+            "dist": 1593975187
+          }
+        ]
+      },
+      {
+        "rows": 65536,
+        "dim": 64,
+        "shards": 1,
+        "shard_row_counts": [
+          65536
+        ],
+        "sparse_eligible_count": 253,
+        "sparse_bit_identical": true,
+        "sparse_native_ms": 0.628,
+        "sparse_ref_ms": 10.0,
+        "dense_bit_identical": true,
+        "dense_native_ms": 31.376,
+        "dense_ref_ms": 2036.797,
+        "dense_speedup_x": 64.92,
+        "top3_hits": [
+          {
+            "row": 8908,
+            "dist": 1574505275
+          },
+          {
+            "row": 42444,
+            "dist": 1574505275
+          },
+          {
+            "row": 7336,
+            "dist": 1593975187
+          }
+        ]
+      },
+      {
+        "rows": 65537,
+        "dim": 64,
+        "shards": 2,
+        "shard_row_counts": [
+          65536,
+          1
+        ],
+        "sparse_eligible_count": 254,
+        "sparse_bit_identical": true,
+        "sparse_native_ms": 0.755,
+        "sparse_ref_ms": 9.834,
+        "dense_bit_identical": true,
+        "dense_native_ms": null,
+        "dense_ref_ms": null,
+        "dense_speedup_x": null,
+        "top3_hits": [
+          {
+            "row": 8908,
+            "dist": 1574505275
+          },
+          {
+            "row": 42444,
+            "dist": 1574505275
+          },
+          {
+            "row": 7336,
+            "dist": 1593975187
+          }
+        ]
+      },
+      {
+        "rows": 131073,
+        "dim": 64,
+        "shards": 3,
+        "shard_row_counts": [
+          65536,
+          65536,
+          1
+        ],
+        "sparse_eligible_count": 255,
+        "sparse_bit_identical": true,
+        "sparse_native_ms": 0.991,
+        "sparse_ref_ms": 9.421,
+        "dense_bit_identical": true,
+        "dense_native_ms": 56.075,
+        "dense_ref_ms": 3898.984,
+        "dense_speedup_x": 69.53,
+        "top3_hits": [
+          {
+            "row": 8908,
+            "dist": 1574505275
+          },
+          {
+            "row": 42444,
+            "dist": 1574505275
+          },
+          {
+            "row": 75980,
+            "dist": 1574505275
+          }
+        ]
+      }
+    ],
+    "two_space_fusion": {
+      "cascade_8_65537_bit_identical": true,
+      "sum_1024_bit_identical": true,
+      "sum_1024_legality": {
+        "native_legal": true,
+        "native_fanout_refused": false,
+        "reference_legal": true
+      },
+      "sum_1025_legality": {
+        "native_legal": false,
+        "native_fanout_refused": true,
+        "reference_legal": true
+      }
+    },
+    "all_pass": true
+  },
+  "slm4_der_lookup_envelope": {
+    "module_name": "BCIR-Unicode",
+    "module_oid": "1.3.6.1.4.1.62596.5",
+    "existing_unicode_records_decoded": 2285,
+    "envelope_der_bytes": 1273,
+    "envelope_sha256": "6ab8572fce0656a1a8aa37a16c49760632f60bf537e5be4be120c2fbf78489ed",
+    "fusion_envelope_der_bytes": 1277,
+    "fusion_embedding_set_commitment": "5a186117aacb849181d1bb4af358123c81d43e719cd40289610af437042b7852",
+    "byte_identical_replay": true,
+    "ber_rejected_by_strict_der": true,
+    "ber_canonicalized_to_exact_der": true,
+    "candidates_recorded": 8,
+    "tamper_attacks_refused": {
+      "bit_flip_refused": true,
+      "truncated_byte_refused": true,
+      "trailing_garbage_refused": true,
+      "swapped_unicode_gen_refused": true,
+      "swapped_registry_head_refused": true,
+      "swapped_catalog_sha_refused": true,
+      "swapped_embedding_set_sha_refused": true,
+      "fusion_swapped_second_space_refused": true,
+      "fusion_reversed_space_order_refused": true,
+      "fusion_single_first_space_pin_refused": true
+    },
+    "all_pass": true
+  },
+  "slm5_frozen_q8_projection": {
+    "source_checkpoint": "R1-OPT-B1",
+    "source_checkpoint_sha256": "2d400f6a0ae392fb0ae166dc7da3337f7995aee640ef0d1ed1276c3966678ffc",
+    "hidden_dim": 192,
+    "space_dim": 512,
+    "group_size": 64,
+    "projection_digest": "a10340fe456a8487ea85352bb8a79300f287e23e00ea6bbcb874661354b4a6db",
+    "queries_tested": 8,
+    "max_abs_fp64_err": 0.0,
+    "q15_exact_elements": 4096,
+    "q15_total_elements": 4096,
+    "q15_bit_identical": true,
+    "wrong_dim_refused_by_space": true,
+    "wrong_digest_refused_by_generation": true,
+    "eval_windows_smoke_bpb": 4.765458,
+    "all_pass": true
+  },
+  "unicode_fallback_and_reversible_spans": {
+    "torture_items_tested": 5,
+    "raw_bpe_v1_roundtrip_exact": true,
+    "raw_bpe_v1_non_ascii_tokens": 95,
+    "uc8b_v2_roundtrip_exact": true,
+    "uc8b_v2_non_ascii_tokens": 87,
+    "der_latin_admitted_codepoints": 2285,
+    "bcir_docs_reversible_span_audit": {
+      "norm_bytes": 5897952,
+      "supported_scalars": 5875749,
+      "unsupported_scalars": 453,
+      "span_count": 853,
+      "reversible_byte_exact": true,
+      "paragraphs_total": 8842,
+      "reversible_policy_dropped_paragraphs": 0,
+      "strict_drop_policy_dropped_paragraphs": 171,
+      "strict_drop_policy_dropped_bytes": 1080116,
+      "strict_drop_policy_loss_pct": 18.37,
+      "missing_by_script": {
+        "Greek": 314,
+        "Common_Math_Symbol": 90,
+        "Other": 24,
+        "Arabic": 24,
+        "Emoji_Symbol": 1
+      },
+      "files_scanned": 111
+    },
+    "gpt_data_reversible_span_audit": {
+      "norm_bytes": 892450,
+      "supported_scalars": 883868,
+      "unsupported_scalars": 635,
+      "span_count": 1075,
+      "reversible_byte_exact": true,
+      "paragraphs_total": 5842,
+      "reversible_policy_dropped_paragraphs": 0,
+      "strict_drop_policy_dropped_paragraphs": 201,
+      "strict_drop_policy_dropped_bytes": 65616,
+      "strict_drop_policy_loss_pct": 7.46,
+      "missing_by_script": {
+        "Emoji_Symbol": 277,
+        "Greek": 180,
+        "Other": 159,
+        "Common_Math_Symbol": 14,
+        "Han_CJK": 5
+      },
+      "files_scanned": 16
+    },
+    "corrupt_checkpoint_sha_mismatch_detected": true,
+    "all_pass": true
+  },
+  "all_pass": true,
+  "wall_s": 32.417
+}

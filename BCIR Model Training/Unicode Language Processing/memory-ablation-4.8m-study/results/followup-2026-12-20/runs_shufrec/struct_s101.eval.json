@@ -1,0 +1,257 @@
+{
+ "kb": {
+  "onehop": {
+   "n": 400,
+   "acc": 0.6475,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 16.87996409077697,
+   "retrieval_cpu_ms_per_q": 0.016600342500368015,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "born_in": {
+     "n": 144,
+     "acc": 0.4652777777777778
+    },
+    "lives_in": {
+     "n": 151,
+     "acc": 0.5894039735099338
+    },
+    "works_for": {
+     "n": 105,
+     "acc": 0.9809523809523809
+    }
+   }
+  },
+  "twohop_seen": {
+   "n": 200,
+   "acc": 1.0,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 18.402705427324896,
+   "retrieval_cpu_ms_per_q": 0.005932549999414505,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in+in_country": {
+     "n": 86,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 114,
+     "acc": 1.0
+    }
+   }
+  },
+  "twohop_unseen_entity": {
+   "n": 300,
+   "acc": 1.0,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 18.502777018816577,
+   "retrieval_cpu_ms_per_q": 0.005944803333193249,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in+in_country": {
+     "n": 150,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 150,
+     "acc": 1.0
+    }
+   }
+  },
+  "twohop_unseen_path": {
+   "n": 200,
+   "acc": 0.0,
+   "abstain_rate": 1.0,
+   "cpu_ms_per_q": 17.62678066735679,
+   "retrieval_cpu_ms_per_q": 0.0053920350003267,
+   "link_acc": 1.0,
+   "path_acc": 0.0,
+   "by_path": {
+    "born_in+in_country": {
+     "n": 200,
+     "acc": 0.0
+    }
+   }
+  },
+  "changed_near": {
+   "n": 150,
+   "acc": 0.7866666666666666,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 33.975056784216186,
+   "retrieval_cpu_ms_per_q": 0.006391080000488121,
+   "stale_rate": 0.006666666666666667,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 38,
+     "acc": 0.3684210526315789
+    },
+    "lives_in+in_country": {
+     "n": 38,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 36,
+     "acc": 0.7777777777777778
+    },
+    "works_for+hq_in": {
+     "n": 38,
+     "acc": 1.0
+    }
+   }
+  },
+  "changed_mid": {
+   "n": 150,
+   "acc": 0.8,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 201.91203332402893,
+   "retrieval_cpu_ms_per_q": 0.006425753333492897,
+   "stale_rate": 0.0,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 43,
+     "acc": 0.37209302325581395
+    },
+    "lives_in+in_country": {
+     "n": 43,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 26,
+     "acc": 0.8846153846153846
+    },
+    "works_for+hq_in": {
+     "n": 38,
+     "acc": 1.0
+    }
+   }
+  },
+  "changed_far": {
+   "n": 150,
+   "acc": 0.76,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 816.4754239117435,
+   "retrieval_cpu_ms_per_q": 0.007196266667032584,
+   "stale_rate": 0.0,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 50,
+     "acc": 0.4
+    },
+    "lives_in+in_country": {
+     "n": 31,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 33,
+     "acc": 0.8181818181818182
+    },
+    "works_for+hq_in": {
+     "n": 36,
+     "acc": 1.0
+    }
+   }
+  },
+  "abstain_unknown": {
+   "n": 300,
+   "acc": 1.0,
+   "abstain_rate": 1.0,
+   "cpu_ms_per_q": 14.983741604719738,
+   "retrieval_cpu_ms_per_q": 0.0008182666666793162,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "born_in": {
+     "n": 57,
+     "acc": 1.0
+    },
+    "lives_in": {
+     "n": 61,
+     "acc": 1.0
+    },
+    "lives_in+in_country": {
+     "n": 56,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 59,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 67,
+     "acc": 1.0
+    }
+   }
+  },
+  "abstain_missing": {
+   "n": 60,
+   "acc": 1.0,
+   "abstain_rate": 1.0,
+   "cpu_ms_per_q": 17.32054866155921,
+   "retrieval_cpu_ms_per_q": 0.004853733331818451,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "works_for+hq_in": {
+     "n": 60,
+     "acc": 1.0
+    }
+   }
+  }
+ },
+ "continuity": {
+  "passkey_T1024": {
+   "n": 200,
+   "token_acc": 0.091,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 134.4392303100001
+  },
+  "passkey_T2048": {
+   "n": 200,
+   "token_acc": 0.102,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 294.4393729899998
+  },
+  "passkey_T4096": {
+   "n": 200,
+   "token_acc": 0.115,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 744.8404355850003
+  },
+  "kv4_T512": {
+   "n": 200,
+   "token_acc": 0.00875,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 67.93879091999997
+  },
+  "kv8_T1024": {
+   "n": 200,
+   "token_acc": 0.008125,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 136.68543234999987
+  },
+  "value_swap_T1024": {
+   "n": 200,
+   "token_acc": 0.00625,
+   "exact": 0.0,
+   "cpu_ms_per_seq": 148.1226539100001
+  }
+ },
+ "eval_peak_rss_mb": 1930.40625,
+ "struct_db": {
+  "build_cpu_ms": 0.9540040000000083,
+  "bytes": 104527
+ },
+ "text_store": {
+  "build_cpu_ms": 24.722794000000103,
+  "bytes": 312259
+ }
+}

@@ -1,0 +1,4509 @@
+{
+ "files": {
+  "CORPUS_STANDARD.md": [
+   "warehouse",
+   "4b1dc226b446e70fd1530b0269a28b859c99cf95"
+  ],
+  "DATABASE_ROADMAP.md": [
+   "warehouse",
+   "85b3c2de6805098f5462bfb3e2a3c7dfac3d6a5b"
+  ],
+  "LEARNED_EMBEDDING_GATE.md": [
+   "warehouse",
+   "81b63664ca5c1d6f6606928c738bcec88cc42da2"
+  ],
+  "README.md": [
+   "warehouse",
+   "6cb48ddec481876df44014bfea0921d873bd4d5e"
+  ],
+  "ROADMAP.md": [
+   "warehouse",
+   "584b8d5604468f5824c1fb852aa8cbcc890325e1"
+  ],
+  "SLM_ROADMAP.md": [
+   "warehouse",
+   "16555cf23d76133ff2a55482852d1386033355cc"
+  ],
+  "TRAINING_LANGREF.md": [
+   "warehouse",
+   "ad3699ccf9a35655539dbb72f2f2517dbd61e8e0"
+  ],
+  "UNICODE_LANGREF.md": [
+   "warehouse",
+   "6b7ea8b4ad073f8d64b2f16403cdc305889e14dd"
+  ],
+  "UNICODE_ROADMAP.md": [
+   "warehouse",
+   "e68a47b0f1bb41c1a003362c31d649daaee2573b"
+  ],
+  "backends/README.md": [
+   "warehouse",
+   "ac5c937492b7142578ef8ead9cec4f14010e0950"
+  ],
+  "data/README.md": [
+   "warehouse",
+   "ea8da4648ded43e6e5e8d4d0331d98b6407f8986"
+  ],
+  "formats/README.md": [
+   "warehouse",
+   "324bdfebd2a02a8f2c2220f6ccb15116cc83008a"
+  ],
+  "formats/unicode/idna/17.0.0/DerivedJoiningType.txt": [
+   "warehouse",
+   "9e6aa70d0da1ef6a7a480924cc1ea7b4e8407a33"
+  ],
+  "formats/unicode/idna/17.0.0/IdnaMappingTable-000.txt": [
+   "warehouse",
+   "aafff711848a3761094a3e1116fc1110be9a26de"
+  ],
+  "formats/unicode/idna/17.0.0/IdnaMappingTable-001.txt": [
+   "warehouse",
+   "19c0c6d83bb0fb3fd3f75741853e7936f9f33f76"
+  ],
+  "formats/unicode/idna/17.0.0/IdnaTestV2-000.txt": [
+   "warehouse",
+   "011501ae6be29e898bde617292e1341b11628dfe"
+  ],
+  "formats/unicode/idna/17.0.0/IdnaTestV2-001.txt": [
+   "warehouse",
+   "667c94e5eabddc1b68cbdc32244a96850fcc9c47"
+  ],
+  "formats/unicode/idna/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/idna/17.0.0/PINS.json": [
+   "warehouse",
+   "564d80dcac0db93eff9b2a5733452cbd5b814611"
+  ],
+  "formats/unicode/security/17.0.0/IdentifierStatus.txt": [
+   "warehouse",
+   "21a79503afea3e78276c72d181db4d0e47cf2919"
+  ],
+  "formats/unicode/security/17.0.0/IdentifierType-000.txt": [
+   "warehouse",
+   "5789d1cb9ccd205da2d3b2afbf232d1cd507c12b"
+  ],
+  "formats/unicode/security/17.0.0/IdentifierType-001.txt": [
+   "warehouse",
+   "255dc177b71050b5e24e0a6abc62d7416006ce00"
+  ],
+  "formats/unicode/security/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/security/17.0.0/PINS.json": [
+   "warehouse",
+   "04fab6edd0ef5a33c5760ec0f829a1d873294a61"
+  ],
+  "formats/unicode/security/17.0.0/confusables-000.txt": [
+   "warehouse",
+   "9e9554d901b679534bf072bcb0853914cd034e5c"
+  ],
+  "formats/unicode/security/17.0.0/confusables-001.txt": [
+   "warehouse",
+   "2c216eb32494b78ff8b5c0df83ac6022e76aa745"
+  ],
+  "formats/unicode/security/17.0.0/confusablesSummary-000.txt": [
+   "warehouse",
+   "beac49d1b19bb639aa5bb2c9d32a862cbf08e315"
+  ],
+  "formats/unicode/security/17.0.0/confusablesSummary-001.txt": [
+   "warehouse",
+   "7f6c0c90682805c08ee34c0eeecf627f6c62dac5"
+  ],
+  "formats/unicode/security/17.0.0/intentional.txt": [
+   "warehouse",
+   "1cbbd4c8008cd5f66ced2d19b5961b5f0da44264"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_NON_IGNORABLE_SHORT-000.txt": [
+   "warehouse",
+   "b3ccf9dd7b3da55363ea38ffec2d2c3712572c67"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_NON_IGNORABLE_SHORT-001.txt": [
+   "warehouse",
+   "81e37310da45d63fa2d903ed6cf494e66a8f610b"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_NON_IGNORABLE_SHORT-002.txt": [
+   "warehouse",
+   "15d2e41b6f5949317df02a62d6e7f53856328cf0"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_NON_IGNORABLE_SHORT-003.txt": [
+   "warehouse",
+   "d13fe1887bbb0cbc404c13a606f7ff80dbcd118e"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_NON_IGNORABLE_SHORT-004.txt": [
+   "warehouse",
+   "1a36b6b5d6d7d99e320ebd42c2a940c6e7b345bb"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_NON_IGNORABLE_SHORT-005.txt": [
+   "warehouse",
+   "64e6cb8db2c0045df3e6c2a1555785855f102c24"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_SHIFTED_SHORT-000.txt": [
+   "warehouse",
+   "04e9537c2b9773406fdfeb282b7e32e972b119c0"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_SHIFTED_SHORT-001.txt": [
+   "warehouse",
+   "1bcd4e9505a693d659dee4b47975db92f67f2860"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_SHIFTED_SHORT-002.txt": [
+   "warehouse",
+   "547e7cb95f49ae9c03ecd76458ba9d521b8385f1"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_SHIFTED_SHORT-003.txt": [
+   "warehouse",
+   "d7826f94b174816dd33735a2fa61599af88e2d18"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_SHIFTED_SHORT-004.txt": [
+   "warehouse",
+   "09338697461bd21815e8b409cbfd831389687782"
+  ],
+  "formats/unicode/uca/17.0.0/CollationTest_SHIFTED_SHORT-005.txt": [
+   "warehouse",
+   "2b6eb34577a92a657f9b196334f546d0230abec9"
+  ],
+  "formats/unicode/uca/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/uca/17.0.0/PINS.json": [
+   "warehouse",
+   "094e5d40518539ddf506fd59c3eecd84e288e0b0"
+  ],
+  "formats/unicode/uca/17.0.0/allkeys-000.txt": [
+   "warehouse",
+   "f58f0ba4298575172db0cf0e7cb049f8d3db2272"
+  ],
+  "formats/unicode/uca/17.0.0/allkeys-001.txt": [
+   "warehouse",
+   "d3f35508ef972c7940e2485166a91a08191705ad"
+  ],
+  "formats/unicode/uca/17.0.0/allkeys-002.txt": [
+   "warehouse",
+   "124a578123a1612e90650045fde5bf35f2c9f392"
+  ],
+  "formats/unicode/uca/17.0.0/allkeys-003.txt": [
+   "warehouse",
+   "aaee7e75c51263c6f6d2c11c5d9f5e9c60837829"
+  ],
+  "formats/unicode/uca/17.0.0/allkeys-004.txt": [
+   "warehouse",
+   "f34d2b4ef855cec77574ed50e91fe77978699a18"
+  ],
+  "formats/unicode/ucd/17.0.0/Blocks.txt": [
+   "warehouse",
+   "5c24ab60cb172f10f8b9b52090f8ca774a919394"
+  ],
+  "formats/unicode/ucd/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/17.0.0/PINS.json": [
+   "warehouse",
+   "fa7f907ffc8ed59ed411c2aa1c1dd20771f48feb"
+  ],
+  "formats/unicode/ucd/aliases/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/aliases/17.0.0/NameAliases.txt": [
+   "warehouse",
+   "09df7d666f128e79c822e9e55e78b7c7cdb44b55"
+  ],
+  "formats/unicode/ucd/aliases/17.0.0/PINS.json": [
+   "warehouse",
+   "3600cc2da94975b7b161c996a1c7deda2f18e2b8"
+  ],
+  "formats/unicode/ucd/aliases/17.0.0/PropertyAliases.txt": [
+   "warehouse",
+   "f0b4be12b91ed1fa37709726841444d92ffe0dea"
+  ],
+  "formats/unicode/ucd/aliases/17.0.0/PropertyValueAliases.txt": [
+   "warehouse",
+   "b92662eda2867baed56e55440e5187d52c1cb341"
+  ],
+  "formats/unicode/ucd/case/17.0.0/CaseFolding.txt": [
+   "warehouse",
+   "a0b0f07fd64598e698fc7da3e55ca72077dd6071"
+  ],
+  "formats/unicode/ucd/case/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/case/17.0.0/PINS.json": [
+   "warehouse",
+   "9207762ecb8945f3d059b37c07fb977c9efb7e5c"
+  ],
+  "formats/unicode/ucd/case/17.0.0/SpecialCasing.txt": [
+   "warehouse",
+   "1013344a6f203ff4dc05e9769ff8e9545f8435a8"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/DerivedAge.txt": [
+   "warehouse",
+   "01f13d2c97225a8ff8f2aeea20d4ece6033ea137"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/PINS.json": [
+   "warehouse",
+   "082616c54aaec8f26a833d2163b493690644fd5c"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/UnicodeData-000.txt": [
+   "warehouse",
+   "d1ffce4d616678fd040d676392c6cc2bba434562"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/UnicodeData-001.txt": [
+   "warehouse",
+   "b100def7ced2249c83f7ef661771f89bb556c789"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/UnicodeData-002.txt": [
+   "warehouse",
+   "2d3333336febd4d46d1af56b99953601cab21072"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/UnicodeData-003.txt": [
+   "warehouse",
+   "0e49e31f398d79b14d1e2a70fba50e10dab66993"
+  ],
+  "formats/unicode/ucd/characters/17.0.0/UnicodeData-004.txt": [
+   "warehouse",
+   "1f8630c326c6b8a6aeb30b3c44ec5877013f916a"
+  ],
+  "formats/unicode/ucd/core/17.0.0/DerivedCoreProperties-000.txt": [
+   "warehouse",
+   "4203298906bef71514fc93fec5ec10a01ad48ec6"
+  ],
+  "formats/unicode/ucd/core/17.0.0/DerivedCoreProperties-001.txt": [
+   "warehouse",
+   "4898133e3259eb6c407cda2b9d82f675228fa383"
+  ],
+  "formats/unicode/ucd/core/17.0.0/DerivedCoreProperties-002.txt": [
+   "warehouse",
+   "94b9403bbf0e077f6b368c27a3dd5fb88494f4c8"
+  ],
+  "formats/unicode/ucd/core/17.0.0/DerivedCoreProperties-003.txt": [
+   "warehouse",
+   "079746d9fdba27bee92e2e9f4bd6602b352c2ecb"
+  ],
+  "formats/unicode/ucd/core/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/core/17.0.0/PINS.json": [
+   "warehouse",
+   "cee5990b4b1d4d4d368efeda0ed52743d75efdca"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/CompositionExclusions.txt": [
+   "warehouse",
+   "e2403892a92f1ec091dcab69d9f6fbc95af92043"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/DerivedNormalizationProps-000.txt": [
+   "warehouse",
+   "b78c7d830dbe26b6f4e029512082b66ba4988903"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/DerivedNormalizationProps-001.txt": [
+   "warehouse",
+   "d8007a7540a65e3fb247a7d7337d6b98e88aab55"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/DerivedNormalizationProps-002.txt": [
+   "warehouse",
+   "682c46b58ef50145d4b3cd55047956e389a0c8ab"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/DerivedNormalizationProps-003.txt": [
+   "warehouse",
+   "b1465ce05c24b65e00cc4f67ec85d5097920dc6d"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-000.txt": [
+   "warehouse",
+   "cb6a54194eeecab9d2ca04c21dda624d02399f46"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-001.txt": [
+   "warehouse",
+   "3d2af97c0c5db7a6bba688f69f611130663646e9"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-002.txt": [
+   "warehouse",
+   "04d062aeb36293c848bd610eb5d0b2be3f8d3d60"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-003.txt": [
+   "warehouse",
+   "e2ad6da2887ef28bf03dbb717d7bfbc39abfec17"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-004.txt": [
+   "warehouse",
+   "446143b4fc8d33e38696c63b56c0f1d324ff6d31"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-005.txt": [
+   "warehouse",
+   "833340889fa819c32736c8615800923e40afd855"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-006.txt": [
+   "warehouse",
+   "8cdbbda3527c6b356892ef4e54c52d133523b739"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-007.txt": [
+   "warehouse",
+   "098d69dcdf91efbe449d539192f634c064ff3536"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-008.txt": [
+   "warehouse",
+   "6e8b8890bfea38002e41313f9bb725c857583a71"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-009.txt": [
+   "warehouse",
+   "8b1c75890e328d08be53b681ff74e8fa8e013f55"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-010.txt": [
+   "warehouse",
+   "f3a6fef957bd55a36eb8e7f5766f5785a7e242dc"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-011.txt": [
+   "warehouse",
+   "33e045814c7dba5771b3a3a3d9d37b6cbd79278a"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-012.txt": [
+   "warehouse",
+   "7e1e68196d695e6564b60e83992b45d77ad75566"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-013.txt": [
+   "warehouse",
+   "a7a0f711c8ef9681b675cfb14988fc259efa6077"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-014.txt": [
+   "warehouse",
+   "6fc599ea0abc602ba23caea162f4944f8bef2977"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-015.txt": [
+   "warehouse",
+   "8f9cff97a6a8128d6c9f66f27f2a4ff2d0ffbf4c"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-016.txt": [
+   "warehouse",
+   "df20b2d804a10ec20e283a8d1538a575a169c2da"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-017.txt": [
+   "warehouse",
+   "855ad691b6a9c06c216074a72110641cd413942a"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-018.txt": [
+   "warehouse",
+   "1440a7dd4f717d6e8cbdf9ba7136c85aef0a3fcb"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/NormalizationTest-019.txt": [
+   "warehouse",
+   "4c47ee08e2e77f3fa97edf6b8f8924092503353b"
+  ],
+  "formats/unicode/ucd/normalization/17.0.0/PINS.json": [
+   "warehouse",
+   "a6e1ac88127fdce7d2acbbdbf78faebf314884c3"
+  ],
+  "formats/unicode/ucd/proplist/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/proplist/17.0.0/PINS.json": [
+   "warehouse",
+   "1a0084b7d5825c63177ac57b5d1b654cf8103647"
+  ],
+  "formats/unicode/ucd/proplist/17.0.0/PropList.txt": [
+   "warehouse",
+   "e64b4224d7271c8463b4c5f80fd6e9dbb5865fbb"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/ArabicShaping.txt": [
+   "warehouse",
+   "47bfbe991ab9662cf267503d8c9e5f75da87895d"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiBrackets.txt": [
+   "warehouse",
+   "c94fe35f89b327eb34f884a97c2a67b622eabe20"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-000.txt": [
+   "warehouse",
+   "7ee87c409e6da1a7f95928a31047898260771cd7"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-001.txt": [
+   "warehouse",
+   "39c132cf29720bb6b6586adec37355502debf75a"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-002.txt": [
+   "warehouse",
+   "ea353010831d8453552098420e0be08539f1ef7d"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-003.txt": [
+   "warehouse",
+   "5a69e74265aeea93e1cf568beb6c3c3edc2f15dc"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-004.txt": [
+   "warehouse",
+   "ccd5e02a240e34bf37382e4baaf1fdfb96f878d7"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-005.txt": [
+   "warehouse",
+   "2943333cb5889eabc33b4cab0b2c85ae3ae1ffc7"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-006.txt": [
+   "warehouse",
+   "3ddefbeacfe1812a75471b9b9b5417b1c4b19b3d"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-007.txt": [
+   "warehouse",
+   "0667e46f5255b895dc628909ad39724a48cef27a"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-008.txt": [
+   "warehouse",
+   "9229899ddbeed82acceb905cccd0b0301d6fdbb8"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-009.txt": [
+   "warehouse",
+   "633c746e97ad21f7720822d87b8c86f8a529ca16"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-010.txt": [
+   "warehouse",
+   "91dfcb1d2e432e500e92a3905455698e6f383851"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-011.txt": [
+   "warehouse",
+   "1f9aac484e87c1b22cb8339b1039f81a03777507"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-012.txt": [
+   "warehouse",
+   "81c2be6775819c64edfc4c603e14b065f84a6604"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-013.txt": [
+   "warehouse",
+   "a0aa717076c156cfcf4bea83b68ca98ca8b5d871"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-014.txt": [
+   "warehouse",
+   "f6035b31e26b9967fe6110c3d5dba7ed70353a0d"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-015.txt": [
+   "warehouse",
+   "375e4d3fecd4dbe3b857f25a8925aae809f38a7c"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-016.txt": [
+   "warehouse",
+   "bae4dc1f23a63695e641e20b128f6184668a4b27"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-017.txt": [
+   "warehouse",
+   "4459177f55fcc09a5b57667270cd9bc778a6f6aa"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiCharacterTest-018.txt": [
+   "warehouse",
+   "57b5d4f9a950062e7ce26a30d7f9524f76431b66"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiMirroring.txt": [
+   "warehouse",
+   "bb4ea24e46adb40d7f537f1e2c1676d589446f83"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-000.txt": [
+   "warehouse",
+   "8a412e105ca0169441b8965876265d28093e6d96"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-001.txt": [
+   "warehouse",
+   "ac1a0ec32b63f22e6aee6a58dbaba73a730c28f4"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-002.txt": [
+   "warehouse",
+   "b87d52677ebd158c126dcb906a47909d0af9d7ea"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-003.txt": [
+   "warehouse",
+   "1028a6e8ef0bbb263c1391a3fa45553273b234e0"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-004.txt": [
+   "warehouse",
+   "9b09361e40cadfa16e594cc7d7b754b83f9c1798"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-005.txt": [
+   "warehouse",
+   "3bd61f9c8c673ce0978979bbda0fb3c3a53fe7c4"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-006.txt": [
+   "warehouse",
+   "ed0956087df21da72a1be011c739f1f81159fcfa"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-007.txt": [
+   "warehouse",
+   "96045906774aaa2faa5ab917b782932872927bce"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-008.txt": [
+   "warehouse",
+   "54d44ada9cca7becbc6f0befd43311f9d2c17277"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-009.txt": [
+   "warehouse",
+   "5b63afbe5aa60f490146c81c24df61119afdd8e5"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-010.txt": [
+   "warehouse",
+   "4686762af6a6b5150a60b3ba3654feb41c7369a0"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-011.txt": [
+   "warehouse",
+   "13bd396e73e61268cca3b55cc8eb168bbcbbb9ff"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-012.txt": [
+   "warehouse",
+   "23e88e55d10b8fef7b823a6b6a4bff5919c30121"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-013.txt": [
+   "warehouse",
+   "82c51a41ff94a2c5c18302e4a82b98da5995fb99"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-014.txt": [
+   "warehouse",
+   "24953bfd60f85dd202ec5ee32fd6f949cf23aba7"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-015.txt": [
+   "warehouse",
+   "dd51fa6cc9e478c183e177c4716a3b29e38c2bb5"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-016.txt": [
+   "warehouse",
+   "b10e0d66ed5f6e21d15cc494018d436837ff152f"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-017.txt": [
+   "warehouse",
+   "327728eb5722d226e3edc0bc83fd3074573e2a6a"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-018.txt": [
+   "warehouse",
+   "a77adca3314ede99c175a243f7aadb46d125f326"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-019.txt": [
+   "warehouse",
+   "4cac1d93e8a75c4e0f80fabfe271b0fc29c6380e"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/BidiTest-020.txt": [
+   "warehouse",
+   "dca26f54abe6631b36b557fcd79686f679ffad03"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/DerivedBidiClass.txt": [
+   "warehouse",
+   "7ce483d2962de86f4cfe44c287fc2fb8dd0cc896"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/rtl/17.0.0/PINS.json": [
+   "warehouse",
+   "81a9949ee1e8a5d85d130443701ddc9749cc14da"
+  ],
+  "formats/unicode/ucd/scripts/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/scripts/17.0.0/PINS.json": [
+   "warehouse",
+   "3358bbe5a0c27c883eeee9d609efc3f3f7c30a9a"
+  ],
+  "formats/unicode/ucd/scripts/17.0.0/ScriptExtensions.txt": [
+   "warehouse",
+   "98b8d0fb06e5ed7c3c2f20e0202f6cccf8a984e4"
+  ],
+  "formats/unicode/ucd/scripts/17.0.0/Scripts.txt": [
+   "warehouse",
+   "5574fdd6ae35ddc074397fdc60fbe2e27e795713"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/GraphemeBreakProperty.txt": [
+   "warehouse",
+   "19b13571f347af21a499eeb5ac0f27fc4602dacd"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/GraphemeBreakTest.txt": [
+   "warehouse",
+   "e1215547c58f959a0eec9928e1915901c168f6a9"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/LICENSE": [
+   "warehouse",
+   "56da58912807030b451a4700687d5bd02c72d6ed"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/PINS.json": [
+   "warehouse",
+   "e85ffadee0ecea2d52804ee42e1fa2c5ec5bcafd"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/WordBreakProperty.txt": [
+   "warehouse",
+   "20fa24e375caea1e92797a001606bceffe3c42e3"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/WordBreakTest.txt": [
+   "warehouse",
+   "042b02e77ae8e94e78792d4ade32a765e98206ac"
+  ],
+  "formats/unicode/ucd/segment/17.0.0/emoji-data.txt": [
+   "warehouse",
+   "450252c4df3fc9477f6df6635f7b4aaf61db5a0f"
+  ],
+  "hardware/README.md": [
+   "warehouse",
+   "08bd3986aa915c4c71a838142567944f2fb53b10"
+  ],
+  "languages/README.md": [
+   "warehouse",
+   "8028c4f43448fe209ea9dd76b4d08fb26a14fc08"
+  ],
+  "llvm/00-foundations/01-what-is-llvm-ir.md": [
+   "warehouse",
+   "241e968db8f0057ddf2a425b5c8cc3844580a369"
+  ],
+  "llvm/00-foundations/02-ssa.md": [
+   "warehouse",
+   "a6d17aecee5af268d98576119e6c04759c4a791a"
+  ],
+  "llvm/00-foundations/03-ir-vs-asm-vs-other-irs.md": [
+   "warehouse",
+   "8d06e67cef433abee5f0919285084833e5a1875b"
+  ],
+  "llvm/00-foundations/README.md": [
+   "warehouse",
+   "8cff4514f5bba864327ef77d909c1586d0dd9d26"
+  ],
+  "llvm/00-foundations/examples/dominance-diamond.ll": [
+   "warehouse",
+   "208099fd9b44f2c3ec0e37baa2a6dcaabe476d5f"
+  ],
+  "llvm/00-foundations/examples/phi-shape-loop.ll": [
+   "warehouse",
+   "9acb610e4f837da4b6de73555b6c968245b8bb1e"
+  ],
+  "llvm/00-foundations/examples/simple-add.ll": [
+   "warehouse",
+   "0418b9f87070cde191c8181350e03e0717007b47"
+  ],
+  "llvm/00-foundations/examples/ssa-phi.ll": [
+   "warehouse",
+   "25830087705f6a407054451acea2865b8a12489a"
+  ],
+  "llvm/00-foundations/examples/ssa-renaming-before.ll": [
+   "warehouse",
+   "e33c421a6c0a69fa9d0f12f427d8409950279598"
+  ],
+  "llvm/01-syntax/01-modules-functions-blocks.md": [
+   "warehouse",
+   "f5d63220150acac523c90abf4e08926a53f9614f"
+  ],
+  "llvm/01-syntax/02-instruction-format.md": [
+   "warehouse",
+   "c7f281f94bc11852b45211de132668f135970782"
+  ],
+  "llvm/01-syntax/03-comments-metadata.md": [
+   "warehouse",
+   "7fe27067ffd87000403c21789f31d2635ca3c6d1"
+  ],
+  "llvm/01-syntax/04-inline-asm.md": [
+   "warehouse",
+   "5ec01ed26babf9c4b3453297df2398f3ae6af734"
+  ],
+  "llvm/01-syntax/README.md": [
+   "warehouse",
+   "74e98b3fa1bdce9de72e297e9412101e85616cdc"
+  ],
+  "llvm/01-syntax/examples/declarations-vs-definitions.ll": [
+   "warehouse",
+   "414dda3202b9ed66ed56d4ea51be5e9e39cc4e06"
+  ],
+  "llvm/01-syntax/examples/inline-asm.ll": [
+   "warehouse",
+   "b3a8e71cb95370f227518ddc99b9dc0832311825"
+  ],
+  "llvm/01-syntax/examples/module-anatomy.ll": [
+   "warehouse",
+   "d283a6c650b99f95fa4e91e2b67858c95cf2fe79"
+  ],
+  "llvm/01-syntax/examples/module-flags.ll": [
+   "warehouse",
+   "46cd95b372b1abecf96fb3b4751680fb1352eeb6"
+  ],
+  "llvm/01-syntax/examples/target-triple-datalayout.ll": [
+   "warehouse",
+   "eab54080b0a0b3bc34cc9bea16d0fe2d9a876ba0"
+  ],
+  "llvm/02-types/01-primitive-types.md": [
+   "warehouse",
+   "a6bbec25564895da3c1bbf57ac534270a029f1ed"
+  ],
+  "llvm/02-types/02-composite-types.md": [
+   "warehouse",
+   "5104cde458941bb3ba360ba05f99e966f6b7c344"
+  ],
+  "llvm/02-types/03-opaque-and-pointer-types.md": [
+   "warehouse",
+   "f70ed5715df4267567a785a15f71c7dcc7365b38"
+  ],
+  "llvm/02-types/04-opaque-pointer-migration.md": [
+   "warehouse",
+   "ab30b9cb5fb0cba1dd4d12ba97e178a8cbd03d47"
+  ],
+  "llvm/02-types/05-opaque-pointer-migration-patterns.md": [
+   "warehouse",
+   "fa5fff5f2b3c7634ad4c1317dabb169fbf53dd99"
+  ],
+  "llvm/02-types/06-opaque-pointer-migration-diagnostics.md": [
+   "warehouse",
+   "0680812bd109fda73259dea65ec9879664e4468f"
+  ],
+  "llvm/02-types/07-opaque-pointer-migration-examples.md": [
+   "warehouse",
+   "d3867007e6426140aeb7b0b6d17efc95ced061aa"
+  ],
+  "llvm/02-types/README.md": [
+   "warehouse",
+   "d37f9c9867d48c54b076a3fbd8834cc21c4234d8"
+  ],
+  "llvm/02-types/examples/named-structs.ll": [
+   "warehouse",
+   "713754e640722309687a836ea938191498805194"
+  ],
+  "llvm/02-types/examples/opaque-pointer-after.ll": [
+   "warehouse",
+   "c36665027635caac6138093ae4f726feedd81373"
+  ],
+  "llvm/02-types/examples/packed-structs.ll": [
+   "warehouse",
+   "cce13e4320250d90b92bed3c849dd89f1ea083b0"
+  ],
+  "llvm/02-types/examples/typed-pointer-before.ll.txt": [
+   "warehouse",
+   "098a424ca258322dd24e65236888bd0785502054"
+  ],
+  "llvm/02-types/examples/types-cookbook.ll": [
+   "warehouse",
+   "47d924b504717fe90ddbff003abc5688cee01884"
+  ],
+  "llvm/02-types/examples/vector-types.ll": [
+   "warehouse",
+   "a7f0ede5dfd00978a17d50769a7b56c99e029614"
+  ],
+  "llvm/03-constants/01-integer.md": [
+   "warehouse",
+   "e1236b9b329751e716de165b5120d54404a3ea86"
+  ],
+  "llvm/03-constants/02-floating-point.md": [
+   "warehouse",
+   "fea40b328f1e370611fffe3cca103356e3dc3906"
+  ],
+  "llvm/03-constants/03-strings.md": [
+   "warehouse",
+   "d8ebcda2ec4d5df2c4641f1d7fcdee0eedd12354"
+  ],
+  "llvm/03-constants/04-global-vs-local.md": [
+   "warehouse",
+   "7c6f1c2609567bf884193a6e7294644e1d782a8a"
+  ],
+  "llvm/03-constants/README.md": [
+   "warehouse",
+   "304556e33d683bfeb0a0c40202efef443bc03760"
+  ],
+  "llvm/03-constants/examples/aggregate-constants.ll": [
+   "warehouse",
+   "1db00c05adc39ed87cd84c40c7a39d958ce8ae3c"
+  ],
+  "llvm/03-constants/examples/constant-expressions.ll": [
+   "warehouse",
+   "1822b0b13ebb30d88e415daf50197ac1cec353e6"
+  ],
+  "llvm/03-constants/examples/constants-cookbook.ll": [
+   "warehouse",
+   "ddcccf1ad9c547be6dafefedfd83bd7186132d2e"
+  ],
+  "llvm/03-constants/examples/null-undef-poison-freeze.ll": [
+   "warehouse",
+   "5dac25526ae7e0d733a4679c2c83242552afe8ef"
+  ],
+  "llvm/04-memory/01-alloca.md": [
+   "warehouse",
+   "547bd836314ab0bad160c26fdf2ea715f185ab5d"
+  ],
+  "llvm/04-memory/02-load-store.md": [
+   "warehouse",
+   "0c5008277e05049dacba45b7f32b5c7f577fc753"
+  ],
+  "llvm/04-memory/03-global-variables.md": [
+   "warehouse",
+   "3ff05adae1b49a2a6ad127f693aaa596b0463f5d"
+  ],
+  "llvm/04-memory/04-address-spaces.md": [
+   "warehouse",
+   "39babf80bff21e91effacb10b3209efcd8ef9a4d"
+  ],
+  "llvm/04-memory/README.md": [
+   "warehouse",
+   "e97ea666cb765ef3ab036a65a061c938fe2714da"
+  ],
+  "llvm/04-memory/examples/aliasing-noalias.ll": [
+   "warehouse",
+   "1fd4283aaa81f8b981e86a06d5eb8bcf15d33dd9"
+  ],
+  "llvm/04-memory/examples/alignment-load-store.ll": [
+   "warehouse",
+   "83f8e3a16c856c4b6dc72a2fcd7e6d9c631c2c5f"
+  ],
+  "llvm/04-memory/examples/gep-store-before-after.ll": [
+   "warehouse",
+   "b50038e80cb36adb846822f52a1255230b9bfd25"
+  ],
+  "llvm/04-memory/examples/memory-cookbook.ll": [
+   "warehouse",
+   "211a0a2046080a9f84332f26a5aaf99094b818fb"
+  ],
+  "llvm/05-control-flow/01-unconditional-br.md": [
+   "warehouse",
+   "fae3ebe30050724576b74fef343f502084a57fc4"
+  ],
+  "llvm/05-control-flow/02-conditional-br.md": [
+   "warehouse",
+   "cb725fba812a3141a944685a30e85d376a52c816"
+  ],
+  "llvm/05-control-flow/03-switch.md": [
+   "warehouse",
+   "0ad6065677c132df66cd6365cf5a4abe2cdc473c"
+  ],
+  "llvm/05-control-flow/04-indirectbr.md": [
+   "warehouse",
+   "e32cb14555ec02b94f341f8fc86dc165b91188cd"
+  ],
+  "llvm/05-control-flow/05-call-and-ret.md": [
+   "warehouse",
+   "79b23fbedfb933dca01330b97bd10896823d0104"
+  ],
+  "llvm/05-control-flow/06-comparisons-and-select.md": [
+   "warehouse",
+   "5831b3ef44acec19386aa8ec3d2e049b64900905"
+  ],
+  "llvm/05-control-flow/README.md": [
+   "warehouse",
+   "dda059f355eccb39feb84eccba2be4fabf06ccbf"
+  ],
+  "llvm/05-control-flow/examples/call-and-ret.ll": [
+   "warehouse",
+   "00ed7e65a409a448e159daa9140d4f0e8cd1c2c1"
+  ],
+  "llvm/05-control-flow/examples/comparisons-and-select.ll": [
+   "warehouse",
+   "669b9962349a0c31b1fcad94f7890ccf5d9ea21d"
+  ],
+  "llvm/05-control-flow/examples/control-flow-cookbook.ll": [
+   "warehouse",
+   "1eb6ca7c9092b1786789eb374d4b68ae69509441"
+  ],
+  "llvm/05-control-flow/examples/indirectbr-table.ll": [
+   "warehouse",
+   "1cf49d1b8580f613b153fc9e30fd34385d6327e8"
+  ],
+  "llvm/05-control-flow/examples/switch-lowering.ll": [
+   "warehouse",
+   "0cc640d386b8cd3cec905df5e8f444f3c54c0292"
+  ],
+  "llvm/05-control-flow/examples/unreachable-error-block.ll": [
+   "warehouse",
+   "0165c0e5e93c3de3703653145dc52f466ba31811"
+  ],
+  "llvm/06-metadata/01-metadata-basics.md": [
+   "warehouse",
+   "71f9761e3227137db626d949784c9457e4fa6e49"
+  ],
+  "llvm/06-metadata/02-debug-info.md": [
+   "warehouse",
+   "a6f94bb54f5eaa4f3dc3714768c0ac6a2b64362c"
+  ],
+  "llvm/06-metadata/03-profile-and-optimization-metadata.md": [
+   "warehouse",
+   "212229d5dc06aad7ae748b50dc58745be08e9e19"
+  ],
+  "llvm/06-metadata/04-type-metadata-cfi.md": [
+   "warehouse",
+   "618bfe444b55b1d662ab5d8b0098068e9e75d433"
+  ],
+  "llvm/06-metadata/README.md": [
+   "warehouse",
+   "07dc79322862197ea3951cf0507cfa44521154fe"
+  ],
+  "llvm/06-metadata/examples/debug-info-optimization.ll": [
+   "warehouse",
+   "5b66d3588f2a0ee927188b70f782ebf6970b4ab6"
+  ],
+  "llvm/06-metadata/examples/debug-location-preserved.ll": [
+   "warehouse",
+   "3b7d519db954e26d310f40c6ae6848fcd45dbe5c"
+  ],
+  "llvm/06-metadata/examples/debug-location.ll": [
+   "warehouse",
+   "29a4b945ba9d0a4e922fad4fba886cce15556248"
+  ],
+  "llvm/06-metadata/examples/debug-variable-fragments.ll": [
+   "warehouse",
+   "4b97168ec1cf5cfbb13d2eb236efef138e38dc2c"
+  ],
+  "llvm/06-metadata/examples/loop-metadata.ll": [
+   "warehouse",
+   "bc6f1291d915765266b75b89ab0ae3096bf766b7"
+  ],
+  "llvm/06-metadata/examples/profile-branch-weights.ll": [
+   "warehouse",
+   "e37b00bc263e9bb539f179cfea374a58b8166158"
+  ],
+  "llvm/06-metadata/examples/profile-entry-count.ll": [
+   "warehouse",
+   "2c64ae2f6da33846652764c48fc0a2824ccd33cb"
+  ],
+  "llvm/06-metadata/examples/profile-value-indirect-call.ll": [
+   "warehouse",
+   "15c4d0b9261a5fc4b53db260833764cc05c8f6c8"
+  ],
+  "llvm/06-metadata/examples/tbaa-load-store.ll": [
+   "warehouse",
+   "d9f9b436e79a27cc9f109c75fa4c39a9f8339fa2"
+  ],
+  "llvm/06-metadata/examples/type-metadata-cfi.ll": [
+   "warehouse",
+   "c471077e7b58779196c24b4d81fbfc3c430ba731"
+  ],
+  "llvm/07-optimization/01-pass-model.md": [
+   "warehouse",
+   "dd2166527fe12bb0936475754c576cf3c2276500"
+  ],
+  "llvm/07-optimization/02-common-analysis-passes.md": [
+   "warehouse",
+   "9ad477378814739f76a98137ff6412880aa2c3a7"
+  ],
+  "llvm/07-optimization/03-common-transform-passes.md": [
+   "warehouse",
+   "57e47091796daefbc1d0dc1a6b6f9b4bbc1c017b"
+  ],
+  "llvm/07-optimization/04-optimization-levels.md": [
+   "warehouse",
+   "2456b9828f57ad304058486af309a6f08f5e82b4"
+  ],
+  "llvm/07-optimization/05-debugging-passes.md": [
+   "warehouse",
+   "b9268124157512f4392c3ff0261fe7ad53d2fe83"
+  ],
+  "llvm/07-optimization/06-pgo-lto-bolt.md": [
+   "warehouse",
+   "2cecc413eac73c07956611f861968fe5da04f260"
+  ],
+  "llvm/07-optimization/07-bolt-layout-walkthrough.md": [
+   "warehouse",
+   "6327e4863d35f5f847a7bdc1905bfc4593fa8c2c"
+  ],
+  "llvm/07-optimization/08-deep-optimization-lessons.md": [
+   "warehouse",
+   "55f0ffa38c92762b905cc987113ecbab256b7cd1"
+  ],
+  "llvm/07-optimization/09-performance-analysis-benchmarking.md": [
+   "warehouse",
+   "bd0ef28a9b9dfc72e17c9598596c40fe0b2251af"
+  ],
+  "llvm/07-optimization/10-lto-bolt-experiment-matrix.md": [
+   "warehouse",
+   "ce0172714d3bb8d20af17026ad8bc9567b2df157"
+  ],
+  "llvm/07-optimization/README.md": [
+   "warehouse",
+   "17da58b806faf5e31bc754d7dc54a9399ec0c765"
+  ],
+  "llvm/07-optimization/examples/bcir-benchmark-kernel.ll": [
+   "warehouse",
+   "95bb7a8e12ebde8a1cea6f40c0e4c3b186b8b001"
+  ],
+  "llvm/07-optimization/examples/bcir-benchmark-pipeline-notes.md": [
+   "warehouse",
+   "8b0474f290cac9c612850dbb4fee10dcb39f6b3b"
+  ],
+  "llvm/07-optimization/examples/bcir-memoryssa-pipeline.ll": [
+   "warehouse",
+   "dcd8c159988bf1804577091bca9c864115b1dfc4"
+  ],
+  "llvm/07-optimization/examples/bcir-sccp-freeze-after.ll": [
+   "warehouse",
+   "7d75d1339855ac21f76fa2200c3c43e9b89717e4"
+  ],
+  "llvm/07-optimization/examples/bcir-sccp-freeze-before.ll": [
+   "warehouse",
+   "9667b4e9b181c85bce23c3bb52e6d6f47a14745b"
+  ],
+  "llvm/07-optimization/examples/bolt-layout-demo.c": [
+   "warehouse",
+   "4241cda9abfe2d17e195d04c6ef6e49da19dac71"
+  ],
+  "llvm/07-optimization/examples/dead-code-after-adce.ll": [
+   "warehouse",
+   "153888dfcfc61a57bd41d93fa3a688432e0cc7f1"
+  ],
+  "llvm/07-optimization/examples/dead-code-before.ll": [
+   "warehouse",
+   "148a6ca839cd628d0b6b8c120a36f5364065a8f4"
+  ],
+  "llvm/07-optimization/examples/gvn-after.ll": [
+   "warehouse",
+   "b9119af2df7cef8f9b5dabc30bd152b664f91fac"
+  ],
+  "llvm/07-optimization/examples/gvn-before.ll": [
+   "warehouse",
+   "f97b1e3b63120a8a484c91564d8ffe3d1694bd7f"
+  ],
+  "llvm/07-optimization/examples/gvn-load-after.ll": [
+   "warehouse",
+   "ed55ab023bf87be6815200cf687c01b79c34986f"
+  ],
+  "llvm/07-optimization/examples/gvn-load-before.ll": [
+   "warehouse",
+   "049664adb4f1ce6763e35e12f3ecbfa0dae3cef5"
+  ],
+  "llvm/07-optimization/examples/instcombine-after.ll": [
+   "warehouse",
+   "04dc85e688c7632e304d8ce3826774cfcb62fd3c"
+  ],
+  "llvm/07-optimization/examples/instcombine-before.ll": [
+   "warehouse",
+   "aceffff8ef60ca20be44360b28c88cc9c729dfaa"
+  ],
+  "llvm/07-optimization/examples/instcombine-canonical-after.ll": [
+   "warehouse",
+   "41cc4727d850921df54cad2901d8cbb5a36bb9a5"
+  ],
+  "llvm/07-optimization/examples/instcombine-canonical-before.ll": [
+   "warehouse",
+   "945879c11ebda1139afa95119d1479b7cb64a150"
+  ],
+  "llvm/07-optimization/examples/loop-before.ll": [
+   "warehouse",
+   "b455f0fbb11cd0adf9fa6b557e85ac3238abd945"
+  ],
+  "llvm/07-optimization/examples/loop-rotate-after.ll": [
+   "warehouse",
+   "a7a4e84a12ab69337989ad3509ac1bb645cc136c"
+  ],
+  "llvm/07-optimization/examples/loop-rotate-bcir-after.ll": [
+   "warehouse",
+   "85246d8893e5f21ff4466de1510721199e31db89"
+  ],
+  "llvm/07-optimization/examples/loop-rotate-bcir-before.ll": [
+   "warehouse",
+   "f140d5437a3c4d004708680c8daf955afd2ef566"
+  ],
+  "llvm/07-optimization/examples/loop-rotate-before.ll": [
+   "warehouse",
+   "d9122a46a1265d23ebcefabcfc4122ddcfafcaa8"
+  ],
+  "llvm/07-optimization/examples/loop-rotate-while-after.ll": [
+   "warehouse",
+   "71bdd83a4a2723827abdee8b28d2fef05f82e838"
+  ],
+  "llvm/07-optimization/examples/loop-rotate-while-before.ll": [
+   "warehouse",
+   "c697367a52e75a665d90fa222aeef89b30a470df"
+  ],
+  "llvm/07-optimization/examples/loop-unroll-after.ll": [
+   "warehouse",
+   "ad27636517d79022e2c2ba3d4b6144fbcee12ab0"
+  ],
+  "llvm/07-optimization/examples/loop-unroll-before.ll": [
+   "warehouse",
+   "de2fd5b89671c3ab22d088d3a8ae91732f21ee76"
+  ],
+  "llvm/07-optimization/examples/loop-unroll-count2-after.ll": [
+   "warehouse",
+   "235061eab4dbf00400f10eaecdb7e1efc8877ff2"
+  ],
+  "llvm/07-optimization/examples/loop-unroll-count2-before.ll": [
+   "warehouse",
+   "93c1bb3200ebe1cfd138b9638f0acd0bab6b9cf5"
+  ],
+  "llvm/07-optimization/examples/mem2reg-after.ll": [
+   "warehouse",
+   "77f6c831b354b16135c6747602f4eafa5a97b31f"
+  ],
+  "llvm/07-optimization/examples/mem2reg-before.ll": [
+   "warehouse",
+   "48a95bc5e1f90f5a3454cabc6cb766c6ea6372a6"
+  ],
+  "llvm/07-optimization/examples/mem2reg-diamond-after.ll": [
+   "warehouse",
+   "2603661599683d49d7d112596ff945e25215d6eb"
+  ],
+  "llvm/07-optimization/examples/mem2reg-diamond-before.ll": [
+   "warehouse",
+   "901ea0c31b343edd36afaaf6ccb5fcb5f9150f0c"
+  ],
+  "llvm/07-optimization/examples/memoryssa-alias-shape.ll": [
+   "warehouse",
+   "ebca1dbf934c7e65d9921bbfb5721d9e25d02733"
+  ],
+  "llvm/07-optimization/examples/o2-pipeline-inspection.ll": [
+   "warehouse",
+   "9b92c4c06c5060f55dfb2288c1d1cde748b7e47f"
+  ],
+  "llvm/07-optimization/examples/opt-diff-instcombine-before.ll": [
+   "warehouse",
+   "2d4c2bf9362ae938dee51dc95e6523dbb4aa2256"
+  ],
+  "llvm/07-optimization/examples/opt-diff-instcombine.after-instcombine.ll": [
+   "warehouse",
+   "a92e73549d74b8c6f2216d03ebe81e162a58f6b3"
+  ],
+  "llvm/07-optimization/examples/opt-diff-loop-rotate-before.ll": [
+   "warehouse",
+   "a1b9dd4b62afd7769380fbb33d0bec2d94f586fd"
+  ],
+  "llvm/07-optimization/examples/opt-diff-loop-rotate.after-loop-rotate.ll": [
+   "warehouse",
+   "c2e741ca26807ad7a647ac50e61b0ed557e8be67"
+  ],
+  "llvm/07-optimization/examples/sccp-after.ll": [
+   "warehouse",
+   "6c4ed4d3748e9eeaacfcd01e6f183ea21b0aba0b"
+  ],
+  "llvm/07-optimization/examples/sccp-before.ll": [
+   "warehouse",
+   "da754052a994d8f29110806eba7c26659656d517"
+  ],
+  "llvm/07-optimization/examples/simplifycfg-after.ll": [
+   "warehouse",
+   "17847bce126392039f1f95594983fc13e353483d"
+  ],
+  "llvm/07-optimization/examples/simplifycfg-before.ll": [
+   "warehouse",
+   "cb8ab4a1229ca48c3c010ca9094d74552f62b6aa"
+  ],
+  "llvm/07-optimization/examples/simplifycfg-select-after.ll": [
+   "warehouse",
+   "be96249d96fa2a9926a5a4808ebac1615ab96f9f"
+  ],
+  "llvm/07-optimization/examples/simplifycfg-select-before.ll": [
+   "warehouse",
+   "d0e27727b8ac36b11d766ab0d63d11eea2790507"
+  ],
+  "llvm/07-optimization/examples/sroa-struct-after.ll": [
+   "warehouse",
+   "1405c6dd3665d879cb156b02977bc1b8181c10bd"
+  ],
+  "llvm/07-optimization/examples/sroa-struct-before.ll": [
+   "warehouse",
+   "a344e5da64e01fc6da435bd07da94e42d9eaa6d5"
+  ],
+  "llvm/07-optimization/experiments/main.c": [
+   "warehouse",
+   "eee719813c6a4e8e4c3c5f98a68ba1e8bd9983ae"
+  ],
+  "llvm/07-optimization/experiments/matrix.json": [
+   "warehouse",
+   "b4b92ea42505e39fe4e82b041513f821a902844a"
+  ],
+  "llvm/07-optimization/experiments/worker.c": [
+   "warehouse",
+   "c13d2b28a192f350b0cdd6106a846863b054b837"
+  ],
+  "llvm/08-pitfalls/01-nested-instruction-expressions.md": [
+   "warehouse",
+   "e390d9b144e4fae8f011b24d777b05f302e52965"
+  ],
+  "llvm/08-pitfalls/02-phi-predecessor-mismatch.md": [
+   "warehouse",
+   "bf126b65cc729b0ad0157b42f4979042e6690835"
+  ],
+  "llvm/08-pitfalls/03-duplicate-block-labels.md": [
+   "warehouse",
+   "8943a2048b1d609ace0202b478f18ac8504673de"
+  ],
+  "llvm/08-pitfalls/04-duplicate-symbols.md": [
+   "warehouse",
+   "a270a45db204600cf024cafe08a666ba430a80a1"
+  ],
+  "llvm/08-pitfalls/05-type-schema-drift.md": [
+   "warehouse",
+   "3247cba874f4afdae00f0f7c2b806ae038ef72f2"
+  ],
+  "llvm/08-pitfalls/06-immarg-violation.md": [
+   "warehouse",
+   "dd3c9ebd1471998552b1e5581e79525aef1a5d6f"
+  ],
+  "llvm/08-pitfalls/07-debug-metadata-bloat.md": [
+   "warehouse",
+   "30bf9d11928ca8dac0beb4ef54f2959c7c740840"
+  ],
+  "llvm/08-pitfalls/08-stale-debug-locations.md": [
+   "warehouse",
+   "0011dbc5874c678b4e6781e2ae220a6dc0bac435"
+  ],
+  "llvm/08-pitfalls/09-atomic-ordering-mismatch.md": [
+   "warehouse",
+   "6379ca17990f8270436f16ee24779aa58d932384"
+  ],
+  "llvm/08-pitfalls/10-volatile-is-not-atomic.md": [
+   "warehouse",
+   "0c3a6153f9513d1cb11d43cc5446ee8177eb956d"
+  ],
+  "llvm/08-pitfalls/11-address-space-confusion.md": [
+   "warehouse",
+   "44ae8288348ea95bde3407cdae087596fcc2d468"
+  ],
+  "llvm/08-pitfalls/12-vectorization-blocked-by-aliasing.md": [
+   "warehouse",
+   "e8437205b2f95ddcfe46af6cf2fe3cfe3c14a0a4"
+  ],
+  "llvm/08-pitfalls/13-pass-pipeline-ordering-surprise.md": [
+   "warehouse",
+   "1c553814490d67e2c227a17764e3c05effe47751"
+  ],
+  "llvm/08-pitfalls/14-orc-jit-symbol-resolution.md": [
+   "warehouse",
+   "d59545eca6ab4a34eb5d608925963dca80df9105"
+  ],
+  "llvm/08-pitfalls/15-tablegen-generated-file-confusion.md": [
+   "warehouse",
+   "eac8da4861a678f038e09ea8153a1205e82af228"
+  ],
+  "llvm/08-pitfalls/16-sanitizer-instrumentation.md": [
+   "warehouse",
+   "46197e95290701c0a8028d34b052869606f1b2fa"
+  ],
+  "llvm/08-pitfalls/README.md": [
+   "warehouse",
+   "32dbed87ff3eb531fdc1b9b5923a3a0ff186e6ec"
+  ],
+  "llvm/08-pitfalls/examples/duplicate-symbols.invalid.ll.txt": [
+   "warehouse",
+   "4011a5305db4bea0933d460d64df94559b80027b"
+  ],
+  "llvm/08-pitfalls/examples/immarg-fixed.ll": [
+   "warehouse",
+   "3ea027ea6ab5654de1644ec5351d3bff2ff4580a"
+  ],
+  "llvm/08-pitfalls/examples/immarg-violation.invalid.ll.txt": [
+   "warehouse",
+   "2af5ee33468abd925715ce614ecb7f4b1079be7e"
+  ],
+  "llvm/08-pitfalls/examples/phi-predecessor-fixed.ll": [
+   "warehouse",
+   "5684538b4707dc14d7cc0ec6443b9cb3d4a41980"
+  ],
+  "llvm/08-pitfalls/examples/phi-predecessor-mismatch.invalid.ll.txt": [
+   "warehouse",
+   "f16ca6cbb9a2298d82929365821ba9e27f1d24a6"
+  ],
+  "llvm/08-pitfalls/examples/sanitizer-instrumentation.ll": [
+   "warehouse",
+   "f52a093d58c31820035a0a1446d51b9517211d66"
+  ],
+  "llvm/09-vectorization/01-loop-vectorizer.md": [
+   "warehouse",
+   "595c8986588593c68ffedd706d7868d4978e61cc"
+  ],
+  "llvm/09-vectorization/02-slp-vectorizer.md": [
+   "warehouse",
+   "3a6fdb9b9a8e1cce073ad09690c6615aac6e5388"
+  ],
+  "llvm/09-vectorization/03-vector-predication.md": [
+   "warehouse",
+   "5f7369efe097c48bd5c39d498f559bcd159d4e17"
+  ],
+  "llvm/09-vectorization/04-vectorization-legality.md": [
+   "warehouse",
+   "3e23c6a19a5b6e937d354c897c5e78e72ace7389"
+  ],
+  "llvm/09-vectorization/05-example-walkthroughs.md": [
+   "warehouse",
+   "e883058cc93096d5e0a119d106e61ef42ad6dc42"
+  ],
+  "llvm/09-vectorization/06-recognizing-vector-ir.md": [
+   "warehouse",
+   "bf6c8cd5a68ef17ba9ac2a83164cd0e7ffd10425"
+  ],
+  "llvm/09-vectorization/07-masked-and-interleaved-access.md": [
+   "warehouse",
+   "64b44ca87e17275904a049e8e7adfbdd1fba9ab0"
+  ],
+  "llvm/09-vectorization/README.md": [
+   "warehouse",
+   "3ad0b2eccc730f6d610d8896ebafb5d4a1d5841b"
+  ],
+  "llvm/09-vectorization/examples/bcir-avx512-mask-sketch.ll": [
+   "warehouse",
+   "477e0f22b85931f1e9e9331c3e78cf2e7a225731"
+  ],
+  "llvm/09-vectorization/examples/bcir-interleaved-riscv-sketch.ll": [
+   "warehouse",
+   "d1c5cdfc051f978ce5508056d903c4055dd2673d"
+  ],
+  "llvm/09-vectorization/examples/interleaved-access-after-vectorize.ll": [
+   "warehouse",
+   "46adae625f0ff7eae72cbd0bfcd46c14e6e3795f"
+  ],
+  "llvm/09-vectorization/examples/interleaved-access-before.ll": [
+   "warehouse",
+   "3adf5ea9cadea8c0df27e516e602567448359342"
+  ],
+  "llvm/09-vectorization/examples/masked-load-store-after-vectorize.ll": [
+   "warehouse",
+   "d000b95bc15e94f3f904ccd19e25b601f0be94f5"
+  ],
+  "llvm/09-vectorization/examples/masked-load-store-before.ll": [
+   "warehouse",
+   "26f64ac07198fc4c95fc2c32acacebf49908c096"
+  ],
+  "llvm/09-vectorization/examples/not-vectorizable-call.ll": [
+   "warehouse",
+   "cdfc11a4c5ad2ddd1af5e70827ba1a8bc3272141"
+  ],
+  "llvm/09-vectorization/examples/not-vectorizable-dependency.ll": [
+   "warehouse",
+   "b8defb132bc5e9031a1d08ebd1fb520a36b1ddc8"
+  ],
+  "llvm/09-vectorization/examples/predicated-load-after-vectorize.ll": [
+   "warehouse",
+   "46e00ccaf074dff742ca08d6c31caf81a714a562"
+  ],
+  "llvm/09-vectorization/examples/predicated-load-before.ll": [
+   "warehouse",
+   "8375f56aa34a706f217719db330568a18f0dcc87"
+  ],
+  "llvm/09-vectorization/examples/slp-scalars-after-slp.ll": [
+   "warehouse",
+   "170abbd38f26f7bbf50d871068a96e6b4ec40304"
+  ],
+  "llvm/09-vectorization/examples/slp-scalars-before.ll": [
+   "warehouse",
+   "55a3558004d19a74a2b0d2d8ed8d70008791bc8a"
+  ],
+  "llvm/09-vectorization/examples/slp-scalars.ll": [
+   "warehouse",
+   "1c50464ca7172097690efba4b7642f2433504719"
+  ],
+  "llvm/09-vectorization/examples/sum-loop-after-loop-vectorize.ll": [
+   "warehouse",
+   "8474baefc789d363e564a482f45388d3a99a3589"
+  ],
+  "llvm/09-vectorization/examples/sum-loop-before.ll": [
+   "warehouse",
+   "511cee4bc63a7adbdccbcb49cbb306b9eb73c5b6"
+  ],
+  "llvm/09-vectorization/examples/sum-loop.c": [
+   "warehouse",
+   "d8eaf258502eb7e5b1bdae4617cdefbd7859099f"
+  ],
+  "llvm/09-vectorization/examples/sum-loop.ll": [
+   "warehouse",
+   "c011530ba8f5f158b9780f8d7f6f94ba905f278f"
+  ],
+  "llvm/09-vectorization/examples/vector-predication-evl.ll": [
+   "warehouse",
+   "2c639dcbd47741e43431cb8a5bbb813d4c2c0439"
+  ],
+  "llvm/10-grammar/README.md": [
+   "warehouse",
+   "1ea2de6043b0c282f6eb42e9ec4549a75b90e3ee"
+  ],
+  "llvm/10-grammar/examples/instruction-forms.ll": [
+   "warehouse",
+   "f166e932ea2798baa946a0d4be3b78d1fa5ad90b"
+  ],
+  "llvm/10-grammar/examples/llvm15-constructs.ll": [
+   "warehouse",
+   "743750cb651e90dadf01924f5f6160c60479a132"
+  ],
+  "llvm/10-grammar/examples/metadata-attachments.ll": [
+   "warehouse",
+   "fa2d6ae9759de7e9f92240b1bc44c8997c803cc0"
+  ],
+  "llvm/10-grammar/examples/top-level-entities.ll": [
+   "warehouse",
+   "d52aa64cd05cef67bb7a4cdb472f18ee3c4a7508"
+  ],
+  "llvm/10-grammar/llvm-ir.tm": [
+   "warehouse",
+   "d0a2008a966199637e8b563b090ac76d8a81fbd6"
+  ],
+  "llvm/11-concurrency/01-atomic-orderings.md": [
+   "warehouse",
+   "317b43b859bacba46e512150388c6edba8ae88e0"
+  ],
+  "llvm/11-concurrency/02-atomic-instructions.md": [
+   "warehouse",
+   "3da957c3be705209128be49a849e30e74f96d7e0"
+  ],
+  "llvm/11-concurrency/03-volatile-vs-atomic.md": [
+   "warehouse",
+   "7e07d64187e0fd85a6ba32022386fc43a66f3313"
+  ],
+  "llvm/11-concurrency/04-memory-model-mapping.md": [
+   "warehouse",
+   "8b3f2f450c8a8d2c491d142508ba2643db66fe65"
+  ],
+  "llvm/11-concurrency/README.md": [
+   "warehouse",
+   "f906a9ae4ce176ed8e353bf8eae7e957416f449f"
+  ],
+  "llvm/11-concurrency/examples/atomic-counter.ll": [
+   "warehouse",
+   "053d944e302b7a7da494ab9795279c438f1db5da"
+  ],
+  "llvm/11-concurrency/examples/atomic-ordering-pairs.ll": [
+   "warehouse",
+   "3704d16ba0970a88e95d111d07dbc9b13d97e702"
+  ],
+  "llvm/11-concurrency/examples/cmpxchg-loop.ll": [
+   "warehouse",
+   "2e816937fd9457c8b35af4c88a4a49f7c8f0f5eb"
+  ],
+  "llvm/11-concurrency/examples/fence-patterns.ll": [
+   "warehouse",
+   "9113a017286b6a6056e6a66d779e543ad3003a7e"
+  ],
+  "llvm/11-concurrency/examples/fence.ll": [
+   "warehouse",
+   "ef08cf201c7428a3851a31e36ca0b9222c185a92"
+  ],
+  "llvm/11-concurrency/examples/volatile-vs-atomic.ll": [
+   "warehouse",
+   "40ad1a2179befcddea2788d28b72af36cc4f09d8"
+  ],
+  "llvm/12-backend-jit/01-codegen-pipeline.md": [
+   "warehouse",
+   "fa460f505773b0630cd5298ec7c930b08afededf"
+  ],
+  "llvm/12-backend-jit/02-tablegen.md": [
+   "warehouse",
+   "80af45f2c4b6f6b9653fa496267c0c2e3d5fc087"
+  ],
+  "llvm/12-backend-jit/03-orc-jit.md": [
+   "warehouse",
+   "481540146f0657b149938b2485a9852eea039204"
+  ],
+  "llvm/12-backend-jit/04-mc-and-relocations.md": [
+   "warehouse",
+   "54821ef68d6f13f146bb6b9a326445eafd55887b"
+  ],
+  "llvm/12-backend-jit/05-orc-layers.md": [
+   "warehouse",
+   "38c625916b6d06f8cc87500ed4f24da6251dac37"
+  ],
+  "llvm/12-backend-jit/06-custom-bcir-intrinsics.md": [
+   "warehouse",
+   "acf7a64cbd32364c68aab74392a2dbf426afc2d4"
+  ],
+  "llvm/12-backend-jit/07-advanced-orc-runtime-integration.md": [
+   "warehouse",
+   "273a9ca7981774a7633456898d71498bb066aa6e"
+  ],
+  "llvm/12-backend-jit/08-target-backend-porting-map.md": [
+   "warehouse",
+   "6165bb04be4b77e7d84db1638956941e458cbd18"
+  ],
+  "llvm/12-backend-jit/README.md": [
+   "warehouse",
+   "7e61645de322611fea025452bb85202ad493a899"
+  ],
+  "llvm/12-backend-jit/examples/codegen-input.ll": [
+   "warehouse",
+   "52f13c4de96510ef95420d98cf4c84d8db8fce10"
+  ],
+  "llvm/12-backend-jit/examples/custom-bcir-intrinsic-jit.ll": [
+   "warehouse",
+   "58782fd9cc624a499cc120fbefbdebac3b669e84"
+  ],
+  "llvm/12-backend-jit/examples/dynamic-kernel-deployment-sketch.md": [
+   "warehouse",
+   "684fc834f76ff6557398e35106e497ef4d15c948"
+  ],
+  "llvm/12-backend-jit/examples/jit-absolute-symbol.ll": [
+   "warehouse",
+   "76150c413c9e8eef13126d23921b2b972d492d82"
+  ],
+  "llvm/12-backend-jit/examples/lljit-outline.cpp.md": [
+   "warehouse",
+   "b943d050db757b79d80c701d4b6ea68d4cbbc2dd"
+  ],
+  "llvm/12-backend-jit/examples/minimal-instruction.td": [
+   "warehouse",
+   "77549a12e2bd43da2d36d9c60c808cc692741449"
+  ],
+  "llvm/12-backend-jit/examples/orc-irtransformlayer-bcir.cpp.md": [
+   "warehouse",
+   "96aaccb2aa187fdce6aa48ed13a1e65247a0d3b2"
+  ],
+  "llvm/12-backend-jit/examples/orc-layer-diagnostic.ll": [
+   "warehouse",
+   "1f78a311dd43e72a40432d14ec38d56f4ddab2df"
+  ],
+  "llvm/12-backend-jit/examples/orc-materialization-unit-gaadmsf.cpp.md": [
+   "warehouse",
+   "2d82bd06bb0b9ce51d96c6f452aafc7043a1737f"
+  ],
+  "llvm/12-backend-jit/examples/relocation-symbols.ll": [
+   "warehouse",
+   "e7785495924f912d50a28a187c953ab0967f2499"
+  ],
+  "llvm/12-backend-jit/examples/remote-jitlink-heterogeneous-sketch.md": [
+   "warehouse",
+   "dd218e1bd329fdda4470326055ca3df51dafae1c"
+  ],
+  "llvm/12-backend-jit/examples/stackmap-patchpoint.ll": [
+   "warehouse",
+   "96823682d6bdfc82e6e8c0d0a4615db40fba3397"
+  ],
+  "llvm/13-advanced-ir/01-common-intrinsics.md": [
+   "warehouse",
+   "2026842a8c8c48220f00a2776ae0ce1c363ee126"
+  ],
+  "llvm/13-advanced-ir/02-target-specific-intrinsics.md": [
+   "warehouse",
+   "153104296b0bf9c11abe269ef186ff0e6ca76405"
+  ],
+  "llvm/13-advanced-ir/03-special-types-and-tokens.md": [
+   "warehouse",
+   "62e4dfc69616533bf30c70685291cca129bd2633"
+  ],
+  "llvm/13-advanced-ir/04-attributes.md": [
+   "warehouse",
+   "efdb616b448398a8bd365f9e3b5a4f2eeb345716"
+  ],
+  "llvm/13-advanced-ir/05-poison-undef-freeze.md": [
+   "warehouse",
+   "d3ba183512cba5259bcee05707dde25a218ac1ec"
+  ],
+  "llvm/13-advanced-ir/06-fast-math-flags.md": [
+   "warehouse",
+   "56c6fb8cdbb788f7a6967a3a427a2b27ca7c25e7"
+  ],
+  "llvm/13-advanced-ir/07-operand-bundles.md": [
+   "warehouse",
+   "fd964b8f7ea6021df72bdf79f0b258c62c63f1e1"
+  ],
+  "llvm/13-advanced-ir/README.md": [
+   "warehouse",
+   "b1efaf415a40a28d805ac154baa6f56381dfb008"
+  ],
+  "llvm/13-advanced-ir/examples/attributes-callsite.ll": [
+   "warehouse",
+   "0b14051cef459c4620a11dea135c02c188987e27"
+  ],
+  "llvm/13-advanced-ir/examples/bcir-freeze-safe-speculation.ll": [
+   "warehouse",
+   "9794e2fe17ea4e4c77d0a3c7aa5fbe5f769ef49a"
+  ],
+  "llvm/13-advanced-ir/examples/coroutine-outline.ll": [
+   "warehouse",
+   "52e8162dbae9b8d4c5a808a7495a7ba8f615f497"
+  ],
+  "llvm/13-advanced-ir/examples/fast-math-flags.ll": [
+   "warehouse",
+   "403b858209aa02bd4b476cd6712bd5e82879b057"
+  ],
+  "llvm/13-advanced-ir/examples/gc-statepoint-relocate.ll": [
+   "warehouse",
+   "4524411ddae207c45c0a34761db6e2e223119353"
+  ],
+  "llvm/13-advanced-ir/examples/intrinsic-constraints.ll": [
+   "warehouse",
+   "c0c08c691cf823753a2c19e2d6f1d280f96c453c"
+  ],
+  "llvm/13-advanced-ir/examples/matrix-intrinsics-sketch.ll": [
+   "warehouse",
+   "65edb7f133f05827e37c84248a367a9cb9f9f95a"
+  ],
+  "llvm/13-advanced-ir/examples/memcpy.ll": [
+   "warehouse",
+   "95aeddc93c9dfc7086277c67613aaef82074ebc0"
+  ],
+  "llvm/13-advanced-ir/examples/operand-bundles-deopt.ll": [
+   "warehouse",
+   "418ffe3db84e3ba1fc9255ca2dcd4a702d824aff"
+  ],
+  "llvm/13-advanced-ir/examples/operand-bundles-funclet.ll": [
+   "warehouse",
+   "a9449ef16cb67c71be2720425354f7f8d9314fc6"
+  ],
+  "llvm/13-advanced-ir/examples/overflow-intrinsic.ll": [
+   "warehouse",
+   "a1ecc5eb5c31a6fdc5e179885383190cf2489657"
+  ],
+  "llvm/13-advanced-ir/examples/poison-freeze-branch.ll": [
+   "warehouse",
+   "bb81c1599301870747f328fe6f81d374a59b00cd"
+  ],
+  "llvm/13-advanced-ir/examples/poison-undef-freeze.ll": [
+   "warehouse",
+   "83af9ef511a4659a76c6f577531724d178acf02b"
+  ],
+  "llvm/13-advanced-ir/examples/token-outline.ll": [
+   "warehouse",
+   "1775e777d847b7e62ae67103bafdc3466c0baf53"
+  ],
+  "llvm/13-advanced-ir/examples/ub-poison-to-llvm-lowered.ll": [
+   "warehouse",
+   "9d69e478af330d62770ae967a3fc72622c4bfbec"
+  ],
+  "llvm/13-advanced-ir/examples/ub-poison-to-llvm.mlir": [
+   "warehouse",
+   "3bd9417e4d46e85aca693eaacbb97b68f391aa03"
+  ],
+  "llvm/14-mlir-bridge/01-what-is-mlir.md": [
+   "warehouse",
+   "749f138449fd8836b0e22f264bb29371e4bfe34d"
+  ],
+  "llvm/14-mlir-bridge/02-dialects-and-operations.md": [
+   "warehouse",
+   "ae272b7ee01c2511e547d04042c636d78f149dc7"
+  ],
+  "llvm/14-mlir-bridge/03-lowering-to-llvm-dialect.md": [
+   "warehouse",
+   "d1596d825e23d9571e52eca4837416533f692ecd"
+  ],
+  "llvm/14-mlir-bridge/04-bcir-as-custom-dialect.md": [
+   "warehouse",
+   "6a9a7056fadde90c2a25689d2ea7aa9ad0bb5fe0"
+  ],
+  "llvm/14-mlir-bridge/05-vertex-graph-lowering.md": [
+   "warehouse",
+   "69346d65c6f3228617b2441bf5f07d5cd2c46c55"
+  ],
+  "llvm/14-mlir-bridge/README.md": [
+   "warehouse",
+   "e5eceab576f0a87cca304b5ff7448edf9d4a2721"
+  ],
+  "llvm/14-mlir-bridge/examples/arith-to-llvm-lowered.ll": [
+   "warehouse",
+   "a7a3c6b617fbae429eafaed5bda598b51f3d32dd"
+  ],
+  "llvm/14-mlir-bridge/examples/arith-to-llvm.mlir": [
+   "warehouse",
+   "7df55ca468a627b9dffcd6ff2fdc1f0b44d04bf3"
+  ],
+  "llvm/14-mlir-bridge/examples/bcir-dialect-sketch.mlir": [
+   "warehouse",
+   "e32af0764ad14d3351d16047b5052ba1b8fbee17"
+  ],
+  "llvm/14-mlir-bridge/examples/bcir-vertex-graph-lowered-llvm-dialect.mlir": [
+   "warehouse",
+   "90626e7eaf4f6c1b0bd98f6809a6a37df5f9fde8"
+  ],
+  "llvm/14-mlir-bridge/examples/bcir-vertex-graph-lowered.ll": [
+   "warehouse",
+   "1ed5153157f17f0d50aa56bb27365630a120d15b"
+  ],
+  "llvm/14-mlir-bridge/examples/bcir-vertex-graph.mlir": [
+   "warehouse",
+   "c3aa03100714017031fd9ff2212f1db18d6339a9"
+  ],
+  "llvm/14-mlir-bridge/examples/llvm-dialect-call.mlir": [
+   "warehouse",
+   "21560553af70def9c5716ac3b67e0911218e7611"
+  ],
+  "llvm/14-mlir-bridge/examples/lowered-llvm-dialect.mlir": [
+   "warehouse",
+   "0a14e82b19ab05810a65c7e139fb603be1d55600"
+  ],
+  "llvm/14-mlir-bridge/examples/memref-descriptor-lowered.ll": [
+   "warehouse",
+   "53d47677089c18240198dd5801fe8e260cb2ddb8"
+  ],
+  "llvm/15-binary-analysis/01-microarchitecture-side-channels.md": [
+   "warehouse",
+   "fe2b68e4c0c71fbd6756b9d16c724d1b32d6d102"
+  ],
+  "llvm/15-binary-analysis/02-dynamic-traces-and-counters.md": [
+   "warehouse",
+   "4299ef0b82a9c7fcbb8bfedb7b51acb9cc535de8"
+  ],
+  "llvm/15-binary-analysis/03-interpretable-bcsa-features.md": [
+   "warehouse",
+   "767b265593ea0f61982fa78d74dac0f8217b383c"
+  ],
+  "llvm/15-binary-analysis/04-reproducible-evidence-pipelines.md": [
+   "warehouse",
+   "8992b90674b309a21bd2fe948d3cc52092bfdf2e"
+  ],
+  "llvm/15-binary-analysis/README.md": [
+   "warehouse",
+   "ef621ad21606a079a20ce211acfb200fa70d524a"
+  ],
+  "llvm/15-binary-analysis/evidence-manifest.json": [
+   "warehouse",
+   "953b110d68d51570a974ef42f41511a78a7c735f"
+  ],
+  "llvm/15-binary-analysis/examples/bcsa-feature-sample.csv": [
+   "warehouse",
+   "ba6823f6b1b387bdf62e2869f7579fa9db943957"
+  ],
+  "llvm/15-binary-analysis/examples/bcsa-feature-variant-wide.csv": [
+   "warehouse",
+   "147da58f9c3d58aedb4d404e3aab900ab92faef2"
+  ],
+  "llvm/15-binary-analysis/examples/binary-layout-sketch.ll": [
+   "warehouse",
+   "15cb429c7b5138ee0a845d09680c77ec187f9e6b"
+  ],
+  "llvm/15-binary-analysis/examples/constant-time-review.ll": [
+   "warehouse",
+   "3eb92106e93d951f2d3141319f654728f96aea65"
+  ],
+  "llvm/15-binary-analysis/examples/dynamic-trace-sample.csv": [
+   "warehouse",
+   "ce5075ce830a0c96fe84a2992050a151d84b9276"
+  ],
+  "llvm/15-binary-analysis/examples/perf-counter-sample.csv": [
+   "warehouse",
+   "2991ba75dd4ccafdf58cdc7919c168ba2020f5e9"
+  ],
+  "llvm/15-binary-analysis/examples/side-channel-branchy.ll": [
+   "warehouse",
+   "0b12354b64ee9d2538f63e41086cb354749fc8fa"
+  ],
+  "llvm/15-binary-analysis/examples/side-channel-masked.ll": [
+   "warehouse",
+   "ff37060c4c26d720015c6cd3e9e3eafb19325b8d"
+  ],
+  "llvm/15-binary-analysis/examples/side-channel-trace-branchy.csv": [
+   "warehouse",
+   "15d692546272c7218fb93eaeaecc3a915ddcf3ab"
+  ],
+  "llvm/15-binary-analysis/examples/side-channel-trace-masked.csv": [
+   "warehouse",
+   "821802f17f482e0f6458e140331b4b6e70480659"
+  ],
+  "llvm/15-binary-analysis/fixtures/branch-and-call.s": [
+   "warehouse",
+   "9a89f57238c2e4a1371a580c71b92bd048c1c039"
+  ],
+  "llvm/15-binary-analysis/fixtures/generated/branch-and-call.csv": [
+   "warehouse",
+   "50b349b751609391462ec7b1e138083c5a023200"
+  ],
+  "llvm/15-binary-analysis/fixtures/generated/branch-and-call.provenance.json": [
+   "warehouse",
+   "9f5de6db7730c2edd305b177d7ed7ff5961d243f"
+  ],
+  "llvm/15-binary-analysis/fixtures/generated/linear-arithmetic.csv": [
+   "warehouse",
+   "2b511621a387b785a467dd62fdb1bfe42518b001"
+  ],
+  "llvm/15-binary-analysis/fixtures/generated/linear-arithmetic.provenance.json": [
+   "warehouse",
+   "b897b77bc237fe6a58319bd082130b343cc7745f"
+  ],
+  "llvm/15-binary-analysis/fixtures/linear-arithmetic.s": [
+   "warehouse",
+   "edae3908099546b7783c1ebc3506aeef058f6dc5"
+  ],
+  "llvm/16-exception-handling/01-eh-overview.md": [
+   "warehouse",
+   "40d7a6a7dbea3dcd387b13bcb2db7000b2b1e2e1"
+  ],
+  "llvm/16-exception-handling/02-itanium-landingpad.md": [
+   "warehouse",
+   "19e877e071b3e78e1dfc0d3f0405af3814ffb7c0"
+  ],
+  "llvm/16-exception-handling/03-wineh-funclets.md": [
+   "warehouse",
+   "dbb57a1a247757e8803c15757221776cf11b5e44"
+  ],
+  "llvm/16-exception-handling/04-cleanups-and-resume.md": [
+   "warehouse",
+   "d297c88d96156c2f3389133b27f6020f5bfa4d26"
+  ],
+  "llvm/16-exception-handling/README.md": [
+   "warehouse",
+   "bdd9ed29337611c69d8fb6c11d9faa15dd7ceaf3"
+  ],
+  "llvm/16-exception-handling/examples/catchswitch-funclet.ll": [
+   "warehouse",
+   "77fb2278f4f6022badf5645676da374e7759fed2"
+  ],
+  "llvm/16-exception-handling/examples/cleanup-resume.ll": [
+   "warehouse",
+   "10db330513961e0b60753e22f10e9cd3b6a3dfe2"
+  ],
+  "llvm/16-exception-handling/examples/invoke-landingpad.ll": [
+   "warehouse",
+   "c47278da8888f9560485cca4e0b5caa97a161c02"
+  ],
+  "llvm/17-new-pass-manager/01-passbuilder-and-pipelines.md": [
+   "warehouse",
+   "2739f383c67238f5446fd863de4fb5ed18f6e6b2"
+  ],
+  "llvm/17-new-pass-manager/02-custom-passes-and-analyses.md": [
+   "warehouse",
+   "6473fd467cd456c73ec5f19155dd3790286852b8"
+  ],
+  "llvm/17-new-pass-manager/03-passbuilder-callbacks-and-plugins.md": [
+   "warehouse",
+   "bcbbec53f89fb16751405938b59ca062e3b512cc"
+  ],
+  "llvm/17-new-pass-manager/04-adaptive-bcir-pipelines.md": [
+   "warehouse",
+   "ecb3635edd72542566471e53f821514e23af41a6"
+  ],
+  "llvm/17-new-pass-manager/05-mlgo-and-profile-guided-pipelines.md": [
+   "warehouse",
+   "ca917180e34c4190cb6f4266e4b30b3c6edfabc9"
+  ],
+  "llvm/17-new-pass-manager/06-building-an-out-of-tree-pass.md": [
+   "warehouse",
+   "42e6238e132d08cce00984fe50b17c33dd84bf9f"
+  ],
+  "llvm/17-new-pass-manager/README.md": [
+   "warehouse",
+   "035d47efe3c093116095b20a60b6fd32c4199049"
+  ],
+  "llvm/17-new-pass-manager/examples/adaptive-pipeline-sketch.cpp.md": [
+   "warehouse",
+   "c019ecc3542d5bc37a30538bfb7a6ff014e8b705"
+  ],
+  "llvm/17-new-pass-manager/examples/bcir-pass-plugin-skeleton.cpp.md": [
+   "warehouse",
+   "279fa22b70be46e233c61df011644007cd8771d2"
+  ],
+  "llvm/17-new-pass-manager/examples/gaadmsf-pipeline-after.ll": [
+   "warehouse",
+   "b97a358000a3882aa8b6210c633cfe2a7a2b345d"
+  ],
+  "llvm/17-new-pass-manager/examples/gaadmsf-pipeline-before.ll": [
+   "warehouse",
+   "ad72b010a28a4025470dc71c53139fa0520e25ac"
+  ],
+  "llvm/17-new-pass-manager/examples/pass-plugin/BCIRRegisterBinding.cpp": [
+   "warehouse",
+   "2a1fb11abaaf897737302b3107fceeff0e64ddad"
+  ],
+  "llvm/17-new-pass-manager/examples/pass-plugin/CMakeLists.txt": [
+   "warehouse",
+   "4f0fefc6d5888a7ef69d9a7f4d82ccd63fd60958"
+  ],
+  "llvm/17-new-pass-manager/examples/pass-plugin/README.md": [
+   "warehouse",
+   "d13b3b2c018894d0d7699cda6cb1880e5ab10e34"
+  ],
+  "llvm/17-new-pass-manager/examples/pass-plugin/binding-collision.ll": [
+   "warehouse",
+   "29acc36d5680f1ce1fdc285866030d151c7ee849"
+  ],
+  "llvm/17-new-pass-manager/examples/pass-plugin/binding-ok.ll": [
+   "warehouse",
+   "8b11a9f3530ce8aa7a5b7e854cef92d3e0cbb7db"
+  ],
+  "llvm/17-new-pass-manager/examples/pass-plugin/unroll-breaks-binding.ll": [
+   "warehouse",
+   "1bdec4486a5c0fe200718d833f3c9146fed69561"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/01-conversion-infrastructure.md": [
+   "warehouse",
+   "0792c66d88886bded72d3b8234e7d202dad45bae"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/02-typeconverter-and-materialization.md": [
+   "warehouse",
+   "130ee9dc3156e37ab76cc84fd1708c847abd6fcb"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/03-rewritepattern-and-conversiontarget.md": [
+   "warehouse",
+   "a47ed5053888eda12ba6c438208015546e0e030d"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/04-bcir-dialect-to-llvm.md": [
+   "warehouse",
+   "d168799bc6eb39b2dd3a2540e6323c8dd9d77034"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/05-affine-vector-llvm-lowering-pipeline.md": [
+   "warehouse",
+   "0596dc8aa770e9dfefe527f8f269f20e282c7d53"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/06-transform-dialect-for-bcir.md": [
+   "warehouse",
+   "1a562818afeca00d6b11d67b96cf942d1b0cfa41"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/07-custom-types-attributes-and-metadata.md": [
+   "warehouse",
+   "b7461b218e3be0ba2daa56b971442c5e1df36dfa"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/08-production-dialect-and-build-integration.md": [
+   "warehouse",
+   "70cef54c0c0b35702e96293b24b88175e3bda491"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/09-production-conversion-pass.md": [
+   "warehouse",
+   "07385c18d8587374b1b413681f0f9ba70ea1f5a7"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/10-tensors-buffers-and-the-step-between.md": [
+   "warehouse",
+   "ef7ee7b3b3a0323f6072047e5d910cf31995dd51"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/11-shapes-as-values.md": [
+   "warehouse",
+   "2f9b8b3e87ef78a2ab81495f0397f4a37c8040f2"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/README.md": [
+   "warehouse",
+   "04426dc3f35e1f8b6fba7a9d3b1255845c20c653"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-conversion-pass-skeleton.cpp.md": [
+   "warehouse",
+   "b245a14e0f713ab9772d92b48141fd69214b1bca"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-graph-to-affine.mlir": [
+   "warehouse",
+   "610c86a0a622c9606b6c72f1f2fc23fe3d56905e"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-graph-to-llvm-dialect.mlir": [
+   "warehouse",
+   "91bf6e5a427c476aa55765f4c0183c71eea33f84"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-graph-to-vector.mlir": [
+   "warehouse",
+   "5bbe4c065f44b1de0cbd3c99942a035645243536"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-register-prelock-ham-hints-lowered.ll": [
+   "warehouse",
+   "f1667012dfbd1dc5655eddd155257f0fee3385ef"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-register-prelock-ham-hints.mlir": [
+   "warehouse",
+   "bb8c92ebff32e202f658833b2e59e8347205324e"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-transform-sequence.mlir": [
+   "warehouse",
+   "8f3486829e7161ec7052edcf3486fdd929b43826"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/bcir-transform-vectorize-then-lower.mlir": [
+   "warehouse",
+   "280874725ed3d7badb0ac9672bb7ec796e90e54e"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/complex-and-math-to-llvm-lowered.ll": [
+   "warehouse",
+   "9d345402c06ddcdb60beaef311e7c2938ef34e81"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/complex-and-math-to-llvm.mlir": [
+   "warehouse",
+   "7e2bfcf1f9ea67fc5e1da0e9031d712eb1297fbf"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/index-width-to-llvm-lowered.ll": [
+   "warehouse",
+   "455c189592a538d1c0c4a5c0cf6644a34a494791"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/index-width-to-llvm.mlir": [
+   "warehouse",
+   "5a6318c35dd53854df8a4bcee48a192d1d823c02"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/memref-type-conversion-lowered.ll": [
+   "warehouse",
+   "0608fe864dccee0c24c965ad8d249848e8789bfa"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/memref-type-conversion.mlir": [
+   "warehouse",
+   "21ce6fd20804934cefb0a0b3c8eafe469f85cb42"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/pdl-pattern-as-data.mlir": [
+   "warehouse",
+   "a1d4883eb995919ba637e5a8c5227bc562d87bca"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/CMakeLists.txt": [
+   "warehouse",
+   "dbefcda47057ecd6bbb4ca48fc3335ac3f11ed91"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/README.md": [
+   "warehouse",
+   "68ee404fd58b73167204a689c1f0ddfa78fc09b5"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/TrainingDialect.cpp": [
+   "warehouse",
+   "5402542d4daa3ea8b520ae08e103388537c48f59"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/TrainingDialect.h": [
+   "warehouse",
+   "6a234ae06b3074a2d7fe7546efa93952e3d3d8b9"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/TrainingOps.td": [
+   "warehouse",
+   "35fa9042cbe0d768224c1a50e81aa199c6fb803b"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/TrainingToLLVM.cpp": [
+   "warehouse",
+   "4641d58733e4f8a2c8b34c1ad64adeff933116e8"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/scale.mlir": [
+   "warehouse",
+   "32af78c5a688a7dfc40edef0659c569fba41a9ee"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/production-dialect/training-opt.cpp": [
+   "warehouse",
+   "7cbc811a025c431c552f86d705e8873ecde677e9"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/shape-broadcast-to-std.mlir": [
+   "warehouse",
+   "0cb4eae5147f4f870a013190a3dc6806eb60eafb"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/shape-constraints-to-assert.mlir": [
+   "warehouse",
+   "5e98afadb3fac3ab3f831964701555d27ccaba38"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/shape-one-pass-is-not-enough.mlir": [
+   "warehouse",
+   "894c8ded9aa11ab4172eefba5b7ce797f01e5c67"
+  ],
+  "llvm/18-mlir-lowering-to-llvm/examples/tensor-to-buffer.mlir": [
+   "warehouse",
+   "9a915584efb08b2c527cbb2cc642e48f43f49e55"
+  ],
+  "llvm/19-hardware-aware/01-dragon-egg-gaadmsf-intrinsics.md": [
+   "warehouse",
+   "35d03b13df16ab09adb999e068d72b1aaf020796"
+  ],
+  "llvm/19-hardware-aware/02-programming-pulses-and-flow-execution.md": [
+   "warehouse",
+   "6d24dc7e4c587d34eeb9fea39deb131600de6fc3"
+  ],
+  "llvm/19-hardware-aware/03-calibration-governor.md": [
+   "warehouse",
+   "2934f4dd478e2a7ed960fe12528b560b495e3c16"
+  ],
+  "llvm/19-hardware-aware/04-riscv-and-target-specific-codegen.md": [
+   "warehouse",
+   "e5e585f3969dcfd05630b0b3208c3e5ac1f21c32"
+  ],
+  "llvm/19-hardware-aware/05-machineir-and-mir-customization.md": [
+   "warehouse",
+   "62baebee5e07d4f95ed27871e495d6526252fbd5"
+  ],
+  "llvm/19-hardware-aware/06-register-allocation-and-memory-hints.md": [
+   "warehouse",
+   "9ee7b72234217ee5c0f0b177de1c7495f3c03fb6"
+  ],
+  "llvm/19-hardware-aware/README.md": [
+   "warehouse",
+   "539f2616bdc53942dd36d38a393a10fdb8349bde"
+  ],
+  "llvm/19-hardware-aware/examples/calibration-governor-metadata.ll": [
+   "warehouse",
+   "0747d0a5821ee64aa86bea52b41e65d1c2d087ae"
+  ],
+  "llvm/19-hardware-aware/examples/dragon-egg-flow-execution.ll": [
+   "warehouse",
+   "6d2d7f89305a02988cff4203cbd35fd61c299184"
+  ],
+  "llvm/19-hardware-aware/examples/gaadmsf-programming-pulse.ll": [
+   "warehouse",
+   "8cd0068fa4da36ae45027ed35aedbfaf9f07c2e3"
+  ],
+  "llvm/19-hardware-aware/examples/mir-register-hint-sketch.mir.txt": [
+   "warehouse",
+   "b148bdf61a63b726058010b903c28412055ed1b1"
+  ],
+  "llvm/19-hardware-aware/examples/riscv-extension-lowering-sketch.ll": [
+   "warehouse",
+   "b75784d7396df6d36dde75f2df50f9544c0d827a"
+  ],
+  "llvm/20-clang-frontend/01-driver-and-frontend-pipeline.md": [
+   "warehouse",
+   "ea6757b5a2228527a8b7128078f2a1c87bfbdbaf"
+  ],
+  "llvm/20-clang-frontend/02-ast-and-sema.md": [
+   "warehouse",
+   "d0d18a32d4790b8137aa2cc7b633a301f6495706"
+  ],
+  "llvm/20-clang-frontend/03-c-lowering-rules.md": [
+   "warehouse",
+   "a20ab2f3febd71ca5ef5adc5cf379d9903957ee6"
+  ],
+  "llvm/20-clang-frontend/04-cxx-lowering-rules.md": [
+   "warehouse",
+   "9b1036e9cbe42be39e5528e891b8582ff923d7d7"
+  ],
+  "llvm/20-clang-frontend/05-abi-and-target-lowering.md": [
+   "warehouse",
+   "3b92affa34cd30f04e14001d78c1833c11b5c96f"
+  ],
+  "llvm/20-clang-frontend/06-bcir-cfront-correspondence.md": [
+   "warehouse",
+   "39f68ba270221d72052a303cccd8eb2647155964"
+  ],
+  "llvm/20-clang-frontend/07-emitc-the-other-direction.md": [
+   "warehouse",
+   "20f4dd70b8081184b8de909cd1c88a178e656e32"
+  ],
+  "llvm/20-clang-frontend/README.md": [
+   "warehouse",
+   "0e60c69a9b1ffe639177e4a0c093a6407c0dd0dc"
+  ],
+  "llvm/20-clang-frontend/examples/abi-boundary.c": [
+   "warehouse",
+   "a7a284a10e2f231863552687e434f8db253d46dc"
+  ],
+  "llvm/20-clang-frontend/examples/abi-boundary.ll": [
+   "warehouse",
+   "5562b81585526e0874ddae90702103d11265b954"
+  ],
+  "llvm/20-clang-frontend/examples/control-flow-lowering.c": [
+   "warehouse",
+   "13d5ba958ae5966dfed31529f84b55e071aea856"
+  ],
+  "llvm/20-clang-frontend/examples/control-flow-lowering.ll": [
+   "warehouse",
+   "49962931c18d51f0b8006589d4d58b67d595aaf5"
+  ],
+  "llvm/20-clang-frontend/examples/cxx-object-model.cpp": [
+   "warehouse",
+   "5ce253f32933285d07e0471b4daa6a15a6f9a22f"
+  ],
+  "llvm/20-clang-frontend/examples/cxx-object-model.ll": [
+   "warehouse",
+   "674defe7587bbeca2ba6132d86a321a8168149a4"
+  ],
+  "llvm/20-clang-frontend/examples/emitc-mlir-to-c.mlir": [
+   "warehouse",
+   "f670e4cda5d76d52bf3fb090d09cae867ba851f5"
+  ],
+  "llvm/20-clang-frontend/examples/struct-layout.c": [
+   "warehouse",
+   "72de3387d019793a64d765174e706b880a869328"
+  ],
+  "llvm/20-clang-frontend/examples/struct-layout.ll": [
+   "warehouse",
+   "8463579b4ff1580125c83c68b380f3ba6073bf63"
+  ],
+  "llvm/21-performance-methodology/01-workload-selection.md": [
+   "warehouse",
+   "3a77c0f4ccb2fbddd8234da247ad9ac54afd84c6"
+  ],
+  "llvm/21-performance-methodology/02-measurement-and-profile-collection.md": [
+   "warehouse",
+   "1ec1af3a84c43de2142867f686b2ee9b5af82c8b"
+  ],
+  "llvm/21-performance-methodology/03-repeated-trials-and-noise-control.md": [
+   "warehouse",
+   "5e45fb89edf077bec2bb0def2525426e107cfcc0"
+  ],
+  "llvm/21-performance-methodology/04-significance-and-effect-size.md": [
+   "warehouse",
+   "60f9908c191556f9f2c4d20241ae504d4592383c"
+  ],
+  "llvm/21-performance-methodology/05-reporting-and-claim-discipline.md": [
+   "warehouse",
+   "87a4baea7703d8f82cc4170a498f9b1746d331e7"
+  ],
+  "llvm/21-performance-methodology/06-hardware-counter-harness.md": [
+   "warehouse",
+   "2916709671a029ab2284f3d4d562f5c72f2f18e9"
+  ],
+  "llvm/21-performance-methodology/README.md": [
+   "warehouse",
+   "0106c8bffbf9344789f50854d694dfb4a929efe4"
+  ],
+  "llvm/21-performance-methodology/examples/README.md": [
+   "warehouse",
+   "8d77a1f67cbd83bf4637bd258b72409f095a0814"
+  ],
+  "llvm/21-performance-methodology/examples/below-resolution.json": [
+   "warehouse",
+   "01ed02673448332561237810a34b741910ac2561"
+  ],
+  "llvm/21-performance-methodology/examples/clean-improvement.json": [
+   "warehouse",
+   "ef2d8f1abbcad6dcfffc204c4a39ff0150950b16"
+  ],
+  "llvm/21-performance-methodology/examples/noise-only.json": [
+   "warehouse",
+   "fa3cb5a3ec104a52cc150c97e7fcf5f864df6e7c"
+  ],
+  "llvm/21-performance-methodology/examples/significant-but-trivial.json": [
+   "warehouse",
+   "03b2ee5eaecc7cceae770641c9a545f55963b320"
+  ],
+  "llvm/21-performance-methodology/examples/thermal-drift.json": [
+   "warehouse",
+   "4c35e6230f1fca788d9bca964bafd6f22c7c7e4e"
+  ],
+  "llvm/21-performance-methodology/examples/wall-clock-indicative.json": [
+   "warehouse",
+   "3c2c6b24c4c0a322ca98be2729b44699a7000386"
+  ],
+  "llvm/22-bcir-approach/01-correspondence-versus-structure.md": [
+   "warehouse",
+   "1b3592697a6d2082d6f644499f276ffc0319d976"
+  ],
+  "llvm/22-bcir-approach/02-what-k-bcir-prices.md": [
+   "warehouse",
+   "b3174cc5aa7bae018f7e0d25e82350ca242569e9"
+  ],
+  "llvm/22-bcir-approach/03-legality-before-cost.md": [
+   "warehouse",
+   "d98b00536154dcae3f028599e778a8dcc1e889d1"
+  ],
+  "llvm/22-bcir-approach/04-dialect-as-data.md": [
+   "warehouse",
+   "80b935397e3d3d1b9de8efddcdf908d358eaef6f"
+  ],
+  "llvm/22-bcir-approach/05-the-planner-is-a-query-planner.md": [
+   "warehouse",
+   "29aa809ee5a519958f7ed55a42e6ea69a278a64f"
+  ],
+  "llvm/22-bcir-approach/README.md": [
+   "warehouse",
+   "87cf677e5e59fca7b30a039918101cae700e4aa7"
+  ],
+  "llvm/23-version-movement/01-reading-the-delta.md": [
+   "warehouse",
+   "0d46236d717caab752e591b8ce476726f57d34e5"
+  ],
+  "llvm/23-version-movement/02-ptrtoaddr.md": [
+   "warehouse",
+   "fd3f201e57b3eec6a9f9bb9318c3104dce230a1d"
+  ],
+  "llvm/23-version-movement/03-conversions-and-shifts.md": [
+   "warehouse",
+   "ae1c042f63141cf48aff12357f2a0ca7054c0678"
+  ],
+  "llvm/23-version-movement/04-attributes-that-arrived.md": [
+   "warehouse",
+   "62a2f7e7e890e75fdcda6fd5b358c70021a85acb"
+  ],
+  "llvm/23-version-movement/README.md": [
+   "warehouse",
+   "dde8bbfcfd81f9c9224593ac1e7a00c587900c66"
+  ],
+  "llvm/23-version-movement/examples/conversions-and-shifts.ll": [
+   "warehouse",
+   "13070bc6d4ee6571930255761d317b5439432003"
+  ],
+  "llvm/23-version-movement/examples/ptrtoaddr-vs-ptrtoint.ll": [
+   "warehouse",
+   "b904220279f96d499c3457051e926be3992e59b6"
+  ],
+  "llvm/24-mlir-infrastructure/01-regions-blocks-and-the-two-syntaxes.md": [
+   "warehouse",
+   "d25398fea717951c73330f91eda2954f20be23d4"
+  ],
+  "llvm/24-mlir-infrastructure/02-interfaces.md": [
+   "warehouse",
+   "6ca00eba35b9d77fa65c26fea88652ea9161ad95"
+  ],
+  "llvm/24-mlir-infrastructure/03-the-pass-manager.md": [
+   "warehouse",
+   "518877d65dce633a5064cc8f0d538d351e689492"
+  ],
+  "llvm/24-mlir-infrastructure/04-bytecode-and-partial-lowering.md": [
+   "warehouse",
+   "dcd17a4cb6270fd8e0b5fe5718ec489d73f28745"
+  ],
+  "llvm/24-mlir-infrastructure/05-the-dialect-landscape.md": [
+   "warehouse",
+   "fe1fc8ffad13a1e0360e0018f91c758650e9a1ac"
+  ],
+  "llvm/24-mlir-infrastructure/README.md": [
+   "warehouse",
+   "1986424f44cd92539fd14a41dcb5ed604c6607ba"
+  ],
+  "llvm/24-mlir-infrastructure/examples/interfaces-inlining.mlir": [
+   "warehouse",
+   "52acdd8e24f4dda248e405691e67fb75060e3f1d"
+  ],
+  "llvm/24-mlir-infrastructure/examples/regions-and-blocks.mlir": [
+   "warehouse",
+   "97a1f9c6ae962157d34b0f1217f362c21de1779b"
+  ],
+  "llvm/24-mlir-infrastructure/examples/unrealized-casts.mlir": [
+   "warehouse",
+   "53e2fc61139819c87ff8480408e2c18841323593"
+  ],
+  "llvm/25-ml-dialects/01-the-abstraction-ladder.md": [
+   "warehouse",
+   "012869c1dc2bcf74c575ab22ba5676db4fa74d76"
+  ],
+  "llvm/25-ml-dialects/02-quantization-and-bcir.md": [
+   "warehouse",
+   "6ce761a179c219727f4e4e95dacae5a3353b33d4"
+  ],
+  "llvm/25-ml-dialects/03-sparsity-is-a-property-of-the-type.md": [
+   "warehouse",
+   "3f996ee78b1e3a3ae7b7565d8ab617f6186b8775"
+  ],
+  "llvm/25-ml-dialects/04-host-and-device.md": [
+   "warehouse",
+   "51a05b209e0a28ef2e041c2627e70fa938f650e9"
+  ],
+  "llvm/25-ml-dialects/README.md": [
+   "warehouse",
+   "9b1755c34d898709db4f214a9324d38eb46b90d2"
+  ],
+  "llvm/25-ml-dialects/examples/gpu-launch-outlining.mlir": [
+   "warehouse",
+   "69ebdf2071f64b510136813ec6c270a05c0ed231"
+  ],
+  "llvm/25-ml-dialects/examples/linalg-to-loops-needs-buffers.mlir": [
+   "warehouse",
+   "6e139238c864dfe3fb11e21e2131cc3f18e26f2a"
+  ],
+  "llvm/25-ml-dialects/examples/linalg-to-loops.mlir": [
+   "warehouse",
+   "ce89e084da1b57516c7d872c74d0a4e030b5c53e"
+  ],
+  "llvm/25-ml-dialects/examples/quant-cast-arithmetic.mlir": [
+   "warehouse",
+   "08b01a190b299855b9bc8b604639653712720d0e"
+  ],
+  "llvm/25-ml-dialects/examples/quant-clamp-only-when-narrowed.mlir": [
+   "warehouse",
+   "971ef09614b778b60cb7dffea67cdcf16c4e3b78"
+  ],
+  "llvm/25-ml-dialects/examples/quant-round-trip-folds-away.mlir": [
+   "warehouse",
+   "183c73f0d14421635da6fca3104d4c207aaf648a"
+  ],
+  "llvm/25-ml-dialects/examples/sparse-matvec-to-loops.mlir": [
+   "warehouse",
+   "4af14b54dd5c0218fd10b67889e3e6b882d84dd8"
+  ],
+  "llvm/25-ml-dialects/examples/tosa-matmul-to-linalg.mlir": [
+   "warehouse",
+   "67ea7e074d53610974d6d4d5699560738960fc9d"
+  ],
+  "llvm/CMakeLists.txt": [
+   "warehouse",
+   "89a87d12a90f0ca11903e1833ee9ce3ed9100d8f"
+  ],
+  "llvm/CURRICULUM.md": [
+   "warehouse",
+   "e53d65857a68df209482be50eaa0f7dc0bd81417"
+  ],
+  "llvm/EVAL.md": [
+   "warehouse",
+   "fdb89592b6ac639eec32cb63067c9047c0d4f430"
+  ],
+  "llvm/EXAMPLES.md": [
+   "warehouse",
+   "e344d8cd55239d4abe89db903cee1de77c8a6261"
+  ],
+  "llvm/INDEX.md": [
+   "warehouse",
+   "a1c71f41aed3a988d7f55b4f75e8a3a3380ad627"
+  ],
+  "llvm/NOTICE.md": [
+   "warehouse",
+   "03931b4d7de1868b6d330eb62f54e3d30ea07c0a"
+  ],
+  "llvm/README.md": [
+   "warehouse",
+   "0bf17c9dc53d085c722a2900108db71e4353b320"
+  ],
+  "llvm/RECIPES.md": [
+   "warehouse",
+   "137dc6225522eae6d776fa7f2215e9dfa9a5966e"
+  ],
+  "llvm/ROADMAP.md": [
+   "warehouse",
+   "7846d683048e428b7154e930ac57d4366cf3eca1"
+  ],
+  "llvm/SEMVER.md": [
+   "warehouse",
+   "24dcd188d2580403889df6e7ea6ba439204964dd"
+  ],
+  "llvm/START_HERE.md": [
+   "warehouse",
+   "52eab31d709d60af86360f04425812d198afceb9"
+  ],
+  "llvm/autograder/README.md": [
+   "warehouse",
+   "ed857721676c6a2dd031658a03ade0cc74d03cbc"
+  ],
+  "llvm/autograder/SECURITY.md": [
+   "warehouse",
+   "b5cfdbabe95a0c5a5d23459896e1f9e055f95b27"
+  ],
+  "llvm/autograder/exercises.json": [
+   "warehouse",
+   "fe51c8e4c0bd9cf3b2cc6d87b75e5a3ac29995be"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/001/answer.ll": [
+   "warehouse",
+   "82e5adbebcd5c20ad7ff5c078fb814847175f453"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/013/answer.ll": [
+   "warehouse",
+   "069f8acfc6d1af107bd7e4fde1e3c341791848de"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/025/answer.md": [
+   "warehouse",
+   "55ec0d4ff167e2fe7db00cf54aa3b6a7ace4505c"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/032/answer.md": [
+   "warehouse",
+   "8bc58768ffd8f1c97312149c2f975578f91c8648"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/039/answer.ll": [
+   "warehouse",
+   "c88d42ec2ddf74b4650355fc1761ac5eb7c4b1ea"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/041/answer.md": [
+   "warehouse",
+   "aa4eaa791ef0a8160bf489df3a2a19cded3e3c50"
+  ],
+  "llvm/autograder/fixtures/incomplete/attempts/042/answer.md": [
+   "warehouse",
+   "4bad65e7d88af2df0a0e7c69bab0a63fb2fceece"
+  ],
+  "llvm/autograder/fixtures/mlir/incomplete-bcir-conversion.mlir": [
+   "warehouse",
+   "68abc4a0e8c54842bcc0a16070bb4a8b0cef63a5"
+  ],
+  "llvm/autograder/manifests/001-add.json": [
+   "warehouse",
+   "4a99442728cd69f30a119678787d1b593989b2f7"
+  ],
+  "llvm/autograder/manifests/002-if-else-phi.json": [
+   "warehouse",
+   "a623454791db0246afbd80c83465a00f2bc0a65a"
+  ],
+  "llvm/autograder/manifests/003-loop-counter.json": [
+   "warehouse",
+   "15af7781f9bb7e661608e239d679cf1e033090b1"
+  ],
+  "llvm/autograder/manifests/004-global-load-store.json": [
+   "warehouse",
+   "a0ac547b6f9465d9902f081a39f85c630a6e8b55"
+  ],
+  "llvm/autograder/manifests/005-struct-gep.json": [
+   "warehouse",
+   "208d8f3c267b35aee38dcb223342a8256bd20f16"
+  ],
+  "llvm/autograder/manifests/006-array-of-structs-gep.json": [
+   "warehouse",
+   "0b60a1d099c9fd52415e01886e448d355007a73b"
+  ],
+  "llvm/autograder/manifests/007-vector-reduction.json": [
+   "warehouse",
+   "2b13c9b14e6b38211acaf570c37eced6e0d46238"
+  ],
+  "llvm/autograder/manifests/008-cmpxchg-loop.json": [
+   "warehouse",
+   "4038041394993f2e47fd521372468d077563794a"
+  ],
+  "llvm/autograder/manifests/009-intrinsic-metadata.json": [
+   "warehouse",
+   "1dfe79e8f4e62d6a0d6ba73e67df9a238f89d425"
+  ],
+  "llvm/autograder/manifests/010-vertex-edge-attribute-lowering.json": [
+   "warehouse",
+   "1ac5e4cbbb77f6bbe0693c0bcd849a349264a126"
+  ],
+  "llvm/autograder/manifests/011-register-binding-pattern.json": [
+   "warehouse",
+   "1abc65fd244f7ae8bc2cf6ddf80f0b2b6ecba55f"
+  ],
+  "llvm/autograder/manifests/012-custom-intrinsic-wrapper.json": [
+   "warehouse",
+   "2caa693989e3672be9ad5330d413881232de07bb"
+  ],
+  "llvm/autograder/manifests/013-mixed-stride-indexing.json": [
+   "warehouse",
+   "1f82a9cbbfb296c8b9489c206764c7439ce78feb"
+  ],
+  "llvm/autograder/manifests/014-ham-hint-metadata.json": [
+   "warehouse",
+   "16e981a65aaefdc9641befdf16c061ea183e3150"
+  ],
+  "llvm/autograder/manifests/015-mlir-to-llvm-lowering-review.json": [
+   "warehouse",
+   "916a3dff3d5174445d2d0d7ddc2174538c4332b2"
+  ],
+  "llvm/autograder/manifests/016-fix-phi-predecessor.json": [
+   "warehouse",
+   "63c0cf9d25f241f7757b0a9da185f7ade04187eb"
+  ],
+  "llvm/autograder/manifests/017-fix-duplicate-symbol.json": [
+   "warehouse",
+   "d082d27541ccefb699e7f9e5d07c1648ca5f50b6"
+  ],
+  "llvm/autograder/manifests/018-fix-immarg-intrinsic.json": [
+   "warehouse",
+   "07e9a518c3b2d852f9fbb32773e54a67af75b631"
+  ],
+  "llvm/autograder/manifests/019-fix-atomic-ordering.json": [
+   "warehouse",
+   "ed5ed420dcd03f3ea35844a4d6b750e249c6a1c8"
+  ],
+  "llvm/autograder/manifests/020-predict-mem2reg.json": [
+   "warehouse",
+   "d7d31250492c3e2693ee5597e6e0c7d4aadc5348"
+  ],
+  "llvm/autograder/manifests/021-predict-simplifycfg.json": [
+   "warehouse",
+   "1c14d410cdb761f68903975d5dc20d9565d31b05"
+  ],
+  "llvm/autograder/manifests/022-predict-loop-vectorizer.json": [
+   "warehouse",
+   "8ec1bc72e00401661772f359ee1d922d4b505b85"
+  ],
+  "llvm/autograder/manifests/023-debug-metadata-preservation.json": [
+   "warehouse",
+   "cc02249a6bc83851125dc4370d95bca585885121"
+  ],
+  "llvm/autograder/manifests/024-profile-metadata-branch-weights.json": [
+   "warehouse",
+   "9d258e80474446e96218228546d4ecf358ce893c"
+  ],
+  "llvm/autograder/manifests/025-attribute-contract-review.json": [
+   "warehouse",
+   "6d28ec54703a3eb480c366daeff66f963600aece"
+  ],
+  "llvm/autograder/manifests/026-poison-freeze-repair.json": [
+   "warehouse",
+   "0572c6a8bebe4732a8a12951696e528c77bbeb94"
+  ],
+  "llvm/autograder/manifests/027-fast-math-risk-review.json": [
+   "warehouse",
+   "d3786fb3e0eb9ebcead3828380140e9de7fd4238"
+  ],
+  "llvm/autograder/manifests/028-lower-vertex-edge-fragment.json": [
+   "warehouse",
+   "cd067fd6e4e202b89625db4ae31799542ca34fc2"
+  ],
+  "llvm/autograder/manifests/029-lower-ham-prefetch-hint.json": [
+   "warehouse",
+   "c86acda170b9d3ef3257f760925c6e9510a510a3"
+  ],
+  "llvm/autograder/manifests/030-lower-register-binding.json": [
+   "warehouse",
+   "ebec50cf43da46160245e7e9e29769b57b086b77"
+  ],
+  "llvm/autograder/manifests/031-lower-runtime-call-boundary.json": [
+   "warehouse",
+   "4826d6bc13fa57e3f710b088dcc5cd5529df8b06"
+  ],
+  "llvm/autograder/manifests/032-identify-mlir-dialect-boundaries.json": [
+   "warehouse",
+   "080e82bb3f4aa8a22702521f967ca704a772f17c"
+  ],
+  "llvm/autograder/manifests/033-lower-mlir-graph-op-to-llvm-dialect.json": [
+   "warehouse",
+   "c9595b570691b447c4f320e868e6f8bb23ae5695"
+  ],
+  "llvm/autograder/manifests/034-review-mlir-to-llvm-type-conversion.json": [
+   "warehouse",
+   "50c8396d449b4ccdd3cdb7540303202dfddf8a2f"
+  ],
+  "llvm/autograder/manifests/035-diagnose-missing-symbol-relocation.json": [
+   "warehouse",
+   "c1c3585407a68d453f30d1e959573e6b2211c4cd"
+  ],
+  "llvm/autograder/manifests/036-identify-orc-layer-failure.json": [
+   "warehouse",
+   "6cf165b1de5a37b22fef861927abca3101246260"
+  ],
+  "llvm/autograder/manifests/037-tablegen-to-mcinst-review.json": [
+   "warehouse",
+   "610593712e50ffbef6d586f797df0a54a137bcef"
+  ],
+  "llvm/autograder/manifests/038-custom-pass-bcir-invariants.json": [
+   "warehouse",
+   "0a09fcb82a2240dac6182b64a3c0804e62542009"
+  ],
+  "llvm/autograder/manifests/039-graph-description-to-llvm-metadata.json": [
+   "warehouse",
+   "2478a537c37803a966862be10e2f1320a9c0383f"
+  ],
+  "llvm/autograder/manifests/040-debug-gaadmsf-lowering.json": [
+   "warehouse",
+   "f6d174275c109ba5d1e3790605b8081316419304"
+  ],
+  "llvm/autograder/manifests/041-interpret-static-binary-evidence.json": [
+   "warehouse",
+   "7a31ccb47eb990cf92aecd4ee1413e9b5d4deb5e"
+  ],
+  "llvm/autograder/manifests/042-review-evidence-provenance.json": [
+   "warehouse",
+   "5f78ce06e594e4e23fd22badc1ea06e8459ee321"
+  ],
+  "llvm/autograder/mlir-examples.json": [
+   "warehouse",
+   "29b9cfe44ea3ab3bec88b214e81d1c2e4be3f61a"
+  ],
+  "llvm/autograder/schema/exercise.schema.json": [
+   "warehouse",
+   "8001b40567be724991a39b09a1755a9653305ad7"
+  ],
+  "llvm/autograder/tests/test_generate_exercise_variants.py": [
+   "warehouse",
+   "29034209dee8dcb6590c942aa773dc5ba45f8ba8"
+  ],
+  "llvm/autograder/tests/test_grade_exercises.py": [
+   "warehouse",
+   "f32a5c49893b4bea35da6e99dd27454b35df1f4b"
+  ],
+  "llvm/autograder/tests/test_run_eval.py": [
+   "warehouse",
+   "cdf42d950e7abdadb0cdcb4ec21ed16e8bdeeca0"
+  ],
+  "llvm/autograder/tests/test_security.py": [
+   "warehouse",
+   "f916006ccd06b342113d777593fc9c16aefb430a"
+  ],
+  "llvm/bcir-mapping/01-vertex-edge-attribute.md": [
+   "warehouse",
+   "e96d3b23a8aa9ddee211fa0f023158bfd130bf66"
+  ],
+  "llvm/bcir-mapping/02-register-binding.md": [
+   "warehouse",
+   "86128bcbff724d1766cfbed42ef16ab829508fd4"
+  ],
+  "llvm/bcir-mapping/03-mixed-stride-graphs.md": [
+   "warehouse",
+   "d9c97619c747d3ccbbb8a5b51d75c231f3a85492"
+  ],
+  "llvm/bcir-mapping/04-ham-hints.md": [
+   "warehouse",
+   "1c5f663bf85cbbfd509b0695fa912326f64b2309"
+  ],
+  "llvm/bcir-mapping/05-runtime-abi.md": [
+   "warehouse",
+   "dc0c492032997cf550dc018e51b68cc8434d2c41"
+  ],
+  "llvm/bcir-mapping/06-claim-lowering-pipeline.md": [
+   "warehouse",
+   "ae7b727a7cbcf38149a8917de15eea2d8ddb11bc"
+  ],
+  "llvm/bcir-mapping/07-gaadmsf-operations.md": [
+   "warehouse",
+   "1725459289bada7dea26fe13a4309f108e1a5704"
+  ],
+  "llvm/bcir-mapping/08-dragon-egg-operations.md": [
+   "warehouse",
+   "0fb62c3f0d7907cba52140680e0315db7bdea65f"
+  ],
+  "llvm/bcir-mapping/09-runtime-call-boundaries.md": [
+   "warehouse",
+   "b64e7c220411a5e1b069c3e6b0b0a0fb48b4b5e5"
+  ],
+  "llvm/bcir-mapping/10-metadata-and-diagnostics.md": [
+   "warehouse",
+   "44d208ba669e82e26dcee2fe57e4941e8f19100b"
+  ],
+  "llvm/bcir-mapping/11-normal-forms-and-verification.md": [
+   "warehouse",
+   "e93166d0a07c089d85046fadc9f72d297c53ac8b"
+  ],
+  "llvm/bcir-mapping/README.md": [
+   "warehouse",
+   "0f9c942d66d3f6c9802b809750d28a17d8645214"
+  ],
+  "llvm/bcir-mapping/examples/bcir-op-runtime-wrapper.ll": [
+   "warehouse",
+   "9fd629ab69ebf681075d6bb228bed560c0a54c99"
+  ],
+  "llvm/bcir-mapping/examples/bcir-operation.prompt.md": [
+   "warehouse",
+   "71c4dc06e93b1c0c692149a205f01a16a5afe00f"
+  ],
+  "llvm/bcir-mapping/examples/claim-resource-lookup.bcir.txt": [
+   "warehouse",
+   "4f85b4987567fde309f933630ec0b5862699412d"
+  ],
+  "llvm/bcir-mapping/examples/claim-resource-lookup.ll": [
+   "warehouse",
+   "9669744efc0ca07d3fc35fd4663a09e2234a5f72"
+  ],
+  "llvm/bcir-mapping/examples/diagnostic-metadata-preservation.ll": [
+   "warehouse",
+   "3dacdc481c211c2b591132f67df99253952111a9"
+  ],
+  "llvm/bcir-mapping/examples/diagnostic-metadata.prompt.md": [
+   "warehouse",
+   "2ea50725c206d328386d8420b01939600d81130d"
+  ],
+  "llvm/bcir-mapping/examples/graph-fragment-struct-gep.ll": [
+   "warehouse",
+   "e1ccfb788e11d8532a3c9a98c20052aded622b8a"
+  ],
+  "llvm/bcir-mapping/examples/graph-fragment.bcir.txt": [
+   "warehouse",
+   "e4c71bfd67992f81f0d7c0a5e50d300ddea6a00b"
+  ],
+  "llvm/bcir-mapping/examples/ham-hint-prefetch.ll": [
+   "warehouse",
+   "93d433d117c880279b194dd1b04bb96155ef7503"
+  ],
+  "llvm/bcir-mapping/examples/ham-hint.prompt.md": [
+   "warehouse",
+   "bc72edea2bf7c7de3accfe7930c699560f25b029"
+  ],
+  "llvm/bcir-mapping/examples/hardware-aware-gem-lowering.ll": [
+   "warehouse",
+   "08b801f186aa79741480c20506c069423d46b0e6"
+  ],
+  "llvm/bcir-mapping/examples/mixed-stride-byte-offset.ll": [
+   "warehouse",
+   "965afe70d22cdd406d7d8c7b83ef5e3637238da2"
+  ],
+  "llvm/bcir-mapping/examples/mixed-stride-graph.bcir.txt": [
+   "warehouse",
+   "cc2fd4dfe5f38ac26669e45e09eaeb6f75414e69"
+  ],
+  "llvm/bcir-mapping/examples/mixed-stride.ll": [
+   "warehouse",
+   "47ce8fee20ef0adff235dbaaff47c4e1b4b0f405"
+  ],
+  "llvm/bcir-mapping/examples/normal-form-drift.invalid.ll.txt": [
+   "warehouse",
+   "735455c2f65259b9ceb43fe1f260bc49460a2ee2"
+  ],
+  "llvm/bcir-mapping/examples/normal-form-metadata-loss.invalid.ll.txt": [
+   "warehouse",
+   "0edfd8db98b140808509d514d04eadabaa072040"
+  ],
+  "llvm/bcir-mapping/examples/normal-form-valid.ll": [
+   "warehouse",
+   "2bc39cfbb1e015cd3ac0042c40bfda3a541e94f9"
+  ],
+  "llvm/bcir-mapping/examples/register-binding.ll": [
+   "warehouse",
+   "7743d4fdcf0324b7420b801725fad8912829fe4e"
+  ],
+  "llvm/bcir-mapping/examples/vertex-edge-attribute.ll": [
+   "warehouse",
+   "69b2f5baa210effa739c1b9e616b6faab3eb23ec"
+  ],
+  "llvm/dataset/README.md": [
+   "warehouse",
+   "36d6e7b9481fa90df67c2d265f1d6a88e2ac833b"
+  ],
+  "llvm/dataset/VARIANT_POLICY.md": [
+   "warehouse",
+   "10df8e57551694464d9cce60cdce17f145493c62"
+  ],
+  "llvm/dataset/schema-v1.json": [
+   "warehouse",
+   "79a4fc2a9989d9723ba2dc750471fc66d5e2cbd7"
+  ],
+  "llvm/dataset/splits-v1.json": [
+   "warehouse",
+   "1f8afe10f573c4b6050678a8f907eeafe7f43870"
+  ],
+  "llvm/eval/EVAL_COMPLETED.md": [
+   "warehouse",
+   "da3eca78bbeb2d1f9869d53b99986345360d7e0e"
+  ],
+  "llvm/eval/README.md": [
+   "warehouse",
+   "539621dfef3a504b18da1fd50d632ab1c2bf5367"
+  ],
+  "llvm/examples/README.md": [
+   "warehouse",
+   "6b77519ccae249e8b00fd3b1ec93fc6363fe3cc6"
+  ],
+  "llvm/examples/broken-example.ll.txt": [
+   "warehouse",
+   "afab442d5a08f7cc44495f52d97c328c2edfe1e8"
+  ],
+  "llvm/exercises/001-add.prompt.md": [
+   "warehouse",
+   "98d46dc106d04fbb3b5f58fb1c470cfd6d4c5896"
+  ],
+  "llvm/exercises/001-add.solution.ll": [
+   "warehouse",
+   "bb41a5894ad3c0b0f2d95800cd501d5d17dadad2"
+  ],
+  "llvm/exercises/002-if-else-phi.prompt.md": [
+   "warehouse",
+   "89ce1e3f807956ec17ad59bb62622121b62f099b"
+  ],
+  "llvm/exercises/002-if-else-phi.solution.ll": [
+   "warehouse",
+   "c50bb5844e1a473577c2460cab91579fc65cd0a9"
+  ],
+  "llvm/exercises/003-loop-counter.prompt.md": [
+   "warehouse",
+   "b8b6be39d6656c639cdf3d79833205372a7fcc03"
+  ],
+  "llvm/exercises/003-loop-counter.solution.ll": [
+   "warehouse",
+   "4106643b857f0880064233a517fc14b4e41767a5"
+  ],
+  "llvm/exercises/004-global-load-store.prompt.md": [
+   "warehouse",
+   "7c3175880ad64e478fddd81ea7dd10e804a153de"
+  ],
+  "llvm/exercises/004-global-load-store.solution.ll": [
+   "warehouse",
+   "eb1827b213ce30de6300f1c4f9d1227c21c7ae38"
+  ],
+  "llvm/exercises/005-struct-gep.prompt.md": [
+   "warehouse",
+   "50f71c2b5d582bac4d4de75dc290d37c52b383ad"
+  ],
+  "llvm/exercises/005-struct-gep.solution.ll": [
+   "warehouse",
+   "798771fe6c106c110082376e94e101349dfd61b8"
+  ],
+  "llvm/exercises/006-array-of-structs-gep.prompt.md": [
+   "warehouse",
+   "e4ed45ebf61901598768ee50c0784feb6869ba7a"
+  ],
+  "llvm/exercises/006-array-of-structs-gep.solution.ll": [
+   "warehouse",
+   "bd250b0170fcff497a079b2c7350047b573d4461"
+  ],
+  "llvm/exercises/007-vector-reduction.prompt.md": [
+   "warehouse",
+   "a2346b455affa74a8bcd8d02ecc9768201d94c76"
+  ],
+  "llvm/exercises/007-vector-reduction.solution.ll": [
+   "warehouse",
+   "0a50af13bdda8091b9a878444ec85bb4c8057744"
+  ],
+  "llvm/exercises/008-cmpxchg-loop.prompt.md": [
+   "warehouse",
+   "348f88d4864de4dda8421acdf7b8246d0a60da1f"
+  ],
+  "llvm/exercises/008-cmpxchg-loop.solution.ll": [
+   "warehouse",
+   "6cf49b18ad3a8b6204727814f41624db30a1ec21"
+  ],
+  "llvm/exercises/009-intrinsic-metadata.prompt.md": [
+   "warehouse",
+   "9d5ba9f68a7fd8254d0ea31a3457d3e08ab11e87"
+  ],
+  "llvm/exercises/009-intrinsic-metadata.solution.ll": [
+   "warehouse",
+   "72d63d972a27ea77cd04c1a037f83ade0e3bd18b"
+  ],
+  "llvm/exercises/010-vertex-edge-attribute-lowering.prompt.md": [
+   "warehouse",
+   "a8019ecc40d30f49fe76378394ce8ee6f3065d48"
+  ],
+  "llvm/exercises/010-vertex-edge-attribute-lowering.solution.ll": [
+   "warehouse",
+   "5872b22cce5825af14e83632bb4190eb3ea416b3"
+  ],
+  "llvm/exercises/011-register-binding-pattern.prompt.md": [
+   "warehouse",
+   "25958aa17778967421529618ac969e37fb5da877"
+  ],
+  "llvm/exercises/011-register-binding-pattern.solution.ll": [
+   "warehouse",
+   "f8917e404e41cef32c2ce36f0e041995bdbb07e7"
+  ],
+  "llvm/exercises/012-custom-intrinsic-wrapper.prompt.md": [
+   "warehouse",
+   "f954d728f341a86ea006a4ef592f9cfb5cd60012"
+  ],
+  "llvm/exercises/012-custom-intrinsic-wrapper.solution.ll": [
+   "warehouse",
+   "758390c4b9077c1351d412ae6672953e4f075e9d"
+  ],
+  "llvm/exercises/013-mixed-stride-indexing.prompt.md": [
+   "warehouse",
+   "ef12ef763d2a8e184e3bc8d267a4377441732799"
+  ],
+  "llvm/exercises/013-mixed-stride-indexing.solution.ll": [
+   "warehouse",
+   "93dba16fc71c5d2f9b4c19c1b60cbdc23d60a415"
+  ],
+  "llvm/exercises/014-ham-hint-metadata.prompt.md": [
+   "warehouse",
+   "2a9071a8e07747e8bc51ad688a25966337c9dae8"
+  ],
+  "llvm/exercises/014-ham-hint-metadata.solution.ll": [
+   "warehouse",
+   "d4a3eb17894a357ee77010d47e663bfd7671eec6"
+  ],
+  "llvm/exercises/015-mlir-to-llvm-lowering-review.candidate.mlir": [
+   "warehouse",
+   "03f7c9554dca8e25340c9f770ff3c292a7399981"
+  ],
+  "llvm/exercises/015-mlir-to-llvm-lowering-review.good.ll": [
+   "warehouse",
+   "c871f6d0538628292c50b6f0e5626dca20b1de6c"
+  ],
+  "llvm/exercises/015-mlir-to-llvm-lowering-review.prompt.md": [
+   "warehouse",
+   "278740aecdc70f00e0f6acbc9e3f1cfac3714853"
+  ],
+  "llvm/exercises/016-fix-phi-predecessor.invalid.ll.txt": [
+   "warehouse",
+   "281fc90fa1790fbbfba02c0510c1bc395084f850"
+  ],
+  "llvm/exercises/016-fix-phi-predecessor.prompt.md": [
+   "warehouse",
+   "47ba7b11c993397d3cd6965616377474944281e5"
+  ],
+  "llvm/exercises/016-fix-phi-predecessor.solution.ll": [
+   "warehouse",
+   "c5ed67527de2e945375622defff835f3d41d21ff"
+  ],
+  "llvm/exercises/017-fix-duplicate-symbol.invalid.ll.txt": [
+   "warehouse",
+   "820c44a76370187268a507430ec35f5ab9ade191"
+  ],
+  "llvm/exercises/017-fix-duplicate-symbol.prompt.md": [
+   "warehouse",
+   "bfc40a0fb9c274f9f70e9ef42c38568aa678f519"
+  ],
+  "llvm/exercises/017-fix-duplicate-symbol.solution.ll": [
+   "warehouse",
+   "c8152e02bdae903d077c76e3236e882d50843931"
+  ],
+  "llvm/exercises/018-fix-immarg-intrinsic.invalid.ll.txt": [
+   "warehouse",
+   "1f64bbe01c9b5899672660e5f27a63889e8299a6"
+  ],
+  "llvm/exercises/018-fix-immarg-intrinsic.prompt.md": [
+   "warehouse",
+   "3e14978fec56079fca1e9fbbf591a8070b4c694a"
+  ],
+  "llvm/exercises/018-fix-immarg-intrinsic.solution.ll": [
+   "warehouse",
+   "7088dfc842d71b0610dfcf59edadb79cdba107c8"
+  ],
+  "llvm/exercises/019-fix-atomic-ordering.invalid.ll.txt": [
+   "warehouse",
+   "c167e19484aed10057cb44e869abb5b57da12c74"
+  ],
+  "llvm/exercises/019-fix-atomic-ordering.prompt.md": [
+   "warehouse",
+   "aaddecd12bede1ba099fe39b5ecaab2ea23def3b"
+  ],
+  "llvm/exercises/019-fix-atomic-ordering.solution.ll": [
+   "warehouse",
+   "5eb676bdef571826d57d4bcbefb0a9443f465e78"
+  ],
+  "llvm/exercises/020-predict-mem2reg.after-mem2reg.ll": [
+   "warehouse",
+   "d05248c1d50e9655deb856e03764ea531fd6475d"
+  ],
+  "llvm/exercises/020-predict-mem2reg.input.ll": [
+   "warehouse",
+   "4c244e392554ed7bb5f4e6fea0bd4011f9e75092"
+  ],
+  "llvm/exercises/020-predict-mem2reg.prompt.md": [
+   "warehouse",
+   "26527049e72cb726a5d013e44ef8c60ab8e5ff73"
+  ],
+  "llvm/exercises/021-predict-simplifycfg.after-simplifycfg.ll": [
+   "warehouse",
+   "c4e72700c3d81ff07b61bbbaba2913a7eb2319ac"
+  ],
+  "llvm/exercises/021-predict-simplifycfg.input.ll": [
+   "warehouse",
+   "33d75aba95da9cf06c941f6a699953ab58d77702"
+  ],
+  "llvm/exercises/021-predict-simplifycfg.prompt.md": [
+   "warehouse",
+   "f40e25ccf1662c6fd6637aecf7bfc99eff24d7fc"
+  ],
+  "llvm/exercises/022-predict-loop-vectorizer.input.ll": [
+   "warehouse",
+   "0e5bd03bd7de44d55b852669c7206f0ad5e24eb7"
+  ],
+  "llvm/exercises/022-predict-loop-vectorizer.prompt.md": [
+   "warehouse",
+   "c4435abb78b9c7f44a24c2af684a526233bff4df"
+  ],
+  "llvm/exercises/023-debug-metadata-preservation.prompt.md": [
+   "warehouse",
+   "473aaf6216c96cd1d5c90f80e6ffe3dc0243df63"
+  ],
+  "llvm/exercises/023-debug-metadata-preservation.solution.ll": [
+   "warehouse",
+   "fb044978f3b6f47ea59bd3ae4bb3c5dbd7ad9f47"
+  ],
+  "llvm/exercises/024-profile-metadata-branch-weights.prompt.md": [
+   "warehouse",
+   "188fec828333a525ef9493abb569be433019ef52"
+  ],
+  "llvm/exercises/024-profile-metadata-branch-weights.solution.ll": [
+   "warehouse",
+   "9c622b8c26666475b169af99eca261e02707a72e"
+  ],
+  "llvm/exercises/025-attribute-contract-review.prompt.md": [
+   "warehouse",
+   "a95a6e6bf28e6d0b20a0ed22a734b1a229be8607"
+  ],
+  "llvm/exercises/025-attribute-contract-review.solution.md": [
+   "warehouse",
+   "7c4b92b64adac674c424eb6bce97b0b08937ffff"
+  ],
+  "llvm/exercises/026-poison-freeze-repair.invalid.ll.txt": [
+   "warehouse",
+   "0094df78ec8e0934e3b7f791921d113785f230bf"
+  ],
+  "llvm/exercises/026-poison-freeze-repair.prompt.md": [
+   "warehouse",
+   "f7b8ff6cf5592f286ac0b3cf134038a821d5cbc4"
+  ],
+  "llvm/exercises/026-poison-freeze-repair.solution.ll": [
+   "warehouse",
+   "94b98af2c54be9ce4ef89eb899b56a7f52c16dcb"
+  ],
+  "llvm/exercises/027-fast-math-risk-review.prompt.md": [
+   "warehouse",
+   "815e43e3842bdbe3334805cc25eeeb9988352a9b"
+  ],
+  "llvm/exercises/027-fast-math-risk-review.solution.md": [
+   "warehouse",
+   "3df7c22e1c9609a7f748553cb37d7be98c28e3b1"
+  ],
+  "llvm/exercises/028-lower-vertex-edge-fragment.prompt.md": [
+   "warehouse",
+   "643da067937eae3200ab32973146105167174947"
+  ],
+  "llvm/exercises/028-lower-vertex-edge-fragment.solution.ll": [
+   "warehouse",
+   "a54158e69e8e7ee4e7d10f401b9e5f76b3773199"
+  ],
+  "llvm/exercises/029-lower-ham-prefetch-hint.prompt.md": [
+   "warehouse",
+   "5f2f2ea210fb3b93724dd2d6bf89468f2cefb5e3"
+  ],
+  "llvm/exercises/029-lower-ham-prefetch-hint.solution.ll": [
+   "warehouse",
+   "8db674704fc19374ef966fc77953dcb5fbb7506a"
+  ],
+  "llvm/exercises/030-lower-register-binding.prompt.md": [
+   "warehouse",
+   "29565a7771f9d4b41057699a2e704b0e5f9290ff"
+  ],
+  "llvm/exercises/030-lower-register-binding.solution.ll": [
+   "warehouse",
+   "09a4fbed63e0f43f37f0c0241c4de7e8a2afd2dc"
+  ],
+  "llvm/exercises/031-lower-runtime-call-boundary.prompt.md": [
+   "warehouse",
+   "708cc95ae0de4510abec63ae2c449ec35ffa03fe"
+  ],
+  "llvm/exercises/031-lower-runtime-call-boundary.solution.ll": [
+   "warehouse",
+   "6a6cc475d73e312dc331e6715cba00d647f2d41f"
+  ],
+  "llvm/exercises/032-identify-mlir-dialect-boundaries.prompt.md": [
+   "warehouse",
+   "d61f80dbf9542350705ab8805ddd1a2996f7a0e2"
+  ],
+  "llvm/exercises/032-identify-mlir-dialect-boundaries.solution.md": [
+   "warehouse",
+   "ef5818cdbc2337a7691cae96f744da65c3d8b78c"
+  ],
+  "llvm/exercises/033-lower-mlir-graph-op-to-llvm-dialect.prompt.md": [
+   "warehouse",
+   "8c3b8a80dc329bf8984882a81ff66446cf69d6a8"
+  ],
+  "llvm/exercises/033-lower-mlir-graph-op-to-llvm-dialect.solution.md": [
+   "warehouse",
+   "33d6e88ba61df4074c772376d33c21cbefa44a0d"
+  ],
+  "llvm/exercises/034-review-mlir-to-llvm-type-conversion.prompt.md": [
+   "warehouse",
+   "acf1c33c439db098df4ddba99bef1ae175fd6f44"
+  ],
+  "llvm/exercises/034-review-mlir-to-llvm-type-conversion.solution.md": [
+   "warehouse",
+   "f2dcc5b7887c7bec735841f15bc492c8c343893c"
+  ],
+  "llvm/exercises/035-diagnose-missing-symbol-relocation.prompt.md": [
+   "warehouse",
+   "2481d478533e26a1c4bcf0a66d65ab3696a5d94d"
+  ],
+  "llvm/exercises/035-diagnose-missing-symbol-relocation.solution.md": [
+   "warehouse",
+   "60dab8fd85902727552fd57482f42157c9515555"
+  ],
+  "llvm/exercises/036-identify-orc-layer-failure.prompt.md": [
+   "warehouse",
+   "9af2ad97f2d8e3c40f3215362a6c7cae9eb02047"
+  ],
+  "llvm/exercises/036-identify-orc-layer-failure.solution.md": [
+   "warehouse",
+   "b785572ad2d69d773aa472fadfac0894caadaedb"
+  ],
+  "llvm/exercises/037-tablegen-to-mcinst-review.prompt.md": [
+   "warehouse",
+   "006e84b1849f4a651620319e2ec987cb42d8aa96"
+  ],
+  "llvm/exercises/037-tablegen-to-mcinst-review.solution.md": [
+   "warehouse",
+   "9d6af5c93440a1fb208bdb9771211deee87285a9"
+  ],
+  "llvm/exercises/038-custom-pass-bcir-invariants.prompt.md": [
+   "warehouse",
+   "548b31c3ee6fe7b27e54e065a502c5b8465f302e"
+  ],
+  "llvm/exercises/038-custom-pass-bcir-invariants.solution.md": [
+   "warehouse",
+   "b77633b575399d6eb8b32ae99e621481fe0de253"
+  ],
+  "llvm/exercises/039-graph-description-to-llvm-metadata.prompt.md": [
+   "warehouse",
+   "f7bbeb9f559a755cfe6417dde2d052019363fc6c"
+  ],
+  "llvm/exercises/039-graph-description-to-llvm-metadata.solution.ll": [
+   "warehouse",
+   "a9117e89f3c01a7718b64912623d2a9ea854cb76"
+  ],
+  "llvm/exercises/040-debug-gaadmsf-lowering.invalid.ll.txt": [
+   "warehouse",
+   "9cb1c0f6ab6c4fdf9d1cc4ce08178ccc4556df7c"
+  ],
+  "llvm/exercises/040-debug-gaadmsf-lowering.prompt.md": [
+   "warehouse",
+   "e60a325aaa213238b6920a1c9cca24c5b45c6b7e"
+  ],
+  "llvm/exercises/040-debug-gaadmsf-lowering.solution.ll": [
+   "warehouse",
+   "943bb00cb0ea406e13288eb5ff354f2bbd3a7078"
+  ],
+  "llvm/exercises/041-interpret-static-binary-evidence.prompt.md": [
+   "warehouse",
+   "240fa53608608c1ce436086d5dc43cee42a14240"
+  ],
+  "llvm/exercises/041-interpret-static-binary-evidence.solution.md": [
+   "warehouse",
+   "4829fea6d5e9b1cae9f4abace0166e61e751768a"
+  ],
+  "llvm/exercises/042-review-evidence-provenance.prompt.md": [
+   "warehouse",
+   "37825baccebf6547e2210e5b263d2ea9a616ee41"
+  ],
+  "llvm/exercises/042-review-evidence-provenance.solution.md": [
+   "warehouse",
+   "d6f466c6fff1aac33442284cdc8da87a7beab45a"
+  ],
+  "llvm/exercises/README.md": [
+   "warehouse",
+   "8919317fd821e0c7ae32319d843b72ec56867188"
+  ],
+  "llvm/exercises/adversarial/001-poison-feeds-branch.invalid.ll.txt": [
+   "warehouse",
+   "6f97fb5881502168fa81b28a01931adc3642036c"
+  ],
+  "llvm/exercises/adversarial/002-metadata-dropped-after-transform.invalid.ll.txt": [
+   "warehouse",
+   "195c593e9a6e9ebff3166fe1dadc256ebcdd7e18"
+  ],
+  "llvm/exercises/adversarial/003-alignment-too-strong.invalid.ll.txt": [
+   "warehouse",
+   "62c67e0db2a34a6ba6dc0ae772dee4fa95b2a236"
+  ],
+  "llvm/exercises/adversarial/004-address-space-cast-misuse.invalid.ll.txt": [
+   "warehouse",
+   "d4778615f7f5ee098af3e4fceab8774028bfb854"
+  ],
+  "llvm/exercises/adversarial/005-opaque-pointer-gep-source-type-assumption.invalid.ll.txt": [
+   "warehouse",
+   "642b5b9a8cecde6c32daa2e27c0f5f552c06472c"
+  ],
+  "llvm/exercises/adversarial/README.md": [
+   "warehouse",
+   "924efc519077d427044c759b50d438dc10e634fd"
+  ],
+  "llvm/exercises/adversarial/abi-attribute-mismatch.invalid.ll.txt": [
+   "warehouse",
+   "288f5dfdc1c196e81517dfec5e554a02c74956dc"
+  ],
+  "llvm/exercises/adversarial/address-space-collapse-risk.ll": [
+   "warehouse",
+   "b62cd0106056a4d6a2e7de5cdb0eb8b87f40e79e"
+  ],
+  "llvm/exercises/adversarial/bcir-mapping-drift-risk.ll": [
+   "warehouse",
+   "bae09a991993d5e61f19ab1b4e647498c8033d99"
+  ],
+  "llvm/exercises/adversarial/metadata-drop-risk.ll": [
+   "warehouse",
+   "628e8c03ac5f2ab10d69585b465666e6bd7a9c3a"
+  ],
+  "llvm/exercises/adversarial/operand-bundle-loss-risk.ll": [
+   "warehouse",
+   "df8fbf0897ac175f0a80fec39cfff3287f8c1da0"
+  ],
+  "llvm/exercises/adversarial/poison-branch-valid-risk.ll": [
+   "warehouse",
+   "e6003f384c4e9e256c35589330884894ce287de2"
+  ],
+  "llvm/exercises/adversarial/target-specific-intrinsic-misuse-risk.ll": [
+   "warehouse",
+   "efc6d5709c2c3eed29fade668a52fdd6c53e43b4"
+  ],
+  "llvm/exercises/templates/add-metadata-preserve-verifier-validity.prompt.md": [
+   "warehouse",
+   "769f8d17966ad8308b1f1d9eed79c221ad99a0b0"
+  ],
+  "llvm/exercises/templates/diagnose-optimizer-bcir-mapping-drift.prompt.md": [
+   "warehouse",
+   "c895d4593972e651332b65755d4bc786e808f586"
+  ],
+  "llvm/exercises/templates/fuzz-bcir-lowering.prompt.md": [
+   "warehouse",
+   "89bb1ae16dd054658f3eb7f1d5d4f50b9cba5c50"
+  ],
+  "llvm/exercises/templates/lower-bcir-graph-fragment-1to1-registers.prompt.md": [
+   "warehouse",
+   "c14a11d9c43c06c359710caf5b267e717b2d0f7e"
+  ],
+  "llvm/exercises/templates/preserve-metadata-through-pass.prompt.md": [
+   "warehouse",
+   "a30ebc65496c27d5de4d2c709c9b8230a78d9e11"
+  ],
+  "llvm/exercises/templates/review-adversarial-ir.prompt.md": [
+   "warehouse",
+   "7f80581b61ae7fde0d630ac5284d2f122e029cfb"
+  ],
+  "llvm/exercises/templates/review-mixed-stride-lowering.prompt.md": [
+   "warehouse",
+   "75511483f6cc8ab8df735fb87885875fe5538b09"
+  ],
+  "llvm/indexes/backend-and-jit.md": [
+   "warehouse",
+   "62aeef885937205afb7d23936d1118d0bdafee30"
+  ],
+  "llvm/indexes/bcir-crossrefs.md": [
+   "warehouse",
+   "f6ace11e70478c1a0aa8dbc10c257ead9bc91a75"
+  ],
+  "llvm/indexes/bcir-patterns.md": [
+   "warehouse",
+   "9728260d91c2251700fe7fe10114d8c757740b75"
+  ],
+  "llvm/indexes/concurrency-and-atomics.md": [
+   "warehouse",
+   "1525ad7002033608d710b772c09a626b83ae3a80"
+  ],
+  "llvm/indexes/exercises.md": [
+   "warehouse",
+   "619c911a74bee07c675b6aa5fbb53ae55c0bb2cc"
+  ],
+  "llvm/indexes/frontend-and-production-lowering.md": [
+   "warehouse",
+   "39eb39f9a4ed2d6a407c9a6ab37f7e0c2d49e311"
+  ],
+  "llvm/indexes/instructions.md": [
+   "warehouse",
+   "3c78e5658b075364780cee621210be6d2240ad46"
+  ],
+  "llvm/indexes/intrinsics-special-types.md": [
+   "warehouse",
+   "ea318bc0d9e388a3a6d06b45fbd66b3a1abfa66e"
+  ],
+  "llvm/indexes/keywords.md": [
+   "warehouse",
+   "a1d83d45e0cec06538781c5d7d0a72a8a05a0665"
+  ],
+  "llvm/indexes/optimizer-passes.md": [
+   "warehouse",
+   "54129848698df3b9c28461f79c723520d46188fd"
+  ],
+  "llvm/indexes/performance-and-evidence.md": [
+   "warehouse",
+   "25d435fa61c35d60575bd53e20fb6f8d97c2d7e7"
+  ],
+  "llvm/indexes/symbols.md": [
+   "warehouse",
+   "eadb2130461edf5d70fc1ec96fae09836279c5f6"
+  ],
+  "llvm/indexes/topics.md": [
+   "warehouse",
+   "0beb3342ea81372d2232cabdc557b51ce8428b7b"
+  ],
+  "llvm/quickref/README.md": [
+   "warehouse",
+   "0d8f928a0961c42af7ecf487e3b78453e783c08c"
+  ],
+  "llvm/quickref/advanced-ir.md": [
+   "warehouse",
+   "b60c6db4c39e04a11201ca1ad7853078bd4c7b05"
+  ],
+  "llvm/quickref/bcir-lowering.md": [
+   "warehouse",
+   "d9f6e5d6fb66a6edd318c3d98cb1339622c5e763"
+  ],
+  "llvm/quickref/metadata.md": [
+   "warehouse",
+   "1a28cfde3406e1ab837c83746970508a84923451"
+  ],
+  "llvm/quickref/mlir-bridge.md": [
+   "warehouse",
+   "c24327571c966458871041d3f1f621e0fc09b693"
+  ],
+  "llvm/quickref/new-pass-manager.md": [
+   "warehouse",
+   "b5b6d52312ce9927d7b3bd03d32b7e9d1e9f5be7"
+  ],
+  "llvm/quickref/opaque-pointers.md": [
+   "warehouse",
+   "14cae439bf04489adaac8022ecba5a8efc58b504"
+  ],
+  "llvm/quickref/vectorization.md": [
+   "warehouse",
+   "b5ac69d7481cbed47c8c6755813757c9940f7c93"
+  ],
+  "llvm/reference/glossary.md": [
+   "warehouse",
+   "f3f1f8001384f54f525786d042d4535669fe4aa1"
+  ],
+  "llvm/reference/instruction-quickref.md": [
+   "warehouse",
+   "a070e2e0bc04bc305540543602ed45fc947eed45"
+  ],
+  "llvm/reference/intrinsics-quickref.md": [
+   "warehouse",
+   "265c0e5d82fb821c5e221c55369ac0b9aa9a8fd3"
+  ],
+  "llvm/reference/intrinsics.md": [
+   "warehouse",
+   "15ac165313f9f9618ed9c48ef14cc98707b797ed"
+  ],
+  "llvm/reference/langref-attribute-dispositions.json": [
+   "warehouse",
+   "295de69427b62d350e4b2173d6cb59ab87b3fc40"
+  ],
+  "llvm/reference/langref-delta-dispositions.json": [
+   "warehouse",
+   "b226b6bf7b8d249b708db66b671903a8e54ce0b9"
+  ],
+  "llvm/reference/langref-intrinsic-dispositions.json": [
+   "warehouse",
+   "f217eadb2521a40555ad293c72764c03f467e614"
+  ],
+  "llvm/reference/llvm-surface-18.json": [
+   "warehouse",
+   "d3fa89a08cc0122ff09774f10b8e60a7b0a9dd37"
+  ],
+  "llvm/reference/llvm-surface-23.json": [
+   "warehouse",
+   "5e397a0d4eddf3fc85193c598c314fcf5947d183"
+  ],
+  "llvm/reference/mlir-dialect-dispositions.json": [
+   "warehouse",
+   "972f29c8791458855743d242b27db1165075d360"
+  ],
+  "llvm/reference/mlir-surface-23.json": [
+   "warehouse",
+   "72f22c8bb39b372f4085d17eac491f4a9d0b1164"
+  ],
+  "llvm/tests/advanced-llvm-verifiers.test": [
+   "warehouse",
+   "b40cbf6f1969088ea66029cb85b44cdf69883043"
+  ],
+  "llvm/tests/advanced-navigation.test": [
+   "warehouse",
+   "b0aac43d75f86645e86e82fb1f7f44963885d8f3"
+  ],
+  "llvm/tests/adversarial-fixtures.test": [
+   "warehouse",
+   "51dd6cde3e273c2e57f331ceae2d0ad24bae3031"
+  ],
+  "llvm/tests/dataset-export-determinism.test": [
+   "warehouse",
+   "e0977bd421a961bbc442b8048d95dd8cfff1f498"
+  ],
+  "llvm/tests/lit.cfg.py": [
+   "warehouse",
+   "c9eb7216e0ba175d9c514a7a920d345c443ac299"
+  ],
+  "llvm/tests/malformed-submission.test": [
+   "warehouse",
+   "45459da5e474401c3572e8903bff20634369f895"
+  ],
+  "llvm/tests/manifest-validation.test": [
+   "warehouse",
+   "c7d0cfa76ffe71fc8af768f6472665a4025ef44d"
+  ],
+  "llvm/tests/opaque-pointers.test": [
+   "warehouse",
+   "a3949a8bb276a674ee89a929a318aaeadb64bbe9"
+  ],
+  "llvm/tests/opt-diff.test": [
+   "warehouse",
+   "c9b1bc24b25208f31f77d0f3c3562cab84b15853"
+  ],
+  "llvm/tests/partial-credit-fixtures.test": [
+   "warehouse",
+   "d78bb8d19451fde90020ac4b4751a99143e7f263"
+  ],
+  "llvm/tests/reference-full-scores.test": [
+   "warehouse",
+   "88d7cc498152ec792e1819d28d72e43f216cdeb1"
+  ],
+  "llvm/tools/README.md": [
+   "warehouse",
+   "9ce32d82d3938fe6ad465c85f0b4eb01cd47c4d8"
+  ],
+  "llvm/tools/analyze-benchmark-samples.py": [
+   "warehouse",
+   "df28ffe660bdd103da65e798faf30e759c2041b5"
+  ],
+  "llvm/tools/build-pass-plugin.sh": [
+   "warehouse",
+   "49aceadb75bbc509363d10713bb2ff4eedc0e36d"
+  ],
+  "llvm/tools/corpus_text.py": [
+   "warehouse",
+   "7adac19aa46a7b0fe073112b3f9103d7940e3038"
+  ],
+  "llvm/tools/demo-debug-pipeline.sh": [
+   "warehouse",
+   "42d89a7ee79ae0073074cb6f3e5a30d9fe5cdfe3"
+  ],
+  "llvm/tools/demo-mem2reg.sh": [
+   "warehouse",
+   "a28aeae7499bf3f5e907237d3ec87085218dc441"
+  ],
+  "llvm/tools/demo-o2.sh": [
+   "warehouse",
+   "244714f8d362a4ad4ed51833005ec375e1521e2f"
+  ],
+  "llvm/tools/demo-vectorize.sh": [
+   "warehouse",
+   "2d5dcfca2f9323cb080f7c4da03f659aa33c78b4"
+  ],
+  "llvm/tools/distill_sources.py": [
+   "warehouse",
+   "c66e50e0465b17cae89b514e0cd36b507a96338e"
+  ],
+  "llvm/tools/export-exercise-dataset.py": [
+   "warehouse",
+   "31c8f1742d9c6929f3fdcf12a27396c635405921"
+  ],
+  "llvm/tools/generate-binary-analysis-fixtures.py": [
+   "warehouse",
+   "39d7d338804da12e98c5a491e7cb025224948d2d"
+  ],
+  "llvm/tools/generate-exercise-variants.py": [
+   "warehouse",
+   "9b90eee5613c75ab329685b21937a8f764e5030b"
+  ],
+  "llvm/tools/grade-exercises.py": [
+   "warehouse",
+   "4f9e9841dd2104f2c8054323f979e1b83ff438ba"
+  ],
+  "llvm/tools/grade-exercises.sh": [
+   "warehouse",
+   "70426dd609964877133cdf70f02bffad5ad2eab3"
+  ],
+  "llvm/tools/llvm_profile.py": [
+   "warehouse",
+   "f8cde192bb223d44097dee94af57633c204727e0"
+  ],
+  "llvm/tools/llvm_toolchain.py": [
+   "warehouse",
+   "ec396a1133a666436f8865f00dc5cb577e88931d"
+  ],
+  "llvm/tools/probe-hardware-counters.py": [
+   "warehouse",
+   "1f7e08d0bd97137df397054a717a9cc3809388c0"
+  ],
+  "llvm/tools/run-bolt-experiment.sh": [
+   "warehouse",
+   "9478a178f751976cb3eae6e789347aa8db69eb3d"
+  ],
+  "llvm/tools/run-eval.py": [
+   "warehouse",
+   "99fce0a1553186d69283edc0fe51dbac3af97a3b"
+  ],
+  "llvm/tools/run-if-tools.sh": [
+   "warehouse",
+   "cfc5950ec1fb7057836575cfa5c27813d5b00e8a"
+  ],
+  "llvm/tools/run-lto-matrix.sh": [
+   "warehouse",
+   "5021c02dea0f76b118858eb0bdcf652ae79db899"
+  ],
+  "llvm/tools/smoke-bolt.sh": [
+   "warehouse",
+   "2cbc3c4530ccfe3064574bc4e336a9c72c3af660"
+  ],
+  "llvm/tools/smoke-llc-skip.txt": [
+   "warehouse",
+   "c9e5b3370cb119e51275909aa5ea1c7280cd83cc"
+  ],
+  "llvm/tools/smoke-llc.sh": [
+   "warehouse",
+   "c5544ff4ba664e7a92fda99bda2517f9670aaa72"
+  ],
+  "llvm/tools/smoke-lli.sh": [
+   "warehouse",
+   "f7eb5787aed8bee49c002e563c1893ec51bcdbee"
+  ],
+  "llvm/tools/verify-adversarial-fixtures.sh": [
+   "warehouse",
+   "1fa0606f326e519209709790b5a9dda80becfe5a"
+  ],
+  "llvm/tools/verify-bcir-approach.py": [
+   "warehouse",
+   "9888d1bbf06b2defaee7fc8694b8d5d2ff5760d1"
+  ],
+  "llvm/tools/verify-bcir-mapping.sh": [
+   "warehouse",
+   "ae01b77f36b8ce8b025a43501e71518fd2f9b8a1"
+  ],
+  "llvm/tools/verify-benchmark-analysis.py": [
+   "warehouse",
+   "208559ab22cf813ef5824ac09a715a863123b4cb"
+  ],
+  "llvm/tools/verify-binary-analysis-evidence.py": [
+   "warehouse",
+   "334b896f3dd2e51fbe465c77d43a96ca398eef19"
+  ],
+  "llvm/tools/verify-csv-schema.sh": [
+   "warehouse",
+   "6e05a1b9d83f4972d6b622482b1c012083b9db8f"
+  ],
+  "llvm/tools/verify-dataset-export.py": [
+   "warehouse",
+   "6647101f5625b98221c6815b1b3c392c63c44c8b"
+  ],
+  "llvm/tools/verify-examples.sh": [
+   "warehouse",
+   "c6e1cf228c47e600b154577bb92a84accec21950"
+  ],
+  "llvm/tools/verify-exercise-manifests.py": [
+   "warehouse",
+   "c4fd53ef71ce6a13275779d60801ee7826639025"
+  ],
+  "llvm/tools/verify-exercises.sh": [
+   "warehouse",
+   "fce59bee76bf6a0bcb5c787f141bb5c6fb6721cb"
+  ],
+  "llvm/tools/verify-frontend-lowering.py": [
+   "warehouse",
+   "c8757bb24aeb8360b706ea1b40ad1e249de035e7"
+  ],
+  "llvm/tools/verify-invalid-fixtures.sh": [
+   "warehouse",
+   "523a603e15b49e79b4cc59c52377ce2beb73369e"
+  ],
+  "llvm/tools/verify-langref-delta.py": [
+   "warehouse",
+   "0cd67c21fbdf4b4d0bd466b73074d99061e3c79c"
+  ],
+  "llvm/tools/verify-manifest.sh": [
+   "warehouse",
+   "bf515c9c55f5c7d5d76b252c4503e0554c2dbbca"
+  ],
+  "llvm/tools/verify-mlir-coverage.py": [
+   "warehouse",
+   "18d360a57cab1c87a2678b4d9cc184001a899f4e"
+  ],
+  "llvm/tools/verify-mlir-examples.sh": [
+   "warehouse",
+   "945c9b0bc5381ac37751edc69c6d9c1e821929c2"
+  ],
+  "llvm/tools/verify-mlir-infrastructure.py": [
+   "warehouse",
+   "8ef18078265fba10514ad1f5dbad8cb77ff675c1"
+  ],
+  "llvm/tools/verify-mlir-lowering.py": [
+   "warehouse",
+   "51c3c279166d1deedb4cc747253bfd23a359b15d"
+  ],
+  "llvm/tools/verify-mlir-rail-references.py": [
+   "warehouse",
+   "142c92b862487b59a80eff495ddf74b3e9ed0612"
+  ],
+  "llvm/tools/verify-opaque-pointers.sh": [
+   "warehouse",
+   "3430ca25b1b9efe1428fc2e2a2cd299142678bd0"
+  ],
+  "llvm/tools/verify-opt-diff.sh": [
+   "warehouse",
+   "46a767941da32a5d8d38f3bc46901b456bb3f78f"
+  ],
+  "low-level/README.md": [
+   "warehouse",
+   "9bcc4c619e63b8bef9a3238f31a2b28d191f79f8"
+  ],
+  "plans/baseline-v1.json": [
+   "warehouse",
+   "af0cdf726406c36f9a2d18cd628936f2a8a7ef41"
+  ],
+  "schema/chunk-v1.json": [
+   "bcir",
+   "d8ff81e81862e19cce284404102906746454be6e"
+  ],
+  "schema/distill-v1.json": [
+   "bcir",
+   "0279ea3c4c1dde9ad4abbd42902c6561933a323d"
+  ],
+  "schema/embedding-set-v1.json": [
+   "bcir",
+   "027cb627268405261e065fa4114bd25a837579fa"
+  ],
+  "schema/eval-set-v1.json": [
+   "bcir",
+   "97f1837a3828d7069941a1c384ccff502533be6e"
+  ],
+  "schema/unicode-character-v1.json": [
+   "bcir",
+   "bda4b0b0bbffb2fd57a95db448b48922a09f282b"
+  ],
+  "systems/README.md": [
+   "warehouse",
+   "4949da2fd58e433a096dab5e13e3f4e4d4c6456d"
+  ],
+  "tools/bcir_native.py": [
+   "bcir",
+   "53dc5b67398a07571c92e88c2c4b753822bdb3b1"
+  ],
+  "tools/build_chunks.py": [
+   "bcir",
+   "b35fde6ad0ff46b96cb229a94aba25a1f33487a9"
+  ],
+  "tools/build_distillation.py": [
+   "bcir",
+   "34270052fde82b50bd29c659db2c517a6aa80275"
+  ],
+  "tools/build_eval_queries.py": [
+   "bcir",
+   "297734724201adfcc5eb39839edd89e4cfe2ce94"
+  ],
+  "tools/build_index_memory.py": [
+   "bcir",
+   "dc1630948b6643c82849d7f0ce04a2c9732c3a03"
+  ],
+  "tools/catalog.py": [
+   "bcir",
+   "f3847e0db0c5dc7a7f612d3732542b9e67211a47"
+  ],
+  "tools/dataset_export.py": [
+   "bcir",
+   "cdc06d08acdfd22e49a10d47e6e49680322f6f73"
+  ],
+  "tools/db/__init__.py": [
+   "bcir",
+   "7356185427523f61d2c046df7bfc79d0655f5a42"
+  ],
+  "tools/db/analytics.py": [
+   "bcir",
+   "71a191d55bddc5456d24ed7bce070fe5040bad00"
+  ],
+  "tools/db/engine.py": [
+   "bcir",
+   "6f64c9c794ff49e32a992a6545682ddfaa14cbf4"
+  ],
+  "tools/db/ingest.py": [
+   "bcir",
+   "4637c818cd7a7313ce44c3c18d5e67ce0f6bcdab"
+  ],
+  "tools/db/joins.py": [
+   "bcir",
+   "1d82d1ff4e53ac8773d04fe702741d8959d94cd3"
+  ],
+  "tools/db/relational.py": [
+   "bcir",
+   "13c375da25fffa7099dd080d553e33ffd9af44a8"
+  ],
+  "tools/db/retrieval.py": [
+   "bcir",
+   "05bdb7fd952542523b2a761d7a25071a54a1ee12"
+  ],
+  "tools/db/sources.py": [
+   "bcir",
+   "10fd2e47c5ffe1fd96330c74b40b8b155bf897dd"
+  ],
+  "tools/distillation.py": [
+   "bcir",
+   "ca010c0cdc4ea0d9a1ed8e6ab9c4745dd98badcb"
+  ],
+  "tools/embed_chunks.py": [
+   "bcir",
+   "3d370898ca8ca62093169c664564aa9493482a72"
+  ],
+  "tools/evaluate_retrieval.py": [
+   "bcir",
+   "ad65e1b78e7648dc3af4814b44f4ca517ac19929"
+  ],
+  "tools/export_training_examples.py": [
+   "bcir",
+   "9c889ff77234a933cdf6f1cf1cbf73b526c57be4"
+  ],
+  "tools/generations.py": [
+   "bcir",
+   "2a803f89a8c2e485577ec5a1f51e015e613f1e16"
+  ],
+  "tools/grading.py": [
+   "bcir",
+   "75d63fff9bff6ee5f87b31f98627783fa248a01e"
+  ],
+  "tools/ml_components.py": [
+   "bcir",
+   "2bc615c5c0867c0b7f8c0181518efb74b457fb4a"
+  ],
+  "tools/perf_suite.py": [
+   "warehouse",
+   "ad56a7f5fe9a364564c15e23a026dd5f853b125f"
+  ],
+  "tools/plan.py": [
+   "bcir",
+   "07e56f9ce84dabafbea506815cb9ff5cc4b2815d"
+  ],
+  "tools/plan_baseline.py": [
+   "warehouse",
+   "eb74f4567aff62c03b842b31b2666a4fe669734e"
+  ],
+  "tools/safe_process.py": [
+   "bcir",
+   "e9c6aa57c7f2b67b673450fc792f96bef3517faf"
+  ],
+  "tools/schema.py": [
+   "bcir",
+   "4497a6d17736cbbf3852043ff64d3583ec5f126e"
+  ],
+  "tools/search_chunks.py": [
+   "bcir",
+   "af1c111e6156c81fa3700ca741d793224889e945"
+  ],
+  "tools/slm/H2_NEXT.md": [
+   "warehouse",
+   "8d30a80b0ec5f05ef4ef8a8d2b076859927e2d1c"
+  ],
+  "tools/slm/H2_RESULTS.md": [
+   "warehouse",
+   "00bdf6f8426d89279f6ad0afd843f2d60b1902bd"
+  ],
+  "tools/slm/H2_STAGED.md": [
+   "warehouse",
+   "3da3779757624a6b175a24af92669b9a3b804e67"
+  ],
+  "tools/slm/README.md": [
+   "warehouse",
+   "54d199a065b4455112d5396778b79ddc93070d42"
+  ],
+  "tools/slm/SLM3_EVIDENCE.md": [
+   "warehouse",
+   "801ab42ff62226d168963f2342a8b764995db17f"
+  ],
+  "tools/slm/SLM45_RESULTS.md": [
+   "warehouse",
+   "8d1e081367963457ef0b4c665cf927ea1eb2a541"
+  ],
+  "tools/slm/SLM67_RESULTS.md": [
+   "warehouse",
+   "b468995d8da8c994b06847fcb9bc597a1d3d1b87"
+  ],
+  "tools/slm/UC9_ARMENIAN_GEORGIAN.md": [
+   "warehouse",
+   "8d6fa8198156864619587cfa32e5da6cbe8c115b"
+  ],
+  "tools/slm/UC9_BENGALI.md": [
+   "warehouse",
+   "3d5b881e32d914d6454904cb62abdf128a5e641f"
+  ],
+  "tools/slm/UC9_CYRILLIC.md": [
+   "warehouse",
+   "8855b99e12b682384f833cdd11e47ca4f85d6683"
+  ],
+  "tools/slm/UC9_DEVANAGARI.md": [
+   "warehouse",
+   "74243cb7fe66a78ae8d6fbead2e1f72af0b374ab"
+  ],
+  "tools/slm/UC9_GUJARATI.md": [
+   "warehouse",
+   "90c2988d87e591c2bfba0dfff2a6e8d1c9abc949"
+  ],
+  "tools/slm/UC9_GURMUKHI.md": [
+   "warehouse",
+   "5f61f90385436b747cbd06b02cf8cf0b8a919894"
+  ],
+  "tools/slm/UC9_HANGUL.md": [
+   "warehouse",
+   "87a0b4611ef4f8e66d492d104bcd65c0f703b823"
+  ],
+  "tools/slm/UC9_HEBREW_ARABIC.md": [
+   "warehouse",
+   "ba7b458300451bd4acc3f59400ddc34e080bf605"
+  ],
+  "tools/slm/UC9_KANNADA.md": [
+   "warehouse",
+   "1eb3531499927a8c45dac927957f5078e4bd46c5"
+  ],
+  "tools/slm/UC9_LAO.md": [
+   "warehouse",
+   "f1336e06d10b77bc5764a692dfe92c91f5b2236c"
+  ],
+  "tools/slm/UC9_MALAYALAM.md": [
+   "warehouse",
+   "f526205442b7265f66710cdfe1286e3ba4f230f6"
+  ],
+  "tools/slm/UC9_NKO.md": [
+   "warehouse",
+   "33912917f3f3f7bcca921a10f2894291edaa36a7"
+  ],
+  "tools/slm/UC9_ODIA.md": [
+   "warehouse",
+   "6e7f88bbd1bdcaa08be1e813a35b4b00c4b5fda0"
+  ],
+  "tools/slm/UC9_RESULTS.md": [
+   "warehouse",
+   "962f4061206f9258f22820301eb145bf105ae5b4"
+  ],
+  "tools/slm/UC9_SINHALA.md": [
+   "warehouse",
+   "7d1520da3cee51ec78e6069905f463afec4cbf27"
+  ],
+  "tools/slm/UC9_SYRIAC.md": [
+   "warehouse",
+   "1db131f887be2a477492d4d9107db644f0c11549"
+  ],
+  "tools/slm/UC9_TAMIL.md": [
+   "warehouse",
+   "f031196df8b5cb03a2e20ee6634b20119264e4a3"
+  ],
+  "tools/slm/UC9_TELUGU.md": [
+   "warehouse",
+   "fe33fbb36d1dee61d6feec293b68d9dbef0cf1a0"
+  ],
+  "tools/slm/UC9_THAANA.md": [
+   "warehouse",
+   "ec1e8f3e12b89faa3fe0c6afbaf6234c683067f8"
+  ],
+  "tools/slm/UC9_THAI.md": [
+   "warehouse",
+   "d5b378d144400037f0c707133c4c708866daebaa"
+  ],
+  "tools/slm/UC9_TIBETAN.md": [
+   "warehouse",
+   "564f8a3003874f549d6ca8a9b9f20928b9bab008"
+  ],
+  "tools/slm/armenian_georgian_transfer.py": [
+   "warehouse",
+   "25579a7123cd069d696bf424e50a0a83e77cb58e"
+  ],
+  "tools/slm/audit.py": [
+   "warehouse",
+   "c46254de773967c5d1d36b7bda2e3494a7871cb2"
+  ],
+  "tools/slm/b1_bridge.inc": [
+   "warehouse",
+   "67612c02496b56de493f4996d38725a68965adf3"
+  ],
+  "tools/slm/batch_study.py": [
+   "warehouse",
+   "9d91be6b7f092b6108881ea6eb0173f883f3f002"
+  ],
+  "tools/slm/checkpoints.py": [
+   "warehouse",
+   "55689f0a3f4e7cd757a86fb930ee335e17fc393d"
+  ],
+  "tools/slm/cyrillic_transfer.py": [
+   "warehouse",
+   "7b083201d92af3468c2c9d4fb23547ce4d8c157e"
+  ],
+  "tools/slm/distill_projection.py": [
+   "warehouse",
+   "6341893546800be4c05840847f42d70d5360fc3c"
+  ],
+  "tools/slm/evaluate.py": [
+   "warehouse",
+   "2ad506870607d5bb1d943234d5ecec0cc6dedc30"
+  ],
+  "tools/slm/fixtures/categories-query.json": [
+   "warehouse",
+   "9deaf81f07cdc50b52582a4270b28a0fb25344ea"
+  ],
+  "tools/slm/fixtures/categories.q8.json": [
+   "warehouse",
+   "33f69d234b739b7c4e9971504690a33b9803a1e9"
+  ],
+  "tools/slm/greek_transfer.py": [
+   "warehouse",
+   "f10b1bd5e407a203d64b4d393a03a266446a89a0"
+  ],
+  "tools/slm/h2_bytes.py": [
+   "warehouse",
+   "decba54cfee71cdeb4859eed4ed831505a7ea83b"
+  ],
+  "tools/slm/h2_check.py": [
+   "warehouse",
+   "bba86facbf84edcdabd5203745fe172c40f3fe20"
+  ],
+  "tools/slm/h2_features.py": [
+   "warehouse",
+   "be4609aaa0e7529e39ebb76f2d3f4861b4b86ac8"
+  ],
+  "tools/slm/h2_native.py": [
+   "warehouse",
+   "48498f8f9a7956f4b766913ca75db3574a339a3b"
+  ],
+  "tools/slm/h2_recall.inc": [
+   "warehouse",
+   "d7389803a0f37924772f1b94302be95dcd7d3e9c"
+  ],
+  "tools/slm/h2_recall.py": [
+   "warehouse",
+   "72af32a582f201ac3ac9ac49510c9a800373bcba"
+  ],
+  "tools/slm/h2_staged.py": [
+   "warehouse",
+   "5f4658bc887a82dad7b78ea11a3705803a78e4b7"
+  ],
+  "tools/slm/h2_tables.inc": [
+   "warehouse",
+   "fc3d62016cb090477da331b05c1c3b526f9adf47"
+  ],
+  "tools/slm/h2_transfer.inc": [
+   "warehouse",
+   "4031d7008a78a799592346798b0ef6e349c66830"
+  ],
+  "tools/slm/h2_transfer.py": [
+   "warehouse",
+   "01271859eff4a56420c9dc214793854f39d1cb33"
+  ],
+  "tools/slm/hebrew_arabic_transfer.py": [
+   "warehouse",
+   "90038f5abbb0c38b7dd555d9b535d33972c76467"
+  ],
+  "tools/slm/join_study.py": [
+   "warehouse",
+   "4992c801e6c3173139928eec1c0967f4bcd1ebc0"
+  ],
+  "tools/slm/knowledge_study.py": [
+   "warehouse",
+   "9e2d1de67e14961f46c4912b3accaff524f8c978"
+  ],
+  "tools/slm/native.py": [
+   "warehouse",
+   "c3acca4ba87c9d3420cd1414d06b949b3bd706f8"
+  ],
+  "tools/slm/paired/README.md": [
+   "warehouse",
+   "056a7627d41d4595a80b8c4e79337a4be6554539"
+  ],
+  "tools/slm/paired/byte_screen.py": [
+   "warehouse",
+   "9f89750bc56c4af25dbf6f937f88b3d962ae4742"
+  ],
+  "tools/slm/paired/evaluate.inc": [
+   "warehouse",
+   "c2976ac61f1a2d64d219f01986305d8e1ae58d6f"
+  ],
+  "tools/slm/paired/exposure.py": [
+   "warehouse",
+   "06040f1d2b7a1d2fb49a79b273791374168a8208"
+  ],
+  "tools/slm/paired/fit.inc": [
+   "warehouse",
+   "8fdb7877e5f6e84634c15d224e63715bf506007b"
+  ],
+  "tools/slm/paired/measure.inc": [
+   "warehouse",
+   "8245ea4a711e27db853699c69654a3e9127d8531"
+  ],
+  "tools/slm/paired/paired.py": [
+   "warehouse",
+   "7b233d41e5dfc4195773fad737991f7c14202f7a"
+  ],
+  "tools/slm/paired/report.py": [
+   "warehouse",
+   "c83cd96cf3e2b40990db44d28a3da59dd5f8ec8a"
+  ],
+  "tools/slm/paired/selector.py": [
+   "warehouse",
+   "7d084cc1d2aaae2c0db832ba832989a6d7017598"
+  ],
+  "tools/slm/passage_study.py": [
+   "warehouse",
+   "0852ec0fd56b1858826594e027295d14fd8bb274"
+  ],
+  "tools/slm/prealign.py": [
+   "bcir",
+   "f2406b339cf012cb8e9b91871b7368598b16bb5e"
+  ],
+  "tools/slm/prealign_data.py": [
+   "bcir",
+   "5a0c217b531c2a9e8080b5c1845aee4dfd6c3470"
+  ],
+  "tools/slm/preflight.py": [
+   "warehouse",
+   "dad0c47d2ec50ddc4d7fdbcc2094dd5f04f234f0"
+  ],
+  "tools/slm/prepare.py": [
+   "warehouse",
+   "e5f5f99970ed390e63cec5efc8a6732c9f9d63e8"
+  ],
+  "tools/slm/protocol.json": [
+   "warehouse",
+   "f01d6198358a21ed3f4ccdd985ffaa33a1986e3a"
+  ],
+  "tools/slm/query_study.py": [
+   "warehouse",
+   "daedfd6fcc8cdb3e6b35f0382f46e99caa7fd5b6"
+  ],
+  "tools/slm/record_profile.py": [
+   "bcir",
+   "2530b6e146a65e302c4d624b808b0d59141317d4"
+  ],
+  "tools/slm/repeat_decode.py": [
+   "warehouse",
+   "9e2bdc63b5a13fda8c44b8d729717b4a97d88ef1"
+  ],
+  "tools/slm/rtl_prealign.py": [
+   "bcir",
+   "f6d79a7f9598158ec7fb350efd6786e947ac2243"
+  ],
+  "tools/slm/run.py": [
+   "warehouse",
+   "29ebb05ff9af90dd784950b10ae380e1ceafb488"
+  ],
+  "tools/slm/slm3_studies.py": [
+   "warehouse",
+   "d0389d22c1ef02c494a9a8a78ccd58ac3f8e963e"
+  ],
+  "tools/slm/summarize.py": [
+   "warehouse",
+   "2d4a9910f23dee7c5fd6c72f575ce78f6aacc171"
+  ],
+  "tools/slm/text_study.py": [
+   "warehouse",
+   "5db37b846ff920ff50363fb39b714d7b7f1614ed"
+  ],
+  "tools/slm/thaana_lexical.py": [
+   "warehouse",
+   "ae960ff9bfbb43d8ab2f2f6f83a5fb2afa2f562f"
+  ],
+  "tools/slm/train.py": [
+   "warehouse",
+   "b600af6f3fa64e06e71d267cab85ca51126c43eb"
+  ],
+  "tools/slm/transfer.py": [
+   "warehouse",
+   "36b820b0baf82050c1a28ebd27c7c30428470ba3"
+  ],
+  "tools/slm/verify_transfer.py": [
+   "warehouse",
+   "c86ca5bbabbc047af2fc120e5d9fb60311a91274"
+  ],
+  "tools/source_checks.py": [
+   "warehouse",
+   "e27dca4accdcc138516c21db75058c4c1a3d8f98"
+  ],
+  "tools/source_registry.py": [
+   "bcir",
+   "dbf5021402cfbbc2192b4469a7d5d514b2a0ca9e"
+  ],
+  "tools/subject_profile.py": [
+   "bcir",
+   "65527d8284474e708aa519e68d87843321555da9"
+  ],
+  "tools/unicode/LOOKUP.md": [
+   "warehouse",
+   "031959d89c7ff3bd55bcf6980d4623cad63d633c"
+  ],
+  "tools/unicode/aliases.py": [
+   "bcir",
+   "b5cae572677b79a68b34e0a1a7d4a5226ee477ed"
+  ],
+  "tools/unicode/armenian_georgian_checks.py": [
+   "warehouse",
+   "4b35387803650a3b27d008a391b830ef177b2338"
+  ],
+  "tools/unicode/armenian_georgian_notices.py": [
+   "warehouse",
+   "7ce75d93b8ecf16a535256c0d26ac2f5e90debc8"
+  ],
+  "tools/unicode/batch_checks.py": [
+   "warehouse",
+   "ff58e3db449e951efef565727458f82132e03324"
+  ],
+  "tools/unicode/batch_lookup.py": [
+   "bcir",
+   "53860fdf2581f96e0e7bfa578eee81365fdd1d71"
+  ],
+  "tools/unicode/bench_native.py": [
+   "warehouse",
+   "0e9b0a82364fd7ee49340f4f82afc18ffe516770"
+  ],
+  "tools/unicode/bengali_checks.py": [
+   "warehouse",
+   "1b860736e229ef12877f547aefd4f8fc0c5aa032"
+  ],
+  "tools/unicode/bengali_notices.py": [
+   "warehouse",
+   "6633dec348a92bcde29d53be2950373c52ce89cd"
+  ],
+  "tools/unicode/bidi.py": [
+   "bcir",
+   "fa4f57a95e467b2fc825b12734e93a473f19aafd"
+  ],
+  "tools/unicode/bidi_checks.py": [
+   "warehouse",
+   "d556d9de252c50a0ab3a5873d311e2ee235af1f1"
+  ],
+  "tools/unicode/blocks.py": [
+   "bcir",
+   "47906b8a247160cb517c436f3b81b6d6db07a169"
+  ],
+  "tools/unicode/build_unicode.py": [
+   "bcir",
+   "b77e7df45b25b2ca0d00e1fd4947c0b0b06249a2"
+  ],
+  "tools/unicode/casing.py": [
+   "bcir",
+   "c9473867261b0e6e3fabad8b53eabcbdb0615f24"
+  ],
+  "tools/unicode/check_interface.py": [
+   "warehouse",
+   "31f416ea782de6e692f7b578ace54880bc66fd2a"
+  ],
+  "tools/unicode/collate.py": [
+   "bcir",
+   "aa046f4b5a9eee67570697006e9fc02b5126e6d5"
+  ],
+  "tools/unicode/core.py": [
+   "bcir",
+   "1886964ae5d6263cb47e36b76620f1780978422b"
+  ],
+  "tools/unicode/cyrillic_checks.py": [
+   "warehouse",
+   "6137aea46f18bc4a71f19c1c7bc98792ac2fca48"
+  ],
+  "tools/unicode/cyrillic_notices.py": [
+   "warehouse",
+   "9c42482b5ef2ec6f32041e1c3a2e8caa712cbc99"
+  ],
+  "tools/unicode/devanagari_checks.py": [
+   "warehouse",
+   "6f199afb2cb6c327bd054de2fbb4d8689c968582"
+  ],
+  "tools/unicode/devanagari_notices.py": [
+   "warehouse",
+   "8bc664d3c71180e1bfd59ad3881078e807f3a047"
+  ],
+  "tools/unicode/document_checks.py": [
+   "warehouse",
+   "eb0c41b4b29dcfa00f5a415c22fc94d99cffd0aa"
+  ],
+  "tools/unicode/documents.py": [
+   "bcir",
+   "557f8f90ebb27981e74c63f481b9d2bb4c26baea"
+  ],
+  "tools/unicode/envelope.py": [
+   "bcir",
+   "0792bed46fce1ab2e88751f593a7e4722c188d34"
+  ],
+  "tools/unicode/envelope_checks.py": [
+   "warehouse",
+   "7f876e70f75c7d4d488b1c21be43f5f284aa4615"
+  ],
+  "tools/unicode/epoch_checks.py": [
+   "warehouse",
+   "d5016b951eb518eb91f9f2fdc1eb982d694d0dd8"
+  ],
+  "tools/unicode/epoch_lookup.py": [
+   "bcir",
+   "29da8dac6d7588e71ec53cb4c18cbf94f374f76c"
+  ],
+  "tools/unicode/fetch.py": [
+   "bcir",
+   "a7900befdeab652fe2143f151dc1b2057472e61f"
+  ],
+  "tools/unicode/fusion_checks.py": [
+   "warehouse",
+   "f657713a52660833eef80d1fc9ff88d425bd59f2"
+  ],
+  "tools/unicode/fuzz_text.c": [
+   "warehouse",
+   "69c70c4486154ef3abddff02bd544ff6023ae560"
+  ],
+  "tools/unicode/fuzz_text.py": [
+   "warehouse",
+   "3a0bb915dea04ac288bc66bb62be91b0dc4d8330"
+  ],
+  "tools/unicode/generation.py": [
+   "bcir",
+   "7ec2598b7558eb280606426f63c6c08046af0768"
+  ],
+  "tools/unicode/greek_checks.py": [
+   "warehouse",
+   "97eb8dca950d9c5daa4a9bf1fb59a5f7bcef57a0"
+  ],
+  "tools/unicode/gujarati_checks.py": [
+   "warehouse",
+   "668bb1d9a2f6cf39af73b05f677619b3e8f2ed9e"
+  ],
+  "tools/unicode/gujarati_notices.py": [
+   "warehouse",
+   "cfdc96f7008ac8ed6275c03fafc632356aa51cc5"
+  ],
+  "tools/unicode/gurmukhi_checks.py": [
+   "warehouse",
+   "8005f086a989a1e86e340e646fb3e99d7f49fd52"
+  ],
+  "tools/unicode/gurmukhi_notices.py": [
+   "warehouse",
+   "a1c0c9e7f9a7414e243fe63462dcc49d3bdf51dc"
+  ],
+  "tools/unicode/hangul_checks.py": [
+   "warehouse",
+   "ad1081dbec5bdaf331ba4702f2780ceda6c25777"
+  ],
+  "tools/unicode/hangul_notices.py": [
+   "warehouse",
+   "ae1d6ca44b75336565358404a9333131e9c13d17"
+  ],
+  "tools/unicode/hangul_storage_checks.py": [
+   "warehouse",
+   "5e27da39e3410f03fe055653dda1e3eb52b69387"
+  ],
+  "tools/unicode/hebrew_arabic_checks.py": [
+   "warehouse",
+   "408c6e15a5f39928d45c775db0d7514140bda884"
+  ],
+  "tools/unicode/hebrew_arabic_notices.py": [
+   "warehouse",
+   "bddd52c40415e9d06876abc18e99dc67442def51"
+  ],
+  "tools/unicode/idna.py": [
+   "bcir",
+   "325b604c04bf155167cfb849720478cb12781b43"
+  ],
+  "tools/unicode/join_checks.py": [
+   "warehouse",
+   "3bb6afd288d4faf90a10f2da2c2e289199d7160c"
+  ],
+  "tools/unicode/join_lookup.py": [
+   "bcir",
+   "245b11e7e14681ec0ebfb1d4d53b56851ebb3787"
+  ],
+  "tools/unicode/kannada_checks.py": [
+   "warehouse",
+   "6b965e6d01d6516261887cac21c72e49860e769f"
+  ],
+  "tools/unicode/kannada_notices.py": [
+   "warehouse",
+   "3cd5e8a36b46526815fa88941b88550ae97aaf9f"
+  ],
+  "tools/unicode/lao_checks.py": [
+   "warehouse",
+   "25fa386d90c950a63c8d1a1bbb948d50b1b62128"
+  ],
+  "tools/unicode/lao_notices.py": [
+   "warehouse",
+   "74515f0eb1fa8acfadb0898b6e5562efa5a56d83"
+  ],
+  "tools/unicode/lookup.py": [
+   "bcir",
+   "5bb3f800ddbae766f5bebeb65c554f8dd5031b65"
+  ],
+  "tools/unicode/lookup_checks.py": [
+   "warehouse",
+   "8fa93415e33aa91d2011641423364d8a79dcdb23"
+  ],
+  "tools/unicode/lookup_examples.py": [
+   "warehouse",
+   "1c2c9fa5bd2419cb8f7411113e0267e209404557"
+  ],
+  "tools/unicode/malayalam_checks.py": [
+   "warehouse",
+   "3ac08f15a162ffb40b0e15cf35c3d3ab26d7494e"
+  ],
+  "tools/unicode/malayalam_notices.py": [
+   "warehouse",
+   "d278ec30ba47ca2fa5880188e2103eef114d21cc"
+  ],
+  "tools/unicode/native_build.py": [
+   "bcir",
+   "cee117846ac4ad80bfbb88e230029a086530d168"
+  ],
+  "tools/unicode/native_tables.py": [
+   "bcir",
+   "0623f75d76807eef5015eec8fe441c782d2cd6f7"
+  ],
+  "tools/unicode/nko_notices.py": [
+   "warehouse",
+   "0bda29957860398ef769f143b0660ef89a1f52ab"
+  ],
+  "tools/unicode/normalize.py": [
+   "bcir",
+   "d7a792e47bba37d1428f1ef5d5e8f00241d370a9"
+  ],
+  "tools/unicode/odia_checks.py": [
+   "warehouse",
+   "22c6d56c7dc9472e33f4c0b9011d8b6045def505"
+  ],
+  "tools/unicode/odia_notices.py": [
+   "warehouse",
+   "f5fee99124acb8715a63fc28b6a3465d64d8807f"
+  ],
+  "tools/unicode/offline_rag.py": [
+   "bcir",
+   "5b9276945dc6aa9d43be80e30a90d0f4edaff470"
+  ],
+  "tools/unicode/package_tables.py": [
+   "bcir",
+   "84b1cfe63199d288bdb54121f8ae62814c579f3f"
+  ],
+  "tools/unicode/projection_checks.py": [
+   "warehouse",
+   "64a206da1a230c0a049d8af382b8cdd30bfe5a72"
+  ],
+  "tools/unicode/properties.py": [
+   "bcir",
+   "dada041893cb0b6c3b7249ae74ac44a1634b367d"
+  ],
+  "tools/unicode/proplist.py": [
+   "bcir",
+   "d6cf21fddb9f2c5f3a7cc937c399bbd434ed9e88"
+  ],
+  "tools/unicode/query_checks.py": [
+   "warehouse",
+   "3a9d00f431e5d984f9d5424aafdf5041dcbf805e"
+  ],
+  "tools/unicode/query_program.py": [
+   "bcir",
+   "96b86cebde2a2f1dddefc4214e4970f9bfacbedc"
+  ],
+  "tools/unicode/query_projection.py": [
+   "bcir",
+   "e27ae0e417f4c5375e78342f9cb147bb3f5533fc"
+  ],
+  "tools/unicode/rag_checks.py": [
+   "warehouse",
+   "4b2be24627e0188f7dc7b97dd7183629197c51a9"
+  ],
+  "tools/unicode/records.py": [
+   "bcir",
+   "1659e9be70de05bc630acd2e465447f638b09862"
+  ],
+  "tools/unicode/repertoire_checks.py": [
+   "warehouse",
+   "0618aef89180c6cabcfb0129c8f243db3b6ee940"
+  ],
+  "tools/unicode/rtl.py": [
+   "bcir",
+   "c55edefb9a02b6300de5e7426581b6fd00c3f611"
+  ],
+  "tools/unicode/schema_unicode.py": [
+   "bcir",
+   "8efece8b409fb4949052a91d3eec719c3e1e08ab"
+  ],
+  "tools/unicode/scripts.py": [
+   "bcir",
+   "bd59d1feff93217ba7216cbd42be4bb7cb442868"
+  ],
+  "tools/unicode/security.py": [
+   "bcir",
+   "66f1ffe699c3780fa798f203860a3959ff22625e"
+  ],
+  "tools/unicode/segment.py": [
+   "bcir",
+   "5147053688ca26b980caaf45be8b35a94d30d293"
+  ],
+  "tools/unicode/sinhala_checks.py": [
+   "warehouse",
+   "554e6b08079414c4a688a3f266db88b7c25922fb"
+  ],
+  "tools/unicode/sinhala_notices.py": [
+   "warehouse",
+   "cadd5fadb509f5c93751ede6e3287a13899ee240"
+  ],
+  "tools/unicode/syriac_notices.py": [
+   "warehouse",
+   "ef6e5bbb0e696639305b07d4d54b5b659f5a7b37"
+  ],
+  "tools/unicode/tamil_checks.py": [
+   "warehouse",
+   "5b3da0203529842d5de267545cdafeaebcef7c38"
+  ],
+  "tools/unicode/tamil_notices.py": [
+   "warehouse",
+   "e97c3e0a0e6eb15cb1cca5b837a613babe065872"
+  ],
+  "tools/unicode/telugu_checks.py": [
+   "warehouse",
+   "b506703142c1466a4f9adde0f52fa462b5371aff"
+  ],
+  "tools/unicode/telugu_notices.py": [
+   "warehouse",
+   "f9fe1c682d51bdd823c32247f2887205b468a378"
+  ],
+  "tools/unicode/text_checks.py": [
+   "warehouse",
+   "f8985b96bf108887e2c5d19e71a34e34526dc14d"
+  ],
+  "tools/unicode/thaana_notices.py": [
+   "warehouse",
+   "360b395ef6da2b49fd6747f10a63a671ba152628"
+  ],
+  "tools/unicode/thai_checks.py": [
+   "warehouse",
+   "3a6c7d18c4056672880bc9b0b4b1eff9601d308e"
+  ],
+  "tools/unicode/thai_notices.py": [
+   "warehouse",
+   "ebd59a5335d0cb3af3045c0aafd99c8ad0587065"
+  ],
+  "tools/unicode/tibetan_checks.py": [
+   "warehouse",
+   "37f0bd84f57da4eea203768b828c63e421e36cd0"
+  ],
+  "tools/unicode/tibetan_notices.py": [
+   "warehouse",
+   "abbf902fcac4b9437a00d120ab725f3b7653727a"
+  ],
+  "tools/unicode/ucd.py": [
+   "bcir",
+   "33f4173636e3fb95d632ceee67455332a611e1e0"
+  ],
+  "tools/unicode/verified_search.py": [
+   "bcir",
+   "d23aadeb3b72582883e46006bdc000973a7bc38a"
+  ],
+  "tools/unicode/verify_native.py": [
+   "warehouse",
+   "45b5ba13275d8b06ea4eedb06b8e5c0bec35b81b"
+  ],
+  "tools/unicode/verify_unicode.py": [
+   "warehouse",
+   "545a2daa9c903d40c8959dc6e694a750dc2fc374"
+  ],
+  "tools/unicode/verify_unicode_langref.py": [
+   "warehouse",
+   "ef7ae5113f82f089e34e9c7e4efae4541e51c150"
+  ],
+  "tools/unicode/vowel_checks.py": [
+   "warehouse",
+   "cda34597fc5eff69574a0f24ac97ec145e37b588"
+  ],
+  "tools/unicode/wire.py": [
+   "bcir",
+   "95d79f7753a7d9422bb8f4738d757043b91a11d1"
+  ],
+  "tools/verify_corpus_records.py": [
+   "warehouse",
+   "af588b138921394f8d34583a2aba2e20809e54ad"
+  ],
+  "tools/verify_database.py": [
+   "warehouse",
+   "7a5e165cdb8f6ffa961851f00088ae953ede4d17"
+  ],
+  "tools/verify_embeddings.py": [
+   "warehouse",
+   "6520cd7bdb52a8244a7ae1aee5f8f7cb29b31e13"
+  ],
+  "tools/verify_grading.py": [
+   "warehouse",
+   "41da279760145d72c348ebe059abecccafebab18"
+  ],
+  "tools/verify_langref.py": [
+   "warehouse",
+   "ae997c66f158b6791d5cf417e206e8f521bcd800"
+  ],
+  "tools/verify_ml_components.py": [
+   "warehouse",
+   "e68a49ac35638ddd6b19df060cdfb723842ea5ac"
+  ],
+  "tools/verify_retrieval.py": [
+   "warehouse",
+   "802c2f541688657d095c27bff81a957de44908ee"
+  ],
+  "tools/verify_training_export.py": [
+   "warehouse",
+   "138678899557124547caeafd073bf59a5564b556"
+  ]
+ },
+ "source": "7c5d1d60d0f401a7115fec3831828035fa4f2a6a"
+}

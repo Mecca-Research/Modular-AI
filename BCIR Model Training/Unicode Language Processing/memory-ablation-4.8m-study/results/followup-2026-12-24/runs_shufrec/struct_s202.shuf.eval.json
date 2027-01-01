@@ -1,0 +1,259 @@
+{
+ "kb": {
+  "onehop": {
+   "n": 400,
+   "acc": 0.775,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 21.62440518508187,
+   "retrieval_cpu_ms_per_q": 0.010918997500439787,
+   "lm_head_acc": 0.775,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 0.775,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "born_in": {
+     "n": 144,
+     "acc": 0.75
+    },
+    "lives_in": {
+     "n": 151,
+     "acc": 0.7682119205298014
+    },
+    "works_for": {
+     "n": 105,
+     "acc": 0.819047619047619
+    }
+   }
+  },
+  "twohop_seen": {
+   "n": 200,
+   "acc": 1.0,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 23.70300393533606,
+   "retrieval_cpu_ms_per_q": 0.010773469999207919,
+   "lm_head_acc": 1.0,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in+in_country": {
+     "n": 86,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 114,
+     "acc": 1.0
+    }
+   }
+  },
+  "twohop_unseen_entity": {
+   "n": 300,
+   "acc": 1.0,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 23.82728568344156,
+   "retrieval_cpu_ms_per_q": 0.010966503333094124,
+   "lm_head_acc": 1.0,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in+in_country": {
+     "n": 150,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 150,
+     "acc": 1.0
+    }
+   }
+  },
+  "twohop_unseen_path": {
+   "n": 200,
+   "acc": 0.0,
+   "abstain_rate": 0.99,
+   "cpu_ms_per_q": 22.630449247770784,
+   "retrieval_cpu_ms_per_q": 0.010310910000583817,
+   "lm_head_acc": 0.0,
+   "retrieval_recall": 0.0,
+   "acc_given_hit": null,
+   "acc_given_miss": 0.0,
+   "link_acc": 1.0,
+   "path_acc": 0.0,
+   "by_path": {
+    "born_in+in_country": {
+     "n": 200,
+     "acc": 0.0
+    }
+   }
+  },
+  "changed_near": {
+   "n": 150,
+   "acc": 0.7866666666666666,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 42.93839917646303,
+   "retrieval_cpu_ms_per_q": 0.011317466666582732,
+   "stale_rate": 0.013333333333333334,
+   "lm_head_acc": 0.7866666666666666,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 0.7866666666666666,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 38,
+     "acc": 0.6578947368421053
+    },
+    "lives_in+in_country": {
+     "n": 38,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 36,
+     "acc": 0.4722222222222222
+    },
+    "works_for+hq_in": {
+     "n": 38,
+     "acc": 1.0
+    }
+   }
+  },
+  "changed_mid": {
+   "n": 150,
+   "acc": 0.8533333333333334,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 251.51308970163188,
+   "retrieval_cpu_ms_per_q": 0.014048466667683593,
+   "stale_rate": 0.02,
+   "lm_head_acc": 0.8533333333333334,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 0.8533333333333334,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 43,
+     "acc": 0.6511627906976745
+    },
+    "lives_in+in_country": {
+     "n": 43,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 26,
+     "acc": 0.7307692307692307
+    },
+    "works_for+hq_in": {
+     "n": 38,
+     "acc": 1.0
+    }
+   }
+  },
+  "changed_far": {
+   "n": 150,
+   "acc": 0.7866666666666666,
+   "abstain_rate": 0.0,
+   "cpu_ms_per_q": 1014.7436892257854,
+   "retrieval_cpu_ms_per_q": 0.011967993333617718,
+   "stale_rate": 0.0,
+   "lm_head_acc": 0.7866666666666666,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 0.7866666666666666,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "lives_in": {
+     "n": 50,
+     "acc": 0.62
+    },
+    "lives_in+in_country": {
+     "n": 31,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 33,
+     "acc": 0.6060606060606061
+    },
+    "works_for+hq_in": {
+     "n": 36,
+     "acc": 1.0
+    }
+   }
+  },
+  "abstain_unknown": {
+   "n": 300,
+   "acc": 1.0,
+   "abstain_rate": 1.0,
+   "cpu_ms_per_q": 18.801497831022978,
+   "retrieval_cpu_ms_per_q": 0.0023674399998204385,
+   "lm_head_acc": 1.0,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "born_in": {
+     "n": 57,
+     "acc": 1.0
+    },
+    "lives_in": {
+     "n": 61,
+     "acc": 1.0
+    },
+    "lives_in+in_country": {
+     "n": 56,
+     "acc": 1.0
+    },
+    "works_for": {
+     "n": 59,
+     "acc": 1.0
+    },
+    "works_for+hq_in": {
+     "n": 67,
+     "acc": 1.0
+    }
+   }
+  },
+  "abstain_missing": {
+   "n": 60,
+   "acc": 1.0,
+   "abstain_rate": 1.0,
+   "cpu_ms_per_q": 22.08917300707409,
+   "retrieval_cpu_ms_per_q": 0.008669899999110461,
+   "lm_head_acc": 1.0,
+   "retrieval_recall": 1.0,
+   "acc_given_hit": 1.0,
+   "acc_given_miss": null,
+   "link_acc": 1.0,
+   "path_acc": 1.0,
+   "by_path": {
+    "works_for+hq_in": {
+     "n": 60,
+     "acc": 1.0
+    }
+   }
+  }
+ },
+ "lookup": "real",
+ "answer_readout": false,
+ "hop_readout": false,
+ "continuity": {},
+ "eval_peak_rss_mb": 1885.3125,
+ "struct_db": {
+  "build_cpu_ms": 1.2091210000000352,
+  "bytes": 104527
+ },
+ "text_store": {
+  "build_cpu_ms": 28.02412700000012,
+  "bytes": 312259
+ }
+}

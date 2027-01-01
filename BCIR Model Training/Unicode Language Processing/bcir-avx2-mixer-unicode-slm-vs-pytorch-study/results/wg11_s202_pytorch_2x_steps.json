@@ -1,0 +1,105 @@
+{
+  "experiment": "PyTorch_2.16_WG11_WedgeGQA_s202_2x_steps",
+  "steps": 1800,
+  "warmup": 30,
+  "lr": 0.002,
+  "wd": 0.02,
+  "clip": 1.0,
+  "ff": 304,
+  "seed": 202,
+  "wall_s": 266.91,
+  "max_preclip_grad_norm": 9.3002,
+  "max_preclip_grad_norm_step": 262,
+  "milestones": {
+    "300": {
+      "ordered_T64": {
+        "acc_pct": 6.93,
+        "ce": 2.79076
+      },
+      "kv1_T64": {
+        "acc_pct": 0.78,
+        "ce": 5.27609
+      },
+      "passkey_T64": {
+        "acc_pct": 9.06,
+        "ce": 2.41506
+      },
+      "train_loss": 5.41382
+    },
+    "600": {
+      "ordered_T64": {
+        "acc_pct": 6.15,
+        "ce": 2.79181
+      },
+      "kv1_T64": {
+        "acc_pct": 3.91,
+        "ce": 4.98965
+      },
+      "passkey_T64": {
+        "acc_pct": 10.16,
+        "ce": 2.35815
+      },
+      "train_loss": 3.56
+    },
+    "900": {
+      "ordered_T64": {
+        "acc_pct": 5.8,
+        "ce": 2.78823
+      },
+      "kv1_T64": {
+        "acc_pct": 2.34,
+        "ce": 4.44932
+      },
+      "passkey_T64": {
+        "acc_pct": 9.69,
+        "ce": 2.34147
+      },
+      "train_loss": 3.69922
+    },
+    "1200": {
+      "ordered_T64": {
+        "acc_pct": 8.8,
+        "ce": 2.75979
+      },
+      "kv1_T64": {
+        "acc_pct": 4.69,
+        "ce": 4.15631
+      },
+      "passkey_T64": {
+        "acc_pct": 7.97,
+        "ce": 2.33542
+      },
+      "train_loss": 3.49557
+    },
+    "1500": {
+      "ordered_T64": {
+        "acc_pct": 62.32,
+        "ce": 1.23935
+      },
+      "kv1_T64": {
+        "acc_pct": 3.91,
+        "ce": 4.14243
+      },
+      "passkey_T64": {
+        "acc_pct": 10.78,
+        "ce": 2.31544
+      },
+      "train_loss": 2.29688
+    },
+    "1800": {
+      "ordered_T64": {
+        "acc_pct": 99.47,
+        "ce": 0.5787
+      },
+      "kv1_T64": {
+        "acc_pct": 7.81,
+        "ce": 4.03402
+      },
+      "passkey_T64": {
+        "acc_pct": 10.16,
+        "ce": 2.31666
+      },
+      "train_loss": 1.60207
+    }
+  }
+}

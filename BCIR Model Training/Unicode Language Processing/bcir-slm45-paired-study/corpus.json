@@ -1,0 +1,111 @@
+{
+  "documents": {
+    "BCIR_AI_SYSTEM_ROADMAP.md": {
+      "sha256": "6f50531b51cee8b11ffddaa4a684c8a2447c64a5072db40ff6fbbb238b84395a",
+      "split": "test"
+    },
+    "BCIR_ASN1_BUILDOUT_ROADMAP.md": {
+      "sha256": "94a72f9d12e3741ae3e185f393e00ff760aaf7ec9ca9968398efac09fba94b1d",
+      "split": "train"
+    },
+    "BCIR_ASN1_COMPILER_COMPARISON.md": {
+      "sha256": "0a49997140739e4e22584db5276f3aafa4afe7e4460589c1bfb7ac8f955224a7",
+      "split": "train"
+    },
+    "BCIR_ASN1_JSON_ROADMAP.md": {
+      "sha256": "042bb8469c1a45101b515570431e21c06dccb55802686ac2a9941b456fb8e50a",
+      "split": "train"
+    },
+    "BCIR_ASN1_X690_ABI.md": {
+      "sha256": "666202eb533907e8785c1d5d4ad8091d24e23f524ef96926ef198cbaedda1ec2",
+      "split": "test"
+    },
+    "BCIR_BUILD_ROADMAP.md": {
+      "sha256": "a2739dd7f1c350b97c4f43a6c8a44518141c4a228d26aa7615df68809363290f",
+      "split": "train"
+    },
+    "BCIR_INTERFACE_PHASE_ROADMAP.md": {
+      "sha256": "a44d7b661d15643c21819af428ac0df42980330c4bc14805eaf519ed195d8349",
+      "split": "train"
+    },
+    "BCIR_JSON_PROGRAM_REPRESENTATION.md": {
+      "sha256": "173234c9bf520cd7ef0dd324de0cdbccbf4ca1fde14a857b2a456bca36c80187",
+      "split": "train"
+    },
+    "BCIR_LANGREF.md": {
+      "sha256": "407418657446498ec4444832062c9ecff40d5688c3d65141c68ca222aad51a06",
+      "split": "train"
+    },
+    "BCIR_LANGUAGE_AND_SYSTEMS_ROADMAP.md": {
+      "sha256": "4f7aa80844bad165cfd718c0d2c09fdfb0a0ad40665d5c2b0139245be8815d4f",
+      "split": "train"
+    },
+    "BCIR_MACHINE_CODE_HAL_ISA_AUDIT.md": {
+      "sha256": "25914ebd6ab70d6e42b85fdc50da0fdb76c5de89aaeaadd8f32fac108fa35d97",
+      "split": "train"
+    },
+    "BCIR_MASTER_ROADMAP.md": {
+      "sha256": "dbc7c8552e1288b5ec57eb15961ca4a01f7a9f9344c9dbf3f9937e147d8f4aeb",
+      "split": "train"
+    },
+    "BCIR_NATIVE_OBJECT_GATE.md": {
+      "sha256": "7dc0d5d9d8463a023f4617118e9db14e07b7fed42114e6bc500684a00a8e50e1",
+      "split": "train"
+    },
+    "BCIR_QUALIFICATION.md": {
+      "sha256": "c137980d744a89578de2ca7b9dd3126a8bdabbb3b93eb7b73678cbb9b3d4ae7e",
+      "split": "train"
+    },
+    "BCIR_Repo_Structure.md": {
+      "sha256": "f87ce7f7d55010cc6225e66ec1f8d87a23f0e32946bd76a5e8d7bedac334dbf0",
+      "split": "train"
+    },
+    "BCIR_TARGET_ACCESS.md": {
+      "sha256": "f8a4f84f285857b6459cb42216da41976549a5cc9977ebc5b38b6bb9531b113b",
+      "split": "train"
+    },
+    "BCIR_UNICODE_DATABASE_SLM_ROADMAP.md": {
+      "sha256": "adfb7a829a4472b55ae6451a8d2b17e47c1c6858bbbe9fa4fd2efee9ec8a826f",
+      "split": "test"
+    },
+    "BCIR_UNIVERSAL_INTERFACE_ROADMAP.md": {
+      "sha256": "b4c61f91e17ee514f71e142e58dd6711f0904309135547b6e43e1de24558f737",
+      "split": "train"
+    },
+    "ONBOARDING_DEEP_DIVE.md": {
+      "sha256": "4f6e901174898e239f48b455cceb9d10ed5395be9b7321e1ff81d7fe8249e147",
+      "split": "train"
+    },
+    "PARITY.md": {
+      "sha256": "5e036482ff6a5d656e65f34ae465dd9c3c987c28b2751e79787a3df1c7584d9b",
+      "split": "train"
+    },
+    "PERFORMANCE_AUDIT.md": {
+      "sha256": "127db07ad7f1f076ba695cf5fe1115b37c473a08da2c33e9770513ad4fc7a5b7",
+      "split": "train"
+    },
+    "RELEASE_NOTES_0.3b.md": {
+      "sha256": "70a3e4c717ec327961f5d22665465d783def2978001c052e644b79331813fc1a",
+      "split": "train"
+    },
+    "REPO_CURRENT_STATE_AUDIT.md": {
+      "sha256": "0bc699d40b3d7585f32c43eeaf798e4523842b7c4bc707f174a3ca23bcfce93f",
+      "split": "train"
+    },
+    "VISION_ALIGNMENT_AUDIT.md": {
+      "sha256": "bbc6d91e984c3888eb810af9559597b43787b5f1110a85f1a6b339ab61e0ad51",
+      "split": "train"
+    }
+  },
+  "revision": "42f85f530cc5ca7519a5f61a165b6529fb6db014",
+  "splits": {
+    "test": {
+      "sha256": "b96e0f6f00e820aa15b289fdc525c07971076b3fe0f02706843243364991fe23",
+      "windows": 128
+    },
+    "train": {
+      "sha256": "598a710ae3ac5bbec4302d944ea5a8889c58995495b4a326b6b190e473144696",
+      "windows": 1600
+    }
+  }
+}

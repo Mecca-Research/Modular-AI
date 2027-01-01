@@ -1,0 +1,171 @@
+{
+  "R0": {
+    "HYBRID-H1-UC": {
+      "recall": {
+        "kv_4pair": 0.05206666666666667,
+        "kv_single": 0.07986666666666667,
+        "mean": 0.06446666666666667,
+        "mqar_8": 0.07723333333333333,
+        "value_swap": 0.048600000000000004
+      },
+      "uc_zeroshot_transfer": {
+        "clean_ascii": 1.0,
+        "diacritic_uca_l1": 0.5073,
+        "homoglyph_uts39": 0.48333333333333334,
+        "ucd_property": 0.43333333333333335
+      }
+    },
+    "OPT-B1": {
+      "recall": {
+        "kv_4pair": 0.29513333333333336,
+        "kv_single": 1.0,
+        "mean": 0.6175999999999999,
+        "mqar_8": 0.1823,
+        "value_swap": 0.9930666666666667
+      },
+      "uc_zeroshot_transfer": {
+        "clean_ascii": 1.0,
+        "diacritic_uca_l1": 0.4958333333333333,
+        "homoglyph_uts39": 0.5448,
+        "ucd_property": 0.3093666666666667
+      }
+    },
+    "OPT-H1": {
+      "recall": {
+        "kv_4pair": 0.052066666666666664,
+        "kv_single": 0.06946666666666666,
+        "mean": 0.062266666666666665,
+        "mqar_8": 0.07896666666666667,
+        "value_swap": 0.048600000000000004
+      },
+      "uc_zeroshot_transfer": {
+        "clean_ascii": 1.0,
+        "diacritic_uca_l1": 0.4802,
+        "homoglyph_uts39": 0.5062666666666666,
+        "ucd_property": 0.30523333333333336
+      }
+    },
+    "SLM-UC": {
+      "recall": {
+        "kv_4pair": 0.2847,
+        "kv_single": 0.9027666666666666,
+        "mean": 0.5625,
+        "mqar_8": 0.19096666666666667,
+        "value_swap": 0.8715
+      },
+      "uc_zeroshot_transfer": {
+        "clean_ascii": 1.0,
+        "diacritic_uca_l1": 0.6052,
+        "homoglyph_uts39": 0.5062333333333333,
+        "ucd_property": 0.6437666666666666
+      }
+    },
+    "SLM-UC-Shuf": {
+      "recall": {
+        "kv_4pair": 0.2292,
+        "kv_single": 0.5729333333333333,
+        "mean": 0.3253,
+        "mqar_8": 0.13106666666666666,
+        "value_swap": 0.3680333333333333
+      },
+      "uc_zeroshot_transfer": {
+        "clean_ascii": 1.0,
+        "diacritic_uca_l1": 0.4729,
+        "homoglyph_uts39": 0.5270666666666667,
+        "ucd_property": 0.27603333333333335
+      }
+    },
+    "SLM-V2-NoFeat": {
+      "recall": {
+        "kv_4pair": 0.29513333333333336,
+        "kv_single": 1.0,
+        "mean": 0.6175999999999999,
+        "mqar_8": 0.1823,
+        "value_swap": 0.9930666666666667
+      },
+      "uc_zeroshot_transfer": {
+        "clean_ascii": 1.0,
+        "diacritic_uca_l1": 0.4958333333333333,
+        "homoglyph_uts39": 0.5448,
+        "ucd_property": 0.3093666666666667
+      }
+    }
+  },
+  "R1": {
+    "HYBRID-H1-UC": {
+      "diacritic": 4.6159,
+      "general": 2.625576666666667,
+      "homoglyph": 4.96596,
+      "tech": 3.39565,
+      "unicode_rich": 3.04509
+    },
+    "OPT-B1": {
+      "diacritic": 4.897696666666667,
+      "general": 2.70334,
+      "homoglyph": 4.9998466666666666,
+      "tech": 3.491623333333333,
+      "unicode_rich": 3.1329499999999997
+    },
+    "OPT-H1": {
+      "diacritic": 4.912436666666666,
+      "general": 2.65673,
+      "homoglyph": 5.020706666666666,
+      "tech": 3.48098,
+      "unicode_rich": 3.11811
+    },
+    "SLM-UC": {
+      "diacritic": 4.605883333333334,
+      "general": 2.6497866666666665,
+      "homoglyph": 4.933486666666667,
+      "tech": 3.4000766666666666,
+      "unicode_rich": 3.053776666666667
+    },
+    "SLM-UC-Shuf": {
+      "diacritic": 4.753473333333334,
+      "general": 2.70302,
+      "homoglyph": 5.085273333333333,
+      "tech": 3.4536433333333334,
+      "unicode_rich": 3.138106666666667
+    },
+    "SLM-V2-NoFeat": {
+      "diacritic": 4.70262,
+      "general": 2.69081,
+      "homoglyph": 5.0004333333333335,
+      "tech": 3.43279,
+      "unicode_rich": 3.1048933333333335
+    },
+    "v2_control_fixed_lr": {
+      "diacritic": 4.650696666666667,
+      "general": 2.6738333333333335,
+      "homoglyph": 5.00638,
+      "tech": 3.4158933333333334,
+      "unicode_rich": 3.0811333333333333
+    }
+  },
+  "R2": {
+    "HYBRID-H1-UC": {
+      "diacritic": 4.807449999999999,
+      "general": 2.709905,
+      "homoglyph": 5.07861,
+      "tech": 3.448715,
+      "unicode_rich": 3.13285
+    },
+    "OPT-H1": {
+      "diacritic": 5.013675,
+      "general": 2.70181,
+      "homoglyph": 5.098275,
+      "tech": 3.5466800000000003,
+      "unicode_rich": 3.173465
+    },
+    "SLM-UC": {
+      "diacritic": 4.728845,
+      "general": 2.6974650000000002,
+      "homoglyph": 4.95473,
+      "tech": 3.44276,
+      "unicode_rich": 3.10518
+    }
+  },
+  "decode_record_digests": 9,
+  "log_rows": 45,
+  "verified_files": 30
+}

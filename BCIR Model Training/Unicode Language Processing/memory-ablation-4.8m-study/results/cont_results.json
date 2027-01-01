@@ -1,0 +1,368 @@
+{
+ "runs": {
+  "memory": {
+   "101": {
+    "eval": {
+     "kb": {},
+     "continuity": {
+      "passkey_T1024": {
+       "n": 200,
+       "token_acc": 0.094,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 197.172929995
+      },
+      "passkey_T2048": {
+       "n": 200,
+       "token_acc": 0.082,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 409.91516890500003
+      },
+      "passkey_T4096": {
+       "n": 200,
+       "token_acc": 0.103,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 919.0424506350001
+      },
+      "kv4_T512": {
+       "n": 200,
+       "token_acc": 0.0125,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 100.09598190000018
+      },
+      "kv8_T1024": {
+       "n": 200,
+       "token_acc": 0.010625,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 207.34187558499997
+      },
+      "value_swap_T1024": {
+       "n": 200,
+       "token_acc": 0.01,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 176.54891513500016
+      }
+     },
+     "eval_peak_rss_mb": 822.8046875,
+     "struct_db": {
+      "build_cpu_ms": 0.5948300000000462,
+      "bytes": 104527
+     },
+     "text_store": {
+      "build_cpu_ms": 17.16360700000008,
+      "bytes": 312259
+     }
+    },
+    "train": {
+     "arm": "memory",
+     "seed": 101,
+     "steps": 1200,
+     "batch": 8,
+     "time": 1024,
+     "tokens": 9830400,
+     "lr": 0.002,
+     "p_recall": 1.0,
+     "params": 4937950,
+     "cfg": {
+      "vocab": 1024,
+      "d": 224,
+      "layers": 8,
+      "pattern": "GGGAGGGA",
+      "heads": 4,
+      "ff": 480,
+      "chunk": 64,
+      "memory": true,
+      "mem_layer": 5,
+      "mem_heads": 2,
+      "mem_dim": 64,
+      "mem_hidden": 128,
+      "mem_chunk": 64,
+      "mem_lr_max": 0.5,
+      "readouts": false,
+      "n_rel": 5,
+      "canon": true
+     },
+     "train_wall_s": 2130.7193546295166,
+     "train_cpu_s": 4030.378223692,
+     "first_step_s_incl_compile": 169.81947898864746,
+     "data_gen_s": 0.34699559211730957,
+     "tok_per_s_excl_first": 5009.030864867523,
+     "peak_rss_mb": 3115.6171875,
+     "threads": 2,
+     "torch": "2.15.0+cu132",
+     "host": "x86_64"
+    }
+   }
+  },
+  "plain": {
+   "101": {
+    "eval": {
+     "kb": {},
+     "continuity": {
+      "passkey_T1024": {
+       "n": 200,
+       "token_acc": 0.094,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 176.52886069
+      },
+      "passkey_T2048": {
+       "n": 200,
+       "token_acc": 0.082,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 363.10709862
+      },
+      "passkey_T4096": {
+       "n": 200,
+       "token_acc": 0.103,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 767.9284992149999
+      },
+      "kv4_T512": {
+       "n": 200,
+       "token_acc": 0.0075,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 89.47568427500016
+      },
+      "kv8_T1024": {
+       "n": 200,
+       "token_acc": 0.01,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 160.14607498499998
+      },
+      "value_swap_T1024": {
+       "n": 200,
+       "token_acc": 0.00875,
+       "exact": 0.0,
+       "cpu_ms_per_seq": 207.49698071999998
+      }
+     },
+     "eval_peak_rss_mb": 800.03515625,
+     "struct_db": {
+      "build_cpu_ms": 0.5072239999999173,
+      "bytes": 104527
+     },
+     "text_store": {
+      "build_cpu_ms": 14.0422389999999,
+      "bytes": 312259
+     }
+    },
+    "train": {
+     "arm": "plain",
+     "seed": 101,
+     "steps": 1200,
+     "batch": 8,
+     "time": 1024,
+     "tokens": 9830400,
+     "lr": 0.002,
+     "p_recall": 1.0,
+     "params": 4738680,
+     "cfg": {
+      "vocab": 1024,
+      "d": 224,
+      "layers": 8,
+      "pattern": "GGGAGGGA",
+      "heads": 4,
+      "ff": 480,
+      "chunk": 64,
+      "memory": false,
+      "mem_layer": 5,
+      "mem_heads": 2,
+      "mem_dim": 64,
+      "mem_hidden": 128,
+      "mem_chunk": 64,
+      "mem_lr_max": 0.5,
+      "readouts": false,
+      "n_rel": 5,
+      "canon": true
+     },
+     "train_wall_s": 1876.1322884559631,
+     "train_cpu_s": 3595.3541506489996,
+     "first_step_s_incl_compile": 116.65980100631714,
+     "data_gen_s": 0.35447263717651367,
+     "tok_per_s_excl_first": 5582.473195836829,
+     "peak_rss_mb": 2781.41015625,
+     "threads": 2,
+     "torch": "2.15.0+cu132",
+     "host": "x86_64"
+    }
+   }
+  }
+ },
+ "summary": {
+  "onehop": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_seen": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_unseen_entity": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_unseen_path": {
+   "plain": [],
+   "memory": []
+  },
+  "changed_near": {
+   "plain": [],
+   "memory": []
+  },
+  "changed_mid": {
+   "plain": [],
+   "memory": []
+  },
+  "changed_far": {
+   "plain": [],
+   "memory": []
+  },
+  "abstain_unknown": {
+   "plain": [],
+   "memory": []
+  },
+  "abstain_missing": {
+   "plain": [],
+   "memory": []
+  },
+  "onehop link": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_unseen_entity link": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_unseen_path link": {
+   "plain": [],
+   "memory": []
+  },
+  "onehop path": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_unseen_entity path": {
+   "plain": [],
+   "memory": []
+  },
+  "twohop_unseen_path path": {
+   "plain": [],
+   "memory": []
+  },
+  "passkey_T1024": {
+   "plain": [
+    0.0
+   ],
+   "memory": [
+    0.0
+   ]
+  },
+  "passkey_T2048": {
+   "plain": [
+    0.0
+   ],
+   "memory": [
+    0.0
+   ]
+  },
+  "passkey_T4096": {
+   "plain": [
+    0.0
+   ],
+   "memory": [
+    0.0
+   ]
+  },
+  "kv4_T512": {
+   "plain": [
+    0.0
+   ],
+   "memory": [
+    0.0
+   ]
+  },
+  "kv8_T1024": {
+   "plain": [
+    0.0
+   ],
+   "memory": [
+    0.0
+   ]
+  },
+  "value_swap_T1024": {
+   "plain": [
+    0.0
+   ],
+   "memory": [
+    0.0
+   ]
+  },
+  "params": {
+   "plain": [
+    4738680
+   ],
+   "memory": [
+    4937950
+   ]
+  },
+  "train tokens": {
+   "plain": [
+    9830400
+   ],
+   "memory": [
+    9830400
+   ]
+  },
+  "train tok/s": {
+   "plain": [
+    5582.473195836829
+   ],
+   "memory": [
+    5009.030864867523
+   ]
+  },
+  "train CPU s": {
+   "plain": [
+    3595.3541506489996
+   ],
+   "memory": [
+    4030.378223692
+   ]
+  },
+  "train peak RSS MB": {
+   "plain": [
+    2781.41015625
+   ],
+   "memory": [
+    3115.6171875
+   ]
+  },
+  "eval CPU ms / question (one-hop)": {
+   "plain": [],
+   "memory": []
+  },
+  "eval CPU ms / question (changed_far)": {
+   "plain": [],
+   "memory": []
+  },
+  "retrieval CPU ms / question": {
+   "plain": [],
+   "memory": []
+  },
+  "eval CPU ms / seq (passkey_T4096)": {
+   "plain": [
+    767.9284992149999
+   ],
+   "memory": [
+    919.0424506350001
+   ]
+  },
+  "eval peak RSS MB": {
+   "plain": [
+    800.03515625
+   ],
+   "memory": [
+    822.8046875
+   ]
+  }
+ }
+}

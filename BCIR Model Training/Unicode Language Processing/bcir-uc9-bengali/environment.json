@@ -1,0 +1,30 @@
+{
+  "MKL_CBWR": "COMPATIBLE",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "affinity": [
+    0,
+    1,
+    2
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_max": "200000 100000",
+  "device": "cpu",
+  "family": 6,
+  "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "kernel": "Linux 6.18.64 x86_64",
+  "memory_limit_bytes": 8589934592,
+  "microcode": "0x1",
+  "model": 207,
+  "numpy": "2.3.5",
+  "python": "3.12.14",
+  "reported_MHz": 2299.998,
+  "reported_cache": "266240 KB",
+  "safetensors": "0.8.0",
+  "stepping": 2,
+  "system": "Debian GNU/Linux 13 (trixie)",
+  "torch": "2.8.0+cpu",
+  "torch_threads": 1,
+  "visible_ram_KiB": 10207456
+}

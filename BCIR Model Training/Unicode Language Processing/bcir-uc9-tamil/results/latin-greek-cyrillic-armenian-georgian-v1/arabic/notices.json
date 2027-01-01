@@ -1,0 +1,3668 @@
+[
+  {
+    "anchor": "أريحا",
+    "begin": 38,
+    "case": 0,
+    "citation": {
+      "begin": 18,
+      "end": 75,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "c0c52310441402b4085b17f7c8bc114b767fd452f14de4ee990380cec8ed76b3",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13789197,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        76,
+        124
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "تفتح مكتبة أريحا الساعة ٠٩:٠٠؛"
+  },
+  {
+    "anchor": "أريحا",
+    "begin": 38,
+    "case": 0,
+    "citation": {
+      "begin": 18,
+      "end": 75,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "ee3bbcc7317891186a712c3c7f1386863bad218707edcf4930c3604028678b5c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13431315,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "link",
+        82,
+        133
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "تفتح مكتبة أريحا الساعة ٠٩:٠٠؛"
+  },
+  {
+    "anchor": "أريحا",
+    "begin": 38,
+    "case": 0,
+    "citation": {
+      "begin": 18,
+      "end": 75,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "a9eb0dd81377f2835f917e0c0f8953419b2e7ad0d53c8d672d5e9440229a41e1",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14028588,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "link",
+        82,
+        133
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "تفتح مكتبة أريحا الساعة ٠٩:٠٠؛"
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 94,
+    "case": 1,
+    "citation": {
+      "begin": 76,
+      "end": 124,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "579d13e762ea69753ffa8ef2286c07e0f912468f1a0a79cda25ba90a73640ae0",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12410721,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "تقلع رحلة (BC17) الساعة ٠٨:٣٠."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 94,
+    "case": 1,
+    "citation": {
+      "begin": 76,
+      "end": 124,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "a8b67f73834807fd527002825d8bb077b2846b19ff4a7f9b3a7d7eaa15eb5b42",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11674556,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "تقلع رحلة (BC17) الساعة ٠٨:٣٠."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 94,
+    "case": 1,
+    "citation": {
+      "begin": 76,
+      "end": 124,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "3bbeea0c4faa69a913738fee8262fc4f89364f18efa156afe94d8169cf89afd3",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14393641,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "تقلع رحلة (BC17) الساعة ٠٨:٣٠."
+  },
+  {
+    "anchor": "دِمَشْق",
+    "begin": 43,
+    "case": 2,
+    "citation": {
+      "begin": 27,
+      "end": 82,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1cc4f077d4ecfecef17e029d243ed1460232eb950f4ac6456932057762e2f867",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14365581,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "يصل قطار دِمَشْق الساعة ١٠:٢٠۔"
+  },
+  {
+    "anchor": "دِمَشْق",
+    "begin": 43,
+    "case": 2,
+    "citation": {
+      "begin": 27,
+      "end": 82,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "20b96f28076f38ca6823a6d2584295182b356da8277d85c49b7ff7605b8c7350",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12544753,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "يصل قطار دِمَشْق الساعة ١٠:٢٠۔"
+  },
+  {
+    "anchor": "دِمَشْق",
+    "begin": 43,
+    "case": 2,
+    "citation": {
+      "begin": 27,
+      "end": 82,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "5e79a3088bad074a4515242348d7d306c2cc93894454f1a2d7c4869165df6498",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14211655,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "يصل قطار دِمَشْق الساعة ١٠:٢٠۔"
+  },
+  {
+    "anchor": "دينارًا",
+    "begin": 110,
+    "case": 3,
+    "citation": {
+      "begin": 83,
+      "end": 125,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "91b1e3a2e36363905f00b113a7248850a5e1f9cd9e1c812fd09e7c436464489a",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13157805,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "ثمن التذكرة ١٢ دينارًا."
+  },
+  {
+    "anchor": "دينارًا",
+    "begin": 110,
+    "case": 3,
+    "citation": {
+      "begin": 83,
+      "end": 125,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "5690b879f170fc046ad682082215c1236bc24c1d6fa0c54e4e24d8762d22cbdb",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12980348,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "ثمن التذكرة ١٢ دينارًا."
+  },
+  {
+    "anchor": "دينارًا",
+    "begin": 110,
+    "case": 3,
+    "citation": {
+      "begin": 83,
+      "end": 125,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "4e63bac85dbe58a5090daca49a43725885627213e2892838fa8d0c12ffdd133f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12946275,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "ثمن التذكرة ١٢ دينارًا."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "980cdf78579bb4d25f57df84cbdb70f4e0a1ae511e11c2817f0788be58183582",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11085205,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "04d78fa83d7c58e0661e8c3f322f0918c3769c73c8453b4934a4ba993741c624",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 13041236,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1c853385b9b47f4aa93aae3b24ef8cfe1cc2bb7fa222d4e6c1cf201b672fd4ab",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 13389570,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "الأولى",
+    "begin": 192,
+    "case": 5,
+    "citation": {
+      "begin": 126,
+      "end": 205,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "eb49e88282b823b676d66049dd8d907f3b0925d1139e02518fa00530c6f11296",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13791082,
+    "mode": "lexical",
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "حافلة يافا الشمالية تغادر من المحطة الأولى."
+  },
+  {
+    "anchor": "الأولى",
+    "begin": 192,
+    "case": 5,
+    "citation": {
+      "begin": 126,
+      "end": 205,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "9fda656b6603d53b3d9adba818ec83e8fe255eb7eeecf52bb674cf05c748737f",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16098066,
+    "mode": "dense",
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "حافلة يافا الشمالية تغادر من المحطة الأولى."
+  },
+  {
+    "anchor": "الأولى",
+    "begin": 192,
+    "case": 5,
+    "citation": {
+      "begin": 126,
+      "end": 205,
+      "object": "arabic-0",
+      "revision": "97c0a97509d093970f4a8c1abf291381f677ff86fcb66db46ce40fe222d2f930",
+      "sha256": "2605876748b9b31e5db7c8f0f8d56caae244f0d583e510f5d469ea886e345e46",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "1eae77c5e714dd89755fb43ea153cadbc8d9d7fa12ca27e8e488eaa10d6858b5",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13897748,
+    "mode": "hybrid",
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 0,
+    "status": "passage",
+    "value": "حافلة يافا الشمالية تغادر من المحطة الأولى."
+  },
+  {
+    "anchor": "الثانية",
+    "begin": 66,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 81,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "f520bc3a22e5f0518cbf4353644fbf9ed9e720b17aea229a112523d87a787935",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11633898,
+    "mode": "lexical",
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 2,
+    "status": "passage",
+    "value": "حافلة يافا الجنوبية تغادر من المحطة الثانية."
+  },
+  {
+    "anchor": "الثانية",
+    "begin": 66,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 81,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "1656d17c115c592c53accb5ff87b0f2826d8da0e4ade95649a8523763b8406ae",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12533535,
+    "mode": "dense",
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 2,
+    "status": "passage",
+    "value": "حافلة يافا الجنوبية تغادر من المحطة الثانية."
+  },
+  {
+    "anchor": "الثانية",
+    "begin": 66,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 81,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "795d9bf695ed6fc161dce0201440f3f082f366173ca8c657c977f7b96754bd8d",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13612027,
+    "mode": "hybrid",
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 2,
+    "status": "passage",
+    "value": "حافلة يافا الجنوبية تغادر من المحطة الثانية."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bd9e5ad13b570ea97044a53911e985d2ca58e1ba70cf5f2e4126d3f402b7946c",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12084679,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "24e8f1127e99f4dd5243442e8a7bc0bc03cc3c8313b50a44410ac368f61cceb7",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11624905,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6d8f974edcd8a58c7528c02e096316abae8ef7be46b577bba175c4b9e383414e",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14744813,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "صباحًا",
+    "begin": 166,
+    "case": 8,
+    "citation": {
+      "begin": 126,
+      "end": 179,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "bd9e5ad13b570ea97044a53911e985d2ca58e1ba70cf5f2e4126d3f402b7946c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12725827,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "قاعة نور البحر مفتوحة صباحًا."
+  },
+  {
+    "anchor": "صباحًا",
+    "begin": 166,
+    "case": 8,
+    "citation": {
+      "begin": 126,
+      "end": 179,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "24e8f1127e99f4dd5243442e8a7bc0bc03cc3c8313b50a44410ac368f61cceb7",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12699002,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "قاعة نور البحر مفتوحة صباحًا."
+  },
+  {
+    "anchor": "صباحًا",
+    "begin": 166,
+    "case": 8,
+    "citation": {
+      "begin": 126,
+      "end": 179,
+      "object": "arabic-1",
+      "revision": "6d651c6812592b5a306b25b0f09d82d0571f80bbf19638f3c0df1a6c65013fcb",
+      "sha256": "af104f454e46ae9fbc54d701f287634e30aa08aa9e3604df051c682c0be946e4",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "6d8f974edcd8a58c7528c02e096316abae8ef7be46b577bba175c4b9e383414e",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11735247,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 1,
+    "status": "passage",
+    "value": "قاعة نور البحر مفتوحة صباحًا."
+  },
+  {
+    "anchor": "مساءً",
+    "begin": 122,
+    "case": 9,
+    "citation": {
+      "begin": 82,
+      "end": 133,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "bd9e5ad13b570ea97044a53911e985d2ca58e1ba70cf5f2e4126d3f402b7946c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12318679,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 2,
+    "status": "passage",
+    "value": "قاعة البحر نور مفتوحة مساءً."
+  },
+  {
+    "anchor": "مساءً",
+    "begin": 122,
+    "case": 9,
+    "citation": {
+      "begin": 82,
+      "end": 133,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "24e8f1127e99f4dd5243442e8a7bc0bc03cc3c8313b50a44410ac368f61cceb7",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12259060,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 2,
+    "status": "passage",
+    "value": "قاعة البحر نور مفتوحة مساءً."
+  },
+  {
+    "anchor": "مساءً",
+    "begin": 122,
+    "case": 9,
+    "citation": {
+      "begin": 82,
+      "end": 133,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "6d8f974edcd8a58c7528c02e096316abae8ef7be46b577bba175c4b9e383414e",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13755366,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": 2,
+    "status": "passage",
+    "value": "قاعة البحر نور مفتوحة مساءً."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "20ffec1f6c0731cfe49ebf4a9c85baf2be4e8b4c946a2f817aadbf11f6ce4c12",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11262340,
+    "mode": "lexical",
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "11b4720275f2130380ac25f302e3a229334f48d515e802e01fc027ee50441174",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10935139,
+    "mode": "dense",
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7bd5aeb7c4423e6df96ae306f56a283cd489ef4fd6a31620fe4927c8ba9917d7",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15042975,
+    "mode": "hybrid",
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2556664705d03428cd42c723737003e41f4d536b6b1f9802a8af2bd7b758d746",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12341502,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "629c6564726961ecdaf8441058cd259652bd0a580dd83260b754c848173d031a",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10614676,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "786bc59125505d032182cb1d952b6083c1c59720aa1fc1466a623aaeee7f8ec5",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12331804,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d32830da83530c1ab70760cc6afcff9a2bf081a9869475acbc9a99cc49ba0f92",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12527716,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "98cc6faf1270ae0881cbcbd3e32b8b4da6b963ae6eb024e053d234c0b93423fe",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11864094,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "c7fc3661a4239f04c1a0d27c22b0ab0b9a4c01ab880f697a9339c42cf42c5d84",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13081402,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "237659076568080514880a134c8d526ca3ac6f23c8b78bc66f128811bd440939",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11340395,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        76,
+        124
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "71d19be87b073885810e98cd1d08fb434aed05ade929b12447a08e5aab6ed6d6",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12724771,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "4444a146a8eeb2a4fbd98ebee14f6e43a742897621bd74c5c57dc38bec126582",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13160521,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "3293dd2c83d6d16b79da00b55582552a0d12057347aff88e764e370fe0ad132a",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11243341,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "fa6b4e044be2ae1d7946b86df78dcf6b41367965c2ef27448ebebc58a8737698",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10329585,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "217d93ea0a8245068f6a478b91c074938bbab39b3618ac1938f5ce88026b2380",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12571176,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "b99b37731d1a475e8c8e8b29d6c6f63d931efceac8082f7b79f99bedf9580326",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "أريحا",
+    "begin": 38,
+    "case": 0,
+    "citation": {
+      "begin": 18,
+      "end": 75,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "3452ad9cb014c0647beff65d6725a8108f23af643dd6d08b4a216106cff0e235",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16943065,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        76,
+        124
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "تفتح مكتبة أريحا الساعة ١١:٠٠؛"
+  },
+  {
+    "anchor": "أريحا",
+    "begin": 38,
+    "case": 0,
+    "citation": {
+      "begin": 18,
+      "end": 75,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "bc51ecea04afdd06a8d9bc7855496e563b9c192a743ddc97416e47c812b9a77b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16457622,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "link",
+        82,
+        133
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "تفتح مكتبة أريحا الساعة ١١:٠٠؛"
+  },
+  {
+    "anchor": "أريحا",
+    "begin": 38,
+    "case": 0,
+    "citation": {
+      "begin": 18,
+      "end": 75,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "8fc26a07b194356cd8e959082a77e46ccff83341bd05e31ab2caa0513a5eb397",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16426281,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تفتح مكتبة أريحا؟",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "link",
+        82,
+        133
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "تفتح مكتبة أريحا الساعة ١١:٠٠؛"
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 94,
+    "case": 1,
+    "citation": {
+      "begin": 76,
+      "end": 124,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "2aa8b82b6911db0721025b5572b9a9e1a122801bfeab78456a7ac3d9b4c436e1",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17745826,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "تقلع رحلة (BC17) الساعة ٠٩:٤٥."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 94,
+    "case": 1,
+    "citation": {
+      "begin": 76,
+      "end": 124,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "f9cb0e38c3e67dd43e5e0e3f9500d3fcc1c18beb96c3db8963488ece6eca4905",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15998854,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "تقلع رحلة (BC17) الساعة ٠٩:٤٥."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 94,
+    "case": 1,
+    "citation": {
+      "begin": 76,
+      "end": 124,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "04e75403609c230cfa2e700651c39452ffe4619a27e55e1bc4647d147fc49182",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16372541,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تقلع رحلة BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "تقلع رحلة (BC17) الساعة ٠٩:٤٥."
+  },
+  {
+    "anchor": "دِمَشْق",
+    "begin": 43,
+    "case": 2,
+    "citation": {
+      "begin": 27,
+      "end": 82,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "5041f817c5c165b06161611f30f79bc1afed020e575400b6f7b1601ea998bcef",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14620279,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "file",
+        76,
+        124
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "يصل قطار دِمَشْق الساعة ١٢:٥٠۔"
+  },
+  {
+    "anchor": "دِمَشْق",
+    "begin": 43,
+    "case": 2,
+    "citation": {
+      "begin": 27,
+      "end": 82,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "7e39dc25234905bb2f2ac224bbffbc0242c96302b3f513da4552d0a7aa060e4d",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14874953,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "يصل قطار دِمَشْق الساعة ١٢:٥٠۔"
+  },
+  {
+    "anchor": "دِمَشْق",
+    "begin": 43,
+    "case": 2,
+    "citation": {
+      "begin": 27,
+      "end": 82,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "28a2d83edc2ed03cc211a393d9163031d9cef506ce3d4fb8911aeaf2aff1a479",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17588116,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "يصل قطار دِمَشْق",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "يصل قطار دِمَشْق الساعة ١٢:٥٠۔"
+  },
+  {
+    "anchor": "دينارًا",
+    "begin": 110,
+    "case": 3,
+    "citation": {
+      "begin": 83,
+      "end": 125,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "39146768746f3cbbcbef561a2cf1125cdd3fa73c28aacab5200de4c5c1f59eac",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18232623,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "ثمن التذكرة ١٥ دينارًا."
+  },
+  {
+    "anchor": "دينارًا",
+    "begin": 110,
+    "case": 3,
+    "citation": {
+      "begin": 83,
+      "end": 125,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "2777157c9f10a72933023e06d15515310d491350035b048ba97f87cd27d93fab",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16145069,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "ثمن التذكرة ١٥ دينارًا."
+  },
+  {
+    "anchor": "دينارًا",
+    "begin": 110,
+    "case": 3,
+    "citation": {
+      "begin": 83,
+      "end": 125,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "681c69a0ef0fb0078380106b9b484f1340bcae7c5629eafb4c4d97a4dc78a0fb",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17214972,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ثمن التذكرة",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "ثمن التذكرة ١٥ دينارًا."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "310530b3afee24ad420944108966eff9d20fc1fb836bb9873090d072d95088a8",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15615285,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "782ca0a0f3ebc3e7b5d1808aa580b09bd6bbd447ea6fa4d4b3c9864d86fbe879",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15632446,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        83,
+        125
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "60735bbdb51f3b97f27bf43da131def440d107c94539521107c02406e35a6c27",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 16751278,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        83,
+        125
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "الأولى",
+    "begin": 192,
+    "case": 5,
+    "citation": {
+      "begin": 126,
+      "end": 205,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "948dfd81f9da9415039a14235abbc9717aef5d4928439378ccb806edfaec1d35",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17859438,
+    "mode": "lexical",
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "حافلة يافا الشمالية تغادر من المحطة الأولى."
+  },
+  {
+    "anchor": "الأولى",
+    "begin": 192,
+    "case": 5,
+    "citation": {
+      "begin": 126,
+      "end": 205,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "a1ef8fe472f027caf5a6821fad84ad9f09576c13de9601eaaf89324cc56ae141",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 19958724,
+    "mode": "dense",
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "حافلة يافا الشمالية تغادر من المحطة الأولى."
+  },
+  {
+    "anchor": "الأولى",
+    "begin": 192,
+    "case": 5,
+    "citation": {
+      "begin": 126,
+      "end": 205,
+      "object": "arabic-0",
+      "revision": "8a30df552d3a5e8a1afab543adc49bbc9abe1cb7ceb6f85077201d826c86140c",
+      "sha256": "fd89024493087ced543d427b8306f332ea9e508bf22b6f096c3dc12dc4c9e716",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "0a04ea618fd802c4aab27326d2fa931de7f2c73c953c3855d6bd7b03c2a31354",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 19967074,
+    "mode": "hybrid",
+    "qualifier": "الشمالية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 0,
+    "status": "passage",
+    "value": "حافلة يافا الشمالية تغادر من المحطة الأولى."
+  },
+  {
+    "anchor": "الثانية",
+    "begin": 66,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 81,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "f30766244243a36e0d65452104ecc66bac9f01cdfc21596fe170d28bfd12dda1",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16304858,
+    "mode": "lexical",
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 2,
+    "status": "passage",
+    "value": "حافلة يافا الجنوبية تغادر من المحطة الثانية."
+  },
+  {
+    "anchor": "الثانية",
+    "begin": 66,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 81,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "5aa21c53b858c4d1e30a56a1835e1d47683cd72e85a0f3a1c66cfe71dd9b8c2f",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14921306,
+    "mode": "dense",
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 2,
+    "status": "passage",
+    "value": "حافلة يافا الجنوبية تغادر من المحطة الثانية."
+  },
+  {
+    "anchor": "الثانية",
+    "begin": 66,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 81,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "322c8503af20909e84c20b6c35ddc169960cda01d2204b6136b984968e12d14c",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18858296,
+    "mode": "hybrid",
+    "qualifier": "الجنوبية",
+    "question": "حافلة يافا",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 2,
+    "status": "passage",
+    "value": "حافلة يافا الجنوبية تغادر من المحطة الثانية."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "67174d7503f8e8e9d013ee55dc1318f1f1d9ac12211ea3b68c5480a2057a0980",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 17712667,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "93214a796bfaef82dfe8c7515520de6914364151c23e3f1787a80aa0d3ac8ea5",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 16853970,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "4795a6e66dddbf0e5b2a85ea50c5b496cf702ad0e3611170a5f03215c8551c23",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 16063949,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "قاعة نور البحر",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "صباحًا",
+    "begin": 166,
+    "case": 8,
+    "citation": {
+      "begin": 126,
+      "end": 179,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "67174d7503f8e8e9d013ee55dc1318f1f1d9ac12211ea3b68c5480a2057a0980",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15563195,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "قاعة نور البحر مفتوحة صباحًا."
+  },
+  {
+    "anchor": "صباحًا",
+    "begin": 166,
+    "case": 8,
+    "citation": {
+      "begin": 126,
+      "end": 179,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "93214a796bfaef82dfe8c7515520de6914364151c23e3f1787a80aa0d3ac8ea5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15948631,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "قاعة نور البحر مفتوحة صباحًا."
+  },
+  {
+    "anchor": "صباحًا",
+    "begin": 166,
+    "case": 8,
+    "citation": {
+      "begin": 126,
+      "end": 179,
+      "object": "arabic-1",
+      "revision": "ae11cdbbf37f4c907055dd872dfc902e14611c4a61c7c0a277960938c29a560d",
+      "sha256": "01944e1d3acc78afee8890a1bb4233f9a1bd23b239d591b5d78b182ed9627301",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "4795a6e66dddbf0e5b2a85ea50c5b496cf702ad0e3611170a5f03215c8551c23",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16909378,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "قاعة \"نور البحر\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 1,
+    "status": "passage",
+    "value": "قاعة نور البحر مفتوحة صباحًا."
+  },
+  {
+    "anchor": "مساءً",
+    "begin": 122,
+    "case": 9,
+    "citation": {
+      "begin": 82,
+      "end": 133,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "67174d7503f8e8e9d013ee55dc1318f1f1d9ac12211ea3b68c5480a2057a0980",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16224029,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 2,
+    "status": "passage",
+    "value": "قاعة البحر نور مفتوحة مساءً."
+  },
+  {
+    "anchor": "مساءً",
+    "begin": 122,
+    "case": 9,
+    "citation": {
+      "begin": 82,
+      "end": 133,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "93214a796bfaef82dfe8c7515520de6914364151c23e3f1787a80aa0d3ac8ea5",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17253989,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 2,
+    "status": "passage",
+    "value": "قاعة البحر نور مفتوحة مساءً."
+  },
+  {
+    "anchor": "مساءً",
+    "begin": 122,
+    "case": 9,
+    "citation": {
+      "begin": 82,
+      "end": 133,
+      "object": "arabic-2",
+      "revision": "2427d16a682f7839503420fa46c9b4b64b9ed80f09e27fd8f550b4d9bcff2499",
+      "sha256": "1ce4ba725e4b610c0051d81aebc4c890c420f67a184f13489fb97f56ad2933b0",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "4795a6e66dddbf0e5b2a85ea50c5b496cf702ad0e3611170a5f03215c8551c23",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16979748,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "قاعة \"البحر نور\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        126,
+        179
+      ],
+      [
+        "link",
+        82,
+        133
+      ],
+      [
+        "file",
+        0,
+        16
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": 2,
+    "status": "passage",
+    "value": "قاعة البحر نور مفتوحة مساءً."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "c0b7a5a6c02f741474e353a9f12de067936b6b64143565edb5d3222d8c1d5011",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14286426,
+    "mode": "lexical",
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "8f78be17011004ac81e266593a4d6682bb85ac80f89ca09fc8a5d8f8ee5ada40",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14395840,
+    "mode": "dense",
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "download",
+        126,
+        179
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d43c17c1f87ed983db25c9e5d9ef9550b87e544d45d3cf6c52f20dd3be68400b",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13745479,
+    "mode": "hybrid",
+    "qualifier": "الغربية",
+    "question": "حافلة يافا",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "file",
+        18,
+        75
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9ce3c0f6e9316a205817a16906d3229ce5a5f72c1fa6bb74aec48013f5ba1fd3",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 17252614,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e0db6d8593d8f1eb8d753fdf3a35a62081d611c89ebcad8d1c8d40ca39b1a05a",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15100570,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "a8ebc9ac1fc41e344760f81cd405699126f64a745a38a5d27acd0a593b5c74bb",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 16881262,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تقلع رحلة BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "257e6c3afa73bd310bb33c3c04e5430b0adbe0b940451db9e20be7e1a4b561b9",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14887540,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "bf3dd72492a258c9624b556ddc2b18ec6ba84f58b7f0ae07ec18248b8a85acc6",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15350799,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "840ab86ff70a3c0a9e0ae0ff0a63fd0af9a499e928540b8f985ae1f3bb58f2fe",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15328669,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "لا تقلع رحلة BC17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        76,
+        124
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5d1a44f367c7fd5039326782d6e9fe2ddd371cc9d9eb48b5727e522de1c8b769",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14732379,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ],
+      [
+        "file",
+        76,
+        124
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "db9dd87168ed083f95d358471ec0287f89c347adf8b8c2e950cedd718b46b311",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14915735,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9f0d1eeefeffbf500363720f5fa8ef38926ea720955aa223a135cf5631cdb09a",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15530773,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "تغلق مكتبة أريحا",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "link",
+        0,
+        81
+      ],
+      [
+        "file",
+        126,
+        205
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "81b71b27016f47234863ec72c1c5bd9468c6002ac47fdfe21afac130f5dcb462",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15990175,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        18,
+        75
+      ],
+      [
+        "download",
+        27,
+        82
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "232eec9f217ef0c11b0551b3e696cb37eee8c5cd892c5b6e49f8ff41db1cec08",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14773680,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "148d94d29600b131d404e9ec751c0701b135634ed1b19b8f467fc4da58f4449b",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15794766,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "خصم التذكرة",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        83,
+        125
+      ],
+      [
+        "file",
+        126,
+        205
+      ],
+      [
+        "link",
+        0,
+        81
+      ]
+    ],
+    "registry": "abd9eb70bbd8ce035c7677307bc3f476849b74341ef0b4ba929d526c459643e9",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  }
+]

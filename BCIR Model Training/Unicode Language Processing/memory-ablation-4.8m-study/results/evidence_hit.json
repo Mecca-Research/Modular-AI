@@ -1,0 +1,76 @@
+{
+ "text": {
+  "onehop": {
+   "n": 400,
+   "answer_in_evidence": 0.897,
+   "stale_in_evidence": 0.0
+  },
+  "twohop_seen": {
+   "n": 200,
+   "answer_in_evidence": 0.01,
+   "stale_in_evidence": 0.0
+  },
+  "twohop_unseen_entity": {
+   "n": 300,
+   "answer_in_evidence": 0.03,
+   "stale_in_evidence": 0.0
+  },
+  "twohop_unseen_path": {
+   "n": 200,
+   "answer_in_evidence": 0.0,
+   "stale_in_evidence": 0.0
+  },
+  "changed_near": {
+   "n": 150,
+   "answer_in_evidence": 0.46,
+   "stale_in_evidence": 0.053
+  },
+  "changed_mid": {
+   "n": 150,
+   "answer_in_evidence": 0.427,
+   "stale_in_evidence": 0.013
+  },
+  "changed_far": {
+   "n": 150,
+   "answer_in_evidence": 0.553,
+   "stale_in_evidence": 0.02
+  }
+ },
+ "struct": {
+  "onehop": {
+   "n": 400,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.0
+  },
+  "twohop_seen": {
+   "n": 200,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.0
+  },
+  "twohop_unseen_entity": {
+   "n": 300,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.0
+  },
+  "twohop_unseen_path": {
+   "n": 200,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.0
+  },
+  "changed_near": {
+   "n": 150,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.027
+  },
+  "changed_mid": {
+   "n": 150,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.0
+  },
+  "changed_far": {
+   "n": 150,
+   "answer_in_evidence": 1.0,
+   "stale_in_evidence": 0.007
+  }
+ }
+}
