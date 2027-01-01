@@ -110,10 +110,10 @@ jobs:
       - name: Training database layer (catalog, planner, predicate, generations)
         run: python training/tools/verify_database.py --require-native
 
-      - name: Unicode sources, block catalog and LangRef (offline)
-        run: python training/tools/unicode/verify_unicode.py
       - name: Training LangRef reconciled against the code it describes
         run: python training/tools/verify_langref.py
+      - name: Unicode sources, block catalog and LangRef (offline)
+        run: python training/tools/unicode/verify_unicode.py
       - name: Install Ninja (pinned wheel; makes the generator choice deterministic)
         # The generator dominates the gate below, so which one is available must not be left to
         # whatever the runner image happens to ship. The pip wheel is ~300 KB and installs in a

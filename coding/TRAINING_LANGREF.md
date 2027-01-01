@@ -700,6 +700,19 @@ the reader instead intersects each request's ranked rows with the matching
 subject and relation postings. Only those ranked edges count against
 the bound, and surviving rows keep their original rank order.
 
+For compatible authorized postings, `witness.project` accepts two result
+contracts. With `count`, sum the products of the run lengths for matching
+keys. With `exists`, return 1 for a positive count and 0 otherwise. Only
+the latter permits a loop to stop at the first match or a hash semijoin
+to drop duplicate witnesses. Check key types and generations before
+pricing legal plans. Neither projection supplies rows, ranks or citations.
+
+For single-valued facts, `witness.Support` requires the chosen value and
+rejects any alternative for that key over **all** admitted rows. Duplicate
+copies of the same value agree. A conflicting row outside the ranked
+prefix still prevents release. The `slm.evidence_batch` caller rechecks
+the evidence and the live admission before returning answers.
+
 ---
 
 ## 10. Generations and publication
@@ -747,7 +760,7 @@ a reuse rate nobody prints is a correctness claim nobody checks.
 
 ## 12. Subsystem interfaces
 
-Seven modules under `training/tools/db/`, one per kind of question. They exist so
+Eight modules under `training/tools/db/`, one per kind of question. They exist so
 that a caller depends on the question it is asking rather than on the whole
 engine, and so that two callers asking the same question cannot answer it two
 ways.
@@ -757,6 +770,7 @@ ways.
 | `engine` | how to load a module and open a catalog | decide anything about the data |
 | `relational` | rows, in an order, without vectors | rank |
 | `joins` | how many and which row pairs have equal keys | rank or authorize rows |
+| `witness` | exact match count, presence or unique support within admitted rows | select the admission, order rows or release an answer |
 | `retrieval` | which rows a search may consider, and what they say | score, or know what a kernel is |
 | `analytics` | how many, grouped by what, aggregated how | return rows |
 | `ingest` | row order, parts, and what changed | query |
