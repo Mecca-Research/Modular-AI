@@ -97,7 +97,7 @@ if __name__ == "__main__":
     ap.add_argument("out", type=Path)
     args = ap.parse_args()
     models = lab.load_models()
-    result = corrected_trace(models, args.sealed, args.out)
+    result = corrected_trace(models, args.sealed, args.catalog, args.out)
     lab.unchanged(models)
     c.save(ROOT / "corrected/transfer.json", result)
     print("revised", result["revised"], "rerun", result["rerun"], "reused", result["reused"])
