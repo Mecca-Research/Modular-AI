@@ -1,0 +1,50 @@
+{
+  "choice": {
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "operation": "release-v1/vnni/16/ce27a65e9e181cf179133fd2b96e7c1c1d358e4b6522294b4a77b81c1ded0bf6/a002fd3fb16316bce2d31ffba492e79fbf76a4c7acb3e51a08f97d2c7bcf9ec2/7c85fe55a887daab92eab72099544a8752d609feeb15686e00670ac6bf2ba3ae",
+    "pair": [],
+    "times": [
+      [
+        1017941006,
+        994281479
+      ],
+      [
+        991776991,
+        1037791694
+      ],
+      [
+        1038702106,
+        995862649
+      ],
+      [
+        989134469,
+        1021412004
+      ]
+    ]
+  },
+  "elapsed_ns": 8114123036,
+  "profiles": 24,
+  "requests": 360
+}

@@ -1,0 +1,92 @@
+{
+  "B0_GQA-101": {
+    "blob": "dcba5d8847b04a2803d206f06fa316d9210bc8ce",
+    "bytes": 25802104,
+    "path": "BCIR Model Training/checkpoints-2026-12/haswell-v3-2026-12-29/l1/L1_BCIR_v3_B0_GQA_st120_s101.amixckpt",
+    "sha256": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9"
+  },
+  "B0_GQA-202": {
+    "blob": "eb774c78ea1d459c2f8951ac06aa8eeae0ad5bca",
+    "bytes": 25802104,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/B0_GQA-202.amixckpt",
+    "sha256": "2a81412852fce6abd0efa1e6f44ad02c595fb3105eb18cc6abc43a4a7ed4cdf4"
+  },
+  "B0_GQA-303": {
+    "blob": "39c2cfb46f9810da0e083767ee92c54279e1ef9d",
+    "bytes": 25802104,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/B0_GQA-303.amixckpt",
+    "sha256": "9304091cd13fa248c6f08b9202bbd8f653a21d8b73b1ac9630f55a031df89bdd"
+  },
+  "MWMG_Hybrid-101": {
+    "blob": "14c5e3b9d502cb689c4039b7fad2633740468594",
+    "bytes": 25765128,
+    "path": "BCIR Model Training/checkpoints-2026-12/haswell-v3-2026-12-29/l1/L1_BCIR_v3_MWMG_Hybrid_st120_s101.amixckpt",
+    "sha256": "d7b538caf419246c6d854f507c7499b3772524d21d21ca3f29148a16b8d75268"
+  },
+  "MWMG_Hybrid-202": {
+    "blob": "159ed15b1de31cd9a7e360bdb05c8a67cea27b6d",
+    "bytes": 25765128,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/MWMG_Hybrid-202.amixckpt",
+    "sha256": "8c5062f7a5cac4fb1f80371cc8b14660be520315117ad0d698137e0a2b81569a"
+  },
+  "MWMG_Hybrid-303": {
+    "blob": "b534c46b0e57f10cdd803c69c7ad81e343841a7c",
+    "bytes": 25765128,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/MWMG_Hybrid-303.amixckpt",
+    "sha256": "6e2654f5aa3e5c4f3aa48fd008a2ee7885911b0ec76142bfab5a7603072457cc"
+  },
+  "Triad_GW_UniSLM-101": {
+    "blob": "4d454b277ea157139717e5ad839efb8ef70d48af",
+    "bytes": 25919448,
+    "path": "BCIR Model Training/checkpoints-2026-12/haswell-v3-2026-12-29/l1/L1_BCIR_v3_Triad_GW_UniSLM_st120_s101.amixckpt",
+    "sha256": "6594a632979c70b4bcd266d5e2e1bde92af4218671fcc9d321d85fba88b32760"
+  },
+  "Triad_GW_UniSLM-202": {
+    "blob": "ccaddf8ef450bedc89053cec383b21f6a465ad4f",
+    "bytes": 25919448,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/Triad_GW_UniSLM-202.amixckpt",
+    "sha256": "1af3b71a7a9c7ae55b8e99b946cbe964a2ce35ae01031e7fb964b3f7d6d5c105"
+  },
+  "Triad_GW_UniSLM-303": {
+    "blob": "fb85b6bcb6e6bcb2c549c73855094ecd56b40bae",
+    "bytes": 25919448,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/Triad_GW_UniSLM-303.amixckpt",
+    "sha256": "a2ca3f5fcb0f49e14cc1236f86bbfd94dac76b352f0bf798ad3d9cde949bb6f7"
+  },
+  "WG11_gNorm_t1-101": {
+    "blob": "ab07545bba12984e03f0c4dcf3d44111685e7428",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2026-12/haswell-v3-2026-12-29/l1/L1_BCIR_v3_WG11_gNorm_t1_st120_s101.amixckpt",
+    "sha256": "31d5b96169547b57b75e483e66214ec796e383f2dda4cfbc5895c1c0d8913abb"
+  },
+  "WG11_gNorm_t1-202": {
+    "blob": "b934a7a2104b918bb8e2e955a0040c438a54f841",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/WG11_gNorm_t1-202.amixckpt",
+    "sha256": "bd6f2ef617c92fc3346e0976feab5cecd67e1838c13eea79a51b5ce46034ad00"
+  },
+  "WG11_gNorm_t1-303": {
+    "blob": "3ade6325f9da260779423eda484a2273eedf39d3",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/WG11_gNorm_t1-303.amixckpt",
+    "sha256": "bcdd0e8579884db5fc77cef581dc2e71e816ae4b9d7303be10c52977f4302e05"
+  },
+  "WG11_unscaled-101": {
+    "blob": "d6bba2bcf2b918a61043521826944abc94604a68",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/WG11_unscaled-101.amixckpt",
+    "sha256": "f3bb2b85f256961047339b6fa3e4f06603a36030ca0cd10f156b1fbc25754c7c"
+  },
+  "WG11_unscaled-202": {
+    "blob": "66aa76fc0a38305824bed43f112ff1c5d88b07ea",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/WG11_unscaled-202.amixckpt",
+    "sha256": "39823790b013b3909672538724d9292e4b29ae73753f0927258f742ee25d807e"
+  },
+  "WG11_unscaled-303": {
+    "blob": "9a00252e241dbee7a99d40e87f5fa6494748b85b",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/WG11_unscaled-303.amixckpt",
+    "sha256": "9cc8066cffd12ac1185f1f6f87034298349b33af567643325c300de4193c2b57"
+  }
+}

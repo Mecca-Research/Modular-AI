@@ -1,0 +1,62 @@
+{
+  "choice": {
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "operation": "MWMG_Hybrid/B8T256/dea77dee866efe1f46e27434df46f76cdddce45b998c6e955727057f0f8f968b",
+    "pair": [
+      0,
+      2
+    ],
+    "times": [
+      [
+        2837903326,
+        1733397958
+      ],
+      [
+        2976776105,
+        1724352739
+      ],
+      [
+        2824723570,
+        1731651593
+      ],
+      [
+        2974060893,
+        1700203772
+      ]
+    ]
+  },
+  "driver": "19fce173852f1dd3da5752bbf3875aa1c368b1af6d30d72d4e1da7b0a5393ecb",
+  "elapsed_ns": 21344657037,
+  "mixers": [
+    "mpk",
+    "wedge",
+    "mpk",
+    "gqa",
+    "mpk",
+    "gqa"
+  ],
+  "numpy": "2.3.5",
+  "width": 624
+}
