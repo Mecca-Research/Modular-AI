@@ -84,3 +84,25 @@ compressed bytes requires a new reviewed digest. CI checks the original
 archive object IDs, compares the published checkpoints to Git, verifies the
 source and data inventories, and compares a fresh Python UCD rebuild to the
 deployed catalog.
+
+## Lossless codec comparison
+
+With Python 3.15 and Zstandard 1.5.7, run
+`python3.15 warehouse/measure_codecs.py` to repeat the
+[measurements](codec-results.jsonl). Each cell gives compressed bytes and
+median in-memory decode time in milliseconds on the same Xeon. Five trials
+followed a warmup. Each round trip matched every original byte.
+
+| Payload | zlib 9 | Zstandard 5 | XZ 6 |
+| --- | ---: | ---: | ---: |
+| Catalog | 2,135,659 / 34.81 | 873,898 / 18.41 | 505,336 / 48.88 |
+| All inputs | 5,274,086 / 76.87 | 4,060,231 / 51.49 | 2,122,664 / 151.27 |
+| Aligned package | 2,368,097 / 12.35 | 2,333,255 / 3.84 | 2,281,004 / 82.40 |
+
+These are experiments on concatenated payloads without ZIP member boundaries,
+paths, checksums or random access. The table at the top gives actual transfer
+sizes. Keep independent DEFLATE archives for selective downloads on Python
+3.11 and up. Zstandard is the strongest next option for frequent installs.
+XZ saves more space for archival copies of tables, with a higher decode cost.
+Model weights benefit much more from reduced precision than from switching
+between these lossless codecs.

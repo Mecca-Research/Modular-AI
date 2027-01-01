@@ -1,0 +1,9 @@
+{"group": "catalog", "codec": "zlib-9", "original": 23522656, "compressed": 2135659, "median_decode_ms": 34.811056}
+{"group": "catalog", "codec": "zstd-5", "original": 23522656, "compressed": 873898, "median_decode_ms": 18.412588}
+{"group": "catalog", "codec": "xz-6", "original": 23522656, "compressed": 505336, "median_decode_ms": 48.883049}
+{"group": "sources", "codec": "zlib-9", "original": 35025840, "compressed": 5274086, "median_decode_ms": 76.869777}
+{"group": "sources", "codec": "zstd-5", "original": 35025840, "compressed": 4060231, "median_decode_ms": 51.486486}
+{"group": "sources", "codec": "xz-6", "original": 35025840, "compressed": 2122664, "median_decode_ms": 151.268193}
+{"group": "aligned", "codec": "zlib-9", "original": 4141186, "compressed": 2368097, "median_decode_ms": 12.346704}
+{"group": "aligned", "codec": "zstd-5", "original": 4141186, "compressed": 2333255, "median_decode_ms": 3.835423}
+{"group": "aligned", "codec": "xz-6", "original": 4141186, "compressed": 2281004, "median_decode_ms": 82.396675}
