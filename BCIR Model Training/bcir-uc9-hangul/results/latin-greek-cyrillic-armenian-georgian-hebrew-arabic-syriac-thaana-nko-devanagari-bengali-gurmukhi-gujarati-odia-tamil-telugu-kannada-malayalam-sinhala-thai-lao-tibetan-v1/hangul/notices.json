@@ -1,0 +1,3668 @@
+[
+  {
+    "anchor": "서울",
+    "begin": 10,
+    "case": 0,
+    "citation": {
+      "begin": 10,
+      "end": 65,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "cd8bac2cf3910ea81bf4c991db46e3ef02ddc039d9ae5f97f3da78af82607012",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12806904,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "서울 도서관 12호 개관 시간 09:00시."
+  },
+  {
+    "anchor": "서울",
+    "begin": 10,
+    "case": 0,
+    "citation": {
+      "begin": 10,
+      "end": 65,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "0f8da14427141d8683a969b049c6c4b8264f5dea3a367f8ccea8f1594a6e36b3",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11866343,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "서울 도서관 12호 개관 시간 09:00시."
+  },
+  {
+    "anchor": "서울",
+    "begin": 10,
+    "case": 0,
+    "citation": {
+      "begin": 10,
+      "end": 65,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "5b56c257e4ac69cccb2ab5e5e9b777e276864de2c31d14bb4d3631b6ced58040",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12506719,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "서울 도서관 12호 개관 시간 09:00시."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 84,
+    "case": 1,
+    "citation": {
+      "begin": 67,
+      "end": 111,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "e0f647836c33eb0df5269019fd27d6fe47089fc03431de4675c4bd19cb5405f6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11384857,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "인천 항공편 (BC17) 출발 시간 08:30."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 84,
+    "case": 1,
+    "citation": {
+      "begin": 67,
+      "end": 111,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "5f71cdbd46a35e8ddb29e864a41e165145f04beb568d91092101accd4192002c",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11345870,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "인천 항공편 (BC17) 출발 시간 08:30."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 84,
+    "case": 1,
+    "citation": {
+      "begin": 67,
+      "end": 111,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "ce1cce06e4cd1bbfd48b9db4af81ce99fdee958c49efcb50c4e217a897d81f6d",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13336237,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "인천 항공편 (BC17) 출발 시간 08:30."
+  },
+  {
+    "anchor": "부산",
+    "begin": 11,
+    "case": 2,
+    "citation": {
+      "begin": 11,
+      "end": 45,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "e0b8e638f112ef15e19e7738cedc7c48923eb85e92432d16da806b25a4d019bb",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12322030,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "부산 열차",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        69,
+        104
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "부산 열차 도착 시간 10:20."
+  },
+  {
+    "anchor": "부산",
+    "begin": 11,
+    "case": 2,
+    "citation": {
+      "begin": 11,
+      "end": 45,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "fe0bf3874d2db34c7ec2d930869d1069d34d4c2349deb3755b76b1bb8dc063cc",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12065068,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "부산 열차",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "부산 열차 도착 시간 10:20."
+  },
+  {
+    "anchor": "부산",
+    "begin": 11,
+    "case": 2,
+    "citation": {
+      "begin": 11,
+      "end": 45,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "b68e716bbb9978b59c68428c98ff0e9fc69d797f29cc90b983fd75b21596be29",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11687738,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "부산 열차",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "부산 열차 도착 시간 10:20."
+  },
+  {
+    "anchor": "학생 요금",
+    "begin": 46,
+    "case": 3,
+    "citation": {
+      "begin": 46,
+      "end": 68,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "52cf61dfc9ba8fb87e68069037be6bc76dbdfbf55e27dab436e9907b67ea2be6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12437691,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "학생 요금",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        46,
+        68
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "학생 요금 1200원."
+  },
+  {
+    "anchor": "학생 요금",
+    "begin": 46,
+    "case": 3,
+    "citation": {
+      "begin": 46,
+      "end": 68,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "9428fba87f24203142712f85576314beb1864bcf03926a0c44d6c6c09888adaf",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13457062,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "학생 요금",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        46,
+        68
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "학생 요금 1200원."
+  },
+  {
+    "anchor": "학생 요금",
+    "begin": 46,
+    "case": 3,
+    "citation": {
+      "begin": 46,
+      "end": 68,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "3a01e0fc54455c344f7f8f7cdec5b36dbda24b562a37c31d0cf5eb503c6cc2dd",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12136691,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "학생 요금",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        46,
+        68
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "학생 요금 1200원."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "a79ba660ff470cef3071686576dd0dc195df23d8071ad6247d441f1c6a72fcb9",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 10308710,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "a84fe2a5bf7fb5bca58a89f2923462dc27995cda04639fc8f1e6659c8200bbf2",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 12408045,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "de7bfef433bea149c6c29b80e4ca9d2fb9208b125f1c4d1bc4f6d31bce794170",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 13029274,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "1번 승강장",
+    "begin": 134,
+    "case": 5,
+    "citation": {
+      "begin": 113,
+      "end": 149,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "1952f77b679bf86577acc4278527adcab503bbebffc1f17b2e891415798b5c12",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12470685,
+    "mode": "lexical",
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "수원 버스 북문 1번 승강장."
+  },
+  {
+    "anchor": "1번 승강장",
+    "begin": 134,
+    "case": 5,
+    "citation": {
+      "begin": 113,
+      "end": 149,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "09f6b6fd9c350d31d76454a88561c67c31d59ecbeab32e4006bf043e725b4dcf",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11963531,
+    "mode": "dense",
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "수원 버스 북문 1번 승강장."
+  },
+  {
+    "anchor": "1번 승강장",
+    "begin": 134,
+    "case": 5,
+    "citation": {
+      "begin": 113,
+      "end": 149,
+      "object": "hangul-0",
+      "revision": "94c82509d276e5bc5bd12f242d4eb0b2e2db8278d26cc16e239498d3d23fb444",
+      "sha256": "55bb5e270d897897a73ecc6f7b7db3000895ec0e2fa0f3369c74654282e6ef61",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "dcc9d76d6fbc07745c713eb889a456176850bcfce6fd662d7bc2d4cd91041075",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12758330,
+    "mode": "hybrid",
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 0,
+    "status": "passage",
+    "value": "수원 버스 북문 1번 승강장."
+  },
+  {
+    "anchor": "2번 승강장",
+    "begin": 21,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 36,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "8dd0d4ed1f8436dba235cbb24f77fec2c926442585dd499da52821b0bf0f5fc6",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11428359,
+    "mode": "lexical",
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 2,
+    "status": "passage",
+    "value": "수원 버스 남문 2번 승강장."
+  },
+  {
+    "anchor": "2번 승강장",
+    "begin": 21,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 36,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "de4626d5e0ab52ef7d4304090dc44889564dd636e693a66412288def2c0a22fe",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12586090,
+    "mode": "dense",
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 2,
+    "status": "passage",
+    "value": "수원 버스 남문 2번 승강장."
+  },
+  {
+    "anchor": "2번 승강장",
+    "begin": 21,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 36,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "26a313261ff743fee79c80317c034a890546dea07fa14611a8282052e6ece1c4",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12154925,
+    "mode": "hybrid",
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 2,
+    "status": "passage",
+    "value": "수원 버스 남문 2번 승강장."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e27105e22de9020ac06470e9f33f8d3b605d27a24d0f4cb55fe70d69f0085b0b",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11418503,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "0cf78dff8a9dc2668f9c5b8a54b4545713a74cc2da2cf13dddd034088bcb9a45",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15486616,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "89d5129dcd133576455cd2f14e4f22d946275e50f6beb4f582e32ec68bcdc3fd",
+    "epoch": 0,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 11973922,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "오전 공연",
+    "begin": 90,
+    "case": 8,
+    "citation": {
+      "begin": 69,
+      "end": 104,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "e27105e22de9020ac06470e9f33f8d3b605d27a24d0f4cb55fe70d69f0085b0b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11314572,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "한강 문화 회관 오전 공연."
+  },
+  {
+    "anchor": "오전 공연",
+    "begin": 90,
+    "case": 8,
+    "citation": {
+      "begin": 69,
+      "end": 104,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "0cf78dff8a9dc2668f9c5b8a54b4545713a74cc2da2cf13dddd034088bcb9a45",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13035634,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "한강 문화 회관 오전 공연."
+  },
+  {
+    "anchor": "오전 공연",
+    "begin": 90,
+    "case": 8,
+    "citation": {
+      "begin": 69,
+      "end": 104,
+      "object": "hangul-1",
+      "revision": "d16e84cfdc1b329282c206489a5f5a774de66877575ed8b7752e100e5ac4b4b7",
+      "sha256": "7a17ac253cb15ce986aa86ee6e07e51fad4b6e2f43c81a458f7ab7e3955d77e1",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "89d5129dcd133576455cd2f14e4f22d946275e50f6beb4f582e32ec68bcdc3fd",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 13130403,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 1,
+    "status": "passage",
+    "value": "한강 문화 회관 오전 공연."
+  },
+  {
+    "anchor": "저녁 공연",
+    "begin": 58,
+    "case": 9,
+    "citation": {
+      "begin": 37,
+      "end": 72,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "e27105e22de9020ac06470e9f33f8d3b605d27a24d0f4cb55fe70d69f0085b0b",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 11966772,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 2,
+    "status": "passage",
+    "value": "한강 회관 문화 저녁 공연."
+  },
+  {
+    "anchor": "저녁 공연",
+    "begin": 58,
+    "case": 9,
+    "citation": {
+      "begin": 37,
+      "end": 72,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "0cf78dff8a9dc2668f9c5b8a54b4545713a74cc2da2cf13dddd034088bcb9a45",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 12105007,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 2,
+    "status": "passage",
+    "value": "한강 회관 문화 저녁 공연."
+  },
+  {
+    "anchor": "저녁 공연",
+    "begin": 58,
+    "case": 9,
+    "citation": {
+      "begin": 37,
+      "end": 72,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "89d5129dcd133576455cd2f14e4f22d946275e50f6beb4f582e32ec68bcdc3fd",
+    "epoch": 0,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14192258,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": 2,
+    "status": "passage",
+    "value": "한강 회관 문화 저녁 공연."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7e79b153f8e1d4859e73f320bf55388787c6edbf8853e3f82594f9f16c15f237",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11427768,
+    "mode": "lexical",
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "53ccace4bb416496d8eae90759d9cc40e4d6e715fb1d4e327199b1940ef68896",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12395526,
+    "mode": "dense",
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "47955729108481e9c008b1400941a789259fe31e721f6485521c0a3cb290501f",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10924377,
+    "mode": "hybrid",
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "file",
+        67,
+        111
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "22815837e985b52c20e6a5d8f0ea18fa53fe5bcfe629f8cd930728004d184c4d",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 10772492,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "8bc30b24ff478375316924c5cd3fea7cf44f43bec51820aefc821847cafa5906",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11538640,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "6ea31108e02367a293219a570cbc13035c8e66fd035abbaa35a2f83348cb3292",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11443226,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "8e46a976db6c4b1fa733f94ba10916a3c421642a0e91fddf395c75adc634eb01",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11901227,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "fc606f0f72aca00c7e53dedca9b4b51aa4816341cee7d0d105d81bf43919ea4a",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11083516,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d225cb1d20391c079e2f260d5236713d2813d99b614df190d4742e32da0b5b22",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12644643,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9113f93d1f3a0a0fa65a8220261c199f2d106ff702b66a95668026776ddcc2ce",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12455843,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b98393947450e7935371131da1a0a3e431f571c1ccaa4b8e30eb92b8044872d5",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11624905,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        69,
+        104
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e602d3fde392043b3e63fc0797d0f603a931b53bb1a1d9a1f74b6b1a5d7babfe",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12048301,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "link",
+        37,
+        72
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "36edb80263798104d9a37f33f24adc5c3b8ea6d80fe98cb3c428eb9141c9ba39",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11081604,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "dfc90deebb90dbb30c5787c7a1b9e8e57dcadef126e979329b6db8b30e798e9b",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 11018697,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        69,
+        104
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "2185415d0542c24a14b4253c4c5de72832f35f72bdd479dd8540fdb7057585da",
+    "epoch": 0,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 12178781,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        69,
+        104
+      ]
+    ],
+    "registry": "de3d4537d90a92e5a18352fcb9a29f1a93a36d3ea5be9d16aecd94811d8d5756",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "서울",
+    "begin": 10,
+    "case": 0,
+    "citation": {
+      "begin": 10,
+      "end": 65,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "d910918baec499b41d4ff94e4165f0241882969008b1861c2d0d456dbb189f9d",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18880567,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "서울 도서관 12호 개관 시간 11:00시."
+  },
+  {
+    "anchor": "서울",
+    "begin": 10,
+    "case": 0,
+    "citation": {
+      "begin": 10,
+      "end": 65,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "cb675a00ccad079c92c1224cae94452f810c12c4b95e3fea57bca3c22a165d96",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16230227,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "서울 도서관 12호 개관 시간 11:00시."
+  },
+  {
+    "anchor": "서울",
+    "begin": 10,
+    "case": 0,
+    "citation": {
+      "begin": 10,
+      "end": 65,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "2d98f0ab2c6f102fcfeb2b3fb11da4065ece1ecb9e2199399804e5078a3940df",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 17671176,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "서울 도서관 12호 개관 시간 11:00시."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 84,
+    "case": 1,
+    "citation": {
+      "begin": 67,
+      "end": 111,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "126cf5b7364639b65c5abdbc2bcf4e2008cb5bbdf4c27fcc2e8db24d31c4c0fa",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18273271,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "인천 항공편 (BC17) 출발 시간 09:45."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 84,
+    "case": 1,
+    "citation": {
+      "begin": 67,
+      "end": 111,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "9273ee8a42cf3cf013c50adae58052c1ec45a07c480a09c4073e04562a26678b",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16059195,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "인천 항공편 (BC17) 출발 시간 09:45."
+  },
+  {
+    "anchor": "(BC17)",
+    "begin": 84,
+    "case": 1,
+    "citation": {
+      "begin": 67,
+      "end": 111,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "98a6226abda96f68da5fe438d083affca6b9887129d6b6db7665bc8d027ec179",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16419444,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "인천 항공편 (BC17) 출발 시간 09:45."
+  },
+  {
+    "anchor": "부산",
+    "begin": 11,
+    "case": 2,
+    "citation": {
+      "begin": 11,
+      "end": 45,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1f7e7f2f74931810f7b221965cb82fd44dc7542d5897001e2a573559460a3227",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14543290,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "부산 열차",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        69,
+        104
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "부산 열차 도착 시간 12:50."
+  },
+  {
+    "anchor": "부산",
+    "begin": 11,
+    "case": 2,
+    "citation": {
+      "begin": 11,
+      "end": 45,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "de39d6ad5ee416b3417832ee4ef6cbb1088e54bb6247d388a1ea7eebf0afdc5c",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15238375,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "부산 열차",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "부산 열차 도착 시간 12:50."
+  },
+  {
+    "anchor": "부산",
+    "begin": 11,
+    "case": 2,
+    "citation": {
+      "begin": 11,
+      "end": 45,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "1d6189e52b4b305c6af32f2463c67c62fcb6b7049aa2d0e7d2f0227ad6b71487",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15723984,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "부산 열차",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "부산 열차 도착 시간 12:50."
+  },
+  {
+    "anchor": "학생 요금",
+    "begin": 46,
+    "case": 3,
+    "citation": {
+      "begin": 46,
+      "end": 68,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "4a3298821d383848f527bac8b69a814438e8a1f3419dc4b62c52bda8c854520c",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15835248,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "학생 요금",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        46,
+        68
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "학생 요금 1500원."
+  },
+  {
+    "anchor": "학생 요금",
+    "begin": 46,
+    "case": 3,
+    "citation": {
+      "begin": 46,
+      "end": 68,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "c0c62ca829ed7c89da6ee3c0a16bf4d615383a88bab2a495589e25714fbfe5f2",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15059487,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "학생 요금",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        46,
+        68
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "학생 요금 1500원."
+  },
+  {
+    "anchor": "학생 요금",
+    "begin": 46,
+    "case": 3,
+    "citation": {
+      "begin": 46,
+      "end": 68,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "deb77e0b209693a34c595e2ec78ed17fe768270e3d74a430987ab2823006f3d8",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 18047449,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "학생 요금",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        46,
+        68
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "학생 요금 1500원."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "e41f0e9b280ee0c65ce175b45d3cfcce7196501ec93631e2a8b4f5e9b6668112",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14163432,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "d1bd966fc7138c58ac56a69ccb94edcc7d9c7ff3f5e8c7e3671491790cf3f3bb",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14059689,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 4,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "7cb4a7a83f03017b3cc1bae5b24fede26095bb7fa9eb42c4a90d4267f4e37486",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15930429,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "1번 승강장",
+    "begin": 134,
+    "case": 5,
+    "citation": {
+      "begin": 113,
+      "end": 149,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "cfb50d393cd2c4dc1bdcfc912d5657cb16e69dbcad0bacc6eadf5fbdd4c8bdcb",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14997703,
+    "mode": "lexical",
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "수원 버스 북문 1번 승강장."
+  },
+  {
+    "anchor": "1번 승강장",
+    "begin": 134,
+    "case": 5,
+    "citation": {
+      "begin": 113,
+      "end": 149,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "58f9f1690c2216100380e3e215c2e5636f0cd9ba44aad0062c25b9ee59ff6462",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15349340,
+    "mode": "dense",
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "수원 버스 북문 1번 승강장."
+  },
+  {
+    "anchor": "1번 승강장",
+    "begin": 134,
+    "case": 5,
+    "citation": {
+      "begin": 113,
+      "end": 149,
+      "object": "hangul-0",
+      "revision": "80a289d0605d9eef4a9a28874eb18e0e16043aeac8ea813eebab6f91c5ca496e",
+      "sha256": "10049e1729b2ca599c9c09231c891d8acccc7eaa48f3b0144bbc51b91aea2693",
+      "source": "file"
+    },
+    "correct": true,
+    "envelope_sha256": "33a791d730dadbcc821e7e3fdef9ec3123bdb16c42522b0c6eeabb0736539448",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16319769,
+    "mode": "hybrid",
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 0,
+    "status": "passage",
+    "value": "수원 버스 북문 1번 승강장."
+  },
+  {
+    "anchor": "2번 승강장",
+    "begin": 21,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 36,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "80a1945a1a3c61a9891f167ec03cd03eba39d2b63aa11e700fab5c81cd63f6e0",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15677243,
+    "mode": "lexical",
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 2,
+    "status": "passage",
+    "value": "수원 버스 남문 2번 승강장."
+  },
+  {
+    "anchor": "2번 승강장",
+    "begin": 21,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 36,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "5a94d03b3129aecdb731718466066a4c8c686108ecce3f9fa7ab49b629548f3d",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15983370,
+    "mode": "dense",
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        0,
+        9
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 2,
+    "status": "passage",
+    "value": "수원 버스 남문 2번 승강장."
+  },
+  {
+    "anchor": "2번 승강장",
+    "begin": 21,
+    "case": 6,
+    "citation": {
+      "begin": 0,
+      "end": 36,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "515ef0f28a55218d3e06d9283c2046d7779f3b56d088d2842e235a3fe383c822",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15236131,
+    "mode": "hybrid",
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "rank": 1,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        0,
+        9
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 2,
+    "status": "passage",
+    "value": "수원 버스 남문 2번 승강장."
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "821bd9d1fd90791a873776b94f2b119f27f0a52719c9c2761ebb37a2f0c30e4e",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14254813,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9bd043f0116b67e61dfe8c13bf5c6f1103675957080b7ce54f604418f1073498",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 15598665,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "ambiguous",
+    "begin": null,
+    "case": 7,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b8f4aa5611ffdc4b3bf3aa22e71380c2776997628327338e9a3821e0af55db47",
+    "epoch": 1,
+    "expected": "ambiguous",
+    "k": 3,
+    "lookup_ns": 14595765,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "ambiguous",
+    "value": null
+  },
+  {
+    "anchor": "오전 공연",
+    "begin": 90,
+    "case": 8,
+    "citation": {
+      "begin": 69,
+      "end": 104,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "821bd9d1fd90791a873776b94f2b119f27f0a52719c9c2761ebb37a2f0c30e4e",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16173059,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "한강 문화 회관 오전 공연."
+  },
+  {
+    "anchor": "오전 공연",
+    "begin": 90,
+    "case": 8,
+    "citation": {
+      "begin": 69,
+      "end": 104,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "9bd043f0116b67e61dfe8c13bf5c6f1103675957080b7ce54f604418f1073498",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15349644,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "한강 문화 회관 오전 공연."
+  },
+  {
+    "anchor": "오전 공연",
+    "begin": 90,
+    "case": 8,
+    "citation": {
+      "begin": 69,
+      "end": 104,
+      "object": "hangul-1",
+      "revision": "c97f50f72322c6838a1b758067744853996f4b0761fe94b82d6a5569c143ea72",
+      "sha256": "43a48289b4c7eb0091377ba83da00425effe59e495ba5d5e3cb57606884d35ad",
+      "source": "download"
+    },
+    "correct": true,
+    "envelope_sha256": "b8f4aa5611ffdc4b3bf3aa22e71380c2776997628327338e9a3821e0af55db47",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15327062,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "rank": 1,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 1,
+    "status": "passage",
+    "value": "한강 문화 회관 오전 공연."
+  },
+  {
+    "anchor": "저녁 공연",
+    "begin": 58,
+    "case": 9,
+    "citation": {
+      "begin": 37,
+      "end": 72,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "821bd9d1fd90791a873776b94f2b119f27f0a52719c9c2761ebb37a2f0c30e4e",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 14779550,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 2,
+    "status": "passage",
+    "value": "한강 회관 문화 저녁 공연."
+  },
+  {
+    "anchor": "저녁 공연",
+    "begin": 58,
+    "case": 9,
+    "citation": {
+      "begin": 37,
+      "end": 72,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "9bd043f0116b67e61dfe8c13bf5c6f1103675957080b7ce54f604418f1073498",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 15734615,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 2,
+    "status": "passage",
+    "value": "한강 회관 문화 저녁 공연."
+  },
+  {
+    "anchor": "저녁 공연",
+    "begin": 58,
+    "case": 9,
+    "citation": {
+      "begin": 37,
+      "end": 72,
+      "object": "hangul-2",
+      "revision": "9cd93e629afe290b1fe3eb28f9ac5de429d816b01b0494b888ee372970e4b691",
+      "sha256": "f49109bc3a3ccf81dbbfd991ea9efeb2ee18f4e01babc0499ba66050046d295a",
+      "source": "link"
+    },
+    "correct": true,
+    "envelope_sha256": "b8f4aa5611ffdc4b3bf3aa22e71380c2776997628327338e9a3821e0af55db47",
+    "epoch": 1,
+    "expected": "passage",
+    "k": 3,
+    "lookup_ns": 16150335,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "rank": 2,
+    "ranked": [
+      [
+        "download",
+        69,
+        104
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "file",
+        10,
+        65
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": 2,
+    "status": "passage",
+    "value": "한강 회관 문화 저녁 공연."
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1fd7d35a590a57c35446b7b7d41eaf1ab61346f56d935876cc12bd6b024d88c8",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13325293,
+    "mode": "lexical",
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "05711db50fa97a619f352d13d364a818443ac24d0c618f0fc08275d13b43c4d1",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14882487,
+    "mode": "dense",
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 10,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "ceb7ede2994a228e00bfad2f166d2e0700e6887e612fea949dfb3a4da300e13a",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14185331,
+    "mode": "hybrid",
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "rank": null,
+    "ranked": [
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "5dc5695b83642b63619f6e6d814c15acf04f5aa6448613822d8cb152a4729e4c",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13289067,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "343c0e9e439cf0c5dca70c1769f2c470e0107443c7901261802cd63ddf28546d",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13505446,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 11,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "771bd748aad6d7e61522ba84b98bf1b2c7881679592efef0a69df29f333e5d88",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15958312,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "138c732c346dd9dc34300c716ab6e7ed0915a4a8bf41b792dbf139264d6521f2",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15877535,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1a8046baf92ea107fbec6d321d57c0030ea7828e16b9ab4ff5ef207814084942",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13050544,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 12,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "a9e9b5a294bfa1b782b75a47eeec2a9ddbaae214ec531660ccaea204db104fbb",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15160971,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "rank": null,
+    "ranked": [
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        67,
+        111
+      ],
+      [
+        "link",
+        0,
+        36
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "9bd7ced0ca08373610ee69b402e7b7b178bb13f80e30256a364f0ec4bc60774f",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14335993,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "1e62ba4cfc0db4f25e65dd2df08fd2c46e88fa455b26003e94fa6cb4b978e39e",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 13975252,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 13,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "339cb28d192cfb7fce4294ba08761c58c8343abfd3a6ed2c0cd527a5852ab368",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14062984,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        46,
+        68
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "b415e31567d8476b9f0f852b11a482a9abb233ad7efc1a44d1a35df6cc5780d0",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 15527267,
+    "mode": "lexical",
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "download",
+        11,
+        45
+      ],
+      [
+        "file",
+        113,
+        149
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "544318a235a5e1d8a7d0adbaedd56e5d266756e7a67ea56ced9d56788cb49bbd",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14730030,
+    "mode": "dense",
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "anchor": "abstain",
+    "begin": null,
+    "case": 14,
+    "citation": null,
+    "correct": true,
+    "envelope_sha256": "ca3df867dc1c2629829e39e4c4c746d007ee91d2b6633c1a83d4e8a0bb67e516",
+    "epoch": 1,
+    "expected": "abstain",
+    "k": 3,
+    "lookup_ns": 14729048,
+    "mode": "hybrid",
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "rank": null,
+    "ranked": [
+      [
+        "file",
+        10,
+        65
+      ],
+      [
+        "link",
+        37,
+        72
+      ],
+      [
+        "download",
+        11,
+        45
+      ]
+    ],
+    "registry": "4a5efc8421a39c729329226564c5ffe4eb5527ea217fec417fbdb6d4d1008679",
+    "source": null,
+    "status": "abstain",
+    "value": null
+  }
+]

@@ -62,9 +62,12 @@ def verify(root):
         return ids.hexdigest(), features.hexdigest()
 
     check(projection(values) == (doc["ids"], spec.rows), "storage IDs and row data")
-    check(len(doc["legacy"]) == len(pins.REPERTOIRES) == 23, "control inventory")
+    # The archived controls end at Tibetan even when the checkout also
+    # exposes the five-table Hangul generation as a language profile.
+    controls = pins.REPERTOIRES[: pins.REPERTOIRES.index(pins.TIBETAN) + 1]
+    check(len(doc["legacy"]) == len(controls) == 23, "control inventory")
     historical_rows = 0
-    for old, expected in zip(pins.REPERTOIRES, doc["legacy"], strict=True):
+    for old, expected in zip(controls, doc["legacy"], strict=True):
         blocks = wire.records.REPERTOIRES[old.profile]
         subset = [v for v in values if wire.BLOCKS[v["block"]] in blocks]
         image = der.encode_catalog(subset)

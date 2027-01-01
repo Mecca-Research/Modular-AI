@@ -1,0 +1,752 @@
+[
+  {
+    "citation": null,
+    "envelope_sha256": "bebc843d938ffcf69ca43c60429f9b669d086c8fa554ad8c352e6e27e67b99a4",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "aaef9e3a93fa5e31b304b8542c7528debcb33ea3b2aeca9ccaf35898b7029661",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "932ad1fa46cd1e87ad02a4f1c6409630d04bf9137e148baf2ddd9beec5143e1a",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "부산 열차",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a1fb2c5e15745b46b7b0d40a5c357ee49452afa5e20ec34b1c26a532af0fa4c4",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "학생 요금",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f7b2852b4f5a41264ae95f036079008ea3d9c22b2be6611594fd43d5cb458467",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "4ef8a61130ad5f5d96add91595f8fd332e28a73e5e1ed8afb40f2a9f4279fb3f",
+    "epoch": 1,
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "370f9b299ea9757ac3da276a3fe7cc0c2d815e859b62f39c18e1d368eabb1d26",
+    "epoch": 1,
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "65f120f80e49e4b03c39e9081b4a21eb39264942742d80a305d35ec8913f966f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "65f120f80e49e4b03c39e9081b4a21eb39264942742d80a305d35ec8913f966f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "65f120f80e49e4b03c39e9081b4a21eb39264942742d80a305d35ec8913f966f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3cedfceb39b4ea1247a6022d516a24449401e5451f530de3622c850c9e25e2d2",
+    "epoch": 1,
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5c1137184c945ac1bcc94ebefc165fbd26f71c5541f3c7930d0c16678f6c8795",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "835e6b335f9825bbdc00fc7e8895053d05f2960c6012336892b3b235f4b6fd8b",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "f6d2c99eac54bf8e8a13e0f465d4005b1f1c9d99110d0eb57e312dc2da41f545",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "ee06341160b2125c27f70cc32df43465a03d422a4bf0ea7982bfbd16eebb4d86",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e754e095da28c887929b00ae66b43c21a2eb2e5c4744ea38e51266a7e89030ef",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "136f8163eb71dfa57993f67ac48237c5a3f747b83ba6c2b57ef2b30c68c6c32f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a5d4f50cdb1438a8b53bc77eedee52adae25f14837f2ccd6fc38d4f497565dd2",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "부산 열차",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "590ad65f01e38452ae9dd786000206588c3d656edd018ef31d31f62da49de92f",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "학생 요금",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "7e1569685291730f15084b458ecc73ebcab92c733fd1540f3e539464b4708680",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "4cb3852deed3072cdc0937e98637b994a4717c601169db363816675332d373c0",
+    "epoch": 1,
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "4947a716ffb8a5574263422051266b63c54b1b6e53907d9a8d0db4c9b7bad095",
+    "epoch": 1,
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "96e4a88967d6d8f49eb8b577ebaf8b5ba3eef273c13503c2daea3131bbf322e1",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "96e4a88967d6d8f49eb8b577ebaf8b5ba3eef273c13503c2daea3131bbf322e1",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "96e4a88967d6d8f49eb8b577ebaf8b5ba3eef273c13503c2daea3131bbf322e1",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "d5f16245d905158787d62b9fb404ff8d3b9757af21dd406c9654272a55f5ae18",
+    "epoch": 1,
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "cd478ff7cf6c2a322ef064c4e080a0112cfb58a2d3e21e054db4d3ad1e016093",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "41539fe0d605cb672e7eece222ba71f9dc07c9a4228115bd0eaeaa529a4a5c8d",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "505cdee5a6b896aa027af585bb63dab57da606835d21fafa156457adf80bac2c",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9c619aa66a3d61ce6b304b38593677d6962c9e2d8e6253207c4ff20e5c1663fa",
+    "epoch": 1,
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "47d36e0993d761195bbc44d10fda2d5fa02c2772c9b8356d5c941529a666e752",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e0aa6cafb202d8c138f07196ddd8df9eee569ad1b55b262908f0767523b6bb2c",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "1d7de38979d1e11cd84ed579c6bdb4ed1836e67212ddb41ea25d73e2b03f2d9a",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "부산 열차",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e87e91f56a9363c444bd8ecd6946cdeba29651b167aab2c354af910ece2fcc0e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "학생 요금",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "35962acf2e60e8dccf21d38f63da387f3ae0fa64181d298cbddb27ecc5dacc25",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "226f229e864cd77a6c6b8c32b69bee8d71896165c7b15ce3fe7a6d1468790fba",
+    "epoch": 2,
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "dcf3928d13ac6d6c622f215d96b5b4c5502b892b34d1dd80a62821739e9203bb",
+    "epoch": 2,
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9527f362f3a688fe5d939b55a88e3a95bb1a0105779848599e63ad71dc85d964",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9527f362f3a688fe5d939b55a88e3a95bb1a0105779848599e63ad71dc85d964",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9527f362f3a688fe5d939b55a88e3a95bb1a0105779848599e63ad71dc85d964",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "cfa1f860c8fce151566dff9f584339fae839c163dfe63e6ba4d56fdb864bd964",
+    "epoch": 2,
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "d3191fe42cea3ebe15ad68450b51b91fa8913202befb1d9e76b9f7cd961d45c6",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3f4d8da66b2627912f79da8e579b241dda5f672e0f4cd5fe6bbd0a8a379580e3",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "15c954062de18bb2bd5349a6ccbbb76760a51ca8334cde358ca0b917c2c21dd4",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "dd64675c4f7565a1a7139bff3dbbb2d1134ce9ef9aea6316edb0021abfc30a7f",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "reason": "ungranted",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "af1284a9c3a7351f62191cb4c56ecda9391ffd04951f14c083e4c47b93c4dfb7",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "4eebb9eb407e123d08e24d44e5a483e55be1941b0bde4cba70c6489df3f46d55",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5646ce3679c4366aa93ee0f813c1c992c7589c5b633dfec09b70f14817dcf55f",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "부산 열차",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3c92b465308bf7b1ffd660afa903a92db9c33ead00db8dda4ba1cf22a5f46fdc",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "학생 요금",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "4c0723bc3bb1dad7fc62f5b99d00d0e5616b0e6cd15b73a1676dd11b73e54594",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "bd651cbb2ce3c1c20b19816aaa60fc37094f9241a87be3c15ddb296ee7008f7f",
+    "epoch": 2,
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "a5ff94931f33d45a1027036b36fc680086a429b578991be986e7769eaed06d60",
+    "epoch": 2,
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5a3d2846b0134707494a83abd0f01a0fdc8962c286086638282d8cd682e0bde2",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5a3d2846b0134707494a83abd0f01a0fdc8962c286086638282d8cd682e0bde2",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "5a3d2846b0134707494a83abd0f01a0fdc8962c286086638282d8cd682e0bde2",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "8d9a811eb08dff84b32f04cc85a5a05daa203542c28222d1f5c780f919c55534",
+    "epoch": 2,
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "b8d98cbbece39543b660c3e5b4c08e2607083a39b0daaac8afbab3eebf37e670",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "2d6e462e25dcf6ac3272f3f8b63f5b8e57dd8a4e25737615202cccd56c1aaf8e",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9270a2b4fee2352298f740a28a431d9ccda241843940252bc5769c1387f01ea8",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "83bd004fd6042e3bf1b1cb8b0b16d8e42420b4ca08ef695498a6054adab3f06d",
+    "epoch": 2,
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "reason": "stale",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "71a4cecff97f828b89cb9ef3f4947417b9d783f3fca1b39418e76ef1c0998850",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "서울 도서관 12호",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "8097877c86117b87ed09d15606f8ee74339334d95d8de28b7de3fa2fcf6c6c1c",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "인천 항공편 BC17",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "c5795ed1e26c4674550c586a35d1cf63dd165e1fd8e7ec132a1abc4eb87ec756",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "부산 열차",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "7944f8bd5e58311f705d6688ba376af95af2ec0ab274bd0fb8911d06feace160",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "학생 요금",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9c2e2d8316098ca6b746e278d9b72c060fbfecefa6197d68631f842b2cd41a37",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "수원 버스",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "25695535ee9096fd2e18e69289ce11ee6860b43dcde9f4b1c5e20d9765f22210",
+    "epoch": 3,
+    "qualifier": "북문",
+    "question": "수원 버스",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "00078ec1c876aa4e2d7e4dffceb43bca0343570a7cc5da0ebf0f5db3bc176fb0",
+    "epoch": 3,
+    "qualifier": "남문",
+    "question": "수원 버스",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3aa7f31b3d79a365387addc57403e0704f7042320c73a36b7373bbc1c6cafbdc",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "한강 문화 회관",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3aa7f31b3d79a365387addc57403e0704f7042320c73a36b7373bbc1c6cafbdc",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "한강 \"문화 회관\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "3aa7f31b3d79a365387addc57403e0704f7042320c73a36b7373bbc1c6cafbdc",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "한강 \"회관 문화\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "ce06e3b8d1fc8b20ac8ebea05e0cbc51781a62e99a6b09c548526e22fd62395b",
+    "epoch": 3,
+    "qualifier": "동문",
+    "question": "수원 버스",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "16f900944e98b28c1b832ffc04af227e2143f67c5bcfa54575c87f2dc8740e36",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "인천 항공편 BС17",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "2c8d8282b7a4e394e0d064b6b7f4f4e191cfd68b5d1ae6ec2570c5dd0462255d",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "부산 \"열차 출발\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "9c8daa91bda2fbefdfe9b8401cf6a6f6d647e0347d10a6d579abe8696fdda5b4",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "서울 \"도서관 서울\"",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  },
+  {
+    "citation": null,
+    "envelope_sha256": "e39a8d18eae3c0939ebd32e75b95c532fe36fe979d765c23456dc716d4b5c808",
+    "epoch": 3,
+    "qualifier": null,
+    "question": "ㅅㅓ울 도서관 12호",
+    "reason": "revoked",
+    "status": "abstain",
+    "value": null
+  }
+]
