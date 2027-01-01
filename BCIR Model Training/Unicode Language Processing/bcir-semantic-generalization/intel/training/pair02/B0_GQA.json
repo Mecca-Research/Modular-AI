@@ -1,0 +1,71 @@
+{
+  "archived": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "bytes": 25802104,
+  "checkpoint": "L1_BCIR_v3_B0_GQA_st120_s101.amixckpt",
+  "config": {
+    "FF": 688,
+    "arch": "B0_GQA",
+    "feat_dim": 0,
+    "feat_gate": 0.0,
+    "mixers": [
+      "gqa",
+      "gqa",
+      "gqa",
+      "gqa",
+      "gqa",
+      "gqa"
+    ],
+    "mode": "1b_bcir",
+    "seed": 101,
+    "steps": 120,
+    "threads": 2,
+    "x64": true
+  },
+  "deltas_bpb": {
+    "dev": 0.0,
+    "test_bcir": 0.0,
+    "test_gpt": 0.0
+  },
+  "features": "b557b7dfdd34de8995a27b9cda1a040ee5471d5d48174cd20ab850869bb364f9",
+  "identical": true,
+  "loss_delta": 0.0,
+  "numpy": "2.3.5",
+  "report": {
+    "anon_hugepages_mib": 432.0,
+    "arch": "B0_GQA",
+    "compile_s": 0.0,
+    "engine": "BCIR_AVX2_V3",
+    "eval": {
+      "dev": {
+        "acc": 0.02896,
+        "bpb": 3.09011,
+        "ce": 6.95485
+      },
+      "test_bcir": {
+        "acc": 0.0321,
+        "bpb": 3.26389,
+        "ce": 6.99779
+      },
+      "test_gpt": {
+        "acc": 0.0376,
+        "bpb": 2.75947,
+        "ce": 6.84452
+      }
+    },
+    "ff": 688,
+    "final_loss": 6.92574,
+    "max_gnorm": 3.9533,
+    "median_step_ms": 495.41,
+    "mm_mode": 0,
+    "n_params": 6450432,
+    "peak_rss_mib": 463.68,
+    "seed": 101,
+    "steps": 120,
+    "total_wall_s": 60.768,
+    "track": "L1",
+    "train_tok_s": 4044.2,
+    "train_wall_s": 60.768
+  },
+  "sha256": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "throughput_ratio": 1.6379247499088736
+}

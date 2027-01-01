@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import benchmark
+import check_intel
 import check_supplement
 import lab
 import projections
@@ -178,6 +179,7 @@ if __name__ == "__main__":
         check_folder(ROOT / d)
     check_speed()
     check_supplement.check()
+    check_intel.check()
     if args.replay:
         replay()
     print("Verified 57 frozen panels, 2,592 transfer cells and three DER ledgers")

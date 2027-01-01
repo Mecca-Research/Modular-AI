@@ -35,12 +35,13 @@ jobs:
             BCIR Model Training/Unicode Language Processing/bcir-portable-unicode
             BCIR Model Training/Unicode Language Processing/bcir-language-only
             BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding
+            BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization
       - &toolkit
         name: BCIR toolkit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
-          ref: 343daaf3a4b32e2a32ce79067fa37364c3a937b5
+          ref: 1413a2de600a64d1c5a1a120733122c9f82c89cb
           persist-credentials: false
           path: bcir
       - name: Python with Unicode 17
@@ -69,6 +70,8 @@ jobs:
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-language-only/verify.py"
       - name: Audit the semantic registration, revision gates and DER count ledgers
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding/verify_release.py"
+      - name: Verify frozen regressions, posting semantics and paired timings
+        run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization/check_release.py"
       - name: Rebuild UnicodeData properties and compare generation identities
         run: |
           python database/python_ucd.py --sources build/full/sources --profile hangul-storage-v1 --output build/python-ucd
@@ -196,6 +199,10 @@ jobs:
         env:
           MKL_CBWR: COMPATIBLE
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding/verify_release.py" --replay
+      - name: Replay text-only evidence batches and in-flight invalidations for 24 profiles
+        env:
+          MKL_CBWR: COMPATIBLE
+        run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization/check_release.py" --replay
       - name: Rebuild and train without checkpoint input
         if: runner.os == 'Linux'
         run: |
