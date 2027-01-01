@@ -1,0 +1,18 @@
+{
+  "binary": "dea77dee866efe1f46e27434df46f76cdddce45b998c6e955727057f0f8f968b",
+  "category_unicode": "15.0.0",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "engine": "052034a604f71635f8ca08a77bef204ed58272c10124af84293f5c33476f8d28",
+  "engine_target": "haswell",
+  "flags": [
+    "-ffp-contract=off",
+    "-fno-math-errno",
+    "-O3"
+  ],
+  "python": "3.12.14",
+  "runtime": {
+    "bcir_asm_avx2.c": "ddd7cd7765a9980ded0c8c6886aae917c3ad433ffe40d03a9b4eb9e7ad04f4e4",
+    "bcir_decoder_train.c": "12c8b76eaba94cf44c84e6a40cae81cd2a8f2e08511c559b1ec2d0fb32fa48c9",
+    "bcir_tensor.c": "6dbe9c7b94026f7a33e22196cc1f872effee1cf94665978aba6c46a2dc116702"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "cpu family": "6",
+  "cpu_max": "200000 100000",
+  "kernel": "6.18.64",
+  "memory_max": "8589934592",
+  "model": "207",
+  "model name": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "pmu": false,
+  "previous": "2a7800b571a3f234af2dffcb40c5476cea3916c4676dd00ce4f3db87e9b0f13e",
+  "source": {
+    "build.sh": "9f981fa4f934b8e1c60d690d0d052cbdb6b58d6d93391a67949f5943a8bc6105",
+    "kern.h": "c035c36ef9bc73127288bcca52ec662c3998b75b5c830c063b8bde536fe27811",
+    "kern_amx.c": "9ce046c6cc9a681e0d2cc0b06d63663fff3773333dbf8f9993b6f95a88d35772",
+    "kern_avx2.c": "d87a1f280e0b1c96eff672405c4a047c056b4d8561df6b177e9d5e90d546c19b",
+    "kern_avx512y.c": "8e0acdde4ffcc10c353e672f65b672f96205437cd6a18b6c2beaa66ebf51b5ca",
+    "kern_avx512z.c": "acc4199360e1d845ffda27ca8e3c9f3ff068e53261ccfc42845aa7721ff03ca0",
+    "kern_scalar.c": "b0837f2ba3491c1f8056c2e1fa31eee9c4c425f6fa3181f7545683766dd3d33f",
+    "kern_sse42.c": "f0fbb8b710d0f7234ba81155eee38ad560b5db935c5bd64cc42527785b3aa920",
+    "kern_tmpl.h": "8b7ec4c75704a7811d92d527830a1bd44915dfc43c8b82a571505710c3d68214",
+    "main.c": "f7d70084ee6c3a8cf8bd3bbc217ec3c80a2fb8c747c9c07cef86378d8ec7f06e"
+  },
+  "stepping": "2",
+  "system": "Debian GNU/Linux 13 (trixie)",
+  "vendor_id": "GenuineIntel",
+  "visible_cpus": [
+    0,
+    1,
+    2
+  ]
+}

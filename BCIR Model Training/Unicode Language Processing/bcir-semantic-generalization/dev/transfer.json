@@ -1,0 +1,499 @@
+{
+  "host": {
+    "backend": "cpu FP32",
+    "clock": "perf_counter_ns",
+    "interop": 1,
+    "machine": "x86_64",
+    "max_rss_kib_linux": 374484,
+    "mkl_cbwr": "COMPATIBLE",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.8.0+cpu"
+  },
+  "scalar": {
+    "Arab": {
+      "bytes": 25277,
+      "digest": "776a0c0ad994d2eaa3e80e834c6e189e3bb4f8c6b38528ccd39a20b1d8bbc34d",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4641146,
+      "reference_ns": 16255801
+    },
+    "Armn": {
+      "bytes": 20245,
+      "digest": "843218932b18bfc3d165ca9a672fe0f87da0d939e5e9b40712a5aa421a622707",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4234854,
+      "reference_ns": 11402766
+    },
+    "Beng": {
+      "bytes": 25397,
+      "digest": "4c979dcc1fd7ed8f6ee4e4ed5e4d7fde96a150810c4588adeb915026737f994b",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4452953,
+      "reference_ns": 15265625
+    },
+    "Cyrl": {
+      "bytes": 21606,
+      "digest": "978c1a60a7604ae00118c96285a2d8533adf3218b51ccb3af20c4c571d0c0ad8",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4428458,
+      "reference_ns": 13063344
+    },
+    "Deva": {
+      "bytes": 25397,
+      "digest": "361765dc8342fdea07ec935915b191c192635cb1dab6eed8ce999b0ee8e890d1",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4311490,
+      "reference_ns": 15956222
+    },
+    "Geor": {
+      "bytes": 25397,
+      "digest": "9b0d290550dd12d11aaba643ba511c4bd51539cc95c7cc3b4519468aba7bf2c7",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4208720,
+      "reference_ns": 14886885
+    },
+    "Grek": {
+      "bytes": 23527,
+      "digest": "5d498f985bdc78537e9251c01c7bea9dd05c53e8d6c58482466d05219331e31a",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4307275,
+      "reference_ns": 14630804
+    },
+    "Gujr": {
+      "bytes": 25397,
+      "digest": "6041e6ae5a125edd2c5f2c1579e6b8642f12df99d3547d15a484c78c27552669",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4233547,
+      "reference_ns": 15853616
+    },
+    "Guru": {
+      "bytes": 25397,
+      "digest": "6522af5abc915cb321db9893a79a34ae5692323379f661776d9297eca6f0df60",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4296813,
+      "reference_ns": 15775601
+    },
+    "Hang": {
+      "bytes": 25397,
+      "digest": "85397669355e76b0b7920b320d92fdd1bfa855e71839b537de3b076ca4ca3460",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 5011384,
+      "reference_ns": 19104572
+    },
+    "Hebr": {
+      "bytes": 20245,
+      "digest": "75162706ad46e2c8933284d27f056be2d7e976927d9a3eae8aaf6fd521a231cc",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4463098,
+      "reference_ns": 11781384
+    },
+    "Knda": {
+      "bytes": 25397,
+      "digest": "50c219fce1f7ff0db68115ea36a6e11ada9a2ca3abb5492435ccb743398a983c",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4205048,
+      "reference_ns": 15802260
+    },
+    "Laoo": {
+      "bytes": 25397,
+      "digest": "1e22f48d7f0a22aef2ee902ee088038b826050fc7091c2a0d8e906377f4aab81",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4656349,
+      "reference_ns": 16781295
+    },
+    "Latn": {
+      "bytes": 22080,
+      "digest": "3406ccc5ba1d191fcfb982c9414888a235e560388b0cc681174559dec73fd0be",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4300252,
+      "reference_ns": 13510499
+    },
+    "Mlym": {
+      "bytes": 25397,
+      "digest": "023a8b4d3963bacb0287018b1d6b52dc657c3883334e1d692a1ca7f56b3d13e7",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4403009,
+      "reference_ns": 15302122
+    },
+    "Nkoo": {
+      "bytes": 20245,
+      "digest": "20f3b0e22ba6ccf0032f6f6291b5c481701cd9243c61b8fe99624d167e632156",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4144905,
+      "reference_ns": 11706284
+    },
+    "Orya": {
+      "bytes": 25397,
+      "digest": "c9e18d58ee741f883d737cf6608f4d0a909bbd2f751954f0524ecdf39d3e8901",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4307154,
+      "reference_ns": 15647058
+    },
+    "Sinh": {
+      "bytes": 25397,
+      "digest": "533c808d2fa20ea330c08d0b6d315e3ae26a8d43799ecae77050684bde11b966",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4182544,
+      "reference_ns": 15434090
+    },
+    "Syrc": {
+      "bytes": 21531,
+      "digest": "17b71db85f394d464abf21adea84589ffe2622e1e1cda844327454b8caec24b1",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4387470,
+      "reference_ns": 12839845
+    },
+    "Taml": {
+      "bytes": 25397,
+      "digest": "5f483fa8844a89d138a2f58790bdb2a677171856932f2fc59e8838fc4b9513ef",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4245188,
+      "reference_ns": 15840415
+    },
+    "Telu": {
+      "bytes": 25397,
+      "digest": "150b87f4bc7c9ee9baacbf241abae65b952afca3cd1b1eb246a8f6b8a93e2410",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4241147,
+      "reference_ns": 15962129
+    },
+    "Thaa": {
+      "bytes": 20245,
+      "digest": "b4e232fb1a343440497cdb9a7315f658ceab0ddd93f8ba2f6dca5eb63b3812e2",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4099466,
+      "reference_ns": 11749967
+    },
+    "Thai": {
+      "bytes": 25397,
+      "digest": "6ec419ab201b088ef800676f7e64de2a8fd96c5f9b5ab539a14e9a05a260b539",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4209432,
+      "reference_ns": 15331315
+    },
+    "Tibt": {
+      "bytes": 25397,
+      "digest": "e67d8abe96d8be9d96adac028789f6a4014e9089b5b04d2cb895b3ff9a05f594",
+      "ids": 15093,
+      "items": 8,
+      "portable_ns": 4314766,
+      "reference_ns": 15386676
+    }
+  },
+  "timing": {
+    "Arab": {
+      "catalogs": 1,
+      "lookup_ns": 763562989,
+      "model_ns": 1986715,
+      "prepare_ns": 9048051,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 32660247,
+      "verify_ns": 242700666,
+      "wall_ns": 1017298421
+    },
+    "Armn": {
+      "catalogs": 1,
+      "lookup_ns": 764692981,
+      "model_ns": 1460004,
+      "prepare_ns": 8661877,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 40650891,
+      "verify_ns": 239784867,
+      "wall_ns": 1014599729
+    },
+    "Beng": {
+      "catalogs": 1,
+      "lookup_ns": 777764361,
+      "model_ns": 1943376,
+      "prepare_ns": 9338638,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 30355303,
+      "verify_ns": 261430551,
+      "wall_ns": 1050476926
+    },
+    "Cyrl": {
+      "catalogs": 1,
+      "lookup_ns": 763629083,
+      "model_ns": 1841900,
+      "prepare_ns": 9555830,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 31385485,
+      "verify_ns": 241760203,
+      "wall_ns": 1016787016
+    },
+    "Deva": {
+      "catalogs": 1,
+      "lookup_ns": 797128997,
+      "model_ns": 2376095,
+      "prepare_ns": 9100176,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 49635134,
+      "verify_ns": 258255711,
+      "wall_ns": 1066860979
+    },
+    "Geor": {
+      "catalogs": 1,
+      "lookup_ns": 766988246,
+      "model_ns": 7498114,
+      "prepare_ns": 11592444,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 30154785,
+      "verify_ns": 241044769,
+      "wall_ns": 1027123573
+    },
+    "Grek": {
+      "catalogs": 1,
+      "lookup_ns": 854413400,
+      "model_ns": 1391976,
+      "prepare_ns": 8377410,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 39071939,
+      "verify_ns": 240481589,
+      "wall_ns": 1104664375
+    },
+    "Gujr": {
+      "catalogs": 1,
+      "lookup_ns": 765231412,
+      "model_ns": 2355994,
+      "prepare_ns": 9736391,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 31056538,
+      "verify_ns": 250989532,
+      "wall_ns": 1028313329
+    },
+    "Guru": {
+      "catalogs": 1,
+      "lookup_ns": 793615198,
+      "model_ns": 1417902,
+      "prepare_ns": 8544761,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 38047352,
+      "verify_ns": 247602932,
+      "wall_ns": 1051180793
+    },
+    "Hang": {
+      "catalogs": 1,
+      "lookup_ns": 756376981,
+      "model_ns": 1377668,
+      "prepare_ns": 9570274,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 31100571,
+      "verify_ns": 250785139,
+      "wall_ns": 1018110062
+    },
+    "Hebr": {
+      "catalogs": 1,
+      "lookup_ns": 734713942,
+      "model_ns": 1311996,
+      "prepare_ns": 8462934,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 29461204,
+      "verify_ns": 241840978,
+      "wall_ns": 986329850
+    },
+    "Knda": {
+      "catalogs": 1,
+      "lookup_ns": 753319777,
+      "model_ns": 1544955,
+      "prepare_ns": 8469528,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 30964058,
+      "verify_ns": 250858581,
+      "wall_ns": 1014192841
+    },
+    "Laoo": {
+      "catalogs": 1,
+      "lookup_ns": 739440150,
+      "model_ns": 1478188,
+      "prepare_ns": 9444000,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 31124513,
+      "verify_ns": 287030505,
+      "wall_ns": 1037392843
+    },
+    "Latn": {
+      "catalogs": 1,
+      "lookup_ns": 804321165,
+      "model_ns": 4393678,
+      "prepare_ns": 9675871,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 35336392,
+      "verify_ns": 244656463,
+      "wall_ns": 1063047177
+    },
+    "Mlym": {
+      "catalogs": 1,
+      "lookup_ns": 776821788,
+      "model_ns": 1433131,
+      "prepare_ns": 8353836,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 45062616,
+      "verify_ns": 255724316,
+      "wall_ns": 1042333071
+    },
+    "Nkoo": {
+      "catalogs": 1,
+      "lookup_ns": 846212996,
+      "model_ns": 1900050,
+      "prepare_ns": 9248666,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 39727890,
+      "verify_ns": 274817047,
+      "wall_ns": 1132178759
+    },
+    "Orya": {
+      "catalogs": 1,
+      "lookup_ns": 792257769,
+      "model_ns": 1414184,
+      "prepare_ns": 8923701,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 30729210,
+      "verify_ns": 254167363,
+      "wall_ns": 1056763017
+    },
+    "Sinh": {
+      "catalogs": 1,
+      "lookup_ns": 799798388,
+      "model_ns": 1302961,
+      "prepare_ns": 8327668,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 29521688,
+      "verify_ns": 251642794,
+      "wall_ns": 1061071811
+    },
+    "Syrc": {
+      "catalogs": 1,
+      "lookup_ns": 821440355,
+      "model_ns": 1457887,
+      "prepare_ns": 8636925,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 41984597,
+      "verify_ns": 277874639,
+      "wall_ns": 1109409806
+    },
+    "Taml": {
+      "catalogs": 1,
+      "lookup_ns": 759446024,
+      "model_ns": 1295424,
+      "prepare_ns": 8274270,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 31158000,
+      "verify_ns": 249567158,
+      "wall_ns": 1018582876
+    },
+    "Telu": {
+      "catalogs": 1,
+      "lookup_ns": 748585561,
+      "model_ns": 1638036,
+      "prepare_ns": 8695036,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 31039672,
+      "verify_ns": 263356074,
+      "wall_ns": 1022274707
+    },
+    "Thaa": {
+      "catalogs": 1,
+      "lookup_ns": 792610118,
+      "model_ns": 1868007,
+      "prepare_ns": 9597939,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 34158799,
+      "verify_ns": 296639031,
+      "wall_ns": 1100715095
+    },
+    "Thai": {
+      "catalogs": 1,
+      "lookup_ns": 740504496,
+      "model_ns": 1792993,
+      "prepare_ns": 8789083,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 33567065,
+      "verify_ns": 245676965,
+      "wall_ns": 996763537
+    },
+    "Tibt": {
+      "catalogs": 1,
+      "lookup_ns": 753495872,
+      "model_ns": 1776296,
+      "prepare_ns": 8217912,
+      "questions": 120,
+      "resolved": 240,
+      "searches": 72,
+      "setup_ns": 30986465,
+      "verify_ns": 246326369,
+      "wall_ns": 1009816449
+    }
+  },
+  "trace": "6f76ee6383acd5f73a1ded6daad0233cd45b09d8180a33c981368d92075b93f2"
+}
