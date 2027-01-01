@@ -1,0 +1,556 @@
+{
+  "conditions": {
+    "A": {
+      "attended_words": 0,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 0,
+      "judgment_batches": 0,
+      "model_examples": 0,
+      "prepare_ns_shared": 0
+    },
+    "B-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 303634118,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2055573619
+    },
+    "B-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 300429649,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2055573619
+    },
+    "B-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 423593167,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2055573619
+    },
+    "C-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 329281381,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 1152320425
+    },
+    "C-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 446603893,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 1152320425
+    },
+    "C-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 293051009,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 1152320425
+    },
+    "D-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 299582647,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2031041541
+    },
+    "D-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 294304917,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2031041541
+    },
+    "D-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 296078802,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2031041541
+    },
+    "E-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 300841537,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2076356682
+    },
+    "E-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 301677562,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2076356682
+    },
+    "E-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 294777110,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 2076356682
+    },
+    "E-no0-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 296230209,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "E-no0-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 293973876,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "E-no0-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 296920631,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "E-no1-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 300834399,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "E-no1-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 294661177,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "E-no1-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 294968016,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "F-empty-101": {
+      "attended_words": 5040,
+      "input_bytes": 41280,
+      "items": 720,
+      "judge_ns": 14604224,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 170833888
+    },
+    "F-empty-202": {
+      "attended_words": 5040,
+      "input_bytes": 41280,
+      "items": 720,
+      "judge_ns": 12691622,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 170833888
+    },
+    "F-empty-303": {
+      "attended_words": 5040,
+      "input_bytes": 41280,
+      "items": 720,
+      "judge_ns": 11480839,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 170833888
+    },
+    "F-live-101": {
+      "attended_words": 8425,
+      "input_bytes": 68013,
+      "items": 720,
+      "judge_ns": 20007424,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 199118553
+    },
+    "F-live-202": {
+      "attended_words": 8425,
+      "input_bytes": 68013,
+      "items": 720,
+      "judge_ns": 20350183,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 199118553
+    },
+    "F-live-303": {
+      "attended_words": 8425,
+      "input_bytes": 68013,
+      "items": 720,
+      "judge_ns": 18763627,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 199118553
+    },
+    "F-oracle-101": {
+      "attended_words": 8425,
+      "input_bytes": 68013,
+      "items": 720,
+      "judge_ns": 19935820,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 198566429
+    },
+    "F-oracle-202": {
+      "attended_words": 8425,
+      "input_bytes": 68013,
+      "items": 720,
+      "judge_ns": 18517910,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 198566429
+    },
+    "F-oracle-303": {
+      "attended_words": 8425,
+      "input_bytes": 68013,
+      "items": 720,
+      "judge_ns": 20280023,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 198566429
+    },
+    "F-wrong-101": {
+      "attended_words": 10080,
+      "input_bytes": 80880,
+      "items": 720,
+      "judge_ns": 19795254,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 282939409
+    },
+    "F-wrong-202": {
+      "attended_words": 10080,
+      "input_bytes": 80880,
+      "items": 720,
+      "judge_ns": 20228696,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 282939409
+    },
+    "F-wrong-303": {
+      "attended_words": 10080,
+      "input_bytes": 80880,
+      "items": 720,
+      "judge_ns": 19606539,
+      "judgment_batches": 8,
+      "model_examples": 720,
+      "prepare_ns_shared": 282939409
+    },
+    "stage1-101": {
+      "attended_words": 11520,
+      "input_bytes": 184186,
+      "items": 5760,
+      "judge_ns": 48638230,
+      "judgment_batches": 60,
+      "model_examples": 5760,
+      "prepare_ns_shared": 0
+    },
+    "stage1-202": {
+      "attended_words": 11520,
+      "input_bytes": 184186,
+      "items": 5760,
+      "judge_ns": 47044362,
+      "judgment_batches": 60,
+      "model_examples": 5760,
+      "prepare_ns_shared": 0
+    },
+    "stage1-303": {
+      "attended_words": 11520,
+      "input_bytes": 184186,
+      "items": 5760,
+      "judge_ns": 50146240,
+      "judgment_batches": 60,
+      "model_examples": 5760,
+      "prepare_ns_shared": 0
+    },
+    "stage2-101": {
+      "attended_words": 21578,
+      "input_bytes": 260863,
+      "items": 6480,
+      "judge_ns": 165499131,
+      "judgment_batches": 68,
+      "model_examples": 6480,
+      "prepare_ns_shared": 0
+    },
+    "stage2-202": {
+      "attended_words": 21578,
+      "input_bytes": 260863,
+      "items": 6480,
+      "judge_ns": 158412669,
+      "judgment_batches": 68,
+      "model_examples": 6480,
+      "prepare_ns_shared": 0
+    },
+    "stage2-303": {
+      "attended_words": 21578,
+      "input_bytes": 260863,
+      "items": 6480,
+      "judge_ns": 153383172,
+      "judgment_batches": 68,
+      "model_examples": 6480,
+      "prepare_ns_shared": 0
+    },
+    "stage3-101": {
+      "attended_words": 32997,
+      "input_bytes": 356404,
+      "items": 7200,
+      "judge_ns": 205057773,
+      "judgment_batches": 75,
+      "model_examples": 7200,
+      "prepare_ns_shared": 0
+    },
+    "stage3-202": {
+      "attended_words": 32997,
+      "input_bytes": 356404,
+      "items": 7200,
+      "judge_ns": 202337093,
+      "judgment_batches": 75,
+      "model_examples": 7200,
+      "prepare_ns_shared": 0
+    },
+    "stage3-303": {
+      "attended_words": 32997,
+      "input_bytes": 356404,
+      "items": 7200,
+      "judge_ns": 209059008,
+      "judgment_batches": 75,
+      "model_examples": 7200,
+      "prepare_ns_shared": 0
+    },
+    "time-B-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 319970094,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-B-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 296814324,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-B-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 291219434,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-C-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 315352341,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-C-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 298281214,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-C-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 300306484,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-D-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 295801762,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-D-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 417171422,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-D-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 304764902,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-E-101": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 294805122,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-E-202": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 411393909,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    },
+    "time-E-303": {
+      "attended_words": 48117,
+      "input_bytes": 477604,
+      "items": 7920,
+      "judge_ns": 292864329,
+      "judgment_batches": 83,
+      "model_examples": 7920,
+      "prepare_ns_shared": 0
+    }
+  },
+  "exact_ns": 41950331,
+  "fit_digest": "af001f799adea7d665347ecbbe03771826ba46f9b2e3bf20339cbe2a288697cd",
+  "host": {
+    "backend": "cpu FP32",
+    "clock": "perf_counter_ns",
+    "interop": 1,
+    "machine": "x86_64",
+    "max_rss_kib_linux": 510696,
+    "mkl_cbwr": "COMPATIBLE",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "threads": 1,
+    "torch": "2.8.0+cpu"
+  },
+  "live": {
+    "citation_audit_ns": 2203693,
+    "cited": 483,
+    "lookup_ns": 4913632481,
+    "matching_oracle": 720,
+    "n": 720,
+    "setup_ns": 443371043
+  },
+  "retention": [
+    {
+      "seed": 101,
+      "stage": 1,
+      "worst_drop": 0
+    },
+    {
+      "seed": 202,
+      "stage": 1,
+      "worst_drop": 0
+    },
+    {
+      "seed": 303,
+      "stage": 1,
+      "worst_drop": 0
+    },
+    {
+      "seed": 101,
+      "stage": 2,
+      "worst_drop": 0.075
+    },
+    {
+      "seed": 202,
+      "stage": 2,
+      "worst_drop": 0.004166666666666667
+    },
+    {
+      "seed": 303,
+      "stage": 2,
+      "worst_drop": 0.13333333333333333
+    },
+    {
+      "seed": 101,
+      "stage": 3,
+      "worst_drop": 0.3625
+    },
+    {
+      "seed": 202,
+      "stage": 3,
+      "worst_drop": 0.07916666666666666
+    },
+    {
+      "seed": 303,
+      "stage": 3,
+      "worst_drop": 0.25833333333333336
+    },
+    {
+      "seed": 101,
+      "stage": 4,
+      "worst_drop": 0.3625
+    },
+    {
+      "seed": 202,
+      "stage": 4,
+      "worst_drop": 0.5083333333333333
+    },
+    {
+      "seed": 303,
+      "stage": 4,
+      "worst_drop": 0.275
+    }
+  ]
+}

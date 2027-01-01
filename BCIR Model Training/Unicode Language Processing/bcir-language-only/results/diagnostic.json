@@ -1,0 +1,531 @@
+{
+  "readout": [
+    {
+      "condition": "D",
+      "confidence_shift_vs_live": 0.006503125362926059,
+      "counts": [
+        720,
+        0,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 101
+    },
+    {
+      "condition": "F-empty",
+      "confidence_shift_vs_live": 0.013435875665810374,
+      "counts": [
+        720,
+        0,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 101
+    },
+    {
+      "condition": "F-oracle",
+      "confidence_shift_vs_live": 0.0,
+      "counts": [
+        720,
+        0,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 101
+    },
+    {
+      "condition": "F-live",
+      "confidence_shift_vs_live": 0.0,
+      "counts": [
+        720,
+        0,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 101
+    },
+    {
+      "condition": "F-wrong",
+      "confidence_shift_vs_live": 0.009090055815047689,
+      "counts": [
+        720,
+        0,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 101
+    },
+    {
+      "condition": "D",
+      "confidence_shift_vs_live": 0.09459634373585384,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 48,
+      "seed": 202
+    },
+    {
+      "condition": "F-empty",
+      "confidence_shift_vs_live": 0.18633991123901472,
+      "counts": [
+        142,
+        578,
+        0
+      ],
+      "different_from_live": 94,
+      "seed": 202
+    },
+    {
+      "condition": "F-oracle",
+      "confidence_shift_vs_live": 0.0,
+      "counts": [
+        48,
+        672,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 202
+    },
+    {
+      "condition": "F-live",
+      "confidence_shift_vs_live": 0.0,
+      "counts": [
+        48,
+        672,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 202
+    },
+    {
+      "condition": "F-wrong",
+      "confidence_shift_vs_live": 0.1085603206521935,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 48,
+      "seed": 202
+    },
+    {
+      "condition": "D",
+      "confidence_shift_vs_live": 0.041735476131240526,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 303
+    },
+    {
+      "condition": "F-empty",
+      "confidence_shift_vs_live": 0.048555071362190776,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 303
+    },
+    {
+      "condition": "F-oracle",
+      "confidence_shift_vs_live": 0.0,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 303
+    },
+    {
+      "condition": "F-live",
+      "confidence_shift_vs_live": 0.0,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 303
+    },
+    {
+      "condition": "F-wrong",
+      "confidence_shift_vs_live": 0.05225446203516589,
+      "counts": [
+        0,
+        720,
+        0
+      ],
+      "different_from_live": 0,
+      "seed": 303
+    }
+  ],
+  "training": [
+    {
+      "correct": 1709,
+      "counts": [
+        3456,
+        0,
+        0
+      ],
+      "items": 3456,
+      "seed": 101,
+      "skill": "orthography",
+      "stage": 1
+    },
+    {
+      "correct": 1811,
+      "counts": [
+        1702,
+        1754,
+        0
+      ],
+      "items": 3456,
+      "seed": 101,
+      "skill": "orthography",
+      "stage": 2
+    },
+    {
+      "correct": 895,
+      "counts": [
+        322,
+        1118,
+        0
+      ],
+      "items": 1440,
+      "seed": 101,
+      "skill": "vocabulary",
+      "stage": 2
+    },
+    {
+      "correct": 1709,
+      "counts": [
+        3456,
+        0,
+        0
+      ],
+      "items": 3456,
+      "seed": 101,
+      "skill": "orthography",
+      "stage": 3
+    },
+    {
+      "correct": 679,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 101,
+      "skill": "vocabulary",
+      "stage": 3
+    },
+    {
+      "correct": 709,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 101,
+      "skill": "grammar",
+      "stage": 3
+    },
+    {
+      "correct": 1709,
+      "counts": [
+        3456,
+        0,
+        0
+      ],
+      "items": 3456,
+      "seed": 101,
+      "skill": "orthography",
+      "stage": 4
+    },
+    {
+      "correct": 679,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 101,
+      "skill": "vocabulary",
+      "stage": 4
+    },
+    {
+      "correct": 709,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 101,
+      "skill": "grammar",
+      "stage": 4
+    },
+    {
+      "correct": 494,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 101,
+      "skill": "reading",
+      "stage": 4
+    },
+    {
+      "correct": 1747,
+      "counts": [
+        0,
+        3456,
+        0
+      ],
+      "items": 3456,
+      "seed": 202,
+      "skill": "orthography",
+      "stage": 1
+    },
+    {
+      "correct": 1747,
+      "counts": [
+        0,
+        3456,
+        0
+      ],
+      "items": 3456,
+      "seed": 202,
+      "skill": "orthography",
+      "stage": 2
+    },
+    {
+      "correct": 1336,
+      "counts": [
+        581,
+        859,
+        0
+      ],
+      "items": 1440,
+      "seed": 202,
+      "skill": "vocabulary",
+      "stage": 2
+    },
+    {
+      "correct": 1748,
+      "counts": [
+        1,
+        3455,
+        0
+      ],
+      "items": 3456,
+      "seed": 202,
+      "skill": "orthography",
+      "stage": 3
+    },
+    {
+      "correct": 1257,
+      "counts": [
+        612,
+        828,
+        0
+      ],
+      "items": 1440,
+      "seed": 202,
+      "skill": "vocabulary",
+      "stage": 3
+    },
+    {
+      "correct": 918,
+      "counts": [
+        383,
+        1057,
+        0
+      ],
+      "items": 1440,
+      "seed": 202,
+      "skill": "grammar",
+      "stage": 3
+    },
+    {
+      "correct": 1901,
+      "counts": [
+        2902,
+        554,
+        0
+      ],
+      "items": 3456,
+      "seed": 202,
+      "skill": "orthography",
+      "stage": 4
+    },
+    {
+      "correct": 853,
+      "counts": [
+        216,
+        1224,
+        0
+      ],
+      "items": 1440,
+      "seed": 202,
+      "skill": "vocabulary",
+      "stage": 4
+    },
+    {
+      "correct": 729,
+      "counts": [
+        252,
+        1186,
+        2
+      ],
+      "items": 1440,
+      "seed": 202,
+      "skill": "grammar",
+      "stage": 4
+    },
+    {
+      "correct": 505,
+      "counts": [
+        0,
+        1440,
+        0
+      ],
+      "items": 1440,
+      "seed": 202,
+      "skill": "reading",
+      "stage": 4
+    },
+    {
+      "correct": 1709,
+      "counts": [
+        3456,
+        0,
+        0
+      ],
+      "items": 3456,
+      "seed": 303,
+      "skill": "orthography",
+      "stage": 1
+    },
+    {
+      "correct": 1747,
+      "counts": [
+        0,
+        3456,
+        0
+      ],
+      "items": 3456,
+      "seed": 303,
+      "skill": "orthography",
+      "stage": 2
+    },
+    {
+      "correct": 983,
+      "counts": [
+        222,
+        1218,
+        0
+      ],
+      "items": 1440,
+      "seed": 303,
+      "skill": "vocabulary",
+      "stage": 2
+    },
+    {
+      "correct": 1709,
+      "counts": [
+        3456,
+        0,
+        0
+      ],
+      "items": 3456,
+      "seed": 303,
+      "skill": "orthography",
+      "stage": 3
+    },
+    {
+      "correct": 679,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 303,
+      "skill": "vocabulary",
+      "stage": 3
+    },
+    {
+      "correct": 709,
+      "counts": [
+        1440,
+        0,
+        0
+      ],
+      "items": 1440,
+      "seed": 303,
+      "skill": "grammar",
+      "stage": 3
+    },
+    {
+      "correct": 1747,
+      "counts": [
+        0,
+        3456,
+        0
+      ],
+      "items": 3456,
+      "seed": 303,
+      "skill": "orthography",
+      "stage": 4
+    },
+    {
+      "correct": 761,
+      "counts": [
+        0,
+        1440,
+        0
+      ],
+      "items": 1440,
+      "seed": 303,
+      "skill": "vocabulary",
+      "stage": 4
+    },
+    {
+      "correct": 731,
+      "counts": [
+        0,
+        1440,
+        0
+      ],
+      "items": 1440,
+      "seed": 303,
+      "skill": "grammar",
+      "stage": 4
+    },
+    {
+      "correct": 505,
+      "counts": [
+        0,
+        1440,
+        0
+      ],
+      "items": 1440,
+      "seed": 303,
+      "skill": "reading",
+      "stage": 4
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "families": 17280,
+  "overlap": {
+    "cross_split_candidates": 5947,
+    "duplicates": 0,
+    "unique": 21600
+  },
+  "profiles": {
+    "Arab": {
+      "characters": {
+        "bytes": 23237,
+        "digest": "0f153be70ed238745d62357fa12ca2abd745323bfcfaeb290578771a7a518e6d",
+        "ids": 8544,
+        "items": 319,
+        "portable_ns": 5725768,
+        "reference_ns": 18760363
+      },
+      "dev": {
+        "bytes": 1671,
+        "digest": "3895e1034531e7c4b7d2e03f9e2a325a574ad37b000b70bb91898965405ad8fb",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 453003,
+        "reference_ns": 1395843
+      },
+      "test": {
+        "bytes": 8274,
+        "digest": "b5de83c2655125a37f34509ae2b90c2a689b5d126b5ad3482e6b1acdd5e5ac87",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2500534,
+        "reference_ns": 7081002
+      },
+      "train": {
+        "bytes": 4939,
+        "digest": "d2d50f8a51f80359d54b7a5aa930a7e7e3ddfd869877fa8a2b1627554d48bdbd",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1701230,
+        "reference_ns": 5213235
+      }
+    },
+    "Armn": {
+      "characters": {
+        "bytes": 23228,
+        "digest": "9ac0976003f7a83dd58abad1cfab54b4dbbd6e41bd451e4a30098a7a79152231",
+        "ids": 12018,
+        "items": 316,
+        "portable_ns": 5672727,
+        "reference_ns": 16620589
+      },
+      "dev": {
+        "bytes": 1142,
+        "digest": "f8ea9aaa63a460ce9813052097d9485adf2cc64557f841ed9ee62b02989a5a38",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 457303,
+        "reference_ns": 924971
+      },
+      "test": {
+        "bytes": 5774,
+        "digest": "e9506826fa611cbd4ea16e869b22d8a8ab5a5c6ab6955756092ebc15f0682df1",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1923357,
+        "reference_ns": 4580061
+      },
+      "train": {
+        "bytes": 3457,
+        "digest": "1f72a745739b2897e00e80f3732dfdfd544ff9647435244e710b946e53efb28c",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1280260,
+        "reference_ns": 3413611
+      }
+    },
+    "Beng": {
+      "characters": {
+        "bytes": 26220,
+        "digest": "03216e30c8ed9d760040b62d8ead7cb16baac47c86c444b6b303d963a1b54720",
+        "ids": 9454,
+        "items": 343,
+        "portable_ns": 4784471,
+        "reference_ns": 16425420
+      },
+      "dev": {
+        "bytes": 1668,
+        "digest": "65f870e4e92d36f59c0ddabfbe8b63f4c52cbdc05b5a527a081e9b9f6a0049ac",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 375030,
+        "reference_ns": 1144887
+      },
+      "test": {
+        "bytes": 8374,
+        "digest": "72bd121572104057adb2e814fcd1107ab4e0b484fb28de0c7847cd8881fca8cf",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 3689390,
+        "reference_ns": 6271962
+      },
+      "train": {
+        "bytes": 5030,
+        "digest": "bbc54fb240af5f700ecdeece38725b77224d35f0af02ee582da2a9bcbac3723b",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1176832,
+        "reference_ns": 4516129
+      }
+    },
+    "Cyrl": {
+      "characters": {
+        "bytes": 24102,
+        "digest": "648b9eb7cb25c2d7419b41129a78c711add8065c3b3ca30ee163184ff52cc767",
+        "ids": 11280,
+        "items": 324,
+        "portable_ns": 6002240,
+        "reference_ns": 17194909
+      },
+      "dev": {
+        "bytes": 1276,
+        "digest": "c847b3b8c1f1e22a6b2849fe609a066b568a0d749fad12edaebefbdbc2ec36fe",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 389297,
+        "reference_ns": 1002570
+      },
+      "test": {
+        "bytes": 6396,
+        "digest": "88193fa7e7d307baa16a6560f1c5092df09afa42511682147120233163aa0ef4",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1984291,
+        "reference_ns": 5095308
+      },
+      "train": {
+        "bytes": 3828,
+        "digest": "7797b882c452a37e1ea9220392445d105204e1b483a5e4a494269d12f11ed4f4",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1238435,
+        "reference_ns": 3959604
+      }
+    },
+    "Deva": {
+      "characters": {
+        "bytes": 22797,
+        "digest": "f9ec7a4cc5ba03190b3d206bf9c59240c0435dfb8ae7f292d6772704c79f1f62",
+        "ids": 8221,
+        "items": 306,
+        "portable_ns": 4491484,
+        "reference_ns": 15691309
+      },
+      "dev": {
+        "bytes": 31663,
+        "digest": "b874c896b5a583be73b82c382bfd95a39124012ee143a53766b80d7cb25e41ad",
+        "ids": 12489,
+        "items": 192,
+        "portable_ns": 5097763,
+        "reference_ns": 19978630
+      },
+      "test": {
+        "bytes": 156963,
+        "digest": "6f2fa2151e586722ed25fa51db93da9f25b2e8d24cebd767a41e84fa7babe8f9",
+        "ids": 62163,
+        "items": 960,
+        "portable_ns": 27402100,
+        "reference_ns": 101067336
+      },
+      "train": {
+        "bytes": 250791,
+        "digest": "2d4d55b93a5d3e13494367fa74814517b6ce1662a548d4d7397f33340a4c4a7b",
+        "ids": 99323,
+        "items": 1584,
+        "portable_ns": 44994494,
+        "reference_ns": 159036486
+      }
+    },
+    "Geor": {
+      "characters": {
+        "bytes": 20582,
+        "digest": "c6242bc148a2bb206972fb2703fbf1910c325e4ee03374e3c6065000005d383e",
+        "ids": 7474,
+        "items": 298,
+        "portable_ns": 3900166,
+        "reference_ns": 14198474
+      },
+      "dev": {
+        "bytes": 1696,
+        "digest": "92c3cc5180ceff5983b200608424577adee36771148f6e5e4e25d1f9ea6133e9",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 513998,
+        "reference_ns": 1194271
+      },
+      "test": {
+        "bytes": 8402,
+        "digest": "9708b2a0aefc2ac0483293f993c703099e815dada33c1a7f9310d2cb16279c62",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1994565,
+        "reference_ns": 6883208
+      },
+      "train": {
+        "bytes": 5018,
+        "digest": "672a401584dcbf3d59db39cc299aefbc257e7d0b0cc4f578409914a70f9856e1",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1254451,
+        "reference_ns": 6028402
+      }
+    },
+    "Grek": {
+      "characters": {
+        "bytes": 22520,
+        "digest": "ca37356fd9b8b8e1cf040bb77cc69ed3ee2cb94a2a99eb325844725fd80a6095",
+        "ids": 9057,
+        "items": 308,
+        "portable_ns": 4753458,
+        "reference_ns": 16388801
+      },
+      "dev": {
+        "bytes": 1495,
+        "digest": "7c06319220b3c4abe33f9a43394bcc56cff3addc4aa25f8029dceb32f650e426",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 396018,
+        "reference_ns": 1246964
+      },
+      "test": {
+        "bytes": 7463,
+        "digest": "cd4f6753e3f14a54e2110a9e264a53189b59076a7bf039f0af32ab8903da51ae",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2029400,
+        "reference_ns": 5809789
+      },
+      "train": {
+        "bytes": 4530,
+        "digest": "384703232adacba72eaf6d71ff3d8ec5ae134e31f3aceaafd5b8c154f868f443",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1453279,
+        "reference_ns": 4479891
+      }
+    },
+    "Gujr": {
+      "characters": {
+        "bytes": 26780,
+        "digest": "27b82779b0775765ac23613073cc732851c4fdc084a2782a2c7a30ee77a48b96",
+        "ids": 9640,
+        "items": 348,
+        "portable_ns": 4935030,
+        "reference_ns": 17800133
+      },
+      "dev": {
+        "bytes": 1686,
+        "digest": "04fa71066832d02edfb4b8fff226477881984c46af8f0fb345144515400b56ab",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 365548,
+        "reference_ns": 1154102
+      },
+      "test": {
+        "bytes": 8428,
+        "digest": "7bb95482c577c0491669ac9745455347e7b54a8e053b9cc823e9328e13def101",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1893906,
+        "reference_ns": 6132978
+      },
+      "train": {
+        "bytes": 5012,
+        "digest": "73fbb716884a6fe3ee06e9bca58149dddfbca186c29cc99d38ee58d35b0c9575",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1162745,
+        "reference_ns": 4540072
+      }
+    },
+    "Guru": {
+      "characters": {
+        "bytes": 26471,
+        "digest": "e747ade369d12664e7accde44fabd079c1087d895b811bc7d594abf453fad8ad",
+        "ids": 9471,
+        "items": 324,
+        "portable_ns": 5128812,
+        "reference_ns": 17020971
+      },
+      "dev": {
+        "bytes": 1678,
+        "digest": "b4b1aa5dce5cce3af1ee1ad24ad22e96e0ae5604a1384431b03de24f8bb267f7",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 377627,
+        "reference_ns": 1679819
+      },
+      "test": {
+        "bytes": 8380,
+        "digest": "70d922a76042c6f69d937bf20e42fe8a4884679c0486aeb8a0ae449d66b5e8d3",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2264988,
+        "reference_ns": 7261219
+      },
+      "train": {
+        "bytes": 5086,
+        "digest": "abf1fd98cb094745abf5c421c2bb47aef140eb2dc2f626117176ca11b1b6e1b5",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1185092,
+        "reference_ns": 4579570
+      }
+    },
+    "Hang": {
+      "characters": {
+        "bytes": 25443,
+        "digest": "b8104c6d89961f31b8603197bc47939d3644431389675a88770555bd951423b1",
+        "ids": 9131,
+        "items": 325,
+        "portable_ns": 7478874,
+        "reference_ns": 22566851
+      },
+      "dev": {
+        "bytes": 16806,
+        "digest": "5c3b72411efb356039f2ae037fa4bee41b0ccdc86d7d4e7c086fab55297e714a",
+        "ids": 6964,
+        "items": 192,
+        "portable_ns": 3716589,
+        "reference_ns": 12454979
+      },
+      "test": {
+        "bytes": 86532,
+        "digest": "67462aa1b27f72dc1f56ca92dfe1a35fbbb2ef72c9e03a36ed755347fcc4da60",
+        "ids": 35998,
+        "items": 960,
+        "portable_ns": 19718723,
+        "reference_ns": 63350037
+      },
+      "train": {
+        "bytes": 134227,
+        "digest": "221491553f2300dbde1091dc304ef1d33cc3923ad1d14f80f00d377c38b1e6d7",
+        "ids": 56293,
+        "items": 1584,
+        "portable_ns": 29718821,
+        "reference_ns": 98931254
+      }
+    },
+    "Hebr": {
+      "characters": {
+        "bytes": 23360,
+        "digest": "5ed8906d1230f52c9f2c3ff6cbaed4b59f01ba23e2129a91f6b98ccd9428816a",
+        "ids": 12087,
+        "items": 323,
+        "portable_ns": 5826263,
+        "reference_ns": 15480044
+      },
+      "dev": {
+        "bytes": 1156,
+        "digest": "df94536c7efb6d17e9bf5c181ae4e7d58dc3a8c220ccdef8dfdbeb020b3ca06b",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 463136,
+        "reference_ns": 1341720
+      },
+      "test": {
+        "bytes": 5760,
+        "digest": "c4527d10f683536f3c32a04857fc642d64e967411b583416020b344b7c9c4559",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1964872,
+        "reference_ns": 4559416
+      },
+      "train": {
+        "bytes": 3464,
+        "digest": "b90efc76ac7d90cc3e4b82b58699bfa24157f20b9ee241c693a485797774f00c",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1249234,
+        "reference_ns": 3636105
+      }
+    },
+    "Knda": {
+      "characters": {
+        "bytes": 27063,
+        "digest": "615357df3c5f58c39d387df53f525db149e7558d490c36a3e651dfb1b21e6ae1",
+        "ids": 9733,
+        "items": 339,
+        "portable_ns": 4728787,
+        "reference_ns": 17098247
+      },
+      "dev": {
+        "bytes": 1678,
+        "digest": "ccba6a6168b02af0c932e41e0cf710d91bd8e2f6470b89b29c89797d880d6baf",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 351894,
+        "reference_ns": 1141181
+      },
+      "test": {
+        "bytes": 8442,
+        "digest": "cf5f6885055ea09c3ef0a962d7073a9018990fe822d5a2e4df06a577cfd1712e",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1787150,
+        "reference_ns": 7201945
+      },
+      "train": {
+        "bytes": 5020,
+        "digest": "7e4f9d074d6baaa5bc92942bf8d0901e1eb9354bd66ecc4484dd1c11bc9a139d",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1128733,
+        "reference_ns": 4520244
+      }
+    },
+    "Laoo": {
+      "characters": {
+        "bytes": 26292,
+        "digest": "dd2712400a1ec98323ec1ccf8ffd8e6b80df4d679931b56c45c59881edec0fa0",
+        "ids": 9474,
+        "items": 335,
+        "portable_ns": 4483452,
+        "reference_ns": 16980842
+      },
+      "dev": {
+        "bytes": 1680,
+        "digest": "0ae1f40cc1686665b84184348c63d0139554f499113d283da1d25735042105f1",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 354368,
+        "reference_ns": 1180816
+      },
+      "test": {
+        "bytes": 8432,
+        "digest": "d6f8d384fad542fdc39143378977323805662bafa2b04350303cd9c9daa0e831",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1869046,
+        "reference_ns": 6456463
+      },
+      "train": {
+        "bytes": 4998,
+        "digest": "3e6566edfcdb572f02227b85b6c00084b5b86bfbc0b0b2ec77e4c5c1fa1b09b0",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1156909,
+        "reference_ns": 4899781
+      }
+    },
+    "Latn": {
+      "characters": {
+        "bytes": 22706,
+        "digest": "5a118a782b1e6b8430a61fc875fb51071a0ac4845fbbbcb12c08b8d24ab743ce",
+        "ids": 10370,
+        "items": 318,
+        "portable_ns": 5474112,
+        "reference_ns": 17937466
+      },
+      "dev": {
+        "bytes": 13657,
+        "digest": "e0194c34639297d0f780fce81c4dbc7e4c1c6d2f08bc4f4671f7720ec825f1f4",
+        "ids": 12949,
+        "items": 192,
+        "portable_ns": 2141514,
+        "reference_ns": 4358821
+      },
+      "test": {
+        "bytes": 73312,
+        "digest": "74fa8939e13efc743ebaeeeea814d2987f340cdea3de28a48080e3b262106d7c",
+        "ids": 69837,
+        "items": 960,
+        "portable_ns": 12457332,
+        "reference_ns": 24619141
+      },
+      "train": {
+        "bytes": 106431,
+        "digest": "e65c35fd9e940ddad5f60dfd4b9bf7db487574b6349620deba4c877305dff66b",
+        "ids": 104359,
+        "items": 1584,
+        "portable_ns": 16512546,
+        "reference_ns": 31043592
+      }
+    },
+    "Mlym": {
+      "characters": {
+        "bytes": 26128,
+        "digest": "bdaf415c4436eb0f202de85e306c6559b869e2158ed241d2818cbf28f993ddcd",
+        "ids": 9392,
+        "items": 330,
+        "portable_ns": 4847496,
+        "reference_ns": 17447331
+      },
+      "dev": {
+        "bytes": 1688,
+        "digest": "97dcc3ae36b7ea805382638094bd89ef307408fa85e35d58cf35c0475727c963",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 401938,
+        "reference_ns": 1325073
+      },
+      "test": {
+        "bytes": 8378,
+        "digest": "81ad9b44da5664fcef6386a1e010d4e72ae8070fa7a553b1009193cc7cd98c9e",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1959871,
+        "reference_ns": 6123753
+      },
+      "train": {
+        "bytes": 5048,
+        "digest": "21fcf2d6bf90cd48793707cf8848ef1e6dddc2acb12b7d52bb815d976074a40a",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1317849,
+        "reference_ns": 4427418
+      }
+    },
+    "Nkoo": {
+      "characters": {
+        "bytes": 23522,
+        "digest": "884beef483d82f393a0df11b8d2023e1f66473afd87b3422f3a8b674684c1221",
+        "ids": 12210,
+        "items": 335,
+        "portable_ns": 5959842,
+        "reference_ns": 16027714
+      },
+      "dev": {
+        "bytes": 1153,
+        "digest": "c6b8e934cfde2bbee0221c3620c0ec9b8df715ca27620c1e646631a90386f650",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 382053,
+        "reference_ns": 895488
+      },
+      "test": {
+        "bytes": 5768,
+        "digest": "6af749a0ee0aa253f268191a876fbf9feb1da89fd58d5cb047e80a1475cc3857",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2240484,
+        "reference_ns": 4752661
+      },
+      "train": {
+        "bytes": 3450,
+        "digest": "a34c339d79c2a17001a175e26358b897bcff4f8fc6a5ef6df7ca7e503b4ddcfa",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1278842,
+        "reference_ns": 3616046
+      }
+    },
+    "Orya": {
+      "characters": {
+        "bytes": 24379,
+        "digest": "1e489c5f5dde0ebcdfb40694990c0e8a61cee927ffcfc29b3395a36392a3851e",
+        "ids": 8753,
+        "items": 317,
+        "portable_ns": 4352973,
+        "reference_ns": 15650810
+      },
+      "dev": {
+        "bytes": 1680,
+        "digest": "8f369e4c436cb2463a46a7cb0827f4984e77c772215f32e7393f294cc72e4b6d",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 359317,
+        "reference_ns": 1216213
+      },
+      "test": {
+        "bytes": 8384,
+        "digest": "4b2bb75634020a39231c38681aa87d02631261c1f3159347f3a6fc6d702e410a",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2015253,
+        "reference_ns": 5819655
+      },
+      "train": {
+        "bytes": 5030,
+        "digest": "39986650315ac0aed0dd80d685b38983129ec9b6011aa007ee5a8cb2d2915fd2",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1106437,
+        "reference_ns": 4333837
+      }
+    },
+    "Sinh": {
+      "characters": {
+        "bytes": 24760,
+        "digest": "3d8615ee88ce73b1a765976b7a3ec99d02a3049be94c48c70154c00d0a9bf01f",
+        "ids": 8890,
+        "items": 316,
+        "portable_ns": 4271194,
+        "reference_ns": 16242558
+      },
+      "dev": {
+        "bytes": 1674,
+        "digest": "cc79c86fdc26e3ed480bc4cedc552236a005d5d56a5510cf06799965e8f7f6aa",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 531325,
+        "reference_ns": 1477798
+      },
+      "test": {
+        "bytes": 8398,
+        "digest": "b7343347a795960c2ca3475642a87073743cb8cf3338a11427c9fd7d510107ea",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1906806,
+        "reference_ns": 5837327
+      },
+      "train": {
+        "bytes": 5068,
+        "digest": "7b4108e32e51ba876fb44e6a228ec2e56207ce9298eb804504067fad54739ebd",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1126708,
+        "reference_ns": 4473053
+      }
+    },
+    "Syrc": {
+      "characters": {
+        "bytes": 23155,
+        "digest": "8cc5793c2d031e28def60ce3d3652f72bf9babd012c805451731a974e720d0a5",
+        "ids": 10781,
+        "items": 318,
+        "portable_ns": 5692445,
+        "reference_ns": 15858445
+      },
+      "dev": {
+        "bytes": 1267,
+        "digest": "7fb42de7df73e4ffb6c17314b1e62d81b7180866645be6f7924fcd31a2cea756",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 391293,
+        "reference_ns": 1342813
+      },
+      "test": {
+        "bytes": 6434,
+        "digest": "ccb410a5a5080d0563a5b1f69ffcb4e510c6e53abe483f4e2d61841bc643d67c",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2170915,
+        "reference_ns": 5533559
+      },
+      "train": {
+        "bytes": 3869,
+        "digest": "7d8726a6c6a85da3a1f11e377b632e59ad39cfe7840daaea454e9153e712766e",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1256121,
+        "reference_ns": 3953246
+      }
+    },
+    "Taml": {
+      "characters": {
+        "bytes": 23656,
+        "digest": "34f5edc4582d95625772d2588b32cd05b6fd5e8ac96eb2f46a33fd2cffe359c6",
+        "ids": 8494,
+        "items": 307,
+        "portable_ns": 4303865,
+        "reference_ns": 15179293
+      },
+      "dev": {
+        "bytes": 1676,
+        "digest": "96481e1b01c0e2260e140e1e8037e1cfe03869fabc20bb57d37742a406ad1f75",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 366029,
+        "reference_ns": 1148007
+      },
+      "test": {
+        "bytes": 8396,
+        "digest": "c68d9ebe3c147a9f45064528af9ec0468d00ef3d3257c9fbc21ce91aa07db655",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 2275502,
+        "reference_ns": 7650959
+      },
+      "train": {
+        "bytes": 5032,
+        "digest": "8dffea02e72c41004a53f322b62ccab6a859c179fe6d450f4a3f79b0039c36d0",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1128009,
+        "reference_ns": 4288979
+      }
+    },
+    "Telu": {
+      "characters": {
+        "bytes": 25038,
+        "digest": "70515d3cbc56eb8ffead2a325eba36fe6b986e87d3d3717a5e1a429ac036af4b",
+        "ids": 9038,
+        "items": 327,
+        "portable_ns": 4575051,
+        "reference_ns": 16477640
+      },
+      "dev": {
+        "bytes": 1676,
+        "digest": "d9c7d5e3ee526e7b63bd96c3b74674fed52efa085cbc7b015234ac5c2f4da168",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 386422,
+        "reference_ns": 1341338
+      },
+      "test": {
+        "bytes": 8410,
+        "digest": "db794a7e62f27b083432771f441861bf03f30b5ffeed87834eca705e7c8a04e0",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1773937,
+        "reference_ns": 5743604
+      },
+      "train": {
+        "bytes": 5060,
+        "digest": "917dd6f894c9b91327d942390269ab7364fad0af5c1151f3843fd86bb7086785",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1175637,
+        "reference_ns": 4309783
+      }
+    },
+    "Thaa": {
+      "characters": {
+        "bytes": 24748,
+        "digest": "ab2dff0c540c4e3bf9dae4b2cf4e1b01cc7d7a1b07170db480156852704d7678",
+        "ids": 12817,
+        "items": 336,
+        "portable_ns": 5876855,
+        "reference_ns": 16366237
+      },
+      "dev": {
+        "bytes": 1160,
+        "digest": "90df3c5f543ff3d1cbd3cbe3da70b9135b52b8a21f28f6e3151a8be3c7c217ca",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 380045,
+        "reference_ns": 979148
+      },
+      "test": {
+        "bytes": 5744,
+        "digest": "2a0b51e50bd66598f62ac1085e833e8f12bab57f7b3715a8f59d5e294af19735",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1843729,
+        "reference_ns": 4601913
+      },
+      "train": {
+        "bytes": 3456,
+        "digest": "ab5302c8068e7d13fc78d96d5be1f82436f41755268a6193e2971bcbe376bd37",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1255106,
+        "reference_ns": 3529669
+      }
+    },
+    "Thai": {
+      "characters": {
+        "bytes": 26961,
+        "digest": "c5d9d1532b009015e136f1962d2083d2674802725812cc1f3427c6fe38371d79",
+        "ids": 9695,
+        "items": 346,
+        "portable_ns": 4557636,
+        "reference_ns": 16601362
+      },
+      "dev": {
+        "bytes": 1666,
+        "digest": "00f870e5acb7e1be71a616ecf7ba55c1e4e637a8e238e960154366aeef650d40",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 363588,
+        "reference_ns": 1103218
+      },
+      "test": {
+        "bytes": 8364,
+        "digest": "5149abbeb17a6cd1e85b198976527cf31cb4c23349fbd1206986ef0a0becfd84",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1872067,
+        "reference_ns": 6015674
+      },
+      "train": {
+        "bytes": 5038,
+        "digest": "e996c8e003ee6e4f0bcce0af165ca34e5e3253f268847121ca74c24ff675aec7",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1187701,
+        "reference_ns": 4961366
+      }
+    },
+    "Tibt": {
+      "characters": {
+        "bytes": 24760,
+        "digest": "15a30742a29a1c6dd2cf338aa41a845350cfe1bd81ae413755f1b1f14d973082",
+        "ids": 8916,
+        "items": 318,
+        "portable_ns": 4860834,
+        "reference_ns": 16330722
+      },
+      "dev": {
+        "bytes": 1670,
+        "digest": "d5c739c3948560eed4dc497f924c97bbd397d6581cb703ab5798dccab3725846",
+        "ids": 624,
+        "items": 48,
+        "portable_ns": 389727,
+        "reference_ns": 1128177
+      },
+      "test": {
+        "bytes": 8396,
+        "digest": "ec9a14697195ce9eba037dbf12c0327c601598be73b7a650050b91857409b464",
+        "ids": 3120,
+        "items": 240,
+        "portable_ns": 1888412,
+        "reference_ns": 5859375
+      },
+      "train": {
+        "bytes": 5026,
+        "digest": "24c5423e04a66706182075009867aa8c35ee08f56f3ff12c785ba6003fcf8a8c",
+        "ids": 1872,
+        "items": 144,
+        "portable_ns": 1204411,
+        "reference_ns": 4368643
+      }
+    }
+  }
+}
