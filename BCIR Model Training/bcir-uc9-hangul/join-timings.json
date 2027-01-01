@@ -1,0 +1,486 @@
+{
+  "all": {
+    "age": {
+      "catalog_count_ns": 1000174,
+      "catalog_ns": 29552455,
+      "gem_ns": 27990596,
+      "ir_count_ns": 11169,
+      "lower_ns": 3085072,
+      "nested_ns": 39965812
+    },
+    "alphabetic": {
+      "catalog_count_ns": 920425,
+      "catalog_ns": 38492082,
+      "gem_ns": 42510721,
+      "ir_count_ns": 11153,
+      "lower_ns": 2998438,
+      "nested_ns": 46810150
+    },
+    "bidi_class": {
+      "catalog_count_ns": 970375,
+      "catalog_ns": 35439214,
+      "gem_ns": 36825130,
+      "ir_count_ns": 10629,
+      "lower_ns": 2711762,
+      "nested_ns": 41762857
+    },
+    "block": {
+      "catalog_count_ns": 1107352,
+      "catalog_ns": 28004353,
+      "gem_ns": 27934014,
+      "ir_count_ns": 14409,
+      "lower_ns": 2830446,
+      "nested_ns": 38658029
+    },
+    "ccc": {
+      "catalog_count_ns": 3819111,
+      "catalog_ns": 54713351,
+      "gem_ns": 51528123,
+      "ir_count_ns": 14553,
+      "lower_ns": 5344657,
+      "nested_ns": 47243526
+    },
+    "code_point": {
+      "catalog_count_ns": 4808960,
+      "catalog_ns": 26385839,
+      "gem_ns": 5846728,
+      "ir_count_ns": 1277285,
+      "lower_ns": 20774577,
+      "nested_ns": 5815582
+    },
+    "confusable_class": {
+      "catalog_count_ns": 4639752,
+      "catalog_ns": 27969428,
+      "gem_ns": 5372817,
+      "ir_count_ns": 1258408,
+      "lower_ns": 19532869,
+      "nested_ns": 6437441
+    },
+    "dash": {
+      "catalog_count_ns": 1126726,
+      "catalog_ns": 43272387,
+      "gem_ns": 48692737,
+      "ir_count_ns": 12005,
+      "lower_ns": 2964488,
+      "nested_ns": 51332733
+    },
+    "decomposition_type": {
+      "catalog_count_ns": 943710,
+      "catalog_ns": 38419069,
+      "gem_ns": 42292484,
+      "ir_count_ns": 10110,
+      "lower_ns": 2742678,
+      "nested_ns": 55982497
+    },
+    "default_ignorable": {
+      "catalog_count_ns": 925508,
+      "catalog_ns": 42033309,
+      "gem_ns": 51870653,
+      "ir_count_ns": 10359,
+      "lower_ns": 2847304,
+      "nested_ns": 50584238
+    },
+    "general_category": {
+      "catalog_count_ns": 1101350,
+      "catalog_ns": 35061895,
+      "gem_ns": 34715517,
+      "ir_count_ns": 12333,
+      "lower_ns": 2943593,
+      "nested_ns": 50589403
+    },
+    "identifier_status": {
+      "catalog_count_ns": 994768,
+      "catalog_ns": 34891613,
+      "gem_ns": 39186555,
+      "ir_count_ns": 11386,
+      "lower_ns": 3277785,
+      "nested_ns": 50458204
+    },
+    "ideographic": {
+      "catalog_count_ns": 951826,
+      "catalog_ns": 46936469,
+      "gem_ns": 51495497,
+      "ir_count_ns": 9172,
+      "lower_ns": 2801637,
+      "nested_ns": 55432528
+    },
+    "idna_status": {
+      "catalog_count_ns": 925554,
+      "catalog_ns": 38381903,
+      "gem_ns": 44291218,
+      "ir_count_ns": 11020,
+      "lower_ns": 2935622,
+      "nested_ns": 58962952
+    },
+    "math": {
+      "catalog_count_ns": 917165,
+      "catalog_ns": 41991682,
+      "gem_ns": 45779372,
+      "ir_count_ns": 11176,
+      "lower_ns": 2908528,
+      "nested_ns": 49653742
+    },
+    "numeric_den": {
+      "catalog_count_ns": 553730,
+      "catalog_ns": 5214063,
+      "gem_ns": 36954,
+      "ir_count_ns": 15887,
+      "lower_ns": 573180,
+      "nested_ns": 14086
+    },
+    "numeric_num": {
+      "catalog_count_ns": 444618,
+      "catalog_ns": 4631182,
+      "gem_ns": 36235,
+      "ir_count_ns": 5548,
+      "lower_ns": 529506,
+      "nested_ns": 12238
+    },
+    "pattern_syntax": {
+      "catalog_count_ns": 955471,
+      "catalog_ns": 44521081,
+      "gem_ns": 46866948,
+      "ir_count_ns": 9950,
+      "lower_ns": 2739132,
+      "nested_ns": 49379088
+    },
+    "quotation_mark": {
+      "catalog_count_ns": 1460428,
+      "catalog_ns": 45638864,
+      "gem_ns": 49010513,
+      "ir_count_ns": 66131,
+      "lower_ns": 3240999,
+      "nested_ns": 51946549
+    },
+    "record_id": {
+      "catalog_count_ns": 17958238,
+      "catalog_ns": 74392131,
+      "gem_ns": 5141017,
+      "ir_count_ns": 1917466,
+      "lower_ns": 31370762,
+      "nested_ns": 14882701
+    },
+    "script": {
+      "catalog_count_ns": 977318,
+      "catalog_ns": 29697792,
+      "gem_ns": 28603632,
+      "ir_count_ns": 12523,
+      "lower_ns": 2864350,
+      "nested_ns": 40875094
+    },
+    "source_path": {
+      "catalog_count_ns": 1070418,
+      "catalog_ns": 30891172,
+      "gem_ns": 30416327,
+      "ir_count_ns": 14987,
+      "lower_ns": 2836914,
+      "nested_ns": 38825831
+    },
+    "terminal_punctuation": {
+      "catalog_count_ns": 911192,
+      "catalog_ns": 47079008,
+      "gem_ns": 53632738,
+      "ir_count_ns": 38266,
+      "lower_ns": 2785037,
+      "nested_ns": 59968018
+    },
+    "uca_primary": {
+      "catalog_count_ns": 4164011,
+      "catalog_ns": 22141192,
+      "gem_ns": 3986846,
+      "ir_count_ns": 286339,
+      "lower_ns": 7191180,
+      "nested_ns": 7240585
+    },
+    "uca_secondary": {
+      "catalog_count_ns": 3604923,
+      "catalog_ns": 53096896,
+      "gem_ns": 45468598,
+      "ir_count_ns": 18824,
+      "lower_ns": 5120453,
+      "nested_ns": 47518416
+    },
+    "uca_tertiary": {
+      "catalog_count_ns": 3244973,
+      "catalog_ns": 47441254,
+      "gem_ns": 42802231,
+      "ir_count_ns": 11591,
+      "lower_ns": 4802766,
+      "nested_ns": 46022987
+    },
+    "uca_variable": {
+      "catalog_count_ns": 1011001,
+      "catalog_ns": 40548556,
+      "gem_ns": 43441086,
+      "ir_count_ns": 11324,
+      "lower_ns": 2805083,
+      "nested_ns": 48327558
+    },
+    "unified_ideograph": {
+      "catalog_count_ns": 1203635,
+      "catalog_ns": 44112728,
+      "gem_ns": 267195782,
+      "ir_count_ns": 12356,
+      "lower_ns": 2975921,
+      "nested_ns": 53795267
+    },
+    "utf8_length": {
+      "catalog_count_ns": 3237334,
+      "catalog_ns": 49505943,
+      "gem_ns": 41462005,
+      "ir_count_ns": 9776,
+      "lower_ns": 4681184,
+      "nested_ns": 54078576
+    },
+    "white_space": {
+      "catalog_count_ns": 1160473,
+      "catalog_ns": 45817739,
+      "gem_ns": 51162048,
+      "ir_count_ns": 14101,
+      "lower_ns": 3239199,
+      "nested_ns": 62618032
+    }
+  },
+  "thai": {
+    "age": {
+      "catalog_count_ns": 1431335,
+      "catalog_ns": 18255140,
+      "gem_ns": 2386844,
+      "ir_count_ns": 14270,
+      "lower_ns": 31604975,
+      "nested_ns": 20090862
+    },
+    "alphabetic": {
+      "catalog_count_ns": 1538127,
+      "catalog_ns": 263043769,
+      "gem_ns": 110267738,
+      "ir_count_ns": 8437,
+      "lower_ns": 2511706,
+      "nested_ns": 291532930
+    },
+    "bidi_class": {
+      "catalog_count_ns": 1261211,
+      "catalog_ns": 116213534,
+      "gem_ns": 125571420,
+      "ir_count_ns": 10141,
+      "lower_ns": 2066497,
+      "nested_ns": 155627094
+    },
+    "block": {
+      "catalog_count_ns": 2321536,
+      "catalog_ns": 6618976,
+      "gem_ns": 20995,
+      "ir_count_ns": 13783,
+      "lower_ns": 2639694,
+      "nested_ns": 12939895
+    },
+    "ccc": {
+      "catalog_count_ns": 2508455,
+      "catalog_ns": 141319350,
+      "gem_ns": 150548681,
+      "ir_count_ns": 9834,
+      "lower_ns": 3094793,
+      "nested_ns": 132212032
+    },
+    "code_point": {
+      "catalog_count_ns": 2469405,
+      "catalog_ns": 7216235,
+      "gem_ns": 527825,
+      "ir_count_ns": 556943,
+      "lower_ns": 9211200,
+      "nested_ns": 12953332
+    },
+    "confusable_class": {
+      "catalog_count_ns": 2442247,
+      "catalog_ns": 5647671,
+      "gem_ns": 621208,
+      "ir_count_ns": 642395,
+      "lower_ns": 9472313,
+      "nested_ns": 15178743
+    },
+    "dash": {
+      "catalog_count_ns": 1304647,
+      "catalog_ns": 199164342,
+      "gem_ns": 133974730,
+      "ir_count_ns": 7648,
+      "lower_ns": 2082515,
+      "nested_ns": 150225397
+    },
+    "decomposition_type": {
+      "catalog_count_ns": 1531984,
+      "catalog_ns": 122376993,
+      "gem_ns": 133472328,
+      "ir_count_ns": 9907,
+      "lower_ns": 2327488,
+      "nested_ns": 169760589
+    },
+    "default_ignorable": {
+      "catalog_count_ns": 1344389,
+      "catalog_ns": 117510776,
+      "gem_ns": 133764751,
+      "ir_count_ns": 11654,
+      "lower_ns": 2184094,
+      "nested_ns": 162406412
+    },
+    "general_category": {
+      "catalog_count_ns": 1182658,
+      "catalog_ns": 75298194,
+      "gem_ns": 81389885,
+      "ir_count_ns": 10634,
+      "lower_ns": 2188576,
+      "nested_ns": 107747953
+    },
+    "identifier_status": {
+      "catalog_count_ns": 1306294,
+      "catalog_ns": 98345287,
+      "gem_ns": 126105053,
+      "ir_count_ns": 9596,
+      "lower_ns": 2153720,
+      "nested_ns": 139484154
+    },
+    "ideographic": {
+      "catalog_count_ns": 1178001,
+      "catalog_ns": 118882680,
+      "gem_ns": 142432690,
+      "ir_count_ns": 9037,
+      "lower_ns": 2287352,
+      "nested_ns": 155679420
+    },
+    "idna_status": {
+      "catalog_count_ns": 1304060,
+      "catalog_ns": 116508356,
+      "gem_ns": 138960571,
+      "ir_count_ns": 10774,
+      "lower_ns": 2364506,
+      "nested_ns": 172760220
+    },
+    "math": {
+      "catalog_count_ns": 1521157,
+      "catalog_ns": 117294388,
+      "gem_ns": 136822688,
+      "ir_count_ns": 9975,
+      "lower_ns": 2263215,
+      "nested_ns": 155252866
+    },
+    "numeric_den": {
+      "catalog_count_ns": 560043,
+      "catalog_ns": 3137089,
+      "gem_ns": 11943,
+      "ir_count_ns": 5766,
+      "lower_ns": 529669,
+      "nested_ns": 121878
+    },
+    "numeric_num": {
+      "catalog_count_ns": 412119,
+      "catalog_ns": 3611147,
+      "gem_ns": 12205,
+      "ir_count_ns": 4263,
+      "lower_ns": 483862,
+      "nested_ns": 111641
+    },
+    "pattern_syntax": {
+      "catalog_count_ns": 1398565,
+      "catalog_ns": 118317171,
+      "gem_ns": 139153697,
+      "ir_count_ns": 9703,
+      "lower_ns": 2996893,
+      "nested_ns": 146613107
+    },
+    "quotation_mark": {
+      "catalog_count_ns": 1901974,
+      "catalog_ns": 111406928,
+      "gem_ns": 133546706,
+      "ir_count_ns": 11403,
+      "lower_ns": 2615628,
+      "nested_ns": 153359825
+    },
+    "record_id": {
+      "catalog_count_ns": 15028859,
+      "catalog_ns": 30413605,
+      "gem_ns": 949665,
+      "ir_count_ns": 614635,
+      "lower_ns": 17800695,
+      "nested_ns": 15123503
+    },
+    "script": {
+      "catalog_count_ns": 1502926,
+      "catalog_ns": 4891331,
+      "gem_ns": 17462,
+      "ir_count_ns": 9373,
+      "lower_ns": 2269391,
+      "nested_ns": 14182028
+    },
+    "source_path": {
+      "catalog_count_ns": 1252120,
+      "catalog_ns": 5098885,
+      "gem_ns": 21316,
+      "ir_count_ns": 10764,
+      "lower_ns": 2112086,
+      "nested_ns": 11819992
+    },
+    "terminal_punctuation": {
+      "catalog_count_ns": 1132386,
+      "catalog_ns": 115108421,
+      "gem_ns": 133728774,
+      "ir_count_ns": 7006,
+      "lower_ns": 2121591,
+      "nested_ns": 134909181
+    },
+    "uca_primary": {
+      "catalog_count_ns": 2800316,
+      "catalog_ns": 11510429,
+      "gem_ns": 52679,
+      "ir_count_ns": 29338,
+      "lower_ns": 3289779,
+      "nested_ns": 12636063
+    },
+    "uca_secondary": {
+      "catalog_count_ns": 2472839,
+      "catalog_ns": 113417386,
+      "gem_ns": 128116037,
+      "ir_count_ns": 6645,
+      "lower_ns": 2797605,
+      "nested_ns": 143957112
+    },
+    "uca_tertiary": {
+      "catalog_count_ns": 2232573,
+      "catalog_ns": 117930257,
+      "gem_ns": 139636944,
+      "ir_count_ns": 9956,
+      "lower_ns": 5600104,
+      "nested_ns": 159595218
+    },
+    "uca_variable": {
+      "catalog_count_ns": 1356994,
+      "catalog_ns": 108686214,
+      "gem_ns": 120895778,
+      "ir_count_ns": 10262,
+      "lower_ns": 2448242,
+      "nested_ns": 146353454
+    },
+    "unified_ideograph": {
+      "catalog_count_ns": 1290678,
+      "catalog_ns": 119895130,
+      "gem_ns": 129200523,
+      "ir_count_ns": 9394,
+      "lower_ns": 2355238,
+      "nested_ns": 134743305
+    },
+    "utf8_length": {
+      "catalog_count_ns": 2377601,
+      "catalog_ns": 111202653,
+      "gem_ns": 144096783,
+      "ir_count_ns": 11343,
+      "lower_ns": 3137965,
+      "nested_ns": 134859292
+    },
+    "white_space": {
+      "catalog_count_ns": 1309053,
+      "catalog_ns": 116738702,
+      "gem_ns": 138110281,
+      "ir_count_ns": 9713,
+      "lower_ns": 3323640,
+      "nested_ns": 152290547
+    }
+  }
+}
