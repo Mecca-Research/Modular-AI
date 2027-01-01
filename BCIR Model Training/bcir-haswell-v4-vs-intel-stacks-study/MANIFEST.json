@@ -5,18 +5,18 @@
   "files": [
     {
       "relpath": "ARCHITECTURES.md",
-      "bytes": 4037,
-      "sha256": "12b9d93363b42192c41dd2695b31af6c00671be05cbdcfa7f4fc7848f9e53e42"
+      "bytes": 4120,
+      "sha256": "a86351ef3715a061f213ef36d83a7e92a088ae1a2b48f8ca554b46cf0471affb"
     },
     {
       "relpath": "FULL_MODEL_RUNS.md",
-      "bytes": 13104,
-      "sha256": "3675cee7e6ab1a37d95210ef74adfbfe0acf675d67c95ca04acd39f20a69c380"
+      "bytes": 13103,
+      "sha256": "963d00174917e727dbd37eddd5977143b3636934d097c31582fa71e4e8f6f30d"
     },
     {
       "relpath": "README.md",
       "bytes": 7029,
-      "sha256": "6cd5a8732d043612da1b740c97dea860723eb4fc89a0251eb45e998d31faef85"
+      "sha256": "324210c197629d55c1fdc5bb616358bbb6b8a1ead71ab9ff417ade2b0e15166e"
     },
     {
       "relpath": "figures/fig1_track3_v4_tropical_roofline.png",
@@ -25,8 +25,8 @@
     },
     {
       "relpath": "figures/fig2_track2_v4_q8kv_l3_decode.png",
-      "bytes": 543225,
-      "sha256": "93e19d57543e78f794adfd4915d5ff56deb709d1876ac8181066d5edd2849390"
+      "bytes": 547570,
+      "sha256": "b65153123b9270109b0ad3f214ea7b4dbf91bd00577f0b79bc29301e91ca350f"
     },
     {
       "relpath": "figures/fig3_track1_v4_ndtmem_vs_jax.png",
@@ -60,8 +60,8 @@
     },
     {
       "relpath": "results/track2_zero_python_4k_decode_v4.json",
-      "bytes": 21584,
-      "sha256": "406ec06c6986d9cb6bc5242d50c0077956e70d56db2b259354de0bf11d72e6b3"
+      "bytes": 21666,
+      "sha256": "328397e359885712ee4da0c071b885fbffc0f4c359d9f616e37bd0c9bbd200ed"
     },
     {
       "relpath": "results/track3_direct_c_kernels_v4.json",
@@ -75,8 +75,8 @@
     },
     {
       "relpath": "src/archive_haswell_v4_to_modular_ai.py",
-      "bytes": 33248,
-      "sha256": "e32635538f029671c794e0717c4349a07b35d7b78bb9ca4dfb41ed7530adb206"
+      "bytes": 33331,
+      "sha256": "c072bac8f215f0c38c2cf5cb694b45f143bd0300f6ac83f74ddeb97387f968ff"
     },
     {
       "relpath": "src/bcir_avx2_mixer_engine.c",
@@ -95,8 +95,8 @@
     },
     {
       "relpath": "src/bench_track2_ggml_cpp.cpp",
-      "bytes": 16042,
-      "sha256": "aca7035d8fd54531b9fae77e9f6bbe3e5d9a83633fdfaef4dd4cdd97349d08e0"
+      "bytes": 17182,
+      "sha256": "a9f42a1a1ae9767a3d8cf8ec38bd0e4967f88ec6a93c3985aeb0d3ac5a0b02c0"
     },
     {
       "relpath": "src/bench_track3_kernels_c.cpp",
@@ -105,8 +105,8 @@
     },
     {
       "relpath": "src/export_b0_gqa_for_track2.py",
-      "bytes": 3061,
-      "sha256": "95471662b27ca54e06a94aca5a06d54c9c8ff087530fa51600339041bc5c039c"
+      "bytes": 3254,
+      "sha256": "9d8a9a7661876c33cccadfa0542471e1809d38b7c2ee954fa2271740aadb49ff"
     },
     {
       "relpath": "src/jax_adv_mixer.py",
@@ -115,13 +115,13 @@
     },
     {
       "relpath": "src/make_figures_v4.py",
-      "bytes": 28578,
-      "sha256": "266ef1cda4e03a99765059bcf841299ab01c918ffd02c7245754b026672b3396"
+      "bytes": 28575,
+      "sha256": "91472b2b18e51d711de0833b81c16d403b09d6ea2a8a5f16d89f09d6468b4e2f"
     },
     {
       "relpath": "src/run_track2_zero_python.py",
-      "bytes": 7156,
-      "sha256": "2cc1b13aa13982e6ef3dbc9ab2fdb27892b42837b504267e5cec0650f7c6481d"
+      "bytes": 7482,
+      "sha256": "100368e7cdb0fd6c51170ea48e76051dd1812759f23f5e49700443efd897dc48"
     },
     {
       "relpath": "src/stage1_bcir_vs_jax_train.py",

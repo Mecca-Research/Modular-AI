@@ -31,17 +31,21 @@ WORK = Path(__file__).resolve().parent.parent
 BUILD = WORK / "build"
 DEPS = WORK / "deps"
 RES = WORK / "results"
-CKPT_L1 = WORK / "checkpoints" / "l1"
+_LOCAL_CKPT_L1 = WORK / "checkpoints" / "l1"
+_ARCHIVED_CKPT_L1 = WORK.parent / "checkpoints-2027-01" / "haswell-v4-2027-01-01" / "l1"
+CKPT_L1 = _LOCAL_CKPT_L1 if _LOCAL_CKPT_L1.exists() else _ARCHIVED_CKPT_L1
 
-UC8B_FEATS = Path(
+_DEFAULT_UC8B = Path(
     "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
     "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/avx2_mixer_vs_pytorch_work/data/"
     "bpe4096_uc8b_f156.npy"
 )
-DEV_BIN = Path(
+_DEFAULT_DEV_BIN = Path(
     "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
     "5124d9cd-2278-46fe-b98a-b6c13dc72259/scratch/kv_study_work/data/corpus/dev.bin"
 )
+UC8B_FEATS = Path(os.environ.get("BCIR_UC8B_FEATS", str(_DEFAULT_UC8B)))
+DEV_BIN = Path(os.environ.get("BCIR_DEV_BIN", str(_DEFAULT_DEV_BIN)))
 
 
 def run_bin(cmd: list[str], extra_env: dict[str, str] | None = None):

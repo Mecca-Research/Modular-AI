@@ -66,74 +66,80 @@ struct GgmlB0Model {
     ggml_tensor *lm_head = nullptr;
     std::vector<LayerW> layers;
     size_t kv_bytes = 0;
+    size_t max_scratch_used = 0;
 
     void init(const char *weights_bin, bool f16) {
         use_f16 = f16;
-        FILE *fp = fopen(weights_bin, "rb");
-        if (!fp) { perror("fopen weights"); abort(); }
-        fseek(fp, 0, SEEK_END);
-        size_t n_floats = (size_t)ftell(fp) / sizeof(float);
-        fseek(fp, 0, SEEK_SET);
-        std::vector<float> raw(n_floats);
-        if (fread(raw.data(), sizeof(float), n_floats, fp) != n_floats) { perror("fread"); abort(); }
-        fclose(fp);
-
         ggml_type wt = f16 ? GGML_TYPE_F16 : GGML_TYPE_F32;
-        size_t w_mem = n_floats * sizeof(float) + 16 * 1024 * 1024;
-        ggml_init_params wp = { w_mem, nullptr, false };
-        ctx_w = ggml_init(wp);
+        size_t w_elem_sz = f16 ? 2u : 4u;
+        {
+            FILE *fp = fopen(weights_bin, "rb");
+            if (!fp) { perror("fopen weights"); abort(); }
+            fseek(fp, 0, SEEK_END);
+            size_t n_floats = (size_t)ftell(fp) / sizeof(float);
+            fseek(fp, 0, SEEK_SET);
+            std::vector<float> raw(n_floats);
+            if (fread(raw.data(), sizeof(float), n_floats, fp) != n_floats) { perror("fread"); abort(); }
+            fclose(fp);
 
-        size_t kv_elem_sz = f16 ? 2 : 4;
-        kv_bytes = (size_t)cfg.L * 2u * (size_t)cfg.HKV * (size_t)cfg.max_ctx * (size_t)cfg.dh * kv_elem_sz;
-        ggml_init_params kvp = { kv_bytes + 4 * 1024 * 1024, nullptr, false };
-        ctx_kv = ggml_init(kvp);
+            size_t w_mem = n_floats * w_elem_sz + 1u * 1024u * 1024u;
+            ggml_init_params wp = { w_mem, nullptr, false };
+            ctx_w = ggml_init(wp);
 
-        size_t cur = 0;
-        auto load_1d = [&](int n) -> ggml_tensor * {
-            ggml_tensor *t = ggml_new_tensor_1d(ctx_w, GGML_TYPE_F32, n);
-            memcpy(t->data, raw.data() + cur, (size_t)n * sizeof(float));
-            cur += (size_t)n;
-            return t;
-        };
-        /* BCIR row-major [rows, cols] -> ggml ne0=cols, ne1=rows! */
-        auto load_2d = [&](int rows, int cols, ggml_type ttype) -> ggml_tensor * {
-            ggml_tensor *t = ggml_new_tensor_2d(ctx_w, ttype, cols, rows);
-            size_t n = (size_t)rows * (size_t)cols;
-            if (ttype == GGML_TYPE_F32) {
-                memcpy(t->data, raw.data() + cur, n * sizeof(float));
-            } else {
-                ggml_fp32_to_fp16_row(raw.data() + cur, (ggml_fp16_t *)t->data, (int64_t)n);
+            size_t cur = 0;
+            auto load_1d = [&](int n) -> ggml_tensor * {
+                ggml_tensor *t = ggml_new_tensor_1d(ctx_w, GGML_TYPE_F32, n);
+                memcpy(t->data, raw.data() + cur, (size_t)n * sizeof(float));
+                cur += (size_t)n;
+                return t;
+            };
+            /* BCIR row-major [rows, cols] -> ggml ne0=cols, ne1=rows! */
+            auto load_2d = [&](int rows, int cols, ggml_type ttype) -> ggml_tensor * {
+                ggml_tensor *t = ggml_new_tensor_2d(ctx_w, ttype, cols, rows);
+                size_t n = (size_t)rows * (size_t)cols;
+                if (ttype == GGML_TYPE_F32) {
+                    memcpy(t->data, raw.data() + cur, n * sizeof(float));
+                } else {
+                    ggml_fp32_to_fp16_row(raw.data() + cur, (ggml_fp16_t *)t->data, (int64_t)n);
+                }
+                cur += n;
+                return t;
+            };
+
+            /* Keep embed F32 for ggml_get_rows, or F16 (ggml_get_rows supports F16 directly!) */
+            embed = load_2d(cfg.V, cfg.D, wt);
+            layers.resize(cfg.L);
+            for (int l = 0; l < cfg.L; ++l) {
+                auto &ly = layers[l];
+                ly.norm1 = load_1d(cfg.D);
+                ly.wq    = load_2d(cfg.H * cfg.dh, cfg.D, wt);
+                ly.wk    = load_2d(cfg.HKV * cfg.dh, cfg.D, wt);
+                ly.wv    = load_2d(cfg.HKV * cfg.dh, cfg.D, wt);
+                ly.wo    = load_2d(cfg.D, cfg.D, wt);
+                ly.norm2 = load_1d(cfg.D);
+                ly.wgate = load_2d(cfg.FF, cfg.D, wt);
+                ly.wup   = load_2d(cfg.FF, cfg.D, wt);
+                ly.wdown = load_2d(cfg.D, cfg.FF, wt);
             }
-            cur += n;
-            return t;
-        };
+            final_norm = load_1d(cfg.D);
+            lm_head = cfg.tied ? embed : load_2d(cfg.V, cfg.D, wt);
+            if (cur != n_floats) {
+                fprintf(stderr, "ERROR: weight cursor %zu != %zu\n", cur, n_floats);
+                abort();
+            }
+        } /* Release temporary raw FP32 loader buffer before allocating KV cache */
 
-        /* Keep embed F32 for ggml_get_rows, or F16 (ggml_get_rows supports F16 directly!) */
-        embed = load_2d(cfg.V, cfg.D, wt);
-        layers.resize(cfg.L);
+        size_t kv_elem_sz = f16 ? 2u : 4u;
+        kv_bytes = (size_t)cfg.L * 2u * (size_t)cfg.HKV * (size_t)cfg.max_ctx * (size_t)cfg.dh * kv_elem_sz;
+        ggml_init_params kvp = { kv_bytes + 512u * 1024u, nullptr, false };
+        ctx_kv = ggml_init(kvp);
         for (int l = 0; l < cfg.L; ++l) {
             auto &ly = layers[l];
-            ly.norm1 = load_1d(cfg.D);
-            ly.wq    = load_2d(cfg.H * cfg.dh, cfg.D, wt);
-            ly.wk    = load_2d(cfg.HKV * cfg.dh, cfg.D, wt);
-            ly.wv    = load_2d(cfg.HKV * cfg.dh, cfg.D, wt);
-            ly.wo    = load_2d(cfg.D, cfg.D, wt);
-            ly.norm2 = load_1d(cfg.D);
-            ly.wgate = load_2d(cfg.FF, cfg.D, wt);
-            ly.wup   = load_2d(cfg.FF, cfg.D, wt);
-            ly.wdown = load_2d(cfg.D, cfg.FF, wt);
-
             /* Head-major KV cache [dh, max_ctx, HKV] */
             ly.k_cache = ggml_new_tensor_3d(ctx_kv, wt, cfg.dh, cfg.max_ctx, cfg.HKV);
             ly.v_cache = ggml_new_tensor_3d(ctx_kv, wt, cfg.dh, cfg.max_ctx, cfg.HKV);
             memset(ly.k_cache->data, 0, ggml_nbytes(ly.k_cache));
             memset(ly.v_cache->data, 0, ggml_nbytes(ly.v_cache));
-        }
-        final_norm = load_1d(cfg.D);
-        lm_head = cfg.tied ? embed : load_2d(cfg.V, cfg.D, wt);
-        if (cur != n_floats) {
-            fprintf(stderr, "ERROR: weight cursor %zu != %zu\n", cur, n_floats);
-            abort();
         }
     }
 
@@ -151,8 +157,8 @@ struct GgmlB0Model {
 
     /* Run n_tok tokens starting at n_past using ggml_graph_compute_with_ctx */
     void forward(const int32_t *tokens, int n_tok, int n_past, int n_threads,
-                 std::vector<uint8_t> &scratch, float *logits_out) {
-        ggml_init_params gp = { scratch.size(), scratch.data(), false };
+                 void *scratch_buf, size_t scratch_bytes, float *logits_out) {
+        ggml_init_params gp = { scratch_bytes, scratch_buf, false };
         ggml_context *ctx = ggml_init(gp);
         ggml_cgraph *gf = ggml_new_graph_custom(ctx, 2048, false);
 
@@ -235,6 +241,8 @@ struct GgmlB0Model {
         ggml_build_forward_expand(gf, logits);
 
         ggml_graph_compute_with_ctx(ctx, gf, n_threads);
+        size_t used = ggml_used_mem(ctx);
+        if (used > max_scratch_used) max_scratch_used = used;
 
         if (logits_out) {
             /* Copy last token logits */
@@ -261,7 +269,13 @@ int main(int argc, char **argv) {
     m.init(wpath, use_f16);
     double init_ms = now_ms() - t_init0;
 
-    std::vector<uint8_t> scratch(64 * 1024 * 1024);
+    /* Uninitialized 64B-aligned graph arena so unused pages are never prefaulted into RSS */
+    const size_t scratch_cap = 16u * 1024u * 1024u;
+    void *scratch_buf = nullptr;
+    if (posix_memalign(&scratch_buf, 64u, scratch_cap) != 0 || !scratch_buf) {
+        perror("posix_memalign scratch");
+        return 1;
+    }
     std::vector<float> logits(m.cfg.V);
 
     /* Deterministic prompt & decode stream matching BCIR Track 2 */
@@ -274,7 +288,7 @@ int main(int argc, char **argv) {
     if (logits_bin) parity_logits.resize(64u * (size_t)m.cfg.V);
     for (int t = 0; t < 64; ++t) {
         int32_t tk = prompt[t];
-        m.forward(&tk, 1, t, n_threads, scratch, logits.data());
+        m.forward(&tk, 1, t, n_threads, scratch_buf, scratch_cap, logits.data());
         if (logits_bin) memcpy(parity_logits.data() + (size_t)t * (size_t)m.cfg.V, logits.data(), (size_t)m.cfg.V * sizeof(float));
     }
     if (logits_bin) {
@@ -288,7 +302,7 @@ int main(int argc, char **argv) {
     for (int r = 0; r < 7; ++r) {
         m.reset_kv();
         double t0 = now_ms();
-        m.forward(prompt.data(), 64, 0, n_threads, scratch, logits.data());
+        m.forward(prompt.data(), 64, 0, n_threads, scratch_buf, scratch_cap, logits.data());
         ttft_ms_v.push_back(now_ms() - t0);
     }
     std::sort(ttft_ms_v.begin(), ttft_ms_v.end());
@@ -303,7 +317,7 @@ int main(int argc, char **argv) {
     double t_all0 = now_ms();
     for (int pos = 0; pos < 4096; ++pos) {
         double ts0 = now_ms();
-        m.forward(&cur_tok, 1, pos, n_threads, scratch, logits.data());
+        m.forward(&cur_tok, 1, pos, n_threads, scratch_buf, scratch_cap, logits.data());
         double dt = now_ms() - ts0;
         /* Sample windows: 32 steps immediately preceding each checkpoint */
         for (int ci = 0; ci < 5; ++ci) {
@@ -328,9 +342,9 @@ int main(int argc, char **argv) {
     /* 4. 1T vs 2T bit determinism check on prompt=64 */
     std::vector<float> lg_1t(m.cfg.V), lg_2t(m.cfg.V);
     m.reset_kv();
-    m.forward(prompt.data(), 64, 0, 1, scratch, lg_1t.data());
+    m.forward(prompt.data(), 64, 0, 1, scratch_buf, scratch_cap, lg_1t.data());
     m.reset_kv();
-    m.forward(prompt.data(), 64, 0, 2, scratch, lg_2t.data());
+    m.forward(prompt.data(), 64, 0, 2, scratch_buf, scratch_cap, lg_2t.data());
     size_t bit_diffs_1t_2t = 0;
     for (int v = 0; v < m.cfg.V; ++v) {
         uint32_t a, b;
@@ -340,13 +354,15 @@ int main(int argc, char **argv) {
     }
 
     double kv_mib = (double)m.kv_bytes / (1024.0 * 1024.0);
+    double scratch_used_mib = (double)m.max_scratch_used / (1024.0 * 1024.0);
     fprintf(stderr,
             "[ggml v1.2.0 %s %dT] init=%.1fms TTFT64=%.2fms | 4K_mean=%.1f tok/s (%.2fs) | "
-            "at64=%.1f at256=%.1f at1024=%.1f at2048=%.1f at4096=%.1f tok/s | KV=%.2fMiB RSS=%.1fMiB | 1T==2T_diffs=%zu\n",
+            "at64=%.1f at256=%.1f at1024=%.1f at2048=%.1f at4096=%.1f tok/s | "
+            "KV=%.2fMiB scratch=%.2fMiB RSS=%.1fMiB | 1T==2T_diffs=%zu\n",
             use_f16 ? "F16C" : "FP32", n_threads, init_ms, ttft_64_ms, mean_4k_tok_s, total_4k_ms * 1e-3,
             win_toks[0] / (win_ms[0] * 1e-3), win_toks[1] / (win_ms[1] * 1e-3),
             win_toks[2] / (win_ms[2] * 1e-3), win_toks[3] / (win_ms[3] * 1e-3),
-            win_toks[4] / (win_ms[4] * 1e-3), kv_mib, rss, bit_diffs_1t_2t);
+            win_toks[4] / (win_ms[4] * 1e-3), kv_mib, scratch_used_mib, rss, bit_diffs_1t_2t);
 
     FILE *fp = fopen(out_json, "w");
     fprintf(fp,
@@ -362,6 +378,7 @@ int main(int argc, char **argv) {
             "  \"tok_s_at_ctx\": {\"64\": %.2f, \"256\": %.2f, \"1024\": %.2f, \"2048\": %.2f, \"4096\": %.2f},\n"
             "  \"ms_per_tok_at_ctx\": {\"64\": %.4f, \"256\": %.4f, \"1024\": %.4f, \"2048\": %.4f, \"4096\": %.4f},\n"
             "  \"kv_state_4k_mib\": %.3f,\n"
+            "  \"max_scratch_used_mib\": %.3f,\n"
             "  \"peak_rss_mib\": %.2f,\n"
             "  \"bit_diffs_1t_2t_prompt64\": %zu\n"
             "}\n",
@@ -373,7 +390,8 @@ int main(int argc, char **argv) {
             win_ms[0] / win_toks[0], win_ms[1] / win_toks[1],
             win_ms[2] / win_toks[2], win_ms[3] / win_toks[3],
             win_ms[4] / win_toks[4],
-            kv_mib, rss, bit_diffs_1t_2t);
+            kv_mib, scratch_used_mib, rss, bit_diffs_1t_2t);
     fclose(fp);
+    free(scratch_buf);
     return 0;
 }

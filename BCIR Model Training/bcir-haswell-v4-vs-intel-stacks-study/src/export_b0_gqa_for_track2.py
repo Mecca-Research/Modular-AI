@@ -12,7 +12,10 @@ from pathlib import Path
 import numpy as np
 
 WORK = Path(__file__).resolve().parent.parent
-DEFAULT_CKPT = WORK / "checkpoints" / "l1" / "L1_BCIR_v4_B0_GQA_st120_s101.amixckpt"
+_CKPT_NAME = "L1_BCIR_v4_B0_GQA_st120_s101.amixckpt"
+_LOCAL_CKPT = WORK / "checkpoints" / "l1" / _CKPT_NAME
+_ARCHIVED_CKPT = WORK.parent / "checkpoints-2027-01" / "haswell-v4-2027-01-01" / "l1" / _CKPT_NAME
+DEFAULT_CKPT = _LOCAL_CKPT if _LOCAL_CKPT.exists() else _ARCHIVED_CKPT
 OUT_DIR = WORK / "build"
 
 

@@ -185,8 +185,8 @@ With the Haswell-EP v4 hardware microkernel and NDT-MEM memory-hierarchy floor n
 | `KERN_0` | `mm_kblock_pool` / `mm_select_pool` | `2×` K-unrolled disp8-biased (`ap+128`, `bp+128`) LSD-resident `6×16` microkernel (`45` uops) + 8-col AVX2 `asm_pack_a_block` |
 | `KERN_8` | `gqa_headmajor_f16c_decode_pool` | Fused memory-source `vcvtph2ps` + Port-5-free magic-bias Estrin `exp2` + zero-weight `V` skip |
 | `KERN_13` | `ce_loss_pool` / `ce_loss_sum_scaled_pool` | In-place safe (`target_val` captured before overwrite), `2×8` interleaved Estrin `exp2`, `(row - mx) * LOG2E` large-offset cancellation (`1.71×–1.84×` vs oneDNN) |
-| `KERN_14` | `mpk_scan_fwd/bwd_pool` | Exact FP64 Tropical `(max,+)` bypass (`gap >= 42.0` -> `< 0.5 ULP` for `S <= 64`) + zero-gain slot skips |
-| `KERN_16` | `flash_gqa_fwd/bwd_pool` | Per-KV-head `K`-slab (`128 KiB`), descending `j0`, 4-corner Tropical `(max,+)` exact `0-bit` pruning (`<= -86.6f`), L2-resident `24 KiB` Q/dO backward slabs, pre-`dO@V^T` zero-`P` skip, atomic telemetry |
+| `KERN_14` | `mpk_scan_fwd/bwd_pool` | Exact FP64 Tropical `(max,+)` `log(za)` bypass (`gap >= 42.0`) with full posterior-tail preservation down to FP64 underflow (`-750.0`) + zero-gain slot skips |
+| `KERN_16` | `flash_gqa_fwd/bwd_pool` | Per-KV-head `K`-slab (`128 KiB`), descending `j0`, Higham rounding-certified FP64 4-corner Tropical `(max,+)` exact `0-bit` pruning (`<= -86.6`), L2-resident `24 KiB` Q/dO backward slabs, pre-`dO@V^T` zero-`P` skip, atomic telemetry |
 | `KERN_17` | `q15_topk` | Exact `0-bit` monotonic partial-sum early-exit every 64 elements (`1.56×` vs MKL FP32 at `dim=256`, exact `int64`) |
 | `KERN_18` | `gqa_headmajor_fp32_decode_pool` | Port-5-free magic-bias Estrin `exp2` + zero-weight `V` skip (`12.55×` vs scalar) |
 | `KERN_19` | `q8_gemv_pool` / `q8_swiglu_gemv_pool` | Pre-computed `abs(x_q)` outside row loop + `2×` block unroll + software prefetch (`3.03×` vs FP32 on `4096×256` LMH) |

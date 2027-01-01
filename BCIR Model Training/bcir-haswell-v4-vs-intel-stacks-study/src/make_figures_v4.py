@@ -196,17 +196,17 @@ def make_fig2(t2_v4):
     ax = axes[0]
     ax.axvspan(0, 45.0, color="#E8F8F0", alpha=0.72, zorder=0)
     ax.axvline(45.0, color="#C0392B", linestyle="--", linewidth=1.5, zorder=1)
-    ax.text(47.5, 1650, "45 MiB Shared L3\nCapacity Cliff", color="#C0392B", fontsize=8.0, fontweight="bold", va="top")
+    ax.text(47.2, 1560, "45 MiB Shared L3\nCapacity Cliff", color="#C0392B", fontsize=8.0, fontweight="bold", va="top")
     ax.text(22.5, 95, "100% L3-Resident\nZero-DRAM Decode", color=C_V4, fontsize=7.8, fontweight="bold", ha="center")
 
     pts = [
-        ("ggml 1.2\nFP32",          by4["ggml_v1.2.0_FP32"],                       C_GGML,    "s", (-10, 10)),
-        ("ggml 1.2\nF16C",          by4["ggml_v1.2.0_F16C"],                       "#B8860B", "^", (-14, 12)),
-        ("BCIR v4\nB0 FP32",        by4["bcir_c11_v4_B0_GQA_v4_f32"],              "#4292C6", "s", (10, -6)),
-        ("BCIR v4\nB0 F16C",        by4["bcir_c11_v4_B0_GQA_v4_f16"],              C_V3,      "o", (-46, -24)),
-        ("BCIR v4\nB0 Q8+KV32",     by4["bcir_c11_v4_B0_GQA_v4_q8_kv32"],          C_Q8,      "D", (12, -16)),
-        ("BCIR v4\nB0 Q8+KV16",     by4["bcir_c11_v4_B0_GQA_v4_q8_kv16"],          C_V4,      "P", (-64, -10)),
-        ("BCIR v4\nB0 Q8+Q8KV",     by4["bcir_c11_v4_B0_GQA_v4_q8_kv8"],           C_Q8KV,    "*", (-62, 12)),
+        ("ggml 1.2\nFP32",          by4["ggml_v1.2.0_FP32"],                       C_GGML,    "s", (-6, 10)),
+        ("ggml 1.2\nF16C",          by4["ggml_v1.2.0_F16C"],                       "#B8860B", "^", (-46, -26)),
+        ("BCIR v4\nB0 FP32",        by4["bcir_c11_v4_B0_GQA_v4_f32"],              "#4292C6", "s", (8, 8)),
+        ("BCIR v4\nB0 F16C",        by4["bcir_c11_v4_B0_GQA_v4_f16"],              C_V3,      "o", (-54, -22)),
+        ("BCIR v4\nB0 Q8+KV32",     by4["bcir_c11_v4_B0_GQA_v4_q8_kv32"],          C_Q8,      "D", (10, -10)),
+        ("BCIR v4\nB0 Q8+KV16",     by4["bcir_c11_v4_B0_GQA_v4_q8_kv16"],          C_V4,      "P", (-66, -12)),
+        ("BCIR v4\nB0 Q8+Q8KV",     by4["bcir_c11_v4_B0_GQA_v4_q8_kv8"],           C_Q8KV,    "*", (-66, 12)),
         ("BCIR v4\nWG11 Q8+Q8KV",   by4["bcir_c11_v4_WG11_gNorm_t1_v4_q8_kv8"],    "#238B45", "h", (10, -6)),
         ("BCIR v4\nMWMG Q8+Q8KV",   by4["bcir_c11_v4_MWMG_Hybrid_v4_q8_kv8"],      C_Q8KV,    "*", (10, -10)),
         ("BCIR v4\nTriad Q8+Q8KV",  by4["bcir_c11_v4_Triad_GW_UniSLM_v4_q8_kv8"],  "#1B9E77", "^", (10, 6)),
@@ -220,7 +220,7 @@ def make_fig2(t2_v4):
                     bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.72))
     ax.set_xlabel("True Single-Model Serving Peak RSS (MiB, lower is better)")
     ax.set_ylabel("4K Mean Autoregressive Decode (tok/s)")
-    ax.set_xlim(0, 138)
+    ax.set_xlim(0, 78)
     ax.set_ylim(0, max_y * 1.18)
     ax.set_title("A. Crossing the 45 MiB Shared L3 Cliff (RSS vs. tok/s)")
 
