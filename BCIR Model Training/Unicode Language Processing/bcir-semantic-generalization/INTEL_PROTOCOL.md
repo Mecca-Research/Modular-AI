@@ -41,3 +41,14 @@ model setup. Check the actual thread affinities, every loss and gradient
 norm, and a digest of all final parameter bytes. Report the ratio of
 total times and the pairwise wins. No topology or speed guarantee for
 another VM. The archived schedule and runtime defaults stay unchanged.
+
+## Full-schedule confirmation after observing the placement probe
+
+The 0+2 placement won all 12 short pairs. Before using those rates as a
+guide, re-run the identical four native L1 schedules, from initialization,
+in the same order. Clone only the prepared inputs and compiled binary.
+Restrict the process mask to 0 and 2 before the engine creates its worker.
+Use the same parameter search, data and evaluation, then reload all files.
+Record a placement benefit only with unchanged weights and scores. No
+further affinity selection on the full jobs. One later run per model has
+a time-order confound, so keep the interleaved short controls in view.
