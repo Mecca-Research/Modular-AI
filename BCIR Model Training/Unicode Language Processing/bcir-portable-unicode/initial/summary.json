@@ -1,0 +1,1110 @@
+{
+  "forward": {
+    "all": {
+      "first_call": {
+        "abstained": 0,
+        "correct": 376,
+        "first": 188,
+        "n": 376,
+        "paired_median_speedup": 2.2369,
+        "portable": {
+          "lookup_p50_ms": 4.27326,
+          "p50_ms": 10.540315,
+          "p95_ms": 13.324477,
+          "p99_ms": 16.046549,
+          "reader_p50_ms": 0.466694,
+          "release_p50_ms": 5.72258,
+          "requests_s": 92.38
+        },
+        "proposed": 376,
+        "recalled": 376,
+        "reference": {
+          "lookup_p50_ms": 11.298378,
+          "p50_ms": 25.348464,
+          "p95_ms": 30.664226,
+          "p99_ms": 35.883279,
+          "reader_p50_ms": 0.474601,
+          "release_p50_ms": 13.104986,
+          "requests_s": 40.64
+        },
+        "throughput_ratio": 2.2731
+      },
+      "modes": {
+        "dense": {
+          "abstained": 0,
+          "correct": 1504,
+          "first": 0,
+          "n": 1504,
+          "paired_median_speedup": 2.5104,
+          "portable": {
+            "lookup_p50_ms": 3.32372,
+            "p50_ms": 9.361316,
+            "p95_ms": 10.995487,
+            "p99_ms": 13.100746,
+            "reader_p50_ms": 0.399155,
+            "release_p50_ms": 5.528338,
+            "requests_s": 104.87
+          },
+          "proposed": 1488,
+          "recalled": 1504,
+          "reference": {
+            "lookup_p50_ms": 11.432862,
+            "p50_ms": 25.842368,
+            "p95_ms": 30.126525,
+            "p99_ms": 34.34399,
+            "reader_p50_ms": 0.397047,
+            "release_p50_ms": 13.513869,
+            "requests_s": 41.5
+          },
+          "throughput_ratio": 2.5272
+        },
+        "hybrid": {
+          "abstained": 0,
+          "correct": 1504,
+          "first": 1504,
+          "n": 1504,
+          "paired_median_speedup": 2.2525,
+          "portable": {
+            "lookup_p50_ms": 4.152328,
+            "p50_ms": 11.007867,
+            "p95_ms": 12.840836,
+            "p99_ms": 15.744869,
+            "reader_p50_ms": 0.392569,
+            "release_p50_ms": 6.382438,
+            "requests_s": 89.22
+          },
+          "proposed": 1488,
+          "recalled": 1504,
+          "reference": {
+            "lookup_p50_ms": 12.092483,
+            "p50_ms": 27.22803,
+            "p95_ms": 31.662424,
+            "p99_ms": 36.177259,
+            "reader_p50_ms": 0.392693,
+            "release_p50_ms": 14.288065,
+            "requests_s": 38.89
+          },
+          "throughput_ratio": 2.2943
+        },
+        "lexical": {
+          "abstained": 188,
+          "correct": 1316,
+          "first": 0,
+          "n": 1504,
+          "paired_median_speedup": 2.5671,
+          "portable": {
+            "lookup_p50_ms": 3.0607,
+            "p50_ms": 8.791757,
+            "p95_ms": 10.493137,
+            "p99_ms": 12.551641,
+            "reader_p50_ms": 0.402527,
+            "release_p50_ms": 5.246287,
+            "requests_s": 112.57
+          },
+          "proposed": 1300,
+          "recalled": 1316,
+          "reference": {
+            "lookup_p50_ms": 11.039281,
+            "p50_ms": 23.678956,
+            "p95_ms": 29.472715,
+            "p99_ms": 32.652124,
+            "reader_p50_ms": 0.40602,
+            "release_p50_ms": 11.777467,
+            "requests_s": 43.08
+          },
+          "throughput_ratio": 2.613
+        },
+        "structured": {
+          "abstained": 0,
+          "correct": 1504,
+          "first": 1504,
+          "n": 1504,
+          "paired_median_speedup": 2.5471,
+          "portable": {
+            "lookup_p50_ms": 3.173467,
+            "p50_ms": 9.137382,
+            "p95_ms": 10.734766,
+            "p99_ms": 12.733337,
+            "reader_p50_ms": 0.390346,
+            "release_p50_ms": 5.500465,
+            "requests_s": 107.59
+          },
+          "proposed": 1488,
+          "recalled": 1504,
+          "reference": {
+            "lookup_p50_ms": 11.241936,
+            "p50_ms": 25.54716,
+            "p95_ms": 29.597046,
+            "p99_ms": 32.011319,
+            "reader_p50_ms": 0.393284,
+            "release_p50_ms": 13.489785,
+            "requests_s": 42.07
+          },
+          "throughput_ratio": 2.5573
+        }
+      },
+      "warm": {
+        "abstained": 188,
+        "correct": 5828,
+        "first": 3008,
+        "n": 6016,
+        "paired_median_speedup": 2.4566,
+        "portable": {
+          "lookup_p50_ms": 3.366596,
+          "p50_ms": 9.476026,
+          "p95_ms": 12.004737,
+          "p99_ms": 14.266864,
+          "reader_p50_ms": 0.396134,
+          "release_p50_ms": 5.642273,
+          "requests_s": 102.77
+        },
+        "proposed": 5764,
+        "recalled": 5828,
+        "reference": {
+          "lookup_p50_ms": 11.261395,
+          "p50_ms": 24.916299,
+          "p95_ms": 30.677317,
+          "p99_ms": 34.274195,
+          "reader_p50_ms": 0.397033,
+          "release_p50_ms": 13.058847,
+          "requests_s": 41.33
+        },
+        "throughput_ratio": 2.4869
+      }
+    },
+    "cache_hits": 6016,
+    "common": {
+      "first_call": {
+        "abstained": 0,
+        "correct": 192,
+        "first": 96,
+        "n": 192,
+        "paired_median_speedup": 2.2098,
+        "portable": {
+          "lookup_p50_ms": 4.277065,
+          "p50_ms": 10.400617,
+          "p95_ms": 13.078471,
+          "p99_ms": 17.302753,
+          "reader_p50_ms": 0.451859,
+          "release_p50_ms": 5.548743,
+          "requests_s": 94.3
+        },
+        "proposed": 192,
+        "recalled": 192,
+        "reference": {
+          "lookup_p50_ms": 10.683649,
+          "p50_ms": 23.715709,
+          "p95_ms": 30.759474,
+          "p99_ms": 35.883279,
+          "reader_p50_ms": 0.454332,
+          "release_p50_ms": 13.043821,
+          "requests_s": 41.31
+        },
+        "throughput_ratio": 2.2825
+      },
+      "modes": {
+        "dense": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.526,
+          "portable": {
+            "lookup_p50_ms": 3.295898,
+            "p50_ms": 9.180073,
+            "p95_ms": 10.812004,
+            "p99_ms": 14.884813,
+            "reader_p50_ms": 0.38125,
+            "release_p50_ms": 5.397878,
+            "requests_s": 106.75
+          },
+          "proposed": 768,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.433341,
+            "p50_ms": 25.842368,
+            "p95_ms": 30.393061,
+            "p99_ms": 36.741753,
+            "reader_p50_ms": 0.382039,
+            "release_p50_ms": 13.418904,
+            "requests_s": 41.63
+          },
+          "throughput_ratio": 2.5645
+        },
+        "hybrid": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.2797,
+          "portable": {
+            "lookup_p50_ms": 4.147961,
+            "p50_ms": 10.794329,
+            "p95_ms": 12.527001,
+            "p99_ms": 15.744869,
+            "reader_p50_ms": 0.376948,
+            "release_p50_ms": 6.244801,
+            "requests_s": 90.66
+          },
+          "proposed": 768,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 12.08476,
+            "p50_ms": 27.142284,
+            "p95_ms": 31.532241,
+            "p99_ms": 37.29196,
+            "reader_p50_ms": 0.375252,
+            "release_p50_ms": 14.245087,
+            "requests_s": 39.07
+          },
+          "throughput_ratio": 2.3206
+        },
+        "lexical": {
+          "abstained": 144,
+          "correct": 624,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.5882,
+          "portable": {
+            "lookup_p50_ms": 3.05971,
+            "p50_ms": 8.526174,
+            "p95_ms": 10.341357,
+            "p99_ms": 12.434487,
+            "reader_p50_ms": 0.381832,
+            "release_p50_ms": 5.032379,
+            "requests_s": 115.87
+          },
+          "proposed": 624,
+          "recalled": 624,
+          "reference": {
+            "lookup_p50_ms": 11.095526,
+            "p50_ms": 23.593197,
+            "p95_ms": 29.042903,
+            "p99_ms": 32.713244,
+            "reader_p50_ms": 0.383291,
+            "release_p50_ms": 11.533501,
+            "requests_s": 43.62
+          },
+          "throughput_ratio": 2.6564
+        },
+        "structured": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.578,
+          "portable": {
+            "lookup_p50_ms": 3.202161,
+            "p50_ms": 8.992724,
+            "p95_ms": 10.579791,
+            "p99_ms": 12.648197,
+            "reader_p50_ms": 0.37347,
+            "release_p50_ms": 5.334781,
+            "requests_s": 109.32
+          },
+          "proposed": 768,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.241936,
+            "p50_ms": 25.365283,
+            "p95_ms": 29.241867,
+            "p99_ms": 31.778793,
+            "reader_p50_ms": 0.377981,
+            "release_p50_ms": 13.333579,
+            "requests_s": 42.4
+          },
+          "throughput_ratio": 2.578
+        }
+      },
+      "warm": {
+        "abstained": 144,
+        "correct": 2928,
+        "first": 1536,
+        "n": 3072,
+        "paired_median_speedup": 2.4846,
+        "portable": {
+          "lookup_p50_ms": 3.354551,
+          "p50_ms": 9.27695,
+          "p95_ms": 11.768494,
+          "p99_ms": 14.244752,
+          "reader_p50_ms": 0.378819,
+          "release_p50_ms": 5.504893,
+          "requests_s": 104.78
+        },
+        "proposed": 2928,
+        "recalled": 2928,
+        "reference": {
+          "lookup_p50_ms": 11.280799,
+          "p50_ms": 24.691186,
+          "p95_ms": 30.584361,
+          "p99_ms": 35.280912,
+          "reader_p50_ms": 0.379815,
+          "release_p50_ms": 12.565871,
+          "requests_s": 41.61
+        },
+        "throughput_ratio": 2.518
+      }
+    },
+    "denied": 3760,
+    "depth4_recovered": 150,
+    "own": {
+      "first_call": {
+        "abstained": 0,
+        "correct": 192,
+        "first": 96,
+        "n": 192,
+        "paired_median_speedup": 2.257,
+        "portable": {
+          "lookup_p50_ms": 4.271385,
+          "p50_ms": 10.830586,
+          "p95_ms": 13.39986,
+          "p99_ms": 14.721779,
+          "reader_p50_ms": 0.481456,
+          "release_p50_ms": 5.854125,
+          "requests_s": 90.6
+        },
+        "proposed": 192,
+        "recalled": 192,
+        "reference": {
+          "lookup_p50_ms": 11.322185,
+          "p50_ms": 25.594568,
+          "p95_ms": 30.658017,
+          "p99_ms": 41.271796,
+          "reader_p50_ms": 0.496369,
+          "release_p50_ms": 13.416128,
+          "requests_s": 40.05
+        },
+        "throughput_ratio": 2.2622
+      },
+      "modes": {
+        "dense": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.5052,
+          "portable": {
+            "lookup_p50_ms": 3.371222,
+            "p50_ms": 9.548629,
+            "p95_ms": 11.145919,
+            "p99_ms": 12.848253,
+            "reader_p50_ms": 0.420768,
+            "release_p50_ms": 5.660077,
+            "requests_s": 103.18
+          },
+          "proposed": 752,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.427094,
+            "p50_ms": 25.879102,
+            "p95_ms": 30.045294,
+            "p99_ms": 33.889755,
+            "reader_p50_ms": 0.414635,
+            "release_p50_ms": 13.726754,
+            "requests_s": 41.39
+          },
+          "throughput_ratio": 2.4925
+        },
+        "hybrid": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.2396,
+          "portable": {
+            "lookup_p50_ms": 4.159448,
+            "p50_ms": 11.170049,
+            "p95_ms": 13.028042,
+            "p99_ms": 16.477799,
+            "reader_p50_ms": 0.409073,
+            "release_p50_ms": 6.532914,
+            "requests_s": 87.91
+          },
+          "proposed": 752,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 12.109983,
+            "p50_ms": 27.355486,
+            "p95_ms": 31.716463,
+            "p99_ms": 34.847944,
+            "reader_p50_ms": 0.411923,
+            "release_p50_ms": 14.284838,
+            "requests_s": 38.7
+          },
+          "throughput_ratio": 2.2719
+        },
+        "lexical": {
+          "abstained": 50,
+          "correct": 718,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.5416,
+          "portable": {
+            "lookup_p50_ms": 3.059038,
+            "p50_ms": 8.970029,
+            "p95_ms": 10.66129,
+            "p99_ms": 12.950193,
+            "reader_p50_ms": 0.425262,
+            "release_p50_ms": 5.415307,
+            "requests_s": 109.64
+          },
+          "proposed": 702,
+          "recalled": 718,
+          "reference": {
+            "lookup_p50_ms": 11.017296,
+            "p50_ms": 23.729595,
+            "p95_ms": 29.631467,
+            "p99_ms": 32.392951,
+            "reader_p50_ms": 0.423621,
+            "release_p50_ms": 12.205372,
+            "requests_s": 42.62
+          },
+          "throughput_ratio": 2.5729
+        },
+        "structured": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.5356,
+          "portable": {
+            "lookup_p50_ms": 3.141375,
+            "p50_ms": 9.275194,
+            "p95_ms": 10.874661,
+            "p99_ms": 14.002106,
+            "reader_p50_ms": 0.407612,
+            "release_p50_ms": 5.630149,
+            "requests_s": 106.11
+          },
+          "proposed": 752,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.246793,
+            "p50_ms": 25.971437,
+            "p95_ms": 29.948858,
+            "p99_ms": 32.100452,
+            "reader_p50_ms": 0.413539,
+            "release_p50_ms": 13.700649,
+            "requests_s": 41.76
+          },
+          "throughput_ratio": 2.5411
+        }
+      },
+      "warm": {
+        "abstained": 50,
+        "correct": 3022,
+        "first": 1536,
+        "n": 3072,
+        "paired_median_speedup": 2.4247,
+        "portable": {
+          "lookup_p50_ms": 3.373429,
+          "p50_ms": 9.650377,
+          "p95_ms": 12.178606,
+          "p99_ms": 14.328541,
+          "reader_p50_ms": 0.415748,
+          "release_p50_ms": 5.790732,
+          "requests_s": 100.98
+        },
+        "proposed": 2958,
+        "recalled": 3022,
+        "reference": {
+          "lookup_p50_ms": 11.25869,
+          "p50_ms": 25.368003,
+          "p95_ms": 30.732044,
+          "p99_ms": 34.036823,
+          "reader_p50_ms": 0.416608,
+          "release_p50_ms": 13.54666,
+          "requests_s": 41.06
+        },
+        "throughput_ratio": 2.4592
+      }
+    },
+    "refused": 1728,
+    "signatures": {
+      "batches": "aded6efaaa5d1ecd91e1cda8f32370c5b7bedc27febcc52a06991afebb4b9c39",
+      "bindings": "641235a6f68a1564c82d9d1a74fdbfc4f5d19f2bfe52c91a17296e780a6e0e71",
+      "plan_baseline": "a7fcae3591c6d113ab7e0d352613182a526d6a11fb6f7aaffd5c03cc831e9bc4",
+      "requests": "a31c568199807c7e7722b84778b7f4d08afe241d86734f6f7719f62d48c7a3aa",
+      "tokens": "4b129dc13c875a723c3f90d87084c694af13fee4b45a3f163e025f154c353b91"
+    },
+    "text": {
+      "bytes": 1309116,
+      "n": 2160,
+      "paired_median_speedup": 2.8726,
+      "portable": {
+        "bytes_s": 3261782.73,
+        "p50_ms": 0.140173,
+        "p95_ms": 0.360843,
+        "p99_ms": 0.4537
+      },
+      "reference": {
+        "bytes_s": 1124311.23,
+        "p50_ms": 0.44247,
+        "p95_ms": 1.030766,
+        "p99_ms": 1.385327
+      },
+      "throughput_ratio": 2.9011,
+      "tokens": 700484
+    },
+    "traced_median_bytes": {
+      "portable_peak": 16847479.0,
+      "portable_retained": 39109.5,
+      "reference_peak": 16822917.0,
+      "reference_retained": 13699.0
+    }
+  },
+  "reverse": {
+    "all": {
+      "first_call": {
+        "abstained": 0,
+        "correct": 376,
+        "first": 188,
+        "n": 376,
+        "paired_median_speedup": 2.1972,
+        "portable": {
+          "lookup_p50_ms": 4.185146,
+          "p50_ms": 10.552117,
+          "p95_ms": 13.373193,
+          "p99_ms": 18.042972,
+          "reader_p50_ms": 0.473841,
+          "release_p50_ms": 5.698416,
+          "requests_s": 92.13
+        },
+        "proposed": 376,
+        "recalled": 376,
+        "reference": {
+          "lookup_p50_ms": 11.258274,
+          "p50_ms": 25.829866,
+          "p95_ms": 30.864353,
+          "p99_ms": 33.001034,
+          "reader_p50_ms": 0.473549,
+          "release_p50_ms": 13.421404,
+          "requests_s": 41.07
+        },
+        "throughput_ratio": 2.2432
+      },
+      "modes": {
+        "dense": {
+          "abstained": 0,
+          "correct": 1504,
+          "first": 0,
+          "n": 1504,
+          "paired_median_speedup": 2.4862,
+          "portable": {
+            "lookup_p50_ms": 3.36422,
+            "p50_ms": 9.383888,
+            "p95_ms": 10.947105,
+            "p99_ms": 14.213443,
+            "reader_p50_ms": 0.402225,
+            "release_p50_ms": 5.533436,
+            "requests_s": 104.53
+          },
+          "proposed": 1488,
+          "recalled": 1504,
+          "reference": {
+            "lookup_p50_ms": 11.38605,
+            "p50_ms": 25.812345,
+            "p95_ms": 30.116181,
+            "p99_ms": 35.215301,
+            "reader_p50_ms": 0.40086,
+            "release_p50_ms": 13.610298,
+            "requests_s": 41.44
+          },
+          "throughput_ratio": 2.5226
+        },
+        "hybrid": {
+          "abstained": 0,
+          "correct": 1504,
+          "first": 1504,
+          "n": 1504,
+          "paired_median_speedup": 2.2468,
+          "portable": {
+            "lookup_p50_ms": 4.164169,
+            "p50_ms": 10.993647,
+            "p95_ms": 12.854173,
+            "p99_ms": 17.778347,
+            "reader_p50_ms": 0.398433,
+            "release_p50_ms": 6.391497,
+            "requests_s": 88.42
+          },
+          "proposed": 1488,
+          "recalled": 1504,
+          "reference": {
+            "lookup_p50_ms": 12.097857,
+            "p50_ms": 27.193299,
+            "p95_ms": 31.950675,
+            "p99_ms": 41.837781,
+            "reader_p50_ms": 0.395166,
+            "release_p50_ms": 14.200132,
+            "requests_s": 38.72
+          },
+          "throughput_ratio": 2.2837
+        },
+        "lexical": {
+          "abstained": 188,
+          "correct": 1316,
+          "first": 0,
+          "n": 1504,
+          "paired_median_speedup": 2.5893,
+          "portable": {
+            "lookup_p50_ms": 3.085197,
+            "p50_ms": 8.789808,
+            "p95_ms": 10.546189,
+            "p99_ms": 13.98436,
+            "reader_p50_ms": 0.403936,
+            "release_p50_ms": 5.260901,
+            "requests_s": 112.15
+          },
+          "proposed": 1300,
+          "recalled": 1316,
+          "reference": {
+            "lookup_p50_ms": 11.112376,
+            "p50_ms": 23.627538,
+            "p95_ms": 29.521459,
+            "p99_ms": 38.533016,
+            "reader_p50_ms": 0.407427,
+            "release_p50_ms": 11.913731,
+            "requests_s": 42.73
+          },
+          "throughput_ratio": 2.6245
+        },
+        "structured": {
+          "abstained": 0,
+          "correct": 1504,
+          "first": 1504,
+          "n": 1504,
+          "paired_median_speedup": 2.5002,
+          "portable": {
+            "lookup_p50_ms": 3.178627,
+            "p50_ms": 9.120825,
+            "p95_ms": 10.796279,
+            "p99_ms": 15.035821,
+            "reader_p50_ms": 0.394458,
+            "release_p50_ms": 5.471064,
+            "requests_s": 107.3
+          },
+          "proposed": 1488,
+          "recalled": 1504,
+          "reference": {
+            "lookup_p50_ms": 11.22329,
+            "p50_ms": 25.526563,
+            "p95_ms": 29.705965,
+            "p99_ms": 33.598425,
+            "reader_p50_ms": 0.394661,
+            "release_p50_ms": 13.440108,
+            "requests_s": 42.05
+          },
+          "throughput_ratio": 2.5521
+        }
+      },
+      "warm": {
+        "abstained": 188,
+        "correct": 5828,
+        "first": 3008,
+        "n": 6016,
+        "paired_median_speedup": 2.4532,
+        "portable": {
+          "lookup_p50_ms": 3.379789,
+          "p50_ms": 9.478138,
+          "p95_ms": 12.020323,
+          "p99_ms": 15.533361,
+          "reader_p50_ms": 0.399523,
+          "release_p50_ms": 5.641239,
+          "requests_s": 102.27
+        },
+        "proposed": 5764,
+        "recalled": 5828,
+        "reference": {
+          "lookup_p50_ms": 11.256124,
+          "p50_ms": 25.062063,
+          "p95_ms": 30.800986,
+          "p99_ms": 37.306574,
+          "reader_p50_ms": 0.399005,
+          "release_p50_ms": 13.209338,
+          "requests_s": 41.17
+        },
+        "throughput_ratio": 2.4838
+      }
+    },
+    "cache_hits": 6016,
+    "common": {
+      "first_call": {
+        "abstained": 0,
+        "correct": 192,
+        "first": 96,
+        "n": 192,
+        "paired_median_speedup": 2.2157,
+        "portable": {
+          "lookup_p50_ms": 4.195774,
+          "p50_ms": 10.333668,
+          "p95_ms": 12.814312,
+          "p99_ms": 18.296345,
+          "reader_p50_ms": 0.436547,
+          "release_p50_ms": 5.535788,
+          "requests_s": 94.16
+        },
+        "proposed": 192,
+        "recalled": 192,
+        "reference": {
+          "lookup_p50_ms": 11.111561,
+          "p50_ms": 25.447397,
+          "p95_ms": 29.871116,
+          "p99_ms": 31.537565,
+          "reader_p50_ms": 0.430652,
+          "release_p50_ms": 13.081873,
+          "requests_s": 41.77
+        },
+        "throughput_ratio": 2.2543
+      },
+      "modes": {
+        "dense": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.5264,
+          "portable": {
+            "lookup_p50_ms": 3.37144,
+            "p50_ms": 9.253587,
+            "p95_ms": 10.908287,
+            "p99_ms": 14.97781,
+            "reader_p50_ms": 0.383429,
+            "release_p50_ms": 5.398683,
+            "requests_s": 105.82
+          },
+          "proposed": 768,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.345452,
+            "p50_ms": 25.712285,
+            "p95_ms": 30.214541,
+            "p99_ms": 40.856746,
+            "reader_p50_ms": 0.381947,
+            "release_p50_ms": 13.538839,
+            "requests_s": 41.55
+          },
+          "throughput_ratio": 2.5472
+        },
+        "hybrid": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.2457,
+          "portable": {
+            "lookup_p50_ms": 4.169774,
+            "p50_ms": 10.855029,
+            "p95_ms": 12.944326,
+            "p99_ms": 19.574576,
+            "reader_p50_ms": 0.382303,
+            "release_p50_ms": 6.241626,
+            "requests_s": 88.41
+          },
+          "proposed": 768,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 12.094358,
+            "p50_ms": 27.096961,
+            "p95_ms": 32.031846,
+            "p99_ms": 48.268378,
+            "reader_p50_ms": 0.382287,
+            "release_p50_ms": 14.111575,
+            "requests_s": 38.79
+          },
+          "throughput_ratio": 2.2791
+        },
+        "lexical": {
+          "abstained": 144,
+          "correct": 624,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.6055,
+          "portable": {
+            "lookup_p50_ms": 3.101227,
+            "p50_ms": 8.634726,
+            "p95_ms": 10.413411,
+            "p99_ms": 17.635262,
+            "reader_p50_ms": 0.387617,
+            "release_p50_ms": 5.092529,
+            "requests_s": 114.03
+          },
+          "proposed": 624,
+          "recalled": 624,
+          "reference": {
+            "lookup_p50_ms": 11.122981,
+            "p50_ms": 23.342875,
+            "p95_ms": 29.655612,
+            "p99_ms": 46.860129,
+            "reader_p50_ms": 0.384835,
+            "release_p50_ms": 11.69946,
+            "requests_s": 42.9
+          },
+          "throughput_ratio": 2.658
+        },
+        "structured": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.5277,
+          "portable": {
+            "lookup_p50_ms": 3.173593,
+            "p50_ms": 8.95668,
+            "p95_ms": 10.555517,
+            "p99_ms": 16.111532,
+            "reader_p50_ms": 0.379283,
+            "release_p50_ms": 5.309657,
+            "requests_s": 108.98
+          },
+          "proposed": 768,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.23272,
+            "p50_ms": 25.418375,
+            "p95_ms": 29.980397,
+            "p99_ms": 42.107036,
+            "reader_p50_ms": 0.377615,
+            "release_p50_ms": 13.338126,
+            "requests_s": 42.08
+          },
+          "throughput_ratio": 2.5898
+        }
+      },
+      "warm": {
+        "abstained": 144,
+        "correct": 2928,
+        "first": 1536,
+        "n": 3072,
+        "paired_median_speedup": 2.4701,
+        "portable": {
+          "lookup_p50_ms": 3.386222,
+          "p50_ms": 9.319178,
+          "p95_ms": 11.965719,
+          "p99_ms": 17.387762,
+          "reader_p50_ms": 0.382534,
+          "release_p50_ms": 5.500969,
+          "requests_s": 103.35
+        },
+        "proposed": 2928,
+        "recalled": 2928,
+        "reference": {
+          "lookup_p50_ms": 11.278034,
+          "p50_ms": 24.475085,
+          "p95_ms": 30.836779,
+          "p99_ms": 45.490228,
+          "reader_p50_ms": 0.381628,
+          "release_p50_ms": 12.59286,
+          "requests_s": 41.27
+        },
+        "throughput_ratio": 2.5041
+      }
+    },
+    "denied": 3760,
+    "depth4_recovered": 150,
+    "own": {
+      "first_call": {
+        "abstained": 0,
+        "correct": 192,
+        "first": 96,
+        "n": 192,
+        "paired_median_speedup": 2.1972,
+        "portable": {
+          "lookup_p50_ms": 4.172995,
+          "p50_ms": 10.715987,
+          "p95_ms": 13.714243,
+          "p99_ms": 18.042972,
+          "reader_p50_ms": 0.499365,
+          "release_p50_ms": 5.900067,
+          "requests_s": 90.38
+        },
+        "proposed": 192,
+        "recalled": 192,
+        "reference": {
+          "lookup_p50_ms": 11.451527,
+          "p50_ms": 26.370556,
+          "p95_ms": 31.484326,
+          "p99_ms": 35.208886,
+          "reader_p50_ms": 0.497852,
+          "release_p50_ms": 13.828,
+          "requests_s": 40.43
+        },
+        "throughput_ratio": 2.2356
+      },
+      "modes": {
+        "dense": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.4361,
+          "portable": {
+            "lookup_p50_ms": 3.354179,
+            "p50_ms": 9.502807,
+            "p95_ms": 10.970704,
+            "p99_ms": 13.963267,
+            "reader_p50_ms": 0.419133,
+            "release_p50_ms": 5.641239,
+            "requests_s": 103.38
+          },
+          "proposed": 752,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.409615,
+            "p50_ms": 25.966044,
+            "p95_ms": 30.059692,
+            "p99_ms": 33.973812,
+            "reader_p50_ms": 0.42275,
+            "release_p50_ms": 13.708828,
+            "requests_s": 41.34
+          },
+          "throughput_ratio": 2.5006
+        },
+        "hybrid": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.2543,
+          "portable": {
+            "lookup_p50_ms": 4.156786,
+            "p50_ms": 11.165667,
+            "p95_ms": 12.73396,
+            "p99_ms": 15.738288,
+            "reader_p50_ms": 0.412966,
+            "release_p50_ms": 6.508779,
+            "requests_s": 88.56
+          },
+          "proposed": 752,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 12.163435,
+            "p50_ms": 27.545282,
+            "p95_ms": 31.749331,
+            "p99_ms": 35.49214,
+            "reader_p50_ms": 0.411162,
+            "release_p50_ms": 14.41915,
+            "requests_s": 38.68
+          },
+          "throughput_ratio": 2.2897
+        },
+        "lexical": {
+          "abstained": 50,
+          "correct": 718,
+          "first": 0,
+          "n": 768,
+          "paired_median_speedup": 2.5714,
+          "portable": {
+            "lookup_p50_ms": 3.060559,
+            "p50_ms": 8.944599,
+            "p95_ms": 10.555593,
+            "p99_ms": 12.384166,
+            "reader_p50_ms": 0.424266,
+            "release_p50_ms": 5.406659,
+            "requests_s": 110.42
+          },
+          "proposed": 702,
+          "recalled": 718,
+          "reference": {
+            "lookup_p50_ms": 11.083139,
+            "p50_ms": 23.894972,
+            "p95_ms": 29.435249,
+            "p99_ms": 33.071817,
+            "reader_p50_ms": 0.431519,
+            "release_p50_ms": 12.088335,
+            "requests_s": 42.6
+          },
+          "throughput_ratio": 2.5919
+        },
+        "structured": {
+          "abstained": 0,
+          "correct": 768,
+          "first": 768,
+          "n": 768,
+          "paired_median_speedup": 2.4783,
+          "portable": {
+            "lookup_p50_ms": 3.180784,
+            "p50_ms": 9.30045,
+            "p95_ms": 10.929022,
+            "p99_ms": 12.363265,
+            "reader_p50_ms": 0.411987,
+            "release_p50_ms": 5.634206,
+            "requests_s": 105.75
+          },
+          "proposed": 752,
+          "recalled": 768,
+          "reference": {
+            "lookup_p50_ms": 11.201778,
+            "p50_ms": 25.65667,
+            "p95_ms": 29.610866,
+            "p99_ms": 31.676042,
+            "reader_p50_ms": 0.414849,
+            "release_p50_ms": 13.576606,
+            "requests_s": 42.03
+          },
+          "throughput_ratio": 2.5164
+        }
+      },
+      "warm": {
+        "abstained": 50,
+        "correct": 3022,
+        "first": 1536,
+        "n": 3072,
+        "paired_median_speedup": 2.4336,
+        "portable": {
+          "lookup_p50_ms": 3.375227,
+          "p50_ms": 9.631409,
+          "p95_ms": 12.048283,
+          "p99_ms": 14.213443,
+          "reader_p50_ms": 0.416986,
+          "release_p50_ms": 5.762087,
+          "requests_s": 101.32
+        },
+        "proposed": 2958,
+        "recalled": 3022,
+        "reference": {
+          "lookup_p50_ms": 11.24387,
+          "p50_ms": 25.391601,
+          "p95_ms": 30.764531,
+          "p99_ms": 33.654182,
+          "reader_p50_ms": 0.420358,
+          "release_p50_ms": 13.524423,
+          "requests_s": 41.1
+        },
+        "throughput_ratio": 2.465
+      }
+    },
+    "refused": 1728,
+    "signatures": {
+      "batches": "aded6efaaa5d1ecd91e1cda8f32370c5b7bedc27febcc52a06991afebb4b9c39",
+      "bindings": "641235a6f68a1564c82d9d1a74fdbfc4f5d19f2bfe52c91a17296e780a6e0e71",
+      "plan_baseline": "a7fcae3591c6d113ab7e0d352613182a526d6a11fb6f7aaffd5c03cc831e9bc4",
+      "requests": "a31c568199807c7e7722b84778b7f4d08afe241d86734f6f7719f62d48c7a3aa",
+      "tokens": "4b129dc13c875a723c3f90d87084c694af13fee4b45a3f163e025f154c353b91"
+    },
+    "text": {
+      "bytes": 1309116,
+      "n": 2160,
+      "paired_median_speedup": 2.8525,
+      "portable": {
+        "bytes_s": 3284340.48,
+        "p50_ms": 0.140194,
+        "p95_ms": 0.353224,
+        "p99_ms": 0.448454
+      },
+      "reference": {
+        "bytes_s": 980803.18,
+        "p50_ms": 0.439403,
+        "p95_ms": 1.01376,
+        "p99_ms": 1.249366
+      },
+      "throughput_ratio": 3.3486,
+      "tokens": 700484
+    },
+    "traced_median_bytes": {
+      "portable_peak": 16846939.0,
+      "portable_retained": 38941.0,
+      "reference_peak": 16822782.5,
+      "reference_retained": 13555.0
+    }
+  }
+}
