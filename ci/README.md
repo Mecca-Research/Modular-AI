@@ -36,3 +36,12 @@ checks for changes to a gate. Run the relevant cases when editing that gate.
 For a coordinated update, publish the data first, update BCIR's release
 pin, then point the single `toolkit` checkout in the workflow at the
 tested BCIR commit. Updating the model alone need not change the catalog.
+
+The migration audit compares each original BCIR blob to the imported coding
+tree before later verifier changes. In shallow checkouts, fetch the import
+commit first. From the warehouse root run the following commands.
+
+```sh
+git fetch --no-tags --depth=1 --filter=blob:none origin 294bdc305271679f75a09bd97d31edf1c0bceb35
+python3 warehouse/check.py --migration
+```

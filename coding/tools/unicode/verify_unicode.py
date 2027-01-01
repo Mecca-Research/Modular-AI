@@ -2222,7 +2222,11 @@ def check_collation_pins(directory: Path):
     refuses(fetch.short_members, data, wrong)
     (root / fetch.MANIFEST).write_bytes(json.dumps(pins).encode() + b"\n")
     out = directory / "reproduced"
-    with patch.dict(fetch.ROOTS, collation=root):
+    # The synthetic container has its own digest. Exercise the toolkit's
+    # standalone pin path without changing the official Unicode.org pins.
+    (directory / "pins").mkdir()
+    (directory / "pins/collation.json").write_bytes((root / fetch.MANIFEST).read_bytes())
+    with patch.dict(fetch.ROOTS, collation=root), patch.object(fetch, "TRAINING", directory):
         with patch.object(fetch, "download", side_effect=[data, ValueError("interrupted")]):
             refuses(fetch.reproduce, out, "collation")
             require(not out.exists(), "partial UCA profile")

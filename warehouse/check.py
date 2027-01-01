@@ -34,6 +34,14 @@ def check_moves():
 
 
 def check_import():
+    # Audit what crossed the repository boundary, even after the live
+    # verification scripts evolve. Reading tree identities needs no blobs.
+    imported = "294bdc305271679f75a09bd97d31edf1c0bceb35"
+    entries = {}
+    for item in git("ls-tree", "-r", "-z", imported, "--", "coding").split(b"\0"):
+        if item:
+            meta, name = item.decode().split("\t", 1)
+            entries[name.removeprefix("coding/")] = meta.split()[-1]
     inventory = json.loads((DATA / "import.json").read_bytes())
     files = [
         k for k, (location, _) in inventory["files"].items() if location == "warehouse"
@@ -41,11 +49,7 @@ def check_import():
     for path in files:
         src = ROOT / "coding" / path
         require(src.is_file() and not src.is_symlink(), path)
-        raw = src.read_bytes()
-        oid = hashlib.sha1(
-            f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False
-        ).hexdigest()
-        require(inventory["files"][path][1] == oid, path)
+        require(inventory["files"][path][1] == entries.get(path), path)
     print(f"BCIR corpus imported: {len(files)} files")
 
 
