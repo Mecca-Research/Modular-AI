@@ -1,0 +1,744 @@
+{
+  "ablation": [
+    {
+      "bytes": 14161,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Latn",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 71
+    },
+    {
+      "bytes": 15075,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 72,
+      "profile": "Grek",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 72
+    },
+    {
+      "bytes": 13829,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Cyrl",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 71
+    },
+    {
+      "bytes": 12919,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Armn",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 71
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 70,
+      "profile": "Geor",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 71
+    },
+    {
+      "bytes": 12919,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Hebr",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 71
+    },
+    {
+      "bytes": 16281,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 67,
+      "profile": "Arab",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 67
+    },
+    {
+      "bytes": 13762,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 69,
+      "profile": "Syrc",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 71
+    },
+    {
+      "bytes": 12919,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Thaa",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 71
+    },
+    {
+      "bytes": 12919,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 70,
+      "profile": "Nkoo",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 70
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 69,
+      "profile": "Deva",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 6,
+      "unordered": 70
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Beng",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 71
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Guru",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 6,
+      "unordered": 72
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 70,
+      "headers": 9495,
+      "ordered": 68,
+      "profile": "Gujr",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 70
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 71,
+      "headers": 9495,
+      "ordered": 70,
+      "profile": "Orya",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 71
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 68,
+      "profile": "Taml",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 70
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 70,
+      "profile": "Telu",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 6,
+      "unordered": 70
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 72,
+      "profile": "Knda",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 72
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 69,
+      "profile": "Mlym",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 71
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 71,
+      "profile": "Sinh",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 71
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 70,
+      "profile": "Thai",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 6,
+      "unordered": 72
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 68,
+      "profile": "Laoo",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 70
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 65,
+      "profile": "Tibt",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 5,
+      "unordered": 68
+    },
+    {
+      "bytes": 16343,
+      "changed_costs": 156,
+      "first": 72,
+      "headers": 9495,
+      "ordered": 70,
+      "profile": "Hang",
+      "queries": 72,
+      "rows": 60,
+      "selected": 72,
+      "ties": 4,
+      "unordered": 70
+    }
+  ],
+  "assembly": {
+    "distances": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 8,
+        "vpdpwssd": 8,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [],
+      "frame_references": 0,
+      "instructions": 161,
+      "vzeroupper": [
+        "1492:\tvzeroupper"
+      ]
+    },
+    "gather": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 1,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [],
+      "frame_references": 0,
+      "instructions": 113,
+      "vzeroupper": [
+        "1d8c:\tvzeroupper"
+      ]
+    },
+    "headers": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 8,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 8,
+        "{1to16}": 0
+      },
+      "frame_examples": [],
+      "frame_references": 0,
+      "instructions": 179,
+      "vzeroupper": [
+        "17f0:\tvzeroupper"
+      ]
+    },
+    "project": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 8,
+        "vfmadd": 32,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [],
+      "frame_references": 0,
+      "instructions": 91,
+      "vzeroupper": [
+        "1a2d:\tvzeroupper"
+      ]
+    }
+  },
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "cpu": [
+    2
+  ],
+  "features": [
+    "avx512_bf16",
+    "avx512_bitalg",
+    "avx512_fp16",
+    "avx512_vbmi2",
+    "avx512_vnni",
+    "avx512_vpopcntdq",
+    "avx512bw",
+    "avx512cd",
+    "avx512dq",
+    "avx512f",
+    "avx512ifma",
+    "avx512vbmi",
+    "avx512vl"
+  ],
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-mtune=emeraldrapids",
+    "-mprefer-vector-width=512",
+    "-funroll-loops"
+  ],
+  "layout": {
+    "131072/24": {
+      "131072": {
+        "count": 576000,
+        "median_ns": 7.446059027777777,
+        "ns": [
+          4073991,
+          3924909,
+          4124347,
+          4936994,
+          4176423,
+          4436306,
+          4711476,
+          5110896,
+          4595556,
+          4275328,
+          4288930
+        ]
+      },
+      "131136": {
+        "count": 576000,
+        "median_ns": 3.9604340277777776,
+        "ns": [
+          2224502,
+          2056487,
+          2278136,
+          2512914,
+          2241952,
+          2373406,
+          2165327,
+          2281210,
+          2337486,
+          2683782,
+          2745238
+        ]
+      }
+    },
+    "131072/8": {
+      "131072": {
+        "count": 192000,
+        "median_ns": 3.991848958333333,
+        "ns": [
+          714910,
+          900588,
+          785053,
+          715032,
+          668107,
+          763722,
+          922944,
+          727349,
+          766435,
+          797231,
+          1104455
+        ]
+      },
+      "131136": {
+        "count": 192000,
+        "median_ns": 3.8623072916666668,
+        "ns": [
+          870250,
+          668273,
+          783154,
+          839631,
+          686631,
+          682074,
+          669927,
+          753028,
+          844062,
+          741563,
+          736660
+        ]
+      }
+    },
+    "4096/24": {
+      "4096": {
+        "count": 576000,
+        "median_ns": 4.581246527777778,
+        "ns": [
+          2522454,
+          2548202,
+          2737278,
+          2577996,
+          2813636,
+          3673825,
+          2566143,
+          2765472,
+          2663564,
+          2525419,
+          2638798
+        ]
+      },
+      "4160": {
+        "count": 576000,
+        "median_ns": 1.6142829861111112,
+        "ns": [
+          932401,
+          1003640,
+          913534,
+          873759,
+          861712,
+          898789,
+          932871,
+          991585,
+          929827,
+          947120,
+          887756
+        ]
+      }
+    },
+    "4096/8": {
+      "4096": {
+        "count": 192000,
+        "median_ns": 1.5411510416666667,
+        "ns": [
+          284702,
+          349958,
+          284697,
+          306576,
+          302604,
+          282349,
+          282628,
+          282310,
+          295901,
+          296328,
+          317869
+        ]
+      },
+      "4160": {
+        "count": 192000,
+        "median_ns": 1.48384375,
+        "ns": [
+          284185,
+          284898,
+          337630,
+          282634,
+          342538,
+          282596,
+          297148,
+          282282,
+          285555,
+          295387,
+          282946
+        ]
+      }
+    },
+    "indexed_16MiB": {
+      "0": {
+        "count": 262144,
+        "median_ns": 6.381256103515625,
+        "ns": [
+          1789649,
+          1431724,
+          1500135,
+          1526605,
+          1539039,
+          2131637,
+          1679572,
+          1597051,
+          1835285,
+          1672808,
+          1684806
+        ]
+      },
+      "2": {
+        "count": 262144,
+        "median_ns": 6.758220672607422,
+        "ns": [
+          1771627,
+          1574063,
+          1404396,
+          1832371,
+          1789374,
+          1827448,
+          1802189,
+          1400020,
+          1923998,
+          1659758,
+          1589552
+        ]
+      },
+      "3": {
+        "count": 262144,
+        "median_ns": 6.124488830566406,
+        "ns": [
+          1605498,
+          1605283,
+          1451798,
+          1835854,
+          1527387,
+          1651390,
+          1809241,
+          1463942,
+          2017938,
+          1811249,
+          1488942
+        ]
+      }
+    }
+  },
+  "linux": "6.18.64",
+  "production": {
+    "run_avx2": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [
+        "2ea2:\tvmovdqa YMMWORD PTR [rsp+0x628],ymm0",
+        "2eab:\tvmovdqa YMMWORD PTR [rsp+0x648],ymm0"
+      ],
+      "frame_references": 123,
+      "instructions": 759,
+      "vzeroupper": [
+        "3101:\tvzeroupper",
+        "335f:\tvzeroupper"
+      ]
+    },
+    "run_scalar": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [
+        "256a:\tmovaps XMMWORD PTR [rsp-0x8],xmm0",
+        "256f:\tmovaps XMMWORD PTR [rsp+0x8],xmm0"
+      ],
+      "frame_references": 2,
+      "instructions": 523,
+      "vzeroupper": []
+    },
+    "run_vl": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [
+        "4a3f:\tvmovdqa YMMWORD PTR [rsp-0x38],ymm0",
+        "4a45:\tvmovdqu64 ZMMWORD PTR [rsp-0x18],zmm1"
+      ],
+      "frame_references": 3,
+      "instructions": 769,
+      "vzeroupper": [
+        "4cb5:\tvzeroupper",
+        "4ee5:\tvzeroupper"
+      ]
+    },
+    "run_vnni": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 16,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [
+        "594c:\tvmovdqa YMMWORD PTR [rsp-0x38],ymm0",
+        "5952:\tvmovdqu8 ZMMWORD PTR [rsp-0x18],zmm1"
+      ],
+      "frame_references": 3,
+      "instructions": 606,
+      "vzeroupper": [
+        "5bd0:\tvzeroupper",
+        "5df8:\tvzeroupper"
+      ]
+    },
+    "run_zmm": {
+      "calls": 0,
+      "counts": {
+        "prefetcht0": 0,
+        "vbroadcastss": 0,
+        "vfmadd": 0,
+        "vpcompressb": 0,
+        "vpdpbusd": 0,
+        "vpdpwssd": 0,
+        "vpmaddwd": 0,
+        "vpshufb": 0,
+        "{1to16}": 0
+      },
+      "frame_examples": [
+        "3f29:\tvmovdqa YMMWORD PTR [rsp-0x38],ymm0",
+        "3f2f:\tvmovdqu64 ZMMWORD PTR [rsp-0x18],zmm1"
+      ],
+      "frame_references": 3,
+      "instructions": 579,
+      "vzeroupper": [
+        "41a0:\tvzeroupper",
+        "43d3:\tvzeroupper"
+      ]
+    }
+  },
+  "projection": 8192
+}
