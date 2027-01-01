@@ -18,11 +18,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 WORK = Path(__file__).resolve().parent.parent
-V3_RES = Path(
+_ARCHIVED_V3_RES = WORK.parent / "bcir-haswell-v3-vs-intel-stacks-study" / "results"
+_ARCHIVED_V2_RES = WORK.parent / "bcir-intel-avx2-vs-jax-openvino-ggml-ort-study" / "results"
+_FALLBACK_V3_RES = Path(
     "/home/antigravity/Mecca-Research/Modular-AI/BCIR Model Training/"
     "bcir-haswell-v3-vs-intel-stacks-study/results"
 )
-V2_RES = WORK.parent / "intel_avx2_bench_work" / "results"
+_FALLBACK_V2_RES = WORK.parent / "intel_avx2_bench_work" / "results"
+V3_RES = _ARCHIVED_V3_RES if _ARCHIVED_V3_RES.exists() else _FALLBACK_V3_RES
+V2_RES = _ARCHIVED_V2_RES if _ARCHIVED_V2_RES.exists() else _FALLBACK_V2_RES
 RES = WORK / "results"
 FIGS = WORK / "figures"
 FIGS.mkdir(parents=True, exist_ok=True)

@@ -32,6 +32,7 @@
 #include <time.h>
 #if defined(__linux__)
 #include <sys/mman.h>
+#include <unistd.h>
 #endif
 
 #if defined(__x86_64__) && defined(__linux__)
@@ -86,6 +87,9 @@ static int amix_arena_init_tiered(amix_arena *ar, size_t min_bytes, size_t hot_b
     unsigned char *mem = NULL;
 #if defined(__linux__)
     if (cap >= AMIX_THP_ALIGN) {
+        long ps = sysconf(_SC_PAGESIZE);
+        size_t page_sz = (ps > 0L) ? (size_t)ps : 4096u;
+        cap = align_up(cap, page_sz);
         size_t req = cap + AMIX_THP_ALIGN;
         void *raw = mmap(NULL, req, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
         if (raw == MAP_FAILED) return -1;

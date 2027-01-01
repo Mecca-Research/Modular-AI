@@ -11,12 +11,11 @@ import shutil
 from pathlib import Path
 
 WORK = Path(__file__).resolve().parent.parent
-V3_RES = Path(
-    "/home/antigravity/Mecca-Research/Modular-AI/BCIR Model Training/"
-    "bcir-haswell-v3-vs-intel-stacks-study/results"
-)
-V2_RES = WORK.parent / "intel_avx2_bench_work" / "results"
 MOD_AI = Path("/home/antigravity/Mecca-Research/Modular-AI")
+_ARCHIVED_V3_RES = MOD_AI / "BCIR Model Training" / "bcir-haswell-v3-vs-intel-stacks-study" / "results"
+_ARCHIVED_V2_RES = MOD_AI / "BCIR Model Training" / "bcir-intel-avx2-vs-jax-openvino-ggml-ort-study" / "results"
+V3_RES = _ARCHIVED_V3_RES
+V2_RES = _ARCHIVED_V2_RES if _ARCHIVED_V2_RES.exists() else (WORK.parent / "intel_avx2_bench_work" / "results")
 STUDY_DIR = MOD_AI / "BCIR Model Training" / "bcir-haswell-v4-vs-intel-stacks-study"
 CKPT_DST = MOD_AI / "BCIR Model Training" / "checkpoints-2027-01" / "haswell-v4-2027-01-01"
 
