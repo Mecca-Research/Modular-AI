@@ -1,0 +1,112 @@
+{
+  "author": "f2dfa801f4954943f0e146fda391ba25acc3a8d18bf2bab78de15a9459332971",
+  "baseline": "88bf41dda44f36ab85cd7f38cc73ce1cd1972762837e7ad118df7b2335f4969e",
+  "code": {
+    "PROTOCOL.md": "5ca954a7ca463514bef887066f4799569d27d2504c6f19e5c8472c7b9fb128fc",
+    "audit_splits.py": "0bbaa864a07e3b82c4ab19374a0782bc2bbf352042eda2974299e1ba44d87f3d",
+    "bridge.py": "f686758a229176412854f05cd1e6b7fb87d329ff723c8dddd10b6d5572fcb80d",
+    "decision.py": "eed7dba3a1973c5dc71fde26c6f5f19b9f8d9d7e0c425b28eb1d2d8d80abefab",
+    "experiment.py": "67704a2f76f3d9bc8116d1508038e9740927fa387c120409442b46d14bbc51e8",
+    "ledger.py": "e3a842eb48caf64188ca5f525babbb063c20fa2817d5612721811fcd468faa8b",
+    "memory.py": "75051da66bfd727c1e0dbee724c55a5a5820f29d76135bd374b0f3e7c6f7b3f6",
+    "retrieve.py": "74e84e8037cf003389baaa3d712167cfc5cdac3361ce7be458d7813cb582118a",
+    "study.py": "27f49eb3968454c49845969ca6de088c4217ea3db6bea8802163b72b012d5257",
+    "summarize.py": "d24231a1d482b5531c67cd67e95f6cd38d8e120c987af74047534bbcd5478c90",
+    "train.py": "3cf99b5c43a3a979a3df9adc72a6293f7ed4826e3ca54f6633a6730580faa981"
+  },
+  "inputs": {
+    "dev": "f71bb197d1ad64c2ec5133065db9f731ab56ff5be00990b5fdaf71350ad6cb3d",
+    "test": "75a81dea25d197e030137a45b9118598221a908365b48922cfe8cfdaf1c82518",
+    "train": "b55394ab6120c63f24da0a7106475ab3dcbdcb6908bee03400fc7d991986db32"
+  },
+  "plan": {
+    "accuracy_min": 0.85,
+    "batch": 48,
+    "bootstrap": 719,
+    "clip": 1.0,
+    "cues": [
+      "",
+      "one",
+      "two",
+      "three",
+      "several",
+      "एक",
+      "दो",
+      "तीन",
+      "कई",
+      "한",
+      "두",
+      "세",
+      "여러",
+      "more than",
+      "multiple",
+      "only one",
+      "single",
+      "सिर्फ एक",
+      "एक से अधिक",
+      "한 개뿐",
+      "두 개 이상",
+      "doing",
+      "affected",
+      "करने वाला",
+      "पर हुआ",
+      "행동한",
+      "행동의",
+      "first",
+      "second",
+      "passive-first",
+      "passive-second",
+      "ने",
+      "को",
+      "가",
+      "를"
+    ],
+    "draws": 1000,
+    "families_per_profile": {
+      "dev": 8,
+      "test": 200,
+      "train": 32
+    },
+    "loss_max": 0.02,
+    "lr": 0.05,
+    "recall_min": 0.85,
+    "schedules": [
+      "balanced",
+      "blocked"
+    ],
+    "schema": "bcir.semantic.v1",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "stages": [
+      "vocabulary",
+      "grammar",
+      "binding",
+      "reading"
+    ],
+    "steps": 160,
+    "unsupported_max_exclusive": 0.05,
+    "variants": [
+      "same",
+      "swapped",
+      "negated",
+      "swapped-negated",
+      "absent",
+      "conflict"
+    ],
+    "width": 8
+  },
+  "source": {
+    "BCIR": "585395feff28f993f6e585533ac651f9d526d681",
+    "Modular-AI": "8a341b368b0db4d9d1280126368334c463f008b0"
+  },
+  "toolkit": {
+    "bcir/asn1/admit.py": "3dd45120f0ee3d3d2a3063734fe67bfa033c3d09bd1b7eaf9616dc0243eb6221",
+    "bcir/asn1/generate.py": "e3641130c0d817613d92b89f44fb9eb131af1a199013953626045d3da1137f56",
+    "bcir/asn1/schema.py": "26b9989c62273244ab3ff08de807939dcd79aba350b3f76ab605f2e45e79a2a0",
+    "database/tools/slm/grounding.py": "8005c7dbf86b06ba538ede50fbe36c9db19ba501f243ce716aecd39da8c1f2d3",
+    "database/tools/slm/semantic_reader.py": "c958f17c116b3f537fc8a9029422a3b82994148729600d24e50ef6106fdfa194"
+  }
+}
