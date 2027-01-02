@@ -1,0 +1,137 @@
+{
+  "study": "bcir-haswell-v4-vs-intel-stacks-study",
+  "date": "2027-01-01",
+  "count": 26,
+  "files": [
+    {
+      "relpath": "ARCHITECTURES.md",
+      "bytes": 4120,
+      "sha256": "a86351ef3715a061f213ef36d83a7e92a088ae1a2b48f8ca554b46cf0471affb"
+    },
+    {
+      "relpath": "FULL_MODEL_RUNS.md",
+      "bytes": 13103,
+      "sha256": "963d00174917e727dbd37eddd5977143b3636934d097c31582fa71e4e8f6f30d"
+    },
+    {
+      "relpath": "README.md",
+      "bytes": 7029,
+      "sha256": "324210c197629d55c1fdc5bb616358bbb6b8a1ead71ab9ff417ade2b0e15166e"
+    },
+    {
+      "relpath": "figures/fig1_track3_v4_tropical_roofline.png",
+      "bytes": 390976,
+      "sha256": "ab5041a35d3916438b49ca767ad790bcece8af9e073bfde39a17c084a0759185"
+    },
+    {
+      "relpath": "figures/fig2_track2_v4_q8kv_l3_decode.png",
+      "bytes": 547570,
+      "sha256": "b65153123b9270109b0ad3f214ea7b4dbf91bd00577f0b79bc29301e91ca350f"
+    },
+    {
+      "relpath": "figures/fig3_track1_v4_ndtmem_vs_jax.png",
+      "bytes": 355353,
+      "sha256": "f7c30bfbd6682e734f943f1ab4ab64d03ef854126737d757589f90abb3f343c4"
+    },
+    {
+      "relpath": "figures/fig4_haswell_v4_ablations_pruning.png",
+      "bytes": 377573,
+      "sha256": "25dfba186b09333028c35b5517978789457d79c9ac26b5f1349f80227ac00c82"
+    },
+    {
+      "relpath": "results/stage0_bcir_v4_vs_jax_parity.json",
+      "bytes": 3001,
+      "sha256": "d2fb1e8bfd91b764d4fa8892cca6ddd09723f034c93975ac5b999076d4790db7"
+    },
+    {
+      "relpath": "results/track1a_bcir_v4_vs_jax_speed.json",
+      "bytes": 19279,
+      "sha256": "8f1744b787ce5bf1d2cd26b8f6c03804d41e4a52268660f824ca88acbaa2b3f6"
+    },
+    {
+      "relpath": "results/track1b_l1_bcir_v4.json",
+      "bytes": 6139,
+      "sha256": "b6bde11a9d96e8512ee74bf4fb8fa66b8994b0456b97ed7530a936e4c5829370"
+    },
+    {
+      "relpath": "results/track1c_r0_bcir_v4.json",
+      "bytes": 7207,
+      "sha256": "bf236465e06c66ee9abbf77611af0589949a40555e710c1128ac9b68ab73aa1d"
+    },
+    {
+      "relpath": "results/track2_zero_python_4k_decode_v4.json",
+      "bytes": 21666,
+      "sha256": "328397e359885712ee4da0c071b885fbffc0f4c359d9f616e37bd0c9bbd200ed"
+    },
+    {
+      "relpath": "results/track3_direct_c_kernels_v4.json",
+      "bytes": 15461,
+      "sha256": "f8b8f8e972d8ec3884deb1a56ee29f227e8bbb70c53566abc4313c50c57afcd0"
+    },
+    {
+      "relpath": "src/amix_py.py",
+      "bytes": 19141,
+      "sha256": "4f6003e37d450567f6c59214b9371b591f7fe5fc8039f2f17ca387850b384532"
+    },
+    {
+      "relpath": "src/archive_haswell_v4_to_modular_ai.py",
+      "bytes": 33801,
+      "sha256": "39cfa6476739dba1b00e84c62130271bf228986f68833dd578623f8ddcbf7bdc"
+    },
+    {
+      "relpath": "src/bcir_avx2_mixer_engine.c",
+      "bytes": 141672,
+      "sha256": "e4b10b490cd12e2fd331f6d8435209d52703d5890c48c4c2cd2933024f1939f7"
+    },
+    {
+      "relpath": "src/bcir_avx2_mixer_engine.h",
+      "bytes": 6578,
+      "sha256": "dc4a6984b5d594d669428fe17accc377a170df1b35215b00dcfcc200fa9d573c"
+    },
+    {
+      "relpath": "src/bench_track2_bcir_c.c",
+      "bytes": 13913,
+      "sha256": "bee1ca6eb548b0f0ee201adcc29765f62a45843e2b0727bd066605a5228f7a83"
+    },
+    {
+      "relpath": "src/bench_track2_ggml_cpp.cpp",
+      "bytes": 17182,
+      "sha256": "a9f42a1a1ae9767a3d8cf8ec38bd0e4967f88ec6a93c3985aeb0d3ac5a0b02c0"
+    },
+    {
+      "relpath": "src/bench_track3_kernels_c.cpp",
+      "bytes": 97662,
+      "sha256": "c91f313ff6a9bcf1af9f85271fc84d3b1b3f20431dc844428c2d0cdef3f42e1c"
+    },
+    {
+      "relpath": "src/export_b0_gqa_for_track2.py",
+      "bytes": 3254,
+      "sha256": "9d8a9a7661876c33cccadfa0542471e1809d38b7c2ee954fa2271740aadb49ff"
+    },
+    {
+      "relpath": "src/jax_adv_mixer.py",
+      "bytes": 22075,
+      "sha256": "1c35904a34c343409b521aeb2a6d7043ee074ee48c2da212e874206a6ff93571"
+    },
+    {
+      "relpath": "src/make_figures_v4.py",
+      "bytes": 28575,
+      "sha256": "91472b2b18e51d711de0833b81c16d403b09d6ea2a8a5f16d89f09d6468b4e2f"
+    },
+    {
+      "relpath": "src/run_track2_zero_python.py",
+      "bytes": 7211,
+      "sha256": "93cf78df00056c33809ef7070a9619293345391fee9913585e8364950ceb208a"
+    },
+    {
+      "relpath": "src/stage1_bcir_vs_jax_train.py",
+      "bytes": 35134,
+      "sha256": "3a88ecf3a2fe6cd27d04d8bc90edac76e1f68c03d8fc38de1f93ab55565614fe"
+    },
+    {
+      "relpath": "src/unicode_vocab_features.py",
+      "bytes": 8979,
+      "sha256": "ee044772c6f2da6f4a56e5fd9841e64dc37ab83970b09070181c6c3d6e6fc812"
+    }
+  ]
+}
