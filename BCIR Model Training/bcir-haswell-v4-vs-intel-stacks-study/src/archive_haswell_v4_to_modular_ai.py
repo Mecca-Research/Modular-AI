@@ -382,26 +382,31 @@ def main():
     for sub in ("l1", "r0"):
         (CKPT_DST / sub).mkdir(parents=True, exist_ok=True)
 
+    def copy_if_different(src: Path, dst: Path) -> None:
+        if src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
+
     for f in SRC_FILES:
-        shutil.copy2(WORK / "src" / f, STUDY_DIR / "src" / f)
+        copy_if_different(WORK / "src" / f, STUDY_DIR / "src" / f)
     for f in RES_FILES:
-        shutil.copy2(WORK / "results" / f, STUDY_DIR / "results" / f)
+        copy_if_different(WORK / "results" / f, STUDY_DIR / "results" / f)
     for f in FIG_FILES:
-        shutil.copy2(WORK / "figures" / f, STUDY_DIR / "figures" / f)
+        copy_if_different(WORK / "figures" / f, STUDY_DIR / "figures" / f)
 
     readme, archs_md, full_runs = build_docs(s0, t1a, t1b, t1c, t2, t3, t1a_v3, t1b_v2, t1c_v2, t3_v3)
     (STUDY_DIR / "README.md").write_text(readme)
     (STUDY_DIR / "ARCHITECTURES.md").write_text(archs_md)
     (STUDY_DIR / "FULL_MODEL_RUNS.md").write_text(full_runs)
 
-    # Copy all 8 v4 checkpoints
+    # Copy all 8 v4 checkpoints (or index in-place when run from committed checkout)
     ck_entries = []
     for sub in ("l1", "r0"):
-        src_dir = WORK / "checkpoints" / sub
+        local_src = WORK / "checkpoints" / sub
+        src_dir = local_src if local_src.exists() else (CKPT_DST / sub)
         if src_dir.exists():
             for ck in sorted(src_dir.glob("*.amixckpt")):
                 dst = CKPT_DST / sub / ck.name
-                shutil.copy2(ck, dst)
+                copy_if_different(ck, dst)
                 ck_entries.append({
                     "relpath": f"{sub}/{ck.name}",
                     "bytes": dst.stat().st_size,
