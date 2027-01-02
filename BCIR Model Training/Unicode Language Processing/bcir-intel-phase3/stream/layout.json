@@ -1,0 +1,7052 @@
+{
+  "cases": [
+    {
+      "development": [
+        [
+          46,
+          41,
+          8408
+        ],
+        [
+          37,
+          42,
+          4390
+        ],
+        [
+          34,
+          37,
+          2386
+        ],
+        [
+          36,
+          36,
+          2114
+        ],
+        [
+          35,
+          36,
+          1800
+        ],
+        [
+          35,
+          37,
+          1595
+        ],
+        [
+          32,
+          37,
+          1757
+        ],
+        [
+          33,
+          35,
+          1761
+        ],
+        [
+          32,
+          37,
+          2054
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 4546,
+            "priced": 11957,
+            "token": 2775
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3782,
+            "priced": 6870,
+            "token": 2181
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 3344,
+            "priced": 4685,
+            "token": 1847
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 3977,
+            "priced": 4905,
+            "token": 3216
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 3723,
+            "priced": 4866,
+            "token": 3084
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2931,
+            "priced": 3115,
+            "token": 1547
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3000,
+            "priced": 3175,
+            "token": 1830
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3111,
+            "priced": 4764,
+            "token": 1850
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 3586,
+            "priced": 7390,
+            "token": 2800
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2716,
+            "priced": 2541,
+            "token": 1458
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 20330,
+            "priced": 5126,
+            "token": 1853
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2948,
+            "priced": 3022,
+            "token": 1701
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3148,
+            "priced": 3332,
+            "token": 1951
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 3417,
+            "priced": 4200,
+            "token": 2810
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 3009,
+            "priced": 3045,
+            "token": 1512
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3294,
+            "priced": 3721,
+            "token": 1863
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 3760,
+            "priced": 4455,
+            "token": 2904
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2720,
+            "priced": 2965,
+            "token": 1544
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3071,
+            "priced": 3137,
+            "token": 1787
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2797,
+            "priced": 2816,
+            "token": 1578
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fc35949caca9d13c50c780f7ad43e1758c89252e21f287020f69dd7d8f76d818",
+      "isa": "avx512z",
+      "minimum": null,
+      "phase2": "head-major",
+      "repeats": 128,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 64
+      },
+      "sum": 99
+    },
+    {
+      "development": [
+        [
+          2820,
+          1809,
+          30010
+        ],
+        [
+          2802,
+          1864,
+          64450
+        ],
+        [
+          2644,
+          1792,
+          19168
+        ],
+        [
+          2998,
+          8689,
+          39745
+        ],
+        [
+          2948,
+          1807,
+          24997
+        ],
+        [
+          2698,
+          1757,
+          17731
+        ],
+        [
+          2674,
+          1795,
+          18622
+        ],
+        [
+          2647,
+          1795,
+          17076
+        ],
+        [
+          2624,
+          1784,
+          18533
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 28754,
+            "priced": 18985,
+            "token": 11527
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 41977,
+            "priced": 37939,
+            "token": 35344
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 18628,
+            "priced": 5032,
+            "token": 3456
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 133734,
+            "priced": 108805,
+            "token": 152542
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 109180,
+            "priced": 112888,
+            "token": 135299
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19132,
+            "priced": 5417,
+            "token": 3453
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 40991,
+            "priced": 36407,
+            "token": 34843
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 23369,
+            "priced": 11187,
+            "token": 9836
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 127450,
+            "priced": 110859,
+            "token": 135084
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19252,
+            "priced": 5969,
+            "token": 3727
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 39272,
+            "priced": 71419,
+            "token": 34100
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 35167,
+            "priced": 12481,
+            "token": 10419
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 39978,
+            "priced": 35642,
+            "token": 34331
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 105985,
+            "priced": 107727,
+            "token": 131337
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 18713,
+            "priced": 4953,
+            "token": 3598
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 22787,
+            "priced": 11041,
+            "token": 9904
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 129489,
+            "priced": 109241,
+            "token": 132830
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19953,
+            "priced": 5347,
+            "token": 3798
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 39935,
+            "priced": 35784,
+            "token": 34108
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 23028,
+            "priced": 10904,
+            "token": 9651
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fd75bc49053599a02001588e4630b8be5c1dd38f47f349836e62a4df8f07fe7f",
+      "isa": "avx512z",
+      "minimum": 23,
+      "phase2": "head-major",
+      "repeats": 4,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 2048
+      },
+      "sum": 3160
+    },
+    {
+      "development": [
+        [
+          93250,
+          39938,
+          446960
+        ],
+        [
+          87298,
+          38677,
+          464914
+        ],
+        [
+          86648,
+          36227,
+          169309
+        ],
+        [
+          88984,
+          34637,
+          168203
+        ],
+        [
+          91170,
+          35040,
+          287155
+        ],
+        [
+          86551,
+          34993,
+          141318
+        ],
+        [
+          135031,
+          38123,
+          176236
+        ],
+        [
+          86615,
+          37073,
+          140296
+        ],
+        [
+          137405,
+          35768,
+          135750
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 214930,
+            "priced": 216311,
+            "token": 649623
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 344410,
+            "priced": 384952,
+            "token": 1335946
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 208586,
+            "priced": 92746,
+            "token": 81283
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 1082228,
+            "priced": 1153661,
+            "token": 5258466
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 989316,
+            "priced": 995266,
+            "token": 5461341
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 159653,
+            "priced": 94181,
+            "token": 81068
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 528735,
+            "priced": 371619,
+            "token": 1386463
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 186592,
+            "priced": 206293,
+            "token": 316947
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 994155,
+            "priced": 968704,
+            "token": 5578701
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 154344,
+            "priced": 93669,
+            "token": 89022
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 384824,
+            "priced": 371941,
+            "token": 1316017
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 196724,
+            "priced": 198802,
+            "token": 322886
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 346973,
+            "priced": 382398,
+            "token": 1494121
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 1024370,
+            "priced": 997029,
+            "token": 5149014
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 156113,
+            "priced": 122800,
+            "token": 96109
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 273369,
+            "priced": 199406,
+            "token": 350127
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 981678,
+            "priced": 1059715,
+            "token": 4996270
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 439082,
+            "priced": 91703,
+            "token": 113270
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 369227,
+            "priced": 410423,
+            "token": 1409128
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 196244,
+            "priced": 285294,
+            "token": 366802
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "903ab553c9de89f2758c3eba4b5d631892119392d58065ae34b112d88cbb51b7",
+      "isa": "avx512z",
+      "minimum": 4,
+      "phase2": null,
+      "repeats": 1,
+      "shape": {
+        "chunk": 128,
+        "heads": 4,
+        "tokens": 8192
+      },
+      "sum": 24864
+    },
+    {
+      "development": [
+        [
+          217607,
+          67475,
+          462588
+        ],
+        [
+          194221,
+          113383,
+          859052
+        ],
+        [
+          194211,
+          73625,
+          440519
+        ],
+        [
+          227614,
+          70039,
+          440974
+        ],
+        [
+          196546,
+          68355,
+          599853
+        ],
+        [
+          230457,
+          69502,
+          441164
+        ],
+        [
+          229776,
+          71819,
+          484058
+        ],
+        [
+          222382,
+          72202,
+          436211
+        ],
+        [
+          188469,
+          70424,
+          438076
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 681625,
+            "priced": 671946,
+            "token": 766275
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1321214,
+            "priced": 1155108,
+            "token": 3146061
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 547415,
+            "priced": 200606,
+            "token": 189552
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3027535,
+            "priced": 3070543,
+            "token": 12263952
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3131330,
+            "priced": 3029887,
+            "token": 12469358
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 555404,
+            "priced": 198022,
+            "token": 209473
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1178808,
+            "priced": 1761566,
+            "token": 3280941
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 637033,
+            "priced": 689854,
+            "token": 791252
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3042676,
+            "priced": 3041632,
+            "token": 12195047
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 512669,
+            "priced": 223961,
+            "token": 192259
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1107363,
+            "priced": 1286857,
+            "token": 2971348
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 691123,
+            "priced": 647760,
+            "token": 863899
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1186480,
+            "priced": 1146232,
+            "token": 3240157
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3145285,
+            "priced": 3097409,
+            "token": 12149219
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 552349,
+            "priced": 196075,
+            "token": 184526
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 627146,
+            "priced": 676422,
+            "token": 748250
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3035049,
+            "priced": 3561227,
+            "token": 12951150
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 566119,
+            "priced": 204935,
+            "token": 268389
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1160913,
+            "priced": 1240687,
+            "token": 3003163
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 647214,
+            "priced": 691558,
+            "token": 791696
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "4723886b65f5cc8275e8b5e21dcf65b529b609f41062075c958ea4b66132c7fc",
+      "isa": "avx512z",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 32768
+      },
+      "sum": 50560
+    },
+    {
+      "development": [
+        [
+          857531,
+          266861,
+          2870854
+        ],
+        [
+          910251,
+          299612,
+          4615308
+        ],
+        [
+          798823,
+          278889,
+          1984156
+        ],
+        [
+          812112,
+          303085,
+          2531075
+        ],
+        [
+          8993331,
+          729610,
+          3363646
+        ],
+        [
+          786712,
+          472350,
+          7156593
+        ],
+        [
+          739146,
+          301144,
+          2128527
+        ],
+        [
+          787526,
+          286704,
+          2065187
+        ],
+        [
+          812573,
+          320440,
+          1811552
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3062431,
+            "priced": 3241247,
+            "token": 3059076
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6391135,
+            "priced": 6482241,
+            "token": 12823355
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2172847,
+            "priced": 1052359,
+            "token": 789111
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20327719,
+            "priced": 19874688,
+            "token": 50478331
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20232429,
+            "priced": 20414945,
+            "token": 50362808
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2962836,
+            "priced": 821992,
+            "token": 735464
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6568281,
+            "priced": 6802574,
+            "token": 12212845
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2962218,
+            "priced": 3326783,
+            "token": 3132549
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 19630733,
+            "priced": 20354947,
+            "token": 49314811
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2389353,
+            "priced": 874675,
+            "token": 1019680
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6510652,
+            "priced": 6529906,
+            "token": 13008783
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3081121,
+            "priced": 3023989,
+            "token": 3147210
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6412090,
+            "priced": 6412539,
+            "token": 12333326
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 22010160,
+            "priced": 21452854,
+            "token": 50065238
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2237445,
+            "priced": 753462,
+            "token": 761963
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3059824,
+            "priced": 3112295,
+            "token": 3478691
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20639319,
+            "priced": 20413065,
+            "token": 49808158
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2612138,
+            "priced": 886371,
+            "token": 805953
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6415638,
+            "priced": 6784606,
+            "token": 12193281
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2990840,
+            "priced": 3247603,
+            "token": 3034145
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "c67d8ada6025812801866bfb80ddf2f16e41d4b1e448760d1bb7c8d9092209d1",
+      "isa": "avx512z",
+      "minimum": 6,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 131072
+      },
+      "sum": 202240
+    },
+    {
+      "development": [
+        [
+          68,
+          40,
+          3824
+        ],
+        [
+          76,
+          40,
+          3242
+        ],
+        [
+          76,
+          41,
+          1962
+        ],
+        [
+          78,
+          39,
+          1765
+        ],
+        [
+          76,
+          38,
+          1994
+        ],
+        [
+          77,
+          39,
+          1775
+        ],
+        [
+          77,
+          41,
+          2127
+        ],
+        [
+          76,
+          39,
+          1880
+        ],
+        [
+          76,
+          39,
+          1814
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3948,
+            "priced": 6114,
+            "token": 2290
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3422,
+            "priced": 4317,
+            "token": 2519
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2944,
+            "priced": 3033,
+            "token": 1532
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3969,
+            "priced": 5667,
+            "token": 5788
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 3845,
+            "priced": 5636,
+            "token": 5934
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2709,
+            "priced": 3112,
+            "token": 1436
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2884,
+            "priced": 4091,
+            "token": 2536
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2718,
+            "priced": 3193,
+            "token": 1922
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 4112,
+            "priced": 5267,
+            "token": 5863
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2722,
+            "priced": 3046,
+            "token": 1500
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2755,
+            "priced": 3753,
+            "token": 2475
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2657,
+            "priced": 2755,
+            "token": 1654
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2827,
+            "priced": 3527,
+            "token": 2446
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 4033,
+            "priced": 5556,
+            "token": 5885
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2657,
+            "priced": 2905,
+            "token": 1594
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2702,
+            "priced": 3160,
+            "token": 1702
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 4137,
+            "priced": 5333,
+            "token": 5762
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2642,
+            "priced": 2787,
+            "token": 1429
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2831,
+            "priced": 3948,
+            "token": 2411
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2813,
+            "priced": 2727,
+            "token": 1900
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fc35949caca9d13c50c780f7ad43e1758c89252e21f287020f69dd7d8f76d818",
+      "isa": "avx512y",
+      "minimum": 55,
+      "phase2": "head-major",
+      "repeats": 128,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 64
+      },
+      "sum": 99
+    },
+    {
+      "development": [
+        [
+          2610,
+          1924,
+          29497
+        ],
+        [
+          2734,
+          2040,
+          59916
+        ],
+        [
+          2482,
+          1945,
+          18560
+        ],
+        [
+          2564,
+          1884,
+          18917
+        ],
+        [
+          2473,
+          1870,
+          18487
+        ],
+        [
+          2545,
+          1892,
+          18724
+        ],
+        [
+          2487,
+          1879,
+          18416
+        ],
+        [
+          14206,
+          1868,
+          18422
+        ],
+        [
+          2482,
+          2104,
+          19945
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 29801,
+            "priced": 19633,
+            "token": 11797
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 43533,
+            "priced": 41409,
+            "token": 38899
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19579,
+            "priced": 5358,
+            "token": 3942
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 119292,
+            "priced": 120893,
+            "token": 150623
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 189494,
+            "priced": 122281,
+            "token": 173527
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 23556,
+            "priced": 7045,
+            "token": 4005
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 43080,
+            "priced": 39877,
+            "token": 38682
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 24167,
+            "priced": 12623,
+            "token": 10787
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 119060,
+            "priced": 120881,
+            "token": 149914
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19231,
+            "priced": 5179,
+            "token": 4116
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 45656,
+            "priced": 41899,
+            "token": 63636
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 24476,
+            "priced": 12772,
+            "token": 11090
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 90121,
+            "priced": 39941,
+            "token": 41131
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 119853,
+            "priced": 122130,
+            "token": 151283
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19330,
+            "priced": 5420,
+            "token": 3666
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 129488,
+            "priced": 16029,
+            "token": 11043
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 153741,
+            "priced": 121978,
+            "token": 151898
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19951,
+            "priced": 5225,
+            "token": 4118
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 42828,
+            "priced": 102531,
+            "token": 38818
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 26155,
+            "priced": 14902,
+            "token": 11189
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fd75bc49053599a02001588e4630b8be5c1dd38f47f349836e62a4df8f07fe7f",
+      "isa": "avx512y",
+      "minimum": 32,
+      "phase2": "head-major",
+      "repeats": 4,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 2048
+      },
+      "sum": 3160
+    },
+    {
+      "development": [
+        [
+          87650,
+          40923,
+          438650
+        ],
+        [
+          85417,
+          42123,
+          472637
+        ],
+        [
+          84703,
+          37416,
+          165103
+        ],
+        [
+          87551,
+          36613,
+          181756
+        ],
+        [
+          85025,
+          35814,
+          137292
+        ],
+        [
+          84730,
+          36684,
+          132705
+        ],
+        [
+          82537,
+          38193,
+          163298
+        ],
+        [
+          82604,
+          39037,
+          224692
+        ],
+        [
+          82240,
+          36101,
+          130623
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 175703,
+            "priced": 183011,
+            "token": 341050
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 259554,
+            "priced": 264098,
+            "token": 1440227
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 147692,
+            "priced": 90754,
+            "token": 77043
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 660288,
+            "priced": 665347,
+            "token": 5007934
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 982987,
+            "priced": 1176807,
+            "token": 4920382
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 158039,
+            "priced": 97050,
+            "token": 79145
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 390774,
+            "priced": 261263,
+            "token": 1259900
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 172554,
+            "priced": 185663,
+            "token": 357281
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 712842,
+            "priced": 862129,
+            "token": 5117646
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 149535,
+            "priced": 90579,
+            "token": 87929
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 304631,
+            "priced": 314035,
+            "token": 1252010
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 175651,
+            "priced": 180489,
+            "token": 377888
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 294179,
+            "priced": 265172,
+            "token": 1222461
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 657662,
+            "priced": 643229,
+            "token": 5357471
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 148703,
+            "priced": 89716,
+            "token": 76845
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 178147,
+            "priced": 181141,
+            "token": 344571
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 662753,
+            "priced": 1665940,
+            "token": 5023517
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 200210,
+            "priced": 92009,
+            "token": 85048
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 259197,
+            "priced": 305663,
+            "token": 1223251
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 211152,
+            "priced": 291447,
+            "token": 347704
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "903ab553c9de89f2758c3eba4b5d631892119392d58065ae34b112d88cbb51b7",
+      "isa": "avx512y",
+      "minimum": 4,
+      "phase2": null,
+      "repeats": 1,
+      "shape": {
+        "chunk": 128,
+        "heads": 4,
+        "tokens": 8192
+      },
+      "sum": 24864
+    },
+    {
+      "development": [
+        [
+          229873,
+          69526,
+          1085545
+        ],
+        [
+          193085,
+          73812,
+          1071300
+        ],
+        [
+          193349,
+          73608,
+          459249
+        ],
+        [
+          203210,
+          68690,
+          456406
+        ],
+        [
+          196441,
+          68692,
+          427618
+        ],
+        [
+          225339,
+          68880,
+          426290
+        ],
+        [
+          221640,
+          68579,
+          428510
+        ],
+        [
+          229797,
+          73483,
+          490675
+        ],
+        [
+          192648,
+          71284,
+          421636
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 618446,
+            "priced": 650314,
+            "token": 937830
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1139122,
+            "priced": 1014207,
+            "token": 3124191
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 506634,
+            "priced": 359518,
+            "token": 190417
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2529598,
+            "priced": 2636222,
+            "token": 13157140
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2534495,
+            "priced": 2473900,
+            "token": 12420910
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 490422,
+            "priced": 244112,
+            "token": 197194
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1031441,
+            "priced": 1008159,
+            "token": 3139968
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 579503,
+            "priced": 640278,
+            "token": 808040
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2525905,
+            "priced": 2515526,
+            "token": 12748210
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 505578,
+            "priced": 199120,
+            "token": 204874
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 986059,
+            "priced": 999340,
+            "token": 3082010
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 627432,
+            "priced": 585175,
+            "token": 780844
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 991971,
+            "priced": 1006962,
+            "token": 3178485
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2546750,
+            "priced": 2539205,
+            "token": 12973684
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 508866,
+            "priced": 202668,
+            "token": 189819
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 574068,
+            "priced": 633932,
+            "token": 780921
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2725807,
+            "priced": 2465789,
+            "token": 12657035
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 524730,
+            "priced": 230048,
+            "token": 194101
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1182983,
+            "priced": 1096082,
+            "token": 3266034
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 620650,
+            "priced": 633262,
+            "token": 810947
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "4723886b65f5cc8275e8b5e21dcf65b529b609f41062075c958ea4b66132c7fc",
+      "isa": "avx512y",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 32768
+      },
+      "sum": 50560
+    },
+    {
+      "development": [
+        [
+          818827,
+          351705,
+          2382953
+        ],
+        [
+          894755,
+          285464,
+          5045785
+        ],
+        [
+          844804,
+          280570,
+          2003091
+        ],
+        [
+          774051,
+          345759,
+          2162480
+        ],
+        [
+          815240,
+          275825,
+          1995029
+        ],
+        [
+          901188,
+          274412,
+          2183552
+        ],
+        [
+          836857,
+          279343,
+          1907240
+        ],
+        [
+          841968,
+          278564,
+          1975700
+        ],
+        [
+          812784,
+          276599,
+          1803758
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3217181,
+            "priced": 3053560,
+            "token": 3295990
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6332447,
+            "priced": 6241590,
+            "token": 13519794
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2084480,
+            "priced": 793569,
+            "token": 804661
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20136329,
+            "priced": 19832196,
+            "token": 52951722
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20821301,
+            "priced": 20595857,
+            "token": 52241295
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2454229,
+            "priced": 850206,
+            "token": 790865
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6524323,
+            "priced": 6264425,
+            "token": 12826941
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3109124,
+            "priced": 2932581,
+            "token": 3145416
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20692088,
+            "priced": 20067827,
+            "token": 51939167
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2264317,
+            "priced": 884220,
+            "token": 826348
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6464455,
+            "priced": 6422623,
+            "token": 13057860
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3028627,
+            "priced": 2902312,
+            "token": 3239024
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6442126,
+            "priced": 6328112,
+            "token": 13581135
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 19708248,
+            "priced": 20403522,
+            "token": 52293702
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2223330,
+            "priced": 824030,
+            "token": 805898
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3303969,
+            "priced": 2929534,
+            "token": 3405049
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 19967688,
+            "priced": 20781795,
+            "token": 52890797
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2533591,
+            "priced": 866445,
+            "token": 817290
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6790039,
+            "priced": 6490729,
+            "token": 13381456
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3063100,
+            "priced": 3050232,
+            "token": 3254981
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "c67d8ada6025812801866bfb80ddf2f16e41d4b1e448760d1bb7c8d9092209d1",
+      "isa": "avx512y",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 131072
+      },
+      "sum": 202240
+    },
+    {
+      "development": [
+        [
+          49,
+          41,
+          4259
+        ],
+        [
+          45,
+          40,
+          3299
+        ],
+        [
+          47,
+          39,
+          2088
+        ],
+        [
+          46,
+          39,
+          1913
+        ],
+        [
+          45,
+          34,
+          1806
+        ],
+        [
+          45,
+          34,
+          2038
+        ],
+        [
+          44,
+          34,
+          1923
+        ],
+        [
+          44,
+          35,
+          1975
+        ],
+        [
+          44,
+          35,
+          1955
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 4098,
+            "priced": 6176,
+            "token": 2240
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3444,
+            "priced": 3917,
+            "token": 2043
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 3105,
+            "priced": 2852,
+            "token": 1469
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 4559,
+            "priced": 5325,
+            "token": 3759
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 4055,
+            "priced": 5028,
+            "token": 3805
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2646,
+            "priced": 3039,
+            "token": 1567
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2864,
+            "priced": 3411,
+            "token": 2076
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2560,
+            "priced": 3042,
+            "token": 1540
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 4021,
+            "priced": 5273,
+            "token": 3940
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2665,
+            "priced": 2890,
+            "token": 1553
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2798,
+            "priced": 3562,
+            "token": 2131
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2717,
+            "priced": 2902,
+            "token": 1561
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 3068,
+            "priced": 3315,
+            "token": 2041
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 4181,
+            "priced": 4993,
+            "token": 3658
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2858,
+            "priced": 2977,
+            "token": 1553
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2710,
+            "priced": 3343,
+            "token": 1605
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 64,
+          "ns": {
+            "force": 4300,
+            "priced": 4981,
+            "token": 3800
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2804,
+            "priced": 2531,
+            "token": 1499
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 2976,
+            "priced": 3401,
+            "token": 2431
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 2713,
+            "priced": 2783,
+            "token": 1731
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fc35949caca9d13c50c780f7ad43e1758c89252e21f287020f69dd7d8f76d818",
+      "isa": "avx2",
+      "minimum": 247,
+      "phase2": "head-major",
+      "repeats": 128,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 64
+      },
+      "sum": 99
+    },
+    {
+      "development": [
+        [
+          2700,
+          1964,
+          24976
+        ],
+        [
+          2684,
+          2022,
+          59617
+        ],
+        [
+          2594,
+          2012,
+          19265
+        ],
+        [
+          2569,
+          1954,
+          18727
+        ],
+        [
+          2578,
+          1928,
+          18866
+        ],
+        [
+          2573,
+          1940,
+          18763
+        ],
+        [
+          2604,
+          2011,
+          18852
+        ],
+        [
+          9735,
+          1951,
+          18677
+        ],
+        [
+          2612,
+          2132,
+          21271
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 27629,
+            "priced": 18264,
+            "token": 11798
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 128875,
+            "priced": 52601,
+            "token": 40308
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 21015,
+            "priced": 5508,
+            "token": 3656
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 122036,
+            "priced": 146512,
+            "token": 149706
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 437794,
+            "priced": 128847,
+            "token": 174427
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 33894,
+            "priced": 8823,
+            "token": 3959
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 97151,
+            "priced": 38852,
+            "token": 37174
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 23900,
+            "priced": 14920,
+            "token": 10731
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 117629,
+            "priced": 146048,
+            "token": 146544
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 18854,
+            "priced": 5519,
+            "token": 4023
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 42805,
+            "priced": 39007,
+            "token": 37696
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 23726,
+            "priced": 11680,
+            "token": 10606
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 42507,
+            "priced": 38224,
+            "token": 37481
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 117534,
+            "priced": 118658,
+            "token": 161986
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19389,
+            "priced": 6348,
+            "token": 3770
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 23415,
+            "priced": 12224,
+            "token": 10818
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 117261,
+            "priced": 118493,
+            "token": 144269
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 19093,
+            "priced": 4917,
+            "token": 3987
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 42188,
+            "priced": 38660,
+            "token": 37214
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 23419,
+            "priced": 11528,
+            "token": 10526
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fd75bc49053599a02001588e4630b8be5c1dd38f47f349836e62a4df8f07fe7f",
+      "isa": "avx2",
+      "minimum": 32,
+      "phase2": "head-major",
+      "repeats": 4,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 2048
+      },
+      "sum": 3160
+    },
+    {
+      "development": [
+        [
+          89541,
+          42101,
+          489256
+        ],
+        [
+          85670,
+          40993,
+          453104
+        ],
+        [
+          145815,
+          40046,
+          182906
+        ],
+        [
+          83979,
+          37572,
+          156588
+        ],
+        [
+          229799,
+          37908,
+          135251
+        ],
+        [
+          82553,
+          36747,
+          139233
+        ],
+        [
+          83576,
+          41113,
+          247548
+        ],
+        [
+          82638,
+          40488,
+          167456
+        ],
+        [
+          82451,
+          37768,
+          132303
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 179341,
+            "priced": 184486,
+            "token": 342203
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 374038,
+            "priced": 318135,
+            "token": 1223679
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 147588,
+            "priced": 87305,
+            "token": 77028
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 639463,
+            "priced": 693182,
+            "token": 4957510
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 675513,
+            "priced": 638827,
+            "token": 4999856
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 153272,
+            "priced": 91207,
+            "token": 79208
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 261581,
+            "priced": 292632,
+            "token": 1221810
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 169044,
+            "priced": 177569,
+            "token": 311314
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 678258,
+            "priced": 654190,
+            "token": 4934444
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 149219,
+            "priced": 92069,
+            "token": 86967
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 289285,
+            "priced": 309914,
+            "token": 1234676
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 175052,
+            "priced": 351203,
+            "token": 306708
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 307597,
+            "priced": 358152,
+            "token": 1222406
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 617535,
+            "priced": 669192,
+            "token": 4859974
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 145219,
+            "priced": 85236,
+            "token": 74919
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 167916,
+            "priced": 173796,
+            "token": 330379
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 626885,
+            "priced": 691708,
+            "token": 4841125
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 205716,
+            "priced": 87689,
+            "token": 83675
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 354410,
+            "priced": 368597,
+            "token": 1269587
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 169429,
+            "priced": 187849,
+            "token": 348274
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "903ab553c9de89f2758c3eba4b5d631892119392d58065ae34b112d88cbb51b7",
+      "isa": "avx2",
+      "minimum": 4,
+      "phase2": null,
+      "repeats": 1,
+      "shape": {
+        "chunk": 128,
+        "heads": 4,
+        "tokens": 8192
+      },
+      "sum": 24864
+    },
+    {
+      "development": [
+        [
+          278599,
+          69543,
+          1138640
+        ],
+        [
+          195163,
+          74593,
+          1105524
+        ],
+        [
+          227019,
+          72332,
+          450168
+        ],
+        [
+          229325,
+          69533,
+          475898
+        ],
+        [
+          197201,
+          69225,
+          448337
+        ],
+        [
+          199695,
+          69311,
+          472583
+        ],
+        [
+          195051,
+          243133,
+          474407
+        ],
+        [
+          196486,
+          75298,
+          494288
+        ],
+        [
+          202221,
+          74505,
+          464611
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 655832,
+            "priced": 615356,
+            "token": 814381
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1060393,
+            "priced": 1111315,
+            "token": 3354620
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 731206,
+            "priced": 203140,
+            "token": 434135
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2829002,
+            "priced": 3243974,
+            "token": 12678442
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2766974,
+            "priced": 2827281,
+            "token": 12572368
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 538385,
+            "priced": 222726,
+            "token": 192463
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1050544,
+            "priced": 1136448,
+            "token": 3455003
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 643088,
+            "priced": 658119,
+            "token": 796874
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2832727,
+            "priced": 2935207,
+            "token": 12727299
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 543248,
+            "priced": 203222,
+            "token": 231470
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1242965,
+            "priced": 1305508,
+            "token": 3126625
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 741515,
+            "priced": 718400,
+            "token": 859088
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1482106,
+            "priced": 1092838,
+            "token": 3208400
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2858443,
+            "priced": 3047865,
+            "token": 12636151
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 519745,
+            "priced": 198487,
+            "token": 187979
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 647139,
+            "priced": 651572,
+            "token": 775465
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2841302,
+            "priced": 2830169,
+            "token": 12806703
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 531954,
+            "priced": 200936,
+            "token": 201980
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1048000,
+            "priced": 1050010,
+            "token": 3133679
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 690640,
+            "priced": 653793,
+            "token": 851986
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "4723886b65f5cc8275e8b5e21dcf65b529b609f41062075c958ea4b66132c7fc",
+      "isa": "avx2",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 32768
+      },
+      "sum": 50560
+    },
+    {
+      "development": [
+        [
+          3455719,
+          382230,
+          7124247
+        ],
+        [
+          1238523,
+          499114,
+          12497425
+        ],
+        [
+          863170,
+          291001,
+          2957557
+        ],
+        [
+          823109,
+          278400,
+          2478301
+        ],
+        [
+          842844,
+          280349,
+          1973092
+        ],
+        [
+          820313,
+          271994,
+          2061141
+        ],
+        [
+          877900,
+          275884,
+          2070288
+        ],
+        [
+          767582,
+          318454,
+          2021337
+        ],
+        [
+          836821,
+          276582,
+          1921660
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3166002,
+            "priced": 3124798,
+            "token": 3233196
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6218579,
+            "priced": 6476670,
+            "token": 13506606
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2183180,
+            "priced": 857952,
+            "token": 889194
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 21215841,
+            "priced": 20294894,
+            "token": 52136928
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20733806,
+            "priced": 20613106,
+            "token": 52268277
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2433392,
+            "priced": 822295,
+            "token": 792254
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6426876,
+            "priced": 6617770,
+            "token": 12963356
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 2902041,
+            "priced": 3018169,
+            "token": 3285155
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20726800,
+            "priced": 20083023,
+            "token": 56838601
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2237200,
+            "priced": 843398,
+            "token": 845894
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6638105,
+            "priced": 6425435,
+            "token": 13536617
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3079486,
+            "priced": 3006806,
+            "token": 3372144
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6833500,
+            "priced": 6682217,
+            "token": 18650705
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 21773051,
+            "priced": 21037461,
+            "token": 53096841
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2320329,
+            "priced": 829578,
+            "token": 806782
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3030201,
+            "priced": 2990186,
+            "token": 3238311
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 20586199,
+            "priced": 20476712,
+            "token": 52909018
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 3492014,
+            "priced": 870630,
+            "token": 786515
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 6939837,
+            "priced": 6267307,
+            "token": 13294203
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 2927873,
+            "priced": 2925352,
+            "token": 3543698
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "c67d8ada6025812801866bfb80ddf2f16e41d4b1e448760d1bb7c8d9092209d1",
+      "isa": "avx2",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 131072
+      },
+      "sum": 202240
+    },
+    {
+      "development": [
+        [
+          191,
+          158,
+          3852
+        ],
+        [
+          184,
+          158,
+          3503
+        ],
+        [
+          185,
+          157,
+          2229
+        ],
+        [
+          187,
+          156,
+          1753
+        ],
+        [
+          185,
+          157,
+          1786
+        ],
+        [
+          185,
+          156,
+          1723
+        ],
+        [
+          186,
+          157,
+          1783
+        ],
+        [
+          185,
+          157,
+          1642
+        ],
+        [
+          185,
+          157,
+          1714
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 5262,
+            "priced": 6493,
+            "token": 2659
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 5465,
+            "priced": 5984,
+            "token": 47484
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 4595,
+            "priced": 5313,
+            "token": 2886
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 14232,
+            "priced": 16934,
+            "token": 14692
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 12259,
+            "priced": 14160,
+            "token": 12878
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2917,
+            "priced": 3225,
+            "token": 1803
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 4793,
+            "priced": 5561,
+            "token": 4475
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3372,
+            "priced": 3626,
+            "token": 2291
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 12584,
+            "priced": 13446,
+            "token": 13069
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2841,
+            "priced": 2978,
+            "token": 1723
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 4825,
+            "priced": 5636,
+            "token": 4365
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3218,
+            "priced": 3651,
+            "token": 2154
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 6529,
+            "priced": 10594,
+            "token": 4646
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 12260,
+            "priced": 14093,
+            "token": 13061
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2603,
+            "priced": 3174,
+            "token": 1739
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3022,
+            "priced": 3414,
+            "token": 2263
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 12089,
+            "priced": 13707,
+            "token": 12954
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2919,
+            "priced": 2807,
+            "token": 1607
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 16,
+          "ns": {
+            "force": 4889,
+            "priced": 5518,
+            "token": 4235
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 3231,
+            "priced": 3538,
+            "token": 2353
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fc35949caca9d13c50c780f7ad43e1758c89252e21f287020f69dd7d8f76d818",
+      "isa": "scalar",
+      "minimum": 64,
+      "phase2": "head-major",
+      "repeats": 128,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 64
+      },
+      "sum": 99
+    },
+    {
+      "development": [
+        [
+          6770,
+          4950,
+          23128
+        ],
+        [
+          6849,
+          5017,
+          60480
+        ],
+        [
+          9702,
+          30934,
+          22307
+        ],
+        [
+          6678,
+          4919,
+          24595
+        ],
+        [
+          6556,
+          4901,
+          19760
+        ],
+        [
+          6576,
+          4921,
+          18105
+        ],
+        [
+          6946,
+          5228,
+          17662
+        ],
+        [
+          6677,
+          5005,
+          19368
+        ],
+        [
+          7304,
+          5209,
+          18750
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 44506,
+            "priced": 36324,
+            "token": 28756
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 96296,
+            "priced": 98410,
+            "token": 105408
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 23110,
+            "priced": 9959,
+            "token": 8140
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 380270,
+            "priced": 388613,
+            "token": 438776
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 333886,
+            "priced": 324203,
+            "token": 413963
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 23504,
+            "priced": 10313,
+            "token": 7909
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 93028,
+            "priced": 94367,
+            "token": 98371
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 36387,
+            "priced": 27936,
+            "token": 25910
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 322071,
+            "priced": 325022,
+            "token": 449719
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 22223,
+            "priced": 10358,
+            "token": 8156
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 93067,
+            "priced": 124736,
+            "token": 98832
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 38082,
+            "priced": 28566,
+            "token": 26973
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 93231,
+            "priced": 94514,
+            "token": 101615
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 318595,
+            "priced": 336148,
+            "token": 398872
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 22846,
+            "priced": 9782,
+            "token": 7687
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 36398,
+            "priced": 28391,
+            "token": 26350
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 333879,
+            "priced": 321150,
+            "token": 398674
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 22886,
+            "priced": 9364,
+            "token": 8220
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 93188,
+            "priced": 110838,
+            "token": 101520
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 36823,
+            "priced": 28652,
+            "token": 25904
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "fd75bc49053599a02001588e4630b8be5c1dd38f47f349836e62a4df8f07fe7f",
+      "isa": "scalar",
+      "minimum": 12,
+      "phase2": "head-major",
+      "repeats": 4,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 2048
+      },
+      "sum": 3160
+    },
+    {
+      "development": [
+        [
+          119352,
+          77707,
+          516841
+        ],
+        [
+          112480,
+          60630,
+          495968
+        ],
+        [
+          108170,
+          86376,
+          172519
+        ],
+        [
+          98035,
+          52543,
+          179237
+        ],
+        [
+          124911,
+          53213,
+          136939
+        ],
+        [
+          101351,
+          147168,
+          166161
+        ],
+        [
+          102075,
+          54345,
+          147171
+        ],
+        [
+          144558,
+          51101,
+          130923
+        ],
+        [
+          106350,
+          55991,
+          171550
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 320358,
+            "priced": 376884,
+            "token": 349358
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 744612,
+            "priced": 805824,
+            "token": 1670271
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 175075,
+            "priced": 108121,
+            "token": 85854
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2989220,
+            "priced": 2642743,
+            "token": 5727060
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2560060,
+            "priced": 2628166,
+            "token": 5402118
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 197926,
+            "priced": 109517,
+            "token": 86291
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 814268,
+            "priced": 825986,
+            "token": 1366145
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 298049,
+            "priced": 484900,
+            "token": 339912
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2713862,
+            "priced": 2741859,
+            "token": 5606076
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 172792,
+            "priced": 100431,
+            "token": 151507
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 778100,
+            "priced": 825375,
+            "token": 1363251
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 298850,
+            "priced": 344872,
+            "token": 395065
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 777978,
+            "priced": 871534,
+            "token": 1723333
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2620424,
+            "priced": 2644212,
+            "token": 5423820
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 204002,
+            "priced": 98608,
+            "token": 85286
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 285327,
+            "priced": 388843,
+            "token": 392018
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 2587682,
+            "priced": 2636412,
+            "token": 5866725
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 184794,
+            "priced": 144302,
+            "token": 204751
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 722603,
+            "priced": 793458,
+            "token": 1432120
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 4,
+          "ns": {
+            "force": 490622,
+            "priced": 431480,
+            "token": 376181
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "903ab553c9de89f2758c3eba4b5d631892119392d58065ae34b112d88cbb51b7",
+      "isa": "scalar",
+      "minimum": 5,
+      "phase2": null,
+      "repeats": 1,
+      "shape": {
+        "chunk": 128,
+        "heads": 4,
+        "tokens": 8192
+      },
+      "sum": 24864
+    },
+    {
+      "development": [
+        [
+          267342,
+          109173,
+          1125783
+        ],
+        [
+          337006,
+          105424,
+          1236610
+        ],
+        [
+          261482,
+          98598,
+          479387
+        ],
+        [
+          263926,
+          92914,
+          677276
+        ],
+        [
+          264183,
+          92638,
+          523765
+        ],
+        [
+          264302,
+          92624,
+          560646
+        ],
+        [
+          260875,
+          97206,
+          490425
+        ],
+        [
+          263109,
+          97399,
+          474312
+        ],
+        [
+          260921,
+          97671,
+          592159
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 855153,
+            "priced": 798947,
+            "token": 1015305
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1787765,
+            "priced": 1771240,
+            "token": 4009311
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 560253,
+            "priced": 254260,
+            "token": 242766
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 5694528,
+            "priced": 5764221,
+            "token": 16264527
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 6088568,
+            "priced": 6826560,
+            "token": 16418783
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 650034,
+            "priced": 281292,
+            "token": 246868
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1941928,
+            "priced": 1859430,
+            "token": 4001230
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 797528,
+            "priced": 912778,
+            "token": 1069774
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 5923818,
+            "priced": 5862785,
+            "token": 16750861
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 571570,
+            "priced": 286140,
+            "token": 266001
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1959042,
+            "priced": 1810952,
+            "token": 4013987
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 894077,
+            "priced": 890817,
+            "token": 1051397
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1793985,
+            "priced": 1983597,
+            "token": 4069545
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 5920994,
+            "priced": 5681484,
+            "token": 16242858
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 557907,
+            "priced": 256043,
+            "token": 250077
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 784133,
+            "priced": 817801,
+            "token": 1018556
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 6000919,
+            "priced": 6171930,
+            "token": 16263103
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 594027,
+            "priced": 256977,
+            "token": 295337
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 1796602,
+            "priced": 1815178,
+            "token": 4093897
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 894572,
+            "priced": 918931,
+            "token": 1062424
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "4723886b65f5cc8275e8b5e21dcf65b529b609f41062075c958ea4b66132c7fc",
+      "isa": "scalar",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 32768
+      },
+      "sum": 50560
+    },
+    {
+      "development": [
+        [
+          1308415,
+          507641,
+          2468499
+        ],
+        [
+          1092290,
+          405533,
+          5220646
+        ],
+        [
+          1081311,
+          410834,
+          1939959
+        ],
+        [
+          1072058,
+          429170,
+          2205337
+        ],
+        [
+          1242495,
+          433079,
+          1848967
+        ],
+        [
+          1059919,
+          414825,
+          2129183
+        ],
+        [
+          1074458,
+          421937,
+          1921906
+        ],
+        [
+          1040232,
+          425215,
+          2192064
+        ],
+        [
+          1040336,
+          450418,
+          1851728
+        ]
+      ],
+      "evaluation": [
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3512196,
+            "priced": 3359817,
+            "token": 4190630
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 7747367,
+            "priced": 7965237,
+            "token": 17884962
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2314268,
+            "priced": 1045218,
+            "token": 1028125
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 26324618,
+            "priced": 26231501,
+            "token": 68708918
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 26058640,
+            "priced": 27344070,
+            "token": 67203974
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2855820,
+            "priced": 1214534,
+            "token": 1104014
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 8082944,
+            "priced": 7746670,
+            "token": 16831447
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3637963,
+            "priced": 3466454,
+            "token": 4172353
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 27308744,
+            "priced": 26545797,
+            "token": 68650676
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2234666,
+            "priced": 1192112,
+            "token": 1210916
+          },
+          "order": [
+            "token",
+            "priced",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 8007779,
+            "priced": 7934038,
+            "token": 17009768
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 4050843,
+            "priced": 3438633,
+            "token": 4396762
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 8098548,
+            "priced": 7945423,
+            "token": 16947069
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 26943152,
+            "priced": 26812712,
+            "token": 68481096
+          },
+          "order": [
+            "force",
+            "priced",
+            "token"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 2591427,
+            "priced": 1048981,
+            "token": 1031233
+          },
+          "order": [
+            "priced",
+            "token",
+            "force"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3493936,
+            "priced": 3514540,
+            "token": 4132141
+          },
+          "order": [
+            "token",
+            "force",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 64,
+          "ns": {
+            "force": 25318039,
+            "priced": 42439607,
+            "token": 70446718
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": false,
+          "count": 1,
+          "ns": {
+            "force": 5614049,
+            "priced": 1182548,
+            "token": 1474558
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 16,
+          "ns": {
+            "force": 7761011,
+            "priced": 8260446,
+            "token": 17311611
+          },
+          "order": [
+            "force",
+            "token",
+            "priced"
+          ]
+        },
+        {
+          "converted": true,
+          "count": 4,
+          "ns": {
+            "force": 3416144,
+            "priced": 3676243,
+            "token": 4214607
+          },
+          "order": [
+            "priced",
+            "force",
+            "token"
+          ]
+        }
+      ],
+      "head_sha256": "c67d8ada6025812801866bfb80ddf2f16e41d4b1e448760d1bb7c8d9092209d1",
+      "isa": "scalar",
+      "minimum": 4,
+      "phase2": "head-major",
+      "repeats": 1,
+      "shape": {
+        "chunk": 64,
+        "heads": 8,
+        "tokens": 131072
+      },
+      "sum": 202240
+    }
+  ],
+  "codec": [
+    {
+      "bytes": 4737,
+      "encode_decode_ns": [
+        [
+          91259,
+          197166
+        ],
+        [
+          154728,
+          187567
+        ],
+        [
+          92279,
+          163109
+        ],
+        [
+          88593,
+          185192
+        ],
+        [
+          87989,
+          192139
+        ],
+        [
+          87443,
+          159878
+        ],
+        [
+          85946,
+          157918
+        ],
+        [
+          89237,
+          155386
+        ],
+        [
+          82897,
+          152673
+        ]
+      ],
+      "sha256": "8d97d0ea9371a1f435ed604bc752e97281bb3231c6a06811b84add8fb949b5d5",
+      "version": 1
+    },
+    {
+      "bytes": 4737,
+      "encode_decode_ns": [
+        [
+          118711,
+          165100
+        ],
+        [
+          86091,
+          156013
+        ],
+        [
+          85548,
+          155013
+        ],
+        [
+          85417,
+          172715
+        ],
+        [
+          87008,
+          155499
+        ],
+        [
+          88793,
+          158590
+        ],
+        [
+          86817,
+          155909
+        ],
+        [
+          82967,
+          172560
+        ],
+        [
+          109290,
+          163173
+        ]
+      ],
+      "sha256": "7dc3bed77a9abfcfb01b7e784f33e4cc4046916f5da19f0d3c4a7b7243ba3618",
+      "version": 2
+    },
+    {
+      "bytes": 5313,
+      "encode_decode_ns": [
+        [
+          92622,
+          193947
+        ],
+        [
+          92343,
+          177390
+        ],
+        [
+          90097,
+          174534
+        ],
+        [
+          93154,
+          194107
+        ],
+        [
+          91516,
+          175022
+        ],
+        [
+          91245,
+          173778
+        ],
+        [
+          93566,
+          175077
+        ],
+        [
+          105969,
+          179220
+        ],
+        [
+          89841,
+          176698
+        ]
+      ],
+      "sha256": "99119dd1490b073fe709c4c4a3d3b9385385d5ecbdfcc5c99ee2751d4d401db3",
+      "version": 3
+    },
+    {
+      "bytes": 5953,
+      "encode_decode_ns": [
+        [
+          134134,
+          232499
+        ],
+        [
+          115000,
+          210616
+        ],
+        [
+          117273,
+          224698
+        ],
+        [
+          112595,
+          202847
+        ],
+        [
+          112082,
+          206215
+        ],
+        [
+          109518,
+          277271
+        ],
+        [
+          116484,
+          204440
+        ],
+        [
+          110634,
+          199167
+        ],
+        [
+          135478,
+          202129
+        ]
+      ],
+      "sha256": "b3a4fbdb9c517bb2610cac6b907c62850069a5688d94f2fb909db88914ea87e0",
+      "version": 4
+    }
+  ],
+  "cpu": 0,
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "library_sha256": "295b7965575e56becad9dd33c49e133d37411997c36225c452ac84799385cbad",
+  "topology": {
+    "cache_bytes": [
+      49152,
+      2097152,
+      272629760
+    ],
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "line": 64
+  }
+}

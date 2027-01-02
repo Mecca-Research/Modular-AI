@@ -1,0 +1,46 @@
+{
+  "factor": 0,
+  "scope": {
+    "binaries": [
+      "e15094f06324fca4057d36e82ed62d717d42f59914304c55e66267303bc6e300"
+    ],
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "l1": 49152,
+    "l2": 2097152,
+    "operation": "q15",
+    "shape": [
+      [
+        60,
+        8,
+        216
+      ]
+    ],
+    "workers": 1
+  },
+  "source": "80bca31e2dcae272db895504dfc9583b98f412499118d8d0f368a67f8cd54e7e",
+  "tier": "vnni",
+  "tile": 16
+}
