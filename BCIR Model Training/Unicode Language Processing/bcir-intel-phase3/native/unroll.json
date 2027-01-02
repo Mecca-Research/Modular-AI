@@ -1,0 +1,6987 @@
+{
+  "cpu": 0,
+  "host": {
+    "allowed": [
+      0,
+      1,
+      2
+    ],
+    "flags": [
+      "avx2",
+      "avx512_vnni",
+      "avx512bw",
+      "avx512f",
+      "avx512vl",
+      "f16c",
+      "fma"
+    ],
+    "l2": [
+      "0-1",
+      "0-1",
+      "2"
+    ],
+    "quota": "200000 100000",
+    "signature": "GenuineIntel/6/207/2"
+  },
+  "rows": [
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        124005,
+        155152,
+        124263,
+        125471,
+        124111,
+        125256,
+        125891,
+        146454,
+        129090,
+        119393,
+        126051
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        136559,
+        120928,
+        113854,
+        114263,
+        120474,
+        119666,
+        224579,
+        120147,
+        370874,
+        121293,
+        147456
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        117871,
+        121804,
+        124045,
+        121282,
+        121171,
+        190475,
+        120545,
+        121659,
+        124207,
+        177258,
+        121883
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        210666,
+        121539,
+        120889,
+        114477,
+        125186,
+        126077,
+        125885,
+        114259,
+        1089150,
+        114899,
+        205253
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        144061,
+        180378,
+        121166,
+        172656,
+        121517,
+        123437,
+        121554,
+        120897,
+        123286,
+        121703,
+        123640
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        115668,
+        121680,
+        121859,
+        142008,
+        127948,
+        121871,
+        125743,
+        120481,
+        141770,
+        121215,
+        143080
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        65809,
+        69756,
+        65517,
+        91777,
+        68505,
+        68704,
+        69011,
+        68850,
+        69058,
+        68576,
+        74991
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        68554,
+        62903,
+        63864,
+        59808,
+        65173,
+        129785,
+        62989,
+        59737,
+        63710,
+        60130,
+        64816
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        83287,
+        95060,
+        60708,
+        66033,
+        69187,
+        117308,
+        141565,
+        64358,
+        64015,
+        64896,
+        65310
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        64962,
+        64285,
+        63372,
+        66817,
+        65725,
+        142876,
+        64463,
+        63571,
+        67094,
+        78595,
+        65127
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        119691,
+        64278,
+        65308,
+        61351,
+        64701,
+        68039,
+        65164,
+        64106,
+        75195,
+        65978,
+        65583
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        71848,
+        62465,
+        66372,
+        60092,
+        64216,
+        66623,
+        108605,
+        64177,
+        64148,
+        65389,
+        63595
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        79507,
+        79032,
+        123439,
+        73596,
+        78984,
+        78348,
+        80024,
+        79236,
+        78903,
+        103395,
+        174149
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        69648,
+        64055,
+        68008,
+        65488,
+        67752,
+        68812,
+        67901,
+        68395,
+        69338,
+        68135,
+        75239
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        67405,
+        90864,
+        68173,
+        64567,
+        130797,
+        75731,
+        68068,
+        67635,
+        70335,
+        68962,
+        68522
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        69527,
+        64288,
+        68979,
+        70916,
+        74557,
+        72993,
+        68837,
+        68734,
+        69223,
+        68183,
+        70895
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        73728,
+        66680,
+        70204,
+        70068,
+        178884,
+        71588,
+        69326,
+        68963,
+        79037,
+        71100,
+        70663
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        68156,
+        68286,
+        125837,
+        78944,
+        69368,
+        87353,
+        77799,
+        65574,
+        70303,
+        78395,
+        113058
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        118102,
+        124287,
+        117242,
+        151739,
+        156413,
+        123719,
+        124337,
+        148421,
+        160698,
+        214362,
+        123191
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        114903,
+        120041,
+        114682,
+        134168,
+        124462,
+        401122,
+        149655,
+        113501,
+        120119,
+        122620,
+        120920
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        113349,
+        120347,
+        121031,
+        113821,
+        151450,
+        120658,
+        140918,
+        120685,
+        138771,
+        120491,
+        121156
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120851,
+        124099,
+        124967,
+        121027,
+        120921,
+        120416,
+        120801,
+        120372,
+        120498,
+        113566,
+        120116
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        152709,
+        150205,
+        193813,
+        115315,
+        121694,
+        122985,
+        142025,
+        137124,
+        121783,
+        121617,
+        126156
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120291,
+        120125,
+        121488,
+        121028,
+        148522,
+        123066,
+        120431,
+        124516,
+        552763,
+        120553,
+        123729
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        73621,
+        69877,
+        67339,
+        68816,
+        68848,
+        67247,
+        88471,
+        68048,
+        67902,
+        68434,
+        69604
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        62980,
+        62983,
+        62347,
+        120824,
+        63477,
+        62196,
+        63023,
+        62990,
+        64562,
+        136525,
+        67628
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        62778,
+        62494,
+        64058,
+        59415,
+        65031,
+        195744,
+        62741,
+        63381,
+        64745,
+        63620,
+        222275
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        59897,
+        63851,
+        64795,
+        60372,
+        64902,
+        63637,
+        62990,
+        90726,
+        63840,
+        63804,
+        136062
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        65552,
+        63240,
+        60475,
+        65246,
+        64968,
+        64730,
+        63616,
+        63442,
+        106332,
+        66547,
+        70432
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63576,
+        63805,
+        64422,
+        171919,
+        64423,
+        63633,
+        64180,
+        63477,
+        94726,
+        63324,
+        62897
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        68622,
+        74462,
+        73536,
+        69687,
+        73832,
+        75535,
+        73586,
+        73390,
+        73668,
+        73489,
+        74158
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        71027,
+        62388,
+        62788,
+        63061,
+        85523,
+        170028,
+        63129,
+        62457,
+        65077,
+        58346,
+        72023
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        61198,
+        125238,
+        63055,
+        61590,
+        69884,
+        62910,
+        84610,
+        62384,
+        68492,
+        63837,
+        68944
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        65869,
+        114027,
+        63506,
+        72977,
+        64974,
+        66634,
+        63521,
+        63651,
+        63482,
+        60804,
+        67003
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        149445,
+        63266,
+        64343,
+        66160,
+        83866,
+        64488,
+        63772,
+        64218,
+        63259,
+        64068,
+        63169
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        64199,
+        82943,
+        63812,
+        64499,
+        69884,
+        64911,
+        63875,
+        62913,
+        97455,
+        179435,
+        66470
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        116229,
+        122216,
+        123015,
+        124412,
+        122042,
+        122570,
+        120512,
+        145112,
+        247212,
+        149178,
+        124710
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120093,
+        192561,
+        122036,
+        129953,
+        119209,
+        121084,
+        119345,
+        119141,
+        156899,
+        119505,
+        575494
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        112756,
+        119679,
+        147652,
+        119527,
+        117540,
+        146846,
+        147683,
+        119781,
+        119657,
+        120457,
+        119338
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        113140,
+        118478,
+        120902,
+        238353,
+        119776,
+        120922,
+        120148,
+        113795,
+        119493,
+        150604,
+        120569
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        113122,
+        122597,
+        120352,
+        118857,
+        121704,
+        120562,
+        121971,
+        113713,
+        140797,
+        119787,
+        121542
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120802,
+        147629,
+        221155,
+        119857,
+        119358,
+        118935,
+        119431,
+        120071,
+        149018,
+        115301,
+        124094
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63024,
+        67735,
+        145272,
+        63915,
+        69267,
+        66861,
+        67232,
+        65607,
+        67553,
+        68867,
+        73034
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        62257,
+        62323,
+        62587,
+        76508,
+        103222,
+        62385,
+        62001,
+        58121,
+        62746,
+        62139,
+        65411
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        62250,
+        62527,
+        80012,
+        59154,
+        104563,
+        63092,
+        62505,
+        61645,
+        65304,
+        62318,
+        62863
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        60706,
+        63038,
+        64681,
+        62475,
+        64611,
+        62769,
+        62726,
+        62588,
+        64571,
+        63149,
+        63500
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        74954,
+        62683,
+        63299,
+        64310,
+        62879,
+        62493,
+        63483,
+        58718,
+        64577,
+        65094,
+        65989
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        60770,
+        62745,
+        64193,
+        171758,
+        68450,
+        63324,
+        85604,
+        62424,
+        63327,
+        69462,
+        63005
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        71809,
+        66486,
+        207749,
+        73923,
+        179176,
+        91272,
+        72053,
+        73725,
+        71603,
+        87772,
+        71180
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        61532,
+        80051,
+        62642,
+        59407,
+        62572,
+        99865,
+        77505,
+        58208,
+        63026,
+        114926,
+        61978
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        62566,
+        63334,
+        62104,
+        63100,
+        64441,
+        62341,
+        63000,
+        62627,
+        63992,
+        81454,
+        73727
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63166,
+        62729,
+        62844,
+        64086,
+        64100,
+        66198,
+        62911,
+        85561,
+        340394,
+        82665,
+        72400
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63020,
+        127043,
+        88273,
+        64582,
+        63990,
+        63506,
+        63029,
+        59570,
+        71915,
+        66850,
+        141763
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        68178,
+        64729,
+        79324,
+        61013,
+        63463,
+        63457,
+        63036,
+        62470,
+        80843,
+        63444,
+        75065
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        131639,
+        124144,
+        124493,
+        125766,
+        125409,
+        232311,
+        128602,
+        125176,
+        131469,
+        124999,
+        143591
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        116259,
+        161655,
+        120642,
+        122406,
+        124443,
+        146858,
+        121430,
+        141603,
+        121531,
+        121058,
+        126249
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        121399,
+        121792,
+        122261,
+        148206,
+        121250,
+        122221,
+        121147,
+        121259,
+        121794,
+        318450,
+        154129
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        122902,
+        121205,
+        121740,
+        135636,
+        121559,
+        122139,
+        122475,
+        148503,
+        278669,
+        125942,
+        122415
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        123827,
+        126116,
+        127847,
+        121319,
+        241489,
+        153370,
+        121663,
+        121070,
+        123121,
+        121592,
+        121793
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        173414,
+        122445,
+        114987,
+        127360,
+        121752,
+        182568,
+        122074,
+        122229,
+        121683,
+        123567,
+        126461
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        77177,
+        69001,
+        67754,
+        72079,
+        144018,
+        71698,
+        69163,
+        69345,
+        69616,
+        66227,
+        76934
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63182,
+        63049,
+        95511,
+        65956,
+        66243,
+        67165,
+        63433,
+        59763,
+        72631,
+        63618,
+        64352
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        86861,
+        64456,
+        63819,
+        64607,
+        69042,
+        64696,
+        88911,
+        64817,
+        63204,
+        65953,
+        63379
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        64255,
+        72229,
+        73330,
+        65565,
+        73580,
+        64439,
+        63764,
+        96191,
+        63738,
+        71718,
+        65889
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        65224,
+        65232,
+        66254,
+        175115,
+        66652,
+        64141,
+        64933,
+        65197,
+        66971,
+        152996,
+        546688
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        72665,
+        64552,
+        97144,
+        61365,
+        66017,
+        65181,
+        64927,
+        64592,
+        69641,
+        66240,
+        79605
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        76627,
+        75755,
+        76829,
+        113499,
+        76733,
+        131718,
+        76504,
+        73085,
+        77094,
+        82785,
+        77124
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63522,
+        62739,
+        63783,
+        63233,
+        63124,
+        63001,
+        63580,
+        62859,
+        356554,
+        95212,
+        63504
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        65663,
+        63838,
+        95087,
+        67941,
+        84945,
+        63673,
+        65084,
+        66143,
+        63817,
+        71715,
+        65882
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        64994,
+        65304,
+        64541,
+        65140,
+        65147,
+        76316,
+        64977,
+        64428,
+        65304,
+        71196,
+        92731
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        121314,
+        64632,
+        66662,
+        62535,
+        64681,
+        66153,
+        87426,
+        61689,
+        77828,
+        88150,
+        66147
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        72471,
+        61004,
+        63281,
+        66976,
+        63462,
+        63695,
+        64935,
+        65583,
+        66649,
+        63894,
+        70260
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        119405,
+        124896,
+        123687,
+        124079,
+        186917,
+        124641,
+        123780,
+        139627,
+        156011,
+        142560,
+        156942
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120219,
+        119754,
+        227144,
+        115323,
+        121341,
+        120706,
+        119677,
+        125064,
+        125274,
+        113519,
+        125384
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120590,
+        120706,
+        120672,
+        123398,
+        184178,
+        121128,
+        120744,
+        146918,
+        260920,
+        120562,
+        122793
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        137498,
+        125118,
+        138127,
+        122250,
+        120827,
+        121360,
+        122863,
+        120943,
+        151621,
+        125857,
+        120870
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        121145,
+        121252,
+        149376,
+        114393,
+        209354,
+        125230,
+        120924,
+        146631,
+        122778,
+        146093,
+        184674
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        121007,
+        114109,
+        152692,
+        154779,
+        142838,
+        121690,
+        121337,
+        113790,
+        139718,
+        120820,
+        181633
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        77385,
+        68997,
+        69203,
+        67972,
+        69143,
+        69069,
+        68800,
+        68370,
+        69526,
+        68765,
+        76551
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        91592,
+        63210,
+        63153,
+        63061,
+        64078,
+        64460,
+        64035,
+        59586,
+        64284,
+        63270,
+        64024
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        59817,
+        64046,
+        63075,
+        59864,
+        62872,
+        168257,
+        63504,
+        63860,
+        2546748,
+        63338,
+        65003
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        61129,
+        63838,
+        65446,
+        63387,
+        63925,
+        66179,
+        63962,
+        63688,
+        63608,
+        69640,
+        64782
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        64517,
+        64647,
+        190950,
+        65323,
+        65027,
+        64887,
+        64091,
+        60674,
+        65399,
+        65157,
+        64237
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        63885,
+        64196,
+        65135,
+        60912,
+        65244,
+        92677,
+        64323,
+        80837,
+        69334,
+        70232,
+        64229
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        134785,
+        117049,
+        117958,
+        120212,
+        182973,
+        115411,
+        117396,
+        117025,
+        116386,
+        127691,
+        118926
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        108116,
+        107418,
+        110382,
+        126744,
+        106362,
+        108747,
+        111485,
+        107454,
+        119057,
+        108709,
+        129036
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        108798,
+        140544,
+        129011,
+        101610,
+        117907,
+        142172,
+        108907,
+        101600,
+        108447,
+        136567,
+        119032
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        162485,
+        134322,
+        108223,
+        103530,
+        109192,
+        110604,
+        114807,
+        102731,
+        110110,
+        107514,
+        110493
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        108245,
+        108577,
+        186956,
+        237470,
+        117092,
+        131808,
+        108002,
+        107192,
+        108033,
+        110144,
+        108164
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        110016,
+        102211,
+        126940,
+        103376,
+        108325,
+        107373,
+        108282,
+        107607,
+        116825,
+        107817,
+        176534
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        124278,
+        124034,
+        124150,
+        253761,
+        150041,
+        180021,
+        150177,
+        117789,
+        462115,
+        124568,
+        127830
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        119987,
+        120129,
+        150541,
+        169561,
+        120193,
+        120441,
+        120422,
+        122818,
+        125797,
+        137201,
+        194170
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        114464,
+        120346,
+        125661,
+        120558,
+        149856,
+        204952,
+        120425,
+        113811,
+        120049,
+        118265,
+        120816
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        134180,
+        120884,
+        120291,
+        113986,
+        121109,
+        147452,
+        121538,
+        120219,
+        121787,
+        115300,
+        207447
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        121041,
+        121871,
+        120928,
+        189553,
+        157531,
+        221664,
+        125046,
+        114628,
+        155286,
+        120700,
+        120471
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 22912,
+        "capacity_fraction": 0.4661458333333333,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        121265,
+        120771,
+        204062,
+        131644,
+        122381,
+        121841,
+        120501,
+        114660,
+        121698,
+        122931,
+        146169
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        120273,
+        101920,
+        104113,
+        95919,
+        101119,
+        100754,
+        104244,
+        99311,
+        102689,
+        127618,
+        101201
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        103554,
+        99876,
+        102635,
+        99382,
+        103060,
+        96704,
+        102842,
+        100327,
+        104788,
+        104666,
+        104039
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        108010,
+        102787,
+        105211,
+        121338,
+        99169,
+        132843,
+        130933,
+        103472,
+        102484,
+        97221,
+        99991
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        143439,
+        100381,
+        146569,
+        506877,
+        106230,
+        102507,
+        97647,
+        103221,
+        100019,
+        99410,
+        165504
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        109292,
+        102101,
+        101802,
+        178578,
+        99820,
+        101924,
+        100439,
+        103294,
+        124690,
+        139508,
+        97658
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 41984,
+        "capacity_fraction": 0.8541666666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        104858,
+        103668,
+        102468,
+        93461,
+        97762,
+        234881,
+        97393,
+        102410,
+        102314,
+        103001,
+        104421
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        142718,
+        143164,
+        164838,
+        224108,
+        142546,
+        460734,
+        171931,
+        142338,
+        143767,
+        142833,
+        250028
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        137276,
+        137216,
+        137227,
+        137189,
+        136179,
+        205459,
+        136778,
+        136389,
+        232707,
+        129518,
+        211601
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        157404,
+        137142,
+        164245,
+        130077,
+        137841,
+        288149,
+        137477,
+        136972,
+        137183,
+        138766,
+        138429
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        150443,
+        160941,
+        137378,
+        138627,
+        237990,
+        137143,
+        137331,
+        136973,
+        146893,
+        137901,
+        279513
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        138028,
+        137669,
+        138508,
+        163197,
+        138724,
+        138156,
+        137752,
+        138113,
+        173578,
+        151165,
+        137779
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 46592,
+        "capacity_fraction": 0.9479166666666666,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 256,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        173689,
+        137465,
+        137408,
+        154980,
+        138121,
+        138070,
+        159158,
+        137103,
+        166039,
+        550410,
+        187928
+      ],
+      "output": "d3248b845d063cd3e64b238c2b5a75302769c8b3fa95948898e03116107b5950",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 0
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1313542,
+        1206275,
+        1910193,
+        1375659,
+        1494906,
+        1176060,
+        1351750,
+        1273636,
+        1386892,
+        1265729,
+        1204043
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1044388,
+        1140683,
+        1227979,
+        1134848,
+        1219393,
+        1726972,
+        1071050,
+        1160102,
+        1193562,
+        1213600,
+        1429493
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1102875,
+        1093464,
+        1169932,
+        1115728,
+        1130720,
+        1131400,
+        1692652,
+        1335638,
+        1094208,
+        1106991,
+        1102241
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1376932,
+        1192579,
+        1247442,
+        1312816,
+        1339484,
+        1383964,
+        1286007,
+        1526777,
+        1399495,
+        1430768,
+        1307791
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        2074003,
+        2150139,
+        2045671,
+        2147879,
+        2023499,
+        1916740,
+        2211386,
+        2058109,
+        2652881,
+        1881818,
+        1954636
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1117006,
+        1113697,
+        1144809,
+        1163581,
+        1366799,
+        1031191,
+        1138586,
+        1129191,
+        1089386,
+        1096301,
+        1210628
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        847025,
+        807505,
+        1018649,
+        858731,
+        876722,
+        895333,
+        983588,
+        954622,
+        950705,
+        837391,
+        838702
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        658961,
+        633660,
+        641403,
+        701890,
+        686199,
+        781988,
+        701521,
+        814906,
+        750414,
+        625168,
+        665141
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        692236,
+        722835,
+        834878,
+        7719567,
+        793776,
+        695020,
+        702312,
+        700257,
+        748189,
+        687899,
+        757225
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        921886,
+        1041842,
+        992120,
+        887493,
+        956960,
+        932155,
+        842751,
+        842416,
+        917887,
+        811841,
+        997986
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1540027,
+        1605713,
+        1569620,
+        1544805,
+        1784374,
+        1628917,
+        1603277,
+        1775940,
+        1707457,
+        1694640,
+        1596293
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        698603,
+        704121,
+        666427,
+        843070,
+        704563,
+        775341,
+        661377,
+        733696,
+        753964,
+        657252,
+        728538
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1089238,
+        870573,
+        851811,
+        993267,
+        855427,
+        776192,
+        872247,
+        1015689,
+        790704,
+        928939,
+        853067
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        683668,
+        645499,
+        667211,
+        702102,
+        806487,
+        776585,
+        726274,
+        747347,
+        678070,
+        640765,
+        736339
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        668374,
+        1011815,
+        763995,
+        867258,
+        644437,
+        750432,
+        670404,
+        679629,
+        642632,
+        839071,
+        709786
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        830581,
+        825655,
+        968438,
+        968931,
+        882235,
+        854938,
+        808801,
+        915025,
+        972266,
+        1430052,
+        908065
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1834212,
+        1413804,
+        1519979,
+        2597151,
+        1771813,
+        1824482,
+        1652147,
+        1599464,
+        1608359,
+        1573135,
+        1928115
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        845349,
+        638143,
+        681676,
+        723185,
+        743410,
+        682622,
+        728341,
+        718108,
+        675025,
+        731123,
+        640755
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1250749,
+        1243962,
+        1340182,
+        1546667,
+        1257887,
+        1379214,
+        1246794,
+        1266139,
+        1300033,
+        1639848,
+        1682694
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1050977,
+        1151828,
+        1082265,
+        1112444,
+        1198643,
+        1281683,
+        1172826,
+        1176553,
+        1163584,
+        1091741,
+        1130758
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1137214,
+        1249650,
+        1286061,
+        1040319,
+        1207691,
+        1113733,
+        1115963,
+        1132976,
+        1196641,
+        1124415,
+        1124187
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1219245,
+        1322627,
+        1313300,
+        1183177,
+        2623676,
+        1760428,
+        1278160,
+        1334769,
+        1282486,
+        1541286,
+        1248504
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1953680,
+        1885494,
+        1857262,
+        3259090,
+        1887279,
+        2250933,
+        1958398,
+        2250615,
+        1988806,
+        1891928,
+        1956720
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1142839,
+        1098303,
+        1217620,
+        1237117,
+        1281334,
+        1103901,
+        1117895,
+        1171181,
+        1101870,
+        1050382,
+        1126003
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        839409,
+        856998,
+        969249,
+        902346,
+        814342,
+        824734,
+        886319,
+        836936,
+        1020799,
+        959519,
+        831790
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        664965,
+        633070,
+        852163,
+        634192,
+        674423,
+        632734,
+        668693,
+        689710,
+        667634,
+        669427,
+        669018
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        761854,
+        637682,
+        687972,
+        730857,
+        815733,
+        698039,
+        716893,
+        634977,
+        671609,
+        758752,
+        602578
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1075915,
+        779466,
+        964079,
+        799913,
+        781669,
+        1071184,
+        867440,
+        856323,
+        881943,
+        801391,
+        863238
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1674536,
+        1738021,
+        1573707,
+        1484532,
+        1527166,
+        1515809,
+        1479084,
+        2154317,
+        1633456,
+        1424333,
+        1732742
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        628460,
+        709222,
+        761070,
+        884983,
+        663649,
+        660253,
+        965707,
+        665868,
+        768690,
+        654886,
+        597791
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        903471,
+        742985,
+        875599,
+        794760,
+        1009285,
+        847407,
+        745021,
+        816039,
+        1045917,
+        787692,
+        775529
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        597288,
+        604536,
+        595287,
+        664191,
+        702753,
+        627076,
+        595162,
+        624755,
+        693481,
+        587807,
+        675766
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        631396,
+        597837,
+        737042,
+        626181,
+        633205,
+        597431,
+        606441,
+        621314,
+        702626,
+        673095,
+        704552
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        803783,
+        782706,
+        946083,
+        801538,
+        773887,
+        912506,
+        876452,
+        814458,
+        889664,
+        834931,
+        839680
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1444780,
+        1508197,
+        1518591,
+        1406623,
+        1484358,
+        1418779,
+        1396993,
+        1994005,
+        1497932,
+        1545767,
+        1622453
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        671703,
+        748421,
+        595281,
+        626480,
+        751438,
+        1030530,
+        631067,
+        566227,
+        658394,
+        675234,
+        767726
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1248535,
+        1279800,
+        1216328,
+        1265053,
+        1420155,
+        1534009,
+        1368673,
+        1291069,
+        1310158,
+        1368497,
+        1394633
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1142105,
+        1151904,
+        1189476,
+        1101378,
+        1044983,
+        1131483,
+        1197350,
+        1101499,
+        1025148,
+        1254774,
+        1105438
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1116798,
+        1116034,
+        1098057,
+        1401666,
+        1134333,
+        1100735,
+        1137427,
+        1102424,
+        1133784,
+        1072417,
+        1125090
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1190346,
+        1438257,
+        1273561,
+        1245314,
+        1274080,
+        1364677,
+        1272177,
+        1270957,
+        1259291,
+        1304892,
+        1382157
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1894357,
+        1924020,
+        2263271,
+        3301950,
+        1855686,
+        1971410,
+        1921817,
+        1893770,
+        2136544,
+        1860270,
+        2199728
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1129274,
+        1159372,
+        1098811,
+        1187661,
+        1410117,
+        1187761,
+        1080891,
+        1178129,
+        1096404,
+        1076238,
+        1118430
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        884650,
+        821175,
+        872343,
+        789581,
+        974607,
+        1176691,
+        945305,
+        803002,
+        1196414,
+        790095,
+        809799
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        618886,
+        614718,
+        797855,
+        639315,
+        604844,
+        601100,
+        712848,
+        970683,
+        686629,
+        654256,
+        749563
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        638130,
+        603661,
+        752316,
+        634204,
+        635147,
+        738412,
+        602855,
+        649167,
+        903236,
+        696043,
+        677210
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        805032,
+        853555,
+        757403,
+        951854,
+        1302257,
+        749473,
+        818625,
+        794230,
+        814248,
+        723775,
+        858677
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1607473,
+        1443079,
+        1465830,
+        1468948,
+        1751834,
+        1771767,
+        1471996,
+        1791740,
+        1575395,
+        1912629,
+        1570220
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        600528,
+        721088,
+        687467,
+        1117191,
+        716583,
+        598480,
+        627630,
+        605252,
+        633484,
+        629174,
+        764027
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1103350,
+        1104427,
+        874636,
+        869562,
+        804298,
+        876400,
+        812504,
+        918864,
+        771612,
+        851835,
+        784273
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        606112,
+        681358,
+        589838,
+        621857,
+        630975,
+        692708,
+        675097,
+        602125,
+        911918,
+        622712,
+        800333
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        683592,
+        690145,
+        713743,
+        678382,
+        562009,
+        694974,
+        771611,
+        693399,
+        587487,
+        754518,
+        686006
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        796678,
+        1006554,
+        882530,
+        864357,
+        773680,
+        881501,
+        774606,
+        778025,
+        745535,
+        910319,
+        838175
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1689171,
+        1614581,
+        1557001,
+        1476726,
+        1482725,
+        1741029,
+        1454649,
+        1347429,
+        1483169,
+        1499987,
+        1398499
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "gcc-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        752649,
+        605325,
+        1044544,
+        684899,
+        685190,
+        703865,
+        796918,
+        587755,
+        623695,
+        643473,
+        612769
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1277127,
+        1389686,
+        1310859,
+        1228519,
+        1439284,
+        1381853,
+        1351624,
+        1278381,
+        1254729,
+        1338113,
+        1351153
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1126109,
+        1105828,
+        1194188,
+        1329312,
+        1369473,
+        1114965,
+        1202467,
+        1193365,
+        1461865,
+        1113292,
+        1216904
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1202477,
+        1118154,
+        1245828,
+        1145669,
+        1105039,
+        1874965,
+        1174348,
+        1209188,
+        1109185,
+        1101647,
+        1137958
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1669701,
+        1220561,
+        1308677,
+        1251603,
+        1262061,
+        1373790,
+        1264127,
+        1680809,
+        1264840,
+        1442680,
+        1382436
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        2525521,
+        1852421,
+        1882974,
+        1963906,
+        2448682,
+        1976058,
+        1987899,
+        2191120,
+        1989778,
+        1986368,
+        1993689
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        3220973,
+        1212682,
+        1103248,
+        1112600,
+        1078633,
+        1103860,
+        1265974,
+        1102388,
+        1129192,
+        1103788,
+        1108700
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        865802,
+        897011,
+        928890,
+        873052,
+        970192,
+        852640,
+        844863,
+        814353,
+        877561,
+        833849,
+        905787
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        917625,
+        815016,
+        654887,
+        889924,
+        646922,
+        671534,
+        758185,
+        1134455,
+        648478,
+        682179,
+        780128
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        809642,
+        703886,
+        700171,
+        753189,
+        902718,
+        774253,
+        694381,
+        772053,
+        744530,
+        685941,
+        656677
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        895427,
+        879003,
+        930561,
+        1189200,
+        895529,
+        987493,
+        837402,
+        878540,
+        1048705,
+        1113355,
+        886371
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1554753,
+        1500942,
+        1612339,
+        1512620,
+        1493643,
+        1467443,
+        1638994,
+        1585832,
+        1586006,
+        1421066,
+        1456776
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        645374,
+        641471,
+        765398,
+        872995,
+        674101,
+        719015,
+        671278,
+        695797,
+        768814,
+        719076,
+        761276
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        889301,
+        787425,
+        860822,
+        804098,
+        902466,
+        757991,
+        769077,
+        744574,
+        763145,
+        866522,
+        807713
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        739666,
+        681760,
+        730186,
+        647534,
+        656620,
+        650429,
+        676919,
+        718589,
+        645426,
+        720623,
+        627119
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        785048,
+        860908,
+        836777,
+        639633,
+        694642,
+        634882,
+        693423,
+        627874,
+        696536,
+        657392,
+        738743
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        909932,
+        851496,
+        847131,
+        1968084,
+        868423,
+        1037358,
+        846951,
+        913691,
+        834292,
+        864917,
+        902471
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1559735,
+        1383941,
+        1582650,
+        1391552,
+        1492586,
+        1505864,
+        1415337,
+        1618956,
+        1418295,
+        1557207,
+        1464666
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-1",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        654035,
+        726795,
+        643442,
+        648777,
+        655543,
+        648737,
+        645077,
+        616507,
+        1013058,
+        613577,
+        783202
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1360887,
+        1328224,
+        1512946,
+        3451133,
+        2029397,
+        1308430,
+        1218067,
+        1216968,
+        1367680,
+        1309170,
+        1263122
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1042112,
+        1099728,
+        1178100,
+        1110517,
+        1299189,
+        1239527,
+        1205248,
+        1102836,
+        1104223,
+        1040112,
+        1284319
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1134583,
+        1257622,
+        1161614,
+        1106680,
+        2107783,
+        2090299,
+        1231711,
+        1174026,
+        1129342,
+        1044309,
+        1106439
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1336069,
+        1287452,
+        1264740,
+        1627333,
+        1345665,
+        1433749,
+        1372217,
+        1262891,
+        1413237,
+        1373491,
+        1438489
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1881996,
+        2026643,
+        1995963,
+        2255150,
+        2200230,
+        2063571,
+        1966963,
+        1902720,
+        1889321,
+        2066545,
+        2051356
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1137532,
+        1177570,
+        1295109,
+        1285878,
+        1249675,
+        1109281,
+        1058077,
+        1101246,
+        1098128,
+        1342096,
+        1103344
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1018043,
+        914932,
+        851975,
+        797862,
+        763686,
+        861862,
+        825941,
+        830013,
+        788185,
+        972001,
+        797479
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        703346,
+        731498,
+        653381,
+        801513,
+        667236,
+        707337,
+        755332,
+        739685,
+        796696,
+        1077646,
+        672780
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        680236,
+        696961,
+        834487,
+        805588,
+        863822,
+        829201,
+        682396,
+        673622,
+        808537,
+        684192,
+        682553
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        956740,
+        884404,
+        948366,
+        918203,
+        869811,
+        925254,
+        883058,
+        865871,
+        1102659,
+        1035869,
+        891853
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1558486,
+        1418576,
+        1671384,
+        1467172,
+        1482398,
+        2168008,
+        1485294,
+        1536321,
+        1585751,
+        1557732,
+        1429617
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        690424,
+        775405,
+        752750,
+        632228,
+        739302,
+        672827,
+        667552,
+        1037077,
+        671450,
+        713816,
+        636088
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1151257,
+        1035035,
+        1171806,
+        1224383,
+        1182972,
+        1111861,
+        1085072,
+        1288441,
+        1086069,
+        1086629,
+        1170409
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1004370,
+        878939,
+        930339,
+        2438811,
+        987110,
+        1243975,
+        959574,
+        1028306,
+        1104732,
+        1087270,
+        948158
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1058767,
+        969106,
+        1038024,
+        940970,
+        981263,
+        1087102,
+        951583,
+        947105,
+        949398,
+        912833,
+        1102716
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1206201,
+        1138304,
+        1128634,
+        1170568,
+        1833086,
+        1857490,
+        1647113,
+        1115581,
+        1124569,
+        1211982,
+        1196152
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1731452,
+        1702009,
+        1719540,
+        1826742,
+        1715340,
+        1677276,
+        1662349,
+        1846510,
+        1826696,
+        1783469,
+        1800799
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-2",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        991561,
+        923192,
+        998594,
+        973307,
+        918347,
+        987629,
+        964367,
+        1238041,
+        928923,
+        894977,
+        993016
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1273737,
+        1213146,
+        1196790,
+        1495466,
+        1309363,
+        1473327,
+        1447705,
+        1293727,
+        1273085,
+        1279980,
+        1321307
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1154824,
+        1121284,
+        1099464,
+        1106660,
+        1094668,
+        1127739,
+        1194723,
+        1164511,
+        1127207,
+        1140479,
+        1885296
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1234402,
+        1206974,
+        1157280,
+        1287135,
+        1085347,
+        1203881,
+        1117544,
+        1123352,
+        1257581,
+        1133433,
+        1150167
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 16,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1395503,
+        1315734,
+        1346169,
+        1197401,
+        1360387,
+        1284140,
+        1342534,
+        1498554,
+        1173272,
+        1252600,
+        1458091
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1958894,
+        1976313,
+        2721598,
+        2217555,
+        1841371,
+        1927525,
+        1995332,
+        2038410,
+        1928365,
+        2036655,
+        2187859
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1092073,
+        1168849,
+        1089872,
+        1090322,
+        1142794,
+        1170737,
+        1082579,
+        1512828,
+        1119683,
+        1100034,
+        1081689
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 1,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1170612,
+        1127767,
+        1386441,
+        1022000,
+        957754,
+        1099598,
+        1086846,
+        980171,
+        1053441,
+        1228527,
+        1033088
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        814906,
+        882824,
+        878799,
+        847525,
+        811270,
+        820714,
+        859051,
+        950331,
+        856982,
+        840286,
+        885372
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        907434,
+        1100672,
+        831386,
+        897635,
+        847338,
+        935708,
+        823932,
+        813034,
+        861438,
+        829869,
+        920416
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1059758,
+        1160920,
+        1246441,
+        1066102,
+        1168956,
+        1085068,
+        1064004,
+        1064385,
+        1098984,
+        1120228,
+        1052356
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1616056,
+        1758740,
+        1677217,
+        2097608,
+        1638124,
+        1818551,
+        1624934,
+        1766663,
+        1793047,
+        1782946,
+        1684954
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        881846,
+        869637,
+        946895,
+        776642,
+        842976,
+        906914,
+        852112,
+        1069139,
+        848173,
+        848101,
+        863543
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 2,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1490115,
+        1411728,
+        1474687,
+        1286020,
+        1404362,
+        1778997,
+        1590534,
+        1368545,
+        1372933,
+        1378189,
+        1532387
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 256,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1208586,
+        1135466,
+        1195513,
+        1199493,
+        1203244,
+        1228224,
+        1265335,
+        1168833,
+        1490324,
+        1207250,
+        1114846
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 272,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1312693,
+        1332210,
+        1271371,
+        1586305,
+        1214639,
+        1269404,
+        1129975,
+        1192449,
+        1233245,
+        1332517,
+        1222304
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 688,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 16,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1477187,
+        1645921,
+        1490548,
+        2014450,
+        1360303,
+        1779265,
+        1390658,
+        1654397,
+        1365588,
+        1541259,
+        1366891
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 704,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        2179559,
+        2019709,
+        2246979,
+        2153282,
+        1944874,
+        1934343,
+        1976387,
+        2267802,
+        1865309,
+        1952651,
+        1872088
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4096,
+      "tier": 3,
+      "transpose": 1
+    },
+    {
+      "compiler": "icx-4",
+      "footprint": {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      "k": 2048,
+      "m": 96,
+      "n": 256,
+      "ns": [
+        1194865,
+        1209534,
+        1326648,
+        1169504,
+        1187591,
+        1321965,
+        1255541,
+        1238801,
+        1265363,
+        1645934,
+        1344488
+      ],
+      "output": "edf9df8e6d30a3ba6167d858f2f30a484c988509d7708f29a5b3af44a56def6b",
+      "pitch": 4112,
+      "tier": 3,
+      "transpose": 1
+    }
+  ],
+  "static": {
+    "gcc-1": {
+      "sha256": "964dcc92325d3635781c0931827b9d867c70b878bd9cd85fff1885a8adb70ef7",
+      "symbols": {
+        "avx2_rows": {
+          "broadcasts": 6,
+          "fma_ps": 12,
+          "instructions": 293,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_tiers": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 17,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_update": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 262,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "wide12": {
+          "broadcasts": 13,
+          "fma_ps": 24,
+          "instructions": 620,
+          "zmm": 206,
+          "zmm_stack_refs": 1
+        },
+        "wide8": {
+          "broadcasts": 8,
+          "fma_ps": 16,
+          "instructions": 467,
+          "zmm": 138,
+          "zmm_stack_refs": 0
+        }
+      }
+    },
+    "gcc-2": {
+      "sha256": "8ff70831cc4db40ca986f332575b19c3bd60bebec8a9bc46e3d8ead501b0470a",
+      "symbols": {
+        "avx2_rows": {
+          "broadcasts": 18,
+          "fma_ps": 36,
+          "instructions": 345,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_tiers": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 17,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_update": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 262,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "wide12": {
+          "broadcasts": 37,
+          "fma_ps": 72,
+          "instructions": 729,
+          "zmm": 292,
+          "zmm_stack_refs": 1
+        },
+        "wide8": {
+          "broadcasts": 24,
+          "fma_ps": 48,
+          "instructions": 524,
+          "zmm": 194,
+          "zmm_stack_refs": 0
+        }
+      }
+    },
+    "gcc-4": {
+      "sha256": "6607ca3144350b20838d14df9319823cd7a9a0a314719efd77b30f19d4756f67",
+      "symbols": {
+        "avx2_rows": {
+          "broadcasts": 42,
+          "fma_ps": 84,
+          "instructions": 438,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_tiers": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 17,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_update": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 262,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "wide12": {
+          "broadcasts": 85,
+          "fma_ps": 168,
+          "instructions": 919,
+          "zmm": 456,
+          "zmm_stack_refs": 1
+        },
+        "wide8": {
+          "broadcasts": 56,
+          "fma_ps": 112,
+          "instructions": 662,
+          "zmm": 306,
+          "zmm_stack_refs": 0
+        }
+      }
+    },
+    "icx-1": {
+      "sha256": "0271fe9e64ba51a67652a261645ded92abf86dbf5e4a6693888c088d8efea180",
+      "symbols": {
+        "avx2_rows": {
+          "broadcasts": 37,
+          "fma_ps": 48,
+          "instructions": 1194,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_tiers": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 11,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_update": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 1261,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "scalar": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 389,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "wide12": {
+          "broadcasts": 72,
+          "fma_ps": 96,
+          "instructions": 1759,
+          "zmm": 684,
+          "zmm_stack_refs": 174
+        },
+        "wide8": {
+          "broadcasts": 52,
+          "fma_ps": 64,
+          "instructions": 1334,
+          "zmm": 464,
+          "zmm_stack_refs": 106
+        }
+      }
+    },
+    "icx-2": {
+      "sha256": "90396f0a5d86fa121507f0a43210f3ea548b3edb7e77d670e2da3b9a5c11c4bc",
+      "symbols": {
+        "avx2_rows": {
+          "broadcasts": 85,
+          "fma_ps": 144,
+          "instructions": 1516,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_tiers": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 11,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_update": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 1261,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "scalar": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 389,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "wide12": {
+          "broadcasts": 168,
+          "fma_ps": 288,
+          "instructions": 2646,
+          "zmm": 1391,
+          "zmm_stack_refs": 548
+        },
+        "wide8": {
+          "broadcasts": 116,
+          "fma_ps": 192,
+          "instructions": 1759,
+          "zmm": 720,
+          "zmm_stack_refs": 114
+        }
+      }
+    },
+    "icx-4": {
+      "sha256": "073a50ac608a54c27944d79cca02819e820bfb873e8e5ed3bb18e029b82eaab3",
+      "symbols": {
+        "avx2_rows": {
+          "broadcasts": 133,
+          "fma_ps": 240,
+          "instructions": 1890,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_tiers": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 11,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "bcir_tile_update": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 1261,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "scalar": {
+          "broadcasts": 0,
+          "fma_ps": 0,
+          "instructions": 389,
+          "zmm": 0,
+          "zmm_stack_refs": 0
+        },
+        "wide12": {
+          "broadcasts": 264,
+          "fma_ps": 480,
+          "instructions": 3336,
+          "zmm": 1886,
+          "zmm_stack_refs": 718
+        },
+        "wide8": {
+          "broadcasts": 180,
+          "fma_ps": 320,
+          "instructions": 2308,
+          "zmm": 1090,
+          "zmm_stack_refs": 260
+        }
+      }
+    }
+  }
+}

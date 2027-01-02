@@ -1,0 +1,257 @@
+{
+  "cases": [
+    {
+      "paths": {
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:324 > native_pack.py:training_pack:277 > native_launch.py:step_program:859": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:324 > native_pack.py:training_pack:278 > native_pack.py:program_pack:429 > native_pack.py:<genexpr>:429 > <string>:__init__:3": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:810 > static_memory.py:incumbent_layout:712 > static_memory.py:best_fit_layout:691 > static_memory.py:<genexpr>:691": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:862": 2,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:876": 1294,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:877": 247,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:879 > static_memory.py:_align:113": 31,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:879 > static_memory.py:_align:116 > static_memory.py:_checked_add:107": 33,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:880": 91,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:884": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:891 > static_memory.py:_align:113": 5,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:891 > static_memory.py:_align:116 > static_memory.py:_checked_add:107": 2,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:844": 8,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:852": 31,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:854": 6,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:858 > static_memory.py:_align:113": 4,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:858 > static_memory.py:_align:116 > static_memory.py:_checked_add:107": 2,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:896": 6,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:909": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:19 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:19 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > streampack_abi.py:<module>:38 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:19 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > streampack_abi.py:<module>:38 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:19 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > streampack_abi.py:<module>:38 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > streampack.py:<module>:82 > dataclasses.py:wrap:1265 > dataclasses.py:_process_class:1092 > dataclasses.py:_cmp_fn:667 > dataclasses.py:_create_fn:473 > <string>:<module>:0": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:29 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > execution_plan_abi.py:<module>:67 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:921 > <frozen importlib._bootstrap>:module_from_spec:819 > <frozen importlib._bootstrap>:_init_module_attrs:798 > <frozen importlib._bootstrap>:cached:638 > <frozen importlib._bootstrap_external>:_get_cached:618 > <frozen importlib._bootstrap_external>:cache_from_source:513": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:29 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > execution_plan_abi.py:<module>:67 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > execution_plan.py:<module>:121 > dataclasses.py:wrap:1265 > dataclasses.py:_process_class:1063 > dataclasses.py:_init_fn:619 > dataclasses.py:_create_fn:473 > <string>:<module>:0": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:37 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > control_abi.py:<module>:35 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1322 > <frozen importlib._bootstrap>:_find_spec:1262 > <frozen importlib._bootstrap_external>:find_spec:1532 > <frozen importlib._bootstrap_external>:_get_spec:1506 > <frozen importlib._bootstrap_external>:find_spec:1605 > <frozen importlib._bootstrap_external>:_path_stat:147": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:59 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:550 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1310 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > __init__.py:<module>:70 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 2,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:560 > _collector.py:run:41 > execution_plan.py:plan_from_realization:227 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:560 > _collector.py:run:41 > execution_plan.py:plan_from_realization:227 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > schedule.py:<module>:55 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > async_tokens.py:<module>:19 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > concurrency.py:<module>:32 > dataclasses.py:dataclass:1275 > dataclasses.py:wrap:1265 > dataclasses.py:_process_class:1134 > inspect.py:__str__:3340 > inspect.py:formatannotation:1475": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:560 > _collector.py:run:41 > execution_plan.py:plan_from_realization:244 > _collector.py:run:38 > schedule.py:schedule_plan:865 > _collector.py:run:38 > schedule.py:schedule_eft:513 > schedule.py:_dispatch:335 > schedule.py:run:274 > <string>:__init__:2": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:331 > ham.py:residency:204 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 2,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:331 > ham.py:residency:204 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > ham.py:<module>:104 > dataclasses.py:wrap:1265 > dataclasses.py:_process_class:1083 > dataclasses.py:_repr_fn:628 > dataclasses.py:_create_fn:473 > <string>:<module>:0": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:331 > ham.py:residency:204 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > ham.py:<module>:25 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 2,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:331 > ham.py:residency:204 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > ham.py:<module>:530 > dataclasses.py:wrap:1265 > dataclasses.py:_process_class:994 > dataclasses.py:_get_field:775 > dataclasses.py:field:404": 1,
+        "measure.py:setup:105 > native_pack.py:claims:262 > native_pack.py:<genexpr>:262": 1,
+        "measure.py:setup:84 > <frozen importlib._bootstrap>:_handle_fromlist:1415 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > native_pack.py:<module>:483 > dataclasses.py:wrap:1265 > dataclasses.py:_process_class:1114 > dataclasses.py:_frozen_get_del_attr:644 > dataclasses.py:_create_fn:473 > <string>:<module>:0": 1,
+        "measure.py:setup:84 > <frozen importlib._bootstrap>:_handle_fromlist:1415 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > native_pack.py:<module>:67 > <frozen importlib._bootstrap>:_handle_fromlist:1415 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 2,
+        "measure.py:setup:84 > <frozen importlib._bootstrap>:_handle_fromlist:1415 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > native_pack.py:<module>:67 > <frozen importlib._bootstrap>:_handle_fromlist:1415 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:999 > <frozen importlib._bootstrap>:_call_with_frames_removed:488 > native_launch.py:<module>:53 > <frozen importlib._bootstrap>:_find_and_load:1360 > <frozen importlib._bootstrap>:_find_and_load_unlocked:1331 > <frozen importlib._bootstrap>:_load_unlocked:935 > <frozen importlib._bootstrap_external>:exec_module:995 > <frozen importlib._bootstrap_external>:get_code:1133 > <frozen importlib._bootstrap_external>:source_to_code:1063 > <frozen importlib._bootstrap>:_call_with_frames_removed:488": 1,
+        "measure.py:setup:88 > native.py:__init__:844 > random.py:gauss:582": 1,
+        "measure.py:setup:88 > native.py:__init__:844 > random.py:gauss:584": 1,
+        "measure.py:setup:93 > native_pack.py:training_pack:278 > native_pack.py:program_pack:408": 1,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:862": 2,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:876": 1280,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:877": 266,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:877 > diagnose.py:capture:36 > pathlib.py:name:586 > pathlib.py:_tail:574 > pathlib.py:_load_parts:415 > pathlib.py:_parse_path:404": 1,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:879 > static_memory.py:_align:113": 26,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:879 > static_memory.py:_align:116 > static_memory.py:_checked_add:107": 25,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:880": 88,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:884": 5,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:891 > static_memory.py:_align:113": 7,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:891 > static_memory.py:_align:116 > static_memory.py:_checked_add:107": 5,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:844": 11,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:852": 30,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:854": 1,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:858 > static_memory.py:_align:113": 1,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:895 > static_memory.py:first_offset:858 > static_memory.py:_align:116 > static_memory.py:_checked_add:107": 4,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:896": 8,
+        "measure.py:setup:95 > native.py:__init__:844 > random.py:gauss:583": 1,
+        "measure.py:setup:95 > native.py:__init__:844 > random.py:gauss:584": 1
+      },
+      "placement": [
+        {
+          "items": 87,
+          "probes": [
+            {
+              "bound": 49120,
+              "budget": 1,
+              "elapsed_ns": 3674915,
+              "expanded": 1,
+              "extent": 49152,
+              "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+              "reason": "budget"
+            },
+            {
+              "bound": 49120,
+              "budget": 64,
+              "elapsed_ns": 5489005,
+              "expanded": 64,
+              "extent": 49152,
+              "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+              "reason": "budget"
+            },
+            {
+              "bound": 49120,
+              "budget": 2048,
+              "elapsed_ns": 97803117,
+              "expanded": 2048,
+              "extent": 49152,
+              "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+              "reason": "budget"
+            }
+          ],
+          "result": {
+            "bound": 49120,
+            "budget": 200000,
+            "elapsed_ns": 9520536758,
+            "expanded": 200000,
+            "extent": 49152,
+            "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+            "reason": "budget"
+          }
+        }
+      ],
+      "samples": 3557,
+      "setup": {
+        "artifact": "d0d21f2dc87b1afe881f3d85f815f93c6148dc89c01f34bb2b29eed9bbab3f5e",
+        "claims": 122,
+        "groups": 19,
+        "instance_masks": {
+          "attention": 7,
+          "gemm": 7
+        },
+        "memory_bytes": 517472,
+        "pack_bytes": 24201,
+        "pack_sha256": "63779319f0c2fc9a020d438825c414ddb45d3b8a8816758115a65fc13307bc64",
+        "pack_version": 4,
+        "parameters": 29270,
+        "phases": 89,
+        "plan_bytes": 18486,
+        "plan_sha256": "083602a7c851a43781041e8fe3808350abd72de3e22fa53bd185082c10c4ee78",
+        "plan_version": 1,
+        "prepare_ns": 9671780692,
+        "transient_floats": 12288,
+        "words_bytes": 46848,
+        "words_sha256": "ba4935426d4393a8d6e114c9fa82cb096f9267e74d7057b148de960a1fd9eda4"
+      },
+      "shape": [
+        1,
+        8,
+        32,
+        1
+      ],
+      "sizing": [
+        {
+          "items": 87,
+          "probes": [
+            {
+              "bound": 49120,
+              "budget": 1,
+              "elapsed_ns": 4145569,
+              "expanded": 1,
+              "extent": 49152,
+              "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+              "reason": "budget"
+            },
+            {
+              "bound": 49120,
+              "budget": 64,
+              "elapsed_ns": 5379411,
+              "expanded": 64,
+              "extent": 49152,
+              "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+              "reason": "budget"
+            },
+            {
+              "bound": 49120,
+              "budget": 2048,
+              "elapsed_ns": 93850651,
+              "expanded": 2048,
+              "extent": 49152,
+              "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+              "reason": "budget"
+            }
+          ],
+          "result": {
+            "bound": 49120,
+            "budget": 200000,
+            "elapsed_ns": 9155461047,
+            "expanded": 200000,
+            "extent": 49152,
+            "offsets": "b832122dd52c208834a048ac5a6bbee72076426fa0900166bce393883bd4aa7b",
+            "reason": "budget"
+          }
+        }
+      ]
+    },
+    {
+      "paths": {
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:324 > native_pack.py:training_pack:278 > native_pack.py:program_pack:392 > native_pack.py:end_meeting:338": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:325 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:810 > static_memory.py:incumbent_layout:712 > static_memory.py:best_fit_layout:691 > static_memory.py:<genexpr>:691 > static_memory.py:conflicts:507": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:326 > native_pack.py:pack_artifacts:564 > execution_plan_abi.py:encode_plan:496 > execution_plan_abi.py:validate_plan:290 > execution_plan_abi.py:_checked_str:127": 1,
+        "measure.py:setup:100 > stream.py:__init__:223 > ham.py:prepare:331 > ham.py:residency:224 > ham.py:verify_ham_plan:1309 > ham.py:digest:247 > ham.py:to_dict:234 > dataclasses.py:asdict:1329 > dataclasses.py:_asdict_inner:1339": 1,
+        "measure.py:setup:93 > native_pack.py:training_pack:278 > native_pack.py:program_pack:380": 1,
+        "measure.py:setup:94 > native_pack.py:place_by_lifetime:534 > diagnose.py:observe:47 > static_memory.py:exact_layout:810 > static_memory.py:incumbent_layout:712 > static_memory.py:best_fit_layout:698": 1,
+        "measure.py:setup:95 > native.py:__init__:844": 1,
+        "measure.py:setup:95 > native.py:__init__:844 > random.py:gauss:583": 1
+      },
+      "placement": [
+        {
+          "items": 87,
+          "probes": [],
+          "result": {
+            "bound": 907776,
+            "budget": 200000,
+            "elapsed_ns": 3603662,
+            "expanded": 0,
+            "extent": 907776,
+            "offsets": "19c3b0b3d806d4b74499c3ad84fe5e3c5decb1b8d448286bcd606db5fc5548b3",
+            "reason": "optimal"
+          }
+        }
+      ],
+      "samples": 8,
+      "setup": {
+        "artifact": "045d419c50ca69f8842270bc8447e07277e6696bead14768de9711484d58ef72",
+        "claims": 122,
+        "groups": 19,
+        "instance_masks": {
+          "attention": 7,
+          "gemm": 7
+        },
+        "memory_bytes": 1376096,
+        "pack_bytes": 24201,
+        "pack_sha256": "7116167b70a7d6932867d3ef2a3a9dc2a1bccda1f2268ee097a489e91a109e04",
+        "pack_version": 4,
+        "parameters": 29270,
+        "phases": 89,
+        "plan_bytes": 18486,
+        "plan_sha256": "63e3147925c2cd19104f87cac2dab8a3d66de0c5708346aa6b298d10fd1c0a7e",
+        "plan_version": 1,
+        "prepare_ns": 21846269,
+        "transient_floats": 226944,
+        "words_bytes": 46848,
+        "words_sha256": "d7cabd2979482064a5cd71eb8f13f555ab3176b61ff9d64d5367399cd795ed8a"
+      },
+      "shape": [
+        1,
+        128,
+        32,
+        2
+      ],
+      "sizing": [
+        {
+          "items": 87,
+          "probes": [],
+          "result": {
+            "bound": 907776,
+            "budget": 200000,
+            "elapsed_ns": 3943977,
+            "expanded": 0,
+            "extent": 907776,
+            "offsets": "19c3b0b3d806d4b74499c3ad84fe5e3c5decb1b8d448286bcd606db5fc5548b3",
+            "reason": "optimal"
+          }
+        }
+      ]
+    }
+  ],
+  "library_sha256": "a7c49ac50fe1c93cdfcf77cc6046fc0b054742595b80bbcecc8c1cf54b03787d",
+  "period_us": 5000
+}

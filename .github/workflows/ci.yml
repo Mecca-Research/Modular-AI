@@ -38,12 +38,13 @@ jobs:
             BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization
             BCIR Model Training/Unicode Language Processing/bcir-intel-phase1
             BCIR Model Training/Unicode Language Processing/bcir-intel-phase2
+            BCIR Model Training/Unicode Language Processing/bcir-intel-phase3
       - &toolkit
         name: BCIR toolkit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
-          ref: a219d5891e28044dad4c4f8190e7e760a38c03ee
+          ref: b1cc69ca582e8e876e8fe7c89a2765a3644970ef
           persist-credentials: false
           path: bcir
       - name: Python with Unicode 17
@@ -81,13 +82,23 @@ jobs:
           ref: d713f726cfb6b7075ec33b505e69dab3adac3e87
           persist-credentials: false
           path: phase1
+      - name: Original Intel Phase 2 toolkit for its pinned release audit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
+          ref: a219d5891e28044dad4c4f8190e7e760a38c03ee
+          persist-credentials: false
+          path: phase2
       - name: Verify Intel Phase 1 profiles, paired training and checkpoint Git IDs
         working-directory: phase1
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase1/check.py"
       - name: Audit Intel Phase 2 training, evidence, HAM and StreamPack
+        working-directory: phase2
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase2/check.py"
-      - name: Replicate Intel Q15 on the runner when the required topology is visible
-        run: python -B "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase2/interference.py" --ci
+      - name: Audit Intel Phase 3 gradients, profiles, libraries and layout
+        run: python -B "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase3/check.py"
+      - name: Replicate exact packed updates and Q15 when an Intel host is visible
+        run: python -B "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase3/replica.py"
       - name: Rebuild UnicodeData properties and compare generation identities
         run: |
           python database/python_ucd.py --sources build/full/sources --profile hangul-storage-v1 --output build/python-ucd
@@ -227,6 +238,10 @@ jobs:
         env:
           MKL_CBWR: COMPATIBLE
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase2/service.py" public build/phase2
+      - name: Verify Phase 3 evidence for all 24 public profiles
+        env:
+          MKL_CBWR: COMPATIBLE
+        run: python -B "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase3/service/paired.py" public --work build/phase3
       - name: Rebuild and train without checkpoint input
         if: runner.os == 'Linux'
         run: |
@@ -597,3 +612,32 @@ jobs:
       # needs them: the snapshot must still describe dialects this build actually has.
       - name: LLVM training MLIR dialect coverage (owns the drift check)
         run: python3 training/llvm/tools/verify-mlir-coverage.py --require-tools
+
+  intel-replay:
+    name: Matched B0 training on the available Intel CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - *toolkit
+      - name: Frozen training inputs and historical engine sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: data
+          sparse-checkout: |
+            BCIR Model Training/bcir-haswell-v3-vs-intel-stacks-study/src
+            BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization
+            BCIR Model Training/Unicode Language Processing/bcir-intel-phase1
+            BCIR Model Training/Unicode Language Processing/bcir-intel-phase2
+            BCIR Model Training/Unicode Language Processing/bcir-intel-phase3
+      - name: Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Compare all 120 updates on three seeds across v3 and both driver phases
+        run: |
+          python -m pip install --disable-pip-version-check --no-input numpy==2.3.5
+          python -B "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase3/second.py"

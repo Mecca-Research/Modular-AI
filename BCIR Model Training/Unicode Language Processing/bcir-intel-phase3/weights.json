@@ -1,0 +1,92 @@
+{
+  "B0-101": {
+    "blob": "dcba5d8847b04a2803d206f06fa316d9210bc8ce",
+    "bytes": 25802104,
+    "path": "BCIR Model Training/checkpoints-2026-12/haswell-v3-2026-12-29/l1/L1_BCIR_v3_B0_GQA_st120_s101.amixckpt",
+    "sha256": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9"
+  },
+  "B0-202": {
+    "blob": "eb774c78ea1d459c2f8951ac06aa8eeae0ad5bca",
+    "bytes": 25802104,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/B0_GQA-202.amixckpt",
+    "sha256": "2a81412852fce6abd0efa1e6f44ad02c595fb3105eb18cc6abc43a4a7ed4cdf4"
+  },
+  "B0-303": {
+    "blob": "39c2cfb46f9810da0e083767ee92c54279e1ef9d",
+    "bytes": 25802104,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase1-2027-01-01/B0_GQA-303.amixckpt",
+    "sha256": "9304091cd13fa248c6f08b9202bbd8f653a21d8b73b1ac9630f55a031df89bdd"
+  },
+  "norm-101-control": {
+    "blob": "847b2598e99184e4ddbdf2c876ae992a5888a726",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/norm-101.amixckpt",
+    "sha256": "9ccf739c5cfd96e84a1c0ffb6f42e08662c76b1e145794a997ecccd10815c522"
+  },
+  "norm-101-stable": {
+    "blob": "34d6ee6345b764313d89d24d3edadd1e46517597",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase3-2027-01-02/norm-101-stable.amixckpt",
+    "sha256": "29018e28bbe428e2307ffd13f7f5e7a8ba8faea7b4e595fecbe6be0c5de34a0a"
+  },
+  "norm-202-control": {
+    "blob": "b3920418e6b37233ab1e20afa2133ac7daa69edc",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/norm-202.amixckpt",
+    "sha256": "70e237e990c3e330b6c0372fbb10de35447f27dbdda84fbf8b1aa26508370ac3"
+  },
+  "norm-202-stable": {
+    "blob": "77344bc3cba9c155120f3a0d1f764fe66712cf09",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase3-2027-01-02/norm-202-stable.amixckpt",
+    "sha256": "4b48bd9ff696725814d088b4562952a2b9b4844f8d987f3a4ac199d2eada101d"
+  },
+  "norm-303-control": {
+    "blob": "7a5fab4946d9813ddeff3be3d351f0d91d9d8e91",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/norm-303.amixckpt",
+    "sha256": "b4f6ffb74e691ddd590a8f0dccb35c2ca738d8c73b7fc325d912739c0b4f992d"
+  },
+  "norm-303-stable": {
+    "blob": "7a5fab4946d9813ddeff3be3d351f0d91d9d8e91",
+    "bytes": 25765240,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/norm-303.amixckpt",
+    "sha256": "b4f6ffb74e691ddd590a8f0dccb35c2ca738d8c73b7fc325d912739c0b4f992d"
+  },
+  "plain-101-control": {
+    "blob": "828f554da8fbfbe95ea112d88c7c1d8c5d1f4a22",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/plain-101.amixckpt",
+    "sha256": "b9012e1d138c09f319deada0761d7dcd9aef3491b7b664b6a7521ba70b925a06"
+  },
+  "plain-101-stable": {
+    "blob": "d0781aaba21e42d66ed002af6b5b0914f2451a67",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase3-2027-01-02/plain-101-stable.amixckpt",
+    "sha256": "2c58f300bc87feb2bdaeb19d763a2ed1dae12c2b8cc8b14b445f802ddde96d11"
+  },
+  "plain-202-control": {
+    "blob": "cfd6192cf05ff6163d39de9e40788a9aa554fb5a",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/plain-202.amixckpt",
+    "sha256": "5ca35e089f465dc06721d1c69227418efe756c60a2d3a5a8ebbd5a8b5fb27652"
+  },
+  "plain-202-stable": {
+    "blob": "31de960941176d467721f3180ae37a482ea6ebbb",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase3-2027-01-02/plain-202-stable.amixckpt",
+    "sha256": "3c636a69dfafadeaa6322702ef2eeb35d59f6799691582e58d014674d3dba401"
+  },
+  "plain-303-control": {
+    "blob": "66d09915234f942ff05b2fc06a474fdae8f5a0d9",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/plain-303.amixckpt",
+    "sha256": "cd080cd94351bfcd758b49f90c4b5133b6fbee89911500dd83596fa6c5bb93f9"
+  },
+  "plain-303-stable": {
+    "blob": "66d09915234f942ff05b2fc06a474fdae8f5a0d9",
+    "bytes": 25762168,
+    "path": "BCIR Model Training/checkpoints-2027-01/intel-phase2-2027-01-01/plain-303.amixckpt",
+    "sha256": "cd080cd94351bfcd758b49f90c4b5133b6fbee89911500dd83596fa6c5bb93f9"
+  }
+}
