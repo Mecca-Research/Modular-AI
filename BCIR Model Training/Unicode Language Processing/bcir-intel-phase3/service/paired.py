@@ -180,6 +180,9 @@ def run(args):
                 kernel = evidence.Kernel(scan.Library(scan.build(td)), "scalar", 16)
             with patch.object(evidence, "evaluate", new.evaluate):
                 phase.smoke(kernel, models, lab.split(), True)
+                # The prior smoke helper calls verify_live only on its last batch.
+                for profile in lab.SCRIPTS:
+                    phase.verify_live(kernel, profile)
             return
         EV.mkdir(exist_ok=True)
         kernel = validate_kernel(td)

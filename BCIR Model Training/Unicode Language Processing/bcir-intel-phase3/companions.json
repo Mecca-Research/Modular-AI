@@ -1,0 +1,18 @@
+{
+  "headers": "libopenmpi-dev_5.0.7-1_amd64.deb",
+  "headers_sha256": "e301a429da4839d0bfed81cee3ed104c2975cbdd46370831039b8636bf5966ca",
+  "launcher": "Open MPI 5.0.7",
+  "ranks": 2,
+  "results": [
+    "oneTBB + IPP and parallel oneDPL match 8197 signed 64-bit scores",
+    "SYCL CPU INTEL(R) XEON(R) PLATINUM 8573C matches 8197 signed 64-bit scores",
+    "oneCCL two-rank all-reduce matched 12 x 5632 elements"
+  ],
+  "transport": "OFI tcp",
+  "warnings": [
+    "The CPU wrapper libccl.so.1 links the core libccl.so.2. ld warned about a possible conflict.",
+    "OpenMP collectives require the MPI transport, disabling",
+    "could not get local_idx/count from environment variables, trying to get them from ATL",
+    "no membind support for NUMA node 0, skip thread membind"
+  ]
+}

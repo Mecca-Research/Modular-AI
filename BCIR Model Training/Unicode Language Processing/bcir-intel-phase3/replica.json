@@ -1,0 +1,354 @@
+{
+  "cores": [
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "0-1",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "0-1",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 0,
+      "cpu": 0,
+      "siblings": "0",
+      "socket": 0
+    },
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "0-1",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "0-1",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 1,
+      "cpu": 1,
+      "siblings": "1",
+      "socket": 0
+    },
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "2",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "2",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 2,
+      "cpu": 2,
+      "siblings": "2",
+      "socket": 0
+    }
+  ],
+  "placement": [
+    0,
+    2
+  ],
+  "q15": {
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "counters": {
+      "cpu_pmu": false,
+      "hardware_counts": "skipped, no PMU collection in the portable runner",
+      "memory_pmu": false,
+      "perf_event_paranoid": "2",
+      "perf_installed": false,
+      "reported_khz_snapshot": null
+    },
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "reference": [
+      "8220aeb2cce17687924c0d206efc13673b50792a4999a9962b3268f63e5a410d",
+      "c51cb45693349319523300ce4ad7d0701fb4ed8acca55fc375efa99cfe4d06d6"
+    ],
+    "rounds": 11,
+    "runs": [
+      {
+        "cpu": 0,
+        "median_ns": [
+          {
+            "avx2-0": 19552,
+            "avx2-4": 19181,
+            "avx2-8": 19191,
+            "vl-0": 20984,
+            "vl-4": 26523,
+            "vl-8": 26388,
+            "vnni": 12706
+          },
+          {
+            "avx2-0": 489507,
+            "avx2-4": 464978,
+            "avx2-8": 482318,
+            "vl-0": 492621,
+            "vl-4": 635439,
+            "vl-8": 645743,
+            "vnni": 294706
+          }
+        ],
+        "mode": "idle",
+        "peer": null
+      },
+      {
+        "cpu": 0,
+        "median_ns": [
+          {
+            "avx2-0": 27693,
+            "avx2-4": 24178,
+            "avx2-8": 23724,
+            "vl-0": 26930,
+            "vl-4": 33567,
+            "vl-8": 32737,
+            "vnni": 17354
+          },
+          {
+            "avx2-0": 642917,
+            "avx2-4": 564395,
+            "avx2-8": 597797,
+            "vl-0": 617135,
+            "vl-4": 794975,
+            "vl-8": 789156,
+            "vnni": 349662
+          }
+        ],
+        "mode": "cpu",
+        "peer": 1
+      },
+      {
+        "cpu": 0,
+        "median_ns": [
+          {
+            "avx2-0": 19582,
+            "avx2-4": 19181,
+            "avx2-8": 19185,
+            "vl-0": 21063,
+            "vl-4": 26722,
+            "vl-8": 26590,
+            "vnni": 14398
+          },
+          {
+            "avx2-0": 429621,
+            "avx2-4": 463322,
+            "avx2-8": 440427,
+            "vl-0": 475967,
+            "vl-4": 659219,
+            "vl-8": 641988,
+            "vnni": 293998
+          }
+        ],
+        "mode": "cpu",
+        "peer": 2
+      },
+      {
+        "cpu": 0,
+        "median_ns": [
+          {
+            "avx2-0": 62028,
+            "avx2-4": 51166,
+            "avx2-8": 44464,
+            "vl-0": 44524,
+            "vl-4": 50893,
+            "vl-8": 51246,
+            "vnni": 25521
+          },
+          {
+            "avx2-0": 1636846,
+            "avx2-4": 1550869,
+            "avx2-8": 1505969,
+            "vl-0": 1424428,
+            "vl-4": 1702869,
+            "vl-8": 1701657,
+            "vnni": 720522
+          }
+        ],
+        "mode": "copy",
+        "peer": 1
+      },
+      {
+        "cpu": 0,
+        "median_ns": [
+          {
+            "avx2-0": 19556,
+            "avx2-4": 19036,
+            "avx2-8": 19066,
+            "vl-0": 21112,
+            "vl-4": 26612,
+            "vl-8": 26742,
+            "vnni": 14485
+          },
+          {
+            "avx2-0": 453782,
+            "avx2-4": 467482,
+            "avx2-8": 490507,
+            "vl-0": 469668,
+            "vl-4": 669509,
+            "vl-8": 669994,
+            "vnni": 272283
+          }
+        ],
+        "mode": "copy",
+        "peer": 2
+      }
+    ],
+    "shapes": [
+      [
+        64,
+        64,
+        8
+      ],
+      [
+        8197,
+        4099,
+        3
+      ]
+    ]
+  },
+  "templates": [
+    {
+      "median_ns": {
+        "1": 235767,
+        "2": 116719,
+        "3": 115650
+      },
+      "operation": "q",
+      "reference": "0c1f3af17576fbaffe8c447434d6ead426e3f4f2b4a7bdd7160d28783259c8ec",
+      "shape": [
+        192,
+        256,
+        256
+      ]
+    },
+    {
+      "median_ns": {
+        "1": 762042,
+        "2": 415991,
+        "3": 391892
+      },
+      "operation": "ff",
+      "reference": "d016e878fe5bee5c3ff88131b14be63a3d9d0e57100c4187e1e89f782e053258",
+      "shape": [
+        192,
+        256,
+        688
+      ]
+    },
+    {
+      "median_ns": {
+        "1": 345081,
+        "2": 168142,
+        "3": 165359
+      },
+      "operation": "dx",
+      "reference": "8bf6f3557063836088e653782f5169fc377dc8b0cd1e4a7c39ec0167988ad038",
+      "shape": [
+        96,
+        688,
+        256
+      ]
+    },
+    {
+      "median_ns": {
+        "1": 1161970,
+        "2": 667510,
+        "3": 650263
+      },
+      "operation": "dw",
+      "reference": "9a6e74db37836f4bf3c3bc857b107c83a16a24ad38bd6b94e850b371258c0b4c",
+      "shape": [
+        96,
+        2048,
+        256
+      ]
+    },
+    {
+      "median_ns": {
+        "1": 1260557,
+        "2": 807572,
+        "3": 593915
+      },
+      "operation": "vocab",
+      "reference": "8536e3762b3c8dc23a15c7ce3b1e24878a4636f89df66f439ceb9b155b05c529",
+      "shape": [
+        48,
+        256,
+        4096
+      ]
+    }
+  ]
+}

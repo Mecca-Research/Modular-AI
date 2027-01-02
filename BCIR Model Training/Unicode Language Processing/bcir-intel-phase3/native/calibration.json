@@ -1,0 +1,2164 @@
+{
+  "choices": {
+    "gcc": {
+      "dw": 3,
+      "dx": 3,
+      "residual": 2,
+      "vocabulary": 3,
+      "vocabulary_dw": 0,
+      "vocabulary_dx": 3
+    },
+    "icx": {
+      "dw": 0,
+      "dx": 2,
+      "residual": 2,
+      "vocabulary": 0,
+      "vocabulary_dw": 0,
+      "vocabulary_dx": 2
+    }
+  },
+  "compilers": {
+    "gcc": [
+      "gcc (Debian 14.2.0-19) 14.2.0",
+      "e35729c5031a2fbfc04bbfe26707831711959790b16840eec784b0b9e3a7f7b5"
+    ],
+    "icx": [
+      "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "8a17e5e10f73dc354b5e6bd1239cf5809db4f64ee78d50c28d0d5161d43056bd"
+    ]
+  },
+  "cores": [
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "0-1",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "0-1",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 0,
+      "cpu": 0,
+      "siblings": "0",
+      "socket": 0
+    },
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "0-1",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "0-1",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 1,
+      "cpu": 1,
+      "siblings": "1",
+      "socket": 0
+    },
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "2",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "2",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 2,
+      "cpu": 2,
+      "siblings": "2",
+      "socket": 0
+    }
+  ],
+  "footprint": {
+    "1": [
+      {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 4,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 64,
+        "rows": 6,
+        "vector_accumulators": 12
+      },
+      {
+        "bytes": 39808,
+        "capacity_fraction": 0.8098958333333334,
+        "columns": 16,
+        "row_start_sets": 1,
+        "rows": 6,
+        "vector_accumulators": 12
+      }
+    ],
+    "2": [
+      {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 8,
+        "vector_accumulators": 16
+      },
+      {
+        "bytes": 72704,
+        "capacity_fraction": 1.4791666666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 8,
+        "vector_accumulators": 16
+      }
+    ],
+    "3": [
+      {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 4,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 64,
+        "rows": 12,
+        "vector_accumulators": 24
+      },
+      {
+        "bytes": 80384,
+        "capacity_fraction": 1.6354166666666667,
+        "columns": 32,
+        "row_start_sets": 1,
+        "rows": 12,
+        "vector_accumulators": 24
+      }
+    ]
+  },
+  "forecast": {
+    "gcc": 339909875,
+    "icx": 433964400
+  },
+  "host": {
+    "allowed": [
+      0,
+      1,
+      2
+    ],
+    "flags": [
+      "avx2",
+      "avx512_vnni",
+      "avx512bw",
+      "avx512f",
+      "avx512vl",
+      "f16c",
+      "fma"
+    ],
+    "l2": [
+      "0-1",
+      "0-1",
+      "2"
+    ],
+    "quota": "200000 100000",
+    "signature": "GenuineIntel/6/207/2"
+  },
+  "proof": [
+    8.384400484447884,
+    3.298083851528457,
+    "cd7ab6b082a399cc93a98949b370e5a2f7821337feb7ed4b11e4cdd5f3b0712a",
+    "98a6140e50144c290736ea495a85762a6255542945588a7471c47139103167a2"
+  ],
+  "records": [
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 123698124,
+        "dx": 96332327,
+        "prepack": 3711321,
+        "residual": 33998379,
+        "vocabulary": 23270880,
+        "vocabulary_dw": 26259475,
+        "vocabulary_dx": 22810171
+      },
+      "repeat": 0,
+      "tier": 0,
+      "wall_ns": 452388445
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 133105097,
+        "dx": 65439298,
+        "prepack": 3910255,
+        "residual": 18364399,
+        "vocabulary": 20757789,
+        "vocabulary_dw": 38711702,
+        "vocabulary_dx": 15815405
+      },
+      "repeat": 0,
+      "tier": 2,
+      "wall_ns": 429136853
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 131130545,
+        "dx": 97063133,
+        "prepack": 3761158,
+        "residual": 33935525,
+        "vocabulary": 22384758,
+        "vocabulary_dw": 25639590,
+        "vocabulary_dx": 24239780
+      },
+      "repeat": 0,
+      "tier": 0,
+      "wall_ns": 456506736
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 116990976,
+        "dx": 82101004,
+        "prepack": 3694031,
+        "residual": 29099878,
+        "vocabulary": 23469215,
+        "vocabulary_dw": 42445654,
+        "vocabulary_dx": 19016960
+      },
+      "repeat": 0,
+      "tier": 2,
+      "wall_ns": 432623936
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 98613617,
+        "dx": 58258797,
+        "prepack": 3677441,
+        "residual": 19385410,
+        "vocabulary": 15857844,
+        "vocabulary_dw": 35246896,
+        "vocabulary_dx": 11236120
+      },
+      "repeat": 0,
+      "tier": 3,
+      "wall_ns": 363655228
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 143196594,
+        "dx": 110113029,
+        "prepack": 4010097,
+        "residual": 37156146,
+        "vocabulary": 26329005,
+        "vocabulary_dw": 50094926,
+        "vocabulary_dx": 24758533
+      },
+      "repeat": 0,
+      "tier": 3,
+      "wall_ns": 516808611
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 152828555,
+        "dx": 99781069,
+        "prepack": 3776927,
+        "residual": 34120874,
+        "vocabulary": 25144239,
+        "vocabulary_dw": 26209448,
+        "vocabulary_dx": 23703637
+      },
+      "repeat": 1,
+      "tier": 0,
+      "wall_ns": 489422795
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 96092733,
+        "dx": 60019802,
+        "prepack": 4871300,
+        "residual": 18160244,
+        "vocabulary": 14552697,
+        "vocabulary_dw": 38522351,
+        "vocabulary_dx": 12597131
+      },
+      "repeat": 1,
+      "tier": 3,
+      "wall_ns": 364872578
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 144604248,
+        "dx": 107199820,
+        "prepack": 3764385,
+        "residual": 37931442,
+        "vocabulary": 26395045,
+        "vocabulary_dw": 50089269,
+        "vocabulary_dx": 24517326
+      },
+      "repeat": 1,
+      "tier": 3,
+      "wall_ns": 517312277
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 126866620,
+        "dx": 100565742,
+        "prepack": 3927166,
+        "residual": 34194019,
+        "vocabulary": 23126101,
+        "vocabulary_dw": 27453733,
+        "vocabulary_dx": 22846893
+      },
+      "repeat": 1,
+      "tier": 0,
+      "wall_ns": 463248523
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 114172925,
+        "dx": 85228169,
+        "prepack": 3699066,
+        "residual": 30252782,
+        "vocabulary": 21836936,
+        "vocabulary_dw": 69224255,
+        "vocabulary_dx": 18106958
+      },
+      "repeat": 1,
+      "tier": 2,
+      "wall_ns": 464961309
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 92477477,
+        "dx": 52725142,
+        "prepack": 3622378,
+        "residual": 19267812,
+        "vocabulary": 21570679,
+        "vocabulary_dw": 38815312,
+        "vocabulary_dx": 13556763
+      },
+      "repeat": 1,
+      "tier": 2,
+      "wall_ns": 364700499
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 97403612,
+        "dx": 57730605,
+        "prepack": 3709200,
+        "residual": 18948083,
+        "vocabulary": 18420959,
+        "vocabulary_dw": 41112357,
+        "vocabulary_dx": 12183423
+      },
+      "repeat": 2,
+      "tier": 2,
+      "wall_ns": 389834723
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 156528524,
+        "dx": 107020209,
+        "prepack": 3605330,
+        "residual": 36710032,
+        "vocabulary": 26203837,
+        "vocabulary_dw": 49499620,
+        "vocabulary_dx": 41134105
+      },
+      "repeat": 2,
+      "tier": 3,
+      "wall_ns": 542451857
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 125895739,
+        "dx": 97018188,
+        "prepack": 4294926,
+        "residual": 36040946,
+        "vocabulary": 22750964,
+        "vocabulary_dw": 25836870,
+        "vocabulary_dx": 23519347
+      },
+      "repeat": 2,
+      "tier": 0,
+      "wall_ns": 461497671
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 88838969,
+        "dx": 51914885,
+        "prepack": 3753063,
+        "residual": 19999065,
+        "vocabulary": 16512341,
+        "vocabulary_dw": 37009425,
+        "vocabulary_dx": 12229498
+      },
+      "repeat": 2,
+      "tier": 3,
+      "wall_ns": 349136265
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 117347230,
+        "dx": 83941280,
+        "prepack": 3953734,
+        "residual": 28276560,
+        "vocabulary": 23827275,
+        "vocabulary_dw": 62652193,
+        "vocabulary_dx": 19701148
+      },
+      "repeat": 2,
+      "tier": 2,
+      "wall_ns": 471940056
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 125308456,
+        "dx": 98293552,
+        "prepack": 3715472,
+        "residual": 34036326,
+        "vocabulary": 22998890,
+        "vocabulary_dw": 25974256,
+        "vocabulary_dx": 24296596
+      },
+      "repeat": 2,
+      "tier": 0,
+      "wall_ns": 454985858
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 88146560,
+        "dx": 52185296,
+        "prepack": 4000233,
+        "residual": 19555758,
+        "vocabulary": 19027185,
+        "vocabulary_dw": 36678533,
+        "vocabulary_dx": 13027061
+      },
+      "repeat": 3,
+      "tier": 2,
+      "wall_ns": 353333470
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 86730297,
+        "dx": 51381272,
+        "prepack": 3639578,
+        "residual": 19195369,
+        "vocabulary": 14776832,
+        "vocabulary_dw": 57497279,
+        "vocabulary_dx": 11254029
+      },
+      "repeat": 3,
+      "tier": 3,
+      "wall_ns": 363699927
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 129099023,
+        "dx": 86089896,
+        "prepack": 3710353,
+        "residual": 29505085,
+        "vocabulary": 22919274,
+        "vocabulary_dw": 39591593,
+        "vocabulary_dx": 18439128
+      },
+      "repeat": 3,
+      "tier": 2,
+      "wall_ns": 455362763
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 125903149,
+        "dx": 98425141,
+        "prepack": 3902807,
+        "residual": 35939122,
+        "vocabulary": 24766400,
+        "vocabulary_dw": 26270272,
+        "vocabulary_dx": 30525135
+      },
+      "repeat": 3,
+      "tier": 0,
+      "wall_ns": 471562320
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 125537286,
+        "dx": 98718322,
+        "prepack": 3949256,
+        "residual": 46801316,
+        "vocabulary": 22816527,
+        "vocabulary_dw": 25921085,
+        "vocabulary_dx": 24225033
+      },
+      "repeat": 3,
+      "tier": 0,
+      "wall_ns": 487086495
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 143842488,
+        "dx": 110874444,
+        "prepack": 3786056,
+        "residual": 39342941,
+        "vocabulary": 30621351,
+        "vocabulary_dw": 51633418,
+        "vocabulary_dx": 25554528
+      },
+      "repeat": 3,
+      "tier": 3,
+      "wall_ns": 528592842
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 88439150,
+        "dx": 52027852,
+        "prepack": 3764898,
+        "residual": 18533455,
+        "vocabulary": 20437287,
+        "vocabulary_dw": 37677670,
+        "vocabulary_dx": 11213724
+      },
+      "repeat": 4,
+      "tier": 2,
+      "wall_ns": 354403309
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 138135419,
+        "dx": 109739577,
+        "prepack": 3726541,
+        "residual": 29062218,
+        "vocabulary": 23025642,
+        "vocabulary_dw": 47194332,
+        "vocabulary_dx": 18357955
+      },
+      "repeat": 4,
+      "tier": 2,
+      "wall_ns": 519768256
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 84874113,
+        "dx": 51228618,
+        "prepack": 4036209,
+        "residual": 18549133,
+        "vocabulary": 14671438,
+        "vocabulary_dw": 45017487,
+        "vocabulary_dx": 12090037
+      },
+      "repeat": 4,
+      "tier": 3,
+      "wall_ns": 354281670
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 126507700,
+        "dx": 98531572,
+        "prepack": 3769801,
+        "residual": 34582899,
+        "vocabulary": 24640927,
+        "vocabulary_dw": 26759139,
+        "vocabulary_dx": 23564216
+      },
+      "repeat": 4,
+      "tier": 0,
+      "wall_ns": 458292231
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 130339080,
+        "dx": 98271707,
+        "prepack": 4199107,
+        "residual": 34943526,
+        "vocabulary": 23477601,
+        "vocabulary_dw": 27619504,
+        "vocabulary_dx": 24241433
+      },
+      "repeat": 4,
+      "tier": 0,
+      "wall_ns": 464995144
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 144780318,
+        "dx": 113557555,
+        "prepack": 3797669,
+        "residual": 35422705,
+        "vocabulary": 26577272,
+        "vocabulary_dw": 52592690,
+        "vocabulary_dx": 23643853
+      },
+      "repeat": 4,
+      "tier": 3,
+      "wall_ns": 522113245
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 136168786,
+        "dx": 108888739,
+        "prepack": 3936334,
+        "residual": 36166950,
+        "vocabulary": 23677371,
+        "vocabulary_dw": 25525303,
+        "vocabulary_dx": 23441361
+      },
+      "repeat": 5,
+      "tier": 0,
+      "wall_ns": 489238353
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 116238968,
+        "dx": 83792410,
+        "prepack": 4130131,
+        "residual": 57887882,
+        "vocabulary": 23943667,
+        "vocabulary_dw": 43590153,
+        "vocabulary_dx": 18949375
+      },
+      "repeat": 5,
+      "tier": 2,
+      "wall_ns": 476466229
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 124602012,
+        "dx": 100414802,
+        "prepack": 3794804,
+        "residual": 33955109,
+        "vocabulary": 23977786,
+        "vocabulary_dw": 27813002,
+        "vocabulary_dx": 23203156
+      },
+      "repeat": 5,
+      "tier": 0,
+      "wall_ns": 459786837
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 107060438,
+        "dx": 53233805,
+        "prepack": 3853905,
+        "residual": 18956375,
+        "vocabulary": 15331842,
+        "vocabulary_dw": 35123628,
+        "vocabulary_dx": 11679501
+      },
+      "repeat": 5,
+      "tier": 3,
+      "wall_ns": 378878289
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 88171545,
+        "dx": 51160412,
+        "prepack": 4430600,
+        "residual": 19420613,
+        "vocabulary": 19749604,
+        "vocabulary_dw": 36106798,
+        "vocabulary_dx": 12172920
+      },
+      "repeat": 5,
+      "tier": 2,
+      "wall_ns": 351028790
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 145880836,
+        "dx": 106737709,
+        "prepack": 3924200,
+        "residual": 37424479,
+        "vocabulary": 26561494,
+        "vocabulary_dw": 51861246,
+        "vocabulary_dx": 24901335
+      },
+      "repeat": 5,
+      "tier": 3,
+      "wall_ns": 519786151
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 165673862,
+        "dx": 114688083,
+        "prepack": 3632562,
+        "residual": 36627330,
+        "vocabulary": 27736243,
+        "vocabulary_dw": 49967204,
+        "vocabulary_dx": 24462961
+      },
+      "repeat": 6,
+      "tier": 3,
+      "wall_ns": 549481484
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 112804033,
+        "dx": 81051808,
+        "prepack": 4246857,
+        "residual": 29355155,
+        "vocabulary": 23262445,
+        "vocabulary_dw": 42336492,
+        "vocabulary_dx": 19513913
+      },
+      "repeat": 6,
+      "tier": 2,
+      "wall_ns": 432066977
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 86357169,
+        "dx": 50210054,
+        "prepack": 3730685,
+        "residual": 18977839,
+        "vocabulary": 14265881,
+        "vocabulary_dw": 35153367,
+        "vocabulary_dx": 11058205
+      },
+      "repeat": 6,
+      "tier": 3,
+      "wall_ns": 340423797
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 104864529,
+        "dx": 54465814,
+        "prepack": 3793611,
+        "residual": 18435487,
+        "vocabulary": 19406099,
+        "vocabulary_dw": 38277080,
+        "vocabulary_dx": 11743466
+      },
+      "repeat": 6,
+      "tier": 2,
+      "wall_ns": 375882016
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 125419754,
+        "dx": 96460105,
+        "prepack": 4326291,
+        "residual": 34739717,
+        "vocabulary": 22741783,
+        "vocabulary_dw": 25273461,
+        "vocabulary_dx": 23769443
+      },
+      "repeat": 6,
+      "tier": 0,
+      "wall_ns": 452172431
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 127481340,
+        "dx": 100438853,
+        "prepack": 3817322,
+        "residual": 35324505,
+        "vocabulary": 23747077,
+        "vocabulary_dw": 26649276,
+        "vocabulary_dx": 23100683
+      },
+      "repeat": 6,
+      "tier": 0,
+      "wall_ns": 462017010
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 136308086,
+        "dx": 93388148,
+        "prepack": 4000262,
+        "residual": 30061044,
+        "vocabulary": 23222130,
+        "vocabulary_dw": 41622815,
+        "vocabulary_dx": 18573088
+      },
+      "repeat": 7,
+      "tier": 2,
+      "wall_ns": 468029906
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 144247056,
+        "dx": 118432845,
+        "prepack": 4083175,
+        "residual": 35602387,
+        "vocabulary": 26438746,
+        "vocabulary_dw": 48933648,
+        "vocabulary_dx": 24249547
+      },
+      "repeat": 7,
+      "tier": 3,
+      "wall_ns": 521896130
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 86453635,
+        "dx": 51943723,
+        "prepack": 3578658,
+        "residual": 18344406,
+        "vocabulary": 16415786,
+        "vocabulary_dw": 34877345,
+        "vocabulary_dx": 11958399
+      },
+      "repeat": 7,
+      "tier": 3,
+      "wall_ns": 343124257
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 138491335,
+        "dx": 109305915,
+        "prepack": 3752477,
+        "residual": 34114353,
+        "vocabulary": 22653539,
+        "vocabulary_dw": 25588782,
+        "vocabulary_dx": 24639344
+      },
+      "repeat": 7,
+      "tier": 0,
+      "wall_ns": 484352660
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 89088217,
+        "dx": 52771617,
+        "prepack": 3799325,
+        "residual": 18103420,
+        "vocabulary": 20864062,
+        "vocabulary_dw": 36137999,
+        "vocabulary_dx": 11030284
+      },
+      "repeat": 7,
+      "tier": 2,
+      "wall_ns": 349557465
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 125288659,
+        "dx": 98498085,
+        "prepack": 3588677,
+        "residual": 34110312,
+        "vocabulary": 24039174,
+        "vocabulary_dw": 25273439,
+        "vocabulary_dx": 22687608
+      },
+      "repeat": 7,
+      "tier": 0,
+      "wall_ns": 454718281
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 136840009,
+        "dx": 89845074,
+        "prepack": 4112770,
+        "residual": 28813831,
+        "vocabulary": 22607458,
+        "vocabulary_dw": 45223164,
+        "vocabulary_dx": 34605104
+      },
+      "repeat": 8,
+      "tier": 2,
+      "wall_ns": 498711590
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 128671472,
+        "dx": 98135187,
+        "prepack": 4320271,
+        "residual": 33817166,
+        "vocabulary": 22682318,
+        "vocabulary_dw": 25982097,
+        "vocabulary_dx": 25114644
+      },
+      "repeat": 8,
+      "tier": 0,
+      "wall_ns": 459844160
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 88666481,
+        "dx": 49792787,
+        "prepack": 3882156,
+        "residual": 18146052,
+        "vocabulary": 20735585,
+        "vocabulary_dw": 36472144,
+        "vocabulary_dx": 12159930
+      },
+      "repeat": 8,
+      "tier": 2,
+      "wall_ns": 350729573
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 89818313,
+        "dx": 51745184,
+        "prepack": 4507970,
+        "residual": 19883004,
+        "vocabulary": 14226600,
+        "vocabulary_dw": 51378689,
+        "vocabulary_dx": 11430181
+      },
+      "repeat": 8,
+      "tier": 3,
+      "wall_ns": 366932282
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 124637847,
+        "dx": 98887136,
+        "prepack": 4039413,
+        "residual": 34316682,
+        "vocabulary": 24378893,
+        "vocabulary_dw": 25279271,
+        "vocabulary_dx": 23714326
+      },
+      "repeat": 8,
+      "tier": 0,
+      "wall_ns": 456875015
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 147364059,
+        "dx": 115187712,
+        "prepack": 3799414,
+        "residual": 37074428,
+        "vocabulary": 27183480,
+        "vocabulary_dw": 47705351,
+        "vocabulary_dx": 25580925
+      },
+      "repeat": 8,
+      "tier": 3,
+      "wall_ns": 524053439
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 124638556,
+        "dx": 97650416,
+        "prepack": 3980707,
+        "residual": 39188850,
+        "vocabulary": 22565809,
+        "vocabulary_dw": 25154816,
+        "vocabulary_dx": 25791148
+      },
+      "repeat": 9,
+      "tier": 0,
+      "wall_ns": 470047869
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 112079895,
+        "dx": 84384094,
+        "prepack": 3634598,
+        "residual": 30536186,
+        "vocabulary": 22439161,
+        "vocabulary_dw": 44417092,
+        "vocabulary_dx": 21047007
+      },
+      "repeat": 9,
+      "tier": 2,
+      "wall_ns": 440024067
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "icx",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 143792376,
+        "dx": 110141448,
+        "prepack": 4347579,
+        "residual": 40695271,
+        "vocabulary": 32049919,
+        "vocabulary_dw": 50513421,
+        "vocabulary_dx": 26120308
+      },
+      "repeat": 9,
+      "tier": 3,
+      "wall_ns": 536509779
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 95467284,
+        "dx": 51288160,
+        "prepack": 3888112,
+        "residual": 19096800,
+        "vocabulary": 14640577,
+        "vocabulary_dw": 37299926,
+        "vocabulary_dx": 11626021
+      },
+      "repeat": 9,
+      "tier": 3,
+      "wall_ns": 353582985
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 90875653,
+        "dx": 51392885,
+        "prepack": 5021146,
+        "residual": 18188725,
+        "vocabulary": 18895298,
+        "vocabulary_dw": 54336401,
+        "vocabulary_dx": 18667497
+      },
+      "repeat": 9,
+      "tier": 2,
+      "wall_ns": 380331182
+    },
+    {
+      "calls": {
+        "dw": 42,
+        "dx": 42,
+        "prepack": 1,
+        "residual": 12,
+        "vocabulary": 1,
+        "vocabulary_dw": 1,
+        "vocabulary_dx": 1
+      },
+      "compiler": "gcc",
+      "masks": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "ns": {
+        "dw": 127828341,
+        "dx": 100453659,
+        "prepack": 4208215,
+        "residual": 33744065,
+        "vocabulary": 23754755,
+        "vocabulary_dw": 26801573,
+        "vocabulary_dx": 23721277
+      },
+      "repeat": 9,
+      "tier": 0,
+      "wall_ns": 464812687
+    }
+  ],
+  "selected": "gcc"
+}

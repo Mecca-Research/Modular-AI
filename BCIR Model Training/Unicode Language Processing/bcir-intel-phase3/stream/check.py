@@ -3,7 +3,6 @@
 import argparse
 import json
 import sys
-from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 from statistics import median
