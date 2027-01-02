@@ -1,0 +1,669 @@
+{
+  "assembly": {
+    "0": {
+      "run_avx2": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "2ea2:\tvmovdqa YMMWORD PTR [rsp+0x628],ymm0",
+          "2eab:\tvmovdqa YMMWORD PTR [rsp+0x648],ymm0"
+        ],
+        "frame_references": 123,
+        "instructions": 759,
+        "vzeroupper": [
+          "3101:\tvzeroupper",
+          "335f:\tvzeroupper"
+        ]
+      },
+      "run_vl": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "4a3f:\tvmovdqa YMMWORD PTR [rsp-0x38],ymm0",
+          "4a45:\tvmovdqu64 ZMMWORD PTR [rsp-0x18],zmm1"
+        ],
+        "frame_references": 3,
+        "instructions": 769,
+        "vzeroupper": [
+          "4cb5:\tvzeroupper",
+          "4ee5:\tvzeroupper"
+        ]
+      }
+    },
+    "1": {
+      "run_avx2": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "2ee2:\tvmovdqa YMMWORD PTR [rsp-0x18],ymm0",
+          "2ee8:\tvmovdqa YMMWORD PTR [rsp+0x8],ymm0"
+        ],
+        "frame_references": 4,
+        "instructions": 458,
+        "vzeroupper": [
+          "3130:\tvzeroupper",
+          "3497:\tvzeroupper"
+        ]
+      },
+      "run_vl": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "420e:\tvmovdqa YMMWORD PTR [rsp-0x38],ymm0",
+          "4217:\tvmovdqu64 ZMMWORD PTR [rsp-0x18],zmm1"
+        ],
+        "frame_references": 5,
+        "instructions": 569,
+        "vzeroupper": [
+          "4469:\tvzeroupper",
+          "4988:\tvzeroupper"
+        ]
+      }
+    },
+    "2": {
+      "run_avx2": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "2ea2:\tvmovdqa YMMWORD PTR [rsp-0x18],ymm0",
+          "2ea8:\tvmovdqa YMMWORD PTR [rsp+0x8],ymm0"
+        ],
+        "frame_references": 4,
+        "instructions": 476,
+        "vzeroupper": [
+          "30f1:\tvzeroupper",
+          "34b2:\tvzeroupper"
+        ]
+      },
+      "run_vl": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "422e:\tvmovdqa YMMWORD PTR [rsp-0x38],ymm0",
+          "4237:\tvmovdqu64 ZMMWORD PTR [rsp-0x18],zmm1"
+        ],
+        "frame_references": 5,
+        "instructions": 588,
+        "vzeroupper": [
+          "4489:\tvzeroupper",
+          "4a0e:\tvzeroupper"
+        ]
+      }
+    },
+    "4": {
+      "run_avx2": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "2ea5:\tvmovdqa YMMWORD PTR [rsp+0x8],ymm0",
+          "2eae:\tvmovdqa YMMWORD PTR [rsp+0x28],ymm0"
+        ],
+        "frame_references": 4,
+        "instructions": 515,
+        "vzeroupper": [
+          "30f0:\tvzeroupper",
+          "3589:\tvzeroupper"
+        ]
+      },
+      "run_vl": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "4306:\tvmovdqa YMMWORD PTR [rsp+0x8],ymm0",
+          "430f:\tvmovdqu64 ZMMWORD PTR [rsp+0x28],zmm1"
+        ],
+        "frame_references": 5,
+        "instructions": 647,
+        "vzeroupper": [
+          "459d:\tvzeroupper",
+          "4bfd:\tvzeroupper"
+        ]
+      }
+    },
+    "8": {
+      "run_avx2": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "2ea5:\tvmovdqa YMMWORD PTR [rsp+0x8],ymm0",
+          "2eae:\tvmovdqa YMMWORD PTR [rsp+0x28],ymm0"
+        ],
+        "frame_references": 4,
+        "instructions": 574,
+        "vzeroupper": [
+          "30ee:\tvzeroupper",
+          "36b3:\tvzeroupper"
+        ]
+      },
+      "run_vl": {
+        "calls": 0,
+        "counts": {
+          "prefetcht0": 0,
+          "vbroadcastss": 0,
+          "vfmadd": 0,
+          "vpcompressb": 0,
+          "vpdpbusd": 0,
+          "vpdpwssd": 0,
+          "vpmaddwd": 0,
+          "vpshufb": 0,
+          "{1to16}": 0
+        },
+        "frame_examples": [
+          "443b:\tvmovdqa YMMWORD PTR [rsp+0x8],ymm0",
+          "4443:\tvmovdqu64 ZMMWORD PTR [rsp+0x28],zmm1"
+        ],
+        "frame_references": 5,
+        "instructions": 726,
+        "vzeroupper": [
+          "46db:\tvzeroupper",
+          "4edd:\tvzeroupper"
+        ]
+      }
+    }
+  },
+  "baseline": "0/vnni/16",
+  "factor": 0,
+  "jobs": 216,
+  "profiles": [
+    "Arab",
+    "Armn",
+    "Beng",
+    "Cyrl",
+    "Deva",
+    "Geor",
+    "Grek",
+    "Gujr",
+    "Guru",
+    "Hang",
+    "Hebr",
+    "Knda",
+    "Laoo",
+    "Latn",
+    "Mlym",
+    "Nkoo",
+    "Orya",
+    "Sinh",
+    "Syrc",
+    "Taml",
+    "Telu",
+    "Thaa",
+    "Thai",
+    "Tibt"
+  ],
+  "samples": {
+    "0/avx2/16": [
+      17456207,
+      17346622,
+      18119901,
+      17227712,
+      21434894,
+      20500149,
+      19939350,
+      19134449,
+      21422721,
+      19909976,
+      20002284
+    ],
+    "0/avx2/32": [
+      18261846,
+      17484340,
+      17452756,
+      17824010,
+      20506772,
+      19171884,
+      18892411,
+      19880923,
+      20535678,
+      22106275,
+      19475181
+    ],
+    "0/scalar/16": [
+      44220854,
+      44640973,
+      46626100,
+      44527576,
+      49624671,
+      48724422,
+      51779221,
+      48099824,
+      50206747,
+      48081368,
+      50762723
+    ],
+    "0/scalar/32": [
+      43844232,
+      45644722,
+      43464162,
+      43974357,
+      47628364,
+      50691530,
+      49871899,
+      51035286,
+      50554662,
+      49404047,
+      50287693
+    ],
+    "0/vl/16": [
+      19233153,
+      18456353,
+      18266289,
+      18131459,
+      18317147,
+      19935317,
+      24747421,
+      27683958,
+      22516683,
+      20042862,
+      20975516
+    ],
+    "0/vl/32": [
+      18163594,
+      18257179,
+      18532625,
+      18041139,
+      18865390,
+      20046620,
+      21097768,
+      21163068,
+      21002881,
+      20616983,
+      20478784
+    ],
+    "0/vnni/16": [
+      12519652,
+      12288497,
+      11868942,
+      11924856,
+      12266222,
+      13430182,
+      12793322,
+      14809531,
+      14631358,
+      12741094,
+      13806714
+    ],
+    "0/vnni/32": [
+      11966814,
+      12052241,
+      11846762,
+      11906771,
+      13349085,
+      14467348,
+      13260208,
+      14446289,
+      14027688,
+      13016154,
+      12252427
+    ],
+    "0/zmm/16": [
+      13636298,
+      13555434,
+      13272651,
+      13066204,
+      12961663,
+      17554309,
+      14018957,
+      15443628,
+      16294622,
+      17167427,
+      13864544
+    ],
+    "0/zmm/32": [
+      13210367,
+      13112620,
+      13149623,
+      13764570,
+      13066415,
+      14613611,
+      13344141,
+      14636862,
+      16837182,
+      15248312,
+      14517117
+    ],
+    "1/avx2/16": [
+      17405380,
+      17371623,
+      17625263,
+      22920441,
+      17359310,
+      19966118,
+      18157926,
+      19099852,
+      20435033,
+      18451997,
+      18073182
+    ],
+    "1/avx2/32": [
+      17269360,
+      17326045,
+      17936163,
+      17880939,
+      17738021,
+      19645021,
+      19151650,
+      21461047,
+      18958784,
+      21526197,
+      18444719
+    ],
+    "1/vl/16": [
+      23264448,
+      24248585,
+      23269035,
+      23352621,
+      26308304,
+      25806087,
+      26414062,
+      25195195,
+      25923384,
+      25333724,
+      28286942
+    ],
+    "1/vl/32": [
+      32607818,
+      22980223,
+      24017628,
+      23344851,
+      36497444,
+      25515230,
+      24703352,
+      26142760,
+      27025135,
+      26220048,
+      25733332
+    ],
+    "2/avx2/16": [
+      17641648,
+      17840179,
+      17316925,
+      17326801,
+      19436624,
+      19900617,
+      18712387,
+      20311803,
+      18937753,
+      19064530,
+      19373690
+    ],
+    "2/avx2/32": [
+      18267577,
+      16864545,
+      16985323,
+      17207504,
+      19350832,
+      17303057,
+      19789925,
+      28746439,
+      19278217,
+      17743981,
+      19826395
+    ],
+    "2/vl/16": [
+      23327165,
+      22382145,
+      23069026,
+      22949768,
+      22623904,
+      26896324,
+      26766711,
+      23499450,
+      27673460,
+      29299389,
+      26505799
+    ],
+    "2/vl/32": [
+      22936980,
+      22758153,
+      26615865,
+      23316772,
+      22791372,
+      26163119,
+      25089711,
+      26768831,
+      26522905,
+      26088179,
+      24301029
+    ],
+    "4/avx2/16": [
+      17157976,
+      17453253,
+      17112644,
+      17087076,
+      17039484,
+      18032390,
+      18932968,
+      20599519,
+      19853037,
+      19020529,
+      18843459
+    ],
+    "4/avx2/32": [
+      17485926,
+      17186802,
+      17683023,
+      17571609,
+      17141793,
+      17817251,
+      22581272,
+      18227424,
+      22525419,
+      19422179,
+      17432288
+    ],
+    "4/vl/16": [
+      24403648,
+      22910376,
+      22992418,
+      24195370,
+      24485153,
+      23313576,
+      26187941,
+      26493048,
+      26312765,
+      25475539,
+      26154928
+    ],
+    "4/vl/32": [
+      23192425,
+      23930090,
+      23195965,
+      22677921,
+      28484836,
+      28335060,
+      25293332,
+      31735520,
+      24463650,
+      24644732,
+      25833577
+    ],
+    "8/avx2/16": [
+      17282843,
+      17172723,
+      16919064,
+      17483665,
+      20477759,
+      20651215,
+      20337072,
+      18360935,
+      19838472,
+      20622752,
+      18199687
+    ],
+    "8/avx2/32": [
+      18014085,
+      17534014,
+      16995291,
+      17986761,
+      17504020,
+      20603929,
+      17746966,
+      22824599,
+      18403129,
+      18442041,
+      21192312
+    ],
+    "8/vl/16": [
+      22644004,
+      22868387,
+      22670750,
+      23106803,
+      23122185,
+      27546376,
+      24691126,
+      27567547,
+      25835640,
+      25330065,
+      24250908
+    ],
+    "8/vl/32": [
+      22806690,
+      23435699,
+      25214262,
+      23627887,
+      24162224,
+      24297710,
+      25006129,
+      25452590,
+      25246330,
+      25658459,
+      25990329
+    ]
+  },
+  "scope": {
+    "binaries": [
+      "e15094f06324fca4057d36e82ed62d717d42f59914304c55e66267303bc6e300",
+      "b25a979bb6e69c7ae82569632e5a5bc89c38986a0768852f6d1cdb20ffc610c6",
+      "6d7f2175d22a5d5fb415eb73e184db04da2b2f28bb59e7653bdeac9bf8b74d28",
+      "1af9825384c63f93ca9c56391092df899e64beb3a834e22aff468162c70bfe88",
+      "116f6500851818832a8688746df90c2d45d0b2728b2bb5d9c311b1d58a362ff9"
+    ],
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "l1": 49152,
+    "l2": 2097152,
+    "operation": "q15",
+    "shape": [
+      [
+        60,
+        8,
+        216
+      ]
+    ],
+    "workers": 1
+  },
+  "tier": "vnni",
+  "tile": 16
+}

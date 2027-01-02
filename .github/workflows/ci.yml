@@ -37,12 +37,13 @@ jobs:
             BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding
             BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization
             BCIR Model Training/Unicode Language Processing/bcir-intel-phase1
+            BCIR Model Training/Unicode Language Processing/bcir-intel-phase2
       - &toolkit
         name: BCIR toolkit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
-          ref: d713f726cfb6b7075ec33b505e69dab3adac3e87
+          ref: a219d5891e28044dad4c4f8190e7e760a38c03ee
           persist-credentials: false
           path: bcir
       - name: Python with Unicode 17
@@ -73,8 +74,20 @@ jobs:
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-grounding/verify_release.py"
       - name: Verify frozen regressions, posting semantics and paired timings
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-semantic-generalization/check_release.py"
+      - name: Original Intel Phase 1 toolkit for its pinned release audit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Mecca-Research/Binary-Correspondence-Intermediate-Representation
+          ref: d713f726cfb6b7075ec33b505e69dab3adac3e87
+          persist-credentials: false
+          path: phase1
       - name: Verify Intel Phase 1 profiles, paired training and checkpoint Git IDs
+        working-directory: phase1
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase1/check.py"
+      - name: Audit Intel Phase 2 training, evidence, HAM and StreamPack
+        run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase2/check.py"
+      - name: Replicate Intel Q15 on the runner when the required topology is visible
+        run: python -B "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase2/interference.py" --ci
       - name: Rebuild UnicodeData properties and compare generation identities
         run: |
           python database/python_ucd.py --sources build/full/sources --profile hangul-storage-v1 --output build/python-ucd
@@ -210,6 +223,10 @@ jobs:
         env:
           MKL_CBWR: COMPATIBLE
         run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase1/evaluate.py" public build/phase1
+      - name: Replay scoped evidence, temporal bindings and live vetoes on 24 profiles
+        env:
+          MKL_CBWR: COMPATIBLE
+        run: python "../data/BCIR Model Training/Unicode Language Processing/bcir-intel-phase2/service.py" public build/phase2
       - name: Rebuild and train without checkpoint input
         if: runner.os == 'Linux'
         run: |

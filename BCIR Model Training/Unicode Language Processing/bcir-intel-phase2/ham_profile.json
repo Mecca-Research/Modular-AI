@@ -1,0 +1,838 @@
+{
+  "choices": [
+    {
+      "footprint": 32768,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        1468,
+        1456,
+        1605,
+        1570,
+        1462,
+        1549
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        4705,
+        4734,
+        4821,
+        4616,
+        4599,
+        4715
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        30711,
+        31043,
+        31872,
+        31064,
+        31200,
+        30848
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        31134,
+        32018,
+        80372,
+        32751,
+        31553,
+        31415
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        33315,
+        41073,
+        31009,
+        30784,
+        31534,
+        32484
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        31699,
+        31192,
+        34392,
+        33393,
+        33393,
+        31916
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        60083,
+        70122,
+        75400,
+        82421,
+        90735,
+        99665
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "scalar",
+      "pattern": "chase",
+      "ps": [
+        120166,
+        118157,
+        116957,
+        119525,
+        116817,
+        118569
+      ]
+    },
+    {
+      "footprint": 32768,
+      "kernel": "avx512y",
+      "pattern": "gather",
+      "ps": [
+        161,
+        174,
+        158,
+        161,
+        167,
+        154
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "avx2",
+      "pattern": "gather",
+      "ps": [
+        394,
+        394,
+        406,
+        413,
+        393,
+        393
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "scalar",
+      "pattern": "gather",
+      "ps": [
+        1255,
+        1256,
+        1343,
+        1268,
+        1287,
+        1310
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "scalar",
+      "pattern": "gather",
+      "ps": [
+        1644,
+        1628,
+        1744,
+        1629,
+        1671,
+        1650
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "scalar",
+      "pattern": "gather",
+      "ps": [
+        2082,
+        1961,
+        1858,
+        2044,
+        1884,
+        1859
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "scalar",
+      "pattern": "gather",
+      "ps": [
+        2127,
+        2041,
+        2059,
+        2085,
+        2079,
+        2062
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "avx2",
+      "pattern": "gather",
+      "ps": [
+        2184,
+        2223,
+        2205,
+        2190,
+        2238,
+        2301
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "avx512z",
+      "pattern": "gather",
+      "ps": [
+        5732,
+        3663,
+        3763,
+        4158,
+        3783,
+        3641
+      ]
+    },
+    {
+      "footprint": 32768,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        14,
+        15,
+        15,
+        13,
+        17,
+        14
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        25,
+        25,
+        24,
+        25,
+        26,
+        25
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        25,
+        25,
+        25,
+        23,
+        26,
+        25
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        23,
+        26,
+        23,
+        24,
+        25,
+        28
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        26,
+        26,
+        24,
+        26,
+        26,
+        26
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        124,
+        125,
+        126,
+        122,
+        123,
+        124
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        125,
+        132,
+        126,
+        126,
+        127,
+        129
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "avx512z",
+      "pattern": "head",
+      "ps": [
+        139,
+        125,
+        125,
+        126,
+        128,
+        128
+      ]
+    },
+    {
+      "footprint": 32768,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        12,
+        12,
+        11,
+        13,
+        12,
+        11
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        25,
+        24,
+        24,
+        23,
+        23,
+        25
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        125,
+        123,
+        129,
+        129,
+        123,
+        124
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        123,
+        124,
+        124,
+        124,
+        127,
+        122
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        127,
+        125,
+        125,
+        125,
+        120,
+        126
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        125,
+        124,
+        132,
+        125,
+        124,
+        124
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        126,
+        127,
+        133,
+        130,
+        128,
+        136
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "avx512z",
+      "pattern": "read",
+      "ps": [
+        222,
+        207,
+        209,
+        215,
+        213,
+        210
+      ]
+    },
+    {
+      "footprint": 32768,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        24,
+        31,
+        24,
+        23,
+        26,
+        25
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        24,
+        24,
+        25,
+        24,
+        24,
+        25
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        168,
+        150,
+        153,
+        158,
+        162,
+        156
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        162,
+        165,
+        161,
+        193,
+        156,
+        161
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        162,
+        157,
+        157,
+        158,
+        158,
+        158
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        159,
+        176,
+        163,
+        164,
+        159,
+        164
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        157,
+        159,
+        175,
+        197,
+        157,
+        157
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "avx512z",
+      "pattern": "token1024",
+      "ps": [
+        317,
+        237,
+        236,
+        228,
+        231,
+        241
+      ]
+    },
+    {
+      "footprint": 32768,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        20,
+        28,
+        20,
+        26,
+        21,
+        28
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        67,
+        67,
+        68,
+        67,
+        67,
+        67
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        325,
+        323,
+        326,
+        327,
+        333,
+        320
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        354,
+        349,
+        353,
+        354,
+        346,
+        363
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        349,
+        349,
+        348,
+        362,
+        348,
+        348
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        352,
+        343,
+        385,
+        343,
+        351,
+        351
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        348,
+        377,
+        361,
+        353,
+        358,
+        362
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "avx512z",
+      "pattern": "token64",
+      "ps": [
+        489,
+        533,
+        528,
+        519,
+        554,
+        522
+      ]
+    },
+    {
+      "footprint": 32768,
+      "kernel": "avx512y",
+      "pattern": "write",
+      "ps": [
+        19,
+        18,
+        19,
+        21,
+        18,
+        18
+      ]
+    },
+    {
+      "footprint": 1048576,
+      "kernel": "avx2",
+      "pattern": "write",
+      "ps": [
+        74,
+        76,
+        76,
+        75,
+        74,
+        74
+      ]
+    },
+    {
+      "footprint": 4194304,
+      "kernel": "avx512y",
+      "pattern": "write",
+      "ps": [
+        137,
+        141,
+        135,
+        137,
+        136,
+        137
+      ]
+    },
+    {
+      "footprint": 8388608,
+      "kernel": "avx512z",
+      "pattern": "write",
+      "ps": [
+        138,
+        135,
+        136,
+        135,
+        136,
+        136
+      ]
+    },
+    {
+      "footprint": 16777216,
+      "kernel": "avx512z",
+      "pattern": "write",
+      "ps": [
+        137,
+        140,
+        138,
+        137,
+        137,
+        141
+      ]
+    },
+    {
+      "footprint": 67108864,
+      "kernel": "avx512y",
+      "pattern": "write",
+      "ps": [
+        138,
+        138,
+        139,
+        138,
+        174,
+        140
+      ]
+    },
+    {
+      "footprint": 134217728,
+      "kernel": "avx512z",
+      "pattern": "write",
+      "ps": [
+        157,
+        163,
+        159,
+        150,
+        166,
+        156
+      ]
+    },
+    {
+      "footprint": 536870912,
+      "kernel": "avx512z",
+      "pattern": "write",
+      "ps": [
+        385,
+        371,
+        372,
+        372,
+        365,
+        366
+      ]
+    }
+  ],
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "gather_penalty": 18,
+  "layout": {
+    "1048576": "head-major",
+    "134217728": "head-major",
+    "16777216": "head-major",
+    "32768": "head-major",
+    "4194304": "head-major",
+    "536870912": "head-major",
+    "67108864": "head-major",
+    "8388608": "head-major"
+  },
+  "probe_cpu": 0,
+  "probe_points": [
+    32768,
+    1048576,
+    16777216,
+    536870912
+  ],
+  "probe_sha256": "7431a5f68db3b0a50ead4750ca80cf0218153bbc93a62ec6d420fa3ad6e961fd",
+  "program_bank": {
+    "alignment": 64,
+    "allocatable_bytes": 1048576,
+    "capacity_bytes": 1048576,
+    "channel": "host",
+    "domain": "RAM",
+    "name": "ram",
+    "native_tile": 1,
+    "read_bandwidth_bps": 18867924528,
+    "write_bandwidth_bps": 10752688172
+  },
+  "sample_sha256": "45728c068d6309543ca41ca39dd29270bd4c47f64b8ba97e63c0d781fed36b5f",
+  "target": "x86-64-avx512",
+  "tiers": [
+    {
+      "bw_factor": 14,
+      "capacity": 49152,
+      "lat_factor": 3,
+      "latency_cyc": 4,
+      "name": "L1"
+    },
+    {
+      "bw_factor": 29,
+      "capacity": 2097152,
+      "lat_factor": 10,
+      "latency_cyc": 12,
+      "name": "L2"
+    },
+    {
+      "bw_factor": 151,
+      "capacity": 272629760,
+      "lat_factor": 69,
+      "latency_cyc": 40,
+      "name": "L3"
+    },
+    {
+      "bw_factor": 256,
+      "capacity": 0,
+      "lat_factor": 256,
+      "latency_cyc": 200,
+      "name": "DRAM"
+    }
+  ],
+  "tools_sha256": {
+    "build.sh": "9f981fa4f934b8e1c60d690d0d052cbdb6b58d6d93391a67949f5943a8bc6105",
+    "kern.h": "c035c36ef9bc73127288bcca52ec662c3998b75b5c830c063b8bde536fe27811",
+    "kern_amx.c": "9ce046c6cc9a681e0d2cc0b06d63663fff3773333dbf8f9993b6f95a88d35772",
+    "kern_avx2.c": "d87a1f280e0b1c96eff672405c4a047c056b4d8561df6b177e9d5e90d546c19b",
+    "kern_avx512y.c": "8e0acdde4ffcc10c353e672f65b672f96205437cd6a18b6c2beaa66ebf51b5ca",
+    "kern_avx512z.c": "acc4199360e1d845ffda27ca8e3c9f3ff068e53261ccfc42845aa7721ff03ca0",
+    "kern_scalar.c": "b0837f2ba3491c1f8056c2e1fa31eee9c4c425f6fa3181f7545683766dd3d33f",
+    "kern_sse42.c": "f0fbb8b710d0f7234ba81155eee38ad560b5db935c5bd64cc42527785b3aa920",
+    "kern_tmpl.h": "8b7ec4c75704a7811d92d527830a1bd44915dfc43c8b82a571505710c3d68214",
+    "main.c": "f7d70084ee6c3a8cf8bd3bbc217ec3c80a2fb8c747c9c07cef86378d8ec7f06e"
+  },
+  "topology": {
+    "cache_bytes": [
+      49152,
+      2097152,
+      272629760
+    ],
+    "host": {
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "flags": [
+        "avx2",
+        "avx512_vnni",
+        "avx512bw",
+        "avx512f",
+        "avx512vl",
+        "f16c",
+        "fma"
+      ],
+      "l2": [
+        "0-1",
+        "0-1",
+        "2"
+      ],
+      "quota": "200000 100000",
+      "signature": "GenuineIntel/6/207/2"
+    },
+    "line": 64
+  }
+}
