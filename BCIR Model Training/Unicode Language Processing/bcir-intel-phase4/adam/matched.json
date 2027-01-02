@@ -1,0 +1,1819 @@
+{
+  "binary": "f414f68c80d45ef47e5fe3f3cf1ce2cd773a0e5e04c59638dd1de8387e082760",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "inputs": {
+    "bcir_asm_avx2.o": "9a4b116c6205b9cd3b09afa28d0b8bbac773a418e43ddb67de2dd00df93d464b",
+    "bcir_decoder_train.o": "891844e4e7644f2ecaa67a4e28e1cb4593dcaa0ff26ae543dd637feab6ce5728",
+    "bcir_tensor.o": "ab434e0b5fa410e981ae534858b02f8ab54203b4f30491dfc220b73424165f09",
+    "engine.c": "aa1d4f89611a8412c3ac26dd60fc9e5419db60db4c1c158acb212c2097f01463",
+    "engine.o": "6459daf13a5997d5cd93ec9fec3c9a1494607f1ba10503ce18b8155d69e717ee",
+    "gcc-projection.o": "3860334f6706d5717c0dd547b317d2acf1ffd83f92c6da121a52155c571435cc",
+    "gcc-tiles.o": "6607ca3144350b20838d14df9319823cd7a9a0a314719efd77b30f19d4756f67",
+    "native.o": "f162ed67f317fac332733835ce324f9c8d2f64f6a91ca0a06b1a00efa168318b",
+    "route.o": "d83d0418de463536f0010e6d2c5f4c6d3bcd5fc3f122c95ab857a3d347e70459"
+  },
+  "rows": [
+    {
+      "loss": 8.3860570200211,
+      "matched": 2,
+      "norm": 3.953322570558816,
+      "ns": {
+        "batch4": 5473281,
+        "batch8": 5366506,
+        "tensor4": 5901203
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 8.352954799180813,
+      "matched": 2,
+      "norm": 3.923313507719456,
+      "ns": {
+        "batch4": 5539323,
+        "batch8": 5526829,
+        "tensor4": 5635213
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 8.346205732890269,
+      "matched": 2,
+      "norm": 3.568982834465199,
+      "ns": {
+        "batch4": 5281562,
+        "batch8": 5874452,
+        "tensor4": 5894362
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 8.286223636574197,
+      "matched": 2,
+      "norm": 3.7441771596989057,
+      "ns": {
+        "batch4": 5456590,
+        "batch8": 6027493,
+        "tensor4": 5495081
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 8.215345605628194,
+      "matched": 2,
+      "norm": 3.4607919171660066,
+      "ns": {
+        "batch4": 5253901,
+        "batch8": 6803724,
+        "tensor4": 5695341
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 8.120659553584469,
+      "matched": 2,
+      "norm": 2.51560387738371,
+      "ns": {
+        "batch4": 5753330,
+        "batch8": 5887729,
+        "tensor4": 6723524
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 8.024103435228957,
+      "matched": 2,
+      "norm": 1.526145734093875,
+      "ns": {
+        "batch4": 6277149,
+        "batch8": 5392135,
+        "tensor4": 5829454
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.971659446976573,
+      "matched": 2,
+      "norm": 1.5822409685482943,
+      "ns": {
+        "batch4": 5545928,
+        "batch8": 6344181,
+        "tensor4": 6403768
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.880338187697216,
+      "matched": 2,
+      "norm": 1.0652387081752923,
+      "ns": {
+        "batch4": 5376226,
+        "batch8": 5439232,
+        "tensor4": 5755784
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.812366804658982,
+      "matched": 2,
+      "norm": 1.1091522735034514,
+      "ns": {
+        "batch4": 5519692,
+        "batch8": 5913575,
+        "tensor4": 5853125
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.685807680217483,
+      "matched": 2,
+      "norm": 0.8773056694165918,
+      "ns": {
+        "batch4": 5847590,
+        "batch8": 6148309,
+        "tensor4": 6121777
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.596976134976776,
+      "matched": 2,
+      "norm": 0.8399710291878424,
+      "ns": {
+        "batch4": 5314553,
+        "batch8": 5477956,
+        "tensor4": 6128364
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.517416384444059,
+      "matched": 2,
+      "norm": 1.3665974955656335,
+      "ns": {
+        "batch4": 5696699,
+        "batch8": 5533339,
+        "tensor4": 5805808
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.400942577384573,
+      "matched": 2,
+      "norm": 0.691838121143243,
+      "ns": {
+        "batch4": 5834719,
+        "batch8": 5984187,
+        "tensor4": 5594251
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.509892185602843,
+      "matched": 2,
+      "norm": 0.6965014048079524,
+      "ns": {
+        "batch4": 6432508,
+        "batch8": 6051783,
+        "tensor4": 6450390
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.3460214161328174,
+      "matched": 2,
+      "norm": 0.538056522603338,
+      "ns": {
+        "batch4": 6032491,
+        "batch8": 9422381,
+        "tensor4": 9981623
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.692579353949523,
+      "matched": 2,
+      "norm": 0.737925491205616,
+      "ns": {
+        "batch4": 5927189,
+        "batch8": 5685309,
+        "tensor4": 5687121
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.493960585813962,
+      "matched": 2,
+      "norm": 0.6911245965091534,
+      "ns": {
+        "batch4": 5416645,
+        "batch8": 5576365,
+        "tensor4": 5498383
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.710272081644941,
+      "matched": 2,
+      "norm": 1.4282539108730945,
+      "ns": {
+        "batch4": 6324270,
+        "batch8": 6017592,
+        "tensor4": 7556874
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.47699931413231,
+      "matched": 2,
+      "norm": 0.648065219062133,
+      "ns": {
+        "batch4": 5690979,
+        "batch8": 5554305,
+        "tensor4": 6140268
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.523478984992499,
+      "matched": 2,
+      "norm": 0.6993527116342086,
+      "ns": {
+        "batch4": 6282988,
+        "batch8": 7131391,
+        "tensor4": 5810613
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.5394998329672145,
+      "matched": 2,
+      "norm": 0.6421308328825845,
+      "ns": {
+        "batch4": 7215683,
+        "batch8": 7105064,
+        "tensor4": 9388228
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.429311770767055,
+      "matched": 2,
+      "norm": 0.6261335828272965,
+      "ns": {
+        "batch4": 5905312,
+        "batch8": 6014327,
+        "tensor4": 6042392
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.502541841070607,
+      "matched": 2,
+      "norm": 0.7483795524914941,
+      "ns": {
+        "batch4": 5681634,
+        "batch8": 5309720,
+        "tensor4": 5730452
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.659116017732653,
+      "matched": 2,
+      "norm": 0.7193835703824221,
+      "ns": {
+        "batch4": 5810340,
+        "batch8": 6551194,
+        "tensor4": 6092272
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.533858610355329,
+      "matched": 2,
+      "norm": 0.579526761035427,
+      "ns": {
+        "batch4": 6566764,
+        "batch8": 5540739,
+        "tensor4": 7137047
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.540269196895892,
+      "matched": 2,
+      "norm": 0.6578043804066096,
+      "ns": {
+        "batch4": 5912566,
+        "batch8": 5402625,
+        "tensor4": 6274822
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.485699475728093,
+      "matched": 2,
+      "norm": 0.6322071576215043,
+      "ns": {
+        "batch4": 5209237,
+        "batch8": 5566900,
+        "tensor4": 6771073
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.559650358817954,
+      "matched": 2,
+      "norm": 0.5688869366069317,
+      "ns": {
+        "batch4": 6219669,
+        "batch8": 5766847,
+        "tensor4": 5645223
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.399924127233858,
+      "matched": 2,
+      "norm": 0.9948268932204245,
+      "ns": {
+        "batch4": 5976868,
+        "batch8": 5773154,
+        "tensor4": 5279912
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.634401404152629,
+      "matched": 2,
+      "norm": 0.6884837469059664,
+      "ns": {
+        "batch4": 5883179,
+        "batch8": 5862550,
+        "tensor4": 5778203
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.503276826135541,
+      "matched": 2,
+      "norm": 0.6328013495997822,
+      "ns": {
+        "batch4": 5597160,
+        "batch8": 5887629,
+        "tensor4": 6260134
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.397037221826214,
+      "matched": 2,
+      "norm": 0.4992997256529945,
+      "ns": {
+        "batch4": 5309167,
+        "batch8": 5980813,
+        "tensor4": 6261620
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.510357747078041,
+      "matched": 2,
+      "norm": 0.6223865726885804,
+      "ns": {
+        "batch4": 5250108,
+        "batch8": 5773680,
+        "tensor4": 6209493
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.5199034033344,
+      "matched": 2,
+      "norm": 0.5811202429922921,
+      "ns": {
+        "batch4": 5296998,
+        "batch8": 5605415,
+        "tensor4": 5786991
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.543520842906131,
+      "matched": 2,
+      "norm": 0.7419827214268093,
+      "ns": {
+        "batch4": 6892803,
+        "batch8": 6753015,
+        "tensor4": 6183329
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.413699865576058,
+      "matched": 2,
+      "norm": 0.5304445457859147,
+      "ns": {
+        "batch4": 5367618,
+        "batch8": 5587406,
+        "tensor4": 6481282
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.568020004098416,
+      "matched": 2,
+      "norm": 0.662624414703473,
+      "ns": {
+        "batch4": 5906374,
+        "batch8": 5661893,
+        "tensor4": 5303600
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.492940004872873,
+      "matched": 2,
+      "norm": 0.6800041589018789,
+      "ns": {
+        "batch4": 5253788,
+        "batch8": 5738958,
+        "tensor4": 6221446
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.255984500339659,
+      "matched": 2,
+      "norm": 0.6026174317506067,
+      "ns": {
+        "batch4": 5558408,
+        "batch8": 5409431,
+        "tensor4": 6207772
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.460254322984742,
+      "matched": 2,
+      "norm": 0.64460513801087,
+      "ns": {
+        "batch4": 5710523,
+        "batch8": 5788768,
+        "tensor4": 6081853
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.443849957912253,
+      "matched": 2,
+      "norm": 0.6997907699470047,
+      "ns": {
+        "batch4": 5683388,
+        "batch8": 5757560,
+        "tensor4": 5895917
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.420023513968378,
+      "matched": 2,
+      "norm": 0.6167765567172655,
+      "ns": {
+        "batch4": 5815193,
+        "batch8": 5602730,
+        "tensor4": 5988233
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.481818137299717,
+      "matched": 2,
+      "norm": 0.6136353092997837,
+      "ns": {
+        "batch4": 5281399,
+        "batch8": 5383830,
+        "tensor4": 6299064
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.416074696428187,
+      "matched": 2,
+      "norm": 0.6109194338363008,
+      "ns": {
+        "batch4": 5458381,
+        "batch8": 5597170,
+        "tensor4": 5609090
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.481186820318048,
+      "matched": 2,
+      "norm": 2.3870810549801744,
+      "ns": {
+        "batch4": 6195976,
+        "batch8": 5533163,
+        "tensor4": 6688806
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.3546815139290045,
+      "matched": 2,
+      "norm": 0.5923755194351114,
+      "ns": {
+        "batch4": 5686757,
+        "batch8": 5406703,
+        "tensor4": 5877680
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.462541197888567,
+      "matched": 2,
+      "norm": 0.5314590854333043,
+      "ns": {
+        "batch4": 6367384,
+        "batch8": 5546547,
+        "tensor4": 6971456
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.358421596636312,
+      "matched": 2,
+      "norm": 0.7780968881218769,
+      "ns": {
+        "batch4": 6296232,
+        "batch8": 5659058,
+        "tensor4": 5382064
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.419884421138896,
+      "matched": 2,
+      "norm": 0.7768934499388933,
+      "ns": {
+        "batch4": 5488315,
+        "batch8": 5967698,
+        "tensor4": 5819197
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.780432973101517,
+      "matched": 2,
+      "norm": 1.1108981960599116,
+      "ns": {
+        "batch4": 5916589,
+        "batch8": 5729210,
+        "tensor4": 5585250
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.449882699091605,
+      "matched": 2,
+      "norm": 0.7701066373096035,
+      "ns": {
+        "batch4": 5996562,
+        "batch8": 7128595,
+        "tensor4": 6402575
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.282880624520051,
+      "matched": 2,
+      "norm": 0.6768691642246273,
+      "ns": {
+        "batch4": 5536134,
+        "batch8": 5447087,
+        "tensor4": 8820898
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.497817688689134,
+      "matched": 2,
+      "norm": 0.7485837972471162,
+      "ns": {
+        "batch4": 6299558,
+        "batch8": 5693568,
+        "tensor4": 6132538
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.3584627505060975,
+      "matched": 2,
+      "norm": 0.6300726538035962,
+      "ns": {
+        "batch4": 5774801,
+        "batch8": 6526461,
+        "tensor4": 5556242
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.260693171162879,
+      "matched": 2,
+      "norm": 0.7275801977254742,
+      "ns": {
+        "batch4": 5655299,
+        "batch8": 7102057,
+        "tensor4": 5898214
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.411724192294839,
+      "matched": 2,
+      "norm": 0.6002331064354985,
+      "ns": {
+        "batch4": 5701665,
+        "batch8": 5665622,
+        "tensor4": 5979031
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.339827403482922,
+      "matched": 2,
+      "norm": 0.5705862091105316,
+      "ns": {
+        "batch4": 5847305,
+        "batch8": 5545566,
+        "tensor4": 5744755
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.208936701126392,
+      "matched": 2,
+      "norm": 0.7172756319837044,
+      "ns": {
+        "batch4": 5608664,
+        "batch8": 6248527,
+        "tensor4": 5523432
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.27730038305316,
+      "matched": 2,
+      "norm": 0.5791409530180729,
+      "ns": {
+        "batch4": 5530527,
+        "batch8": 5286865,
+        "tensor4": 5601693
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.295349215325627,
+      "matched": 2,
+      "norm": 0.550738566256014,
+      "ns": {
+        "batch4": 5694230,
+        "batch8": 5668305,
+        "tensor4": 5686509
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.272614127416828,
+      "matched": 2,
+      "norm": 0.6180691675907859,
+      "ns": {
+        "batch4": 5755880,
+        "batch8": 6771807,
+        "tensor4": 6349683
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.202540182286519,
+      "matched": 2,
+      "norm": 0.7134281082284677,
+      "ns": {
+        "batch4": 6205121,
+        "batch8": 5747663,
+        "tensor4": 5819037
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.245566490461143,
+      "matched": 2,
+      "norm": 0.6406404025015582,
+      "ns": {
+        "batch4": 5608810,
+        "batch8": 5705851,
+        "tensor4": 6107273
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.271320712557623,
+      "matched": 2,
+      "norm": 1.2086901807287858,
+      "ns": {
+        "batch4": 5425155,
+        "batch8": 6774416,
+        "tensor4": 5957201
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.387867937379587,
+      "matched": 2,
+      "norm": 0.8483758205928088,
+      "ns": {
+        "batch4": 5186043,
+        "batch8": 5757259,
+        "tensor4": 5857955
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.282475149037717,
+      "matched": 2,
+      "norm": 0.7662932982840553,
+      "ns": {
+        "batch4": 5457571,
+        "batch8": 5807527,
+        "tensor4": 5522272
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.2601532637093245,
+      "matched": 2,
+      "norm": 0.6624745208447543,
+      "ns": {
+        "batch4": 5650397,
+        "batch8": 5771208,
+        "tensor4": 6337458
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.25496390288512,
+      "matched": 2,
+      "norm": 0.9458429873277088,
+      "ns": {
+        "batch4": 6018806,
+        "batch8": 5612253,
+        "tensor4": 5993135
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.250784558088482,
+      "matched": 2,
+      "norm": 0.6387127123931973,
+      "ns": {
+        "batch4": 5348753,
+        "batch8": 5291447,
+        "tensor4": 5844331
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.135089663033108,
+      "matched": 2,
+      "norm": 0.7283970088292356,
+      "ns": {
+        "batch4": 6298045,
+        "batch8": 6376589,
+        "tensor4": 5849952
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.274055723862929,
+      "matched": 2,
+      "norm": 0.7739094291262385,
+      "ns": {
+        "batch4": 6036150,
+        "batch8": 5477127,
+        "tensor4": 14301117
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.194281766860287,
+      "matched": 2,
+      "norm": 0.8912836958568967,
+      "ns": {
+        "batch4": 5797656,
+        "batch8": 6237940,
+        "tensor4": 5583716
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.1725468010547315,
+      "matched": 2,
+      "norm": 0.7214987415558356,
+      "ns": {
+        "batch4": 5458158,
+        "batch8": 5616040,
+        "tensor4": 5850599
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.284973987894565,
+      "matched": 2,
+      "norm": 0.9138695087714945,
+      "ns": {
+        "batch4": 5266075,
+        "batch8": 5514820,
+        "tensor4": 6060931
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.2351934747220215,
+      "matched": 2,
+      "norm": 0.6602378519676873,
+      "ns": {
+        "batch4": 7204043,
+        "batch8": 5835227,
+        "tensor4": 5512968
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.91657569684668,
+      "matched": 2,
+      "norm": 0.7103963701443985,
+      "ns": {
+        "batch4": 5653081,
+        "batch8": 5266656,
+        "tensor4": 5899215
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.955693877327139,
+      "matched": 2,
+      "norm": 0.7131731891131156,
+      "ns": {
+        "batch4": 5570874,
+        "batch8": 6022071,
+        "tensor4": 5795395
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.05577381639426,
+      "matched": 2,
+      "norm": 0.6059772641320432,
+      "ns": {
+        "batch4": 5590601,
+        "batch8": 5602853,
+        "tensor4": 6326250
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.31116603016565,
+      "matched": 2,
+      "norm": 0.7933422542042885,
+      "ns": {
+        "batch4": 6065688,
+        "batch8": 5700597,
+        "tensor4": 5495689
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.27644518721087,
+      "matched": 2,
+      "norm": 0.8197150164409674,
+      "ns": {
+        "batch4": 6036086,
+        "batch8": 5568935,
+        "tensor4": 5947184
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.109383163554755,
+      "matched": 2,
+      "norm": 0.7946149902938532,
+      "ns": {
+        "batch4": 5848303,
+        "batch8": 5904423,
+        "tensor4": 5732856
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.312191838596798,
+      "matched": 2,
+      "norm": 0.6513896342449815,
+      "ns": {
+        "batch4": 5675611,
+        "batch8": 5885656,
+        "tensor4": 5958813
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.098265784686844,
+      "matched": 2,
+      "norm": 0.6472077103809294,
+      "ns": {
+        "batch4": 5489706,
+        "batch8": 5501240,
+        "tensor4": 6080520
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.069371973558344,
+      "matched": 2,
+      "norm": 0.7379905547467087,
+      "ns": {
+        "batch4": 5403515,
+        "batch8": 6105777,
+        "tensor4": 6278816
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.005286272794592,
+      "matched": 2,
+      "norm": 0.7673759729957079,
+      "ns": {
+        "batch4": 5449002,
+        "batch8": 5706694,
+        "tensor4": 6221702
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.032319322364745,
+      "matched": 2,
+      "norm": 0.8138315755081056,
+      "ns": {
+        "batch4": 5453696,
+        "batch8": 5883384,
+        "tensor4": 6463033
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.100654673288118,
+      "matched": 2,
+      "norm": 0.8176407745080263,
+      "ns": {
+        "batch4": 6226773,
+        "batch8": 6073791,
+        "tensor4": 5591390
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.073690892210266,
+      "matched": 2,
+      "norm": 0.8799659970101137,
+      "ns": {
+        "batch4": 5560874,
+        "batch8": 6137048,
+        "tensor4": 5655351
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.104710622012454,
+      "matched": 2,
+      "norm": 0.5815312578197606,
+      "ns": {
+        "batch4": 5525384,
+        "batch8": 6146661,
+        "tensor4": 6778509
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.154625587531037,
+      "matched": 2,
+      "norm": 0.7224601709399163,
+      "ns": {
+        "batch4": 5289971,
+        "batch8": 5897688,
+        "tensor4": 5578977
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.013740296838634,
+      "matched": 2,
+      "norm": 0.7308038051033667,
+      "ns": {
+        "batch4": 5427677,
+        "batch8": 5647384,
+        "tensor4": 5887442
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.008293804844571,
+      "matched": 2,
+      "norm": 0.6418674823878195,
+      "ns": {
+        "batch4": 5666975,
+        "batch8": 6178018,
+        "tensor4": 5994481
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.1165696879922775,
+      "matched": 2,
+      "norm": 0.8403688589882461,
+      "ns": {
+        "batch4": 5584463,
+        "batch8": 6278369,
+        "tensor4": 5682279
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 7.059226236600827,
+      "matched": 2,
+      "norm": 0.742475448443179,
+      "ns": {
+        "batch4": 5915961,
+        "batch8": 6189662,
+        "tensor4": 6078772
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.107220683516553,
+      "matched": 2,
+      "norm": 0.7362804421789872,
+      "ns": {
+        "batch4": 5196975,
+        "batch8": 5565360,
+        "tensor4": 6111383
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.959148364355538,
+      "matched": 2,
+      "norm": 0.628471927314706,
+      "ns": {
+        "batch4": 5819197,
+        "batch8": 5575700,
+        "tensor4": 6607101
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.1369457861448895,
+      "matched": 2,
+      "norm": 0.6560878048884772,
+      "ns": {
+        "batch4": 5832640,
+        "batch8": 5527392,
+        "tensor4": 6455589
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.029836033026066,
+      "matched": 2,
+      "norm": 0.636069443916552,
+      "ns": {
+        "batch4": 5299263,
+        "batch8": 5917716,
+        "tensor4": 5561966
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.996790748208782,
+      "matched": 2,
+      "norm": 0.6740786474383248,
+      "ns": {
+        "batch4": 5663556,
+        "batch8": 5378321,
+        "tensor4": 5919949
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.913210798102924,
+      "matched": 2,
+      "norm": 0.6252690941464589,
+      "ns": {
+        "batch4": 5451412,
+        "batch8": 6625352,
+        "tensor4": 5392055
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.0909050663796656,
+      "matched": 2,
+      "norm": 0.6394927024585685,
+      "ns": {
+        "batch4": 6127527,
+        "batch8": 5844589,
+        "tensor4": 5965193
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.171401790790578,
+      "matched": 2,
+      "norm": 0.8273685556659406,
+      "ns": {
+        "batch4": 5978395,
+        "batch8": 5894610,
+        "tensor4": 5475662
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.206724136297135,
+      "matched": 2,
+      "norm": 0.8163514712006681,
+      "ns": {
+        "batch4": 5534944,
+        "batch8": 5542035,
+        "tensor4": 6554198
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.905344777564043,
+      "matched": 2,
+      "norm": 0.7216762892206527,
+      "ns": {
+        "batch4": 6164946,
+        "batch8": 5456181,
+        "tensor4": 5830239
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.98852875108015,
+      "matched": 2,
+      "norm": 0.9016002993327716,
+      "ns": {
+        "batch4": 5251137,
+        "batch8": 5393967,
+        "tensor4": 5664559
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.05304290303878,
+      "matched": 2,
+      "norm": 0.7118826281440935,
+      "ns": {
+        "batch4": 5454929,
+        "batch8": 5508328,
+        "tensor4": 5700441
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.91266268107103,
+      "matched": 2,
+      "norm": 0.7425094570390824,
+      "ns": {
+        "batch4": 5445857,
+        "batch8": 6116755,
+        "tensor4": 5896002
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.96261067640198,
+      "matched": 2,
+      "norm": 0.6336312835595025,
+      "ns": {
+        "batch4": 5878428,
+        "batch8": 5494424,
+        "tensor4": 5692565
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.920508686878108,
+      "matched": 2,
+      "norm": 0.7289682848965906,
+      "ns": {
+        "batch4": 6160962,
+        "batch8": 5536899,
+        "tensor4": 10332206
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 7.0210241270333125,
+      "matched": 2,
+      "norm": 0.7753560978054308,
+      "ns": {
+        "batch4": 7017397,
+        "batch8": 7827956,
+        "tensor4": 6638995
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 7.021577616913419,
+      "matched": 2,
+      "norm": 0.6707928642895966,
+      "ns": {
+        "batch4": 5438528,
+        "batch8": 5929776,
+        "tensor4": 6811730
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.815463735268512,
+      "matched": 2,
+      "norm": 0.8281789539684165,
+      "ns": {
+        "batch4": 5802425,
+        "batch8": 5242928,
+        "tensor4": 5915620
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.829686723493686,
+      "matched": 2,
+      "norm": 0.6192000755011571,
+      "ns": {
+        "batch4": 5768799,
+        "batch8": 5712647,
+        "tensor4": 5330978
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 6.787362170604773,
+      "matched": 2,
+      "norm": 0.7948208057175666,
+      "ns": {
+        "batch4": 5133061,
+        "batch8": 5305447,
+        "tensor4": 7009442
+      },
+      "order": [
+        "tensor4",
+        "batch8",
+        "batch4"
+      ]
+    },
+    {
+      "loss": 6.902901814136024,
+      "matched": 2,
+      "norm": 0.7423200324792968,
+      "ns": {
+        "batch4": 5672082,
+        "batch8": 5509655,
+        "tensor4": 7483994
+      },
+      "order": [
+        "batch8",
+        "batch4",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.815449406139272,
+      "matched": 2,
+      "norm": 0.8689563838788631,
+      "ns": {
+        "batch4": 5770210,
+        "batch8": 5841425,
+        "tensor4": 6040271
+      },
+      "order": [
+        "batch4",
+        "tensor4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.942841041734737,
+      "matched": 2,
+      "norm": 0.7201053985576423,
+      "ns": {
+        "batch4": 5858437,
+        "batch8": 6155647,
+        "tensor4": 5958759
+      },
+      "order": [
+        "tensor4",
+        "batch4",
+        "batch8"
+      ]
+    },
+    {
+      "loss": 6.906805505510989,
+      "matched": 2,
+      "norm": 0.72759598692021,
+      "ns": {
+        "batch4": 5867416,
+        "batch8": 5489505,
+        "tensor4": 5504594
+      },
+      "order": [
+        "batch4",
+        "batch8",
+        "tensor4"
+      ]
+    },
+    {
+      "loss": 6.925741845087117,
+      "matched": 2,
+      "norm": 0.7452932794777856,
+      "ns": {
+        "batch4": 5679988,
+        "batch8": 6048026,
+        "tensor4": 5486186
+      },
+      "order": [
+        "batch8",
+        "tensor4",
+        "batch4"
+      ]
+    }
+  ],
+  "sha256": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "windows": "3559d7e2d1c234c782cd63eb5117b61032447b20bfeb0711171a4c91ef079b1f"
+}

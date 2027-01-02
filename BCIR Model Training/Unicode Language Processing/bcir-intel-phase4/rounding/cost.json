@@ -1,0 +1,22 @@
+{
+  "q8_8_ef": {
+    "base": "q8_8",
+    "base_ns": 3238965,
+    "candidate_ns": 5020593,
+    "interval": [
+      1.375492,
+      1.752956
+    ],
+    "paired_ratio": 1.580649
+  },
+  "scaled_fp16": {
+    "base": "fp16",
+    "base_ns": 2884448,
+    "candidate_ns": 3535113,
+    "interval": [
+      1.015653,
+      1.262201
+    ],
+    "paired_ratio": 1.127434
+  }
+}

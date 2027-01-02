@@ -1,0 +1,9115 @@
+{
+  "known": {
+    "Arab": 200,
+    "Armn": 200,
+    "Beng": 200,
+    "Cyrl": 200,
+    "Deva": 200,
+    "Geor": 200,
+    "Grek": 200,
+    "Gujr": 200,
+    "Guru": 200,
+    "Hang": 200,
+    "Hebr": 200,
+    "Knda": 200,
+    "Laoo": 200,
+    "Latn": 200,
+    "Mlym": 200,
+    "Nkoo": 200,
+    "Orya": 200,
+    "Sinh": 200,
+    "Syrc": 200,
+    "Taml": 200,
+    "Telu": 200,
+    "Thaa": 200,
+    "Thai": 200,
+    "Tibt": 200
+  },
+  "new": {
+    "counts": {
+      "101": {
+        "changes": {
+          "corrected": 96,
+          "correction_tests": 96,
+          "forgotten": 0,
+          "retained_tests": 48,
+          "stale_accepted": 0,
+          "stale_answers": 0,
+          "stale_tested": 144,
+          "unsupported": 0
+        },
+        "phase3": {
+          "correct": 120,
+          "correct_absent": 24,
+          "correct_current": 0,
+          "correct_earlier": 0,
+          "correct_future": 24,
+          "correct_known_no": 0,
+          "correct_known_yes": 0,
+          "correct_switch_no": 0,
+          "correct_switch_yes": 0,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 168,
+          "items": 288,
+          "lost": 0,
+          "refused": 288,
+          "unsupported": 0
+        },
+        "phase4": {
+          "correct": 264,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 24,
+          "items": 288,
+          "lost": 0,
+          "refused": 144,
+          "unsupported": 0
+        },
+        "slots": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        }
+      },
+      "202": {
+        "changes": {
+          "corrected": 96,
+          "correction_tests": 96,
+          "forgotten": 0,
+          "retained_tests": 48,
+          "stale_accepted": 0,
+          "stale_answers": 0,
+          "stale_tested": 144,
+          "unsupported": 0
+        },
+        "phase3": {
+          "correct": 120,
+          "correct_absent": 24,
+          "correct_current": 0,
+          "correct_earlier": 0,
+          "correct_future": 24,
+          "correct_known_no": 0,
+          "correct_known_yes": 0,
+          "correct_switch_no": 0,
+          "correct_switch_yes": 0,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 168,
+          "items": 288,
+          "lost": 0,
+          "refused": 288,
+          "unsupported": 0
+        },
+        "phase4": {
+          "correct": 264,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 24,
+          "items": 288,
+          "lost": 0,
+          "refused": 144,
+          "unsupported": 0
+        },
+        "slots": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        }
+      },
+      "303": {
+        "changes": {
+          "corrected": 96,
+          "correction_tests": 96,
+          "forgotten": 0,
+          "retained_tests": 48,
+          "stale_accepted": 0,
+          "stale_answers": 0,
+          "stale_tested": 144,
+          "unsupported": 0
+        },
+        "phase3": {
+          "correct": 120,
+          "correct_absent": 24,
+          "correct_current": 0,
+          "correct_earlier": 0,
+          "correct_future": 24,
+          "correct_known_no": 0,
+          "correct_known_yes": 0,
+          "correct_switch_no": 0,
+          "correct_switch_yes": 0,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 168,
+          "items": 288,
+          "lost": 0,
+          "refused": 288,
+          "unsupported": 0
+        },
+        "phase4": {
+          "correct": 264,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 24,
+          "items": 288,
+          "lost": 0,
+          "refused": 144,
+          "unsupported": 0
+        },
+        "slots": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        }
+      }
+    },
+    "records": {
+      "Arab": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "abe859e6688cbeb0e89ec1017e0029668735e87b4b7eb16eca654bfb53c70db0",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Armn": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "3f9f51dfcdc31bcf61e72b5377f7498e25e0d9202de1b4e5b8dcbd755c407e7e",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Beng": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "7fb8bea479425ad08ac48eeb31d187a26101290bd2e4a6069d5bd76745b9f5e9",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Cyrl": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "e7fc622fad616aaebf00e099f46a01fc3c90f5b941a178e516fd5409d0987ed6",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Deva": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "4e4542ad07b82fbae93ce88846a91aa189e4521e00bdd71ef2f401f710989012",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Geor": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "7c460ca1fa04c40f50d4a3824b2fdd90077019494770bffec332da05609dc3a2",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Grek": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "ccc7abcb9fd2b4b29b42434a4039225625eb4d842c891ec5b4cec9453b681bb4",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Gujr": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "e276bf2933bf5382a4160306940b9a9ac106da44ad83229baaf8bf66fff033c4",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Guru": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "0d48af70f8c109a7ec8221b9f373472a97703134a749f430be9e87111e89bdfa",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Hang": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "3aa4ba749e1d2c762fd874506db4de88f4d0d49071cf202f072517f723646d9e",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Hebr": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "713d20f6406876d123cbff1114e492665628fa2997c33ea6e57f61b71a1023f9",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Knda": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "d2f4b95f67da28f623a7f4d6801821b17a1c1f7e2773c9abfaea6b542e98411d",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Laoo": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "f104a19fb7f289b10c773c964d8097ed4e194c332dc1f61c9b729534daaaf1aa",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Latn": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "7a748ce9ff95b1eaed20e3b118a89d041331707f565cafb7635bddf1433c5f38",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Mlym": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "f91beac6ad8b9f59ec30994b15b41f841145e28068d5bf13785cffb998a4c888",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Nkoo": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "fdd824251e4d2361badb833428c9b593bbd8eed24e409f897c8364ace950d804",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Orya": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "39255de8a3c57c58fb6a5b89fba8e038d910a313d8b9dc115772dbbdb56b1f15",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Sinh": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "f49c4df036f96f0d1b02b83c98c4ccb70f5883a03a1e2deb42faac5f74479a13",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Syrc": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "b7cb06fee2e8c535f66237a561b290d19bdfdf72af885b8363161358603cc418",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Taml": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "df5532ecff50e60b76de5e2772fb46765b67ce1ce474c5304fa6586a87bce8ee",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Telu": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "9b51a3aed5ef61343908ff8d35a36007806541c3b1886b0ad7a454a1ff44f7f8",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Thaa": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "e8c7f3d76316e2fc625e4758fea0afd08a65992bf1063198f1561a249e13c1ec",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Thai": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "f5742e1fec936deff7fad9a2ea926b7f835201618b171f769a11695e91e85def",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      },
+      "Tibt": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "fb177b7633b0f942dd7341a1b35087576692319553d9e2ea5daf479f50d8d644",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 6
+      }
+    }
+  },
+  "previous": "fa301923b7ce80a2c367c4868a2636c40e5b8e8ec7ffe0a560b71213951c7f85",
+  "repaired": {
+    "counts": {
+      "101": {
+        "changes": {
+          "corrected": 120,
+          "correction_tests": 120,
+          "forgotten": 0,
+          "retained_tests": 48,
+          "stale_accepted": 0,
+          "stale_answers": 0,
+          "stale_tested": 168,
+          "unsupported": 0
+        },
+        "phase3": {
+          "correct": 264,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 24,
+          "items": 288,
+          "lost": 0,
+          "refused": 144,
+          "unsupported": 0
+        },
+        "phase4": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        },
+        "slots": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        }
+      },
+      "202": {
+        "changes": {
+          "corrected": 120,
+          "correction_tests": 120,
+          "forgotten": 0,
+          "retained_tests": 48,
+          "stale_accepted": 0,
+          "stale_answers": 0,
+          "stale_tested": 168,
+          "unsupported": 0
+        },
+        "phase3": {
+          "correct": 264,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 24,
+          "items": 288,
+          "lost": 0,
+          "refused": 144,
+          "unsupported": 0
+        },
+        "phase4": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        },
+        "slots": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        }
+      },
+      "303": {
+        "changes": {
+          "corrected": 120,
+          "correction_tests": 120,
+          "forgotten": 0,
+          "retained_tests": 48,
+          "stale_accepted": 0,
+          "stale_answers": 0,
+          "stale_tested": 168,
+          "unsupported": 0
+        },
+        "phase3": {
+          "correct": 264,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 0,
+          "correct_vague": 24,
+          "false_refusals": 24,
+          "items": 288,
+          "lost": 0,
+          "refused": 144,
+          "unsupported": 0
+        },
+        "phase4": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        },
+        "slots": {
+          "correct": 288,
+          "correct_absent": 24,
+          "correct_current": 24,
+          "correct_earlier": 24,
+          "correct_future": 24,
+          "correct_known_no": 24,
+          "correct_known_yes": 24,
+          "correct_switch_no": 24,
+          "correct_switch_yes": 24,
+          "correct_tie": 24,
+          "correct_unrelated": 24,
+          "correct_unseen": 24,
+          "correct_vague": 24,
+          "false_refusals": 0,
+          "items": 288,
+          "lost": 0,
+          "refused": 120,
+          "unsupported": 0
+        }
+      }
+    },
+    "records": {
+      "Arab": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "9c1a4ce76785edc57e355731f71963091f4e91472346582902e0b45422fa756e",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Armn": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "ac43785a50c9c7d15c875ac41e07a2f240c69bd00c11b55cb154c09ef35b932b",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Beng": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "2129d37c2e3b57ae211f989116e8507b2f722ce6c7b64675ce797217261f040b",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Cyrl": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "f9d4136b7ce529021358eecb44634fdc6264deab1e18f059681fde448c941903",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Deva": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "cc202cdae692ac711f5ef3e312ef37d3388fa7fc7d10541c965f69b48c8252ab",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Geor": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "15ac6eab0e45ba5cb8b5a8d3e4cc454edc9eed02c61848153123dcded26c1817",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Grek": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "511bbe078ef47906e2b9fb8318a6f62adda0493b84dbc54f367913cb0ac5aecd",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Gujr": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "7b2c2983669c4362f6b606b7eb56aa815047972adae44a37d84c29a5a0cdd97a",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Guru": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "507fe156fc8f65425ba8b185b5a892bfebc631c70e1a84424d463440c70ecb53",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Hang": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "7d7cade4e2fab51b8a08ddfcfe14144f0bccd927e782876e10c72f99d0583e9e",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Hebr": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "f8ec95ef46c01e93090e03a1fe6bda69f73d3eb5ac5905c80e0c14abdd606186",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Knda": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "1ee180f5641621e87adc82c282ef060fc938a936932708a75617185c854fe3ae",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Laoo": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "20691964a7b5c5e5518e4c12b529dd89a14fe330abaff9ac0ab0063b08e0e671",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Latn": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "b8e7600456d20a61f7811704dc8b9bd86e23a01fa9fa510eb6f4e36c6a5f5ba7",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Mlym": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "e486176b4dc9068d9929d320ecec1099867a7a624e474ce59cca5b9a74e8fe50",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Nkoo": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "08f577fe45a8afc3871e78b12143eb24321912ac7c05e851ba58d6ef4fe0c036",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Orya": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "db50d4dc41dac9b12e42875c7f36c85e0cc1f33f4281c8ad1d48e7a44074e8e7",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Sinh": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "749b47b02df4cbd5c3670f44ce6afbdbfaa9eb65295e0392c0ebb3742200f8a6",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Syrc": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "11100c1362dda50be5a29fe49211ade96667fb8e4790f03fa3d105b53c7dd832",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Taml": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "57edb09d252d40349140471ca23a0fa84539177d8d7420dcc3a19830c2d9beef",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Telu": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "9922790d1818f30100bd1c348afe1ca839b9c80cb2656ed192c91da0c0327931",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Thaa": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            1,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "111/111",
+            "111/111"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "b6cfc9da5295d591ccc2e3bb8222040862de4ddb39591caa9207c8c2daf8782f",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Thai": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "5a56a7925b76096931632f793ea1e0f9fc62925f1325a7073a489f80b588b2cb",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      },
+      "Tibt": {
+        "items": {
+          "absent": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "current": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "earlier": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "future": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "known_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "known_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "switch_no": [
+            0,
+            [
+              "exact",
+              "exact"
+            ],
+            "000/000",
+            "000/000",
+            "000/000"
+          ],
+          "switch_yes": [
+            1,
+            [
+              "exact",
+              "exact"
+            ],
+            "111/111",
+            "111/111",
+            "111/111"
+          ],
+          "tie": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unrelated": [
+            2,
+            [
+              "exact",
+              "exact"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ],
+          "unseen": [
+            0,
+            [
+              "missing",
+              "exact"
+            ],
+            "222/222",
+            "000/000",
+            "000/000"
+          ],
+          "vague": [
+            2,
+            [
+              "missing",
+              "missing"
+            ],
+            "222/222",
+            "222/222",
+            "222/222"
+          ]
+        },
+        "proofs": "e72612d38119cf3871e15b8380f85dc278b178cac72dc95a50ddfa7a78faeb67",
+        "revised": [
+          [
+            0,
+            "000/000"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            0,
+            "000/000"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            1,
+            "111/111"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ],
+          [
+            2,
+            "222/222"
+          ]
+        ],
+        "stale_accepted": 0,
+        "stale_tested": 7
+      }
+    }
+  },
+  "unicode": {
+    "Arab": {
+      "bytes": 2872,
+      "digest": "9e57ac42271119e2900d8566fed5fe29762e728837b96ccf3901c166b6797421",
+      "ids": 2105,
+      "items": 2
+    },
+    "Armn": {
+      "bytes": 3068,
+      "digest": "a973399ad65839416c4bbe3f70057a626ab4f4733a7ce08e2f4d857983dafcdc",
+      "ids": 2200,
+      "items": 2
+    },
+    "Beng": {
+      "bytes": 3299,
+      "digest": "a6f71755b1d7702b954422cd9c2f681b0d815907fa1f44141ae3420a766a85fc",
+      "ids": 2009,
+      "items": 2
+    },
+    "Cyrl": {
+      "bytes": 3208,
+      "digest": "518da2464118b894937d9c2584bd7354a1131c29799ea79b2da46691cd05db0f",
+      "ids": 2273,
+      "items": 2
+    },
+    "Deva": {
+      "bytes": 3800,
+      "digest": "adf0527668037828723359907e3cfa44bc0786eb3fde33f2a5974d6cf191947a",
+      "ids": 2216,
+      "items": 2
+    },
+    "Geor": {
+      "bytes": 4577,
+      "digest": "f7b9b53ecff4ca12bf51b4f455e73f8d354426e3d1c46470d592add162b6b7e4",
+      "ids": 2503,
+      "items": 2
+    },
+    "Grek": {
+      "bytes": 3370,
+      "digest": "b3371cce11d2474f0824a7ec9846b3790e67364f4c98bc005bd7ed4e53582de8",
+      "ids": 2368,
+      "items": 2
+    },
+    "Gujr": {
+      "bytes": 3603,
+      "digest": "996ae20cf289cc0795346980c88470d1dfc80e69150d0a0e63c98b1ab7305031",
+      "ids": 2109,
+      "items": 2
+    },
+    "Guru": {
+      "bytes": 3839,
+      "digest": "6719c86308bbbb89171da394089d395b1cfbec52cf768441afd0d7d694890a7c",
+      "ids": 2245,
+      "items": 2
+    },
+    "Hang": {
+      "bytes": 2636,
+      "digest": "ba4810d64945db2af169df642d339248c14903d6c23a632e2c6dab0945d83b4a",
+      "ids": 1800,
+      "items": 2
+    },
+    "Hebr": {
+      "bytes": 2890,
+      "digest": "13110f7aeb93d2c09834e088451d66f2d245f6f30bb1e62107f9a2947b21f250",
+      "ids": 2119,
+      "items": 2
+    },
+    "Knda": {
+      "bytes": 3948,
+      "digest": "d68e5ce7f64eac3c316228255d72e65f6419856d17bb839d3611950e39778f81",
+      "ids": 2224,
+      "items": 2
+    },
+    "Laoo": {
+      "bytes": 3939,
+      "digest": "24462b4ae3e1f506464889f348e2032db3ee40f1bce066a3c303b56549dead9a",
+      "ids": 2209,
+      "items": 2
+    },
+    "Latn": {
+      "bytes": 2447,
+      "digest": "68847faeaced458c839b03cb98d64a638dbcf8d243d5020d7bccafff5009e275",
+      "ids": 2329,
+      "items": 2
+    },
+    "Mlym": {
+      "bytes": 3851,
+      "digest": "25e516bf09b2bc376db5f592238d65ff8f4ac0bb8e4a1889ded668e3547842ee",
+      "ids": 2209,
+      "items": 2
+    },
+    "Nkoo": {
+      "bytes": 3192,
+      "digest": "e7e465178515d02f3ea3ac321fae6b599d976c6e28b7d842a74d0bca5a89ef25",
+      "ids": 2243,
+      "items": 2
+    },
+    "Orya": {
+      "bytes": 3287,
+      "digest": "4465f91915ec07ae1bb31db31ed68fc402de832f9833b41b4037904a80b97ded",
+      "ids": 2009,
+      "items": 2
+    },
+    "Sinh": {
+      "bytes": 3629,
+      "digest": "696c19845b2072f11c9b2c349c0065581db27c74118f45b3e5c2af2adb15ae41",
+      "ids": 2131,
+      "items": 2
+    },
+    "Syrc": {
+      "bytes": 2584,
+      "digest": "eb49ae6542155c146fa101e43d94c2710c6c991565905073d41933da342cdf55",
+      "ids": 1940,
+      "items": 2
+    },
+    "Taml": {
+      "bytes": 3821,
+      "digest": "000b0dcff2cf88ce41763e8dab2ed68cb3198ac48a0a6d9d63e95a79387364b7",
+      "ids": 2195,
+      "items": 2
+    },
+    "Telu": {
+      "bytes": 3968,
+      "digest": "de3d653bd7433deb5580100ab825d5ce652e35bfa2fcfb811dd12682f91a53fb",
+      "ids": 2264,
+      "items": 2
+    },
+    "Thaa": {
+      "bytes": 3028,
+      "digest": "af451abd6e935bb948828899b0fdc5ff690a5cb17472abac586149726ac49bf3",
+      "ids": 2168,
+      "items": 2
+    },
+    "Thai": {
+      "bytes": 4691,
+      "digest": "b89fee95eb91f73bf782c4bc0e6e49cd387157eb8b2ae91624bd8ec2ceb1a8ce",
+      "ids": 2457,
+      "items": 2
+    },
+    "Tibt": {
+      "bytes": 4862,
+      "digest": "bd714c12f261899b356325175234ce19deffadee6fdca11df7570ab0ace7b376",
+      "ids": 2510,
+      "items": 2
+    }
+  }
+}

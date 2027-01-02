@@ -1,0 +1,4839 @@
+{
+  "binaries": {
+    "gcc-u1-p0": {
+      "binary": "1996edbe886e064e36fa1d244b4d0ae2020984666e88e9c6835849071662cc85",
+      "code": {
+        "sha256": "964dcc92325d3635781c0931827b9d867c70b878bd9cd85fff1885a8adb70ef7",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 6,
+            "fma_ps": 12,
+            "instructions": 293,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 17,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 262,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 13,
+            "fma_ps": 24,
+            "instructions": 620,
+            "zmm": 206,
+            "zmm_stack_refs": 1
+          },
+          "wide8": {
+            "broadcasts": 8,
+            "fma_ps": 16,
+            "instructions": 467,
+            "zmm": 138,
+            "zmm_stack_refs": 0
+          }
+        }
+      },
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "panel": {
+        "bytes_reserved": 21504,
+        "bytes_written": 21504,
+        "pitch": 448,
+        "row_start_sets": 16,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "gcc",
+        "panel": 0,
+        "unroll": 1
+      }
+    },
+    "gcc-u1-p1": {
+      "binary": "b842a16cbadb5376e340cb073710fb46be7c8ef841c8a6a41e8a4912134fb3cd",
+      "code": {
+        "sha256": "89f6313742ae7de03ea0aac591603759b595a7f9ef14839ee68c46c44f643465",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 6,
+            "fma_ps": 12,
+            "instructions": 388,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 17,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 262,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 18,
+            "fma_ps": 24,
+            "instructions": 892,
+            "zmm": 239,
+            "zmm_stack_refs": 6
+          },
+          "wide8": {
+            "broadcasts": 13,
+            "fma_ps": 16,
+            "instructions": 671,
+            "zmm": 166,
+            "zmm_stack_refs": 4
+          }
+        }
+      },
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "panel": {
+        "bytes_reserved": 22272,
+        "bytes_written": 21504,
+        "pitch": 464,
+        "row_start_sets": 64,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "gcc",
+        "panel": 1,
+        "unroll": 1
+      }
+    },
+    "gcc-u2-p0": {
+      "binary": "826bdee6458a7ba218a5829448d7ac9324a7a8f33b17ff0e6db918b7507d3c8a",
+      "code": {
+        "sha256": "8ff70831cc4db40ca986f332575b19c3bd60bebec8a9bc46e3d8ead501b0470a",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 18,
+            "fma_ps": 36,
+            "instructions": 345,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 17,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 262,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 37,
+            "fma_ps": 72,
+            "instructions": 729,
+            "zmm": 292,
+            "zmm_stack_refs": 1
+          },
+          "wide8": {
+            "broadcasts": 24,
+            "fma_ps": 48,
+            "instructions": 524,
+            "zmm": 194,
+            "zmm_stack_refs": 0
+          }
+        }
+      },
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "panel": {
+        "bytes_reserved": 21504,
+        "bytes_written": 21504,
+        "pitch": 448,
+        "row_start_sets": 16,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "gcc",
+        "panel": 0,
+        "unroll": 2
+      }
+    },
+    "gcc-u2-p1": {
+      "binary": "aad17f30a20168eccdd48dd302caaa1ff851b8659f51751f1f4ac09400dd470f",
+      "code": {
+        "sha256": "0e0391eb1103b7f158b0d2b03f79ec8871043a31ae65d5fab9e52297c7803208",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 18,
+            "fma_ps": 36,
+            "instructions": 439,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 17,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 262,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 42,
+            "fma_ps": 72,
+            "instructions": 993,
+            "zmm": 333,
+            "zmm_stack_refs": 10
+          },
+          "wide8": {
+            "broadcasts": 29,
+            "fma_ps": 48,
+            "instructions": 735,
+            "zmm": 225,
+            "zmm_stack_refs": 5
+          }
+        }
+      },
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "panel": {
+        "bytes_reserved": 22272,
+        "bytes_written": 21504,
+        "pitch": 464,
+        "row_start_sets": 64,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "gcc",
+        "panel": 1,
+        "unroll": 2
+      }
+    },
+    "gcc-u4-p0": {
+      "binary": "e35729c5031a2fbfc04bbfe26707831711959790b16840eec784b0b9e3a7f7b5",
+      "code": {
+        "sha256": "6607ca3144350b20838d14df9319823cd7a9a0a314719efd77b30f19d4756f67",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 42,
+            "fma_ps": 84,
+            "instructions": 438,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 17,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 262,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 85,
+            "fma_ps": 168,
+            "instructions": 919,
+            "zmm": 456,
+            "zmm_stack_refs": 1
+          },
+          "wide8": {
+            "broadcasts": 56,
+            "fma_ps": 112,
+            "instructions": 662,
+            "zmm": 306,
+            "zmm_stack_refs": 0
+          }
+        }
+      },
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "panel": {
+        "bytes_reserved": 21504,
+        "bytes_written": 21504,
+        "pitch": 448,
+        "row_start_sets": 16,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "gcc",
+        "panel": 0,
+        "unroll": 4
+      }
+    },
+    "gcc-u4-p1": {
+      "binary": "6dc4dba05770641f42cf570aae633a161a6a07fa826688090ebf3ce38d3c6849",
+      "code": {
+        "sha256": "7d2a90563e7f55b5ee5b3438287ad84beb438d0dc3143526e9b2989fc60b8c1b",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 42,
+            "fma_ps": 84,
+            "instructions": 538,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 17,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 262,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 90,
+            "fma_ps": 168,
+            "instructions": 1191,
+            "zmm": 491,
+            "zmm_stack_refs": 10
+          },
+          "wide8": {
+            "broadcasts": 61,
+            "fma_ps": 112,
+            "instructions": 873,
+            "zmm": 337,
+            "zmm_stack_refs": 4
+          }
+        }
+      },
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "panel": {
+        "bytes_reserved": 22272,
+        "bytes_written": 21504,
+        "pitch": 464,
+        "row_start_sets": 64,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "gcc",
+        "panel": 1,
+        "unroll": 4
+      }
+    },
+    "icx-u1-p0": {
+      "binary": "7acf1a1320f37f8c0ebab628f321360c520d4ab39b6231183e54e1e525f2d1bb",
+      "code": {
+        "sha256": "0271fe9e64ba51a67652a261645ded92abf86dbf5e4a6693888c088d8efea180",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 37,
+            "fma_ps": 48,
+            "instructions": 1194,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 11,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 1261,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "scalar": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 389,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 72,
+            "fma_ps": 96,
+            "instructions": 1759,
+            "zmm": 684,
+            "zmm_stack_refs": 174
+          },
+          "wide8": {
+            "broadcasts": 52,
+            "fma_ps": 64,
+            "instructions": 1334,
+            "zmm": 464,
+            "zmm_stack_refs": 106
+          }
+        }
+      },
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "panel": {
+        "bytes_reserved": 21504,
+        "bytes_written": 21504,
+        "pitch": 448,
+        "row_start_sets": 16,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "icx",
+        "panel": 0,
+        "unroll": 1
+      }
+    },
+    "icx-u1-p1": {
+      "binary": "33a5354787ff4f31bded17260cf2ae80d483ed97e589985d69fb00580c876e63",
+      "code": {
+        "sha256": "d7a2059084a03581fa6391c21b2dd27441c6841ef9b873cfd5172ab0c1efd193",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 45,
+            "fma_ps": 48,
+            "instructions": 1530,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 11,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 1261,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "scalar": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 389,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 78,
+            "fma_ps": 96,
+            "instructions": 1845,
+            "zmm": 656,
+            "zmm_stack_refs": 183
+          },
+          "wide8": {
+            "broadcasts": 46,
+            "fma_ps": 64,
+            "instructions": 1475,
+            "zmm": 367,
+            "zmm_stack_refs": 122
+          }
+        }
+      },
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "panel": {
+        "bytes_reserved": 22272,
+        "bytes_written": 21504,
+        "pitch": 464,
+        "row_start_sets": 64,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "icx",
+        "panel": 1,
+        "unroll": 1
+      }
+    },
+    "icx-u2-p0": {
+      "binary": "a17e91b17324793934dad3c4d262d0d064507e91896511b6abcf0b54ee09ad96",
+      "code": {
+        "sha256": "90396f0a5d86fa121507f0a43210f3ea548b3edb7e77d670e2da3b9a5c11c4bc",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 85,
+            "fma_ps": 144,
+            "instructions": 1516,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 11,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 1261,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "scalar": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 389,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 168,
+            "fma_ps": 288,
+            "instructions": 2646,
+            "zmm": 1391,
+            "zmm_stack_refs": 548
+          },
+          "wide8": {
+            "broadcasts": 116,
+            "fma_ps": 192,
+            "instructions": 1759,
+            "zmm": 720,
+            "zmm_stack_refs": 114
+          }
+        }
+      },
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "panel": {
+        "bytes_reserved": 21504,
+        "bytes_written": 21504,
+        "pitch": 448,
+        "row_start_sets": 16,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "icx",
+        "panel": 0,
+        "unroll": 2
+      }
+    },
+    "icx-u2-p1": {
+      "binary": "a391110722b53f5179efe098ab989a0563856f309220a542127d583cf1c4ca80",
+      "code": {
+        "sha256": "109ef177c285a9a58bf15c04be229de7ce0a197e22770e48b2468f986e05af01",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 94,
+            "fma_ps": 144,
+            "instructions": 1847,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 11,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 1261,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "scalar": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 389,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 174,
+            "fma_ps": 288,
+            "instructions": 2693,
+            "zmm": 1327,
+            "zmm_stack_refs": 541
+          },
+          "wide8": {
+            "broadcasts": 110,
+            "fma_ps": 192,
+            "instructions": 1908,
+            "zmm": 591,
+            "zmm_stack_refs": 122
+          }
+        }
+      },
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "panel": {
+        "bytes_reserved": 22272,
+        "bytes_written": 21504,
+        "pitch": 464,
+        "row_start_sets": 64,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "icx",
+        "panel": 1,
+        "unroll": 2
+      }
+    },
+    "icx-u4-p0": {
+      "binary": "8a17e5e10f73dc354b5e6bd1239cf5809db4f64ee78d50c28d0d5161d43056bd",
+      "code": {
+        "sha256": "073a50ac608a54c27944d79cca02819e820bfb873e8e5ed3bb18e029b82eaab3",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 133,
+            "fma_ps": 240,
+            "instructions": 1890,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 11,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 1261,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "scalar": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 389,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 264,
+            "fma_ps": 480,
+            "instructions": 3336,
+            "zmm": 1886,
+            "zmm_stack_refs": 718
+          },
+          "wide8": {
+            "broadcasts": 180,
+            "fma_ps": 320,
+            "instructions": 2308,
+            "zmm": 1090,
+            "zmm_stack_refs": 260
+          }
+        }
+      },
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "panel": {
+        "bytes_reserved": 21504,
+        "bytes_written": 21504,
+        "pitch": 448,
+        "row_start_sets": 16,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "icx",
+        "panel": 0,
+        "unroll": 4
+      }
+    },
+    "icx-u4-p1": {
+      "binary": "e7c846a16aedd190a35795c6d143a0493eadfc31b7de747609875a4e23a01e7f",
+      "code": {
+        "sha256": "c549d9484e6093ff2f86e4be145ab00cdf3cbdec02adcadc46c6faa05b1a88a8",
+        "symbols": {
+          "avx2_rows": {
+            "broadcasts": 142,
+            "fma_ps": 240,
+            "instructions": 2214,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_tiers": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 11,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "bcir_tile_update": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 1261,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "scalar": {
+            "broadcasts": 0,
+            "fma_ps": 0,
+            "instructions": 389,
+            "zmm": 0,
+            "zmm_stack_refs": 0
+          },
+          "wide12": {
+            "broadcasts": 270,
+            "fma_ps": 480,
+            "instructions": 3396,
+            "zmm": 1869,
+            "zmm_stack_refs": 762
+          },
+          "wide8": {
+            "broadcasts": 174,
+            "fma_ps": 320,
+            "instructions": 2420,
+            "zmm": 948,
+            "zmm_stack_refs": 268
+          }
+        }
+      },
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "panel": {
+        "bytes_reserved": 22272,
+        "bytes_written": 21504,
+        "pitch": 464,
+        "row_start_sets": 64,
+        "rows": 12
+      },
+      "variant": {
+        "compiler": "icx",
+        "panel": 1,
+        "unroll": 4
+      }
+    }
+  },
+  "cores": [
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "0-1",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "0-1",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 0,
+      "cpu": 0,
+      "siblings": "0",
+      "socket": 0
+    },
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "0-1",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "0-1",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 1,
+      "cpu": 1,
+      "siblings": "1",
+      "socket": 0
+    },
+    {
+      "caches": [
+        {
+          "capacity": 49152,
+          "level": 1,
+          "line": 64,
+          "sets": 64,
+          "shared": "2",
+          "ways": 12
+        },
+        {
+          "capacity": 2097152,
+          "level": 2,
+          "line": 64,
+          "sets": 2048,
+          "shared": "2",
+          "ways": 16
+        },
+        {
+          "capacity": 272629760,
+          "level": 3,
+          "line": 64,
+          "sets": 212992,
+          "shared": "0-2",
+          "ways": 20
+        }
+      ],
+      "core": 2,
+      "cpu": 2,
+      "siblings": "2",
+      "socket": 0
+    }
+  ],
+  "experiment": {
+    "gcc": {
+      "admissible": false,
+      "binary": "aad17f30a20168eccdd48dd302caaa1ff851b8659f51751f1f4ac09400dd470f",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+      "key": "gcc-u2-p1-3",
+      "path": "gcc-u2-p1",
+      "route": {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      },
+      "tier": 3
+    },
+    "icx": {
+      "admissible": true,
+      "binary": "33a5354787ff4f31bded17260cf2ae80d483ed97e589985d69fb00580c876e63",
+      "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+      "key": "icx-u1-p1-3",
+      "path": "icx-u1-p1",
+      "route": {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      },
+      "tier": 3
+    }
+  },
+  "host": {
+    "allowed": [
+      0,
+      1,
+      2
+    ],
+    "flags": [
+      "avx2",
+      "avx512_vnni",
+      "avx512bw",
+      "avx512f",
+      "avx512vl",
+      "f16c",
+      "fma"
+    ],
+    "l2": [
+      "0-1",
+      "0-1",
+      "2"
+    ],
+    "quota": "200000 100000",
+    "signature": "GenuineIntel/6/207/2"
+  },
+  "plans": {
+    "gcc": [
+      "gcc-u4-p0",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 2,
+        "vocabulary": 3,
+        "vocabulary_dw": 0,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u1-p0-2": [
+      "gcc-u1-p0",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "gcc-u1-p0-3": [
+      "gcc-u1-p0",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u1-p1-2": [
+      "gcc-u1-p1",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "gcc-u1-p1-3": [
+      "gcc-u1-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u1-p1-mixed": [
+      "gcc-u1-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 2,
+        "vocabulary": 3,
+        "vocabulary_dw": 0,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u2-p0-2": [
+      "gcc-u2-p0",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "gcc-u2-p0-3": [
+      "gcc-u2-p0",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u2-p1-2": [
+      "gcc-u2-p1",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "gcc-u2-p1-3": [
+      "gcc-u2-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u2-p1-mixed": [
+      "gcc-u2-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 2,
+        "vocabulary": 3,
+        "vocabulary_dw": 0,
+        "vocabulary_dx": 3
+      }
+    ],
+    "gcc-u4-p0-2": [
+      "gcc-u4-p0",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "gcc-u4-p1-2": [
+      "gcc-u4-p1",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx": [
+      "icx-u4-p0",
+      3,
+      {
+        "dw": 0,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 0,
+        "vocabulary_dw": 0,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx-u1-p0-2": [
+      "icx-u1-p0",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx-u1-p0-3": [
+      "icx-u1-p0",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "icx-u1-p1-2": [
+      "icx-u1-p1",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx-u1-p1-3": [
+      "icx-u1-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "icx-u1-p1-mixed": [
+      "icx-u1-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 2,
+        "vocabulary": 3,
+        "vocabulary_dw": 0,
+        "vocabulary_dx": 3
+      }
+    ],
+    "icx-u2-p0-2": [
+      "icx-u2-p0",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx-u2-p0-3": [
+      "icx-u2-p0",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "icx-u2-p1-2": [
+      "icx-u2-p1",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx-u2-p1-3": [
+      "icx-u2-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 3,
+        "vocabulary": 3,
+        "vocabulary_dw": 3,
+        "vocabulary_dx": 3
+      }
+    ],
+    "icx-u2-p1-mixed": [
+      "icx-u2-p1",
+      3,
+      {
+        "dw": 3,
+        "dx": 3,
+        "residual": 2,
+        "vocabulary": 3,
+        "vocabulary_dw": 0,
+        "vocabulary_dx": 3
+      }
+    ],
+    "icx-u4-p0-2": [
+      "icx-u4-p0",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ],
+    "icx-u4-p1-2": [
+      "icx-u4-p1",
+      2,
+      {
+        "dw": 2,
+        "dx": 2,
+        "residual": 2,
+        "vocabulary": 2,
+        "vocabulary_dw": 2,
+        "vocabulary_dx": 2
+      }
+    ]
+  },
+  "proof": [
+    8.384400484447884,
+    3.298083851528457,
+    "cd7ab6b082a399cc93a98949b370e5a2f7821337feb7ed4b11e4cdd5f3b0712a",
+    "98a6140e50144c290736ea495a85762a6255542945588a7471c47139103167a2"
+  ],
+  "rows": [
+    {
+      "key": "gcc",
+      "ns": 356228504,
+      "rep": 0,
+      "stages": {
+        "dw": 89520861,
+        "dx": 51864815,
+        "prepack": 4679353,
+        "residual": 24332755,
+        "vocabulary": 15430557,
+        "vocabulary_dw": 25837204,
+        "vocabulary_dx": 11289130
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 435910418,
+      "rep": 0,
+      "stages": {
+        "dw": 88240945,
+        "dx": 58594628,
+        "prepack": 3764777,
+        "residual": 20999548,
+        "vocabulary": 15699518,
+        "vocabulary_dw": 38449222,
+        "vocabulary_dx": 13971382
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 368824276,
+      "rep": 0,
+      "stages": {
+        "dw": 96906103,
+        "dx": 56926203,
+        "prepack": 4487026,
+        "residual": 19318981,
+        "vocabulary": 16425053,
+        "vocabulary_dw": 28138113,
+        "vocabulary_dx": 12599759
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 500640228,
+      "rep": 0,
+      "stages": {
+        "dw": 124802604,
+        "dx": 101548971,
+        "prepack": 5589052,
+        "residual": 35687016,
+        "vocabulary": 26528545,
+        "vocabulary_dw": 45740683,
+        "vocabulary_dx": 20822040
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 367082524,
+      "rep": 0,
+      "stages": {
+        "dw": 99738145,
+        "dx": 59027310,
+        "prepack": 3785058,
+        "residual": 20561835,
+        "vocabulary": 14970689,
+        "vocabulary_dw": 27689051,
+        "vocabulary_dx": 12672427
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 351005754,
+      "rep": 0,
+      "stages": {
+        "dw": 89186037,
+        "dx": 52710913,
+        "prepack": 4177375,
+        "residual": 19517766,
+        "vocabulary": 16053688,
+        "vocabulary_dw": 27228282,
+        "vocabulary_dx": 11482798
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 450436977,
+      "rep": 0,
+      "stages": {
+        "dw": 115671390,
+        "dx": 92690531,
+        "prepack": 6803314,
+        "residual": 29202368,
+        "vocabulary": 23251925,
+        "vocabulary_dw": 28728826,
+        "vocabulary_dx": 21116243
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 349734976,
+      "rep": 0,
+      "stages": {
+        "dw": 89837175,
+        "dx": 54667644,
+        "prepack": 3879699,
+        "residual": 21554880,
+        "vocabulary": 19548906,
+        "vocabulary_dw": 19957371,
+        "vocabulary_dx": 11841839
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 374835725,
+      "rep": 0,
+      "stages": {
+        "dw": 94889539,
+        "dx": 56102906,
+        "prepack": 4687255,
+        "residual": 19843320,
+        "vocabulary": 20763557,
+        "vocabulary_dw": 37090764,
+        "vocabulary_dx": 11421975
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 355379556,
+      "rep": 0,
+      "stages": {
+        "dw": 93896725,
+        "dx": 54320197,
+        "prepack": 3733757,
+        "residual": 20102943,
+        "vocabulary": 21856301,
+        "vocabulary_dw": 20358093,
+        "vocabulary_dx": 11673834
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 396711688,
+      "rep": 0,
+      "stages": {
+        "dw": 91152692,
+        "dx": 56324332,
+        "prepack": 3898191,
+        "residual": 20119330,
+        "vocabulary": 23237249,
+        "vocabulary_dw": 51203807,
+        "vocabulary_dx": 13240478
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 394705973,
+      "rep": 0,
+      "stages": {
+        "dw": 93787504,
+        "dx": 56129334,
+        "prepack": 3564168,
+        "residual": 25726607,
+        "vocabulary": 38153631,
+        "vocabulary_dw": 19306634,
+        "vocabulary_dx": 12264368
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 378918498,
+      "rep": 0,
+      "stages": {
+        "dw": 95291517,
+        "dx": 52852121,
+        "prepack": 3892676,
+        "residual": 21935437,
+        "vocabulary": 21773460,
+        "vocabulary_dw": 37026844,
+        "vocabulary_dx": 12712661
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 452047838,
+      "rep": 0,
+      "stages": {
+        "dw": 128590837,
+        "dx": 87785520,
+        "prepack": 4250845,
+        "residual": 30193384,
+        "vocabulary": 22802648,
+        "vocabulary_dw": 25166433,
+        "vocabulary_dx": 22118742
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 406198727,
+      "rep": 0,
+      "stages": {
+        "dw": 111466645,
+        "dx": 83827591,
+        "prepack": 4249710,
+        "residual": 19936524,
+        "vocabulary": 15559993,
+        "vocabulary_dw": 18690841,
+        "vocabulary_dx": 12286611
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 358304822,
+      "rep": 0,
+      "stages": {
+        "dw": 88890948,
+        "dx": 54632940,
+        "prepack": 3680611,
+        "residual": 24048436,
+        "vocabulary": 20477336,
+        "vocabulary_dw": 21478206,
+        "vocabulary_dx": 12289048
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 465259744,
+      "rep": 0,
+      "stages": {
+        "dw": 121910235,
+        "dx": 87911844,
+        "prepack": 3672259,
+        "residual": 30796308,
+        "vocabulary": 22759314,
+        "vocabulary_dw": 45499568,
+        "vocabulary_dx": 23843530
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 422286026,
+      "rep": 0,
+      "stages": {
+        "dw": 132454085,
+        "dx": 59512210,
+        "prepack": 3916337,
+        "residual": 20377476,
+        "vocabulary": 14922190,
+        "vocabulary_dw": 36659607,
+        "vocabulary_dx": 13196672
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 381599518,
+      "rep": 0,
+      "stages": {
+        "dw": 95169515,
+        "dx": 55520306,
+        "prepack": 4149413,
+        "residual": 18416067,
+        "vocabulary": 22733573,
+        "vocabulary_dw": 40311390,
+        "vocabulary_dx": 12785308
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 343767070,
+      "rep": 0,
+      "stages": {
+        "dw": 87969133,
+        "dx": 52591769,
+        "prepack": 3861334,
+        "residual": 18617626,
+        "vocabulary": 21651536,
+        "vocabulary_dw": 20029689,
+        "vocabulary_dx": 13051697
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 458061710,
+      "rep": 0,
+      "stages": {
+        "dw": 125309629,
+        "dx": 86683326,
+        "prepack": 4064432,
+        "residual": 35146477,
+        "vocabulary": 24607564,
+        "vocabulary_dw": 30539163,
+        "vocabulary_dx": 19799050
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 335448893,
+      "rep": 0,
+      "stages": {
+        "dw": 81966920,
+        "dx": 53076265,
+        "prepack": 3807940,
+        "residual": 19023650,
+        "vocabulary": 16189957,
+        "vocabulary_dw": 17396225,
+        "vocabulary_dx": 11785366
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 508045185,
+      "rep": 0,
+      "stages": {
+        "dw": 120791755,
+        "dx": 104174839,
+        "prepack": 3873845,
+        "residual": 20920012,
+        "vocabulary": 22423640,
+        "vocabulary_dw": 40151105,
+        "vocabulary_dx": 16566092
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 421446507,
+      "rep": 0,
+      "stages": {
+        "dw": 128777084,
+        "dx": 65446955,
+        "prepack": 3931723,
+        "residual": 19770204,
+        "vocabulary": 22403055,
+        "vocabulary_dw": 38933408,
+        "vocabulary_dx": 12111027
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 445524942,
+      "rep": 0,
+      "stages": {
+        "dw": 130508588,
+        "dx": 89324384,
+        "prepack": 3940214,
+        "residual": 19640158,
+        "vocabulary": 25093823,
+        "vocabulary_dw": 28030386,
+        "vocabulary_dx": 20353061
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 386362343,
+      "rep": 0,
+      "stages": {
+        "dw": 115533529,
+        "dx": 59277175,
+        "prepack": 3833004,
+        "residual": 20663946,
+        "vocabulary": 15007427,
+        "vocabulary_dw": 21471253,
+        "vocabulary_dx": 12730104
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 353990023,
+      "rep": 1,
+      "stages": {
+        "dw": 90352631,
+        "dx": 57236378,
+        "prepack": 3982224,
+        "residual": 20113434,
+        "vocabulary": 15729704,
+        "vocabulary_dw": 26892293,
+        "vocabulary_dx": 11719164
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 461274290,
+      "rep": 1,
+      "stages": {
+        "dw": 129959724,
+        "dx": 91099256,
+        "prepack": 4196598,
+        "residual": 31321520,
+        "vocabulary": 22879573,
+        "vocabulary_dw": 29466695,
+        "vocabulary_dx": 19742840
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 361116172,
+      "rep": 1,
+      "stages": {
+        "dw": 92815684,
+        "dx": 56740731,
+        "prepack": 3799500,
+        "residual": 19626580,
+        "vocabulary": 15410048,
+        "vocabulary_dw": 27621273,
+        "vocabulary_dx": 12973463
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 338388651,
+      "rep": 1,
+      "stages": {
+        "dw": 84976115,
+        "dx": 55855805,
+        "prepack": 4342125,
+        "residual": 19645853,
+        "vocabulary": 14315162,
+        "vocabulary_dw": 17179012,
+        "vocabulary_dx": 11744493
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 413937408,
+      "rep": 1,
+      "stages": {
+        "dw": 94304698,
+        "dx": 58429174,
+        "prepack": 3898818,
+        "residual": 27441684,
+        "vocabulary": 18896167,
+        "vocabulary_dw": 41477882,
+        "vocabulary_dx": 13841060
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 377961076,
+      "rep": 1,
+      "stages": {
+        "dw": 97775044,
+        "dx": 61472388,
+        "prepack": 3726863,
+        "residual": 19375632,
+        "vocabulary": 16983009,
+        "vocabulary_dw": 36695002,
+        "vocabulary_dx": 12464289
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 462053341,
+      "rep": 1,
+      "stages": {
+        "dw": 118803260,
+        "dx": 84768831,
+        "prepack": 4416441,
+        "residual": 32220361,
+        "vocabulary": 21945023,
+        "vocabulary_dw": 43239940,
+        "vocabulary_dx": 19111621
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 403572935,
+      "rep": 1,
+      "stages": {
+        "dw": 86994474,
+        "dx": 54151092,
+        "prepack": 3756293,
+        "residual": 31183943,
+        "vocabulary": 20166740,
+        "vocabulary_dw": 36476012,
+        "vocabulary_dx": 12222196
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 424953373,
+      "rep": 1,
+      "stages": {
+        "dw": 104034608,
+        "dx": 62251400,
+        "prepack": 4026262,
+        "residual": 22477984,
+        "vocabulary": 15304148,
+        "vocabulary_dw": 29081118,
+        "vocabulary_dx": 14266990
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 439855683,
+      "rep": 1,
+      "stages": {
+        "dw": 127796055,
+        "dx": 87814423,
+        "prepack": 4047927,
+        "residual": 20407876,
+        "vocabulary": 22101865,
+        "vocabulary_dw": 27463831,
+        "vocabulary_dx": 20808435
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 385250044,
+      "rep": 1,
+      "stages": {
+        "dw": 90463879,
+        "dx": 54073241,
+        "prepack": 4125896,
+        "residual": 30822750,
+        "vocabulary": 16305216,
+        "vocabulary_dw": 17603917,
+        "vocabulary_dx": 11847451
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 348982788,
+      "rep": 1,
+      "stages": {
+        "dw": 86816480,
+        "dx": 53509224,
+        "prepack": 4010519,
+        "residual": 20011838,
+        "vocabulary": 15772270,
+        "vocabulary_dw": 28298675,
+        "vocabulary_dx": 11740622
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 374492108,
+      "rep": 1,
+      "stages": {
+        "dw": 93232222,
+        "dx": 52952705,
+        "prepack": 3691815,
+        "residual": 20263083,
+        "vocabulary": 22332801,
+        "vocabulary_dw": 39546739,
+        "vocabulary_dx": 11383551
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 497733958,
+      "rep": 1,
+      "stages": {
+        "dw": 94043712,
+        "dx": 54755525,
+        "prepack": 3685349,
+        "residual": 20441831,
+        "vocabulary": 133654871,
+        "vocabulary_dw": 22551437,
+        "vocabulary_dx": 19605643
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 342430075,
+      "rep": 1,
+      "stages": {
+        "dw": 85930300,
+        "dx": 51916588,
+        "prepack": 4008320,
+        "residual": 19446782,
+        "vocabulary": 22795051,
+        "vocabulary_dw": 17905910,
+        "vocabulary_dx": 11643633
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 349232123,
+      "rep": 1,
+      "stages": {
+        "dw": 87785830,
+        "dx": 51224449,
+        "prepack": 3787820,
+        "residual": 20466827,
+        "vocabulary": 19269121,
+        "vocabulary_dw": 18493191,
+        "vocabulary_dx": 12323272
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 421867812,
+      "rep": 1,
+      "stages": {
+        "dw": 116713329,
+        "dx": 75719455,
+        "prepack": 4004535,
+        "residual": 22824292,
+        "vocabulary": 24345938,
+        "vocabulary_dw": 19712964,
+        "vocabulary_dx": 12361020
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 465020319,
+      "rep": 1,
+      "stages": {
+        "dw": 117962555,
+        "dx": 91631805,
+        "prepack": 3812323,
+        "residual": 35551699,
+        "vocabulary": 23871553,
+        "vocabulary_dw": 44842511,
+        "vocabulary_dx": 19516078
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 477484608,
+      "rep": 1,
+      "stages": {
+        "dw": 134446054,
+        "dx": 103257385,
+        "prepack": 3688831,
+        "residual": 29107447,
+        "vocabulary": 26023689,
+        "vocabulary_dw": 25809910,
+        "vocabulary_dx": 18804495
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 398971911,
+      "rep": 1,
+      "stages": {
+        "dw": 109133280,
+        "dx": 59777728,
+        "prepack": 3812035,
+        "residual": 19593115,
+        "vocabulary": 21467682,
+        "vocabulary_dw": 36344659,
+        "vocabulary_dx": 11920801
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 436097138,
+      "rep": 1,
+      "stages": {
+        "dw": 103251944,
+        "dx": 97883295,
+        "prepack": 3841140,
+        "residual": 20292338,
+        "vocabulary": 20511315,
+        "vocabulary_dw": 20386357,
+        "vocabulary_dx": 13122377
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 349265954,
+      "rep": 1,
+      "stages": {
+        "dw": 91208997,
+        "dx": 54942545,
+        "prepack": 3802842,
+        "residual": 20025198,
+        "vocabulary": 16388930,
+        "vocabulary_dw": 23207567,
+        "vocabulary_dx": 12181813
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 386380096,
+      "rep": 1,
+      "stages": {
+        "dw": 101970782,
+        "dx": 57269313,
+        "prepack": 4194729,
+        "residual": 18320869,
+        "vocabulary": 20880735,
+        "vocabulary_dw": 40178729,
+        "vocabulary_dx": 12692565
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 444188674,
+      "rep": 1,
+      "stages": {
+        "dw": 115279137,
+        "dx": 89805967,
+        "prepack": 3854362,
+        "residual": 29956966,
+        "vocabulary": 22880586,
+        "vocabulary_dw": 25835834,
+        "vocabulary_dx": 19671340
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 376910137,
+      "rep": 1,
+      "stages": {
+        "dw": 91574771,
+        "dx": 55803939,
+        "prepack": 4665077,
+        "residual": 20119840,
+        "vocabulary": 22917779,
+        "vocabulary_dw": 37491185,
+        "vocabulary_dx": 12896162
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 365377461,
+      "rep": 1,
+      "stages": {
+        "dw": 87951964,
+        "dx": 56510974,
+        "prepack": 3843242,
+        "residual": 19755440,
+        "vocabulary": 15603902,
+        "vocabulary_dw": 37091358,
+        "vocabulary_dx": 12702888
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 381167494,
+      "rep": 2,
+      "stages": {
+        "dw": 96529885,
+        "dx": 55199602,
+        "prepack": 3941260,
+        "residual": 20821228,
+        "vocabulary": 23587052,
+        "vocabulary_dw": 37917872,
+        "vocabulary_dx": 12023780
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 348324909,
+      "rep": 2,
+      "stages": {
+        "dw": 84522346,
+        "dx": 54112254,
+        "prepack": 4048810,
+        "residual": 19508856,
+        "vocabulary": 24990844,
+        "vocabulary_dw": 18879483,
+        "vocabulary_dx": 12897070
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 381612198,
+      "rep": 2,
+      "stages": {
+        "dw": 88959935,
+        "dx": 53708188,
+        "prepack": 4210422,
+        "residual": 25183056,
+        "vocabulary": 17827412,
+        "vocabulary_dw": 36916129,
+        "vocabulary_dx": 12404961
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 451874486,
+      "rep": 2,
+      "stages": {
+        "dw": 132555676,
+        "dx": 86540767,
+        "prepack": 4083522,
+        "residual": 20208545,
+        "vocabulary": 24046987,
+        "vocabulary_dw": 26848798,
+        "vocabulary_dx": 19508636
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 378943540,
+      "rep": 2,
+      "stages": {
+        "dw": 96623046,
+        "dx": 56614916,
+        "prepack": 3792972,
+        "residual": 21045726,
+        "vocabulary": 17033737,
+        "vocabulary_dw": 38609389,
+        "vocabulary_dx": 15825169
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 428768376,
+      "rep": 2,
+      "stages": {
+        "dw": 114080828,
+        "dx": 83292317,
+        "prepack": 3655204,
+        "residual": 30385430,
+        "vocabulary": 24520502,
+        "vocabulary_dw": 24986021,
+        "vocabulary_dx": 18190100
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 350224389,
+      "rep": 2,
+      "stages": {
+        "dw": 88479740,
+        "dx": 55648570,
+        "prepack": 3867168,
+        "residual": 21534071,
+        "vocabulary": 22208417,
+        "vocabulary_dw": 19071108,
+        "vocabulary_dx": 11697807
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 364135862,
+      "rep": 2,
+      "stages": {
+        "dw": 88019655,
+        "dx": 56082971,
+        "prepack": 4100508,
+        "residual": 18676348,
+        "vocabulary": 19866059,
+        "vocabulary_dw": 36479778,
+        "vocabulary_dx": 11775983
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 732579049,
+      "rep": 2,
+      "stages": {
+        "dw": 159924481,
+        "dx": 114817426,
+        "prepack": 5236903,
+        "residual": 56893302,
+        "vocabulary": 42269658,
+        "vocabulary_dw": 67146850,
+        "vocabulary_dx": 38302862
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 699060920,
+      "rep": 2,
+      "stages": {
+        "dw": 154648183,
+        "dx": 131216969,
+        "prepack": 12177598,
+        "residual": 84269735,
+        "vocabulary": 48423269,
+        "vocabulary_dw": 33309424,
+        "vocabulary_dx": 21627015
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 490282189,
+      "rep": 2,
+      "stages": {
+        "dw": 139469462,
+        "dx": 99736369,
+        "prepack": 4342703,
+        "residual": 30287500,
+        "vocabulary": 24321008,
+        "vocabulary_dw": 29305186,
+        "vocabulary_dx": 20163900
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 537031752,
+      "rep": 2,
+      "stages": {
+        "dw": 126277241,
+        "dx": 87212044,
+        "prepack": 4758498,
+        "residual": 35179776,
+        "vocabulary": 36807779,
+        "vocabulary_dw": 21111135,
+        "vocabulary_dx": 13821661
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 515472517,
+      "rep": 2,
+      "stages": {
+        "dw": 135298094,
+        "dx": 87776730,
+        "prepack": 5756722,
+        "residual": 27685398,
+        "vocabulary": 25028132,
+        "vocabulary_dw": 25060091,
+        "vocabulary_dx": 24331190
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 506682756,
+      "rep": 2,
+      "stages": {
+        "dw": 135181027,
+        "dx": 80885656,
+        "prepack": 4331513,
+        "residual": 24197724,
+        "vocabulary": 22744909,
+        "vocabulary_dw": 38614191,
+        "vocabulary_dx": 18281091
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 398872724,
+      "rep": 2,
+      "stages": {
+        "dw": 90338180,
+        "dx": 64128216,
+        "prepack": 4817221,
+        "residual": 23117461,
+        "vocabulary": 25316067,
+        "vocabulary_dw": 28909245,
+        "vocabulary_dx": 13132234
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 400609091,
+      "rep": 2,
+      "stages": {
+        "dw": 97060937,
+        "dx": 57356088,
+        "prepack": 4315134,
+        "residual": 22472030,
+        "vocabulary": 29150743,
+        "vocabulary_dw": 41088822,
+        "vocabulary_dx": 13019634
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 360912085,
+      "rep": 2,
+      "stages": {
+        "dw": 91307535,
+        "dx": 53047873,
+        "prepack": 3681487,
+        "residual": 22336308,
+        "vocabulary": 19410907,
+        "vocabulary_dw": 19663764,
+        "vocabulary_dx": 15399622
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 404820944,
+      "rep": 2,
+      "stages": {
+        "dw": 104935746,
+        "dx": 60618709,
+        "prepack": 4101715,
+        "residual": 20569523,
+        "vocabulary": 15019696,
+        "vocabulary_dw": 35417522,
+        "vocabulary_dx": 24729059
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 446919044,
+      "rep": 2,
+      "stages": {
+        "dw": 136704991,
+        "dx": 74666470,
+        "prepack": 3694259,
+        "residual": 28363116,
+        "vocabulary": 15611132,
+        "vocabulary_dw": 31129079,
+        "vocabulary_dx": 13154943
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 503724593,
+      "rep": 2,
+      "stages": {
+        "dw": 130012588,
+        "dx": 83872305,
+        "prepack": 3780167,
+        "residual": 23654071,
+        "vocabulary": 22083506,
+        "vocabulary_dw": 54604686,
+        "vocabulary_dx": 16453895
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 678900288,
+      "rep": 2,
+      "stages": {
+        "dw": 167380899,
+        "dx": 133506979,
+        "prepack": 6130479,
+        "residual": 44914836,
+        "vocabulary": 39456023,
+        "vocabulary_dw": 66884893,
+        "vocabulary_dx": 28796230
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 446174126,
+      "rep": 2,
+      "stages": {
+        "dw": 100068473,
+        "dx": 61260073,
+        "prepack": 8069765,
+        "residual": 25558121,
+        "vocabulary": 26476177,
+        "vocabulary_dw": 56339564,
+        "vocabulary_dx": 12480054
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 361198759,
+      "rep": 2,
+      "stages": {
+        "dw": 93316556,
+        "dx": 57329969,
+        "prepack": 5196521,
+        "residual": 24299922,
+        "vocabulary": 15696758,
+        "vocabulary_dw": 19988940,
+        "vocabulary_dx": 11737801
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 367349051,
+      "rep": 2,
+      "stages": {
+        "dw": 95584491,
+        "dx": 54439838,
+        "prepack": 4109995,
+        "residual": 18526954,
+        "vocabulary": 21132973,
+        "vocabulary_dw": 36779515,
+        "vocabulary_dx": 11610743
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 358557381,
+      "rep": 2,
+      "stages": {
+        "dw": 91001401,
+        "dx": 63576129,
+        "prepack": 3750257,
+        "residual": 19678247,
+        "vocabulary": 16084479,
+        "vocabulary_dw": 20047967,
+        "vocabulary_dx": 11849580
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 351986728,
+      "rep": 2,
+      "stages": {
+        "dw": 83908397,
+        "dx": 52820034,
+        "prepack": 4003771,
+        "residual": 20062530,
+        "vocabulary": 17216009,
+        "vocabulary_dw": 26092788,
+        "vocabulary_dx": 13642587
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 368704197,
+      "rep": 3,
+      "stages": {
+        "dw": 89963837,
+        "dx": 57734233,
+        "prepack": 4392840,
+        "residual": 20281675,
+        "vocabulary": 15474129,
+        "vocabulary_dw": 36661678,
+        "vocabulary_dx": 12616850
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 453375790,
+      "rep": 3,
+      "stages": {
+        "dw": 130690903,
+        "dx": 87463820,
+        "prepack": 4300330,
+        "residual": 31024392,
+        "vocabulary": 23699194,
+        "vocabulary_dw": 27766420,
+        "vocabulary_dx": 20543676
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 355939045,
+      "rep": 3,
+      "stages": {
+        "dw": 93680214,
+        "dx": 55214024,
+        "prepack": 4296935,
+        "residual": 20132409,
+        "vocabulary": 16208365,
+        "vocabulary_dw": 26630162,
+        "vocabulary_dx": 12464053
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 497734968,
+      "rep": 3,
+      "stages": {
+        "dw": 129942496,
+        "dx": 94243634,
+        "prepack": 4937604,
+        "residual": 33830288,
+        "vocabulary": 22646838,
+        "vocabulary_dw": 31083317,
+        "vocabulary_dx": 25915010
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 438431564,
+      "rep": 3,
+      "stages": {
+        "dw": 88336810,
+        "dx": 63029576,
+        "prepack": 3638788,
+        "residual": 22946755,
+        "vocabulary": 75037449,
+        "vocabulary_dw": 31162022,
+        "vocabulary_dx": 13872756
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 528135586,
+      "rep": 3,
+      "stages": {
+        "dw": 139912381,
+        "dx": 123811711,
+        "prepack": 3768426,
+        "residual": 31494529,
+        "vocabulary": 24410150,
+        "vocabulary_dw": 48241377,
+        "vocabulary_dx": 19930523
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 389089812,
+      "rep": 3,
+      "stages": {
+        "dw": 95619344,
+        "dx": 54470823,
+        "prepack": 3778559,
+        "residual": 19762853,
+        "vocabulary": 19927596,
+        "vocabulary_dw": 46541156,
+        "vocabulary_dx": 18203726
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 437421621,
+      "rep": 3,
+      "stages": {
+        "dw": 112653010,
+        "dx": 61340868,
+        "prepack": 4140934,
+        "residual": 42427780,
+        "vocabulary": 22722511,
+        "vocabulary_dw": 22224206,
+        "vocabulary_dx": 12179199
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 354247014,
+      "rep": 3,
+      "stages": {
+        "dw": 90177299,
+        "dx": 56336371,
+        "prepack": 4111653,
+        "residual": 19109453,
+        "vocabulary": 22280300,
+        "vocabulary_dw": 18476577,
+        "vocabulary_dx": 11828803
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 363487042,
+      "rep": 3,
+      "stages": {
+        "dw": 89262679,
+        "dx": 50902584,
+        "prepack": 3969820,
+        "residual": 18257472,
+        "vocabulary": 20271641,
+        "vocabulary_dw": 37403518,
+        "vocabulary_dx": 11805251
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 439656340,
+      "rep": 3,
+      "stages": {
+        "dw": 126125817,
+        "dx": 89955960,
+        "prepack": 3622777,
+        "residual": 19300446,
+        "vocabulary": 21308176,
+        "vocabulary_dw": 28079331,
+        "vocabulary_dx": 21579175
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 462064998,
+      "rep": 3,
+      "stages": {
+        "dw": 120484826,
+        "dx": 90845474,
+        "prepack": 3716807,
+        "residual": 30972837,
+        "vocabulary": 22724947,
+        "vocabulary_dw": 43476571,
+        "vocabulary_dx": 19361139
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 416766133,
+      "rep": 3,
+      "stages": {
+        "dw": 95949019,
+        "dx": 57581364,
+        "prepack": 3753753,
+        "residual": 26017973,
+        "vocabulary": 36590254,
+        "vocabulary_dw": 41190568,
+        "vocabulary_dx": 12088735
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 379796987,
+      "rep": 3,
+      "stages": {
+        "dw": 92581212,
+        "dx": 56784293,
+        "prepack": 4285367,
+        "residual": 21613046,
+        "vocabulary": 22201868,
+        "vocabulary_dw": 30934656,
+        "vocabulary_dx": 12230046
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 450122420,
+      "rep": 3,
+      "stages": {
+        "dw": 118253435,
+        "dx": 86887349,
+        "prepack": 3768672,
+        "residual": 32422370,
+        "vocabulary": 23192368,
+        "vocabulary_dw": 24048613,
+        "vocabulary_dx": 20341797
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 360557114,
+      "rep": 3,
+      "stages": {
+        "dw": 91961150,
+        "dx": 55619850,
+        "prepack": 3924646,
+        "residual": 21604837,
+        "vocabulary": 21903077,
+        "vocabulary_dw": 23573324,
+        "vocabulary_dx": 12650873
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 359452986,
+      "rep": 3,
+      "stages": {
+        "dw": 90131749,
+        "dx": 59639635,
+        "prepack": 3868884,
+        "residual": 20994760,
+        "vocabulary": 17741672,
+        "vocabulary_dw": 20650135,
+        "vocabulary_dx": 12144551
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 460092432,
+      "rep": 3,
+      "stages": {
+        "dw": 110161798,
+        "dx": 68784119,
+        "prepack": 4189663,
+        "residual": 38981301,
+        "vocabulary": 19528084,
+        "vocabulary_dw": 57371033,
+        "vocabulary_dx": 13862390
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 372967112,
+      "rep": 3,
+      "stages": {
+        "dw": 91626428,
+        "dx": 56942052,
+        "prepack": 3778663,
+        "residual": 19938608,
+        "vocabulary": 20029132,
+        "vocabulary_dw": 37897899,
+        "vocabulary_dx": 12274875
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 392945819,
+      "rep": 3,
+      "stages": {
+        "dw": 96031898,
+        "dx": 61860982,
+        "prepack": 3867266,
+        "residual": 20257656,
+        "vocabulary": 20761235,
+        "vocabulary_dw": 37574577,
+        "vocabulary_dx": 12562684
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 350056836,
+      "rep": 3,
+      "stages": {
+        "dw": 86647436,
+        "dx": 53532159,
+        "prepack": 4253972,
+        "residual": 19228075,
+        "vocabulary": 16024345,
+        "vocabulary_dw": 27200306,
+        "vocabulary_dx": 11785991
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 361875669,
+      "rep": 3,
+      "stages": {
+        "dw": 88184789,
+        "dx": 56141156,
+        "prepack": 4731764,
+        "residual": 20398141,
+        "vocabulary": 17305260,
+        "vocabulary_dw": 26963563,
+        "vocabulary_dx": 11884667
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 344425227,
+      "rep": 3,
+      "stages": {
+        "dw": 86631495,
+        "dx": 57860457,
+        "prepack": 3644398,
+        "residual": 19815939,
+        "vocabulary": 15428879,
+        "vocabulary_dw": 18795833,
+        "vocabulary_dx": 12729756
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 360175523,
+      "rep": 3,
+      "stages": {
+        "dw": 94522889,
+        "dx": 57885711,
+        "prepack": 3892048,
+        "residual": 20393159,
+        "vocabulary": 15213384,
+        "vocabulary_dw": 20060093,
+        "vocabulary_dx": 13906847
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 471292353,
+      "rep": 3,
+      "stages": {
+        "dw": 94437861,
+        "dx": 72142754,
+        "prepack": 3849543,
+        "residual": 38873040,
+        "vocabulary": 23381196,
+        "vocabulary_dw": 24598892,
+        "vocabulary_dx": 32210708
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 381310415,
+      "rep": 3,
+      "stages": {
+        "dw": 99528302,
+        "dx": 55897438,
+        "prepack": 3800683,
+        "residual": 19073142,
+        "vocabulary": 20676240,
+        "vocabulary_dw": 40753140,
+        "vocabulary_dx": 12148114
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 349792386,
+      "rep": 4,
+      "stages": {
+        "dw": 90911874,
+        "dx": 53857795,
+        "prepack": 3893918,
+        "residual": 19231448,
+        "vocabulary": 19691047,
+        "vocabulary_dw": 19928790,
+        "vocabulary_dx": 12392334
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 387480197,
+      "rep": 4,
+      "stages": {
+        "dw": 106116219,
+        "dx": 53424709,
+        "prepack": 3752695,
+        "residual": 20297833,
+        "vocabulary": 19669099,
+        "vocabulary_dw": 36653628,
+        "vocabulary_dx": 13853413
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 354203812,
+      "rep": 4,
+      "stages": {
+        "dw": 90811923,
+        "dx": 53732449,
+        "prepack": 4143095,
+        "residual": 19957483,
+        "vocabulary": 15016589,
+        "vocabulary_dw": 28340825,
+        "vocabulary_dx": 12147307
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 372264461,
+      "rep": 4,
+      "stages": {
+        "dw": 90199270,
+        "dx": 56992891,
+        "prepack": 3816291,
+        "residual": 25556555,
+        "vocabulary": 24243638,
+        "vocabulary_dw": 20051327,
+        "vocabulary_dx": 12780400
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 417540378,
+      "rep": 4,
+      "stages": {
+        "dw": 111060116,
+        "dx": 61853768,
+        "prepack": 5093608,
+        "residual": 21845669,
+        "vocabulary": 22061101,
+        "vocabulary_dw": 42214483,
+        "vocabulary_dx": 12603786
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 372781796,
+      "rep": 4,
+      "stages": {
+        "dw": 84447900,
+        "dx": 57045496,
+        "prepack": 3699235,
+        "residual": 28808161,
+        "vocabulary": 19438593,
+        "vocabulary_dw": 17896469,
+        "vocabulary_dx": 11910252
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 368423528,
+      "rep": 4,
+      "stages": {
+        "dw": 92777805,
+        "dx": 56954577,
+        "prepack": 4750454,
+        "residual": 20184426,
+        "vocabulary": 14437688,
+        "vocabulary_dw": 35057518,
+        "vocabulary_dx": 13014473
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 434164726,
+      "rep": 4,
+      "stages": {
+        "dw": 113026443,
+        "dx": 86134287,
+        "prepack": 3914658,
+        "residual": 32543141,
+        "vocabulary": 24250555,
+        "vocabulary_dw": 24948142,
+        "vocabulary_dx": 18804906
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 397874284,
+      "rep": 4,
+      "stages": {
+        "dw": 98587552,
+        "dx": 67821394,
+        "prepack": 4039080,
+        "residual": 21951202,
+        "vocabulary": 25465400,
+        "vocabulary_dw": 27675114,
+        "vocabulary_dx": 13132786
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 474415693,
+      "rep": 4,
+      "stages": {
+        "dw": 132576484,
+        "dx": 89257963,
+        "prepack": 4491709,
+        "residual": 38228792,
+        "vocabulary": 20195365,
+        "vocabulary_dw": 27723085,
+        "vocabulary_dx": 21696573
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 466091072,
+      "rep": 4,
+      "stages": {
+        "dw": 118095126,
+        "dx": 84263697,
+        "prepack": 4066086,
+        "residual": 32110102,
+        "vocabulary": 22493940,
+        "vocabulary_dw": 46815082,
+        "vocabulary_dx": 20559128
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 477452599,
+      "rep": 4,
+      "stages": {
+        "dw": 121154819,
+        "dx": 93495986,
+        "prepack": 3697207,
+        "residual": 34943725,
+        "vocabulary": 23127604,
+        "vocabulary_dw": 44272420,
+        "vocabulary_dx": 19300084
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 386134090,
+      "rep": 4,
+      "stages": {
+        "dw": 105588778,
+        "dx": 69784087,
+        "prepack": 3673312,
+        "residual": 20398122,
+        "vocabulary": 21295813,
+        "vocabulary_dw": 20461610,
+        "vocabulary_dx": 12956290
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 372951695,
+      "rep": 4,
+      "stages": {
+        "dw": 81689843,
+        "dx": 65478295,
+        "prepack": 4679396,
+        "residual": 21781245,
+        "vocabulary": 20654974,
+        "vocabulary_dw": 19837763,
+        "vocabulary_dx": 14900019
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 426583103,
+      "rep": 4,
+      "stages": {
+        "dw": 93067413,
+        "dx": 58440815,
+        "prepack": 5099569,
+        "residual": 29783200,
+        "vocabulary": 25471705,
+        "vocabulary_dw": 36539426,
+        "vocabulary_dx": 15258132
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 354892391,
+      "rep": 4,
+      "stages": {
+        "dw": 87290585,
+        "dx": 55293871,
+        "prepack": 3811123,
+        "residual": 19448038,
+        "vocabulary": 14709000,
+        "vocabulary_dw": 27976623,
+        "vocabulary_dx": 12556563
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 398182273,
+      "rep": 4,
+      "stages": {
+        "dw": 107880803,
+        "dx": 67397120,
+        "prepack": 4106170,
+        "residual": 21365068,
+        "vocabulary": 16763529,
+        "vocabulary_dw": 34508470,
+        "vocabulary_dx": 12090375
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 398920456,
+      "rep": 4,
+      "stages": {
+        "dw": 105146560,
+        "dx": 59080689,
+        "prepack": 4971131,
+        "residual": 26470503,
+        "vocabulary": 21772860,
+        "vocabulary_dw": 21403034,
+        "vocabulary_dx": 17332325
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 373677637,
+      "rep": 4,
+      "stages": {
+        "dw": 90958908,
+        "dx": 65241797,
+        "prepack": 4563791,
+        "residual": 19204858,
+        "vocabulary": 20396180,
+        "vocabulary_dw": 24770245,
+        "vocabulary_dx": 13649405
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 485169830,
+      "rep": 4,
+      "stages": {
+        "dw": 139142312,
+        "dx": 96165668,
+        "prepack": 10399647,
+        "residual": 29761433,
+        "vocabulary": 26891808,
+        "vocabulary_dw": 25363310,
+        "vocabulary_dx": 18866820
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 448635795,
+      "rep": 4,
+      "stages": {
+        "dw": 128999050,
+        "dx": 91343455,
+        "prepack": 4046438,
+        "residual": 20444332,
+        "vocabulary": 22361310,
+        "vocabulary_dw": 26190194,
+        "vocabulary_dx": 20329969
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 376345007,
+      "rep": 4,
+      "stages": {
+        "dw": 89453823,
+        "dx": 51555430,
+        "prepack": 3719461,
+        "residual": 23630715,
+        "vocabulary": 23471157,
+        "vocabulary_dw": 40305840,
+        "vocabulary_dx": 12525188
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 373991634,
+      "rep": 4,
+      "stages": {
+        "dw": 91354337,
+        "dx": 55746796,
+        "prepack": 4292028,
+        "residual": 20328613,
+        "vocabulary": 20670688,
+        "vocabulary_dw": 38434996,
+        "vocabulary_dx": 12396413
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 422631696,
+      "rep": 4,
+      "stages": {
+        "dw": 103646328,
+        "dx": 69364353,
+        "prepack": 5103572,
+        "residual": 21383598,
+        "vocabulary": 21104872,
+        "vocabulary_dw": 41078812,
+        "vocabulary_dx": 13468231
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 571758941,
+      "rep": 4,
+      "stages": {
+        "dw": 157114312,
+        "dx": 112047185,
+        "prepack": 5410619,
+        "residual": 25845668,
+        "vocabulary": 17141610,
+        "vocabulary_dw": 43973273,
+        "vocabulary_dx": 14526335
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 400170247,
+      "rep": 4,
+      "stages": {
+        "dw": 101347009,
+        "dx": 63904074,
+        "prepack": 5068671,
+        "residual": 24295517,
+        "vocabulary": 15618188,
+        "vocabulary_dw": 23155231,
+        "vocabulary_dx": 20284673
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 391630927,
+      "rep": 5,
+      "stages": {
+        "dw": 94892976,
+        "dx": 69699373,
+        "prepack": 3842076,
+        "residual": 21435967,
+        "vocabulary": 16646465,
+        "vocabulary_dw": 27460133,
+        "vocabulary_dx": 13128343
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 478602856,
+      "rep": 5,
+      "stages": {
+        "dw": 123877726,
+        "dx": 93794974,
+        "prepack": 4990484,
+        "residual": 35314521,
+        "vocabulary": 25499448,
+        "vocabulary_dw": 25903391,
+        "vocabulary_dx": 21280678
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 471422215,
+      "rep": 5,
+      "stages": {
+        "dw": 121245506,
+        "dx": 93098800,
+        "prepack": 3806009,
+        "residual": 32559877,
+        "vocabulary": 23132255,
+        "vocabulary_dw": 43701050,
+        "vocabulary_dx": 21309599
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 388603601,
+      "rep": 5,
+      "stages": {
+        "dw": 96843803,
+        "dx": 60379358,
+        "prepack": 4236111,
+        "residual": 23369588,
+        "vocabulary": 15590917,
+        "vocabulary_dw": 20772919,
+        "vocabulary_dx": 14302683
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 352828568,
+      "rep": 5,
+      "stages": {
+        "dw": 87892232,
+        "dx": 54722817,
+        "prepack": 3800374,
+        "residual": 22007366,
+        "vocabulary": 21404287,
+        "vocabulary_dw": 19123695,
+        "vocabulary_dx": 11849468
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 359082562,
+      "rep": 5,
+      "stages": {
+        "dw": 92551548,
+        "dx": 53493746,
+        "prepack": 3690870,
+        "residual": 22582426,
+        "vocabulary": 15132666,
+        "vocabulary_dw": 27568068,
+        "vocabulary_dx": 12340171
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 398021615,
+      "rep": 5,
+      "stages": {
+        "dw": 103660114,
+        "dx": 61635889,
+        "prepack": 3643201,
+        "residual": 20661447,
+        "vocabulary": 21232151,
+        "vocabulary_dw": 40618665,
+        "vocabulary_dx": 12209923
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 413304841,
+      "rep": 5,
+      "stages": {
+        "dw": 95050631,
+        "dx": 54109484,
+        "prepack": 3916194,
+        "residual": 21541871,
+        "vocabulary": 21591643,
+        "vocabulary_dw": 39263320,
+        "vocabulary_dx": 12294786
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 401918712,
+      "rep": 5,
+      "stages": {
+        "dw": 96920444,
+        "dx": 51655191,
+        "prepack": 4810912,
+        "residual": 28319027,
+        "vocabulary": 27050346,
+        "vocabulary_dw": 37545561,
+        "vocabulary_dx": 13172339
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 379162700,
+      "rep": 5,
+      "stages": {
+        "dw": 89134279,
+        "dx": 56738225,
+        "prepack": 4192193,
+        "residual": 18505039,
+        "vocabulary": 20291072,
+        "vocabulary_dw": 50739322,
+        "vocabulary_dx": 12624031
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 363759460,
+      "rep": 5,
+      "stages": {
+        "dw": 91235482,
+        "dx": 58222541,
+        "prepack": 4026658,
+        "residual": 21251148,
+        "vocabulary": 14630680,
+        "vocabulary_dw": 26566353,
+        "vocabulary_dx": 13938042
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 391212954,
+      "rep": 5,
+      "stages": {
+        "dw": 109884938,
+        "dx": 55744473,
+        "prepack": 3674706,
+        "residual": 19623058,
+        "vocabulary": 15240590,
+        "vocabulary_dw": 38604004,
+        "vocabulary_dx": 13019125
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 365212860,
+      "rep": 5,
+      "stages": {
+        "dw": 98572270,
+        "dx": 56664376,
+        "prepack": 4914461,
+        "residual": 19709105,
+        "vocabulary": 21075696,
+        "vocabulary_dw": 19832730,
+        "vocabulary_dx": 12140619
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 397426674,
+      "rep": 5,
+      "stages": {
+        "dw": 106234478,
+        "dx": 61764422,
+        "prepack": 4222082,
+        "residual": 19762789,
+        "vocabulary": 21924058,
+        "vocabulary_dw": 39158512,
+        "vocabulary_dx": 12770909
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 579682274,
+      "rep": 5,
+      "stages": {
+        "dw": 160738464,
+        "dx": 141819848,
+        "prepack": 4024244,
+        "residual": 36449182,
+        "vocabulary": 22596681,
+        "vocabulary_dw": 35018438,
+        "vocabulary_dx": 25122000
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 359798964,
+      "rep": 5,
+      "stages": {
+        "dw": 86696255,
+        "dx": 54218961,
+        "prepack": 4258803,
+        "residual": 20936627,
+        "vocabulary": 17219222,
+        "vocabulary_dw": 35997348,
+        "vocabulary_dx": 11973233
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 462500748,
+      "rep": 5,
+      "stages": {
+        "dw": 121306715,
+        "dx": 90734941,
+        "prepack": 3983482,
+        "residual": 30420523,
+        "vocabulary": 23786527,
+        "vocabulary_dw": 43106100,
+        "vocabulary_dx": 19186559
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 349122102,
+      "rep": 5,
+      "stages": {
+        "dw": 90343271,
+        "dx": 55716397,
+        "prepack": 3665614,
+        "residual": 20677570,
+        "vocabulary": 16439393,
+        "vocabulary_dw": 19364432,
+        "vocabulary_dx": 12888830
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 355802404,
+      "rep": 5,
+      "stages": {
+        "dw": 91337544,
+        "dx": 55387331,
+        "prepack": 3963073,
+        "residual": 20900748,
+        "vocabulary": 20192787,
+        "vocabulary_dw": 22127961,
+        "vocabulary_dx": 12787948
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 347927247,
+      "rep": 5,
+      "stages": {
+        "dw": 87057663,
+        "dx": 56378056,
+        "prepack": 3642135,
+        "residual": 20371135,
+        "vocabulary": 15393053,
+        "vocabulary_dw": 16974566,
+        "vocabulary_dx": 13484161
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 524310266,
+      "rep": 5,
+      "stages": {
+        "dw": 149708313,
+        "dx": 109188507,
+        "prepack": 3942967,
+        "residual": 30141546,
+        "vocabulary": 23748129,
+        "vocabulary_dw": 32335088,
+        "vocabulary_dx": 32092486
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 376474360,
+      "rep": 5,
+      "stages": {
+        "dw": 96867378,
+        "dx": 52860439,
+        "prepack": 4943266,
+        "residual": 24429378,
+        "vocabulary": 20056505,
+        "vocabulary_dw": 20126838,
+        "vocabulary_dx": 11909507
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 503403558,
+      "rep": 5,
+      "stages": {
+        "dw": 154516155,
+        "dx": 107830778,
+        "prepack": 4079549,
+        "residual": 21511730,
+        "vocabulary": 22718829,
+        "vocabulary_dw": 26596668,
+        "vocabulary_dx": 19438393
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 476816490,
+      "rep": 5,
+      "stages": {
+        "dw": 113078151,
+        "dx": 96323956,
+        "prepack": 4020401,
+        "residual": 24774001,
+        "vocabulary": 22692253,
+        "vocabulary_dw": 41916935,
+        "vocabulary_dx": 14533239
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 423797719,
+      "rep": 5,
+      "stages": {
+        "dw": 110456394,
+        "dx": 69409123,
+        "prepack": 3808599,
+        "residual": 22060804,
+        "vocabulary": 15667468,
+        "vocabulary_dw": 28167366,
+        "vocabulary_dx": 13556105
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 415013212,
+      "rep": 5,
+      "stages": {
+        "dw": 92174481,
+        "dx": 57852717,
+        "prepack": 4156127,
+        "residual": 40822433,
+        "vocabulary": 26074430,
+        "vocabulary_dw": 21804823,
+        "vocabulary_dx": 12676114
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 517388258,
+      "rep": 6,
+      "stages": {
+        "dw": 126517242,
+        "dx": 100560555,
+        "prepack": 10449121,
+        "residual": 38485748,
+        "vocabulary": 27191291,
+        "vocabulary_dw": 51942749,
+        "vocabulary_dx": 20455283
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 422858477,
+      "rep": 6,
+      "stages": {
+        "dw": 110023584,
+        "dx": 61359514,
+        "prepack": 3652581,
+        "residual": 22567100,
+        "vocabulary": 16239074,
+        "vocabulary_dw": 47231715,
+        "vocabulary_dx": 18608519
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 370439002,
+      "rep": 6,
+      "stages": {
+        "dw": 87690353,
+        "dx": 59058430,
+        "prepack": 4292609,
+        "residual": 23342847,
+        "vocabulary": 19877434,
+        "vocabulary_dw": 20013588,
+        "vocabulary_dx": 12161020
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 459541381,
+      "rep": 6,
+      "stages": {
+        "dw": 127407996,
+        "dx": 94528187,
+        "prepack": 4104664,
+        "residual": 32923229,
+        "vocabulary": 22571619,
+        "vocabulary_dw": 25009010,
+        "vocabulary_dx": 19594023
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 393331011,
+      "rep": 6,
+      "stages": {
+        "dw": 95916719,
+        "dx": 57356835,
+        "prepack": 3824438,
+        "residual": 20371275,
+        "vocabulary": 22695675,
+        "vocabulary_dw": 38877205,
+        "vocabulary_dx": 12157075
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 463245344,
+      "rep": 6,
+      "stages": {
+        "dw": 121361159,
+        "dx": 87925188,
+        "prepack": 4189349,
+        "residual": 30750241,
+        "vocabulary": 22599974,
+        "vocabulary_dw": 44781363,
+        "vocabulary_dx": 19468478
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 489366909,
+      "rep": 6,
+      "stages": {
+        "dw": 130982475,
+        "dx": 103247689,
+        "prepack": 3592887,
+        "residual": 33370582,
+        "vocabulary": 23032760,
+        "vocabulary_dw": 30296775,
+        "vocabulary_dx": 22758413
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 390147347,
+      "rep": 6,
+      "stages": {
+        "dw": 102989220,
+        "dx": 56949274,
+        "prepack": 4273313,
+        "residual": 20711755,
+        "vocabulary": 21519079,
+        "vocabulary_dw": 38078380,
+        "vocabulary_dx": 12252321
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 365671638,
+      "rep": 6,
+      "stages": {
+        "dw": 90984927,
+        "dx": 55183666,
+        "prepack": 5488822,
+        "residual": 21479703,
+        "vocabulary": 16211700,
+        "vocabulary_dw": 36566598,
+        "vocabulary_dx": 12079361
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 360034815,
+      "rep": 6,
+      "stages": {
+        "dw": 91763813,
+        "dx": 55638299,
+        "prepack": 4266168,
+        "residual": 19948905,
+        "vocabulary": 15786645,
+        "vocabulary_dw": 27771060,
+        "vocabulary_dx": 13182893
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 350967469,
+      "rep": 6,
+      "stages": {
+        "dw": 86194872,
+        "dx": 55786754,
+        "prepack": 3858879,
+        "residual": 20776687,
+        "vocabulary": 20666124,
+        "vocabulary_dw": 19346495,
+        "vocabulary_dx": 12057626
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 464303040,
+      "rep": 6,
+      "stages": {
+        "dw": 130402362,
+        "dx": 87029867,
+        "prepack": 3685451,
+        "residual": 31574086,
+        "vocabulary": 23238802,
+        "vocabulary_dw": 28121089,
+        "vocabulary_dx": 23274194
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 369302464,
+      "rep": 6,
+      "stages": {
+        "dw": 98923662,
+        "dx": 58633829,
+        "prepack": 4654157,
+        "residual": 19905336,
+        "vocabulary": 22262696,
+        "vocabulary_dw": 21336761,
+        "vocabulary_dx": 12353078
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 369366653,
+      "rep": 6,
+      "stages": {
+        "dw": 89215701,
+        "dx": 53877163,
+        "prepack": 3680672,
+        "residual": 20475803,
+        "vocabulary": 19980712,
+        "vocabulary_dw": 38288301,
+        "vocabulary_dx": 11926505
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 445111121,
+      "rep": 6,
+      "stages": {
+        "dw": 128032956,
+        "dx": 93540197,
+        "prepack": 3795650,
+        "residual": 20601210,
+        "vocabulary": 21673238,
+        "vocabulary_dw": 26929009,
+        "vocabulary_dx": 21906142
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 360205132,
+      "rep": 6,
+      "stages": {
+        "dw": 93695179,
+        "dx": 56483398,
+        "prepack": 4606335,
+        "residual": 19766746,
+        "vocabulary": 21119663,
+        "vocabulary_dw": 20620539,
+        "vocabulary_dx": 13414302
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 352711498,
+      "rep": 6,
+      "stages": {
+        "dw": 88092625,
+        "dx": 55223415,
+        "prepack": 4463600,
+        "residual": 21407318,
+        "vocabulary": 21021607,
+        "vocabulary_dw": 20054959,
+        "vocabulary_dx": 12166259
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 359689249,
+      "rep": 6,
+      "stages": {
+        "dw": 87644294,
+        "dx": 54640571,
+        "prepack": 3832670,
+        "residual": 21881402,
+        "vocabulary": 18811542,
+        "vocabulary_dw": 28430989,
+        "vocabulary_dx": 11651170
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 436035375,
+      "rep": 6,
+      "stages": {
+        "dw": 93644707,
+        "dx": 57094941,
+        "prepack": 5487926,
+        "residual": 34735887,
+        "vocabulary": 28624429,
+        "vocabulary_dw": 30731656,
+        "vocabulary_dx": 15211386
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 368818698,
+      "rep": 6,
+      "stages": {
+        "dw": 92311117,
+        "dx": 63032830,
+        "prepack": 3865553,
+        "residual": 19702404,
+        "vocabulary": 14599285,
+        "vocabulary_dw": 26398244,
+        "vocabulary_dx": 11951919
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 349838372,
+      "rep": 6,
+      "stages": {
+        "dw": 87349432,
+        "dx": 54617791,
+        "prepack": 4384948,
+        "residual": 19715660,
+        "vocabulary": 20389145,
+        "vocabulary_dw": 18339192,
+        "vocabulary_dx": 11585320
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 383311787,
+      "rep": 6,
+      "stages": {
+        "dw": 100890427,
+        "dx": 56539224,
+        "prepack": 4418041,
+        "residual": 19653027,
+        "vocabulary": 22753926,
+        "vocabulary_dw": 37055571,
+        "vocabulary_dx": 12912154
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 368275878,
+      "rep": 6,
+      "stages": {
+        "dw": 88929102,
+        "dx": 53251174,
+        "prepack": 3918521,
+        "residual": 20679335,
+        "vocabulary": 15252325,
+        "vocabulary_dw": 37265589,
+        "vocabulary_dx": 12648076
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 429800935,
+      "rep": 6,
+      "stages": {
+        "dw": 109848876,
+        "dx": 61691653,
+        "prepack": 3857450,
+        "residual": 20216459,
+        "vocabulary": 25087933,
+        "vocabulary_dw": 37756375,
+        "vocabulary_dx": 37187395
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 496852435,
+      "rep": 6,
+      "stages": {
+        "dw": 123987054,
+        "dx": 89689632,
+        "prepack": 7105336,
+        "residual": 31285813,
+        "vocabulary": 22174788,
+        "vocabulary_dw": 29852036,
+        "vocabulary_dx": 16671920
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 362460777,
+      "rep": 6,
+      "stages": {
+        "dw": 88225653,
+        "dx": 54671925,
+        "prepack": 3677790,
+        "residual": 20442131,
+        "vocabulary": 26672671,
+        "vocabulary_dw": 18329020,
+        "vocabulary_dx": 15138283
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 384170138,
+      "rep": 7,
+      "stages": {
+        "dw": 97673759,
+        "dx": 55643419,
+        "prepack": 3795554,
+        "residual": 20040796,
+        "vocabulary": 22212502,
+        "vocabulary_dw": 39001402,
+        "vocabulary_dx": 13221559
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 425664554,
+      "rep": 7,
+      "stages": {
+        "dw": 105952251,
+        "dx": 81577773,
+        "prepack": 3888947,
+        "residual": 20092902,
+        "vocabulary": 14508981,
+        "vocabulary_dw": 37830538,
+        "vocabulary_dx": 12392760
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 358389692,
+      "rep": 7,
+      "stages": {
+        "dw": 90797564,
+        "dx": 55717426,
+        "prepack": 4171186,
+        "residual": 21635521,
+        "vocabulary": 15203811,
+        "vocabulary_dw": 26043948,
+        "vocabulary_dx": 12555587
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 406104319,
+      "rep": 7,
+      "stages": {
+        "dw": 89684894,
+        "dx": 56852049,
+        "prepack": 6867844,
+        "residual": 29249794,
+        "vocabulary": 26169597,
+        "vocabulary_dw": 28435418,
+        "vocabulary_dx": 13246415
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 394589911,
+      "rep": 7,
+      "stages": {
+        "dw": 90963104,
+        "dx": 53607736,
+        "prepack": 5909396,
+        "residual": 27084282,
+        "vocabulary": 18996116,
+        "vocabulary_dw": 37632683,
+        "vocabulary_dx": 12915725
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 354497402,
+      "rep": 7,
+      "stages": {
+        "dw": 89035613,
+        "dx": 53385272,
+        "prepack": 3836973,
+        "residual": 21537401,
+        "vocabulary": 19799477,
+        "vocabulary_dw": 20560752,
+        "vocabulary_dx": 11865603
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 374131753,
+      "rep": 7,
+      "stages": {
+        "dw": 90111067,
+        "dx": 55708206,
+        "prepack": 4144795,
+        "residual": 20441925,
+        "vocabulary": 23429502,
+        "vocabulary_dw": 39445049,
+        "vocabulary_dx": 11927187
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 379124029,
+      "rep": 7,
+      "stages": {
+        "dw": 96050725,
+        "dx": 59977444,
+        "prepack": 3977110,
+        "residual": 21127302,
+        "vocabulary": 18183043,
+        "vocabulary_dw": 37584927,
+        "vocabulary_dx": 12866999
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 362928314,
+      "rep": 7,
+      "stages": {
+        "dw": 95350071,
+        "dx": 57705697,
+        "prepack": 3871126,
+        "residual": 19910714,
+        "vocabulary": 14546084,
+        "vocabulary_dw": 25384750,
+        "vocabulary_dx": 12375389
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 434321320,
+      "rep": 7,
+      "stages": {
+        "dw": 114984638,
+        "dx": 87856863,
+        "prepack": 3811802,
+        "residual": 30068142,
+        "vocabulary": 23153417,
+        "vocabulary_dw": 23261062,
+        "vocabulary_dx": 19151184
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 382818114,
+      "rep": 7,
+      "stages": {
+        "dw": 100234317,
+        "dx": 56805277,
+        "prepack": 3770924,
+        "residual": 20660775,
+        "vocabulary": 19935836,
+        "vocabulary_dw": 38711434,
+        "vocabulary_dx": 12642428
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 356179367,
+      "rep": 7,
+      "stages": {
+        "dw": 86193550,
+        "dx": 56498389,
+        "prepack": 3797679,
+        "residual": 21056822,
+        "vocabulary": 21544235,
+        "vocabulary_dw": 19126507,
+        "vocabulary_dx": 12777491
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 350303412,
+      "rep": 7,
+      "stages": {
+        "dw": 87194008,
+        "dx": 58063206,
+        "prepack": 3721219,
+        "residual": 20467694,
+        "vocabulary": 15439403,
+        "vocabulary_dw": 18517735,
+        "vocabulary_dx": 14576401
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 417701567,
+      "rep": 7,
+      "stages": {
+        "dw": 104402956,
+        "dx": 64822554,
+        "prepack": 4074488,
+        "residual": 26580989,
+        "vocabulary": 20117850,
+        "vocabulary_dw": 22509270,
+        "vocabulary_dx": 20121710
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 452041144,
+      "rep": 7,
+      "stages": {
+        "dw": 131821084,
+        "dx": 93403965,
+        "prepack": 3829019,
+        "residual": 20356037,
+        "vocabulary": 24197981,
+        "vocabulary_dw": 26438685,
+        "vocabulary_dx": 21727047
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 352361741,
+      "rep": 7,
+      "stages": {
+        "dw": 84500674,
+        "dx": 56497378,
+        "prepack": 4248767,
+        "residual": 19557087,
+        "vocabulary": 15381460,
+        "vocabulary_dw": 28737864,
+        "vocabulary_dx": 11897595
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 475728553,
+      "rep": 7,
+      "stages": {
+        "dw": 127469575,
+        "dx": 92481532,
+        "prepack": 3940915,
+        "residual": 31601944,
+        "vocabulary": 25711998,
+        "vocabulary_dw": 46082782,
+        "vocabulary_dx": 18714935
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 376459485,
+      "rep": 7,
+      "stages": {
+        "dw": 95294562,
+        "dx": 55940945,
+        "prepack": 5276302,
+        "residual": 25562970,
+        "vocabulary": 21459561,
+        "vocabulary_dw": 20089384,
+        "vocabulary_dx": 11775199
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 351602470,
+      "rep": 7,
+      "stages": {
+        "dw": 92915287,
+        "dx": 56553207,
+        "prepack": 3910096,
+        "residual": 19267459,
+        "vocabulary": 17258682,
+        "vocabulary_dw": 20809032,
+        "vocabulary_dx": 11972753
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 370248649,
+      "rep": 7,
+      "stages": {
+        "dw": 90466032,
+        "dx": 59743126,
+        "prepack": 3863856,
+        "residual": 20197852,
+        "vocabulary": 16499255,
+        "vocabulary_dw": 36476422,
+        "vocabulary_dx": 12811805
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 456777136,
+      "rep": 7,
+      "stages": {
+        "dw": 129408709,
+        "dx": 87530004,
+        "prepack": 5058549,
+        "residual": 30842326,
+        "vocabulary": 24973381,
+        "vocabulary_dw": 27003753,
+        "vocabulary_dx": 19160792
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 498143090,
+      "rep": 7,
+      "stages": {
+        "dw": 128959722,
+        "dx": 99362876,
+        "prepack": 4293952,
+        "residual": 33440113,
+        "vocabulary": 26781348,
+        "vocabulary_dw": 46767156,
+        "vocabulary_dx": 21199950
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 374175264,
+      "rep": 7,
+      "stages": {
+        "dw": 96051913,
+        "dx": 54844798,
+        "prepack": 4931702,
+        "residual": 22046021,
+        "vocabulary": 20961970,
+        "vocabulary_dw": 19042778,
+        "vocabulary_dx": 14386653
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 394108758,
+      "rep": 7,
+      "stages": {
+        "dw": 98787713,
+        "dx": 57002472,
+        "prepack": 4074022,
+        "residual": 22125628,
+        "vocabulary": 23895348,
+        "vocabulary_dw": 40898568,
+        "vocabulary_dx": 13801213
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 352480099,
+      "rep": 7,
+      "stages": {
+        "dw": 86888247,
+        "dx": 53450387,
+        "prepack": 4505218,
+        "residual": 19938415,
+        "vocabulary": 17086321,
+        "vocabulary_dw": 26689640,
+        "vocabulary_dx": 12385519
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 460222195,
+      "rep": 7,
+      "stages": {
+        "dw": 127262747,
+        "dx": 95824644,
+        "prepack": 3699520,
+        "residual": 31059376,
+        "vocabulary": 25897636,
+        "vocabulary_dw": 28527813,
+        "vocabulary_dx": 20781920
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 431329600,
+      "rep": 8,
+      "stages": {
+        "dw": 106862141,
+        "dx": 78202651,
+        "prepack": 4669846,
+        "residual": 20267139,
+        "vocabulary": 20148566,
+        "vocabulary_dw": 24840894,
+        "vocabulary_dx": 28910560
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 408617436,
+      "rep": 8,
+      "stages": {
+        "dw": 99730961,
+        "dx": 56276409,
+        "prepack": 4218885,
+        "residual": 25615968,
+        "vocabulary": 33346991,
+        "vocabulary_dw": 40460235,
+        "vocabulary_dx": 12183865
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 358487549,
+      "rep": 8,
+      "stages": {
+        "dw": 91678699,
+        "dx": 53089296,
+        "prepack": 4303265,
+        "residual": 21091694,
+        "vocabulary": 17610446,
+        "vocabulary_dw": 26656516,
+        "vocabulary_dx": 11535833
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 389800605,
+      "rep": 8,
+      "stages": {
+        "dw": 94514332,
+        "dx": 59044403,
+        "prepack": 4024083,
+        "residual": 20638386,
+        "vocabulary": 22630384,
+        "vocabulary_dw": 40178169,
+        "vocabulary_dx": 13322128
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 345042056,
+      "rep": 8,
+      "stages": {
+        "dw": 84371253,
+        "dx": 55649732,
+        "prepack": 3838754,
+        "residual": 20528387,
+        "vocabulary": 15493671,
+        "vocabulary_dw": 18163120,
+        "vocabulary_dx": 12447948
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 364313381,
+      "rep": 8,
+      "stages": {
+        "dw": 92718516,
+        "dx": 57152963,
+        "prepack": 4286126,
+        "residual": 25353445,
+        "vocabulary": 21273897,
+        "vocabulary_dw": 21196907,
+        "vocabulary_dx": 11913063
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 380918649,
+      "rep": 8,
+      "stages": {
+        "dw": 118190429,
+        "dx": 59343777,
+        "prepack": 3680375,
+        "residual": 19681954,
+        "vocabulary": 15994596,
+        "vocabulary_dw": 20900767,
+        "vocabulary_dx": 12031287
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 349162969,
+      "rep": 8,
+      "stages": {
+        "dw": 85820251,
+        "dx": 54565522,
+        "prepack": 4273904,
+        "residual": 20151953,
+        "vocabulary": 16687644,
+        "vocabulary_dw": 27115076,
+        "vocabulary_dx": 12003324
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 354979300,
+      "rep": 8,
+      "stages": {
+        "dw": 92293910,
+        "dx": 54810150,
+        "prepack": 3687069,
+        "residual": 21378336,
+        "vocabulary": 21840380,
+        "vocabulary_dw": 20532009,
+        "vocabulary_dx": 11957122
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 445134294,
+      "rep": 8,
+      "stages": {
+        "dw": 128138383,
+        "dx": 91787201,
+        "prepack": 3966442,
+        "residual": 20252816,
+        "vocabulary": 20694112,
+        "vocabulary_dw": 27208839,
+        "vocabulary_dx": 21002761
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 488788262,
+      "rep": 8,
+      "stages": {
+        "dw": 114925467,
+        "dx": 78003413,
+        "prepack": 5163308,
+        "residual": 31914058,
+        "vocabulary": 18256636,
+        "vocabulary_dw": 29923040,
+        "vocabulary_dx": 24278976
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 459128167,
+      "rep": 8,
+      "stages": {
+        "dw": 128206927,
+        "dx": 87874072,
+        "prepack": 4688058,
+        "residual": 33251755,
+        "vocabulary": 22096576,
+        "vocabulary_dw": 27617940,
+        "vocabulary_dx": 20170156
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 465716016,
+      "rep": 8,
+      "stages": {
+        "dw": 119777690,
+        "dx": 88514945,
+        "prepack": 4261376,
+        "residual": 31425516,
+        "vocabulary": 25229338,
+        "vocabulary_dw": 44214014,
+        "vocabulary_dx": 21514567
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 368268163,
+      "rep": 8,
+      "stages": {
+        "dw": 88153209,
+        "dx": 53316115,
+        "prepack": 3822394,
+        "residual": 19706127,
+        "vocabulary": 19351398,
+        "vocabulary_dw": 37564988,
+        "vocabulary_dx": 11603048
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 456153904,
+      "rep": 8,
+      "stages": {
+        "dw": 128493919,
+        "dx": 94377835,
+        "prepack": 4288657,
+        "residual": 29207671,
+        "vocabulary": 23913140,
+        "vocabulary_dw": 26528358,
+        "vocabulary_dx": 19329054
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 375935684,
+      "rep": 8,
+      "stages": {
+        "dw": 95306523,
+        "dx": 59803946,
+        "prepack": 4130899,
+        "residual": 19870730,
+        "vocabulary": 17443190,
+        "vocabulary_dw": 27960592,
+        "vocabulary_dx": 14110501
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 375844151,
+      "rep": 8,
+      "stages": {
+        "dw": 94551499,
+        "dx": 53885632,
+        "prepack": 3817102,
+        "residual": 20087611,
+        "vocabulary": 18744721,
+        "vocabulary_dw": 40856316,
+        "vocabulary_dx": 12462311
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 443249919,
+      "rep": 8,
+      "stages": {
+        "dw": 103413791,
+        "dx": 65413726,
+        "prepack": 6837614,
+        "residual": 24981917,
+        "vocabulary": 41220538,
+        "vocabulary_dw": 23274640,
+        "vocabulary_dx": 16026622
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 388133467,
+      "rep": 8,
+      "stages": {
+        "dw": 99616503,
+        "dx": 55431165,
+        "prepack": 3775429,
+        "residual": 21373800,
+        "vocabulary": 20763011,
+        "vocabulary_dw": 41865781,
+        "vocabulary_dx": 14903085
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 619743326,
+      "rep": 8,
+      "stages": {
+        "dw": 154049656,
+        "dx": 137612785,
+        "prepack": 5030292,
+        "residual": 35204033,
+        "vocabulary": 25687470,
+        "vocabulary_dw": 71988444,
+        "vocabulary_dx": 40400891
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 550511878,
+      "rep": 8,
+      "stages": {
+        "dw": 138902946,
+        "dx": 136230033,
+        "prepack": 4138720,
+        "residual": 32039014,
+        "vocabulary": 31840614,
+        "vocabulary_dw": 30360245,
+        "vocabulary_dx": 25116071
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 471631046,
+      "rep": 8,
+      "stages": {
+        "dw": 90078160,
+        "dx": 55220114,
+        "prepack": 6879751,
+        "residual": 39879870,
+        "vocabulary": 18559517,
+        "vocabulary_dw": 49353535,
+        "vocabulary_dx": 23135577
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 361281619,
+      "rep": 8,
+      "stages": {
+        "dw": 89186989,
+        "dx": 55819529,
+        "prepack": 3691021,
+        "residual": 20441563,
+        "vocabulary": 15746154,
+        "vocabulary_dw": 20415912,
+        "vocabulary_dx": 22235287
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 377299909,
+      "rep": 8,
+      "stages": {
+        "dw": 90769136,
+        "dx": 58415416,
+        "prepack": 4274164,
+        "residual": 20594824,
+        "vocabulary": 16056334,
+        "vocabulary_dw": 38446278,
+        "vocabulary_dx": 16580618
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 357682758,
+      "rep": 8,
+      "stages": {
+        "dw": 90551145,
+        "dx": 54682719,
+        "prepack": 3872285,
+        "residual": 21175831,
+        "vocabulary": 21628296,
+        "vocabulary_dw": 18715082,
+        "vocabulary_dx": 11674496
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 383520081,
+      "rep": 8,
+      "stages": {
+        "dw": 95716225,
+        "dx": 58208894,
+        "prepack": 5544190,
+        "residual": 20535359,
+        "vocabulary": 17470868,
+        "vocabulary_dw": 43958545,
+        "vocabulary_dx": 13113862
+      }
+    },
+    {
+      "key": "gcc-u4-p1-2",
+      "ns": 436423807,
+      "rep": 9,
+      "stages": {
+        "dw": 120654767,
+        "dx": 85043755,
+        "prepack": 4939347,
+        "residual": 20492543,
+        "vocabulary": 22980930,
+        "vocabulary_dw": 20674074,
+        "vocabulary_dx": 15280951
+      }
+    },
+    {
+      "key": "icx-u1-p1-3",
+      "ns": 351345340,
+      "rep": 9,
+      "stages": {
+        "dw": 90940313,
+        "dx": 54193168,
+        "prepack": 3839873,
+        "residual": 20390497,
+        "vocabulary": 14663748,
+        "vocabulary_dw": 22283795,
+        "vocabulary_dx": 14114961
+      }
+    },
+    {
+      "key": "icx-u2-p0-2",
+      "ns": 391652171,
+      "rep": 9,
+      "stages": {
+        "dw": 103738137,
+        "dx": 59181454,
+        "prepack": 4499657,
+        "residual": 20890136,
+        "vocabulary": 20354381,
+        "vocabulary_dw": 39250366,
+        "vocabulary_dx": 12069339
+      }
+    },
+    {
+      "key": "icx",
+      "ns": 459466389,
+      "rep": 9,
+      "stages": {
+        "dw": 129392259,
+        "dx": 91604090,
+        "prepack": 3695112,
+        "residual": 31110501,
+        "vocabulary": 22809587,
+        "vocabulary_dw": 27208598,
+        "vocabulary_dx": 20151487
+      }
+    },
+    {
+      "key": "gcc-u2-p1-2",
+      "ns": 400053912,
+      "rep": 9,
+      "stages": {
+        "dw": 100178930,
+        "dx": 66344735,
+        "prepack": 3966793,
+        "residual": 22477449,
+        "vocabulary": 22451717,
+        "vocabulary_dw": 24010428,
+        "vocabulary_dx": 13521535
+      }
+    },
+    {
+      "key": "icx-u2-p1-mixed",
+      "ns": 447349340,
+      "rep": 9,
+      "stages": {
+        "dw": 131516569,
+        "dx": 89735724,
+        "prepack": 3668293,
+        "residual": 20246293,
+        "vocabulary": 21379015,
+        "vocabulary_dw": 28379606,
+        "vocabulary_dx": 19934267
+      }
+    },
+    {
+      "key": "icx-u4-p0-2",
+      "ns": 467616046,
+      "rep": 9,
+      "stages": {
+        "dw": 121562709,
+        "dx": 86812290,
+        "prepack": 4011608,
+        "residual": 29954142,
+        "vocabulary": 22853494,
+        "vocabulary_dw": 45298046,
+        "vocabulary_dx": 20546280
+      }
+    },
+    {
+      "key": "icx-u2-p1-3",
+      "ns": 486179916,
+      "rep": 9,
+      "stages": {
+        "dw": 139391644,
+        "dx": 97159471,
+        "prepack": 4199263,
+        "residual": 32962348,
+        "vocabulary": 21342698,
+        "vocabulary_dw": 30419480,
+        "vocabulary_dx": 19863966
+      }
+    },
+    {
+      "key": "gcc-u1-p1-mixed",
+      "ns": 360585253,
+      "rep": 9,
+      "stages": {
+        "dw": 89377120,
+        "dx": 56300071,
+        "prepack": 3746076,
+        "residual": 22179820,
+        "vocabulary": 17112940,
+        "vocabulary_dw": 28262464,
+        "vocabulary_dx": 12190315
+      }
+    },
+    {
+      "key": "icx-u4-p1-2",
+      "ns": 431569716,
+      "rep": 9,
+      "stages": {
+        "dw": 112564436,
+        "dx": 85487897,
+        "prepack": 3702917,
+        "residual": 30751399,
+        "vocabulary": 24215815,
+        "vocabulary_dw": 25611136,
+        "vocabulary_dx": 19541182
+      }
+    },
+    {
+      "key": "gcc-u2-p0-3",
+      "ns": 460155237,
+      "rep": 9,
+      "stages": {
+        "dw": 129407811,
+        "dx": 80097121,
+        "prepack": 3750929,
+        "residual": 19669972,
+        "vocabulary": 15327569,
+        "vocabulary_dw": 35203706,
+        "vocabulary_dx": 11783802
+      }
+    },
+    {
+      "key": "gcc-u2-p1-3",
+      "ns": 348203761,
+      "rep": 9,
+      "stages": {
+        "dw": 84843502,
+        "dx": 60263511,
+        "prepack": 4328752,
+        "residual": 19723433,
+        "vocabulary": 16609346,
+        "vocabulary_dw": 18853065,
+        "vocabulary_dx": 11583647
+      }
+    },
+    {
+      "key": "gcc",
+      "ns": 352091447,
+      "rep": 9,
+      "stages": {
+        "dw": 88492330,
+        "dx": 52278544,
+        "prepack": 4746443,
+        "residual": 19530349,
+        "vocabulary": 15793061,
+        "vocabulary_dw": 28568671,
+        "vocabulary_dx": 13086697
+      }
+    },
+    {
+      "key": "gcc-u2-p1-mixed",
+      "ns": 345710620,
+      "rep": 9,
+      "stages": {
+        "dw": 82230249,
+        "dx": 52924215,
+        "prepack": 3906989,
+        "residual": 20172933,
+        "vocabulary": 15099198,
+        "vocabulary_dw": 26402802,
+        "vocabulary_dx": 15079889
+      }
+    },
+    {
+      "key": "icx-u1-p1-2",
+      "ns": 365816380,
+      "rep": 9,
+      "stages": {
+        "dw": 90428856,
+        "dx": 55927423,
+        "prepack": 4216794,
+        "residual": 24189578,
+        "vocabulary": 21170517,
+        "vocabulary_dw": 18867532,
+        "vocabulary_dx": 14464177
+      }
+    },
+    {
+      "key": "gcc-u4-p0-2",
+      "ns": 366443631,
+      "rep": 9,
+      "stages": {
+        "dw": 88838367,
+        "dx": 55114391,
+        "prepack": 3648906,
+        "residual": 19838224,
+        "vocabulary": 21669449,
+        "vocabulary_dw": 35664748,
+        "vocabulary_dx": 12746007
+      }
+    },
+    {
+      "key": "icx-u2-p1-2",
+      "ns": 344440632,
+      "rep": 9,
+      "stages": {
+        "dw": 84109597,
+        "dx": 55203743,
+        "prepack": 3880922,
+        "residual": 19839120,
+        "vocabulary": 19664646,
+        "vocabulary_dw": 18156666,
+        "vocabulary_dx": 12606414
+      }
+    },
+    {
+      "key": "gcc-u1-p0-2",
+      "ns": 383290828,
+      "rep": 9,
+      "stages": {
+        "dw": 97629586,
+        "dx": 54239142,
+        "prepack": 3927593,
+        "residual": 19549977,
+        "vocabulary": 22601270,
+        "vocabulary_dw": 42005514,
+        "vocabulary_dx": 12379444
+      }
+    },
+    {
+      "key": "gcc-u2-p0-2",
+      "ns": 381191832,
+      "rep": 9,
+      "stages": {
+        "dw": 96976213,
+        "dx": 55035373,
+        "prepack": 4065703,
+        "residual": 21131332,
+        "vocabulary": 19674141,
+        "vocabulary_dw": 38662292,
+        "vocabulary_dx": 12078058
+      }
+    },
+    {
+      "key": "icx-u1-p1-mixed",
+      "ns": 365231844,
+      "rep": 9,
+      "stages": {
+        "dw": 95123663,
+        "dx": 56830654,
+        "prepack": 3707518,
+        "residual": 19648443,
+        "vocabulary": 15764585,
+        "vocabulary_dw": 26597651,
+        "vocabulary_dx": 12463442
+      }
+    },
+    {
+      "key": "icx-u1-p0-3",
+      "ns": 414856804,
+      "rep": 9,
+      "stages": {
+        "dw": 113287000,
+        "dx": 74468983,
+        "prepack": 4032679,
+        "residual": 20278652,
+        "vocabulary": 16644282,
+        "vocabulary_dw": 36653590,
+        "vocabulary_dx": 12613532
+      }
+    },
+    {
+      "key": "gcc-u1-p1-3",
+      "ns": 347805778,
+      "rep": 9,
+      "stages": {
+        "dw": 91965061,
+        "dx": 53808818,
+        "prepack": 3712339,
+        "residual": 19922868,
+        "vocabulary": 16776522,
+        "vocabulary_dw": 19468639,
+        "vocabulary_dx": 13255167
+      }
+    },
+    {
+      "key": "gcc-u1-p1-2",
+      "ns": 371234760,
+      "rep": 9,
+      "stages": {
+        "dw": 94367569,
+        "dx": 54687610,
+        "prepack": 3865232,
+        "residual": 24708278,
+        "vocabulary": 21205954,
+        "vocabulary_dw": 22079359,
+        "vocabulary_dx": 12295781
+      }
+    },
+    {
+      "key": "icx-u2-p0-3",
+      "ns": 486295173,
+      "rep": 9,
+      "stages": {
+        "dw": 121477611,
+        "dx": 93452478,
+        "prepack": 3901905,
+        "residual": 35426131,
+        "vocabulary": 25134060,
+        "vocabulary_dw": 48574650,
+        "vocabulary_dx": 26361820
+      }
+    },
+    {
+      "key": "gcc-u1-p0-3",
+      "ns": 400528176,
+      "rep": 9,
+      "stages": {
+        "dw": 98697345,
+        "dx": 63191414,
+        "prepack": 4174184,
+        "residual": 23027679,
+        "vocabulary": 17552387,
+        "vocabulary_dw": 44636383,
+        "vocabulary_dx": 13935734
+      }
+    },
+    {
+      "key": "icx-u1-p0-2",
+      "ns": 375446598,
+      "rep": 9,
+      "stages": {
+        "dw": 92744903,
+        "dx": 54740934,
+        "prepack": 3849412,
+        "residual": 20841221,
+        "vocabulary": 20947390,
+        "vocabulary_dw": 37046733,
+        "vocabulary_dx": 11643901
+      }
+    }
+  ],
+  "winners": {
+    "gcc": "gcc",
+    "icx": "icx-u1-p1-3"
+  }
+}
