@@ -1,0 +1,1788 @@
+{
+  "arm": "rawmkl",
+  "batch": 1,
+  "bind_ns": 1773333,
+  "cgroup": {
+    "burst_usec": 0,
+    "nice_usec": 0,
+    "nr_bursts": 0,
+    "nr_periods": 67,
+    "nr_throttled": 0,
+    "system_usec": 775010,
+    "throttled_usec": 0,
+    "usage_usec": 11197411,
+    "user_usec": 10422400
+  },
+  "checkpoint": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "first_copy_ns": 0,
+  "first_ns": 36316993,
+  "identity": "8513eeed69c6b6b7c647f26e129a8d3eb9c92da67792492fffe18a7ebf1bbc3e",
+  "masks": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "rep": 1,
+  "rows": [
+    {
+      "copy_ns": 0,
+      "index": 207,
+      "ns": 18094759
+    },
+    {
+      "copy_ns": 0,
+      "index": 256,
+      "ns": 16847011
+    },
+    {
+      "copy_ns": 0,
+      "index": 179,
+      "ns": 18311542
+    },
+    {
+      "copy_ns": 0,
+      "index": 74,
+      "ns": 16183897
+    },
+    {
+      "copy_ns": 0,
+      "index": 196,
+      "ns": 18166924
+    },
+    {
+      "copy_ns": 0,
+      "index": 245,
+      "ns": 17713578
+    },
+    {
+      "copy_ns": 0,
+      "index": 104,
+      "ns": 16454048
+    },
+    {
+      "copy_ns": 0,
+      "index": 159,
+      "ns": 17375219
+    },
+    {
+      "copy_ns": 0,
+      "index": 279,
+      "ns": 16386221
+    },
+    {
+      "copy_ns": 0,
+      "index": 337,
+      "ns": 17130358
+    },
+    {
+      "copy_ns": 0,
+      "index": 7,
+      "ns": 18619017
+    },
+    {
+      "copy_ns": 0,
+      "index": 127,
+      "ns": 23992939
+    },
+    {
+      "copy_ns": 0,
+      "index": 264,
+      "ns": 28223419
+    },
+    {
+      "copy_ns": 0,
+      "index": 87,
+      "ns": 26342609
+    },
+    {
+      "copy_ns": 0,
+      "index": 71,
+      "ns": 16768105
+    },
+    {
+      "copy_ns": 0,
+      "index": 273,
+      "ns": 18569941
+    },
+    {
+      "copy_ns": 0,
+      "index": 241,
+      "ns": 16849443
+    },
+    {
+      "copy_ns": 0,
+      "index": 151,
+      "ns": 17558644
+    },
+    {
+      "copy_ns": 0,
+      "index": 283,
+      "ns": 18229043
+    },
+    {
+      "copy_ns": 0,
+      "index": 25,
+      "ns": 16391237
+    },
+    {
+      "copy_ns": 0,
+      "index": 239,
+      "ns": 21637286
+    },
+    {
+      "copy_ns": 0,
+      "index": 141,
+      "ns": 18646996
+    },
+    {
+      "copy_ns": 0,
+      "index": 73,
+      "ns": 16989385
+    },
+    {
+      "copy_ns": 0,
+      "index": 280,
+      "ns": 16626578
+    },
+    {
+      "copy_ns": 0,
+      "index": 192,
+      "ns": 17703437
+    },
+    {
+      "copy_ns": 0,
+      "index": 57,
+      "ns": 21662890
+    },
+    {
+      "copy_ns": 0,
+      "index": 234,
+      "ns": 17154839
+    },
+    {
+      "copy_ns": 0,
+      "index": 63,
+      "ns": 19839396
+    },
+    {
+      "copy_ns": 0,
+      "index": 111,
+      "ns": 26826798
+    },
+    {
+      "copy_ns": 0,
+      "index": 54,
+      "ns": 26098212
+    },
+    {
+      "copy_ns": 0,
+      "index": 171,
+      "ns": 27704238
+    },
+    {
+      "copy_ns": 0,
+      "index": 208,
+      "ns": 17614287
+    },
+    {
+      "copy_ns": 0,
+      "index": 306,
+      "ns": 16340078
+    },
+    {
+      "copy_ns": 0,
+      "index": 333,
+      "ns": 16294371
+    },
+    {
+      "copy_ns": 0,
+      "index": 158,
+      "ns": 17246094
+    },
+    {
+      "copy_ns": 0,
+      "index": 331,
+      "ns": 22584725
+    },
+    {
+      "copy_ns": 0,
+      "index": 39,
+      "ns": 18085360
+    },
+    {
+      "copy_ns": 0,
+      "index": 314,
+      "ns": 17133891
+    },
+    {
+      "copy_ns": 0,
+      "index": 23,
+      "ns": 16417476
+    },
+    {
+      "copy_ns": 0,
+      "index": 261,
+      "ns": 22441561
+    },
+    {
+      "copy_ns": 0,
+      "index": 163,
+      "ns": 26922953
+    },
+    {
+      "copy_ns": 0,
+      "index": 27,
+      "ns": 28844398
+    },
+    {
+      "copy_ns": 0,
+      "index": 6,
+      "ns": 16690884
+    },
+    {
+      "copy_ns": 0,
+      "index": 198,
+      "ns": 18108384
+    },
+    {
+      "copy_ns": 0,
+      "index": 47,
+      "ns": 21725219
+    },
+    {
+      "copy_ns": 0,
+      "index": 321,
+      "ns": 18432430
+    },
+    {
+      "copy_ns": 0,
+      "index": 48,
+      "ns": 18813010
+    },
+    {
+      "copy_ns": 0,
+      "index": 212,
+      "ns": 17768187
+    },
+    {
+      "copy_ns": 0,
+      "index": 267,
+      "ns": 17191797
+    },
+    {
+      "copy_ns": 0,
+      "index": 97,
+      "ns": 18020706
+    },
+    {
+      "copy_ns": 0,
+      "index": 53,
+      "ns": 16363660
+    },
+    {
+      "copy_ns": 0,
+      "index": 311,
+      "ns": 18757583
+    },
+    {
+      "copy_ns": 0,
+      "index": 44,
+      "ns": 16583796
+    },
+    {
+      "copy_ns": 0,
+      "index": 307,
+      "ns": 15963510
+    },
+    {
+      "copy_ns": 0,
+      "index": 3,
+      "ns": 16127704
+    },
+    {
+      "copy_ns": 0,
+      "index": 282,
+      "ns": 17554628
+    },
+    {
+      "copy_ns": 0,
+      "index": 186,
+      "ns": 15643609
+    },
+    {
+      "copy_ns": 0,
+      "index": 225,
+      "ns": 18497822
+    },
+    {
+      "copy_ns": 0,
+      "index": 231,
+      "ns": 17483881
+    },
+    {
+      "copy_ns": 0,
+      "index": 78,
+      "ns": 16648983
+    },
+    {
+      "copy_ns": 0,
+      "index": 132,
+      "ns": 19844268
+    },
+    {
+      "copy_ns": 0,
+      "index": 12,
+      "ns": 18170027
+    },
+    {
+      "copy_ns": 0,
+      "index": 319,
+      "ns": 25915389
+    },
+    {
+      "copy_ns": 0,
+      "index": 118,
+      "ns": 18678484
+    },
+    {
+      "copy_ns": 0,
+      "index": 178,
+      "ns": 16951943
+    },
+    {
+      "copy_ns": 0,
+      "index": 82,
+      "ns": 16600917
+    },
+    {
+      "copy_ns": 0,
+      "index": 81,
+      "ns": 23776796
+    },
+    {
+      "copy_ns": 0,
+      "index": 211,
+      "ns": 28438566
+    },
+    {
+      "copy_ns": 0,
+      "index": 80,
+      "ns": 16432556
+    },
+    {
+      "copy_ns": 0,
+      "index": 300,
+      "ns": 22862794
+    },
+    {
+      "copy_ns": 0,
+      "index": 21,
+      "ns": 16548079
+    },
+    {
+      "copy_ns": 0,
+      "index": 317,
+      "ns": 17713149
+    },
+    {
+      "copy_ns": 0,
+      "index": 236,
+      "ns": 17926634
+    },
+    {
+      "copy_ns": 0,
+      "index": 246,
+      "ns": 16173933
+    },
+    {
+      "copy_ns": 0,
+      "index": 215,
+      "ns": 17066843
+    },
+    {
+      "copy_ns": 0,
+      "index": 194,
+      "ns": 18099168
+    },
+    {
+      "copy_ns": 0,
+      "index": 313,
+      "ns": 17780660
+    },
+    {
+      "copy_ns": 0,
+      "index": 271,
+      "ns": 18118575
+    },
+    {
+      "copy_ns": 0,
+      "index": 292,
+      "ns": 19845432
+    },
+    {
+      "copy_ns": 0,
+      "index": 226,
+      "ns": 25360899
+    },
+    {
+      "copy_ns": 0,
+      "index": 124,
+      "ns": 28249093
+    },
+    {
+      "copy_ns": 0,
+      "index": 201,
+      "ns": 17278255
+    },
+    {
+      "copy_ns": 0,
+      "index": 52,
+      "ns": 16634460
+    },
+    {
+      "copy_ns": 0,
+      "index": 107,
+      "ns": 17107702
+    },
+    {
+      "copy_ns": 0,
+      "index": 139,
+      "ns": 17370929
+    },
+    {
+      "copy_ns": 0,
+      "index": 165,
+      "ns": 16410925
+    },
+    {
+      "copy_ns": 0,
+      "index": 175,
+      "ns": 16507581
+    },
+    {
+      "copy_ns": 0,
+      "index": 154,
+      "ns": 16293695
+    },
+    {
+      "copy_ns": 0,
+      "index": 113,
+      "ns": 17361857
+    },
+    {
+      "copy_ns": 0,
+      "index": 322,
+      "ns": 17839721
+    },
+    {
+      "copy_ns": 0,
+      "index": 135,
+      "ns": 17231405
+    },
+    {
+      "copy_ns": 0,
+      "index": 0,
+      "ns": 17173085
+    },
+    {
+      "copy_ns": 0,
+      "index": 185,
+      "ns": 15394195
+    },
+    {
+      "copy_ns": 0,
+      "index": 115,
+      "ns": 16487082
+    },
+    {
+      "copy_ns": 0,
+      "index": 90,
+      "ns": 16447883
+    },
+    {
+      "copy_ns": 0,
+      "index": 26,
+      "ns": 16863228
+    },
+    {
+      "copy_ns": 0,
+      "index": 146,
+      "ns": 16695453
+    },
+    {
+      "copy_ns": 0,
+      "index": 5,
+      "ns": 17966871
+    },
+    {
+      "copy_ns": 0,
+      "index": 190,
+      "ns": 16324110
+    },
+    {
+      "copy_ns": 0,
+      "index": 84,
+      "ns": 25355982
+    },
+    {
+      "copy_ns": 0,
+      "index": 221,
+      "ns": 25804288
+    },
+    {
+      "copy_ns": 0,
+      "index": 177,
+      "ns": 16566344
+    },
+    {
+      "copy_ns": 0,
+      "index": 233,
+      "ns": 17234729
+    },
+    {
+      "copy_ns": 0,
+      "index": 326,
+      "ns": 16249058
+    },
+    {
+      "copy_ns": 0,
+      "index": 243,
+      "ns": 23468340
+    },
+    {
+      "copy_ns": 0,
+      "index": 202,
+      "ns": 22285184
+    },
+    {
+      "copy_ns": 0,
+      "index": 76,
+      "ns": 16386887
+    },
+    {
+      "copy_ns": 0,
+      "index": 343,
+      "ns": 20479734
+    },
+    {
+      "copy_ns": 0,
+      "index": 336,
+      "ns": 23671284
+    },
+    {
+      "copy_ns": 0,
+      "index": 65,
+      "ns": 16294719
+    },
+    {
+      "copy_ns": 0,
+      "index": 83,
+      "ns": 25599592
+    },
+    {
+      "copy_ns": 0,
+      "index": 98,
+      "ns": 17107033
+    },
+    {
+      "copy_ns": 0,
+      "index": 162,
+      "ns": 20074710
+    },
+    {
+      "copy_ns": 0,
+      "index": 281,
+      "ns": 18299502
+    },
+    {
+      "copy_ns": 0,
+      "index": 79,
+      "ns": 17737908
+    },
+    {
+      "copy_ns": 0,
+      "index": 70,
+      "ns": 20281463
+    },
+    {
+      "copy_ns": 0,
+      "index": 51,
+      "ns": 17440534
+    },
+    {
+      "copy_ns": 0,
+      "index": 72,
+      "ns": 18296831
+    },
+    {
+      "copy_ns": 0,
+      "index": 117,
+      "ns": 25706226
+    },
+    {
+      "copy_ns": 0,
+      "index": 58,
+      "ns": 17467777
+    },
+    {
+      "copy_ns": 0,
+      "index": 42,
+      "ns": 19069887
+    },
+    {
+      "copy_ns": 0,
+      "index": 46,
+      "ns": 22718334
+    },
+    {
+      "copy_ns": 0,
+      "index": 33,
+      "ns": 17275681
+    },
+    {
+      "copy_ns": 0,
+      "index": 68,
+      "ns": 26341303
+    },
+    {
+      "copy_ns": 0,
+      "index": 143,
+      "ns": 18122646
+    },
+    {
+      "copy_ns": 0,
+      "index": 49,
+      "ns": 17907606
+    },
+    {
+      "copy_ns": 0,
+      "index": 174,
+      "ns": 17035409
+    },
+    {
+      "copy_ns": 0,
+      "index": 315,
+      "ns": 17015470
+    },
+    {
+      "copy_ns": 0,
+      "index": 31,
+      "ns": 23217842
+    },
+    {
+      "copy_ns": 0,
+      "index": 136,
+      "ns": 19931589
+    },
+    {
+      "copy_ns": 0,
+      "index": 312,
+      "ns": 18535586
+    },
+    {
+      "copy_ns": 0,
+      "index": 214,
+      "ns": 20666464
+    },
+    {
+      "copy_ns": 0,
+      "index": 20,
+      "ns": 22342540
+    },
+    {
+      "copy_ns": 0,
+      "index": 275,
+      "ns": 17489769
+    },
+    {
+      "copy_ns": 0,
+      "index": 106,
+      "ns": 18528119
+    },
+    {
+      "copy_ns": 0,
+      "index": 122,
+      "ns": 16793843
+    },
+    {
+      "copy_ns": 0,
+      "index": 240,
+      "ns": 17595887
+    },
+    {
+      "copy_ns": 0,
+      "index": 295,
+      "ns": 16464659
+    },
+    {
+      "copy_ns": 0,
+      "index": 152,
+      "ns": 17587947
+    },
+    {
+      "copy_ns": 0,
+      "index": 2,
+      "ns": 15721767
+    },
+    {
+      "copy_ns": 0,
+      "index": 59,
+      "ns": 17066826
+    },
+    {
+      "copy_ns": 0,
+      "index": 131,
+      "ns": 17586810
+    },
+    {
+      "copy_ns": 0,
+      "index": 181,
+      "ns": 19335777
+    },
+    {
+      "copy_ns": 0,
+      "index": 123,
+      "ns": 18433323
+    },
+    {
+      "copy_ns": 0,
+      "index": 164,
+      "ns": 16421190
+    },
+    {
+      "copy_ns": 0,
+      "index": 335,
+      "ns": 16489849
+    },
+    {
+      "copy_ns": 0,
+      "index": 287,
+      "ns": 18652004
+    },
+    {
+      "copy_ns": 0,
+      "index": 168,
+      "ns": 25363562
+    },
+    {
+      "copy_ns": 0,
+      "index": 19,
+      "ns": 18067951
+    },
+    {
+      "copy_ns": 0,
+      "index": 67,
+      "ns": 20510331
+    },
+    {
+      "copy_ns": 0,
+      "index": 325,
+      "ns": 17230475
+    },
+    {
+      "copy_ns": 0,
+      "index": 100,
+      "ns": 16953404
+    },
+    {
+      "copy_ns": 0,
+      "index": 263,
+      "ns": 20311584
+    },
+    {
+      "copy_ns": 0,
+      "index": 188,
+      "ns": 16721351
+    },
+    {
+      "copy_ns": 0,
+      "index": 252,
+      "ns": 17388935
+    },
+    {
+      "copy_ns": 0,
+      "index": 119,
+      "ns": 21854064
+    },
+    {
+      "copy_ns": 0,
+      "index": 126,
+      "ns": 17054205
+    },
+    {
+      "copy_ns": 0,
+      "index": 223,
+      "ns": 17471813
+    },
+    {
+      "copy_ns": 0,
+      "index": 30,
+      "ns": 17191501
+    },
+    {
+      "copy_ns": 0,
+      "index": 180,
+      "ns": 20267696
+    },
+    {
+      "copy_ns": 0,
+      "index": 244,
+      "ns": 17948729
+    },
+    {
+      "copy_ns": 0,
+      "index": 91,
+      "ns": 17553280
+    },
+    {
+      "copy_ns": 0,
+      "index": 22,
+      "ns": 17803268
+    },
+    {
+      "copy_ns": 0,
+      "index": 324,
+      "ns": 16561644
+    },
+    {
+      "copy_ns": 0,
+      "index": 305,
+      "ns": 17521223
+    },
+    {
+      "copy_ns": 0,
+      "index": 18,
+      "ns": 23510384
+    },
+    {
+      "copy_ns": 0,
+      "index": 125,
+      "ns": 17217742
+    },
+    {
+      "copy_ns": 0,
+      "index": 66,
+      "ns": 21330038
+    },
+    {
+      "copy_ns": 0,
+      "index": 230,
+      "ns": 23921234
+    },
+    {
+      "copy_ns": 0,
+      "index": 157,
+      "ns": 21957374
+    },
+    {
+      "copy_ns": 0,
+      "index": 253,
+      "ns": 17234198
+    },
+    {
+      "copy_ns": 0,
+      "index": 140,
+      "ns": 17402761
+    },
+    {
+      "copy_ns": 0,
+      "index": 108,
+      "ns": 17089926
+    },
+    {
+      "copy_ns": 0,
+      "index": 339,
+      "ns": 17233687
+    },
+    {
+      "copy_ns": 0,
+      "index": 224,
+      "ns": 17387487
+    },
+    {
+      "copy_ns": 0,
+      "index": 173,
+      "ns": 16546442
+    },
+    {
+      "copy_ns": 0,
+      "index": 301,
+      "ns": 18407751
+    },
+    {
+      "copy_ns": 0,
+      "index": 35,
+      "ns": 21553890
+    },
+    {
+      "copy_ns": 0,
+      "index": 238,
+      "ns": 17737620
+    },
+    {
+      "copy_ns": 0,
+      "index": 99,
+      "ns": 16341140
+    },
+    {
+      "copy_ns": 0,
+      "index": 269,
+      "ns": 17184138
+    },
+    {
+      "copy_ns": 0,
+      "index": 249,
+      "ns": 21575169
+    },
+    {
+      "copy_ns": 0,
+      "index": 41,
+      "ns": 18528774
+    },
+    {
+      "copy_ns": 0,
+      "index": 187,
+      "ns": 21355961
+    },
+    {
+      "copy_ns": 0,
+      "index": 129,
+      "ns": 16559669
+    },
+    {
+      "copy_ns": 0,
+      "index": 64,
+      "ns": 27857082
+    },
+    {
+      "copy_ns": 0,
+      "index": 217,
+      "ns": 17868884
+    },
+    {
+      "copy_ns": 0,
+      "index": 144,
+      "ns": 16613571
+    },
+    {
+      "copy_ns": 0,
+      "index": 96,
+      "ns": 27705024
+    },
+    {
+      "copy_ns": 0,
+      "index": 219,
+      "ns": 18837892
+    },
+    {
+      "copy_ns": 0,
+      "index": 102,
+      "ns": 17130974
+    },
+    {
+      "copy_ns": 0,
+      "index": 133,
+      "ns": 16524376
+    },
+    {
+      "copy_ns": 0,
+      "index": 270,
+      "ns": 18704230
+    },
+    {
+      "copy_ns": 0,
+      "index": 237,
+      "ns": 16988891
+    },
+    {
+      "copy_ns": 0,
+      "index": 55,
+      "ns": 17650994
+    },
+    {
+      "copy_ns": 0,
+      "index": 288,
+      "ns": 19684983
+    },
+    {
+      "copy_ns": 0,
+      "index": 340,
+      "ns": 17654869
+    },
+    {
+      "copy_ns": 0,
+      "index": 204,
+      "ns": 17640179
+    },
+    {
+      "copy_ns": 0,
+      "index": 203,
+      "ns": 17325774
+    },
+    {
+      "copy_ns": 0,
+      "index": 120,
+      "ns": 19607163
+    },
+    {
+      "copy_ns": 0,
+      "index": 155,
+      "ns": 20341218
+    },
+    {
+      "copy_ns": 0,
+      "index": 130,
+      "ns": 19060618
+    },
+    {
+      "copy_ns": 0,
+      "index": 260,
+      "ns": 17435931
+    },
+    {
+      "copy_ns": 0,
+      "index": 29,
+      "ns": 16367502
+    },
+    {
+      "copy_ns": 0,
+      "index": 323,
+      "ns": 21851669
+    },
+    {
+      "copy_ns": 0,
+      "index": 195,
+      "ns": 16500034
+    },
+    {
+      "copy_ns": 0,
+      "index": 15,
+      "ns": 15968922
+    },
+    {
+      "copy_ns": 0,
+      "index": 50,
+      "ns": 17279448
+    },
+    {
+      "copy_ns": 0,
+      "index": 114,
+      "ns": 17990164
+    },
+    {
+      "copy_ns": 0,
+      "index": 149,
+      "ns": 21168693
+    },
+    {
+      "copy_ns": 0,
+      "index": 268,
+      "ns": 19570694
+    },
+    {
+      "copy_ns": 0,
+      "index": 341,
+      "ns": 17476285
+    },
+    {
+      "copy_ns": 0,
+      "index": 274,
+      "ns": 16569322
+    },
+    {
+      "copy_ns": 0,
+      "index": 297,
+      "ns": 20688283
+    },
+    {
+      "copy_ns": 0,
+      "index": 10,
+      "ns": 17282504
+    },
+    {
+      "copy_ns": 0,
+      "index": 167,
+      "ns": 17568538
+    },
+    {
+      "copy_ns": 0,
+      "index": 285,
+      "ns": 19491053
+    },
+    {
+      "copy_ns": 0,
+      "index": 289,
+      "ns": 18549023
+    },
+    {
+      "copy_ns": 0,
+      "index": 298,
+      "ns": 19261953
+    },
+    {
+      "copy_ns": 0,
+      "index": 227,
+      "ns": 21163538
+    },
+    {
+      "copy_ns": 0,
+      "index": 199,
+      "ns": 17582707
+    },
+    {
+      "copy_ns": 0,
+      "index": 161,
+      "ns": 18064275
+    },
+    {
+      "copy_ns": 0,
+      "index": 228,
+      "ns": 16492116
+    },
+    {
+      "copy_ns": 0,
+      "index": 302,
+      "ns": 16731569
+    },
+    {
+      "copy_ns": 0,
+      "index": 145,
+      "ns": 25557241
+    },
+    {
+      "copy_ns": 0,
+      "index": 105,
+      "ns": 22600422
+    },
+    {
+      "copy_ns": 0,
+      "index": 109,
+      "ns": 16551773
+    },
+    {
+      "copy_ns": 0,
+      "index": 137,
+      "ns": 19114828
+    },
+    {
+      "copy_ns": 0,
+      "index": 40,
+      "ns": 28049987
+    },
+    {
+      "copy_ns": 0,
+      "index": 61,
+      "ns": 17343110
+    },
+    {
+      "copy_ns": 0,
+      "index": 172,
+      "ns": 19912289
+    },
+    {
+      "copy_ns": 0,
+      "index": 232,
+      "ns": 18255979
+    },
+    {
+      "copy_ns": 0,
+      "index": 229,
+      "ns": 17424509
+    },
+    {
+      "copy_ns": 0,
+      "index": 95,
+      "ns": 21920035
+    },
+    {
+      "copy_ns": 0,
+      "index": 309,
+      "ns": 28239595
+    },
+    {
+      "copy_ns": 0,
+      "index": 334,
+      "ns": 19939371
+    },
+    {
+      "copy_ns": 0,
+      "index": 318,
+      "ns": 17051981
+    },
+    {
+      "copy_ns": 0,
+      "index": 38,
+      "ns": 16886084
+    },
+    {
+      "copy_ns": 0,
+      "index": 77,
+      "ns": 21952467
+    },
+    {
+      "copy_ns": 0,
+      "index": 16,
+      "ns": 25235829
+    },
+    {
+      "copy_ns": 0,
+      "index": 206,
+      "ns": 17752439
+    },
+    {
+      "copy_ns": 0,
+      "index": 11,
+      "ns": 23773299
+    },
+    {
+      "copy_ns": 0,
+      "index": 101,
+      "ns": 19934533
+    },
+    {
+      "copy_ns": 0,
+      "index": 110,
+      "ns": 20234737
+    },
+    {
+      "copy_ns": 0,
+      "index": 94,
+      "ns": 17753463
+    },
+    {
+      "copy_ns": 0,
+      "index": 134,
+      "ns": 20292804
+    },
+    {
+      "copy_ns": 0,
+      "index": 166,
+      "ns": 17381483
+    },
+    {
+      "copy_ns": 0,
+      "index": 150,
+      "ns": 16643994
+    },
+    {
+      "copy_ns": 0,
+      "index": 332,
+      "ns": 20816318
+    },
+    {
+      "copy_ns": 0,
+      "index": 248,
+      "ns": 17024151
+    },
+    {
+      "copy_ns": 0,
+      "index": 147,
+      "ns": 17075382
+    },
+    {
+      "copy_ns": 0,
+      "index": 310,
+      "ns": 28294742
+    },
+    {
+      "copy_ns": 0,
+      "index": 1,
+      "ns": 29293726
+    },
+    {
+      "copy_ns": 0,
+      "index": 258,
+      "ns": 18278692
+    },
+    {
+      "copy_ns": 0,
+      "index": 235,
+      "ns": 16551384
+    },
+    {
+      "copy_ns": 0,
+      "index": 176,
+      "ns": 18514096
+    },
+    {
+      "copy_ns": 0,
+      "index": 182,
+      "ns": 26804695
+    },
+    {
+      "copy_ns": 0,
+      "index": 56,
+      "ns": 17060272
+    },
+    {
+      "copy_ns": 0,
+      "index": 308,
+      "ns": 16961590
+    },
+    {
+      "copy_ns": 0,
+      "index": 28,
+      "ns": 16813597
+    },
+    {
+      "copy_ns": 0,
+      "index": 291,
+      "ns": 19972848
+    },
+    {
+      "copy_ns": 0,
+      "index": 93,
+      "ns": 15560156
+    },
+    {
+      "copy_ns": 0,
+      "index": 37,
+      "ns": 16666316
+    },
+    {
+      "copy_ns": 0,
+      "index": 9,
+      "ns": 17675344
+    },
+    {
+      "copy_ns": 0,
+      "index": 250,
+      "ns": 15914746
+    },
+    {
+      "copy_ns": 0,
+      "index": 290,
+      "ns": 20802518
+    },
+    {
+      "copy_ns": 0,
+      "index": 205,
+      "ns": 28281548
+    },
+    {
+      "copy_ns": 0,
+      "index": 286,
+      "ns": 18185163
+    },
+    {
+      "copy_ns": 0,
+      "index": 242,
+      "ns": 18287288
+    },
+    {
+      "copy_ns": 0,
+      "index": 17,
+      "ns": 22514987
+    },
+    {
+      "copy_ns": 0,
+      "index": 209,
+      "ns": 16537969
+    },
+    {
+      "copy_ns": 0,
+      "index": 169,
+      "ns": 18032935
+    },
+    {
+      "copy_ns": 0,
+      "index": 138,
+      "ns": 26882269
+    },
+    {
+      "copy_ns": 0,
+      "index": 193,
+      "ns": 23725849
+    },
+    {
+      "copy_ns": 0,
+      "index": 60,
+      "ns": 19083667
+    },
+    {
+      "copy_ns": 0,
+      "index": 156,
+      "ns": 20767295
+    },
+    {
+      "copy_ns": 0,
+      "index": 284,
+      "ns": 18403908
+    },
+    {
+      "copy_ns": 0,
+      "index": 254,
+      "ns": 17715596
+    },
+    {
+      "copy_ns": 0,
+      "index": 183,
+      "ns": 17331543
+    },
+    {
+      "copy_ns": 0,
+      "index": 34,
+      "ns": 16858704
+    },
+    {
+      "copy_ns": 0,
+      "index": 85,
+      "ns": 17329794
+    },
+    {
+      "copy_ns": 0,
+      "index": 92,
+      "ns": 17484548
+    },
+    {
+      "copy_ns": 0,
+      "index": 14,
+      "ns": 16195017
+    },
+    {
+      "copy_ns": 0,
+      "index": 276,
+      "ns": 26862920
+    },
+    {
+      "copy_ns": 0,
+      "index": 200,
+      "ns": 16663578
+    },
+    {
+      "copy_ns": 0,
+      "index": 86,
+      "ns": 27655722
+    },
+    {
+      "copy_ns": 0,
+      "index": 121,
+      "ns": 47947141
+    },
+    {
+      "copy_ns": 0,
+      "index": 251,
+      "ns": 18986357
+    },
+    {
+      "copy_ns": 0,
+      "index": 262,
+      "ns": 18828793
+    },
+    {
+      "copy_ns": 0,
+      "index": 112,
+      "ns": 19408637
+    },
+    {
+      "copy_ns": 0,
+      "index": 148,
+      "ns": 16920332
+    },
+    {
+      "copy_ns": 0,
+      "index": 210,
+      "ns": 17040866
+    },
+    {
+      "copy_ns": 0,
+      "index": 89,
+      "ns": 17029876
+    },
+    {
+      "copy_ns": 0,
+      "index": 191,
+      "ns": 25186986
+    },
+    {
+      "copy_ns": 0,
+      "index": 320,
+      "ns": 24124785
+    },
+    {
+      "copy_ns": 0,
+      "index": 255,
+      "ns": 16695691
+    },
+    {
+      "copy_ns": 0,
+      "index": 220,
+      "ns": 17600676
+    },
+    {
+      "copy_ns": 0,
+      "index": 170,
+      "ns": 15530862
+    },
+    {
+      "copy_ns": 0,
+      "index": 328,
+      "ns": 16983876
+    },
+    {
+      "copy_ns": 0,
+      "index": 32,
+      "ns": 16691509
+    },
+    {
+      "copy_ns": 0,
+      "index": 13,
+      "ns": 17374676
+    },
+    {
+      "copy_ns": 0,
+      "index": 259,
+      "ns": 23886441
+    },
+    {
+      "copy_ns": 0,
+      "index": 45,
+      "ns": 17746534
+    },
+    {
+      "copy_ns": 0,
+      "index": 189,
+      "ns": 16604825
+    },
+    {
+      "copy_ns": 0,
+      "index": 8,
+      "ns": 16868768
+    },
+    {
+      "copy_ns": 0,
+      "index": 36,
+      "ns": 17645618
+    },
+    {
+      "copy_ns": 0,
+      "index": 327,
+      "ns": 21122300
+    },
+    {
+      "copy_ns": 0,
+      "index": 75,
+      "ns": 16872746
+    },
+    {
+      "copy_ns": 0,
+      "index": 257,
+      "ns": 17940906
+    },
+    {
+      "copy_ns": 0,
+      "index": 303,
+      "ns": 16748837
+    },
+    {
+      "copy_ns": 0,
+      "index": 293,
+      "ns": 15803519
+    },
+    {
+      "copy_ns": 0,
+      "index": 316,
+      "ns": 18367750
+    },
+    {
+      "copy_ns": 0,
+      "index": 142,
+      "ns": 17328185
+    },
+    {
+      "copy_ns": 0,
+      "index": 69,
+      "ns": 18755386
+    },
+    {
+      "copy_ns": 0,
+      "index": 342,
+      "ns": 16459806
+    },
+    {
+      "copy_ns": 0,
+      "index": 218,
+      "ns": 21263583
+    },
+    {
+      "copy_ns": 0,
+      "index": 43,
+      "ns": 20258226
+    },
+    {
+      "copy_ns": 0,
+      "index": 294,
+      "ns": 18614970
+    },
+    {
+      "copy_ns": 0,
+      "index": 330,
+      "ns": 19099977
+    },
+    {
+      "copy_ns": 0,
+      "index": 216,
+      "ns": 18151021
+    },
+    {
+      "copy_ns": 0,
+      "index": 299,
+      "ns": 20536536
+    },
+    {
+      "copy_ns": 0,
+      "index": 197,
+      "ns": 16352073
+    },
+    {
+      "copy_ns": 0,
+      "index": 160,
+      "ns": 16285318
+    },
+    {
+      "copy_ns": 0,
+      "index": 265,
+      "ns": 16798433
+    },
+    {
+      "copy_ns": 0,
+      "index": 278,
+      "ns": 17258803
+    },
+    {
+      "copy_ns": 0,
+      "index": 4,
+      "ns": 16773572
+    },
+    {
+      "copy_ns": 0,
+      "index": 247,
+      "ns": 17435621
+    },
+    {
+      "copy_ns": 0,
+      "index": 184,
+      "ns": 16564542
+    },
+    {
+      "copy_ns": 0,
+      "index": 24,
+      "ns": 15928728
+    },
+    {
+      "copy_ns": 0,
+      "index": 103,
+      "ns": 17184954
+    },
+    {
+      "copy_ns": 0,
+      "index": 222,
+      "ns": 24108419
+    },
+    {
+      "copy_ns": 0,
+      "index": 116,
+      "ns": 17040329
+    },
+    {
+      "copy_ns": 0,
+      "index": 338,
+      "ns": 19438249
+    },
+    {
+      "copy_ns": 0,
+      "index": 88,
+      "ns": 16353096
+    },
+    {
+      "copy_ns": 0,
+      "index": 128,
+      "ns": 16931554
+    },
+    {
+      "copy_ns": 0,
+      "index": 277,
+      "ns": 17892827
+    },
+    {
+      "copy_ns": 0,
+      "index": 62,
+      "ns": 19295933
+    },
+    {
+      "copy_ns": 0,
+      "index": 272,
+      "ns": 16865542
+    },
+    {
+      "copy_ns": 0,
+      "index": 296,
+      "ns": 17628223
+    },
+    {
+      "copy_ns": 0,
+      "index": 329,
+      "ns": 26083220
+    },
+    {
+      "copy_ns": 0,
+      "index": 213,
+      "ns": 28333411
+    },
+    {
+      "copy_ns": 0,
+      "index": 153,
+      "ns": 20503815
+    },
+    {
+      "copy_ns": 0,
+      "index": 304,
+      "ns": 22282304
+    },
+    {
+      "copy_ns": 0,
+      "index": 266,
+      "ns": 15647890
+    }
+  ],
+  "scores": [],
+  "setup_ns": 166629473,
+  "stats": {
+    "end": {
+      "binary": "c495f09255ad9fe0465f3b6265888d4b36a2d84cf7d1fe3e7066642569c0d594",
+      "dw": 0,
+      "dx": 0,
+      "forward": 14878,
+      "hits": 0,
+      "live_bytes": 0,
+      "pack_bytes": 0,
+      "packs": 0,
+      "plans": 0,
+      "reuses": 0,
+      "version": "Intel(R) oneAPI Math Kernel Library Version 2026.3-Product Build 20261215 for Intel(R) 64 architecture applications"
+    },
+    "first": {
+      "binary": "c495f09255ad9fe0465f3b6265888d4b36a2d84cf7d1fe3e7066642569c0d594",
+      "dw": 0,
+      "dx": 0,
+      "forward": 43,
+      "hits": 0,
+      "live_bytes": 0,
+      "pack_bytes": 0,
+      "packs": 0,
+      "plans": 0,
+      "reuses": 0,
+      "version": "Intel(R) oneAPI Math Kernel Library Version 2026.3-Product Build 20261215 for Intel(R) 64 architecture applications"
+    }
+  },
+  "version": {}
+}

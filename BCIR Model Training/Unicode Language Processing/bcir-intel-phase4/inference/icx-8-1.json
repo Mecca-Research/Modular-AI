@@ -1,0 +1,261 @@
+{
+  "arm": "icx",
+  "batch": 8,
+  "bind_ns": 32151194,
+  "cgroup": {
+    "burst_usec": 0,
+    "nice_usec": 0,
+    "nr_bursts": 0,
+    "nr_periods": 53,
+    "nr_throttled": 2,
+    "system_usec": 413706,
+    "throttled_usec": 58296,
+    "usage_usec": 9889903,
+    "user_usec": 9476197
+  },
+  "checkpoint": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "first_copy_ns": 0,
+  "first_ns": 112983568,
+  "identity": "8513eeed69c6b6b7c647f26e129a8d3eb9c92da67792492fffe18a7ebf1bbc3e",
+  "masks": [
+    [
+      0
+    ],
+    [
+      2
+    ]
+  ],
+  "rep": 1,
+  "rows": [
+    {
+      "copy_ns": 0,
+      "index": 248,
+      "ns": 108767910
+    },
+    {
+      "copy_ns": 0,
+      "index": 256,
+      "ns": 108835990
+    },
+    {
+      "copy_ns": 0,
+      "index": 24,
+      "ns": 108510836
+    },
+    {
+      "copy_ns": 0,
+      "index": 232,
+      "ns": 108695921
+    },
+    {
+      "copy_ns": 0,
+      "index": 40,
+      "ns": 109772111
+    },
+    {
+      "copy_ns": 0,
+      "index": 200,
+      "ns": 111255243
+    },
+    {
+      "copy_ns": 0,
+      "index": 288,
+      "ns": 110582913
+    },
+    {
+      "copy_ns": 0,
+      "index": 192,
+      "ns": 110407933
+    },
+    {
+      "copy_ns": 0,
+      "index": 64,
+      "ns": 110632350
+    },
+    {
+      "copy_ns": 0,
+      "index": 72,
+      "ns": 136085568
+    },
+    {
+      "copy_ns": 0,
+      "index": 240,
+      "ns": 166101465
+    },
+    {
+      "copy_ns": 0,
+      "index": 224,
+      "ns": 117577457
+    },
+    {
+      "copy_ns": 0,
+      "index": 312,
+      "ns": 120921834
+    },
+    {
+      "copy_ns": 0,
+      "index": 176,
+      "ns": 117468168
+    },
+    {
+      "copy_ns": 0,
+      "index": 168,
+      "ns": 113964364
+    },
+    {
+      "copy_ns": 0,
+      "index": 32,
+      "ns": 122405782
+    },
+    {
+      "copy_ns": 0,
+      "index": 160,
+      "ns": 145422741
+    },
+    {
+      "copy_ns": 0,
+      "index": 16,
+      "ns": 107637494
+    },
+    {
+      "copy_ns": 0,
+      "index": 320,
+      "ns": 110877317
+    },
+    {
+      "copy_ns": 0,
+      "index": 104,
+      "ns": 114910114
+    },
+    {
+      "copy_ns": 0,
+      "index": 144,
+      "ns": 140920413
+    },
+    {
+      "copy_ns": 0,
+      "index": 96,
+      "ns": 119781664
+    },
+    {
+      "copy_ns": 0,
+      "index": 80,
+      "ns": 113014578
+    },
+    {
+      "copy_ns": 0,
+      "index": 280,
+      "ns": 118976188
+    },
+    {
+      "copy_ns": 0,
+      "index": 136,
+      "ns": 110975221
+    },
+    {
+      "copy_ns": 0,
+      "index": 0,
+      "ns": 134023810
+    },
+    {
+      "copy_ns": 0,
+      "index": 120,
+      "ns": 114066348
+    },
+    {
+      "copy_ns": 0,
+      "index": 336,
+      "ns": 119367806
+    },
+    {
+      "copy_ns": 0,
+      "index": 8,
+      "ns": 112531808
+    },
+    {
+      "copy_ns": 0,
+      "index": 48,
+      "ns": 108074555
+    },
+    {
+      "copy_ns": 0,
+      "index": 184,
+      "ns": 115944761
+    },
+    {
+      "copy_ns": 0,
+      "index": 216,
+      "ns": 112001614
+    },
+    {
+      "copy_ns": 0,
+      "index": 112,
+      "ns": 139995348
+    },
+    {
+      "copy_ns": 0,
+      "index": 88,
+      "ns": 116980343
+    },
+    {
+      "copy_ns": 0,
+      "index": 128,
+      "ns": 110410144
+    },
+    {
+      "copy_ns": 0,
+      "index": 328,
+      "ns": 118530168
+    },
+    {
+      "copy_ns": 0,
+      "index": 56,
+      "ns": 112967751
+    },
+    {
+      "copy_ns": 0,
+      "index": 272,
+      "ns": 110416560
+    },
+    {
+      "copy_ns": 0,
+      "index": 296,
+      "ns": 113738178
+    },
+    {
+      "copy_ns": 0,
+      "index": 208,
+      "ns": 111314513
+    },
+    {
+      "copy_ns": 0,
+      "index": 152,
+      "ns": 119013788
+    },
+    {
+      "copy_ns": 0,
+      "index": 304,
+      "ns": 109918707
+    },
+    {
+      "copy_ns": 0,
+      "index": 264,
+      "ns": 110816040
+    }
+  ],
+  "scores": [],
+  "setup_ns": 238071163,
+  "stats": {},
+  "version": {
+    "binary": "33a5354787ff4f31bded17260cf2ae80d483ed97e589985d69fb00580c876e63",
+    "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+    "route": {
+      "dw": 3,
+      "dx": 3,
+      "residual": 3,
+      "vocabulary": 3,
+      "vocabulary_dw": 3,
+      "vocabulary_dx": 3
+    }
+  }
+}

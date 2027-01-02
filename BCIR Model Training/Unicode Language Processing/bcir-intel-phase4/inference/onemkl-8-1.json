@@ -1,0 +1,283 @@
+{
+  "arm": "onemkl",
+  "batch": 8,
+  "bind_ns": 1445695,
+  "cgroup": {
+    "burst_usec": 0,
+    "nice_usec": 0,
+    "nr_bursts": 0,
+    "nr_periods": 48,
+    "nr_throttled": 0,
+    "system_usec": 523323,
+    "throttled_usec": 0,
+    "usage_usec": 9098437,
+    "user_usec": 8575114
+  },
+  "checkpoint": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "first_copy_ns": 0,
+  "first_ns": 133716019,
+  "identity": "8513eeed69c6b6b7c647f26e129a8d3eb9c92da67792492fffe18a7ebf1bbc3e",
+  "masks": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "rep": 1,
+  "rows": [
+    {
+      "copy_ns": 0,
+      "index": 248,
+      "ns": 109638643
+    },
+    {
+      "copy_ns": 0,
+      "index": 256,
+      "ns": 106362786
+    },
+    {
+      "copy_ns": 0,
+      "index": 24,
+      "ns": 107313810
+    },
+    {
+      "copy_ns": 0,
+      "index": 232,
+      "ns": 107353571
+    },
+    {
+      "copy_ns": 0,
+      "index": 40,
+      "ns": 105972857
+    },
+    {
+      "copy_ns": 0,
+      "index": 200,
+      "ns": 106763036
+    },
+    {
+      "copy_ns": 0,
+      "index": 288,
+      "ns": 107899804
+    },
+    {
+      "copy_ns": 0,
+      "index": 192,
+      "ns": 116932525
+    },
+    {
+      "copy_ns": 0,
+      "index": 64,
+      "ns": 107071173
+    },
+    {
+      "copy_ns": 0,
+      "index": 72,
+      "ns": 109016216
+    },
+    {
+      "copy_ns": 0,
+      "index": 240,
+      "ns": 117306431
+    },
+    {
+      "copy_ns": 0,
+      "index": 224,
+      "ns": 112724785
+    },
+    {
+      "copy_ns": 0,
+      "index": 312,
+      "ns": 115936815
+    },
+    {
+      "copy_ns": 0,
+      "index": 176,
+      "ns": 116638163
+    },
+    {
+      "copy_ns": 0,
+      "index": 168,
+      "ns": 113012854
+    },
+    {
+      "copy_ns": 0,
+      "index": 32,
+      "ns": 120430335
+    },
+    {
+      "copy_ns": 0,
+      "index": 160,
+      "ns": 107361336
+    },
+    {
+      "copy_ns": 0,
+      "index": 16,
+      "ns": 108086062
+    },
+    {
+      "copy_ns": 0,
+      "index": 320,
+      "ns": 107688719
+    },
+    {
+      "copy_ns": 0,
+      "index": 104,
+      "ns": 108547047
+    },
+    {
+      "copy_ns": 0,
+      "index": 144,
+      "ns": 109456144
+    },
+    {
+      "copy_ns": 0,
+      "index": 96,
+      "ns": 105201056
+    },
+    {
+      "copy_ns": 0,
+      "index": 80,
+      "ns": 107625958
+    },
+    {
+      "copy_ns": 0,
+      "index": 280,
+      "ns": 105620145
+    },
+    {
+      "copy_ns": 0,
+      "index": 136,
+      "ns": 110921447
+    },
+    {
+      "copy_ns": 0,
+      "index": 0,
+      "ns": 105277867
+    },
+    {
+      "copy_ns": 0,
+      "index": 120,
+      "ns": 108864619
+    },
+    {
+      "copy_ns": 0,
+      "index": 336,
+      "ns": 107719689
+    },
+    {
+      "copy_ns": 0,
+      "index": 8,
+      "ns": 113756822
+    },
+    {
+      "copy_ns": 0,
+      "index": 48,
+      "ns": 112128126
+    },
+    {
+      "copy_ns": 0,
+      "index": 184,
+      "ns": 106993689
+    },
+    {
+      "copy_ns": 0,
+      "index": 216,
+      "ns": 109175280
+    },
+    {
+      "copy_ns": 0,
+      "index": 112,
+      "ns": 108163847
+    },
+    {
+      "copy_ns": 0,
+      "index": 88,
+      "ns": 108929938
+    },
+    {
+      "copy_ns": 0,
+      "index": 128,
+      "ns": 106890846
+    },
+    {
+      "copy_ns": 0,
+      "index": 328,
+      "ns": 110630679
+    },
+    {
+      "copy_ns": 0,
+      "index": 56,
+      "ns": 107547947
+    },
+    {
+      "copy_ns": 0,
+      "index": 272,
+      "ns": 103850015
+    },
+    {
+      "copy_ns": 0,
+      "index": 296,
+      "ns": 106124127
+    },
+    {
+      "copy_ns": 0,
+      "index": 208,
+      "ns": 104627733
+    },
+    {
+      "copy_ns": 0,
+      "index": 152,
+      "ns": 106572219
+    },
+    {
+      "copy_ns": 0,
+      "index": 304,
+      "ns": 108485656
+    },
+    {
+      "copy_ns": 0,
+      "index": 264,
+      "ns": 110845590
+    }
+  ],
+  "scores": [],
+  "setup_ns": 225128505,
+  "stats": {
+    "end": {
+      "binary": "87afe40cd1f18638cad8c3a151f0d1f5181500c94d21c4d6a193ba7584169d67",
+      "dw": 0,
+      "dx": 0,
+      "forward": 1935,
+      "hits": 1892,
+      "live_bytes": 375101056,
+      "pack_bytes": 375101056,
+      "packs": 43,
+      "plans": 43,
+      "reuses": 1892,
+      "version": "Intel(R) oneAPI Math Kernel Library Version 2026.3-Product Build 20261215 for Intel(R) 64 architecture applications"
+    },
+    "first": {
+      "binary": "87afe40cd1f18638cad8c3a151f0d1f5181500c94d21c4d6a193ba7584169d67",
+      "dw": 0,
+      "dx": 0,
+      "forward": 43,
+      "hits": 0,
+      "live_bytes": 375101056,
+      "pack_bytes": 375101056,
+      "packs": 43,
+      "plans": 43,
+      "reuses": 0,
+      "version": "Intel(R) oneAPI Math Kernel Library Version 2026.3-Product Build 20261215 for Intel(R) 64 architecture applications"
+    }
+  },
+  "version": {}
+}

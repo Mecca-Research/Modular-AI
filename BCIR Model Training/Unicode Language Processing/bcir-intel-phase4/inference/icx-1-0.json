@@ -1,0 +1,5895 @@
+{
+  "arm": "icx",
+  "batch": 1,
+  "bind_ns": 98026721,
+  "cgroup": {
+    "burst_usec": 0,
+    "nice_usec": 0,
+    "nr_bursts": 0,
+    "nr_periods": 66,
+    "nr_throttled": 0,
+    "system_usec": 226637,
+    "throttled_usec": 0,
+    "usage_usec": 10990703,
+    "user_usec": 10764067
+  },
+  "checkpoint": "bd3e98ef42238b1e5f6e62bdd84d16eadf1dd774e19a2861229e91b0d2a751d9",
+  "first_copy_ns": 0,
+  "first_ns": 18795343,
+  "identity": "8513eeed69c6b6b7c647f26e129a8d3eb9c92da67792492fffe18a7ebf1bbc3e",
+  "masks": [
+    [
+      0
+    ],
+    [
+      2
+    ]
+  ],
+  "rep": 0,
+  "rows": [
+    {
+      "copy_ns": 0,
+      "index": 331,
+      "ns": 13114704
+    },
+    {
+      "copy_ns": 0,
+      "index": 1,
+      "ns": 13785518
+    },
+    {
+      "copy_ns": 0,
+      "index": 20,
+      "ns": 13724407
+    },
+    {
+      "copy_ns": 0,
+      "index": 187,
+      "ns": 12326643
+    },
+    {
+      "copy_ns": 0,
+      "index": 54,
+      "ns": 12175024
+    },
+    {
+      "copy_ns": 0,
+      "index": 245,
+      "ns": 11362230
+    },
+    {
+      "copy_ns": 0,
+      "index": 88,
+      "ns": 13008331
+    },
+    {
+      "copy_ns": 0,
+      "index": 34,
+      "ns": 14616616
+    },
+    {
+      "copy_ns": 0,
+      "index": 128,
+      "ns": 13696038
+    },
+    {
+      "copy_ns": 0,
+      "index": 273,
+      "ns": 13472189
+    },
+    {
+      "copy_ns": 0,
+      "index": 321,
+      "ns": 12042616
+    },
+    {
+      "copy_ns": 0,
+      "index": 210,
+      "ns": 12495527
+    },
+    {
+      "copy_ns": 0,
+      "index": 246,
+      "ns": 13750242
+    },
+    {
+      "copy_ns": 0,
+      "index": 17,
+      "ns": 12864787
+    },
+    {
+      "copy_ns": 0,
+      "index": 320,
+      "ns": 12982193
+    },
+    {
+      "copy_ns": 0,
+      "index": 49,
+      "ns": 13586930
+    },
+    {
+      "copy_ns": 0,
+      "index": 171,
+      "ns": 11933329
+    },
+    {
+      "copy_ns": 0,
+      "index": 14,
+      "ns": 13011368
+    },
+    {
+      "copy_ns": 0,
+      "index": 80,
+      "ns": 15607891
+    },
+    {
+      "copy_ns": 0,
+      "index": 125,
+      "ns": 13469400
+    },
+    {
+      "copy_ns": 0,
+      "index": 232,
+      "ns": 13218204
+    },
+    {
+      "copy_ns": 0,
+      "index": 213,
+      "ns": 13176557
+    },
+    {
+      "copy_ns": 0,
+      "index": 59,
+      "ns": 12437965
+    },
+    {
+      "copy_ns": 0,
+      "index": 169,
+      "ns": 15742238
+    },
+    {
+      "copy_ns": 0,
+      "index": 223,
+      "ns": 14018519
+    },
+    {
+      "copy_ns": 0,
+      "index": 262,
+      "ns": 14746723
+    },
+    {
+      "copy_ns": 0,
+      "index": 292,
+      "ns": 11528377
+    },
+    {
+      "copy_ns": 0,
+      "index": 177,
+      "ns": 12310325
+    },
+    {
+      "copy_ns": 0,
+      "index": 205,
+      "ns": 13913808
+    },
+    {
+      "copy_ns": 0,
+      "index": 182,
+      "ns": 12439180
+    },
+    {
+      "copy_ns": 0,
+      "index": 118,
+      "ns": 12897684
+    },
+    {
+      "copy_ns": 0,
+      "index": 56,
+      "ns": 12612952
+    },
+    {
+      "copy_ns": 0,
+      "index": 69,
+      "ns": 11919047
+    },
+    {
+      "copy_ns": 0,
+      "index": 18,
+      "ns": 12232167
+    },
+    {
+      "copy_ns": 0,
+      "index": 256,
+      "ns": 12596721
+    },
+    {
+      "copy_ns": 0,
+      "index": 306,
+      "ns": 12880404
+    },
+    {
+      "copy_ns": 0,
+      "index": 138,
+      "ns": 12262869
+    },
+    {
+      "copy_ns": 0,
+      "index": 67,
+      "ns": 11879290
+    },
+    {
+      "copy_ns": 0,
+      "index": 93,
+      "ns": 13038973
+    },
+    {
+      "copy_ns": 0,
+      "index": 58,
+      "ns": 14414330
+    },
+    {
+      "copy_ns": 0,
+      "index": 142,
+      "ns": 13149658
+    },
+    {
+      "copy_ns": 0,
+      "index": 269,
+      "ns": 13602191
+    },
+    {
+      "copy_ns": 0,
+      "index": 5,
+      "ns": 12562331
+    },
+    {
+      "copy_ns": 0,
+      "index": 120,
+      "ns": 13244246
+    },
+    {
+      "copy_ns": 0,
+      "index": 50,
+      "ns": 13349239
+    },
+    {
+      "copy_ns": 0,
+      "index": 183,
+      "ns": 12200029
+    },
+    {
+      "copy_ns": 0,
+      "index": 150,
+      "ns": 12002846
+    },
+    {
+      "copy_ns": 0,
+      "index": 178,
+      "ns": 12359506
+    },
+    {
+      "copy_ns": 0,
+      "index": 32,
+      "ns": 12843693
+    },
+    {
+      "copy_ns": 0,
+      "index": 158,
+      "ns": 13553443
+    },
+    {
+      "copy_ns": 0,
+      "index": 307,
+      "ns": 12649338
+    },
+    {
+      "copy_ns": 0,
+      "index": 15,
+      "ns": 13654246
+    },
+    {
+      "copy_ns": 0,
+      "index": 133,
+      "ns": 14021968
+    },
+    {
+      "copy_ns": 0,
+      "index": 188,
+      "ns": 23981939
+    },
+    {
+      "copy_ns": 0,
+      "index": 170,
+      "ns": 13220007
+    },
+    {
+      "copy_ns": 0,
+      "index": 83,
+      "ns": 11902769
+    },
+    {
+      "copy_ns": 0,
+      "index": 215,
+      "ns": 13373544
+    },
+    {
+      "copy_ns": 0,
+      "index": 265,
+      "ns": 13301257
+    },
+    {
+      "copy_ns": 0,
+      "index": 84,
+      "ns": 12271493
+    },
+    {
+      "copy_ns": 0,
+      "index": 209,
+      "ns": 11914988
+    },
+    {
+      "copy_ns": 0,
+      "index": 152,
+      "ns": 13000801
+    },
+    {
+      "copy_ns": 0,
+      "index": 108,
+      "ns": 13385630
+    },
+    {
+      "copy_ns": 0,
+      "index": 36,
+      "ns": 13318069
+    },
+    {
+      "copy_ns": 0,
+      "index": 38,
+      "ns": 11820910
+    },
+    {
+      "copy_ns": 0,
+      "index": 241,
+      "ns": 13583881
+    },
+    {
+      "copy_ns": 0,
+      "index": 313,
+      "ns": 13043798
+    },
+    {
+      "copy_ns": 0,
+      "index": 167,
+      "ns": 12195395
+    },
+    {
+      "copy_ns": 0,
+      "index": 39,
+      "ns": 13336709
+    },
+    {
+      "copy_ns": 0,
+      "index": 6,
+      "ns": 13832167
+    },
+    {
+      "copy_ns": 0,
+      "index": 9,
+      "ns": 12551139
+    },
+    {
+      "copy_ns": 0,
+      "index": 302,
+      "ns": 12926991
+    },
+    {
+      "copy_ns": 0,
+      "index": 196,
+      "ns": 12590682
+    },
+    {
+      "copy_ns": 0,
+      "index": 121,
+      "ns": 12644839
+    },
+    {
+      "copy_ns": 0,
+      "index": 322,
+      "ns": 12850573
+    },
+    {
+      "copy_ns": 0,
+      "index": 104,
+      "ns": 16097227
+    },
+    {
+      "copy_ns": 0,
+      "index": 68,
+      "ns": 14155422
+    },
+    {
+      "copy_ns": 0,
+      "index": 112,
+      "ns": 12333700
+    },
+    {
+      "copy_ns": 0,
+      "index": 340,
+      "ns": 12217920
+    },
+    {
+      "copy_ns": 0,
+      "index": 31,
+      "ns": 14396920
+    },
+    {
+      "copy_ns": 0,
+      "index": 282,
+      "ns": 13864095
+    },
+    {
+      "copy_ns": 0,
+      "index": 224,
+      "ns": 12566654
+    },
+    {
+      "copy_ns": 0,
+      "index": 268,
+      "ns": 12681223
+    },
+    {
+      "copy_ns": 0,
+      "index": 11,
+      "ns": 14347927
+    },
+    {
+      "copy_ns": 0,
+      "index": 184,
+      "ns": 11629877
+    },
+    {
+      "copy_ns": 0,
+      "index": 65,
+      "ns": 13665979
+    },
+    {
+      "copy_ns": 0,
+      "index": 53,
+      "ns": 13720325
+    },
+    {
+      "copy_ns": 0,
+      "index": 99,
+      "ns": 12588826
+    },
+    {
+      "copy_ns": 0,
+      "index": 162,
+      "ns": 11856417
+    },
+    {
+      "copy_ns": 0,
+      "index": 250,
+      "ns": 11875140
+    },
+    {
+      "copy_ns": 0,
+      "index": 102,
+      "ns": 15095822
+    },
+    {
+      "copy_ns": 0,
+      "index": 261,
+      "ns": 13461864
+    },
+    {
+      "copy_ns": 0,
+      "index": 179,
+      "ns": 13757779
+    },
+    {
+      "copy_ns": 0,
+      "index": 329,
+      "ns": 13191072
+    },
+    {
+      "copy_ns": 0,
+      "index": 110,
+      "ns": 18119852
+    },
+    {
+      "copy_ns": 0,
+      "index": 55,
+      "ns": 14575106
+    },
+    {
+      "copy_ns": 0,
+      "index": 260,
+      "ns": 13374243
+    },
+    {
+      "copy_ns": 0,
+      "index": 40,
+      "ns": 13725635
+    },
+    {
+      "copy_ns": 0,
+      "index": 333,
+      "ns": 12509903
+    },
+    {
+      "copy_ns": 0,
+      "index": 248,
+      "ns": 12167658
+    },
+    {
+      "copy_ns": 0,
+      "index": 10,
+      "ns": 13052162
+    },
+    {
+      "copy_ns": 0,
+      "index": 239,
+      "ns": 12983020
+    },
+    {
+      "copy_ns": 0,
+      "index": 111,
+      "ns": 15706893
+    },
+    {
+      "copy_ns": 0,
+      "index": 275,
+      "ns": 13625657
+    },
+    {
+      "copy_ns": 0,
+      "index": 323,
+      "ns": 12570077
+    },
+    {
+      "copy_ns": 0,
+      "index": 231,
+      "ns": 13407362
+    },
+    {
+      "copy_ns": 0,
+      "index": 278,
+      "ns": 14012342
+    },
+    {
+      "copy_ns": 0,
+      "index": 75,
+      "ns": 13629747
+    },
+    {
+      "copy_ns": 0,
+      "index": 228,
+      "ns": 12218929
+    },
+    {
+      "copy_ns": 0,
+      "index": 175,
+      "ns": 13239503
+    },
+    {
+      "copy_ns": 0,
+      "index": 216,
+      "ns": 12191753
+    },
+    {
+      "copy_ns": 0,
+      "index": 30,
+      "ns": 12389650
+    },
+    {
+      "copy_ns": 0,
+      "index": 285,
+      "ns": 12575352
+    },
+    {
+      "copy_ns": 0,
+      "index": 154,
+      "ns": 13850516
+    },
+    {
+      "copy_ns": 0,
+      "index": 308,
+      "ns": 13152963
+    },
+    {
+      "copy_ns": 0,
+      "index": 103,
+      "ns": 13033501
+    },
+    {
+      "copy_ns": 0,
+      "index": 77,
+      "ns": 12789160
+    },
+    {
+      "copy_ns": 0,
+      "index": 295,
+      "ns": 14125314
+    },
+    {
+      "copy_ns": 0,
+      "index": 244,
+      "ns": 13566222
+    },
+    {
+      "copy_ns": 0,
+      "index": 8,
+      "ns": 13477583
+    },
+    {
+      "copy_ns": 0,
+      "index": 190,
+      "ns": 12767991
+    },
+    {
+      "copy_ns": 0,
+      "index": 91,
+      "ns": 12171535
+    },
+    {
+      "copy_ns": 0,
+      "index": 311,
+      "ns": 12907462
+    },
+    {
+      "copy_ns": 0,
+      "index": 218,
+      "ns": 13328941
+    },
+    {
+      "copy_ns": 0,
+      "index": 127,
+      "ns": 14224411
+    },
+    {
+      "copy_ns": 0,
+      "index": 274,
+      "ns": 12408336
+    },
+    {
+      "copy_ns": 0,
+      "index": 281,
+      "ns": 13633411
+    },
+    {
+      "copy_ns": 0,
+      "index": 293,
+      "ns": 12477107
+    },
+    {
+      "copy_ns": 0,
+      "index": 140,
+      "ns": 14177349
+    },
+    {
+      "copy_ns": 0,
+      "index": 315,
+      "ns": 13807324
+    },
+    {
+      "copy_ns": 0,
+      "index": 47,
+      "ns": 12242976
+    },
+    {
+      "copy_ns": 0,
+      "index": 291,
+      "ns": 13072011
+    },
+    {
+      "copy_ns": 0,
+      "index": 149,
+      "ns": 13463388
+    },
+    {
+      "copy_ns": 0,
+      "index": 266,
+      "ns": 11974198
+    },
+    {
+      "copy_ns": 0,
+      "index": 100,
+      "ns": 12961998
+    },
+    {
+      "copy_ns": 0,
+      "index": 270,
+      "ns": 13489522
+    },
+    {
+      "copy_ns": 0,
+      "index": 326,
+      "ns": 12555026
+    },
+    {
+      "copy_ns": 0,
+      "index": 225,
+      "ns": 12499412
+    },
+    {
+      "copy_ns": 0,
+      "index": 286,
+      "ns": 12490548
+    },
+    {
+      "copy_ns": 0,
+      "index": 90,
+      "ns": 13605616
+    },
+    {
+      "copy_ns": 0,
+      "index": 181,
+      "ns": 12573413
+    },
+    {
+      "copy_ns": 0,
+      "index": 101,
+      "ns": 12281985
+    },
+    {
+      "copy_ns": 0,
+      "index": 259,
+      "ns": 12404605
+    },
+    {
+      "copy_ns": 0,
+      "index": 172,
+      "ns": 13071555
+    },
+    {
+      "copy_ns": 0,
+      "index": 317,
+      "ns": 12458561
+    },
+    {
+      "copy_ns": 0,
+      "index": 247,
+      "ns": 13981896
+    },
+    {
+      "copy_ns": 0,
+      "index": 35,
+      "ns": 13907826
+    },
+    {
+      "copy_ns": 0,
+      "index": 233,
+      "ns": 14964283
+    },
+    {
+      "copy_ns": 0,
+      "index": 220,
+      "ns": 13507472
+    },
+    {
+      "copy_ns": 0,
+      "index": 267,
+      "ns": 13669969
+    },
+    {
+      "copy_ns": 0,
+      "index": 226,
+      "ns": 13795204
+    },
+    {
+      "copy_ns": 0,
+      "index": 134,
+      "ns": 12880836
+    },
+    {
+      "copy_ns": 0,
+      "index": 204,
+      "ns": 12776770
+    },
+    {
+      "copy_ns": 0,
+      "index": 73,
+      "ns": 13334424
+    },
+    {
+      "copy_ns": 0,
+      "index": 341,
+      "ns": 12558579
+    },
+    {
+      "copy_ns": 0,
+      "index": 305,
+      "ns": 14430595
+    },
+    {
+      "copy_ns": 0,
+      "index": 249,
+      "ns": 12411038
+    },
+    {
+      "copy_ns": 0,
+      "index": 252,
+      "ns": 12250374
+    },
+    {
+      "copy_ns": 0,
+      "index": 106,
+      "ns": 16966346
+    },
+    {
+      "copy_ns": 0,
+      "index": 105,
+      "ns": 15765533
+    },
+    {
+      "copy_ns": 0,
+      "index": 212,
+      "ns": 13329953
+    },
+    {
+      "copy_ns": 0,
+      "index": 330,
+      "ns": 12569327
+    },
+    {
+      "copy_ns": 0,
+      "index": 76,
+      "ns": 13410366
+    },
+    {
+      "copy_ns": 0,
+      "index": 255,
+      "ns": 12708496
+    },
+    {
+      "copy_ns": 0,
+      "index": 253,
+      "ns": 11958002
+    },
+    {
+      "copy_ns": 0,
+      "index": 300,
+      "ns": 12428496
+    },
+    {
+      "copy_ns": 0,
+      "index": 338,
+      "ns": 13982020
+    },
+    {
+      "copy_ns": 0,
+      "index": 70,
+      "ns": 13480997
+    },
+    {
+      "copy_ns": 0,
+      "index": 12,
+      "ns": 12907018
+    },
+    {
+      "copy_ns": 0,
+      "index": 222,
+      "ns": 12841156
+    },
+    {
+      "copy_ns": 0,
+      "index": 318,
+      "ns": 12889493
+    },
+    {
+      "copy_ns": 0,
+      "index": 33,
+      "ns": 13525165
+    },
+    {
+      "copy_ns": 0,
+      "index": 316,
+      "ns": 12805947
+    },
+    {
+      "copy_ns": 0,
+      "index": 304,
+      "ns": 14925524
+    },
+    {
+      "copy_ns": 0,
+      "index": 283,
+      "ns": 13569975
+    },
+    {
+      "copy_ns": 0,
+      "index": 2,
+      "ns": 13548453
+    },
+    {
+      "copy_ns": 0,
+      "index": 51,
+      "ns": 12153703
+    },
+    {
+      "copy_ns": 0,
+      "index": 160,
+      "ns": 13463418
+    },
+    {
+      "copy_ns": 0,
+      "index": 173,
+      "ns": 11992161
+    },
+    {
+      "copy_ns": 0,
+      "index": 96,
+      "ns": 13179737
+    },
+    {
+      "copy_ns": 0,
+      "index": 342,
+      "ns": 14863304
+    },
+    {
+      "copy_ns": 0,
+      "index": 21,
+      "ns": 14605228
+    },
+    {
+      "copy_ns": 0,
+      "index": 180,
+      "ns": 12220011
+    },
+    {
+      "copy_ns": 0,
+      "index": 89,
+      "ns": 12645006
+    },
+    {
+      "copy_ns": 0,
+      "index": 296,
+      "ns": 15180568
+    },
+    {
+      "copy_ns": 0,
+      "index": 298,
+      "ns": 12610391
+    },
+    {
+      "copy_ns": 0,
+      "index": 280,
+      "ns": 14004978
+    },
+    {
+      "copy_ns": 0,
+      "index": 156,
+      "ns": 14108899
+    },
+    {
+      "copy_ns": 0,
+      "index": 189,
+      "ns": 13125251
+    },
+    {
+      "copy_ns": 0,
+      "index": 13,
+      "ns": 12464800
+    },
+    {
+      "copy_ns": 0,
+      "index": 122,
+      "ns": 13257313
+    },
+    {
+      "copy_ns": 0,
+      "index": 334,
+      "ns": 12902208
+    },
+    {
+      "copy_ns": 0,
+      "index": 288,
+      "ns": 14778693
+    },
+    {
+      "copy_ns": 0,
+      "index": 48,
+      "ns": 12133988
+    },
+    {
+      "copy_ns": 0,
+      "index": 290,
+      "ns": 13027289
+    },
+    {
+      "copy_ns": 0,
+      "index": 64,
+      "ns": 13957320
+    },
+    {
+      "copy_ns": 0,
+      "index": 325,
+      "ns": 12535975
+    },
+    {
+      "copy_ns": 0,
+      "index": 119,
+      "ns": 14347490
+    },
+    {
+      "copy_ns": 0,
+      "index": 294,
+      "ns": 14040356
+    },
+    {
+      "copy_ns": 0,
+      "index": 25,
+      "ns": 15079691
+    },
+    {
+      "copy_ns": 0,
+      "index": 301,
+      "ns": 14206305
+    },
+    {
+      "copy_ns": 0,
+      "index": 194,
+      "ns": 13333478
+    },
+    {
+      "copy_ns": 0,
+      "index": 28,
+      "ns": 12688802
+    },
+    {
+      "copy_ns": 0,
+      "index": 297,
+      "ns": 12300250
+    },
+    {
+      "copy_ns": 0,
+      "index": 107,
+      "ns": 13214659
+    },
+    {
+      "copy_ns": 0,
+      "index": 45,
+      "ns": 13785434
+    },
+    {
+      "copy_ns": 0,
+      "index": 310,
+      "ns": 12767926
+    },
+    {
+      "copy_ns": 0,
+      "index": 87,
+      "ns": 15022730
+    },
+    {
+      "copy_ns": 0,
+      "index": 227,
+      "ns": 13427495
+    },
+    {
+      "copy_ns": 0,
+      "index": 79,
+      "ns": 12582986
+    },
+    {
+      "copy_ns": 0,
+      "index": 43,
+      "ns": 13611945
+    },
+    {
+      "copy_ns": 0,
+      "index": 60,
+      "ns": 13847641
+    },
+    {
+      "copy_ns": 0,
+      "index": 66,
+      "ns": 13494781
+    },
+    {
+      "copy_ns": 0,
+      "index": 324,
+      "ns": 13119189
+    },
+    {
+      "copy_ns": 0,
+      "index": 168,
+      "ns": 12673949
+    },
+    {
+      "copy_ns": 0,
+      "index": 147,
+      "ns": 12822793
+    },
+    {
+      "copy_ns": 0,
+      "index": 143,
+      "ns": 12916898
+    },
+    {
+      "copy_ns": 0,
+      "index": 327,
+      "ns": 12594042
+    },
+    {
+      "copy_ns": 0,
+      "index": 214,
+      "ns": 12252439
+    },
+    {
+      "copy_ns": 0,
+      "index": 234,
+      "ns": 13052988
+    },
+    {
+      "copy_ns": 0,
+      "index": 146,
+      "ns": 12798238
+    },
+    {
+      "copy_ns": 0,
+      "index": 29,
+      "ns": 16778663
+    },
+    {
+      "copy_ns": 0,
+      "index": 139,
+      "ns": 13632069
+    },
+    {
+      "copy_ns": 0,
+      "index": 263,
+      "ns": 15307772
+    },
+    {
+      "copy_ns": 0,
+      "index": 277,
+      "ns": 14495657
+    },
+    {
+      "copy_ns": 0,
+      "index": 299,
+      "ns": 12885890
+    },
+    {
+      "copy_ns": 0,
+      "index": 97,
+      "ns": 13791978
+    },
+    {
+      "copy_ns": 0,
+      "index": 129,
+      "ns": 14022801
+    },
+    {
+      "copy_ns": 0,
+      "index": 24,
+      "ns": 13527777
+    },
+    {
+      "copy_ns": 0,
+      "index": 336,
+      "ns": 12808379
+    },
+    {
+      "copy_ns": 0,
+      "index": 57,
+      "ns": 12487470
+    },
+    {
+      "copy_ns": 0,
+      "index": 123,
+      "ns": 12840054
+    },
+    {
+      "copy_ns": 0,
+      "index": 289,
+      "ns": 14306331
+    },
+    {
+      "copy_ns": 0,
+      "index": 257,
+      "ns": 13442708
+    },
+    {
+      "copy_ns": 0,
+      "index": 240,
+      "ns": 12951234
+    },
+    {
+      "copy_ns": 0,
+      "index": 37,
+      "ns": 13254302
+    },
+    {
+      "copy_ns": 0,
+      "index": 258,
+      "ns": 14330055
+    },
+    {
+      "copy_ns": 0,
+      "index": 141,
+      "ns": 13741433
+    },
+    {
+      "copy_ns": 0,
+      "index": 63,
+      "ns": 13325554
+    },
+    {
+      "copy_ns": 0,
+      "index": 113,
+      "ns": 16437547
+    },
+    {
+      "copy_ns": 0,
+      "index": 41,
+      "ns": 12423351
+    },
+    {
+      "copy_ns": 0,
+      "index": 314,
+      "ns": 11807082
+    },
+    {
+      "copy_ns": 0,
+      "index": 206,
+      "ns": 13554087
+    },
+    {
+      "copy_ns": 0,
+      "index": 312,
+      "ns": 14501871
+    },
+    {
+      "copy_ns": 0,
+      "index": 52,
+      "ns": 12170365
+    },
+    {
+      "copy_ns": 0,
+      "index": 86,
+      "ns": 12508921
+    },
+    {
+      "copy_ns": 0,
+      "index": 145,
+      "ns": 11537162
+    },
+    {
+      "copy_ns": 0,
+      "index": 155,
+      "ns": 12210139
+    },
+    {
+      "copy_ns": 0,
+      "index": 186,
+      "ns": 12070804
+    },
+    {
+      "copy_ns": 0,
+      "index": 22,
+      "ns": 15122281
+    },
+    {
+      "copy_ns": 0,
+      "index": 161,
+      "ns": 13100070
+    },
+    {
+      "copy_ns": 0,
+      "index": 221,
+      "ns": 14615515
+    },
+    {
+      "copy_ns": 0,
+      "index": 264,
+      "ns": 13270011
+    },
+    {
+      "copy_ns": 0,
+      "index": 116,
+      "ns": 14409912
+    },
+    {
+      "copy_ns": 0,
+      "index": 82,
+      "ns": 13743996
+    },
+    {
+      "copy_ns": 0,
+      "index": 109,
+      "ns": 13672215
+    },
+    {
+      "copy_ns": 0,
+      "index": 176,
+      "ns": 12875784
+    },
+    {
+      "copy_ns": 0,
+      "index": 197,
+      "ns": 12393364
+    },
+    {
+      "copy_ns": 0,
+      "index": 335,
+      "ns": 12788516
+    },
+    {
+      "copy_ns": 0,
+      "index": 74,
+      "ns": 12564049
+    },
+    {
+      "copy_ns": 0,
+      "index": 132,
+      "ns": 12705048
+    },
+    {
+      "copy_ns": 0,
+      "index": 192,
+      "ns": 13043141
+    },
+    {
+      "copy_ns": 0,
+      "index": 61,
+      "ns": 12716677
+    },
+    {
+      "copy_ns": 0,
+      "index": 148,
+      "ns": 13096644
+    },
+    {
+      "copy_ns": 0,
+      "index": 23,
+      "ns": 14336937
+    },
+    {
+      "copy_ns": 0,
+      "index": 251,
+      "ns": 13943372
+    },
+    {
+      "copy_ns": 0,
+      "index": 303,
+      "ns": 12535640
+    },
+    {
+      "copy_ns": 0,
+      "index": 130,
+      "ns": 12444232
+    },
+    {
+      "copy_ns": 0,
+      "index": 27,
+      "ns": 11889870
+    },
+    {
+      "copy_ns": 0,
+      "index": 284,
+      "ns": 12106721
+    },
+    {
+      "copy_ns": 0,
+      "index": 207,
+      "ns": 14051287
+    },
+    {
+      "copy_ns": 0,
+      "index": 151,
+      "ns": 12849045
+    },
+    {
+      "copy_ns": 0,
+      "index": 276,
+      "ns": 13798404
+    },
+    {
+      "copy_ns": 0,
+      "index": 198,
+      "ns": 12812286
+    },
+    {
+      "copy_ns": 0,
+      "index": 238,
+      "ns": 11817582
+    },
+    {
+      "copy_ns": 0,
+      "index": 16,
+      "ns": 14280844
+    },
+    {
+      "copy_ns": 0,
+      "index": 202,
+      "ns": 13546486
+    },
+    {
+      "copy_ns": 0,
+      "index": 287,
+      "ns": 11811238
+    },
+    {
+      "copy_ns": 0,
+      "index": 163,
+      "ns": 12634417
+    },
+    {
+      "copy_ns": 0,
+      "index": 201,
+      "ns": 12476459
+    },
+    {
+      "copy_ns": 0,
+      "index": 115,
+      "ns": 13092868
+    },
+    {
+      "copy_ns": 0,
+      "index": 309,
+      "ns": 12690797
+    },
+    {
+      "copy_ns": 0,
+      "index": 195,
+      "ns": 13849572
+    },
+    {
+      "copy_ns": 0,
+      "index": 279,
+      "ns": 12794485
+    },
+    {
+      "copy_ns": 0,
+      "index": 199,
+      "ns": 12552794
+    },
+    {
+      "copy_ns": 0,
+      "index": 72,
+      "ns": 12524264
+    },
+    {
+      "copy_ns": 0,
+      "index": 235,
+      "ns": 15032986
+    },
+    {
+      "copy_ns": 0,
+      "index": 193,
+      "ns": 13611305
+    },
+    {
+      "copy_ns": 0,
+      "index": 166,
+      "ns": 12525816
+    },
+    {
+      "copy_ns": 0,
+      "index": 117,
+      "ns": 12839558
+    },
+    {
+      "copy_ns": 0,
+      "index": 124,
+      "ns": 12627820
+    },
+    {
+      "copy_ns": 0,
+      "index": 203,
+      "ns": 12641634
+    },
+    {
+      "copy_ns": 0,
+      "index": 78,
+      "ns": 13231235
+    },
+    {
+      "copy_ns": 0,
+      "index": 136,
+      "ns": 12828340
+    },
+    {
+      "copy_ns": 0,
+      "index": 219,
+      "ns": 13310640
+    },
+    {
+      "copy_ns": 0,
+      "index": 191,
+      "ns": 12948072
+    },
+    {
+      "copy_ns": 0,
+      "index": 164,
+      "ns": 12716299
+    },
+    {
+      "copy_ns": 0,
+      "index": 3,
+      "ns": 13507118
+    },
+    {
+      "copy_ns": 0,
+      "index": 339,
+      "ns": 13299541
+    },
+    {
+      "copy_ns": 0,
+      "index": 211,
+      "ns": 12470284
+    },
+    {
+      "copy_ns": 0,
+      "index": 254,
+      "ns": 12818633
+    },
+    {
+      "copy_ns": 0,
+      "index": 230,
+      "ns": 12493028
+    },
+    {
+      "copy_ns": 0,
+      "index": 81,
+      "ns": 13358748
+    },
+    {
+      "copy_ns": 0,
+      "index": 208,
+      "ns": 12750441
+    },
+    {
+      "copy_ns": 0,
+      "index": 153,
+      "ns": 14718936
+    },
+    {
+      "copy_ns": 0,
+      "index": 114,
+      "ns": 12967927
+    },
+    {
+      "copy_ns": 0,
+      "index": 94,
+      "ns": 12194450
+    },
+    {
+      "copy_ns": 0,
+      "index": 243,
+      "ns": 12675881
+    },
+    {
+      "copy_ns": 0,
+      "index": 0,
+      "ns": 13705089
+    },
+    {
+      "copy_ns": 0,
+      "index": 44,
+      "ns": 11767942
+    },
+    {
+      "copy_ns": 0,
+      "index": 272,
+      "ns": 13264034
+    },
+    {
+      "copy_ns": 0,
+      "index": 131,
+      "ns": 12071409
+    },
+    {
+      "copy_ns": 0,
+      "index": 137,
+      "ns": 12204456
+    },
+    {
+      "copy_ns": 0,
+      "index": 42,
+      "ns": 13065162
+    },
+    {
+      "copy_ns": 0,
+      "index": 95,
+      "ns": 13892561
+    },
+    {
+      "copy_ns": 0,
+      "index": 229,
+      "ns": 13171617
+    },
+    {
+      "copy_ns": 0,
+      "index": 85,
+      "ns": 14244577
+    },
+    {
+      "copy_ns": 0,
+      "index": 343,
+      "ns": 13222957
+    },
+    {
+      "copy_ns": 0,
+      "index": 26,
+      "ns": 12872127
+    },
+    {
+      "copy_ns": 0,
+      "index": 7,
+      "ns": 13830006
+    },
+    {
+      "copy_ns": 0,
+      "index": 185,
+      "ns": 12846628
+    },
+    {
+      "copy_ns": 0,
+      "index": 92,
+      "ns": 14008713
+    },
+    {
+      "copy_ns": 0,
+      "index": 271,
+      "ns": 12114232
+    },
+    {
+      "copy_ns": 0,
+      "index": 135,
+      "ns": 13139683
+    },
+    {
+      "copy_ns": 0,
+      "index": 200,
+      "ns": 13525362
+    },
+    {
+      "copy_ns": 0,
+      "index": 159,
+      "ns": 13469934
+    },
+    {
+      "copy_ns": 0,
+      "index": 4,
+      "ns": 13455742
+    },
+    {
+      "copy_ns": 0,
+      "index": 126,
+      "ns": 12320010
+    },
+    {
+      "copy_ns": 0,
+      "index": 332,
+      "ns": 12577181
+    },
+    {
+      "copy_ns": 0,
+      "index": 46,
+      "ns": 12934683
+    },
+    {
+      "copy_ns": 0,
+      "index": 165,
+      "ns": 13297569
+    },
+    {
+      "copy_ns": 0,
+      "index": 19,
+      "ns": 13353820
+    },
+    {
+      "copy_ns": 0,
+      "index": 144,
+      "ns": 14065788
+    },
+    {
+      "copy_ns": 0,
+      "index": 174,
+      "ns": 13047789
+    },
+    {
+      "copy_ns": 0,
+      "index": 62,
+      "ns": 12181027
+    },
+    {
+      "copy_ns": 0,
+      "index": 98,
+      "ns": 12024324
+    },
+    {
+      "copy_ns": 0,
+      "index": 319,
+      "ns": 12808068
+    },
+    {
+      "copy_ns": 0,
+      "index": 237,
+      "ns": 13210441
+    },
+    {
+      "copy_ns": 0,
+      "index": 157,
+      "ns": 12678751
+    },
+    {
+      "copy_ns": 0,
+      "index": 328,
+      "ns": 12852993
+    },
+    {
+      "copy_ns": 0,
+      "index": 236,
+      "ns": 13867463
+    },
+    {
+      "copy_ns": 0,
+      "index": 71,
+      "ns": 15296759
+    },
+    {
+      "copy_ns": 0,
+      "index": 337,
+      "ns": 14380565
+    },
+    {
+      "copy_ns": 0,
+      "index": 217,
+      "ns": 16512573
+    },
+    {
+      "copy_ns": 0,
+      "index": 242,
+      "ns": 17667325
+    }
+  ],
+  "scores": [
+    {
+      "agreed": 256,
+      "bytes": 1013,
+      "correct": 6,
+      "exact": true,
+      "index": 331,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1773.824063118615,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 76,
+      "bytes": 90,
+      "correct": 0,
+      "exact": true,
+      "index": 1,
+      "key": "Grek",
+      "max_error": 0.0,
+      "nll": 670.2745383579698,
+      "squared": 0.0,
+      "tokens": 76
+    },
+    {
+      "agreed": 180,
+      "bytes": 179,
+      "correct": 0,
+      "exact": true,
+      "index": 20,
+      "key": "Thai",
+      "max_error": 0.0,
+      "nll": 1838.052989692996,
+      "squared": 0.0,
+      "tokens": 180
+    },
+    {
+      "agreed": 256,
+      "bytes": 538,
+      "correct": 18,
+      "exact": true,
+      "index": 187,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1710.1109450498118,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 819,
+      "correct": 16,
+      "exact": true,
+      "index": 54,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1706.3020493775186,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1062,
+      "correct": 13,
+      "exact": true,
+      "index": 245,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1841.0255770589595,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 923,
+      "correct": 5,
+      "exact": true,
+      "index": 88,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1837.4103682364223,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 910,
+      "correct": 16,
+      "exact": true,
+      "index": 34,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1719.1313830852414,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 789,
+      "correct": 6,
+      "exact": true,
+      "index": 128,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1770.7312791575498,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1123,
+      "correct": 5,
+      "exact": true,
+      "index": 273,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1795.3594959033092,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 585,
+      "correct": 1,
+      "exact": true,
+      "index": 321,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1743.8850439854536,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1054,
+      "correct": 10,
+      "exact": true,
+      "index": 210,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1868.923991205343,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 910,
+      "correct": 6,
+      "exact": true,
+      "index": 246,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1754.0578691789917,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 207,
+      "bytes": 206,
+      "correct": 0,
+      "exact": true,
+      "index": 17,
+      "key": "Knda",
+      "max_error": 0.0,
+      "nll": 2019.9836754400699,
+      "squared": 0.0,
+      "tokens": 207
+    },
+    {
+      "agreed": 256,
+      "bytes": 519,
+      "correct": 15,
+      "exact": true,
+      "index": 320,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1607.1448096382633,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 818,
+      "correct": 21,
+      "exact": true,
+      "index": 49,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1706.6686959260755,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 934,
+      "correct": 5,
+      "exact": true,
+      "index": 171,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1824.8765014154806,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 120,
+      "bytes": 119,
+      "correct": 0,
+      "exact": true,
+      "index": 14,
+      "key": "Orya",
+      "max_error": 0.0,
+      "nll": 1174.838107280017,
+      "squared": 0.0,
+      "tokens": 120
+    },
+    {
+      "agreed": 256,
+      "bytes": 962,
+      "correct": 7,
+      "exact": true,
+      "index": 80,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1893.8361337694964,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 880,
+      "correct": 5,
+      "exact": true,
+      "index": 125,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1803.680499666457,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1079,
+      "correct": 6,
+      "exact": true,
+      "index": 232,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1781.9580330487645,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 984,
+      "correct": 5,
+      "exact": true,
+      "index": 213,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1882.6142879990514,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 860,
+      "correct": 10,
+      "exact": true,
+      "index": 59,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1780.5250342383142,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 797,
+      "correct": 7,
+      "exact": true,
+      "index": 169,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1808.0233705988012,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1088,
+      "correct": 20,
+      "exact": true,
+      "index": 223,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1694.976905650422,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1288,
+      "correct": 11,
+      "exact": true,
+      "index": 262,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1739.7811044306104,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1010,
+      "correct": 10,
+      "exact": true,
+      "index": 292,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1764.9341002982103,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 836,
+      "correct": 4,
+      "exact": true,
+      "index": 177,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1795.0982324184579,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 550,
+      "correct": 2,
+      "exact": true,
+      "index": 205,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1722.4463932146873,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 874,
+      "correct": 5,
+      "exact": true,
+      "index": 182,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1812.7861762296075,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 682,
+      "correct": 6,
+      "exact": true,
+      "index": 118,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1747.5440772137845,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 870,
+      "correct": 9,
+      "exact": true,
+      "index": 56,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1738.991904234007,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 818,
+      "correct": 8,
+      "exact": true,
+      "index": 69,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1746.9769071944247,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 216,
+      "bytes": 215,
+      "correct": 0,
+      "exact": true,
+      "index": 18,
+      "key": "Mlym",
+      "max_error": 0.0,
+      "nll": 2147.3509938969464,
+      "squared": 0.0,
+      "tokens": 216
+    },
+    {
+      "agreed": 256,
+      "bytes": 1064,
+      "correct": 11,
+      "exact": true,
+      "index": 256,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1763.1956170206606,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 596,
+      "correct": 0,
+      "exact": true,
+      "index": 306,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1748.954950242481,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 737,
+      "correct": 11,
+      "exact": true,
+      "index": 138,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1761.1873707021373,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 722,
+      "correct": 7,
+      "exact": true,
+      "index": 67,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1778.4631741757426,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 808,
+      "correct": 1,
+      "exact": true,
+      "index": 93,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1915.7602867387727,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 823,
+      "correct": 7,
+      "exact": true,
+      "index": 58,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1740.6572820981805,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 836,
+      "correct": 6,
+      "exact": true,
+      "index": 142,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1744.6512996356885,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1293,
+      "correct": 10,
+      "exact": true,
+      "index": 269,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1770.252253198982,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 67,
+      "bytes": 66,
+      "correct": 0,
+      "exact": true,
+      "index": 5,
+      "key": "Hebr",
+      "max_error": 0.0,
+      "nll": 688.6424637290554,
+      "squared": 0.0,
+      "tokens": 67
+    },
+    {
+      "agreed": 256,
+      "bytes": 782,
+      "correct": 5,
+      "exact": true,
+      "index": 120,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1766.9694023402785,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 721,
+      "correct": 11,
+      "exact": true,
+      "index": 50,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1662.4020577506967,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 549,
+      "correct": 2,
+      "exact": true,
+      "index": 183,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1760.7426343943855,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1093,
+      "correct": 11,
+      "exact": true,
+      "index": 150,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1750.5610920261056,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 848,
+      "correct": 3,
+      "exact": true,
+      "index": 178,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1818.2314197518467,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 740,
+      "correct": 11,
+      "exact": true,
+      "index": 32,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1740.8947906651108,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 790,
+      "correct": 9,
+      "exact": true,
+      "index": 158,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1811.4075069093865,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 430,
+      "correct": 0,
+      "exact": true,
+      "index": 307,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1952.2235842132163,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 168,
+      "bytes": 167,
+      "correct": 0,
+      "exact": true,
+      "index": 15,
+      "key": "Taml",
+      "max_error": 0.0,
+      "nll": 1687.2569150653458,
+      "squared": 0.0,
+      "tokens": 168
+    },
+    {
+      "agreed": 256,
+      "bytes": 860,
+      "correct": 9,
+      "exact": true,
+      "index": 133,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1750.2806274380291,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 574,
+      "correct": 1,
+      "exact": true,
+      "index": 188,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1786.7493012545544,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1026,
+      "correct": 10,
+      "exact": true,
+      "index": 170,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1844.6331319441922,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 737,
+      "correct": 5,
+      "exact": true,
+      "index": 83,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1733.560434131244,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 500,
+      "correct": 0,
+      "exact": true,
+      "index": 215,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1794.9836305348135,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 886,
+      "correct": 12,
+      "exact": true,
+      "index": 265,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1692.80731796311,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 917,
+      "correct": 4,
+      "exact": true,
+      "index": 84,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1792.7214144089826,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 833,
+      "correct": 12,
+      "exact": true,
+      "index": 209,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1816.8887941125854,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 797,
+      "correct": 4,
+      "exact": true,
+      "index": 152,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1845.379265720169,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 820,
+      "correct": 1,
+      "exact": true,
+      "index": 108,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1856.9829603128353,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 712,
+      "correct": 5,
+      "exact": true,
+      "index": 36,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1801.5101624357576,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 733,
+      "correct": 5,
+      "exact": true,
+      "index": 38,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1755.0143815733354,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 754,
+      "correct": 23,
+      "exact": true,
+      "index": 241,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1667.9408918355093,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 801,
+      "correct": 9,
+      "exact": true,
+      "index": 313,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1740.540650665314,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 830,
+      "correct": 2,
+      "exact": true,
+      "index": 167,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1827.9582444104963,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 810,
+      "correct": 12,
+      "exact": true,
+      "index": 39,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1725.0992136853301,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 79,
+      "bytes": 78,
+      "correct": 3,
+      "exact": true,
+      "index": 6,
+      "key": "Arab",
+      "max_error": 0.0,
+      "nll": 798.1677492219419,
+      "squared": 0.0,
+      "tokens": 79
+    },
+    {
+      "agreed": 109,
+      "bytes": 108,
+      "correct": 0,
+      "exact": true,
+      "index": 9,
+      "key": "Nkoo",
+      "max_error": 0.0,
+      "nll": 1116.6332363865854,
+      "squared": 0.0,
+      "tokens": 109
+    },
+    {
+      "agreed": 256,
+      "bytes": 585,
+      "correct": 2,
+      "exact": true,
+      "index": 302,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1691.2881502813295,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 938,
+      "correct": 7,
+      "exact": true,
+      "index": 196,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1855.415683284415,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 762,
+      "correct": 11,
+      "exact": true,
+      "index": 121,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1765.9465506444012,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1108,
+      "correct": 7,
+      "exact": true,
+      "index": 322,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1736.5041444251283,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 714,
+      "correct": 3,
+      "exact": true,
+      "index": 104,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1860.975811422003,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 790,
+      "correct": 6,
+      "exact": true,
+      "index": 68,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1751.717253202517,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 945,
+      "correct": 1,
+      "exact": true,
+      "index": 112,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1821.6368612446638,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 549,
+      "correct": 16,
+      "exact": true,
+      "index": 340,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1661.1482970540628,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 664,
+      "correct": 6,
+      "exact": true,
+      "index": 31,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1787.7903292832757,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1159,
+      "correct": 19,
+      "exact": true,
+      "index": 282,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1718.7662831516718,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1139,
+      "correct": 13,
+      "exact": true,
+      "index": 224,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1748.3853403091643,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1115,
+      "correct": 10,
+      "exact": true,
+      "index": 268,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1749.856166288478,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 122,
+      "bytes": 121,
+      "correct": 0,
+      "exact": true,
+      "index": 11,
+      "key": "Beng",
+      "max_error": 0.0,
+      "nll": 1133.716858638769,
+      "squared": 0.0,
+      "tokens": 122
+    },
+    {
+      "agreed": 256,
+      "bytes": 540,
+      "correct": 10,
+      "exact": true,
+      "index": 184,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1743.8086055549027,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 727,
+      "correct": 5,
+      "exact": true,
+      "index": 65,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1793.739489674265,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 824,
+      "correct": 11,
+      "exact": true,
+      "index": 53,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1754.9341787190526,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1056,
+      "correct": 9,
+      "exact": true,
+      "index": 99,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1810.5114186199555,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 854,
+      "correct": 10,
+      "exact": true,
+      "index": 162,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1793.4837348871565,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1087,
+      "correct": 11,
+      "exact": true,
+      "index": 250,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1718.1865829281542,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 835,
+      "correct": 4,
+      "exact": true,
+      "index": 102,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1791.1747616146222,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 771,
+      "correct": 2,
+      "exact": true,
+      "index": 261,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1875.9280186478188,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 956,
+      "correct": 9,
+      "exact": true,
+      "index": 179,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1861.6769486188573,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 792,
+      "correct": 21,
+      "exact": true,
+      "index": 329,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1682.0614917519515,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 799,
+      "correct": 4,
+      "exact": true,
+      "index": 110,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1812.6141180360178,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 614,
+      "correct": 14,
+      "exact": true,
+      "index": 55,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1663.183735889847,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 845,
+      "correct": 10,
+      "exact": true,
+      "index": 260,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1875.6470678671717,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 765,
+      "correct": 9,
+      "exact": true,
+      "index": 40,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1749.1897194585088,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 508,
+      "correct": 1,
+      "exact": true,
+      "index": 333,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1658.0668319517683,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 980,
+      "correct": 5,
+      "exact": true,
+      "index": 248,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1866.6977110936853,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 90,
+      "bytes": 143,
+      "correct": 0,
+      "exact": true,
+      "index": 10,
+      "key": "Deva",
+      "max_error": 0.0,
+      "nll": 812.4403517711442,
+      "squared": 0.0,
+      "tokens": 90
+    },
+    {
+      "agreed": 256,
+      "bytes": 706,
+      "correct": 3,
+      "exact": true,
+      "index": 239,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1835.0433204927506,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 934,
+      "correct": 5,
+      "exact": true,
+      "index": 111,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1814.490955521494,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 992,
+      "correct": 17,
+      "exact": true,
+      "index": 275,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1708.7677416549382,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1192,
+      "correct": 6,
+      "exact": true,
+      "index": 323,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1765.987096454072,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1033,
+      "correct": 15,
+      "exact": true,
+      "index": 231,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1729.7154661648124,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1121,
+      "correct": 10,
+      "exact": true,
+      "index": 278,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1819.4522699790223,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 745,
+      "correct": 10,
+      "exact": true,
+      "index": 75,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1759.6054160521594,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 945,
+      "correct": 17,
+      "exact": true,
+      "index": 228,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1767.742255691022,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 760,
+      "correct": 7,
+      "exact": true,
+      "index": 175,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1832.4282398075961,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 797,
+      "correct": 6,
+      "exact": true,
+      "index": 216,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1796.1648539743635,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 717,
+      "correct": 4,
+      "exact": true,
+      "index": 30,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1847.282990300437,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1034,
+      "correct": 21,
+      "exact": true,
+      "index": 285,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1751.3912777015476,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 853,
+      "correct": 6,
+      "exact": true,
+      "index": 154,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1796.036385630412,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1043,
+      "correct": 9,
+      "exact": true,
+      "index": 308,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1749.7300552430258,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 904,
+      "correct": 5,
+      "exact": true,
+      "index": 103,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1782.134673084035,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 720,
+      "correct": 9,
+      "exact": true,
+      "index": 77,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1785.409889168706,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 970,
+      "correct": 14,
+      "exact": true,
+      "index": 295,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1707.7420547054635,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1094,
+      "correct": 13,
+      "exact": true,
+      "index": 244,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1733.3629116541085,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 117,
+      "bytes": 116,
+      "correct": 0,
+      "exact": true,
+      "index": 8,
+      "key": "Thaa",
+      "max_error": 0.0,
+      "nll": 1245.738094789238,
+      "squared": 0.0,
+      "tokens": 117
+    },
+    {
+      "agreed": 256,
+      "bytes": 505,
+      "correct": 29,
+      "exact": true,
+      "index": 190,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1607.9368128406097,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 803,
+      "correct": 2,
+      "exact": true,
+      "index": 91,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1796.57787041941,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 961,
+      "correct": 6,
+      "exact": true,
+      "index": 311,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1772.7519094748764,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 822,
+      "correct": 5,
+      "exact": true,
+      "index": 218,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1818.4147009444828,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 807,
+      "correct": 2,
+      "exact": true,
+      "index": 127,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1724.3509334513033,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 920,
+      "correct": 7,
+      "exact": true,
+      "index": 274,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1796.0064615242773,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 983,
+      "correct": 13,
+      "exact": true,
+      "index": 281,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1709.7509416797902,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1345,
+      "correct": 14,
+      "exact": true,
+      "index": 293,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1759.1553001695415,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 818,
+      "correct": 11,
+      "exact": true,
+      "index": 140,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1762.1785959937251,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 977,
+      "correct": 28,
+      "exact": true,
+      "index": 315,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1663.6329063438538,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1062,
+      "correct": 3,
+      "exact": true,
+      "index": 47,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1949.7158241003576,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 772,
+      "correct": 6,
+      "exact": true,
+      "index": 291,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1811.268592079833,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1006,
+      "correct": 11,
+      "exact": true,
+      "index": 149,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1721.5366730999522,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1143,
+      "correct": 20,
+      "exact": true,
+      "index": 266,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1702.573668199427,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1001,
+      "correct": 6,
+      "exact": true,
+      "index": 100,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1813.8553760589189,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1072,
+      "correct": 13,
+      "exact": true,
+      "index": 270,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1741.676260787272,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1073,
+      "correct": 19,
+      "exact": true,
+      "index": 326,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1669.3650642382902,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 896,
+      "correct": 5,
+      "exact": true,
+      "index": 225,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1745.470148149695,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 972,
+      "correct": 8,
+      "exact": true,
+      "index": 286,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1710.4933540105835,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 803,
+      "correct": 7,
+      "exact": true,
+      "index": 90,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1773.5575794174556,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 802,
+      "correct": 6,
+      "exact": true,
+      "index": 181,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1824.1226019379633,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1023,
+      "correct": 11,
+      "exact": true,
+      "index": 101,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1760.805797414207,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 767,
+      "correct": 5,
+      "exact": true,
+      "index": 259,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1799.8777049642995,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 915,
+      "correct": 5,
+      "exact": true,
+      "index": 172,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1855.2156659262387,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1098,
+      "correct": 14,
+      "exact": true,
+      "index": 317,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1798.663780955691,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1022,
+      "correct": 5,
+      "exact": true,
+      "index": 247,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1810.146877621473,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 733,
+      "correct": 9,
+      "exact": true,
+      "index": 35,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1788.58649596428,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 704,
+      "correct": 15,
+      "exact": true,
+      "index": 233,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1729.3735495922974,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1183,
+      "correct": 17,
+      "exact": true,
+      "index": 220,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1743.2812856152004,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 885,
+      "correct": 7,
+      "exact": true,
+      "index": 267,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1734.9074470004211,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1179,
+      "correct": 17,
+      "exact": true,
+      "index": 226,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1739.559358321003,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 822,
+      "correct": 7,
+      "exact": true,
+      "index": 134,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1754.9995192528754,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 708,
+      "correct": 3,
+      "exact": true,
+      "index": 204,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1760.4982494357516,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 657,
+      "correct": 0,
+      "exact": true,
+      "index": 73,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1823.3988013403316,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 446,
+      "correct": 1,
+      "exact": true,
+      "index": 341,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1680.26055477762,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 678,
+      "correct": 23,
+      "exact": true,
+      "index": 305,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1632.0934481430095,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 861,
+      "correct": 2,
+      "exact": true,
+      "index": 249,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1882.0575359554573,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 937,
+      "correct": 7,
+      "exact": true,
+      "index": 252,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1729.9010653021842,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 734,
+      "correct": 6,
+      "exact": true,
+      "index": 106,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1847.5981269296103,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 844,
+      "correct": 6,
+      "exact": true,
+      "index": 105,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1789.9339405705746,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 856,
+      "correct": 3,
+      "exact": true,
+      "index": 212,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1786.2388235984151,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 565,
+      "correct": 1,
+      "exact": true,
+      "index": 330,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1741.7253336981303,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 782,
+      "correct": 3,
+      "exact": true,
+      "index": 76,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1795.4122107372557,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 682,
+      "correct": 2,
+      "exact": true,
+      "index": 255,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1819.9888208797054,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1061,
+      "correct": 4,
+      "exact": true,
+      "index": 253,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1862.5734130245419,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 596,
+      "correct": 0,
+      "exact": true,
+      "index": 300,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1702.5604657271515,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 654,
+      "correct": 0,
+      "exact": true,
+      "index": 338,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1855.6407818905973,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 933,
+      "correct": 2,
+      "exact": true,
+      "index": 70,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1839.6501876630537,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 160,
+      "bytes": 159,
+      "correct": 0,
+      "exact": true,
+      "index": 12,
+      "key": "Guru",
+      "max_error": 0.0,
+      "nll": 1565.7642400049485,
+      "squared": 0.0,
+      "tokens": 160
+    },
+    {
+      "agreed": 256,
+      "bytes": 974,
+      "correct": 12,
+      "exact": true,
+      "index": 222,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1720.1499722589856,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1023,
+      "correct": 9,
+      "exact": true,
+      "index": 318,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1758.3107125581937,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 795,
+      "correct": 13,
+      "exact": true,
+      "index": 33,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1793.8726859185967,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1129,
+      "correct": 24,
+      "exact": true,
+      "index": 316,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1645.9097433497955,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 689,
+      "correct": 0,
+      "exact": true,
+      "index": 304,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1881.0237577148932,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 970,
+      "correct": 8,
+      "exact": true,
+      "index": 283,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1735.438226482669,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 97,
+      "bytes": 96,
+      "correct": 0,
+      "exact": true,
+      "index": 2,
+      "key": "Cyrl",
+      "max_error": 0.0,
+      "nll": 996.2262608394315,
+      "squared": 0.0,
+      "tokens": 97
+    },
+    {
+      "agreed": 256,
+      "bytes": 891,
+      "correct": 16,
+      "exact": true,
+      "index": 51,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1765.9292736788145,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 867,
+      "correct": 10,
+      "exact": true,
+      "index": 160,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1772.0113831801968,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 947,
+      "correct": 7,
+      "exact": true,
+      "index": 173,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1843.5852190771216,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 856,
+      "correct": 8,
+      "exact": true,
+      "index": 96,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1727.4390865369942,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 639,
+      "correct": 1,
+      "exact": true,
+      "index": 342,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1762.2146591885653,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 116,
+      "bytes": 115,
+      "correct": 0,
+      "exact": true,
+      "index": 21,
+      "key": "Laoo",
+      "max_error": 0.0,
+      "nll": 1182.4493823916368,
+      "squared": 0.0,
+      "tokens": 116
+    },
+    {
+      "agreed": 256,
+      "bytes": 782,
+      "correct": 6,
+      "exact": true,
+      "index": 180,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1814.7276131237945,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 885,
+      "correct": 4,
+      "exact": true,
+      "index": 89,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1836.6080208412855,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 739,
+      "correct": 10,
+      "exact": true,
+      "index": 296,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1770.4434499883869,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1120,
+      "correct": 9,
+      "exact": true,
+      "index": 298,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1751.17204261154,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 902,
+      "correct": 7,
+      "exact": true,
+      "index": 280,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1739.5710162667551,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 824,
+      "correct": 6,
+      "exact": true,
+      "index": 156,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1836.6303793717566,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 449,
+      "correct": 21,
+      "exact": true,
+      "index": 189,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1521.7821263366602,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 134,
+      "bytes": 133,
+      "correct": 0,
+      "exact": true,
+      "index": 13,
+      "key": "Gujr",
+      "max_error": 0.0,
+      "nll": 1315.5726156818655,
+      "squared": 0.0,
+      "tokens": 134
+    },
+    {
+      "agreed": 256,
+      "bytes": 773,
+      "correct": 9,
+      "exact": true,
+      "index": 122,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1762.270071736355,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 459,
+      "correct": 1,
+      "exact": true,
+      "index": 334,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1927.015180223631,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1212,
+      "correct": 25,
+      "exact": true,
+      "index": 288,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1663.3245780190327,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 803,
+      "correct": 5,
+      "exact": true,
+      "index": 48,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1739.881277672361,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 878,
+      "correct": 9,
+      "exact": true,
+      "index": 290,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1799.851698374915,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 831,
+      "correct": 9,
+      "exact": true,
+      "index": 64,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1783.0677374148427,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 942,
+      "correct": 9,
+      "exact": true,
+      "index": 325,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1749.5760459074668,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 894,
+      "correct": 10,
+      "exact": true,
+      "index": 119,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1755.5209814198988,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1037,
+      "correct": 8,
+      "exact": true,
+      "index": 294,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1763.4570506466057,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 739,
+      "correct": 10,
+      "exact": true,
+      "index": 25,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1750.0968043280106,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 486,
+      "correct": 3,
+      "exact": true,
+      "index": 301,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1653.964988002546,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 738,
+      "correct": 9,
+      "exact": true,
+      "index": 194,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1754.6754711580863,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 839,
+      "correct": 15,
+      "exact": true,
+      "index": 28,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1730.3440537467523,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1148,
+      "correct": 12,
+      "exact": true,
+      "index": 297,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1688.9252657716027,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 872,
+      "correct": 3,
+      "exact": true,
+      "index": 107,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1814.9455475886066,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 899,
+      "correct": 8,
+      "exact": true,
+      "index": 45,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1897.0609281284583,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 766,
+      "correct": 1,
+      "exact": true,
+      "index": 310,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1754.946036512118,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1052,
+      "correct": 9,
+      "exact": true,
+      "index": 87,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1807.8218106212562,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 947,
+      "correct": 13,
+      "exact": true,
+      "index": 227,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1736.6606519973905,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 931,
+      "correct": 6,
+      "exact": true,
+      "index": 79,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1833.4573949635164,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 902,
+      "correct": 7,
+      "exact": true,
+      "index": 43,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1809.9146287592412,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 810,
+      "correct": 6,
+      "exact": true,
+      "index": 60,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1795.2428477435549,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 754,
+      "correct": 4,
+      "exact": true,
+      "index": 66,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1753.6506179921312,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1136,
+      "correct": 8,
+      "exact": true,
+      "index": 324,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1755.4784501435024,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 772,
+      "correct": 8,
+      "exact": true,
+      "index": 168,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1742.8035848972872,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1055,
+      "correct": 7,
+      "exact": true,
+      "index": 147,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1822.575186696722,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 788,
+      "correct": 4,
+      "exact": true,
+      "index": 143,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1759.4719409621575,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1003,
+      "correct": 12,
+      "exact": true,
+      "index": 327,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1808.4788400863208,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 555,
+      "correct": 0,
+      "exact": true,
+      "index": 214,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1824.7063326517687,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 822,
+      "correct": 4,
+      "exact": true,
+      "index": 234,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1815.825669087591,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1025,
+      "correct": 10,
+      "exact": true,
+      "index": 146,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1798.1460797697905,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 736,
+      "correct": 15,
+      "exact": true,
+      "index": 29,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1789.4065230664094,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 788,
+      "correct": 5,
+      "exact": true,
+      "index": 139,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1766.541404633243,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 914,
+      "correct": 8,
+      "exact": true,
+      "index": 263,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1726.2419507428149,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 959,
+      "correct": 11,
+      "exact": true,
+      "index": 277,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1755.461117429475,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 915,
+      "correct": 5,
+      "exact": true,
+      "index": 299,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1757.4194337214913,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 633,
+      "correct": 5,
+      "exact": true,
+      "index": 97,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1765.0296773660752,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 868,
+      "correct": 8,
+      "exact": true,
+      "index": 129,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1755.1362094321612,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 744,
+      "correct": 4,
+      "exact": true,
+      "index": 24,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1777.2428942817169,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 566,
+      "correct": 1,
+      "exact": true,
+      "index": 336,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1676.871455134582,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 828,
+      "correct": 12,
+      "exact": true,
+      "index": 57,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1727.9500510661014,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 927,
+      "correct": 15,
+      "exact": true,
+      "index": 123,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1765.8556700182735,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 854,
+      "correct": 38,
+      "exact": true,
+      "index": 289,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1606.135584410583,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 975,
+      "correct": 10,
+      "exact": true,
+      "index": 257,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1751.7396771304766,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 715,
+      "correct": 7,
+      "exact": true,
+      "index": 240,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1849.4642668815882,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 788,
+      "correct": 7,
+      "exact": true,
+      "index": 37,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1747.9000076372618,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 868,
+      "correct": 3,
+      "exact": true,
+      "index": 258,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1875.417133896528,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 693,
+      "correct": 8,
+      "exact": true,
+      "index": 141,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1749.0793063945841,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 868,
+      "correct": 5,
+      "exact": true,
+      "index": 63,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1792.0095206025803,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 899,
+      "correct": 14,
+      "exact": true,
+      "index": 113,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1770.3608214577157,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 755,
+      "correct": 13,
+      "exact": true,
+      "index": 41,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1788.077748644595,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1009,
+      "correct": 5,
+      "exact": true,
+      "index": 314,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1847.0217219830388,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 734,
+      "correct": 17,
+      "exact": true,
+      "index": 206,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1763.700423756059,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 982,
+      "correct": 18,
+      "exact": true,
+      "index": 312,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1687.903494023912,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 786,
+      "correct": 4,
+      "exact": true,
+      "index": 52,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1816.141579380193,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 932,
+      "correct": 12,
+      "exact": true,
+      "index": 86,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1778.4176922442373,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1221,
+      "correct": 8,
+      "exact": true,
+      "index": 145,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1828.229345624258,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 803,
+      "correct": 13,
+      "exact": true,
+      "index": 155,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1683.4146765594328,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 669,
+      "correct": 9,
+      "exact": true,
+      "index": 186,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1799.6822308619062,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 197,
+      "bytes": 196,
+      "correct": 0,
+      "exact": true,
+      "index": 22,
+      "key": "Tibt",
+      "max_error": 0.0,
+      "nll": 2042.667628230323,
+      "squared": 0.0,
+      "tokens": 197
+    },
+    {
+      "agreed": 256,
+      "bytes": 738,
+      "correct": 5,
+      "exact": true,
+      "index": 161,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1805.385205049351,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 925,
+      "correct": 11,
+      "exact": true,
+      "index": 221,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1738.6609810704904,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1266,
+      "correct": 7,
+      "exact": true,
+      "index": 264,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1763.6837175694202,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 946,
+      "correct": 14,
+      "exact": true,
+      "index": 116,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1700.7821207423613,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 938,
+      "correct": 1,
+      "exact": true,
+      "index": 82,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1819.9562583414665,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 712,
+      "correct": 12,
+      "exact": true,
+      "index": 109,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1780.0714008246125,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 861,
+      "correct": 12,
+      "exact": true,
+      "index": 176,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1760.807532396229,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 738,
+      "correct": 3,
+      "exact": true,
+      "index": 197,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1760.160825494428,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 768,
+      "correct": 7,
+      "exact": true,
+      "index": 335,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1767.18062039617,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 793,
+      "correct": 4,
+      "exact": true,
+      "index": 74,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1853.4813452928372,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 930,
+      "correct": 6,
+      "exact": true,
+      "index": 132,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1700.8454433516931,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 673,
+      "correct": 3,
+      "exact": true,
+      "index": 192,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1787.7797414213314,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 642,
+      "correct": 1,
+      "exact": true,
+      "index": 61,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1753.1006024013132,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1139,
+      "correct": 4,
+      "exact": true,
+      "index": 148,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1827.521053325661,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 69,
+      "bytes": 68,
+      "correct": 0,
+      "exact": true,
+      "index": 23,
+      "key": "Hang",
+      "max_error": 0.0,
+      "nll": 647.4062739454912,
+      "squared": 0.0,
+      "tokens": 69
+    },
+    {
+      "agreed": 256,
+      "bytes": 1003,
+      "correct": 4,
+      "exact": true,
+      "index": 251,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1740.2983287160505,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 562,
+      "correct": 1,
+      "exact": true,
+      "index": 303,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1737.1084708550834,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 764,
+      "correct": 1,
+      "exact": true,
+      "index": 130,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1835.334398294364,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 853,
+      "correct": 8,
+      "exact": true,
+      "index": 27,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1790.2124398515277,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 753,
+      "correct": 14,
+      "exact": true,
+      "index": 284,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1657.0219285275912,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 922,
+      "correct": 16,
+      "exact": true,
+      "index": 207,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1737.9674048579413,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1205,
+      "correct": 6,
+      "exact": true,
+      "index": 151,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1796.4751381458655,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1075,
+      "correct": 13,
+      "exact": true,
+      "index": 276,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1725.5462748142818,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 976,
+      "correct": 3,
+      "exact": true,
+      "index": 198,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1833.9585869815157,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 872,
+      "correct": 3,
+      "exact": true,
+      "index": 238,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1839.3372227494401,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 157,
+      "bytes": 156,
+      "correct": 0,
+      "exact": true,
+      "index": 16,
+      "key": "Telu",
+      "max_error": 0.0,
+      "nll": 1577.1680431432092,
+      "squared": 0.0,
+      "tokens": 157
+    },
+    {
+      "agreed": 256,
+      "bytes": 807,
+      "correct": 16,
+      "exact": true,
+      "index": 202,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1791.9286056015303,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 830,
+      "correct": 15,
+      "exact": true,
+      "index": 287,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1725.516649504129,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 689,
+      "correct": 2,
+      "exact": true,
+      "index": 163,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1824.682360128581,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 750,
+      "correct": 7,
+      "exact": true,
+      "index": 201,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1784.785525785944,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 863,
+      "correct": 10,
+      "exact": true,
+      "index": 115,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1671.1246279563197,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1078,
+      "correct": 14,
+      "exact": true,
+      "index": 309,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1698.3412160892067,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 919,
+      "correct": 4,
+      "exact": true,
+      "index": 195,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1849.3670812684945,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 970,
+      "correct": 11,
+      "exact": true,
+      "index": 279,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1743.5918417595926,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 788,
+      "correct": 25,
+      "exact": true,
+      "index": 199,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1708.6740207797936,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 729,
+      "correct": 9,
+      "exact": true,
+      "index": 72,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1736.7673661333038,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 991,
+      "correct": 11,
+      "exact": true,
+      "index": 235,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1788.9432116559356,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 663,
+      "correct": 1,
+      "exact": true,
+      "index": 193,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1785.0756361103672,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 785,
+      "correct": 10,
+      "exact": true,
+      "index": 166,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1765.9990277569827,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 755,
+      "correct": 1,
+      "exact": true,
+      "index": 117,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1826.5816799003192,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 810,
+      "correct": 6,
+      "exact": true,
+      "index": 124,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1780.1692227763783,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 770,
+      "correct": 9,
+      "exact": true,
+      "index": 203,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1776.7139910364085,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 851,
+      "correct": 7,
+      "exact": true,
+      "index": 78,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1735.7108430100598,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 706,
+      "correct": 5,
+      "exact": true,
+      "index": 136,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1788.7558925638843,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 942,
+      "correct": 13,
+      "exact": true,
+      "index": 219,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1764.2470149885798,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 653,
+      "correct": 3,
+      "exact": true,
+      "index": 191,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1784.412665534399,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 747,
+      "correct": 15,
+      "exact": true,
+      "index": 164,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1759.7396097536644,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 113,
+      "bytes": 112,
+      "correct": 0,
+      "exact": true,
+      "index": 3,
+      "key": "Armn",
+      "max_error": 0.0,
+      "nll": 1162.0868349059906,
+      "squared": 0.0,
+      "tokens": 113
+    },
+    {
+      "agreed": 256,
+      "bytes": 972,
+      "correct": 10,
+      "exact": true,
+      "index": 339,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1740.0703909636488,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1036,
+      "correct": 7,
+      "exact": true,
+      "index": 211,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1868.991712038459,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 966,
+      "correct": 1,
+      "exact": true,
+      "index": 254,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1880.2580797824096,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 836,
+      "correct": 8,
+      "exact": true,
+      "index": 230,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1767.876574481912,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 700,
+      "correct": 14,
+      "exact": true,
+      "index": 81,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1698.8424102059114,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1102,
+      "correct": 8,
+      "exact": true,
+      "index": 208,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1841.4251763370064,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 950,
+      "correct": 11,
+      "exact": true,
+      "index": 153,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1850.82093700634,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 790,
+      "correct": 4,
+      "exact": true,
+      "index": 114,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1796.8246409720323,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 824,
+      "correct": 6,
+      "exact": true,
+      "index": 94,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1759.4122066857335,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 983,
+      "correct": 7,
+      "exact": true,
+      "index": 243,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1725.2809057943882,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 25,
+      "bytes": 41,
+      "correct": 0,
+      "exact": true,
+      "index": 0,
+      "key": "Latn",
+      "max_error": 0.0,
+      "nll": 189.03384320418445,
+      "squared": 0.0,
+      "tokens": 25
+    },
+    {
+      "agreed": 256,
+      "bytes": 602,
+      "correct": 3,
+      "exact": true,
+      "index": 44,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1707.396123795579,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1261,
+      "correct": 13,
+      "exact": true,
+      "index": 272,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1734.8455543833434,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 695,
+      "correct": 4,
+      "exact": true,
+      "index": 131,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1778.0109551772766,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 820,
+      "correct": 7,
+      "exact": true,
+      "index": 137,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1745.1043937242432,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 647,
+      "correct": 14,
+      "exact": true,
+      "index": 42,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1771.2013131686695,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 945,
+      "correct": 8,
+      "exact": true,
+      "index": 95,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1801.3108750284362,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 972,
+      "correct": 17,
+      "exact": true,
+      "index": 229,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1705.8151827969132,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 884,
+      "correct": 4,
+      "exact": true,
+      "index": 85,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1879.8378896205322,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 960,
+      "correct": 10,
+      "exact": true,
+      "index": 343,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1782.6285791565115,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 893,
+      "correct": 25,
+      "exact": true,
+      "index": 26,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1688.4157089750197,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 79,
+      "bytes": 78,
+      "correct": 0,
+      "exact": true,
+      "index": 7,
+      "key": "Syrc",
+      "max_error": 0.0,
+      "nll": 822.0137473118366,
+      "squared": 0.0,
+      "tokens": 79
+    },
+    {
+      "agreed": 256,
+      "bytes": 695,
+      "correct": 10,
+      "exact": true,
+      "index": 185,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1803.3041678422053,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 958,
+      "correct": 7,
+      "exact": true,
+      "index": 92,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1807.4200219687916,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1178,
+      "correct": 7,
+      "exact": true,
+      "index": 271,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1764.4051904863265,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 746,
+      "correct": 12,
+      "exact": true,
+      "index": 135,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1719.5938078172721,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 880,
+      "correct": 18,
+      "exact": true,
+      "index": 200,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1760.004426854765,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 823,
+      "correct": 9,
+      "exact": true,
+      "index": 159,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1801.9820740079635,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 164,
+      "bytes": 163,
+      "correct": 0,
+      "exact": true,
+      "index": 4,
+      "key": "Geor",
+      "max_error": 0.0,
+      "nll": 1612.4401052696232,
+      "squared": 0.0,
+      "tokens": 164
+    },
+    {
+      "agreed": 256,
+      "bytes": 832,
+      "correct": 2,
+      "exact": true,
+      "index": 126,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1830.5827833039998,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 911,
+      "correct": 25,
+      "exact": true,
+      "index": 332,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1613.6537920168387,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 838,
+      "correct": 3,
+      "exact": true,
+      "index": 46,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1930.5639009413244,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 833,
+      "correct": 9,
+      "exact": true,
+      "index": 165,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1830.7616597464425,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 176,
+      "bytes": 175,
+      "correct": 0,
+      "exact": true,
+      "index": 19,
+      "key": "Sinh",
+      "max_error": 0.0,
+      "nll": 1742.3823966724024,
+      "squared": 0.0,
+      "tokens": 176
+    },
+    {
+      "agreed": 256,
+      "bytes": 914,
+      "correct": 4,
+      "exact": true,
+      "index": 144,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1814.606774913029,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 930,
+      "correct": 7,
+      "exact": true,
+      "index": 174,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1809.5253821213694,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 792,
+      "correct": 7,
+      "exact": true,
+      "index": 62,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1759.5662288013968,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 795,
+      "correct": 2,
+      "exact": true,
+      "index": 98,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1821.5926839030112,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 944,
+      "correct": 7,
+      "exact": true,
+      "index": 319,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1756.948801940532,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 878,
+      "correct": 9,
+      "exact": true,
+      "index": 237,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1730.3297357424335,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 809,
+      "correct": 13,
+      "exact": true,
+      "index": 157,
+      "key": "test_bcir",
+      "max_error": 0.0,
+      "nll": 1761.1036342999137,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 1050,
+      "correct": 17,
+      "exact": true,
+      "index": 328,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1633.2755851921875,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 985,
+      "correct": 11,
+      "exact": true,
+      "index": 236,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1681.4007777103463,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 703,
+      "correct": 8,
+      "exact": true,
+      "index": 71,
+      "key": "dev",
+      "max_error": 0.0,
+      "nll": 1811.5510814854683,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 395,
+      "correct": 0,
+      "exact": true,
+      "index": 337,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1621.70345319963,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 906,
+      "correct": 0,
+      "exact": true,
+      "index": 217,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1835.266049464536,
+      "squared": 0.0,
+      "tokens": 256
+    },
+    {
+      "agreed": 256,
+      "bytes": 928,
+      "correct": 5,
+      "exact": true,
+      "index": 242,
+      "key": "test_gpt",
+      "max_error": 0.0,
+      "nll": 1858.8964301959586,
+      "squared": 0.0,
+      "tokens": 256
+    }
+  ],
+  "setup_ns": 166318716,
+  "stats": {},
+  "version": {
+    "binary": "33a5354787ff4f31bded17260cf2ae80d483ed97e589985d69fb00580c876e63",
+    "compiler": "Intel(R) oneAPI DPC++/C++ Compiler 2026.3.1 (2026.3.1.20261218)",
+    "route": {
+      "dw": 3,
+      "dx": 3,
+      "residual": 3,
+      "vocabulary": 3,
+      "vocabulary_dw": 3,
+      "vocabulary_dx": 3
+    }
+  }
+}
